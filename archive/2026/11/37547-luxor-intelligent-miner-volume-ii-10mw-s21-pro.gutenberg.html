@@ -1,0 +1,63 @@
+<!-- wp:paragraph -->
+<p>Luxor Technology published a new analysis of variable-power Bitcoin mining on November 26, 2026. Its <a href="https://beta.hashrateindex.com/blog/the-intelligent-miner-volume-ii/">Intelligent Miner Volume II report</a> estimates that a 10 MW Antminer S21 Pro fleet could have generated 11.5% more gross profit using multiple operating profiles rather than binary operation since the model launched in July 2024. The result is a company backtest using ERCOT West electricity prices, not an independently measured profit increase for every mining facility. It extends our earlier analysis of <a href="https://bitcoinversus.tech/2026/10/03/power-efficiency-luxor-intelligent-miner-curtail-resume-prices/">Luxor’s separate curtailment and restart thresholds</a>.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Why intermediate power settings matter</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>A conventional binary strategy switches miners between their standard operating point and an inactive state. A variable-profile strategy instead evaluates several combinations of clock frequency, voltage, hashrate and electrical demand. ASIC power consumption does not necessarily rise in proportion to frequency, because higher frequencies may require higher operating voltage. Consequently, the operating point with the most hashes per second is not always the one with the highest cash contribution.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":37543,"sizeSlug":"large","linkDestination":"none"} -->
+<figure class="wp-block-image size-large"><img src="https://bitcoinversus.wordpress.com/wp-content/uploads/2026/11/luxor-s21pro-10mw-gross-profit-index.png" alt="Binary mining indexed to 100; multi-profile mining indexed to 111.5." class="wp-image-37543" /><figcaption class="wp-element-caption">Calculated index from Luxor’s reported 11.5% gross-profit uplift. Binary baseline = 100. Company backtest; not realized financial results. SmartChart horizontal-bar format, rendered with QuickChart.</figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>The comparison normalizes the binary strategy to 100 and the optimized strategy to 111.5. It does not disclose absolute dollar profit or establish a guaranteed return. Our coverage of <a href="https://bitcoinversus.tech/2026/11/24/bitcoin-asic-efficiency-hardware-price-premium-hashflops-2026/">the acquisition premium for sub-11 J/TH hardware</a> illustrates a separate tradeoff: software optimization can improve the use of installed equipment, but cannot erase differences in silicon efficiency.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">A fleet-level optimization problem</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>According to <a href="https://docs.luxor.tech/platform/commander/intelligent-miner">Luxor’s technical documentation</a>, its controller evaluates available machine profiles against power prices, hashprice, site power limits and transition penalties. Each machine receives one operating profile. The fleet-wide selection must remain within the electrical constraints of the facility.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>For example, a hypothetical 200 TH/s miner consuming 3 kW earns $0.25 per hour at $30 per PH/s per day. At $60/MWh, electricity costs $0.18 per hour, leaving $0.07 before pool fees, cooling overhead, maintenance and depreciation. A different operating profile may yield a better contribution. Restart behavior also matters, as discussed in our <a href="https://bitcoinversus.tech/2026/11/24/luxos-nopic-s21-bitcoin-miner-recovery-cooldown-500-900-watts-2026/">S21 recovery-power analysis</a>.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:embed {"url":"https://www.youtube.com/watch?v=Selw_wnk_Sk","type":"video","providerNameSlug":"youtube","responsive":true,"className":"wp-embed-aspect-16-9 wp-has-aspect-ratio"} -->
+<figure class="wp-block-embed is-type-video is-provider-youtube wp-block-embed-youtube wp-embed-aspect-16-9 wp-has-aspect-ratio"><div class="wp-block-embed__wrapper">
+https://www.youtube.com/watch?v=Selw_wnk_Sk
+</div><figcaption class="wp-element-caption">Luxor’s July 22, 2026 demonstration of its fleet optimizer. <a href="https://www.youtube.com/watch?v=Selw_wnk_Sk">Watch the original video</a>.</figcaption></figure>
+<!-- /wp:embed -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Grid incentives change the dispatch decision</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>The report also describes a West Zone congestion-credit case on October 13, 2026. Luxor contrasts approximately $1,300 actually collected during curtailment with a hypothetical $17,500 had the site sustained its normal 3.53 MW. The difference depends on the applicable settlement arrangement, not a universal rule that miners should remain online during expensive intervals.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":37544,"sizeSlug":"large","linkDestination":"none"} -->
+<figure class="wp-block-image size-large"><img src="https://bitcoinversus.wordpress.com/wp-content/uploads/2026/11/luxor-intelligent-miner-study-summary.png" alt="Luxor’s original table summarizing machine and grid case studies." class="wp-image-37544" /><figcaption class="wp-element-caption">Original case-study summary from Luxor and Hashrate Index, November 26, 2026; supplier research, not independent validation.</figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>Our earlier investigation of <a href="https://bitcoinversus.tech/2026/11/19/texas-wind-power-collapse-bitcoin-mining-45-percent-uneconomic-hours-november-2026/">West Texas wind shortages and mining curtailment</a> shows why electricity contracts and transmission conditions must inform operating decisions. The new report adds a more granular control strategy. Operators should validate its economics using their own power invoices, measured machine profiles, equipment availability and contract terms before treating modeled margins as attainable earnings.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Featured graphic: Luxor and Hashrate Index, November 2026 report launch.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>We volunteer daily to ensure the credibility of the information on this platform is Verifiably True. If you would like to support to help further secure the integrity of our research initiative, please scan the QR code below.</p>
+<!-- /wp:paragraph --><!-- wp:image {"id":24043,"sizeSlug":"large","linkDestination":"none"} -->
+<figure class="wp-block-image size-large"><img src="https://bitcoinversus.wordpress.com/wp-content/uploads/2026/10/bitcoinversus-donation-qr-5000-sats-original.png?w=300" alt="Optional Bitcoin donation QR code" class="wp-image-24043" /></figure>
+<!-- /wp:image -->
