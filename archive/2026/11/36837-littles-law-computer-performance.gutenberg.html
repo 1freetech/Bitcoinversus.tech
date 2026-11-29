@@ -1,0 +1,33 @@
+<!-- wp:paragraph --><p>A computer can complete thousands of operations each second while individual users still experience delays. Throughput measures completed work per unit time; latency measures the elapsed time of a request; concurrency measures the number of requests inside a defined system. Little’s Law connects the three quantities in stable systems, extending the storage-specific example taught in our <a href="https://bitcoinversus.tech/2026/11/07/ositc-013-windows-disk-performance-latency-iops-queue-depth/">Windows disk performance lesson</a>.</p><!-- /wp:paragraph -->
+
+<!-- wp:heading --><h2 class="wp-block-heading">The relationship</h2><!-- /wp:heading -->
+
+<!-- wp:paragraph --><p><strong>L = λ × W</strong>, where L is the long-run mean number of requests inside the measurement boundary, λ is the mean throughput in requests per second, and W is the mean residence time in seconds. The relationship follows from accumulating the time each request spends inside the system and dividing by the observation period. Under stable long-run conditions, the average admitted arrival rate equals the average departure rate. See the <a href="https://mathworld.wolfram.com/LittlesLaw.html">Wolfram mathematical reference</a> and the <a href="https://mlsysbook.ai/vol1/model_serving/model_serving.html">Machine Learning Systems textbook</a> for its theoretical and computing context.</p><!-- /wp:paragraph -->
+
+<!-- wp:image {"id":36830,"sizeSlug":"large","linkDestination":"none"} --><figure class="wp-block-image size-large"><img src="https://bitcoinversus.wordpress.com/wp-content/uploads/2026/11/littles-law-concurrency-latency.png" alt="Mean outstanding requests against mean residence time at 500 and 1,000 requests per second" class="wp-image-36830" /><figcaption class="wp-element-caption">Calculated examples using Little’s Law: at 500 and 1,000 requests per second, mean concurrency increases linearly with residence time. SmartChart-selected line format, QuickChart renderer. Illustrative, not benchmark data.</figcaption></figure><!-- /wp:image -->
+
+<!-- wp:paragraph --><p>At 1,000 requests per second and a mean residence time of 10 milliseconds, L equals 10 requests. At 500 requests per second and the same delay, L equals five. If the first service’s mean latency reaches 50 milliseconds while throughput remains unchanged, mean concurrency rises to 50 requests. These are algebraic examples, not measured results. A mean population can be fractional even though individual requests are discrete.</p><!-- /wp:paragraph -->
+
+<!-- wp:heading --><h2 class="wp-block-heading">Apply the same boundary</h2><!-- /wp:heading -->
+
+<!-- wp:paragraph --><p>For a storage device completing 20,000 I/O operations per second at a mean latency of 0.5 milliseconds, the average outstanding population equals 10. That estimate includes whichever waiting and service stages are represented by the latency measurement. It does not necessarily equal the hardware queue register. The distinction matters when evaluating modern equipment such as the <a href="https://bitcoinversus.tech/2026/11/22/supermicro-pcie6-petascale-393-pb-2u-ai-storage-epyc-9006-2026/">Supermicro flash storage platform</a>.</p><!-- /wp:paragraph -->
+
+<!-- wp:paragraph --><p>In a network, apply the same reasoning to packets crossing a switch or requests traveling through an application. A service delivering 2,000 responses per second at 25 milliseconds has a mean population of 50 requests. Our <a href="https://bitcoinversus.tech/2026/10/11/osdcec-009-data-center-network-fabrics/">data center network fabrics lesson</a> explains the paths across which those requests can travel.</p><!-- /wp:paragraph -->
+
+<!-- wp:embed {"url":"https://www.youtube.com/watch?v=r_T8veWYrEA","type":"video","providerNameSlug":"youtube","responsive":true,"className":"wp-embed-aspect-16-9 wp-has-aspect-ratio"} --><figure class="wp-block-embed is-type-video is-provider-youtube wp-block-embed-youtube wp-embed-aspect-16-9 wp-has-aspect-ratio"><div class="wp-block-embed__wrapper">
+https://www.youtube.com/watch?v=r_T8veWYrEA
+</div><figcaption class="wp-element-caption">Operations University explains Little’s Law through throughput, flow time and work in process.</figcaption></figure><!-- /wp:embed -->
+
+<!-- wp:heading --><h2 class="wp-block-heading">Why concurrency is not a free performance gain</h2><!-- /wp:heading -->
+
+<!-- wp:paragraph --><p>Suppose eight requests are waiting while two are in service on average. The total mean population equals ten. If the queue grows but completed throughput remains constant, mean residence time rises. Increasing concurrency can help an underutilized system overlap independent operations, but excessive outstanding work can increase contention. As discussed in our <a href="https://bitcoinversus.tech/2026/10/14/osfec-011-rtos-synchronization-concurrency/">RTOS synchronization lesson</a>, concurrent operations can also introduce resource conflicts.</p><!-- /wp:paragraph -->
+
+<!-- wp:paragraph --><p>Little’s Law does not predict maximum capacity, tail latency or the effect of a configuration change by itself. During sustained overload, a queue may grow without a stable long-run average. Engineers should compare measurements from the same interval and boundary, track discarded or retried work consistently, and inspect latency distributions separately. Used correctly, the formula is a powerful consistency check rather than a substitute for load testing.</p><!-- /wp:paragraph -->
+
+<!-- wp:paragraph --><p><em>We volunteer daily to ensure the credibility of the information on this platform is Verifiably True. If you would like to support to help further secure the integrity of our research initiative, please scan the QR code below.</em></p><!-- /wp:paragraph -->
+
+<!-- wp:image {"id":24043,"sizeSlug":"full","linkDestination":"none"} --><figure class="wp-block-image size-full"><img src="https://bitcoinversus.wordpress.com/wp-content/uploads/2026/10/bitcoinversus-donation-qr-5000-sats-original.png" alt="BitcoinVersus.Tech donation QR code for 5,000 satoshis" class="wp-image-24043" /></figure><!-- /wp:image -->
+
+<!-- wp:paragraph --><p><em>For mobile scanning, open the article on another display and scan the QR code with a Bitcoin wallet. The voluntary donation amount is 5,000 sats. Verify the receiving address <strong>3C9o19EH5HSiwEPyCTmEKzxhNCbo2X6TTb</strong> before sending.</em></p><!-- /wp:paragraph -->
+
+<!-- wp:paragraph --><p><em>BitcoinVersus.tech is not a financial advisor. This media platform reports on financial subjects purely for informational purposes.</em></p><!-- /wp:paragraph -->
