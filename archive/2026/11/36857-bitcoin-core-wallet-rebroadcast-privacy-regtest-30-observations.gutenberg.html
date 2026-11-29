@@ -1,0 +1,61 @@
+<!-- wp:paragraph -->
+<p>Bitcoin Core contributor Abubakar Sadiq Ismail published a <a href="https://delvingbitcoin.org/t/exploiting-wallet-rebroadcast-to-link-addresses-to-node-ips-and-more/3123/">wallet privacy analysis</a> on November 25, 2026, demonstrating that automatic transaction rebroadcasting can expose an association between a monitored Bitcoin address and the node tracking it. A controlled local-network experiment produced 30 correct attributions across 30 observations. The finding concerns network metadata rather than a failure of Bitcoin’s signature verification or monetary consensus. Our recent <a href="https://bitcoinversus.tech/2026/11/26/sparrow-wallet-257-bitcoin-electrum-sync-tor-encryption-testnet5-2026/">Sparrow Wallet coverage</a> provides complementary context about wallet connectivity and transport privacy.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">The distinction between wallets and nodes</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>A Bitcoin wallet manages keys or monitors addresses, while a full node independently checks blockchain data and transactions against consensus rules. Wallets may share a machine with a full node or communicate with one through an external service. The network endpoint associated with a node is not necessarily the location of the private keys, the identity of the wallet owner or the physical location of a particular person.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Bitcoin’s peer-to-peer network distributes transaction announcements to other nodes. Rebroadcasting helps transactions remain available for eventual confirmation, but a wallet-specific announcement may carry an observable signal beyond the public blockchain record. Research into <a href="https://bitcoinops.org/en/topics/transaction-origin-privacy/">transaction origin privacy</a> has explored reducing such distinguishing behavior. Our coverage of <a href="https://bitcoinversus.tech/2026/11/25/floresta-010-swiftsync-utreexo-bitcoin-node-rpc-security-november-2026/">Floresta’s lightweight node implementation</a> illustrates another architectural choice for independently checking blockchain data.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">What the controlled experiment establishes</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>The researcher tested five target wallets over six trials on a private Bitcoin regression-test network, known as regtest. All 30 observations returned the correct node attribution under the experimental conditions. The result establishes that the behavior exists in the controlled configuration. It does not demonstrate a 100% success rate across the public Bitcoin network, where topology, connectivity, wallet software and network conditions differ.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":36843,"sizeSlug":"large","linkDestination":"none"} -->
+<figure class="wp-block-image size-large"><img src="https://bitcoinversus.wordpress.com/wp-content/uploads/2026/11/bitcoin-core-regtest-attribution-30-tests.png" alt="One hundred percent of 30 laboratory observations correctly identified the monitored node." class="wp-image-36843" /><figcaption class="wp-element-caption">Source: Ismail, Delving Bitcoin, November 25, 2026. SmartChart 100% stacked-bar format, rendered with QuickChart. Laboratory observations only; no public-network success estimate.</figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Privacy improvements are layered</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>A hardware signing device can isolate private keys without necessarily hiding the network behavior of a wallet that monitors its addresses. Likewise, an encrypted connection protects data in transit but does not automatically prevent every inference by a participating peer. Separating these risks helps explain the motivation behind our coverage of <a href="https://bitcoinversus.tech/2026/11/22/bitcoin-spscand-silent-payments-electrum-private-scanner-2026/">watch-only silent payment scanning</a>.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:shortcode -->
+[youtube https://www.youtube.com/watch?v=8Hb3tUn8s4E]
+<!-- /wp:shortcode -->
+
+<!-- wp:paragraph -->
+<p>Andreas M. Antonopoulos discusses wallets, full nodes and monetary sovereignty in a January 2019 educational video. Historical background, not a demonstration of the November 2026 study.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Developers are discussing changes to wallet rebroadcast behavior. As of the published analysis, proposed modifications should not be mistaken for a deployed fix. <a href="https://cryptoslate.com/bitcoin-privacy-weakness-links-wallet-addresses-to-network-nodes-in-30-out-of-30-tests/">CryptoSlate’s November 27 reporting</a> also distinguishes the laboratory findings from broader network risk.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>The research reinforces a broader principle: protecting signing keys, reducing address reuse and limiting network metadata leakage are different goals. Our reporting on <a href="https://bitcoinversus.tech/2026/11/22/breez-sdk-028-silent-payments-spark-bitcoin-wallet-developers-2026/">silent payments in the Breez SDK</a> highlights why privacy requires evaluation across multiple software layers. Users should follow maintained wallet documentation and avoid changing transaction-relay settings without understanding their effects. Independent validation under realistic network conditions remains important.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Featured image: <a href="https://commons.wikimedia.org/wiki/File:Bitcoin-core-v0.10.0.png">historical Bitcoin Core 0.10.0 screenshot</a>, Bitcoin Developers, 2015, MIT license, cropped. Not the test environment.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>We volunteer daily to ensure the credibility of the information on this platform is Verifiably True. If you would like to support to help further secure the integrity of our research initiative, please scan the QR code below.</p>
+<!-- /wp:paragraph --><!-- wp:image {"id":24043,"sizeSlug":"large","linkDestination":"none"} -->
+<figure class="wp-block-image size-large"><img src="https://bitcoinversus.wordpress.com/wp-content/uploads/2026/10/bitcoinversus-donation-qr-5000-sats-original.png?w=300" alt="Optional Bitcoin donation QR code" class="wp-image-24043" /></figure>
+<!-- /wp:image -->
