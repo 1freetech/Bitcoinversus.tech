@@ -1,0 +1,71 @@
+<!-- wp:paragraph -->
+<p>Open-source graphics translation project DXVK released version 3.2 on November 26, 2026. The <a href="https://github.com/doitsujin/dxvk/releases/tag/v3.2">release announcement</a> introduces support for Vulkan presentation timing on compatible Linux graphics configurations. DXVK is a component of the Proton ecosystem that helps Windows games run on Linux. The update addresses how consistently rendered frames reach a display, a concern distinct from the total number of frames produced each second. Our <a href="https://bitcoinversus.tech/2026/11/19/steam-linux-3-95-percent-october-2026-hardware-survey-waffle-chart-30/">analysis of Steam operating-system adoption</a> provides broader context for the expanding Linux gaming ecosystem.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Translation and display scheduling</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>DXVK translates supported Direct3D 8 through Direct3D 11 graphics operations into Vulkan. The graphics driver then executes rendering work on the GPU. A presentation system coordinates the completed images with the display. On Wayland desktops, a compositor participates in scheduling their presentation. The translation layer cannot independently control every part of that pipeline.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>The separation resembles another compatibility challenge covered in our <a href="https://bitcoinversus.tech/2026/11/07/fex-2611-x86-game-fixes-arm-linux-november-2026/">FEX 2611 reporting</a>. FEX translates CPU instructions across processor architectures, whereas DXVK translates graphics interfaces. Neither should be mistaken for a universal solution to game compatibility.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Why frame pacing matters</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>A game producing 60 frames per second at perfectly regular intervals delivers a new frame every 16.67 milliseconds. At 90 fps the ideal interval is 11.11 ms; at 120 fps it is 8.33 ms; at 144 fps it is 6.94 ms. The calculation divides 1,000 milliseconds by the target frame rate. Real games can vary substantially around an average because of shader compilation, resource loading, CPU scheduling or rendering complexity.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":36767,"sizeSlug":"large","linkDestination":"none"} -->
+<figure class="wp-block-image size-large"><img src="https://bitcoinversus.wordpress.com/wp-content/uploads/2026/11/dxvk-32-ideal-frame-intervals-ms.png" alt="Ideal frame intervals at 60, 90, 120 and 144 frames per second." class="wp-image-36767" /><figcaption class="wp-element-caption">SmartChart horizontal-bar format, rendered with QuickChart. Calculated ideal intervals, rounded to two decimals; not DXVK benchmark results.</figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>The Vulkan extension VK_EXT_present_timing gives participating software timing information and scheduling capabilities. DXVK can use the mechanism when emulating a different refresh rate in fullscreen mode or operating its internal frame limiter. According to <a href="https://www.phoronix.com/news/DXVK-3.2-Released">Phoronix</a>, compatible compositor and driver support are prerequisites. Vertical synchronization must also be enabled.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Memory management and compatibility</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>The release also revises graphics memory management and resource uploads to address potential interruptions. When a game exceeds available VRAM, moving resources between memory locations can introduce delays. Driver-side improvements, such as those discussed in our <a href="https://bitcoinversus.tech/2026/11/22/mesa-26-3-radv-amd-anti-lag-torx-ai-linux-gaming-2026/">Mesa graphics stack coverage</a>, remain complementary rather than interchangeable.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>A redesigned NVIDIA Reflex implementation addresses a problem that could restrict certain games to 10 fps. The release notes additionally describe a tradeoff on AMD Windows drivers: descriptor heaps are disabled by default because of compatibility problems, potentially reducing performance in CPU-limited workloads. <a href="https://www.gamingonlinux.com/2026/11/dxvk-3-2-brings-improvements-for-frame-pacing-nvidia-reflex-vram-eviction-logic-and-more/">GamingOnLinux</a> independently reported the changes on November 27.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:shortcode -->
+[youtube https://www.youtube.com/watch?v=AlWgZhMtlWo]
+<!-- /wp:shortcode -->
+
+<!-- wp:paragraph -->
+<p>Valve’s original Steam Deck introduction, 2021. Historical platform context, not footage or a benchmark of DXVK 3.2.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">What players should measure</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Compatibility updates do not guarantee identical results on every device. A useful comparison holds the game build, graphics settings, driver, resolution and frame limiter constant. Frame-time distributions and percentile measurements can identify irregular presentation that average FPS conceals. Our <a href="https://bitcoinversus.tech/2026/11/28/cachyos-november-2026-signed-easy-anti-cheat-kernel-btrfs-recovery/">CachyOS coverage</a> also illustrates why kernel and anti-cheat support must be assessed independently of graphics translation. DXVK 3.2 represents a targeted engineering improvement; its practical benefit requires compatible system components and controlled testing.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Featured image: Valve Steam Deck OLED press kit, archival illustration.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>We volunteer daily to ensure the credibility of the information on this platform is Verifiably True. If you would like to support to help further secure the integrity of our research initiative, please scan the QR code below.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":24043,"sizeSlug":"large","linkDestination":"none"} -->
+<figure class="wp-block-image size-large"><img src="https://bitcoinversus.wordpress.com/wp-content/uploads/2026/10/bitcoinversus-donation-qr-5000-sats-original.png?w=300" alt="Optional Bitcoin donation QR code" class="wp-image-24043" /></figure>
+<!-- /wp:image -->
