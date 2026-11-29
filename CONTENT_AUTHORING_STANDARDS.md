@@ -129,3 +129,16 @@ At the editor's request, do not fill Open CERT/TechCert lesson bodies with origi
 ## Permanent Editorial Grammar and Presentation — November 29, 2026
 
 Permanent editorial rule: Use a grammatically complete introductory sentence ending with a colon (:) before presenting code demonstrations, direct quotations or separately presented paraphrases. Preserve proper indentation and line breaks. Attribute quotations and paraphrases to their sources. Never place paraphrased material inside quotation marks. No text boxes, shaded containers or bordered callouts. Apply consistently across all future BitcoinVersus.Tech articles, lessons and technical tutorials. Verify compliance before publication; preserve canonical footer wording.
+
+
+## Default SmartChart editorial theme — November 29, 2026
+
+User-authorized standing preference: apply the BitcoinVersus.Tech black-background / neon-green technical theme to all newly created editorial SmartCharts by default, including financial, PEI, scientific and engineering charts and recurring chart updates, unless the editor explicitly requests another style. The three supplied PEI chart references establish the visual language, not reusable data or a mandatory chart type.
+
+- Solid black or near-black plot and figure background (#000000 or #080808); no navy background.
+- Primary series and BitcoinVersus.Tech branding: bright neon green (suggested #39FF14). Comparison series: orange (#FF941F), white/light gray (#E6E6E6), red (#FF4545) or blue (#438BFF) when meaningful. Preserve semantic colors, readable contrast and differentiate series with line styles/markers as well as color.
+- Bold, prominent, high-contrast title; clear subtitle when useful; white or green axis labels, subtle dark gray/green grids, readable legends and precise value labels where they do not overlap.
+- Use a small unobtrusive green bitcoinversus.tech signature along the bottom edge; preserve units, date range, scale, source, methodology and relevant uncertainty/observed-versus-model distinctions. Avoid decorative callout boxes and crowded labels. The featured-cover watermark rule is separate.
+- Choose the best applicable chart from all 80 catalog/reference formats independently of the theme. Do not force line charts, red/green semantics, PEI labels, data or numerical assumptions onto unrelated subjects. Use zero-based ordinary bars and appropriate linear/log scales; never change data for visual effect.
+- Use wide landscape proportions when appropriate, responsive legibility and inspect the exported chart and actual published view; distinguish static images from interactive charts. Do not claim visibility or playback from saved markup.
+- Applies prospectively; do not bulk restyle existing articles or historical figures without instruction.
