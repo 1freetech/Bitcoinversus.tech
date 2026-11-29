@@ -1,0 +1,31 @@
+<!-- wp:paragraph --><p>Cognition released SWE-2.1 on November 24, 2026, reporting substantial improvements in autonomous software engineering over SWE-2. The <a href="https://cognition.com/blog/swe-2-1">developer's announcement</a> describes further reinforcement learning on the Kimi K3 foundation model, with emphasis on sustained engineering tasks. The model is available through Devin's cloud, desktop and command-line environments. Earlier developments in autonomous programming, including <a href="https://bitcoinversus.tech/2026/11/24/anthropic-moves-claude-code-beyond-prompts-with-agent-loops/">Claude Code agent loops</a>, illustrate the transition from individual code suggestions to systems that repeatedly inspect, modify and test repositories.</p><!-- /wp:paragraph -->
+
+<!-- wp:heading --><h2 class="wp-block-heading">Benchmark performance</h2><!-- /wp:heading -->
+
+<!-- wp:image {"id":36883,"sizeSlug":"large","linkDestination":"none"} --><figure class="wp-block-image size-large"><img src="https://bitcoinversus.wordpress.com/wp-content/uploads/2026/11/cognition-swe-21-benchmark-comparison.png" alt="Grouped benchmark bars for SWE-2 and SWE-2.1" class="wp-image-36883" /><figcaption class="wp-element-caption">Source: Cognition's November 24 announcement. Developer-reported benchmark scores, not independently reproduced. SmartChart-selected grouped horizontal bars, rendered through QuickChart.</figcaption></figure><!-- /wp:image -->
+
+<!-- wp:paragraph --><p>Terminal-Bench 4.1 rises from 24.2 to 50.0, a gain of 25.8 points and approximately 2.07 times the earlier score. FrontierCode 2.0 improves from 24.1 to 41.3; ProgramBench from 17 to 44; SWE-Atlas QA from 63.7 to 71; and SWE Marathon v1.2 from 32.5 to 54.9. The tests measure different tasks and should not be averaged into a single performance multiplier. Cognition's methodology mixes reported and internally evaluated scores across competing models, limiting direct cross-vendor comparisons.</p><!-- /wp:paragraph -->
+
+<!-- wp:embed {"url":"https://twitter.com/cognition/status/2125305349414523061","type":"rich","providerNameSlug":"twitter","responsive":true} --><figure class="wp-block-embed is-type-rich is-provider-twitter wp-block-embed-twitter"><div class="wp-block-embed__wrapper">
+https://twitter.com/cognition/status/2125305349414523061
+</div><figcaption class="wp-element-caption">Cognition's November 24 announcement of SWE-2.1.</figcaption></figure><!-- /wp:embed -->
+
+<!-- wp:heading --><h2 class="wp-block-heading">Reinforcement learning and execution budgets</h2><!-- /wp:heading -->
+
+<!-- wp:paragraph --><p>Reinforcement learning adjusts model behavior using feedback associated with completed actions. For software engineering, an evaluation environment may expose a repository, a terminal and a test suite. The reward can depend on whether a change meets requirements rather than whether the generated source merely looks plausible. The process differs from training solely on examples of human-written code. A working interpreter and reproducible project configuration remain essential, as discussed in our <a href="https://bitcoinversus.tech/2026/11/28/positron-november-2026-object-explorer-python-r-224mb-ide/">Positron development environment coverage</a>.</p><!-- /wp:paragraph -->
+
+<!-- wp:paragraph --><p>Cognition also advertises an Ultrafast configuration served through Cerebras. Its launch-page illustration lists 60 tokens per second for SWE-2.1, 200 for SWE-2 Flash and 600 for the Ultrafast variant. Those values describe advertised generation speed rather than independently measured end-to-end completion time. Tool execution, context processing, compilation and tests may still consume much of the elapsed time. The distinction between throughput and latency is explained in our <a href="https://bitcoinversus.tech/2026/11/29/littles-law-latency-throughput-concurrency-computer-performance/">Little's Law technical explainer</a>.</p><!-- /wp:paragraph -->
+
+<!-- wp:embed {"url":"https://www.reddit.com/r/DevinAI/comments/1y4orzg/introducing_swe21/","type":"rich","providerNameSlug":"reddit","responsive":true} --><figure class="wp-block-embed is-type-rich is-provider-reddit wp-block-embed-reddit"><div class="wp-block-embed__wrapper">
+https://www.reddit.com/r/DevinAI/comments/1y4orzg/introducing_swe21/
+</div><figcaption class="wp-element-caption">Community discussion of the release; the benchmark figures come from the developer's primary announcement.</figcaption></figure><!-- /wp:embed -->
+
+<!-- wp:heading --><h2 class="wp-block-heading">Production validation remains necessary</h2><!-- /wp:heading -->
+
+<!-- wp:paragraph --><p>Cognition reports additional security monitoring during training and a separately configured defensive security product. Organizations deploying coding agents should restrict repository privileges, isolate execution environments and review proposed changes before merging. The recent <a href="https://bitcoinversus.tech/2026/11/28/hexpm-six-servers-69-requests-cve-2026-129514-supply-chain-security/">Hex.pm registry compromise</a> demonstrates why credentials and software supply chains deserve independent security controls.</p><!-- /wp:paragraph -->
+
+<!-- wp:paragraph --><p>Independent coverage by <a href="https://codingislove.com/cognition-swe-2-1/">Coding Is Love</a> also confirms the release. The meaningful next measurements are accepted patches, regression rates, completion cost and reliability on unfamiliar production repositories. A higher benchmark score provides evidence of progress within a defined evaluation; it does not establish that unsupervised code changes are safe in every environment.</p><!-- /wp:paragraph -->
+
+<!-- wp:paragraph --><p><em>We volunteer daily to ensure the credibility of the information on this platform is Verifiably True. If you would like to support to help further secure the integrity of our research initiative, please scan the QR code below.</em></p><!-- /wp:paragraph -->
+
+<!-- wp:image {"id":24043,"sizeSlug":"full","linkDestination":"none"} --><figure class="wp-block-image size-full"><img src="https://bitcoinversus.wordpress.com/wp-content/uploads/2026/10/bitcoinversus-donation-qr-5000-sats-original.png" alt="BitcoinVersus.Tech donation QR code" class="wp-image-24043" /></figure><!-- /wp:image -->
