@@ -1,0 +1,53 @@
+<!-- wp:paragraph -->
+<p>A November 27, 2026 <a href="https://www.cnx-software.com/2026/11/27/shimetapi-pico-g1-a-compact-ai-vision-linux-sbc-powered-by-goke-gk7206-4k-camera-soc/">CNX Software report</a> highlights the ShiMetaPi Pico-G1, an embedded Linux board built around the GOKE GK7206 camera system-on-chip. The processor combines application cores, dedicated imaging circuitry and a neural-network accelerator within a compact platform. Rather than establishing a new silicon launch date, the report documents a hardware option for developers building local computer-vision applications. The architecture complements the specialized edge processing covered in our <a href="https://bitcoinversus.tech/2026/11/25/ambarella-liquid-ai-lfm3-edge-processor-cvflow-november-2026/">Ambarella edge AI coverage</a>.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Heterogeneous processing on a camera board</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>ShiMetaPi’s <a href="https://forum.shimetapi.cn/wiki/shimeta-pi/pico/g1/introduction/ch01-Chip-Introduction.html">official product documentation</a> identifies two Cortex-A7 cores operating at up to 1 GHz, a RISC-V coprocessor and a neural processing unit rated at 1 TOPS. The GK7206V11A and GK7206V12A configurations provide 128 MB and 256 MB of memory, respectively. These are hardware specifications, not measured inference performance. As our reporting on <a href="https://bitcoinversus.tech/2026/11/26/synaptics-astra-sr200-xmcu-integrated-dram-edge-ai-2026/">Synaptics’ integrated-memory microcontrollers</a> explains, available memory constrains the models and software that can execute locally.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":37559,"sizeSlug":"large","linkDestination":"none"} -->
+<figure class="wp-block-image size-large"><img src="https://bitcoinversus.wordpress.com/wp-content/uploads/2026/11/shimetapi-pico-g1-connector-diagram.png" alt="Official annotated Pico-G1 front and rear board views." class="wp-image-37559" /><figcaption class="wp-element-caption">Source: ShiMetaPi product documentation. The image identifies the GK7206, camera connector, Ethernet interface and expansion pins.</figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>Dedicated imaging circuitry handles operations such as noise reduction and wide dynamic range processing. Separate video encoding hardware supports H.264 and H.265. Such specialization allows general-purpose CPU cores to manage applications without performing every imaging calculation in software. Our <a href="https://bitcoinversus.tech/2026/11/11/metalenz-pxe-holocoder-bayer-filter-25x-light-color-depth-camera-2026/">Metalenz imaging coverage</a> examines a different point in the vision pipeline, where optical architecture affects the information available to downstream computation.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Why a 4K camera needs local processing</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>The documented image processor input limit is 3840 × 2160 at 20 frames per second. As an illustrative calculation, tightly packed uncompressed samples at an assumed 12 bits per pixel would represent 1,990.656 Mb/s before protocol overhead: 3840 × 2160 × 20 × 12. The board’s 100 Mb/s Ethernet connection has a nominal link rate approximately one twentieth of that calculated input stream. The sample depth is an analytical assumption, not a published measurement of the camera output.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":37558,"sizeSlug":"large","linkDestination":"none"} -->
+<figure class="wp-block-image size-large"><img src="https://bitcoinversus.wordpress.com/wp-content/uploads/2026/11/gk7206-raw-video-vs-ethernet.png" alt="Illustrative uncompressed 4K20 data rate compared with nominal 100 Mbps Ethernet." class="wp-image-37558" /><figcaption class="wp-element-caption">Calculated raw data rate versus rated network capacity. SmartChart horizontal-bar format, rendered using QuickChart. Neither bar represents measured application throughput.</figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>Compression and local event detection can reduce the information that must cross the network. Actual bandwidth depends on codec settings, scene complexity and the application. The manufacturer provides a <a href="https://forum.shimetapi.cn/wiki/shimeta-pi/pico/g1/app-sample/ch13-rpi-detector.html">regional motion-detection example</a> that uses camera capture and browser-side image comparison without requiring the NPU.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Software support remains a deployment constraint</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>The <a href="https://github.com/ShiMetaPi/shimetapi_pico_gx">published SDK repository</a> includes development resources, while CNX Software reports a Linux 5.10 and U-Boot 2020.01 foundation. The <a href="https://www.kernel.org/category/releases.html">Linux kernel maintenance schedule</a> lists December 2026 as the projected end of upstream long-term support for version 5.10. Vendor maintenance may differ. Developers should establish their update policy and test workload latency, memory use and network behavior before deployment. As with the <a href="https://bitcoinversus.tech/2026/11/28/gigadevice-gd32h7-750mhz-industrial-mcu-robot-joint-ethercat-2026/">GigaDevice industrial processor family</a>, hardware integration is valuable only when software and system-level requirements are satisfied.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Featured image: ShiMetaPi manufacturer camera integration illustration, cropped.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>We volunteer daily to ensure the credibility of the information on this platform is Verifiably True. If you would like to support to help further secure the integrity of our research initiative, please scan the QR code below.</p>
+<!-- /wp:paragraph --><!-- wp:image {"id":24043,"sizeSlug":"large","linkDestination":"none"} -->
+<figure class="wp-block-image size-large"><img src="https://bitcoinversus.wordpress.com/wp-content/uploads/2026/10/bitcoinversus-donation-qr-5000-sats-original.png?w=300" alt="Optional Bitcoin donation QR code" class="wp-image-24043" /></figure>
+<!-- /wp:image -->
