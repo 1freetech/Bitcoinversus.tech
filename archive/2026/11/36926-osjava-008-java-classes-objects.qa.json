@@ -1,0 +1,81 @@
+{
+  "lesson": "OSJava.008",
+  "wordpress_post_id": 36926,
+  "status": "publish",
+  "url": "https://bitcoinversus.tech/2026/11/29/osjava-008-java-classes-objects-constructors-instance-state-encapsulation/",
+  "rotation_predecessor": "OSGo.007",
+  "next_course": "OSJavaScript.007 (candidate; numbering must be checked)",
+  "objective_to_section": [
+    {
+      "objective": "Distinguish classes, objects, fields, methods and references",
+      "sections": [
+        "1",
+        "4",
+        "6",
+        "7"
+      ]
+    },
+    {
+      "objective": "Construct objects using new, overloaded constructors and delegation",
+      "sections": [
+        "2",
+        "4",
+        "6",
+        "7"
+      ]
+    },
+    {
+      "objective": "Explain instance state, shared aliases and static members",
+      "sections": [
+        "1",
+        "4",
+        "6",
+        "7"
+      ]
+    },
+    {
+      "objective": "Enforce state invariant through private fields and validated methods",
+      "sections": [
+        "3",
+        "4",
+        "6",
+        "7"
+      ]
+    },
+    {
+      "objective": "Compile and test isolated Java program, explain security boundaries",
+      "sections": [
+        "4",
+        "5",
+        "6",
+        "7"
+      ]
+    }
+  ],
+  "execution": {
+    "jdk": "21.0.12.1",
+    "compile": "javac -Xlint:all DeviceLab.java",
+    "run": "java DeviceLab",
+    "checks_passed": 9,
+    "output": "9 checks passed; A=100, B=0"
+  },
+  "media": {
+    "featured_id": 36919,
+    "width": 1200,
+    "height": 630,
+    "original": true,
+    "approved_watermark_applied": false,
+    "reason": "Approved asset located (media 34354) but byte retrieval blocked; site image generation quota exhausted. Original geometric illustration uploaded instead.",
+    "youtube_ids": [
+      "DYbi93vuSaU",
+      "ZD7CB6wKg8A"
+    ],
+    "saved_shortcode_count": 2,
+    "playback_verified": false,
+    "responsive_visual_verified": false
+  },
+  "public_http_status": 200,
+  "canonical_verified": true,
+  "exact_gutenberg_archive_verified": true,
+  "notes": "No boxed prose blocks. Live desktop/mobile visual QA and exact watermark remain open."
+}
