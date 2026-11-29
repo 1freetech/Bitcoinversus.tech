@@ -4,26 +4,26 @@
 <!-- wp:list --><ul class="wp-block-list"><!-- wp:list-item --><li>Distinguish creating, listing and entering namespaces.</li><!-- /wp:list-item --><!-- wp:list-item --><li>Identify a target process and verify its namespace identifiers.</li><!-- /wp:list-item --><!-- wp:list-item --><li>Use targeted namespace options for read-only network diagnostics.</li><!-- /wp:list-item --><!-- wp:list-item --><li>Explain permission failures, PID namespace behavior and safe cleanup.</li><!-- /wp:list-item --></ul><!-- /wp:list -->
 <!-- wp:heading --><h2 class="wp-block-heading">Prerequisites and command syntax</h2><!-- /wp:heading -->
 <!-- wp:paragraph --><p>Use an authorized disposable Linux lab VM with util-linux and iproute2 installed. Namespace entry can require capabilities even when the target process belongs to your account. Do not attempt to enter unrelated production workloads or change security policies to bypass a permission error. Check the installed version and supported options first.</p><!-- /wp:paragraph -->
-<!-- wp:paragraph --><p><strong>nsenter --version</strong></p><!-- /wp:paragraph -->
-<!-- wp:paragraph --><p><strong>nsenter --help</strong></p><!-- /wp:paragraph -->
-<!-- wp:paragraph --><p><strong>man nsenter</strong></p><!-- /wp:paragraph -->
+<!-- wp:paragraph --><p><code style="background:transparent;border:0;padding:0;box-shadow:none;color:inherit">nsenter --version</code></p><!-- /wp:paragraph -->
+<!-- wp:paragraph --><p><code style="background:transparent;border:0;padding:0;box-shadow:none;color:inherit">nsenter --help</code></p><!-- /wp:paragraph -->
+<!-- wp:paragraph --><p><code style="background:transparent;border:0;padding:0;box-shadow:none;color:inherit">man nsenter</code></p><!-- /wp:paragraph -->
 <!-- wp:paragraph --><p>The <a href="https://man7.org/linux/man-pages/man1/nsenter.1.html">util-linux manual</a> defines <code>--target PID</code> (<code>-t</code>) as the process from which namespace references are obtained. Select a specific namespace rather than entering every available namespace. <code>--net</code> (<code>-n</code>) selects network interfaces, addresses, routes and sockets; <code>--mount</code> (<code>-m</code>) selects the mount namespace; <code>--uts</code> (<code>-u</code>) selects hostname and domain-name isolation; and <code>--pid</code> (<code>-p</code>) selects the PID namespace for the launched program. Other options include IPC, cgroup, time and user namespaces.</p><!-- /wp:paragraph -->
 <!-- wp:heading --><h2 class="wp-block-heading">Lab: identify a process before entering its network namespace</h2><!-- /wp:heading -->
 <!-- wp:paragraph --><p>In your own lab shell, create a temporary process and capture its PID. The process normally shares the shell's network namespace; no new namespace is created by sleep. Compare the namespace identifiers before attempting entry.</p><!-- /wp:paragraph -->
-<!-- wp:paragraph --><p><strong>sleep 300 &amp;</strong></p><!-- /wp:paragraph -->
-<!-- wp:paragraph --><p><strong>pid=$!</strong></p><!-- /wp:paragraph -->
-<!-- wp:paragraph --><p><strong>ps -o pid,comm -p "$pid"</strong></p><!-- /wp:paragraph -->
-<!-- wp:paragraph --><p><strong>lsns -p "$pid" -t net</strong></p><!-- /wp:paragraph -->
-<!-- wp:paragraph --><p><strong>readlink /proc/"$pid"/ns/net</strong></p><!-- /wp:paragraph -->
-<!-- wp:paragraph --><p><strong>readlink /proc/$$/ns/net</strong></p><!-- /wp:paragraph -->
+<!-- wp:paragraph --><p><code style="background:transparent;border:0;padding:0;box-shadow:none;color:inherit">sleep 300 &amp;</code></p><!-- /wp:paragraph -->
+<!-- wp:paragraph --><p><code style="background:transparent;border:0;padding:0;box-shadow:none;color:inherit">pid=$!</code></p><!-- /wp:paragraph -->
+<!-- wp:paragraph --><p><code style="background:transparent;border:0;padding:0;box-shadow:none;color:inherit">ps -o pid,comm -p "$pid"</code></p><!-- /wp:paragraph -->
+<!-- wp:paragraph --><p><code style="background:transparent;border:0;padding:0;box-shadow:none;color:inherit">lsns -p "$pid" -t net</code></p><!-- /wp:paragraph -->
+<!-- wp:paragraph --><p><code style="background:transparent;border:0;padding:0;box-shadow:none;color:inherit">readlink /proc/"$pid"/ns/net</code></p><!-- /wp:paragraph -->
+<!-- wp:paragraph --><p><code style="background:transparent;border:0;padding:0;box-shadow:none;color:inherit">readlink /proc/$$/ns/net</code></p><!-- /wp:paragraph -->
 <!-- wp:paragraph --><p>Matching identifiers indicate shared network namespace membership. The representative PID reported by lsns may differ from the target PID because several processes can share a namespace. A successful entry can execute a single read-only diagnostic rather than an interactive shell:</p><!-- /wp:paragraph -->
-<!-- wp:paragraph --><p><strong>nsenter --target "$pid" --net -- ip -brief address</strong></p><!-- /wp:paragraph -->
-<!-- wp:paragraph --><p><strong>nsenter --target "$pid" --net -- ss -tln</strong></p><!-- /wp:paragraph -->
+<!-- wp:paragraph --><p><code style="background:transparent;border:0;padding:0;box-shadow:none;color:inherit">nsenter --target "$pid" --net -- ip -brief address</code></p><!-- /wp:paragraph -->
+<!-- wp:paragraph --><p><code style="background:transparent;border:0;padding:0;box-shadow:none;color:inherit">nsenter --target "$pid" --net -- ss -tln</code></p><!-- /wp:paragraph -->
 <!-- wp:paragraph --><p>In a permitted lab, the first command lists interface addresses and the second lists listening TCP sockets from the selected network namespace. Review <a href="https://bitcoinversus.tech/2026/09/25/command-27-ip-linux-os/">Command #27: ip</a> and <a href="https://bitcoinversus.tech/2026/09/24/command-26-ss-linux-os/">Command #26: ss</a> for interpreting the results. The separator <code>--</code> ends nsenter options; the remaining arguments belong to the diagnostic program. If an entry fails with Operation not permitted, stop and inspect lab authorization. The command's syntax and read-only process inspection were tested with util-linux 2.41.5; namespace entry was denied by the execution environment, so no successful entry is asserted.</p><!-- /wp:paragraph -->
 <!-- wp:heading --><h2 class="wp-block-heading">PID namespaces and safe cleanup</h2><!-- /wp:heading -->
 <!-- wp:paragraph --><p>Entering a PID namespace normally causes nsenter to fork before executing the requested program. A mount namespace and its procfs view must also be considered when interpreting process listings. Do not assume joining a PID namespace automatically makes every filesystem or process view consistent. The command ends when its diagnostic program exits. Stop only the temporary process started in the lab:</p><!-- /wp:paragraph -->
-<!-- wp:paragraph --><p><strong>kill "$pid"</strong></p><!-- /wp:paragraph -->
-<!-- wp:paragraph --><p><strong>wait "$pid" 2&gt;/dev/null</strong></p><!-- /wp:paragraph -->
+<!-- wp:paragraph --><p><code style="background:transparent;border:0;padding:0;box-shadow:none;color:inherit">kill "$pid"</code></p><!-- /wp:paragraph -->
+<!-- wp:paragraph --><p><code style="background:transparent;border:0;padding:0;box-shadow:none;color:inherit">wait "$pid" 2&gt;/dev/null</code></p><!-- /wp:paragraph -->
 <!-- wp:paragraph --><p>For further study, the following Docker internals demonstration covers namespace concepts and nsenter. It is supplemental to the exercises above.</p><!-- /wp:paragraph -->
 <!-- wp:embed {"url":"https://www.youtube.com/watch?v=NJJByrEGLA4","type":"video","providerNameSlug":"youtube","responsive":true,"className":"wp-embed-aspect-16-9 wp-has-aspect-ratio"} --><figure class="wp-block-embed is-type-video is-provider-youtube wp-block-embed-youtube wp-embed-aspect-16-9 wp-has-aspect-ratio"><div class="wp-block-embed__wrapper">
 https://www.youtube.com/watch?v=NJJByrEGLA4
