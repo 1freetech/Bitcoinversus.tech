@@ -1,0 +1,81 @@
+{
+  "post": {
+    "id": 38091,
+    "status": "publish",
+    "link": "https://bitcoinversus.tech/2026/11/30/japan-open-chain-tokyo-hardfork-merge-completed-staked-authority-november-2026/",
+    "categories": [
+      5812
+    ],
+    "featured_media": 38090,
+    "meta": {
+      "advanced_seo_description": "",
+      "jetpack_seo_html_title": "",
+      "jetpack_seo_noindex": false,
+      "jetpack_seo_schema_type": "",
+      "_coblocks_attr": "",
+      "_coblocks_dimensions": "",
+      "_coblocks_responsive_height": "",
+      "_coblocks_accordion_ie_support": "",
+      "jetpack_post_was_ever_published": false,
+      "jetpack_seo_llms_txt_always_include": false,
+      "reader_suggested_tags": "[\"Technology\",\"Blockchain\",\"AI\",\"Artificial Intelligence\",\"Bitcoin\"]",
+      "_jetpack_newsletter_access": "",
+      "_jetpack_dont_email_post_to_subs": false,
+      "_jetpack_newsletter_tier_id": 0,
+      "_jetpack_memberships_contains_paywalled_content": false,
+      "_wpcom_ai_launchpad_first_post": false,
+      "_jetpack_hide_featured_image": false,
+      "_jetpack_featured_image_duplicate_dismissed": 0,
+      "_jetpack_feature_clip_id": 0,
+      "_jetpack_memberships_contains_paid_content": false,
+      "footnotes": "",
+      "jetpack_publicize_message": "",
+      "jetpack_publicize_feature_enabled": true,
+      "jetpack_social_post_already_shared": false,
+      "jetpack_social_options": {
+        "image_generator_settings": {
+          "template": "highway",
+          "default_image_id": 0,
+          "font": "",
+          "enabled": false
+        },
+        "version": 2
+      }
+    },
+    "title": "Japan Open Chain Completes Tokyo Hard Fork’s First Phase, Moving to Staked Authority",
+    "content": "<!-- wp:paragraph -->\n<p>Japan Open Chain reports that its production network completed the first phase of the Tokyo Hard Fork on November 27, 2026, at 15:11 Japan Standard Time (06:11 UTC). The <a href=\"https://www.japanopenchain.org/en/docs/tokyo-hardfork/tokyo-hardfork-overview/\">updated operator documentation</a> marks the switch from Clique proof of authority to proof of staked authority (PoSA) as complete. The milestone follows our <a href=\"https://bitcoinversus.tech/2026/11/25/japan-open-chain-tokyo-hardfork-november-27-staked-authority-2026/\">November 25 preview</a>, which described the migration before activation. The reported transition time is not an independently measured first-block timestamp.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:heading -->\n<h2 class=\"wp-block-heading\">The new node architecture</h2>\n<!-- /wp:heading -->\n\n<!-- wp:paragraph -->\n<p>A standalone execution client previously handled both transaction execution and the chain's original consensus rules. Following the transition, an execution client applies transactions and updates the ledger, while a separate consensus client coordinates fork choice and block validation. The two components exchange information over the Engine API. For organizations using self-operated nodes, changing software configuration is essential; merely updating Geth is insufficient. The operator recommends Lighthouse for consensus and currently identifies the Geth v1.13 series as compatible, with v1.13.5 specifically tested. Later releases should be evaluated against the network's own compatibility guidance.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:embed {\"url\":\"https://www.youtube.com/watch?v=6d4pkhL37Ao\",\"type\":\"video\",\"providerNameSlug\":\"youtube\",\"responsive\":true} -->\n<figure class=\"wp-block-embed is-type-video is-provider-youtube wp-block-embed-youtube\"><div class=\"wp-block-embed__wrapper\">\nhttps://www.youtube.com/watch?v=6d4pkhL37Ao\n</div></figure>\n<!-- /wp:embed -->\n\n<!-- wp:paragraph -->\n<p><em>Ethereum Foundation, Devcon 2022: Adrian Sutton explains post-Merge execution and consensus client architecture. Educational context, not coverage of Japan Open Chain's activation. <a href=\"https://www.youtube.com/watch?v=6d4pkhL37Ao\">Original video</a>.</em></p>\n<!-- /wp:paragraph -->\n\n<!-- wp:heading -->\n<h2 class=\"wp-block-heading\">A staged migration, not an entirely new ledger</h2>\n<!-- /wp:heading -->\n\n<!-- wp:paragraph -->\n<p>The project completed testnet migration in September and subsequently activated the production beacon chain alongside the original network. The <a href=\"https://github.com/japan-open-chain/mainnet\">published mainnet configuration repository</a> specifies terminal total difficulty of 47,370,500. The value is an activation threshold, not a block number. The <a href=\"https://www.jbfd.org/en/news/joc-tokyo-hardfork-mainnet-schedule\">foundation's pre-migration announcement</a> states that accounts, contract history and chain identity are preserved. The separate responsibilities of execution and indexing infrastructure also matter during upgrades such as the <a href=\"https://bitcoinversus.tech/2026/11/29/iota-1362-epoch-history-rpc-index-migration-november-2026/\">recent IOTA node migration</a>.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:image {\"id\":35364,\"sizeSlug\":\"large\",\"linkDestination\":\"none\"} -->\n<figure class=\"wp-block-image size-large\"><img src=\"https://bitcoinversus.wordpress.com/wp-content/uploads/2026/11/japan-open-chain-tokyo-testnet-migration-2026.png\" alt=\"Japan Blockchain Foundation testnet migration announcement\" class=\"wp-image-35364\" /><figcaption class=\"wp-element-caption\">Archival Japan Blockchain Foundation announcement of the September testnet migration, reproduced for related reporting.</figcaption></figure>\n<!-- /wp:image -->\n\n<!-- wp:paragraph -->\n<p>PoSA retains approved validator membership while using a consensus architecture derived from Ethereum's proof of stake. Open access to applications therefore does not imply unrestricted permission to produce blocks. Validator admission, key management and consensus availability remain separate engineering concerns. Bitcoin's consensus model, discussed in our <a href=\"https://bitcoinversus.tech/2026/11/29/bitcoin-core-encryptwallet-deprecation-existing-wallet-encryption-backup-november-2026/\">Bitcoin Core wallet security coverage</a> in the context of independent custody, uses different infrastructure and trust assumptions.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:embed {\"url\":\"https://www.youtube.com/watch?v=bEqnMsFP5Io\",\"type\":\"video\",\"providerNameSlug\":\"youtube\",\"responsive\":true} -->\n<figure class=\"wp-block-embed is-type-video is-provider-youtube wp-block-embed-youtube\"><div class=\"wp-block-embed__wrapper\">\nhttps://www.youtube.com/watch?v=bEqnMsFP5Io\n</div></figure>\n<!-- /wp:embed -->\n\n<!-- wp:paragraph -->\n<p><em>September 2026 Japanese-language commentary about Japan Open Chain's testnet transition and validator governance. Historical context; <a href=\"https://www.youtube.com/watch?v=bEqnMsFP5Io\">original video</a>.</em></p>\n<!-- /wp:paragraph -->\n\n<!-- wp:heading -->\n<h2 class=\"wp-block-heading\">Exchange withdrawals and network readiness</h2>\n<!-- /wp:heading -->\n\n<!-- wp:paragraph -->\n<p><a href=\"https://support.bittrade.co.jp/hc/ja/articles/64648495970201-2026-11-27-%E6%9B%B4%E6%96%B0-%E5%87%BA%E9%87%91%E5%86%8D%E9%96%8B-%E3%82%B8%E3%82%A7%E3%83%BC%E3%82%AA%E3%83%BC%E3%82%B7%E3%83%BC%E3%82%B3%E3%82%A4%E3%83%B3-JOC-%E3%81%AE%E3%83%8F%E3%83%BC%E3%83%89%E3%83%95%E3%82%A9%E3%83%BC%E3%82%AF%E3%81%AB%E9%96%A2%E3%81%99%E3%82%8B%E3%81%8A%E7%9F%A5%E3%82%89%E3%81%9B\">BitTrade's November 27 notice</a> confirms resumed customer withdrawals. That evidence concerns a specific exchange service, not validator stake withdrawals or universal network availability. <a href=\"https://coinyq.com/stories/japan-open-chain-tokyo-phase-one-users-and-nodes\">Coin YQ's November 29 analysis</a> independently distinguishes the reported activation from node configuration and later features. Cross-network service availability must likewise be assessed individually, as illustrated by our <a href=\"https://bitcoinversus.tech/2026/11/30/chainlink-ccip-11-blockchain-support-retirement-november-2026/\">Chainlink infrastructure coverage</a>. Subsequent Shapella, Dencun and Pectra phases remain separate milestones. Operators should monitor synchronization, finality and application behavior rather than assuming every future upgrade feature arrived with Phase 1.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p><em>Featured cover: original conceptual illustration of blockchain networks converging over a stylized skyline.</em></p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p><em>BitcoinVersus.Tech Editor's Note: We volunteer daily to ensure the credibility of the information on our platform is Verifiably True. If you would like to support our independent research, please scan the QR code below.</em></p>\n<!-- /wp:paragraph -->\n\n<!-- wp:image {\"id\":24043,\"sizeSlug\":\"large\",\"linkDestination\":\"none\"} -->\n<figure class=\"wp-block-image size-large\"><img src=\"https://bitcoinversus.wordpress.com/wp-content/uploads/2026/10/bitcoinversus-donation-qr-5000-sats-original.png\" alt=\"BitcoinVersus.Tech donation QR code\" class=\"wp-image-24043\" /><figcaption class=\"wp-element-caption\">Optional contribution. Verify recipient and amount before sending.</figcaption></figure>\n<!-- /wp:image -->\n\n<!-- wp:paragraph -->\n<p><em>BitcoinVersus.tech is not a financial advisor. The platform reports on financial subjects purely for informational purposes.</em></p>\n<!-- /wp:paragraph -->"
+  },
+  "primary_rotation": 3,
+  "classification": "PUBLISHED WITH OPEN DEFECTS; ROTATION COMPLETION PENDING",
+  "checks": {
+    "status": "publish",
+    "cover": 38090,
+    "hidden": false,
+    "links": 4,
+    "photo": true,
+    "videos": true,
+    "iframes": 2,
+    "qr": true
+  },
+  "open_defects": [
+    "Public cover pixels and actual video playback not independently verified",
+    "Cover is pencil-textured technical illustration, not confirmed prescribed art style; actual served bytes not verified; WP reported size differs from exact local PNG",
+    "Exact originating social-media post not located; two contextual videos used; exhaustive ten-platform search incomplete",
+    "Primary rotation registry contains conflicting older numbering and concurrent series, latest explicitly recorded primary cursor was #2; selected #3 under latest user list; no advance beyond #3 pending full QA"
+  ],
+  "smartchart": "100 formats reviewed across both original catalogs and 81–100 methods; no comparable numerical dataset or numerical table, no chart forced",
+  "cover": {
+    "file_id": "file_00000000797081fd8c07024222d79680",
+    "local_sha256": "0da77aa9524aa2795ad34087b06492dcc27c634790de083f1a7e4240ea2ad307",
+    "local_size": 173687,
+    "wordpress_reported_size": 139910,
+    "dimensions": [
+      1200,
+      630
+    ],
+    "approved_watermark": "file_00000000c22881fd8a95d0a668013b8e",
+    "local_visual": "One original watermark bottom left"
+  },
+  "lie_tracker_revision": "830fd30313c97cd8e03f8b7793e0b86c5cfb982e",
+  "duplicates": "Prior preview #35365 distinguished from completion; targeted WP all-status Tokyo Hardfork, final Japan Open Chain search and GitHub search; no matching completion story returned"
+}
