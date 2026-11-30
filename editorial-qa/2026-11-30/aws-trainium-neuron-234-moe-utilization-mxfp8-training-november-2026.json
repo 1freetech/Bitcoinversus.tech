@@ -1,0 +1,80 @@
+{
+  "post": {
+    "id": 38079,
+    "status": "publish",
+    "link": "https://bitcoinversus.tech/2026/11/30/aws-trainium-neuron-234-moe-utilization-mxfp8-training-november-2026/",
+    "categories": [
+      12374
+    ],
+    "featured_media": 38077,
+    "meta": {
+      "advanced_seo_description": "",
+      "jetpack_seo_html_title": "",
+      "jetpack_seo_noindex": false,
+      "jetpack_seo_schema_type": "",
+      "_coblocks_attr": "",
+      "_coblocks_dimensions": "",
+      "_coblocks_responsive_height": "",
+      "_coblocks_accordion_ie_support": "",
+      "jetpack_post_was_ever_published": false,
+      "jetpack_seo_llms_txt_always_include": false,
+      "reader_suggested_tags": "[\"AI\",\"Artificial Intelligence\",\"Technology\",\"LLM\",\"Chatgpt\"]",
+      "_jetpack_newsletter_access": "",
+      "_jetpack_dont_email_post_to_subs": false,
+      "_jetpack_newsletter_tier_id": 0,
+      "_jetpack_memberships_contains_paywalled_content": false,
+      "_wpcom_ai_launchpad_first_post": false,
+      "_jetpack_hide_featured_image": false,
+      "_jetpack_featured_image_duplicate_dismissed": 0,
+      "_jetpack_feature_clip_id": 0,
+      "_jetpack_memberships_contains_paid_content": false,
+      "footnotes": "",
+      "jetpack_publicize_message": "",
+      "jetpack_publicize_feature_enabled": true,
+      "jetpack_social_post_already_shared": false,
+      "jetpack_social_options": {
+        "image_generator_settings": {
+          "template": "highway",
+          "default_image_id": 0,
+          "font": "",
+          "enabled": false
+        },
+        "version": 2
+      }
+    },
+    "title": "AWS Neuron 2.34 Improves Trainium2 MoE Utilization 30% and Adds MXFP8 Training on Trainium3",
+    "content": "<!-- wp:paragraph -->\n<p>Amazon Web Services released <a href=\"https://awsdocs-neuron.readthedocs-hosted.com/en/latest/release-notes/2.34.0.html\">Neuron SDK 2.34.0</a> on November 30, 2026. The update introduces production-ready vLLM serving, lower-precision training on Trainium3 and improvements to the native PyTorch execution path. Selected Trainium2 mixture-of-experts (MoE) training recipes now achieve approximately 30% higher model FLOPS utilization compared with the previous software release. The development is separate from <a href=\"https://bitcoinversus.tech/2026/11/30/amazon-vs-nvidia-trainium-external-ai-chip-sales-late-2027-smartchart/\">Amazon's planned external Trainium hardware sales</a>.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:heading -->\n<h2 class=\"wp-block-heading\">More useful computation from existing silicon</h2>\n<!-- /wp:heading -->\n\n<!-- wp:paragraph -->\n<p>Model FLOPS utilization (MFU) compares estimated model arithmetic executed per second with a hardware peak-performance reference. Higher utilization can indicate that software is keeping the arithmetic engines busier, but does not automatically establish an equivalent gain in every application. AWS's <a href=\"https://awsdocs-neuron.readthedocs-hosted.com/en/latest/release-notes/components/torchneuron.html\">TorchNeuron component notes</a> report approximately 1.3 times the prior MFU and a 60% reduction in cold time to first iteration for Qwen3-30B-A3B, DeepSeek-V3-16B and GPT-OSS-20B on Trn2, using tensor parallelism of four and fully sharded data parallelism of sixteen. Those figures are vendor-reported results for specified recipes, not independent measurements of every workload.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:image {\"id\":38078,\"sizeSlug\":\"large\",\"linkDestination\":\"none\"} -->\n<figure class=\"wp-block-image size-large\"><img src=\"https://bitcoinversus.wordpress.com/wp-content/uploads/2026/11/trainium-neuron-234-moe-utilization-cold-start-smartchart.png\" alt=\"Normalized Trainium2 MoE utilization and cold-start time\" class=\"wp-image-38078\" /><figcaption class=\"wp-element-caption\">SmartChart: Neuron 2.33.0 baseline equals 100 separately for each metric. Neuron 2.34.0 reaches approximately 130 for MFU and 40 for cold time to first iteration. Source: AWS TorchNeuron release notes.</figcaption></figure>\n<!-- /wp:image -->\n\n<!-- wp:paragraph -->\n<p>MoE models route tokens to selected expert networks. Varying token counts can alter the dimensions of intermediate calculations. Dynamic-shape kernels reduce the need to recompile when those counts change. AWS also reports greater use of standard PyTorch grouped matrix multiplication and model-defined attention. Our <a href=\"https://bitcoinversus.tech/2026/11/14/six-nvidia-ai-partners-custom-chips-google-aws-microsoft-meta-openai-anthropic-2026/\">custom accelerator analysis</a> explains why software maturity matters alongside silicon design.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:heading -->\n<h2 class=\"wp-block-heading\">Trainium3 gains MXFP8 training</h2>\n<!-- /wp:heading -->\n\n<!-- wp:paragraph -->\n<p>The release enables microscaling eight-bit floating-point training through TorchTitan Neuron and TorchAO Neuron on Trn3 instances. Microscaling uses shared scaling information for groups of low-precision values. Suitable implementations can reduce memory traffic and exploit low-precision arithmetic units. Engineers must nevertheless test numerical accuracy and convergence before adopting reduced precision. The feature does not change the chip's physical peak capabilities, discussed in our <a href=\"https://bitcoinversus.tech/2026/10/27/top-7-ai-accelerators-dense-fp8-performance-october-2026/\">dense FP8 accelerator comparison</a>.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:embed {\"url\":\"https://www.youtube.com/watch?v=4y3pMGIS6DU\",\"type\":\"video\",\"providerNameSlug\":\"youtube\",\"responsive\":true} -->\n<figure class=\"wp-block-embed is-type-video is-provider-youtube wp-block-embed-youtube\"><div class=\"wp-block-embed__wrapper\">\nhttps://www.youtube.com/watch?v=4y3pMGIS6DU\n</div></figure>\n<!-- /wp:embed -->\n\n<!-- wp:paragraph -->\n<p><em>AWS's earlier Trainium3 UltraServer announcement explains the hardware platform. <a href=\"https://www.youtube.com/watch?v=4y3pMGIS6DU\">Original video</a>.</em></p>\n<!-- /wp:paragraph -->\n\n<!-- wp:heading -->\n<h2 class=\"wp-block-heading\">Inference, kernel control and deployment</h2>\n<!-- /wp:heading -->\n\n<!-- wp:paragraph -->\n<p>The <a href=\"https://awsdocs-neuron.readthedocs-hosted.com/en/latest/about-neuron/whats-new.html\">release overview</a> confirms general availability of vLLM Neuron for language-model serving, including multiple low-rank adaptation adapters and cache-aware routing. SGLang-Neuron remains a public preview, complementing the broader <a href=\"https://bitcoinversus.tech/2026/11/15/sglang-consortium-nvidia-amd-intel-google-open-ai-inference-november-2026/\">SGLang inference ecosystem</a>. NKI 0.8.0 expands device-side runtime branching and loops. Developers must update older imports from the removed neuronxcc.nki namespace to the standalone nki package.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:embed {\"url\":\"https://www.youtube.com/watch?v=rtOYVvP1H74\",\"type\":\"video\",\"providerNameSlug\":\"youtube\",\"responsive\":true} -->\n<figure class=\"wp-block-embed is-type-video is-provider-youtube wp-block-embed-youtube\"><div class=\"wp-block-embed__wrapper\">\nhttps://www.youtube.com/watch?v=rtOYVvP1H74\n</div></figure>\n<!-- /wp:embed -->\n\n<!-- wp:paragraph -->\n<p><em>AWS's September 2025 NKI tutorial provides historical kernel-programming context. <a href=\"https://www.youtube.com/watch?v=rtOYVvP1H74\">Original video</a>.</em></p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>The engineering implication is that deployed accelerators can deliver more useful work through compiler, runtime and kernel improvements without replacing the underlying chips. Operators should measure throughput, latency, accuracy, startup overhead and energy per completed workload under comparable conditions. AWS has not established a universal 30% performance increase or a 60% reduction in total training duration. The new release provides a concrete opportunity to evaluate those metrics on existing Trainium infrastructure.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p><em>Featured cover: conceptual accelerator illustration, not a photograph or verified die layout of Trainium hardware.</em></p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p><em>BitcoinVersus.Tech Editor's Note: We volunteer daily to ensure the credibility of the information on our platform is Verifiably True. If you would like to support our independent research, please scan the QR code below.</em></p>\n<!-- /wp:paragraph -->\n\n<!-- wp:image {\"id\":24043,\"sizeSlug\":\"large\",\"linkDestination\":\"none\"} -->\n<figure class=\"wp-block-image size-large\"><img src=\"https://bitcoinversus.wordpress.com/wp-content/uploads/2026/10/bitcoinversus-donation-qr-5000-sats-original.png\" alt=\"BitcoinVersus.Tech donation QR code\" class=\"wp-image-24043\" /><figcaption class=\"wp-element-caption\">Optional contribution. Verify recipient and amount independently before sending.</figcaption></figure>\n<!-- /wp:image -->\n\n<!-- wp:paragraph -->\n<p><em>BitcoinVersus.tech is not a financial advisor. The platform reports on financial subjects purely for informational purposes.</em></p>\n<!-- /wp:paragraph -->"
+  },
+  "category": "AI accelerator infrastructure",
+  "checks": {
+    "status": "publish",
+    "cover": 38077,
+    "hidden": false,
+    "links": 4,
+    "chart": true,
+    "videos": true,
+    "iframes": 2,
+    "qr": true
+  },
+  "classification": "PUBLISHED WITH OPEN DEFECTS",
+  "cover": {
+    "file": "file_000000006d1881fda09513bdb3d30bb8",
+    "local_sha256": "20e89dc0461b762de1a0c48f6ae4a28dee296961a4932118a7f4fcd2c371c4a7",
+    "dimensions": [
+      1200,
+      630
+    ],
+    "local_bytes": 1353569,
+    "wordpress_reported_bytes": 1344327,
+    "local_visual": "Exact approved watermark composited once, inspected in exported PNG; conceptual artwork"
+  },
+  "open_defects": [
+    "Actual served cover pixels not verified; WordPress reported a different byte size from local PNG",
+    "Actual video playback and public desktop/mobile visual inspection unverified",
+    "Chart signature and public pixels unverified",
+    "No independent replication of vendor benchmark; exhaustive ten-platform social searches not completed"
+  ],
+  "smartchart": "All 100 formats reviewed; grouped bars normalize each separate metric to prior baseline 100",
+  "lie_tracker_revision": "830fd30313c97cd8e03f8b7793e0b86c5cfb982e",
+  "duplicates": "Neuron 2.34 all-status searches and GitHub search, prior Trainium external sales story distinct; final recheck clear"
+}
