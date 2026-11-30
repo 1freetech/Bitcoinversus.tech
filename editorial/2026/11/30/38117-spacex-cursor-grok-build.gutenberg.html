@@ -1,0 +1,75 @@
+<!-- wp:paragraph -->
+<p>SpaceX’s software business consolidated two AI coding products under Grok Build on November 30, 2026. The former Cursor desktop application adopts the Grok Build name, while the existing terminal interface integrates Cursor’s agent orchestration technology. The <a href="https://grok.com/news/cursor-is-now-grok-build">company’s announcement</a> follows the completion of its Cursor acquisition in August. Earlier coverage of <a href="https://bitcoinversus.tech/2026/10/27/spacexsi-grok-for-startups-shared-credits-grok-build-bot-api-2026/">Grok for Startups</a> examined how the company already combined access to multiple AI products. The rebranding brings the developer-facing tools closer together at the implementation level.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>The Grok Build account announced the change and demonstrated the revised interface in the following original publication:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:embed {"url":"https://x.com/build/status/2127470300136964424","type":"rich","providerNameSlug":"twitter","responsive":true} -->
+<figure class="wp-block-embed is-type-rich is-provider-twitter wp-block-embed-twitter"><div class="wp-block-embed__wrapper">
+https://x.com/build/status/2127470300136964424
+</div><figcaption class="wp-element-caption">Grok Build’s November 30 announcement and demonstration. Performance figures are company claims. <a href="https://x.com/build/status/2127470300136964424">View original post.</a></figcaption></figure>
+<!-- /wp:embed -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Why the agent interface matters</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>The desktop editor remains available, and existing agent sessions and third-party models continue to operate according to SpaceXSI. The most consequential engineering change concerns the Agents Window, which manages ongoing coding tasks. The company moved expensive operations into worker threads, reducing the work performed by the interface’s rendering thread. A responsive interface is important when developers switch between long conversations, inspect proposed changes and manage multiple concurrent jobs.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>SpaceXSI describes the rewritten window as three times more responsive than its predecessor. The announcement does not disclose a reproducible benchmark methodology, hardware configuration or independent performance measurements. Responsiveness also differs from code-generation speed: reducing interface delay does not establish that the underlying AI model produces better code or consumes fewer tokens. The interface entered open beta on November 30.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">A shared execution layer for desktop and terminal</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>The terminal user interface retains its previous appearance while incorporating Cursor’s agent harness. A harness coordinates model calls, tools, workspace access and task execution. The distinction between model and harness matters because the same model can behave differently under different tool permissions, prompts, context-management strategies and verification procedures. Our coverage of <a href="https://bitcoinversus.tech/2026/11/20/unity-cli-1-0-ai-coding-agents-game-development-unite-tokyo-2026/">Unity’s command-line interface for coding agents</a> illustrates how development tools can expose domain-specific operations to an agent.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>The company confirmed the branding and terminal architecture in a separate announcement:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:embed {"url":"https://x.com/build/status/2127470306210312323","type":"rich","providerNameSlug":"twitter","responsive":true} -->
+<figure class="wp-block-embed is-type-rich is-provider-twitter wp-block-embed-twitter"><div class="wp-block-embed__wrapper">
+https://x.com/build/status/2127470306210312323
+</div><figcaption class="wp-element-caption">Grok Build’s clarification of desktop and terminal product integration. <a href="https://x.com/build/status/2127470306210312323">View original post.</a></figcaption></figure>
+<!-- /wp:embed -->
+
+<!-- wp:paragraph -->
+<p>Third-party models remain supported. The terminal also adds inter-agent messaging and workflows designed to distribute work across multiple agents. Shared project spaces allow colleagues to coordinate tasks and context. These mechanisms can reduce duplicate effort, but competing changes to the same repository still require integration review, permission boundaries and regression tests. Our earlier report on <a href="https://bitcoinversus.tech/2026/10/03/xai-team-bots-shared-ai-coworker-whole-teams/">shared AI coworkers</a> examined a related collaboration model.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">The enterprise business implications</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Consolidating the desktop and terminal products potentially reduces duplicated engineering investment while creating a common distribution channel for models, execution tools and enterprise services. The strategy also places the developer workflow closer to the company’s wider subscription portfolio, previously discussed in our coverage of <a href="https://bitcoinversus.tech/2026/10/13/x-bundles-grok-cursor-and-premium/">the X subscription bundle</a>. The announcement provides no independent evidence of lower enterprise operating costs, improved retention or higher software quality.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Teams using integrations that mention @Cursor should prepare to change those references to @Build beginning December 7. SpaceXSI says existing command-line and API automations invoking agent continue to work. Before changing production workflows, administrators should verify access controls, audit logging, data handling, billing and compatibility with approved models. The business significance lies in the convergence of the development environment and orchestration layer, rather than the name alone.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Sources: <a href="https://forum.cursor.com/t/cursor-is-now-grok-build/179623">Cursor community announcement</a>; <a href="https://9to5mac.com/2026/11/30/spacex-gives-cursor-a-new-name-and-faster-interface/">9to5Mac</a>; <a href="https://www.testingcatalog.com/cursor-becomes-grok-build-with-a-rewritten-agents-window/">TestingCatalog</a>.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p><em>We volunteer daily to ensure the credibility of the information on the platform is Verifiably True. If you would like to support to help further secure the integrity of our research initiative, please scan the QR code below.</em></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":24043,"sizeSlug":"medium","linkDestination":"none"} -->
+<figure class="wp-block-image size-medium"><img src="https://bitcoinversus.wordpress.com/wp-content/uploads/2026/10/bitcoinversus-donation-qr-5000-sats-original.png" alt="Optional 5,000-satoshi contribution QR" class="wp-image-24043" /></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p><em>BitcoinVersus.tech is not a financial advisor. The media platform reports on financial subjects purely for informational purposes.</em></p>
+<!-- /wp:paragraph -->
