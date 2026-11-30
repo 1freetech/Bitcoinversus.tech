@@ -1,0 +1,85 @@
+<!-- Published WordPress post 38028; https://bitcoinversus.tech/2026/11/30/ge-proton11-15-linux-gaming-controller-wayland-video-compatibility-november-2026/; featured media 38022; independent beat: Gaming and Entertainment Technology; public rendering and playback not independently verified. -->
+<h1>GE-Proton11-15 Extends Linux Gaming Compatibility With Controller, Wayland and Video Fixes</h1>
+<!-- wp:paragraph -->
+<p>GE-Proton11-15, released November 29, 2026, brings a new set of Windows-game compatibility fixes to Linux. The independent community build integrates DXVK 3.2 alongside updates to Wine and other translation components, but its significance extends beyond graphics. Following our <a href="https://bitcoinversus.tech/2026/11/28/dxvk-3-2-vulkan-present-timing-linux-gaming-november-2026/">coverage of DXVK’s presentation-timing improvements</a>, the new GE-Proton release illustrates how upstream engineering reaches a complete gaming environment.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>The <a href="https://github.com/GloriousEggroll/proton-ge-custom/releases/tag/GE-Proton11-15">maintainer’s release notes</a> document the changes and distinguish several verified game fixes from patches that still require testing. A November 29 community discussion reproduces and links to the announcement:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:embed {"url":"https://www.reddit.com/r/linux_gaming/comments/1y86scb/geproton1115_released/","type":"rich","providerNameSlug":"reddit","responsive":true} -->
+<figure class="wp-block-embed is-type-rich is-provider-reddit wp-block-embed-reddit"><div class="wp-block-embed__wrapper">
+https://www.reddit.com/r/linux_gaming/comments/1y86scb/geproton1115_released/
+</div></figure>
+<!-- /wp:embed -->
+
+<!-- wp:paragraph -->
+<p><a href="https://www.reddit.com/r/linux_gaming/comments/1y86scb/geproton1115_released/">Read the original Reddit discussion</a>; the GitHub release is the authoritative developer announcement.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Compatibility extends beyond graphics</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>A Windows game running under Proton relies on multiple layers. Wine supplies implementations of Windows interfaces, while DXVK translates supported Direct3D graphics operations into Vulkan. The vkd3d-proton component provides Direct3D 12 translation. Updating those components together can address interactions that would survive an isolated graphics-driver upgrade.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>The release incorporates a shader-translation correction intended to resolve a hang in Black Desert during server entry or character changes. The maintainer reports verifying the fix in the game. Shader compilation converts graphical programs into a representation suitable for execution on the target GPU; an operation that never completes can stall a game even when sufficient graphics hardware is available. Our earlier <a href="https://bitcoinversus.tech/2026/11/21/steamos-3-10-1-preview-hdmi-21-vrr-nvidia-linux-7-3-forza-2026/">SteamOS presentation-timing report</a> examined a separate constraint: delivering completed frames to the display at consistent intervals.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Controllers and desktop compositors</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Bluetooth controller behavior receives several targeted corrections. In the 2018 God of War release, the build addresses held-button interruptions involving Sony DualShock 4 and DualSense controllers. In God of War Ragnarök, it restores dual analog-stick operation with DualSense, according to the release notes. Input compatibility depends on the complete path from physical device reports through operating-system interfaces to the game’s expectations. A recognized controller can still fail to deliver sustained or correctly mapped input.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>The build also addresses window-management problems under Wine-Wayland, including blank launcher rendering for Guild Wars 2 and initialization failures for Star Wars Galactic Battlegrounds. A Vulkan swapchain shutdown correction was tested using a dedicated program, but the maintainer explicitly had not confirmed it in Skyrim Special Edition. That distinction matters when assessing release readiness.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Valve's earlier developer presentation explains the official Proton architecture and compatibility considerations, rather than the new independent GE build:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:embed {"url":"https://www.youtube.com/watch?v=AF_AY\u002d\u002dEEJc","type":"video","providerNameSlug":"youtube","responsive":true} -->
+<figure class="wp-block-embed is-type-video is-provider-youtube wp-block-embed-youtube"><div class="wp-block-embed__wrapper">
+https://www.youtube.com/watch?v=AF_AY--EEJc
+</div></figure>
+<!-- /wp:embed -->
+
+<!-- wp:paragraph -->
+<p><a href="https://www.youtube.com/watch?v=AF_AY--EEJc">Watch Steamworks Development’s Proton Support presentation.</a> Our <a href="https://bitcoinversus.tech/2026/09/26/valve-steamos-arm64-steam-frame/">SteamOS ARM64 analysis</a> describes how compatibility software and processor-instruction translation solve different problems.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Preserving older games</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>The update adds native compatibility-layer decoding for older Indeo video formats and addresses playback problems in titles including Age of Wonders and Star Wars Galactic Battlegrounds. Legacy games often depend on media interfaces and codecs distinct from their graphics engines. A game may render correctly yet fail during an introductory sequence because a required decoder or playback interface is absent.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>GE-Proton is an independent alternative to Valve's official builds, not a mandatory SteamOS update. Existing working configurations need not be changed. Players should evaluate a new version per title, preserve a known-good configuration and check relevant anti-cheat compatibility before switching. No controlled comparative frame-rate benchmark accompanied the release, so the fixes do not establish a universal performance increase.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Our <a href="https://bitcoinversus.tech/2026/11/19/steam-linux-3-95-percent-october-2026-hardware-survey-waffle-chart-30/">coverage of Linux adoption on Steam</a> provides broader market context. Long-term competitiveness depends not only on rendering throughput but on reliable input, media playback, windowing and legacy compatibility. GE-Proton11-15 demonstrates progress across those distinct engineering boundaries.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Cover: AI-generated conceptual editorial illustration.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>We volunteer daily to ensure the credibility of the information on the platform is Verifiably True. If you would like to support to help further secure the integrity of our research initiative, please scan the QR code below.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":24043,"sizeSlug":"medium","linkDestination":"none"} -->
+<figure class="wp-block-image size-medium"><img src="https://bitcoinversus.wordpress.com/wp-content/uploads/2026/10/bitcoinversus-donation-qr-5000-sats-original.png" alt="Bitcoin donation QR code for 5,000 sats." class="wp-image-24043" /></figure>
+<!-- /wp:image -->
