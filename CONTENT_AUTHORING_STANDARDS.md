@@ -142,3 +142,11 @@ User-authorized standing preference: apply the BitcoinVersus.Tech black-backgrou
 - Choose the best applicable chart from all 80 catalog/reference formats independently of the theme. Do not force line charts, red/green semantics, PEI labels, data or numerical assumptions onto unrelated subjects. Use zero-based ordinary bars and appropriate linear/log scales; never change data for visual effect.
 - Use wide landscape proportions when appropriate, responsive legibility and inspect the exported chart and actual published view; distinguish static images from interactive charts. Do not claim visibility or playback from saved markup.
 - Applies prospectively; do not bulk restyle existing articles or historical figures without instruction.
+
+## Permanent image caption standard — November 30, 2026
+
+For every future BitcoinVersus.Tech image caption (including photographs, screenshots, illustrations, diagrams, and SmartCharts), use one to four grammatically complete, concise, professional sentences; prefer one sentence when sufficient. Describe the relevant subject, finding, or relationship directly in natural editorial prose. Do not use sentence fragments, label-only captions, colon-led lists of values, or unnecessary workflow language. Distinguish proposed, estimated, modeled, and observed information accurately. Preserve necessary source attribution, dates, credits, and license details without sacrificing readability.
+
+Approved style example: Under the proposed ownership structure, Accenture would hold a 70% stake in IAV, while Volkswagen would retain the remaining 30%.
+
+Check all reader-facing image captions before publication. Applies prospectively across every content category and supersedes conflicting caption-format guidance. Existing articles are not automatically rewritten.
