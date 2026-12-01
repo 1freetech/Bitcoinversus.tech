@@ -1,0 +1,31 @@
+<!-- wp:paragraph --><p>A NerdQAxe++ owner reported on November 30 that a previously operational Bitcoin mining device no longer starts from its external power adapter. The owner described a momentary fan movement, a blank display under normal power, and a PSU fault message when the controller received power through USB-C. The <a href="https://www.reddit.com/r/NerdMiner/comments/1y9ea2w/miner_stoped_mining/">original community report</a> supplies observations, not a confirmed diagnosis. The case highlights the distinction between power conversion and fault telemetry in small application-specific integrated circuit (ASIC) mining systems. Our earlier <a href="https://bitcoinversus.tech/2026/11/29/nerdqaxe-113-rc1-bitcoin-mining-dual-fan-ethernet-november-2026/">NerdQAxe firmware coverage</a> describes related monitoring improvements.</p><!-- /wp:paragraph -->
+
+<!-- wp:paragraph --><p>The following November 30 community post documents the symptoms reported by the owner:</p><!-- /wp:paragraph -->
+
+<!-- wp:embed {"url":"https://www.reddit.com/r/NerdMiner/comments/1y9ea2w/miner_stoped_mining/","type":"rich","providerNameSlug":"reddit","responsive":true} --><figure class="wp-block-embed is-type-rich is-provider-reddit wp-block-embed-reddit"><div class="wp-block-embed__wrapper">
+https://www.reddit.com/r/NerdMiner/comments/1y9ea2w/miner_stoped_mining/
+</div></figure><!-- /wp:embed -->
+
+<!-- wp:heading --><h2 class="wp-block-heading">Power delivery is a separate subsystem</h2><!-- /wp:heading -->
+
+<!-- wp:paragraph --><p>An external adapter converts mains electricity into the low-voltage direct current required by the board. Onboard regulators then supply the much lower voltages required by ASIC cores, the controller and peripheral circuits. A controller that boots through a USB connection does not establish that the main input or high-current regulator can sustain hashing. Likewise, an adapter indicator light is not a measurement of voltage under load. The <a href="https://d-central.tech/manuals/nerdqaxe-plus-plus-setup-guide/">D-Central setup guide</a> specifies a 12 V supply rated for at least 10 A for its configuration. That rating represents up to 120 W of nominal supply capacity, not the observed power draw of every NerdQAxe++ variant.</p><!-- /wp:paragraph -->
+
+<!-- wp:paragraph --><p>The following earlier hardware review examines a NerdQAxe++ Revision 7, including its cooling and power-supply configuration. It does not examine the device in the November report:</p><!-- /wp:paragraph -->
+
+<!-- wp:embed {"url":"https://www.youtube.com/watch?v=v5uU9sZR7Gs","type":"video","providerNameSlug":"youtube","responsive":true} --><figure class="wp-block-embed is-type-video is-provider-youtube wp-block-embed-youtube"><div class="wp-block-embed__wrapper">
+https://www.youtube.com/watch?v=v5uU9sZR7Gs
+</div></figure><!-- /wp:embed -->
+
+<!-- wp:heading --><h2 class="wp-block-heading">Fault flags are evidence, not root causes</h2><!-- /wp:heading -->
+
+<!-- wp:paragraph --><p>Voltage regulators and sensors communicate status to the controller, which uses measurements and fault flags to determine whether hashing can continue. A <a href="https://github.com/shufps/ESP-Miner-NerdQAxePlus/issues/683">separate August developer issue</a> describes recurring sensor-bus communication failures associated with PSU fault indications. In that earlier discussion, the project maintainer subsequently suspected a board-level hardware problem and recommended replacement. The report illustrates diagnostic ambiguity, not evidence that the November device suffers from the same condition. Input power problems, connector damage, board faults and invalid telemetry can produce overlapping symptoms. Our <a href="https://bitcoinversus.tech/2026/11/28/warpaxe-0150-bitcoin-miner-voltage-regulator-fan-protection-november-2026/">WarpAxe protection coverage</a> explains why firmware monitors thermal and electrical behavior independently.</p><!-- /wp:paragraph -->
+
+<!-- wp:heading --><h2 class="wp-block-heading">Safe evidence collection</h2><!-- /wp:heading -->
+
+<!-- wp:paragraph --><p>A failed startup warrants stopping repeated power-on attempts, disconnecting the device and consulting its seller or manufacturer. Record the exact board revision, firmware version, adapter label and full fault message. Inspect accessible external connectors for visible damage with power disconnected. Do not open a mains power supply, bypass fuses or protection systems, or connect a substitute adapter without confirming the manufacturer's compatibility requirements. Qualified service personnel can determine whether the external adapter maintains its specified output under load and whether onboard power rails are functioning correctly. The <a href="https://powermining.io/blogs/news/set-up-your-nerdqaxe">Power Mining setup documentation</a> illustrates why vendor-specific supply requirements matter.</p><!-- /wp:paragraph -->
+
+<!-- wp:paragraph --><p>The recent <a href="https://bitcoinversus.tech/2026/11/29/nerdos-rust-beta-2-pause-resume-bitcoin-mining-november-2026/">NerdOS Rust prerelease</a> also distinguishes intentional software-level interruption from hardware protection events. Firmware updates alone cannot establish electrical integrity, and an unresolved power fault is not a reason to disable protective logic.</p><!-- /wp:paragraph -->
+
+<!-- wp:heading --><h2 class="wp-block-heading">Availability is part of mining performance</h2><!-- /wp:heading -->
+
+<!-- wp:paragraph --><p>A miner's advertised hashrate describes an operating condition, whereas effective output over a month depends on uptime. As our <a href="https://bitcoinversus.tech/2026/11/30/power-efficiency-theory-the-quantification-of-power-projection/">power projection analysis</a> explains, throughput and electrical input are distinct measurements. A machine unable to start contributes no hashes during its outage. The November report establishes symptoms of a single unit; it does not establish a model-wide defect, failure rate or confirmed repair. A documented diagnosis or warranty assessment would be the next meaningful evidence.</p><!-- /wp:paragraph -->
