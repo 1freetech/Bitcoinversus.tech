@@ -32,32 +32,37 @@
   ],
   "reconciliation_note": "New standalone primary-news ledger created because no existing canonical primary-news cursor file was located. Previous cursor inferred from WordPress #38250 (semiconductors); historical independent-series assignment not confirmed. Other series untouched.",
   "last_confirmed_publication": {
-    "category_number": 3,
-    "category": "Cryptocurrency",
-    "wordpress_id": 38610,
-    "title": "Zilliqa Begins Ethereum Token Migration Ahead of December 18 Final Layer 1 Fork",
-    "url": "https://bitcoinversus.tech/2026/12/01/zilliqa-ethereum-erc20-token-migration-final-layer1-fork-december-2026/",
-    "published_site_time": "2026-12-01T15:34:27-05:00",
-    "archive": "archive/2026/12/38610-zilliqa-ethereum-erc20-token-migration-final-layer1-fork-december-2026.md",
-    "archive_commit": "b9c29e2fb6a7433b7661c0fef6765bee845617ae",
+    "category_number": 4,
+    "category": "ASICs & Mining Hardware",
+    "wordpress_id": 38626,
+    "title": "Bitaxe Developers Identify 6,904 Active Hashing Units per BM1373 ASIC",
+    "url": "https://bitcoinversus.tech/2026/12/01/bitaxe-bm1373-6904-active-small-cores-naja-duo-telemetry-december-2026/",
+    "published_site_time": "2026-12-01T15:38:32-05:00",
+    "archive": "archive/2026/12/38626-bitaxe-bm1373-6904-active-small-cores-naja-duo-telemetry-december-2026.md",
+    "archive_commit": "95e8ee11132b15cb258a2434e3d61316523a1926",
     "status": "published with outstanding verification",
     "verification": {
       "wordpress_view": "publish",
       "signed_out_http": 200,
       "canonical_match": true,
-      "featured_media": 38605,
+      "featured_media": 38622,
       "attachment_dimensions": [
         1200,
         630
       ],
       "smartchart_catalog_review": 100,
-      "chart_decision": "Qualitative technical migration story; milestone dates described in prose, no numeric table or matched quantitative series.",
-      "original_x_post": "https://x.com/zilliqa/status/2127654863949455737",
-      "x_permalink_provenance": "Original-source link target in BlockBeats December 1 report; corroborated by crypto.news quoted announcement; direct X request returned 403.",
-      "tweet_markup_present": true,
-      "reddit_post": "https://www.reddit.com/r/zilliqa/comments/1xogdul/zilliqa_is_becoming_an_ethereum_layer_2/",
-      "reddit_source_directly_opened": true,
+      "chart_decision": "Core count comparison given in prose; no numerical table. No article-specific chart added.",
+      "primary_sources": [
+        "https://github.com/bitaxeorg/ESP-Miner/issues/2102",
+        "https://github.com/bitaxeorg/ESP-Miner/issues/2106",
+        "https://github.com/bitaxeorg/naja-duo"
+      ],
+      "primary_issue_closed": "2026-12-01",
+      "historical_reddit": "https://www.reddit.com/r/SoloSatoshi/comments/1w83f0m/bitaxe_naja_duo_full_detailed_video_review_is/",
+      "reddit_directly_opened": true,
       "reddit_blockquote_present": true,
+      "contextual_youtube": "gknNIwWRnR8",
+      "video_iframe_present": true,
       "internal_links_in_rendered_body": 4,
       "internal_link_http_status": [
         200,
@@ -66,22 +71,17 @@
         200
       ],
       "aws_exclusion": "No AWS references in rendered article body.",
-      "primary_sources": [
-        "https://www.zilliqa.com/changelog.html",
-        "https://www.zilliqa.com/migration.html",
-        "https://www.zilliqa.com/why.html"
-      ],
-      "duplicate_check": "Targeted WordPress and GitHub searches returned no matching story."
+      "duplicate_check": "Targeted WordPress and GitHub searches found no matching story."
     },
     "verification_limits": [
       "Approved original watermark not applied or verified.",
-      "Direct X access denied; exact permalink and announcement corroborated via reporting.",
-      "Actual public cover pixels, interactive social embed rendering and desktop/mobile appearance not independently inspected."
+      "Original developer issue linked; historical Reddit and video provide hardware context, not the December announcement. No exact current social announcement embedded.",
+      "Direct YouTube retrieval failed; actual playback, interactive Reddit rendering, public cover pixels and desktop/mobile appearance not independently tested."
     ]
   },
   "next_category": {
-    "number": 4,
-    "name": "ASICs & Mining Hardware",
+    "number": 5,
+    "name": "Semiconductors & Processors",
     "eligibility": "Next in sequence; resolve outstanding QA or obtain editor acceptance before advancing."
   },
   "history": [
@@ -850,6 +850,54 @@
         "Approved original watermark not applied or verified.",
         "Direct X access denied; exact permalink and announcement corroborated via reporting.",
         "Actual public cover pixels, interactive social embed rendering and desktop/mobile appearance not independently inspected."
+      ]
+    },
+    {
+      "category_number": 4,
+      "category": "ASICs & Mining Hardware",
+      "wordpress_id": 38626,
+      "title": "Bitaxe Developers Identify 6,904 Active Hashing Units per BM1373 ASIC",
+      "url": "https://bitcoinversus.tech/2026/12/01/bitaxe-bm1373-6904-active-small-cores-naja-duo-telemetry-december-2026/",
+      "published_site_time": "2026-12-01T15:38:32-05:00",
+      "archive": "archive/2026/12/38626-bitaxe-bm1373-6904-active-small-cores-naja-duo-telemetry-december-2026.md",
+      "archive_commit": "95e8ee11132b15cb258a2434e3d61316523a1926",
+      "status": "published with outstanding verification",
+      "verification": {
+        "wordpress_view": "publish",
+        "signed_out_http": 200,
+        "canonical_match": true,
+        "featured_media": 38622,
+        "attachment_dimensions": [
+          1200,
+          630
+        ],
+        "smartchart_catalog_review": 100,
+        "chart_decision": "Core count comparison given in prose; no numerical table. No article-specific chart added.",
+        "primary_sources": [
+          "https://github.com/bitaxeorg/ESP-Miner/issues/2102",
+          "https://github.com/bitaxeorg/ESP-Miner/issues/2106",
+          "https://github.com/bitaxeorg/naja-duo"
+        ],
+        "primary_issue_closed": "2026-12-01",
+        "historical_reddit": "https://www.reddit.com/r/SoloSatoshi/comments/1w83f0m/bitaxe_naja_duo_full_detailed_video_review_is/",
+        "reddit_directly_opened": true,
+        "reddit_blockquote_present": true,
+        "contextual_youtube": "gknNIwWRnR8",
+        "video_iframe_present": true,
+        "internal_links_in_rendered_body": 4,
+        "internal_link_http_status": [
+          200,
+          200,
+          200,
+          200
+        ],
+        "aws_exclusion": "No AWS references in rendered article body.",
+        "duplicate_check": "Targeted WordPress and GitHub searches found no matching story."
+      },
+      "verification_limits": [
+        "Approved original watermark not applied or verified.",
+        "Original developer issue linked; historical Reddit and video provide hardware context, not the December announcement. No exact current social announcement embedded.",
+        "Direct YouTube retrieval failed; actual playback, interactive Reddit rendering, public cover pixels and desktop/mobile appearance not independently tested."
       ]
     }
   ],
