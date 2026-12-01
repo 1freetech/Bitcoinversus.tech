@@ -32,47 +32,51 @@
   ],
   "reconciliation_note": "New standalone primary-news ledger created because no existing canonical primary-news cursor file was located. Previous cursor inferred from WordPress #38250 (semiconductors); historical independent-series assignment not confirmed. Other series untouched.",
   "last_confirmed_publication": {
-    "category_number": 13,
-    "category": "Robotics & Automation",
-    "wordpress_id": 35472,
-    "title": "Seeed Opens the Hardware Behind a Two-Armed Robot for Physical AI",
-    "url": "https://bitcoinversus.tech/2026/11/30/seeed-rebot-t701-open-source-dual-arm-physical-ai-robot-2026/",
-    "published_site_time": "2026-11-30T23:16:22-05:00",
-    "archive": "archive/2026/11/35472-seeed-rebot-t701-open-source-dual-arm-physical-ai-robot-2026.md",
-    "archive_commit": "d4b63c17705dba44298460b00c89b89248e9d907",
+    "category_number": 14,
+    "category": "Energy & Power",
+    "wordpress_id": 35153,
+    "title": "Oregon’s 500 kV Transmission Project Reaches 700 Installed Towers",
+    "url": "https://bitcoinversus.tech/2026/11/30/oregon-boardman-hemingway-500kv-transmission-700-towers-november-2026/",
+    "published_site_time": "2026-11-30T23:19:04-05:00",
+    "archive": "archive/2026/11/35153-oregon-boardman-hemingway-500kv-transmission-700-towers-november-2026.md",
+    "archive_commit": "942b621db0831a9db26ba4691df320f0357568e6",
     "status": "published with outstanding verification",
     "verification": {
       "wordpress_view": "publish",
       "signed_out_http": 200,
       "canonical_match": true,
-      "featured_media": 38395,
+      "featured_media": 38410,
       "attachment_dimensions": [
         1200,
         630
       ],
       "smartchart_catalog_review": 100,
-      "chart_decision": "Qualitative engineering story; no comparable measured dataset or numerical table.",
-      "original_x_post": "2122996407590437102",
-      "rendered_tweet_markup": true,
-      "official_youtube": "x3CkpDcxyFI",
-      "youtube_iframe_present": true,
-      "official_image": 35469,
+      "pdf_media": 38407,
+      "pdf_object_present": true,
+      "official_youtube": [
+        "282gaVNaMSk",
+        "eSHBKMmPAnM"
+      ],
+      "video_markup_present": true,
       "internal_links_in_rendered_body": 4,
       "aws_exclusion": "No AWS references in rendered article body.",
       "primary_sources": [
-        "https://github.com/Seeed-Projects/reBot-Arm-T701",
-        "https://wiki.seeedstudio.com/rebot_t701_ht_getting_started/"
+        "https://www.oregon.gov/energy/facilities/Council%20Meetings/2026-11-19-20-EFSC-Item-E-Staff-Report-B2H-Construction-Update.pdf",
+        "https://www.sec.gov/Archives/edgar/data/1057877/000105787726000137/ida-20260930.htm"
       ],
-      "duplicate_check": "WordPress returned only existing draft 35472; GitHub slug search empty."
+      "source_pdf_first_page_visual_inspection": true,
+      "duplicate_check": "WordPress returned existing draft 35153 only; GitHub slug search empty; Ormat candidate excluded as already published."
     },
     "verification_limits": [
-      "Original watermark not applied or verified.",
-      "Actual cover pixels, interactive media playback and desktop/mobile visual appearance not independently inspected."
+      "Approved watermark not applied or verified.",
+      "Exact recent social discovery post not found; official historical project videos included instead.",
+      "Interactive PDF scrolling, video playback and desktop/mobile appearance not independently inspected.",
+      "A construction-progress SmartChart would be appropriate but not added to the article; no numerical table used."
     ]
   },
   "next_category": {
-    "number": 14,
-    "name": "Energy & Power",
+    "number": 15,
+    "name": "Renewable Energy",
     "eligibility": "Next in sequence; resolve outstanding QA or obtain editor acceptance before advancing."
   },
   "history": [
@@ -391,6 +395,49 @@
       "verification_limits": [
         "Original watermark not applied or verified.",
         "Actual cover pixels, interactive media playback and desktop/mobile visual appearance not independently inspected."
+      ]
+    },
+    {
+      "category_number": 14,
+      "category": "Energy & Power",
+      "wordpress_id": 35153,
+      "title": "Oregon’s 500 kV Transmission Project Reaches 700 Installed Towers",
+      "url": "https://bitcoinversus.tech/2026/11/30/oregon-boardman-hemingway-500kv-transmission-700-towers-november-2026/",
+      "published_site_time": "2026-11-30T23:19:04-05:00",
+      "archive": "archive/2026/11/35153-oregon-boardman-hemingway-500kv-transmission-700-towers-november-2026.md",
+      "archive_commit": "942b621db0831a9db26ba4691df320f0357568e6",
+      "status": "published with outstanding verification",
+      "verification": {
+        "wordpress_view": "publish",
+        "signed_out_http": 200,
+        "canonical_match": true,
+        "featured_media": 38410,
+        "attachment_dimensions": [
+          1200,
+          630
+        ],
+        "smartchart_catalog_review": 100,
+        "pdf_media": 38407,
+        "pdf_object_present": true,
+        "official_youtube": [
+          "282gaVNaMSk",
+          "eSHBKMmPAnM"
+        ],
+        "video_markup_present": true,
+        "internal_links_in_rendered_body": 4,
+        "aws_exclusion": "No AWS references in rendered article body.",
+        "primary_sources": [
+          "https://www.oregon.gov/energy/facilities/Council%20Meetings/2026-11-19-20-EFSC-Item-E-Staff-Report-B2H-Construction-Update.pdf",
+          "https://www.sec.gov/Archives/edgar/data/1057877/000105787726000137/ida-20260930.htm"
+        ],
+        "source_pdf_first_page_visual_inspection": true,
+        "duplicate_check": "WordPress returned existing draft 35153 only; GitHub slug search empty; Ormat candidate excluded as already published."
+      },
+      "verification_limits": [
+        "Approved watermark not applied or verified.",
+        "Exact recent social discovery post not found; official historical project videos included instead.",
+        "Interactive PDF scrolling, video playback and desktop/mobile appearance not independently inspected.",
+        "A construction-progress SmartChart would be appropriate but not added to the article; no numerical table used."
       ]
     }
   ],
