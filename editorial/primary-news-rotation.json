@@ -32,43 +32,46 @@
   ],
   "reconciliation_note": "New standalone primary-news ledger created because no existing canonical primary-news cursor file was located. Previous cursor inferred from WordPress #38250 (semiconductors); historical independent-series assignment not confirmed. Other series untouched.",
   "last_confirmed_publication": {
-    "category_number": 10,
-    "category": "Linux, Windows & Software",
-    "wordpress_id": 38365,
-    "title": "Linux Mint 27 Adrien Enters Public Beta Ahead of Stable Release",
-    "url": "https://bitcoinversus.tech/2026/11/30/linux-mint-27-adrien-public-beta-wayland-upgrade-testing-november-2026/",
-    "published_site_time": "2026-11-30T22:39:22-05:00",
-    "archive": "archive/2026/11/38365-linux-mint-27-adrien-public-beta-wayland-upgrade-testing-november-2026.md",
-    "archive_commit": "da6301226b2c94b8a5fb237118da036b42d03024",
+    "category_number": 11,
+    "category": "Programming",
+    "wordpress_id": 38381,
+    "title": "Rust Glancer 0.5.0 Targets rust-analyzer Responsiveness With Under 100 MB of Idle RAM",
+    "url": "https://bitcoinversus.tech/2026/11/30/rust-glancer-050-persistent-analysis-idle-memory-rust-language-server-november-2026/",
+    "published_site_time": "2026-11-30T22:57:36-05:00",
+    "archive": "archive/2026/11/38381-rust-glancer-050-persistent-analysis-idle-memory-rust-language-server-november-2026.md",
+    "archive_commit": "7d17b8ea266a9b5b042ccb59a51ec4064d31a3f4",
     "status": "published with outstanding verification",
     "verification": {
       "wordpress_view": "publish",
       "signed_out_http": 200,
       "canonical_match": true,
-      "featured_media": 38367,
+      "featured_media": 38380,
       "attachment_dimensions": [
         1200,
         630
       ],
       "smartchart_catalog_review": 100,
-      "chart_decision": "No numerical comparison or dataset requiring chart.",
-      "reddit_discovery_post": "https://www.reddit.com/r/linux/comments/1y73e2d/linux_mint_27_adrien_beta_release/",
+      "chart_decision": "Qualitative analysis; no matched quantitative dataset reproduced.",
+      "reddit_discovery_post": "https://www.reddit.com/r/rust/comments/1y4brll/rust_glancer_050_matching_rustanalyzer_performance/",
       "rendered_reddit_blockquote": true,
-      "contextual_youtube": "kH4xA1hOtQs",
-      "youtube_markup_present": true,
+      "developer_demo_media": 38378,
+      "developer_demo_source": "https://rust-glancer.github.io/assets/2026-11-24-0_5_0/showcase.mp4",
+      "video_markup_present": true,
       "internal_links_in_rendered_body": 4,
-      "primary_source": "https://blog.linuxmint.com/?p=5120",
-      "duplicate_check": "Earlier Mint 27 feature preview #29714 explicitly linked; distinct public beta milestone and testing focus. Proxmox 9.3 and DXVK 3.2 rejected as covered."
+      "primary_sources": [
+        "https://rust-glancer.github.io/blog/0-5-0/",
+        "https://rust-glancer.github.io/changelog/0-5-0/"
+      ],
+      "duplicate_check": "Targeted WordPress and GitHub searches for Rust Glancer returned no matches before creation."
     },
     "verification_limits": [
       "Original watermark not applied or verified.",
-      "Actual cover pixels, embed interactivity, video playback and desktop/mobile visual appearance not inspected.",
-      "Reddit thread is community discovery, not official social announcement; contextual video predates beta."
+      "Actual cover pixels, Reddit interactive rendering, video playback and desktop/mobile browser appearance not independently inspected."
     ]
   },
   "next_category": {
-    "number": 11,
-    "name": "Programming",
+    "number": 12,
+    "name": "Cybersecurity",
     "eligibility": "Next in sequence; resolve outstanding QA or obtain editor acceptance before advancing."
   },
   "history": [
@@ -271,6 +274,44 @@
         "Original watermark not applied or verified.",
         "Actual cover pixels, embed interactivity, video playback and desktop/mobile visual appearance not inspected.",
         "Reddit thread is community discovery, not official social announcement; contextual video predates beta."
+      ]
+    },
+    {
+      "category_number": 11,
+      "category": "Programming",
+      "wordpress_id": 38381,
+      "title": "Rust Glancer 0.5.0 Targets rust-analyzer Responsiveness With Under 100 MB of Idle RAM",
+      "url": "https://bitcoinversus.tech/2026/11/30/rust-glancer-050-persistent-analysis-idle-memory-rust-language-server-november-2026/",
+      "published_site_time": "2026-11-30T22:57:36-05:00",
+      "archive": "archive/2026/11/38381-rust-glancer-050-persistent-analysis-idle-memory-rust-language-server-november-2026.md",
+      "archive_commit": "7d17b8ea266a9b5b042ccb59a51ec4064d31a3f4",
+      "status": "published with outstanding verification",
+      "verification": {
+        "wordpress_view": "publish",
+        "signed_out_http": 200,
+        "canonical_match": true,
+        "featured_media": 38380,
+        "attachment_dimensions": [
+          1200,
+          630
+        ],
+        "smartchart_catalog_review": 100,
+        "chart_decision": "Qualitative analysis; no matched quantitative dataset reproduced.",
+        "reddit_discovery_post": "https://www.reddit.com/r/rust/comments/1y4brll/rust_glancer_050_matching_rustanalyzer_performance/",
+        "rendered_reddit_blockquote": true,
+        "developer_demo_media": 38378,
+        "developer_demo_source": "https://rust-glancer.github.io/assets/2026-11-24-0_5_0/showcase.mp4",
+        "video_markup_present": true,
+        "internal_links_in_rendered_body": 4,
+        "primary_sources": [
+          "https://rust-glancer.github.io/blog/0-5-0/",
+          "https://rust-glancer.github.io/changelog/0-5-0/"
+        ],
+        "duplicate_check": "Targeted WordPress and GitHub searches for Rust Glancer returned no matches before creation."
+      },
+      "verification_limits": [
+        "Original watermark not applied or verified.",
+        "Actual cover pixels, Reddit interactive rendering, video playback and desktop/mobile browser appearance not independently inspected."
       ]
     }
   ],
