@@ -33,10 +33,10 @@
     "Autonomous Driving"
   ],
   "cursor": {
-    "last_verified_publication": null,
-    "next_slot": 1,
-    "next_category": "Bitcoin",
-    "status": "awaiting first verified publication"
+    "last_verified_publication": 38201,
+    "next_slot": 2,
+    "next_category": "Bitcoin Mining",
+    "status": "next candidate reserved; hold advancement until required functional checks or explicit exception; slot 1 already published, do not duplicate"
   },
   "rules": [
     "Before every PDF story review current WordPress features, LieTracker and all current editorial rules; reconcile the saved PDF cursor with actual verified publications. Never reset other rotations.",
@@ -46,5 +46,18 @@
     "Verify saved block, rendered viewer PDF data URL and direct link; test actual multi-page scroll, desktop and mobile layout and document opening where tools permit. Distinguish markup verification from functional testing; never claim actual scrolling without observing it. Record blockers separately and do not advance the cursor unless publication and required checks are verified or user explicitly authorizes an exception.",
     "After verified publication record WordPress ID, canonical URL, source document URL, date/version, QA evidence and GitHub archive, then advance only PDF cursor. Historical PDF repairs do not retroactively consume slots. Include PDF patrol in existing editorial QA; report actual coverage and unresolved issues."
   ],
-  "history": []
+  "history": [
+    {
+      "slot": 1,
+      "category": "Bitcoin",
+      "date": "2026-11-30",
+      "post_id": 38201,
+      "url": "https://bitcoinversus.tech/2026/11/30/praxis-witness-encryption-bitcoin-bridges-research-paper-november-2026/",
+      "source": "https://eprint.iacr.org/2026/2971",
+      "pdf_media": 38196,
+      "archive": "archive/2026/11/38201-praxis-witness-encryption-bitcoin-bridges.gutenberg.html",
+      "status": "published; WordPress rendered PDF viewer and direct link verified; archive readback verified; functional scrolling and playback, desktop/mobile, exact approved cover watermark unverified",
+      "cover_media": 38199
+    }
+  ]
 }
