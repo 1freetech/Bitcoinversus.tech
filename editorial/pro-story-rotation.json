@@ -3,15 +3,15 @@
   "updated": "2026-11-30",
   "scope": "Independent professional beat rotation; not the 28-category primary-news cursor.",
   "last_confirmed_publication": {
-    "beat": 4,
-    "category": "Data Centers, Networking & Fiber Optics",
-    "wordpress_id": 38356,
-    "title": "Bentaus Deploys 2,560-GPU Ethernet Fabric, Reports 30% GPU Power Cut With 97% Throughput",
-    "url": "https://bitcoinversus.tech/2026/11/30/bentaus-drivenets-2560-gpu-ethernet-fabric-power-throughput-november-2026/",
-    "published_site_time": "2026-11-30T22:05:53",
-    "archive": "archive/2026/11/38356-bentaus-drivenets-2560-gpu-ethernet-fabric.md",
-    "archive_commit": "3e6bb8a7cdf65bb051ab37bd445c152122719f2f",
-    "featured_media": 38358,
+    "beat": 1,
+    "category": "Bitcoin, Bitcoin Mining & Cryptocurrency",
+    "wordpress_id": 38372,
+    "title": "Ride The Lightning 0.15.18 Beta Reworks Bitcoin Node Session Security and Live Updates",
+    "url": "https://bitcoinversus.tech/2026/11/30/ride-the-lightning-01518-beta-bitcoin-node-session-security-november-2026/",
+    "published_site_time": "2026-11-30T22:56:24",
+    "archive": "archive/2026/11/38372-ride-the-lightning-01518-beta.md",
+    "archive_commit": "5dff80a8f012e69ef54d62e7bae6b630d1912cc8",
+    "featured_media": 38374,
     "attachment_dimensions": [
       1200,
       630
@@ -19,21 +19,19 @@
     "verification": {
       "wordpress_status": "publish",
       "archive_readback": true,
-      "original_x_id": "2120888374001094751",
-      "rendered_original_x_blockquote": true,
-      "youtube_id": "5LC-bnxHhvc",
       "rendered_youtube_iframe": true,
+      "youtube_id": "LnZS8k_weYY",
       "internal_links": 4,
       "smartchart_catalog_reviewed": 100
     },
     "qa_status": "open",
     "unverified": [
       "Approved original watermark",
-      "Public image pixels and page rendering",
+      "Exact individual originating social post URL and embed",
       "Actual multimedia playback",
-      "Desktop/mobile layout"
+      "Public image pixels and desktop/mobile layout"
     ],
-    "notes": "Publication executed on editor request; QA completion not certified. Official architecture image import failed HTTP 403. Prior beat 3 recheck confirmed rendered markup but public image/page retrieval failed."
+    "notes": "Original announcement corroborated by indexed repost; direct retrieval failed. Editor instructed immediate publication; QA not certified."
   },
   "history": [
     {
@@ -78,12 +76,45 @@
         "Desktop/mobile responsive inspection"
       ],
       "retrieval_results": "Public page and cover inaccessible via web; image download failed; X returned 403 and YouTube throttled."
+    },
+    {
+      "beat": 4,
+      "category": "Data Centers, Networking & Fiber Optics",
+      "wordpress_id": 38356,
+      "title": "Bentaus Deploys 2,560-GPU Ethernet Fabric, Reports 30% GPU Power Cut With 97% Throughput",
+      "url": "https://bitcoinversus.tech/2026/11/30/bentaus-drivenets-2560-gpu-ethernet-fabric-power-throughput-november-2026/",
+      "published_site_time": "2026-11-30T22:05:53",
+      "archive": "archive/2026/11/38356-bentaus-drivenets-2560-gpu-ethernet-fabric.md",
+      "archive_commit": "3e6bb8a7cdf65bb051ab37bd445c152122719f2f",
+      "featured_media": 38358,
+      "attachment_dimensions": [
+        1200,
+        630
+      ],
+      "verification": {
+        "wordpress_status": "publish",
+        "archive_readback": true,
+        "original_x_id": "2120888374001094751",
+        "rendered_original_x_blockquote": true,
+        "youtube_id": "5LC-bnxHhvc",
+        "rendered_youtube_iframe": true,
+        "internal_links": 4,
+        "smartchart_catalog_reviewed": 100
+      },
+      "qa_status": "open",
+      "unverified": [
+        "Approved original watermark",
+        "Public image pixels and page rendering",
+        "Actual multimedia playback",
+        "Desktop/mobile layout"
+      ],
+      "notes": "Publication executed on editor request; QA completion not certified. Official architecture image import failed HTTP 403. Prior beat 3 recheck confirmed rendered markup but public image/page retrieval failed."
     }
   ],
   "next_scheduled_beat": {
-    "number": 1,
-    "category": "Bitcoin, Bitcoin Mining & Cryptocurrency",
-    "eligibility": "Editor-directed restart; outstanding historical QA retained and new-story mandatory QA applies."
+    "number": 2,
+    "category": "ASICs, Semiconductors & Processors",
+    "eligibility": "Outstanding QA remains; mandatory new-story QA applies."
   },
   "reconciliation_note": "Existing primary-news ledger independently also records post 38328 as primary slot 7; classification conflict noted, primary ledger left unchanged. Pro assignment is grounded in explicit editor instructions and draft archive.",
   "rotation_overrides": [
