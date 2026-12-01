@@ -69,9 +69,9 @@
     ]
   },
   "next_category": {
-    "number": 10,
-    "name": "Linux, Windows & Software",
-    "eligibility": "Next in sequence; resolve outstanding QA or obtain editor acceptance before advancing."
+    "number": 16,
+    "name": "Electrical Engineering",
+    "eligibility": "Editor explicitly authorized skip of #10–#15; perform mandatory QA before publication. Prior publication verification limitations retained."
   },
   "history": [
     {
@@ -274,6 +274,47 @@
         "Actual playback and desktop/mobile screenshot pixels unverified",
         "Exact official AMD social post permalink unavailable; dedicated Reddit post embedded"
       ]
+    }
+  ],
+  "authorized_skips": [
+    {
+      "date": "2026-11-30",
+      "editor_instruction": "Skip to number 16",
+      "from_category": 10,
+      "to_category": 16,
+      "skipped": [
+        {
+          "number": 10,
+          "name": "Linux, Windows & Software",
+          "status": "skipped by editor; not counted as primary-series publication"
+        },
+        {
+          "number": 11,
+          "name": "Programming",
+          "status": "skipped by editor; not counted as primary-series publication"
+        },
+        {
+          "number": 12,
+          "name": "Cybersecurity",
+          "status": "skipped by editor; not counted as primary-series publication"
+        },
+        {
+          "number": 13,
+          "name": "Robotics & Automation",
+          "status": "skipped by editor; not counted as primary-series publication"
+        },
+        {
+          "number": 14,
+          "name": "Energy & Power",
+          "status": "skipped by editor; not counted as primary-series publication"
+        },
+        {
+          "number": 15,
+          "name": "Renewable Energy",
+          "status": "skipped by editor; not counted as primary-series publication"
+        }
+      ],
+      "previous_confirmed_wordpress_id": 28335
     }
   ]
 }
