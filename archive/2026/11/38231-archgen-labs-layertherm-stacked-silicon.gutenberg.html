@@ -1,0 +1,19 @@
+<!-- wp:paragraph --><p>Archgen Labs, a Y Combinator Fall 2026 company, reported sub-second thermal predictions for vertically stacked silicon in its <a href="https://archgenlabs.com/blog/posts/layertherm-thermal-simulation-3d-ics.html">November 5 LayerTherm technical report</a>. The software could bring heat constraints into the physical design optimization loop before fabrication.</p><!-- /wp:paragraph -->
+
+<!-- wp:paragraph --><p>Archgen’s November 9 announcement describes the company’s design tools and thermal-model claims:</p><!-- /wp:paragraph -->
+
+<!-- wp:embed {"url":"https://x.com/archgen_/status/2119888946960486455","type":"rich","providerNameSlug":"twitter","responsive":true} --><figure class="wp-block-embed is-type-rich is-provider-twitter wp-block-embed-twitter"><div class="wp-block-embed__wrapper">
+https://x.com/archgen_/status/2119888946960486455
+</div><figcaption class="wp-element-caption"><a href="https://x.com/archgen_/status/2119888946960486455">Archgen Labs’ November 9 announcement on X.</a></figcaption></figure><!-- /wp:embed -->
+
+<!-- wp:paragraph --><p>Across eight open-source chip designs, the company reports prediction times of 0.116–0.308 seconds versus 18.13–121.12 seconds for the FEniCS finite-element reference solver. Both ran on the same machine equipped with an NVIDIA Tesla T4. A separate comparison against published Celsius runtimes reports an average acceleration of roughly 5,000-fold; it is not a controlled same-machine comparison.</p><!-- /wp:paragraph -->
+
+<!-- wp:image {"id":38242,"sizeSlug":"full","linkDestination":"none"} --><figure class="wp-block-image size-full"><img src="https://bitcoinversus.wordpress.com/wp-content/uploads/2026/11/archgen-bpq-fem-reference.webp" alt="Finite-element reference temperature map" class="wp-image-38242" /><figcaption class="wp-element-caption">FEniCS reference temperature distribution for BP Quad workload S12. Source: <a href="https://archgenlabs.com/blog/posts/layertherm-thermal-simulation-3d-ics.html">Archgen Labs, November 5, 2026</a>.</figcaption></figure><!-- /wp:image -->
+
+<!-- wp:image {"id":38241,"sizeSlug":"full","linkDestination":"none"} --><figure class="wp-block-image size-full"><img src="https://bitcoinversus.wordpress.com/wp-content/uploads/2026/11/archgen-layertherm-bpq-prediction.webp" alt="LayerTherm predicted temperature map" class="wp-image-38241" /><figcaption class="wp-element-caption">LayerTherm’s predicted temperature distribution for the same workload. Source: Archgen Labs.</figcaption></figure><!-- /wp:image -->
+
+<!-- wp:paragraph --><p>Vertical stacking can shorten interconnects but allows heat from one die to affect neighboring layers. Our reporting on <a href="https://bitcoinversus.tech/2026/11/29/resonac-rrx-1-5-micrometer-panel-level-packaging-film-november-2026/">fine-pitch packaging</a> and <a href="https://bitcoinversus.tech/2026/11/29/ibm-micron-3d-nand-compute-in-memory-4-8-million-weights-november-2026/">stacked NAND computing</a> illustrates why interconnect geometry and material properties matter.</p><!-- /wp:paragraph -->
+
+<!-- wp:paragraph --><p>LayerTherm receives geometry, cooling conditions and power distributions as inputs. Fast temperature estimates can help rank layouts, but final candidates still require appropriate signoff and physical validation. The benchmarks do not establish measured improvements in manufactured-chip efficiency.</p><!-- /wp:paragraph -->
+
+<!-- wp:paragraph --><p>Related coverage: <a href="https://bitcoinversus.tech/2026/09/23/europe-launches-e40-million-ai-chip-design-challenge/">Europe’s AI chip design challenge</a> and <a href="https://bitcoinversus.tech/2026/11/29/lam-research-ualbany-semulator3d-virtual-chip-fabrication-training-november-2026/">virtual semiconductor fabrication training</a>.</p><!-- /wp:paragraph -->
