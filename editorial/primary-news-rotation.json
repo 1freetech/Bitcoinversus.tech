@@ -32,42 +32,35 @@
   ],
   "reconciliation_note": "New standalone primary-news ledger created because no existing canonical primary-news cursor file was located. Previous cursor inferred from WordPress #38250 (semiconductors); historical independent-series assignment not confirmed. Other series untouched.",
   "last_confirmed_publication": {
-    "category_number": 6,
-    "category": "Artificial Intelligence",
-    "wordpress_id": 38672,
-    "title": "Ai2 Opens 1,707 Olmicro Training Checkpoints and Five Small Hybrid Language Models",
-    "url": "https://bitcoinversus.tech/2026/12/01/ai2-olmicro-1707-training-checkpoints-five-hybrid-language-models-november-2026/",
-    "published_site_time": "2026-12-01T16:18:56-05:00",
-    "archive": "archive/2026/12/38672-ai2-olmicro-1707-training-checkpoints-five-hybrid-language-models-november-2026.md",
-    "archive_commit": "3da2d618e4f63fc7cac035f30fe3d0571c362484",
+    "category_number": 7,
+    "category": "AI Hardware & GPUs",
+    "wordpress_id": 38704,
+    "title": "Cerebras and NVIDIA Pair GB300 GPU Racks With CS-3 Wafer-Scale Systems for AI Inference",
+    "url": "https://bitcoinversus.tech/2026/12/01/cerebras-nvidia-gb300-cs3-wafer-scale-disaggregated-inference-december-2026/",
+    "published_site_time": "2026-12-01T18:30:04-05:00",
+    "archive": "archive/2026/12/38704-cerebras-nvidia-gb300-cs3-wafer-scale-disaggregated-inference-december-2026.md",
+    "archive_commit": "a65534cec760664aa2fa40905bc10aa478ad91a6",
     "status": "published with outstanding functional verification",
     "verification": {
       "wordpress_view": "publish",
       "public_http": 200,
       "canonical_match": true,
-      "featured_media": 38686,
+      "featured_media": 38700,
       "attachment_dimensions": [
         1200,
         630
       ],
-      "watermark_provenance": "Recovered bitmap crop from approved original John Deere Sunset Skid-Steer Stunt Demo.png, resized and composited once bottom-left; local final JPEG visually inspected before upload.",
+      "watermark_provenance": "Original bitmap recovered from Sunset Skid-Steer Stunt Demo.png, cropped and composited once bottom-left; local final image visually inspected.",
       "smartchart_catalog_review": 100,
-      "smartchart_media": 38687,
-      "smartchart_generation": "Custom grouped-bar rendering using SmartChart format and colors; local final chart visually inspected.",
+      "chart_decision": "No matched independent NVIDIA–Cerebras benchmark dataset or numeric table; no article-specific SmartChart added.",
       "primary_sources": [
-        "https://allenai.org/blog/olmicro",
-        "https://huggingface.co/blog/allenai/olmicro",
-        "https://allenai.org/papers/olmicro",
-        "https://github.com/allenai/olmicro"
+        "https://www.cerebras.ai/press-release/cerebras-and-nvidia-collaborate-to-accelerate-agentic-inference"
       ],
-      "official_pdf_media": 38670,
-      "official_pdf_embed_markup": true,
-      "official_context_memory_figure": 38673,
-      "original_x_post": "https://x.com/allen_ai/status/2127440274473292054",
-      "original_x_provenance": "Corroborated by indexed launch record; direct X retrieval returned 403.",
-      "x_embed_markup": true,
-      "reddit_post": "https://www.reddit.com/r/artificial/comments/1y9oxly/ai2_releases_olmicro_five_fully_open_small/",
+      "reddit_discovery": "https://www.reddit.com/r/amd_fundamentals/comments/1ya9rx6/cerebras_and_nvidia_collaborate_to_accelerate/",
+      "reddit_source_opened": true,
       "reddit_embed_markup": true,
+      "contextual_youtube": "rpr_Zpbpppw",
+      "video_iframe_present": true,
       "internal_links": 4,
       "internal_link_http_status": [
         200,
@@ -76,30 +69,19 @@
         200
       ],
       "aws_exclusion": "No AWS references in rendered article body.",
-      "duplicate_check": "Recheck found existing draft 38672; updated it rather than creating duplicate.",
+      "duplicate_check": "Targeted WordPress and GitHub searches found no matching story.",
       "footer_present": true,
-      "qr_media": 24043,
-      "screenshot_capture_status": {
-        "desktop": "ready",
-        "mobile": "ready"
-      }
+      "qr_media": 24043
     },
     "verification_limits": [
-      "Actual desktop and mobile screenshot pixels inaccessible; screenshot link service reported ready but direct retrieval failed.",
-      "Interactive X/Reddit rendering, PDF scrolling, and public cover/chart/official figure pixels not independently inspected; local cover and custom chart pixels inspected before upload.",
-      "Original X permalink corroborated; direct retrieval denied."
-    ],
-    "editor_acceptance_followup": {
-      "editor_acceptance": "Publish WordPress draft #38672 now with the explicitly disclosed outstanding visual QA limitations, verify publication, archive the article and update the primary rotation ledger.",
-      "recorded": "2026-12-01",
-      "wordpress_readback": "publish",
-      "archive_readback_exact": true,
-      "rotation_note": "Existing publication and archive independently read back; no duplicate publication or archive created. Preserve next category #7."
-    }
+      "Exact Reddit discovery post is secondary, not an original company social announcement.",
+      "Public cover pixels, interactive Reddit rendering, YouTube playback and desktop/mobile visual inspection not independently tested; local final cover visually checked.",
+      "No independent benchmark of the announced system was provided; no article-specific chart added."
+    ]
   },
   "next_category": {
-    "number": 7,
-    "name": "AI Hardware & GPUs",
+    "number": 8,
+    "name": "Data Centers",
     "eligibility": "Next in sequence; resolve outstanding QA or obtain editor acceptance before advancing."
   },
   "history": [
@@ -1037,6 +1019,54 @@
         "archive_readback_exact": true,
         "rotation_note": "Existing publication and archive independently read back; no duplicate publication or archive created. Preserve next category #7."
       }
+    },
+    {
+      "category_number": 7,
+      "category": "AI Hardware & GPUs",
+      "wordpress_id": 38704,
+      "title": "Cerebras and NVIDIA Pair GB300 GPU Racks With CS-3 Wafer-Scale Systems for AI Inference",
+      "url": "https://bitcoinversus.tech/2026/12/01/cerebras-nvidia-gb300-cs3-wafer-scale-disaggregated-inference-december-2026/",
+      "published_site_time": "2026-12-01T18:30:04-05:00",
+      "archive": "archive/2026/12/38704-cerebras-nvidia-gb300-cs3-wafer-scale-disaggregated-inference-december-2026.md",
+      "archive_commit": "a65534cec760664aa2fa40905bc10aa478ad91a6",
+      "status": "published with outstanding functional verification",
+      "verification": {
+        "wordpress_view": "publish",
+        "public_http": 200,
+        "canonical_match": true,
+        "featured_media": 38700,
+        "attachment_dimensions": [
+          1200,
+          630
+        ],
+        "watermark_provenance": "Original bitmap recovered from Sunset Skid-Steer Stunt Demo.png, cropped and composited once bottom-left; local final image visually inspected.",
+        "smartchart_catalog_review": 100,
+        "chart_decision": "No matched independent NVIDIA–Cerebras benchmark dataset or numeric table; no article-specific SmartChart added.",
+        "primary_sources": [
+          "https://www.cerebras.ai/press-release/cerebras-and-nvidia-collaborate-to-accelerate-agentic-inference"
+        ],
+        "reddit_discovery": "https://www.reddit.com/r/amd_fundamentals/comments/1ya9rx6/cerebras_and_nvidia_collaborate_to_accelerate/",
+        "reddit_source_opened": true,
+        "reddit_embed_markup": true,
+        "contextual_youtube": "rpr_Zpbpppw",
+        "video_iframe_present": true,
+        "internal_links": 4,
+        "internal_link_http_status": [
+          200,
+          200,
+          200,
+          200
+        ],
+        "aws_exclusion": "No AWS references in rendered article body.",
+        "duplicate_check": "Targeted WordPress and GitHub searches found no matching story.",
+        "footer_present": true,
+        "qr_media": 24043
+      },
+      "verification_limits": [
+        "Exact Reddit discovery post is secondary, not an original company social announcement.",
+        "Public cover pixels, interactive Reddit rendering, YouTube playback and desktop/mobile visual inspection not independently tested; local final cover visually checked.",
+        "No independent benchmark of the announced system was provided; no article-specific chart added."
+      ]
     }
   ],
   "supplemental_publications": [
