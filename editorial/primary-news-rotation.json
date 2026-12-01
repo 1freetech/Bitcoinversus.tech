@@ -32,60 +32,56 @@
   ],
   "reconciliation_note": "New standalone primary-news ledger created because no existing canonical primary-news cursor file was located. Previous cursor inferred from WordPress #38250 (semiconductors); historical independent-series assignment not confirmed. Other series untouched.",
   "last_confirmed_publication": {
-    "category_number": 2,
-    "category": "Bitcoin Mining",
-    "wordpress_id": 38580,
-    "title": "American Bitcoin’s $460 Million Hut 8 Agreement Puts 14.9 EH/s of Mining Capacity in Transition",
-    "url": "https://bitcoinversus.tech/2026/12/01/american-bitcoin-hut8-460-million-miner-relocation-149-ehs-december-2026/",
-    "published_site_time": "2026-12-01T15:29:53-05:00",
-    "archive": "archive/2026/12/38580-american-bitcoin-hut8-460-million-miner-relocation-149-ehs-december-2026.md",
-    "archive_commit": "d8c28f76946477f270992e391fd39bce5913ace2",
+    "category_number": 3,
+    "category": "Cryptocurrency",
+    "wordpress_id": 38610,
+    "title": "Zilliqa Begins Ethereum Token Migration Ahead of December 18 Final Layer 1 Fork",
+    "url": "https://bitcoinversus.tech/2026/12/01/zilliqa-ethereum-erc20-token-migration-final-layer1-fork-december-2026/",
+    "published_site_time": "2026-12-01T15:34:27-05:00",
+    "archive": "archive/2026/12/38610-zilliqa-ethereum-erc20-token-migration-final-layer1-fork-december-2026.md",
+    "archive_commit": "b9c29e2fb6a7433b7661c0fef6765bee845617ae",
     "status": "published with outstanding verification",
     "verification": {
       "wordpress_view": "publish",
       "signed_out_http": 200,
       "canonical_match": true,
-      "featured_media": 38578,
+      "featured_media": 38605,
       "attachment_dimensions": [
         1200,
         630
       ],
       "smartchart_catalog_review": 100,
-      "smartchart_media": 38585,
-      "smartchart_type": "Horizontal bar",
-      "smartchart_generation": "Custom renderer using SmartChart format and colors; generated source pixels visually inspected, not independently inspected on published page.",
-      "chart_values_ehs": [
-        25,
-        14.9,
-        10.1
-      ],
-      "official_pdf_media": 38576,
-      "pdf_object_present": true,
-      "source_pdf_pages_visually_inspected": [
-        4,
-        5
-      ],
-      "reddit_secondary_post": "https://www.reddit.com/r/MarketFluxHub/comments/1ya2tf1/american_bitcoin_to_receive_up_to_460_million/",
+      "chart_decision": "Qualitative technical migration story; milestone dates described in prose, no numeric table or matched quantitative series.",
+      "original_x_post": "https://x.com/zilliqa/status/2127654863949455737",
+      "x_permalink_provenance": "Original-source link target in BlockBeats December 1 report; corroborated by crypto.news quoted announcement; direct X request returned 403.",
+      "tweet_markup_present": true,
+      "reddit_post": "https://www.reddit.com/r/zilliqa/comments/1xogdul/zilliqa_is_becoming_an_ethereum_layer_2/",
+      "reddit_source_directly_opened": true,
       "reddit_blockquote_present": true,
-      "contextual_youtube": "N-YQFnBJcoA",
-      "video_iframe_present": true,
       "internal_links_in_rendered_body": 4,
+      "internal_link_http_status": [
+        200,
+        200,
+        200,
+        200
+      ],
       "aws_exclusion": "No AWS references in rendered article body.",
       "primary_sources": [
-        "https://www.abtc.com/news-and-insights/460-million-transaction-announcement",
-        "https://www.sec.gov/Archives/edgar/data/1755953/000119312526482829/abtc-20261127.htm"
+        "https://www.zilliqa.com/changelog.html",
+        "https://www.zilliqa.com/migration.html",
+        "https://www.zilliqa.com/why.html"
       ],
       "duplicate_check": "Targeted WordPress and GitHub searches returned no matching story."
     },
     "verification_limits": [
       "Approved original watermark not applied or verified.",
-      "Original company social announcement not found; secondary Reddit discussion embedded and correctly identified.",
-      "Actual public cover and chart pixels, PDF scrolling, Reddit interaction, video playback, and desktop/mobile appearance not independently tested."
+      "Direct X access denied; exact permalink and announcement corroborated via reporting.",
+      "Actual public cover pixels, interactive social embed rendering and desktop/mobile appearance not independently inspected."
     ]
   },
   "next_category": {
-    "number": 3,
-    "name": "Cryptocurrency",
+    "number": 4,
+    "name": "ASICs & Mining Hardware",
     "eligibility": "Next in sequence; resolve outstanding QA or obtain editor acceptance before advancing."
   },
   "history": [
@@ -806,6 +802,54 @@
         "Approved original watermark not applied or verified.",
         "Original company social announcement not found; secondary Reddit discussion embedded and correctly identified.",
         "Actual public cover and chart pixels, PDF scrolling, Reddit interaction, video playback, and desktop/mobile appearance not independently tested."
+      ]
+    },
+    {
+      "category_number": 3,
+      "category": "Cryptocurrency",
+      "wordpress_id": 38610,
+      "title": "Zilliqa Begins Ethereum Token Migration Ahead of December 18 Final Layer 1 Fork",
+      "url": "https://bitcoinversus.tech/2026/12/01/zilliqa-ethereum-erc20-token-migration-final-layer1-fork-december-2026/",
+      "published_site_time": "2026-12-01T15:34:27-05:00",
+      "archive": "archive/2026/12/38610-zilliqa-ethereum-erc20-token-migration-final-layer1-fork-december-2026.md",
+      "archive_commit": "b9c29e2fb6a7433b7661c0fef6765bee845617ae",
+      "status": "published with outstanding verification",
+      "verification": {
+        "wordpress_view": "publish",
+        "signed_out_http": 200,
+        "canonical_match": true,
+        "featured_media": 38605,
+        "attachment_dimensions": [
+          1200,
+          630
+        ],
+        "smartchart_catalog_review": 100,
+        "chart_decision": "Qualitative technical migration story; milestone dates described in prose, no numeric table or matched quantitative series.",
+        "original_x_post": "https://x.com/zilliqa/status/2127654863949455737",
+        "x_permalink_provenance": "Original-source link target in BlockBeats December 1 report; corroborated by crypto.news quoted announcement; direct X request returned 403.",
+        "tweet_markup_present": true,
+        "reddit_post": "https://www.reddit.com/r/zilliqa/comments/1xogdul/zilliqa_is_becoming_an_ethereum_layer_2/",
+        "reddit_source_directly_opened": true,
+        "reddit_blockquote_present": true,
+        "internal_links_in_rendered_body": 4,
+        "internal_link_http_status": [
+          200,
+          200,
+          200,
+          200
+        ],
+        "aws_exclusion": "No AWS references in rendered article body.",
+        "primary_sources": [
+          "https://www.zilliqa.com/changelog.html",
+          "https://www.zilliqa.com/migration.html",
+          "https://www.zilliqa.com/why.html"
+        ],
+        "duplicate_check": "Targeted WordPress and GitHub searches returned no matching story."
+      },
+      "verification_limits": [
+        "Approved original watermark not applied or verified.",
+        "Direct X access denied; exact permalink and announcement corroborated via reporting.",
+        "Actual public cover pixels, interactive social embed rendering and desktop/mobile appearance not independently inspected."
       ]
     }
   ],
