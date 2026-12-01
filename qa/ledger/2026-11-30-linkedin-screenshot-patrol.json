@@ -1,0 +1,936 @@
+{
+  "date": "2026-11-30",
+  "scope": "Published WordPress posts; six search patterns fully paginated, 152 distinct candidates, all 152 raw bodies inspected. Not a full scan of every WordPress post; references outside indexed patterns may remain.",
+  "counts": {
+    "candidate_articles": 152,
+    "explicit_individual_post_articles": 110,
+    "unique_numeric_post_ids": 116,
+    "articles_with_linkedin_post_embed": 60,
+    "shortened_link_unresolved": 1,
+    "confirmed_replacements": 0
+  },
+  "test": {
+    "post_id": 38233,
+    "linkedin_post_id": "7477281894913523712",
+    "media_id": 38246,
+    "status": "Screenshot service returned ready URL; JPEG imported, but visual inspection blocked by DNS and web fetch failure. Do not embed this unverified image or infer it depicts the original post."
+  },
+  "shortened_link": {
+    "post_id": 9883,
+    "url": "https://lnkd.in/gXBCc6h7",
+    "status": "destination unverified"
+  },
+  "excluded_examples": [
+    {
+      "id": 24960,
+      "reason": "company profile, not individual post"
+    },
+    {
+      "id": 23186,
+      "reason": "YouTube video caption mentions LinkedIn Learning"
+    },
+    {
+      "id": 7411,
+      "reason": "Twitter post by LinkedIn"
+    },
+    {
+      "id": 5372,
+      "reason": "YouTube embed with LinkedIn referrer"
+    }
+  ],
+  "next_action": "Recover actual screenshot pixels via browser, verify author and text against exact original URL in fresh WordPress raw content, upload authentic screenshot and link to original; replace only relevant standalone post link/embed. Preserve all other content and check signed-out article display. Do not attach login screen or image based on ready URL alone. LinkedIn remains optional, never exclusive.",
+  "items": [
+    {
+      "post_id": 38233,
+      "linkedin_post_ids": [
+        "7477281894913523712"
+      ],
+      "has_linkedin_embed": true,
+      "status": "pending screenshot visual verification"
+    },
+    {
+      "post_id": 38224,
+      "linkedin_post_ids": [
+        "7531054374014595072"
+      ],
+      "has_linkedin_embed": true,
+      "status": "pending screenshot visual verification"
+    },
+    {
+      "post_id": 38207,
+      "linkedin_post_ids": [
+        "7458503749796409346"
+      ],
+      "has_linkedin_embed": true,
+      "status": "pending screenshot visual verification"
+    },
+    {
+      "post_id": 38206,
+      "linkedin_post_ids": [
+        "7511002144490135554"
+      ],
+      "has_linkedin_embed": true,
+      "status": "pending screenshot visual verification"
+    },
+    {
+      "post_id": 38205,
+      "linkedin_post_ids": [
+        "7528590795273261056"
+      ],
+      "has_linkedin_embed": true,
+      "status": "pending screenshot visual verification"
+    },
+    {
+      "post_id": 38133,
+      "linkedin_post_ids": [
+        "7478128494363820033"
+      ],
+      "has_linkedin_embed": true,
+      "status": "pending screenshot visual verification"
+    },
+    {
+      "post_id": 38130,
+      "linkedin_post_ids": [
+        "7531987694265114624"
+      ],
+      "has_linkedin_embed": true,
+      "status": "pending screenshot visual verification"
+    },
+    {
+      "post_id": 38122,
+      "linkedin_post_ids": [
+        "7470021662936285185"
+      ],
+      "has_linkedin_embed": true,
+      "status": "pending screenshot visual verification"
+    },
+    {
+      "post_id": 38103,
+      "linkedin_post_ids": [
+        "7511439655716753408"
+      ],
+      "has_linkedin_embed": false,
+      "status": "pending screenshot visual verification"
+    },
+    {
+      "post_id": 38102,
+      "linkedin_post_ids": [
+        "7420011143982661632",
+        "7420058959555850240"
+      ],
+      "has_linkedin_embed": true,
+      "status": "pending screenshot visual verification"
+    },
+    {
+      "post_id": 38065,
+      "linkedin_post_ids": [
+        "7470039738012352513"
+      ],
+      "has_linkedin_embed": true,
+      "status": "pending screenshot visual verification"
+    },
+    {
+      "post_id": 38011,
+      "linkedin_post_ids": [
+        "7530544249147346944"
+      ],
+      "has_linkedin_embed": true,
+      "status": "pending screenshot visual verification"
+    },
+    {
+      "post_id": 37983,
+      "linkedin_post_ids": [
+        "7503187412181893121"
+      ],
+      "has_linkedin_embed": false,
+      "status": "pending screenshot visual verification"
+    },
+    {
+      "post_id": 37931,
+      "linkedin_post_ids": [
+        "7483510790780551171"
+      ],
+      "has_linkedin_embed": true,
+      "status": "pending screenshot visual verification"
+    },
+    {
+      "post_id": 37756,
+      "linkedin_post_ids": [
+        "7515171728549912576"
+      ],
+      "has_linkedin_embed": false,
+      "status": "pending screenshot visual verification"
+    },
+    {
+      "post_id": 35750,
+      "linkedin_post_ids": [
+        "7498030973910056960"
+      ],
+      "has_linkedin_embed": false,
+      "status": "pending screenshot visual verification"
+    },
+    {
+      "post_id": 35746,
+      "linkedin_post_ids": [
+        "7331290240466231297"
+      ],
+      "has_linkedin_embed": false,
+      "status": "pending screenshot visual verification"
+    },
+    {
+      "post_id": 35689,
+      "linkedin_post_ids": [
+        "7475207358718214144"
+      ],
+      "has_linkedin_embed": false,
+      "status": "pending screenshot visual verification"
+    },
+    {
+      "post_id": 35520,
+      "linkedin_post_ids": [
+        "7414794951554846720"
+      ],
+      "has_linkedin_embed": false,
+      "status": "pending screenshot visual verification"
+    },
+    {
+      "post_id": 35518,
+      "linkedin_post_ids": [
+        "7525924724237922305"
+      ],
+      "has_linkedin_embed": false,
+      "status": "pending screenshot visual verification"
+    },
+    {
+      "post_id": 35503,
+      "linkedin_post_ids": [
+        "7508226398923411456"
+      ],
+      "has_linkedin_embed": false,
+      "status": "pending screenshot visual verification"
+    },
+    {
+      "post_id": 35492,
+      "linkedin_post_ids": [
+        "7501707646475960320"
+      ],
+      "has_linkedin_embed": false,
+      "status": "pending screenshot visual verification"
+    },
+    {
+      "post_id": 35296,
+      "linkedin_post_ids": [
+        "7462034936556937216"
+      ],
+      "has_linkedin_embed": false,
+      "status": "pending screenshot visual verification"
+    },
+    {
+      "post_id": 35240,
+      "linkedin_post_ids": [
+        "7447328691749126144"
+      ],
+      "has_linkedin_embed": false,
+      "status": "pending screenshot visual verification"
+    },
+    {
+      "post_id": 35125,
+      "linkedin_post_ids": [
+        "7529264012639903745"
+      ],
+      "has_linkedin_embed": false,
+      "status": "pending screenshot visual verification"
+    },
+    {
+      "post_id": 34207,
+      "linkedin_post_ids": [
+        "7462034936556937216"
+      ],
+      "has_linkedin_embed": false,
+      "status": "pending screenshot visual verification"
+    },
+    {
+      "post_id": 34190,
+      "linkedin_post_ids": [
+        "7495894968943968257"
+      ],
+      "has_linkedin_embed": false,
+      "status": "pending screenshot visual verification"
+    },
+    {
+      "post_id": 33432,
+      "linkedin_post_ids": [
+        "7320333038129709056",
+        "7230109780239904768"
+      ],
+      "has_linkedin_embed": true,
+      "status": "pending screenshot visual verification"
+    },
+    {
+      "post_id": 33363,
+      "linkedin_post_ids": [
+        "7480211992977502208"
+      ],
+      "has_linkedin_embed": false,
+      "status": "pending screenshot visual verification"
+    },
+    {
+      "post_id": 32559,
+      "linkedin_post_ids": [
+        "7526493930734116864"
+      ],
+      "has_linkedin_embed": false,
+      "status": "pending screenshot visual verification"
+    },
+    {
+      "post_id": 31931,
+      "linkedin_post_ids": [
+        "7432448206371983360"
+      ],
+      "has_linkedin_embed": true,
+      "status": "pending screenshot visual verification"
+    },
+    {
+      "post_id": 31925,
+      "linkedin_post_ids": [
+        "7262503745979133953"
+      ],
+      "has_linkedin_embed": true,
+      "status": "pending screenshot visual verification"
+    },
+    {
+      "post_id": 28299,
+      "linkedin_post_ids": [
+        "7508279596157419521"
+      ],
+      "has_linkedin_embed": false,
+      "status": "pending screenshot visual verification"
+    },
+    {
+      "post_id": 27984,
+      "linkedin_post_ids": [
+        "7387225629768765441"
+      ],
+      "has_linkedin_embed": false,
+      "status": "pending screenshot visual verification"
+    },
+    {
+      "post_id": 27169,
+      "linkedin_post_ids": [
+        "7257170886183563264"
+      ],
+      "has_linkedin_embed": false,
+      "status": "pending screenshot visual verification"
+    },
+    {
+      "post_id": 27087,
+      "linkedin_post_ids": [
+        "7307290882381156353"
+      ],
+      "has_linkedin_embed": false,
+      "status": "pending screenshot visual verification"
+    },
+    {
+      "post_id": 27046,
+      "linkedin_post_ids": [
+        "7508984784199798784"
+      ],
+      "has_linkedin_embed": false,
+      "status": "pending screenshot visual verification"
+    },
+    {
+      "post_id": 26979,
+      "linkedin_post_ids": [
+        "7420458487471677441"
+      ],
+      "has_linkedin_embed": false,
+      "status": "pending screenshot visual verification"
+    },
+    {
+      "post_id": 26940,
+      "linkedin_post_ids": [
+        "7371185399391535105"
+      ],
+      "has_linkedin_embed": false,
+      "status": "pending screenshot visual verification"
+    },
+    {
+      "post_id": 26714,
+      "linkedin_post_ids": [
+        "7333689196957577217"
+      ],
+      "has_linkedin_embed": false,
+      "status": "pending screenshot visual verification"
+    },
+    {
+      "post_id": 26553,
+      "linkedin_post_ids": [
+        "7476814397114458112"
+      ],
+      "has_linkedin_embed": false,
+      "status": "pending screenshot visual verification"
+    },
+    {
+      "post_id": 26357,
+      "linkedin_post_ids": [
+        "7445485391480008706"
+      ],
+      "has_linkedin_embed": false,
+      "status": "pending screenshot visual verification"
+    },
+    {
+      "post_id": 26131,
+      "linkedin_post_ids": [
+        "7452658752928808960",
+        "7461073549789696001"
+      ],
+      "has_linkedin_embed": false,
+      "status": "pending screenshot visual verification"
+    },
+    {
+      "post_id": 25597,
+      "linkedin_post_ids": [
+        "7467047274368462848"
+      ],
+      "has_linkedin_embed": true,
+      "status": "pending screenshot visual verification"
+    },
+    {
+      "post_id": 25578,
+      "linkedin_post_ids": [
+        "7453447326003781632"
+      ],
+      "has_linkedin_embed": true,
+      "status": "pending screenshot visual verification"
+    },
+    {
+      "post_id": 25576,
+      "linkedin_post_ids": [
+        "7475920886576074752"
+      ],
+      "has_linkedin_embed": true,
+      "status": "pending screenshot visual verification"
+    },
+    {
+      "post_id": 25571,
+      "linkedin_post_ids": [
+        "7384215910787719168"
+      ],
+      "has_linkedin_embed": true,
+      "status": "pending screenshot visual verification"
+    },
+    {
+      "post_id": 25565,
+      "linkedin_post_ids": [
+        "7282886290449006592"
+      ],
+      "has_linkedin_embed": true,
+      "status": "pending screenshot visual verification"
+    },
+    {
+      "post_id": 25469,
+      "linkedin_post_ids": [
+        "7507799276379574272"
+      ],
+      "has_linkedin_embed": true,
+      "status": "pending screenshot visual verification"
+    },
+    {
+      "post_id": 25467,
+      "linkedin_post_ids": [
+        "7401314175731470336"
+      ],
+      "has_linkedin_embed": true,
+      "status": "pending screenshot visual verification"
+    },
+    {
+      "post_id": 25465,
+      "linkedin_post_ids": [
+        "7475608213078458368"
+      ],
+      "has_linkedin_embed": true,
+      "status": "pending screenshot visual verification"
+    },
+    {
+      "post_id": 25463,
+      "linkedin_post_ids": [
+        "7498597807688376320"
+      ],
+      "has_linkedin_embed": true,
+      "status": "pending screenshot visual verification"
+    },
+    {
+      "post_id": 25462,
+      "linkedin_post_ids": [
+        "7488187228817596416"
+      ],
+      "has_linkedin_embed": true,
+      "status": "pending screenshot visual verification"
+    },
+    {
+      "post_id": 25436,
+      "linkedin_post_ids": [
+        "7374109808037314560"
+      ],
+      "has_linkedin_embed": true,
+      "status": "pending screenshot visual verification"
+    },
+    {
+      "post_id": 25410,
+      "linkedin_post_ids": [
+        "7506015404448915458"
+      ],
+      "has_linkedin_embed": true,
+      "status": "pending screenshot visual verification"
+    },
+    {
+      "post_id": 25400,
+      "linkedin_post_ids": [
+        "7364288215622565888"
+      ],
+      "has_linkedin_embed": false,
+      "status": "pending screenshot visual verification"
+    },
+    {
+      "post_id": 25396,
+      "linkedin_post_ids": [
+        "7420105502392635392"
+      ],
+      "has_linkedin_embed": true,
+      "status": "pending screenshot visual verification"
+    },
+    {
+      "post_id": 25386,
+      "linkedin_post_ids": [
+        "7468420059728687104"
+      ],
+      "has_linkedin_embed": true,
+      "status": "pending screenshot visual verification"
+    },
+    {
+      "post_id": 25339,
+      "linkedin_post_ids": [
+        "7509008770132230144",
+        "7467086308532731904",
+        "7427103071572475904"
+      ],
+      "has_linkedin_embed": true,
+      "status": "pending screenshot visual verification"
+    },
+    {
+      "post_id": 24978,
+      "linkedin_post_ids": [
+        "7334096243444326402"
+      ],
+      "has_linkedin_embed": true,
+      "status": "pending screenshot visual verification"
+    },
+    {
+      "post_id": 24610,
+      "linkedin_post_ids": [
+        "7505584518247038976"
+      ],
+      "has_linkedin_embed": false,
+      "status": "pending screenshot visual verification"
+    },
+    {
+      "post_id": 24504,
+      "linkedin_post_ids": [
+        "7500946003747868673"
+      ],
+      "has_linkedin_embed": true,
+      "status": "pending screenshot visual verification"
+    },
+    {
+      "post_id": 24106,
+      "linkedin_post_ids": [
+        "7512968609988579328"
+      ],
+      "has_linkedin_embed": false,
+      "status": "pending screenshot visual verification"
+    },
+    {
+      "post_id": 23998,
+      "linkedin_post_ids": [
+        "7512979095929049088"
+      ],
+      "has_linkedin_embed": true,
+      "status": "pending screenshot visual verification"
+    },
+    {
+      "post_id": 23990,
+      "linkedin_post_ids": [
+        "7512979095929049088"
+      ],
+      "has_linkedin_embed": false,
+      "status": "pending screenshot visual verification"
+    },
+    {
+      "post_id": 23924,
+      "linkedin_post_ids": [
+        "7511340447420542976"
+      ],
+      "has_linkedin_embed": false,
+      "status": "pending screenshot visual verification"
+    },
+    {
+      "post_id": 23897,
+      "linkedin_post_ids": [
+        "7512968609988579328"
+      ],
+      "has_linkedin_embed": true,
+      "status": "pending screenshot visual verification"
+    },
+    {
+      "post_id": 23627,
+      "linkedin_post_ids": [
+        "7338915984512098308"
+      ],
+      "has_linkedin_embed": false,
+      "status": "pending screenshot visual verification"
+    },
+    {
+      "post_id": 23275,
+      "linkedin_post_ids": [
+        "7511361329828536320",
+        "7508882424492388352"
+      ],
+      "has_linkedin_embed": true,
+      "status": "pending screenshot visual verification"
+    },
+    {
+      "post_id": 23020,
+      "linkedin_post_ids": [
+        "7492912803331198976"
+      ],
+      "has_linkedin_embed": false,
+      "status": "pending screenshot visual verification"
+    },
+    {
+      "post_id": 22950,
+      "linkedin_post_ids": [
+        "7430099029981638656"
+      ],
+      "has_linkedin_embed": false,
+      "status": "pending screenshot visual verification"
+    },
+    {
+      "post_id": 22912,
+      "linkedin_post_ids": [
+        "7501286132286939136"
+      ],
+      "has_linkedin_embed": false,
+      "status": "pending screenshot visual verification"
+    },
+    {
+      "post_id": 22866,
+      "linkedin_post_ids": [
+        "7396252364598472705",
+        "7470253814265225217"
+      ],
+      "has_linkedin_embed": true,
+      "status": "pending screenshot visual verification"
+    },
+    {
+      "post_id": 22848,
+      "linkedin_post_ids": [
+        "7511773201048207360",
+        "7490667332374179841"
+      ],
+      "has_linkedin_embed": true,
+      "status": "pending screenshot visual verification"
+    },
+    {
+      "post_id": 22841,
+      "linkedin_post_ids": [
+        "7432924018988560384"
+      ],
+      "has_linkedin_embed": true,
+      "status": "pending screenshot visual verification"
+    },
+    {
+      "post_id": 22834,
+      "linkedin_post_ids": [
+        "7240331256494776321"
+      ],
+      "has_linkedin_embed": false,
+      "status": "pending screenshot visual verification"
+    },
+    {
+      "post_id": 22593,
+      "linkedin_post_ids": [
+        "7513632644182728704"
+      ],
+      "has_linkedin_embed": false,
+      "status": "pending screenshot visual verification"
+    },
+    {
+      "post_id": 22301,
+      "linkedin_post_ids": [
+        "7442214573048291329"
+      ],
+      "has_linkedin_embed": true,
+      "status": "pending screenshot visual verification"
+    },
+    {
+      "post_id": 22292,
+      "linkedin_post_ids": [
+        "7052181587035115520"
+      ],
+      "has_linkedin_embed": true,
+      "status": "pending screenshot visual verification"
+    },
+    {
+      "post_id": 22283,
+      "linkedin_post_ids": [
+        "7508772462558482432"
+      ],
+      "has_linkedin_embed": true,
+      "status": "pending screenshot visual verification"
+    },
+    {
+      "post_id": 22268,
+      "linkedin_post_ids": [
+        "7496360510230077440"
+      ],
+      "has_linkedin_embed": true,
+      "status": "pending screenshot visual verification"
+    },
+    {
+      "post_id": 22264,
+      "linkedin_post_ids": [
+        "7502615493464346624"
+      ],
+      "has_linkedin_embed": true,
+      "status": "pending screenshot visual verification"
+    },
+    {
+      "post_id": 22260,
+      "linkedin_post_ids": [
+        "7457861403442520065"
+      ],
+      "has_linkedin_embed": true,
+      "status": "pending screenshot visual verification"
+    },
+    {
+      "post_id": 22256,
+      "linkedin_post_ids": [
+        "7494233090748444672"
+      ],
+      "has_linkedin_embed": true,
+      "status": "pending screenshot visual verification"
+    },
+    {
+      "post_id": 22250,
+      "linkedin_post_ids": [
+        "7441876635789987840"
+      ],
+      "has_linkedin_embed": true,
+      "status": "pending screenshot visual verification"
+    },
+    {
+      "post_id": 22245,
+      "linkedin_post_ids": [
+        "7396926673977458689"
+      ],
+      "has_linkedin_embed": true,
+      "status": "pending screenshot visual verification"
+    },
+    {
+      "post_id": 22239,
+      "linkedin_post_ids": [
+        "7472571963367149568"
+      ],
+      "has_linkedin_embed": true,
+      "status": "pending screenshot visual verification"
+    },
+    {
+      "post_id": 22207,
+      "linkedin_post_ids": [
+        "7465402768430923776"
+      ],
+      "has_linkedin_embed": true,
+      "status": "pending screenshot visual verification"
+    },
+    {
+      "post_id": 22172,
+      "linkedin_post_ids": [
+        "7476167499168976896"
+      ],
+      "has_linkedin_embed": true,
+      "status": "pending screenshot visual verification"
+    },
+    {
+      "post_id": 22162,
+      "linkedin_post_ids": [
+        "7504055297062273024"
+      ],
+      "has_linkedin_embed": true,
+      "status": "pending screenshot visual verification"
+    },
+    {
+      "post_id": 22102,
+      "linkedin_post_ids": [
+        "7490830499922460672"
+      ],
+      "has_linkedin_embed": false,
+      "status": "pending screenshot visual verification"
+    },
+    {
+      "post_id": 22100,
+      "linkedin_post_ids": [
+        "7477001798906703873"
+      ],
+      "has_linkedin_embed": true,
+      "status": "pending screenshot visual verification"
+    },
+    {
+      "post_id": 22070,
+      "linkedin_post_ids": [
+        "6890364617827438592",
+        "7193973485289836545"
+      ],
+      "has_linkedin_embed": true,
+      "status": "pending screenshot visual verification"
+    },
+    {
+      "post_id": 22067,
+      "linkedin_post_ids": [
+        "7218259766173732865"
+      ],
+      "has_linkedin_embed": true,
+      "status": "pending screenshot visual verification"
+    },
+    {
+      "post_id": 22066,
+      "linkedin_post_ids": [
+        "7218259766173732865"
+      ],
+      "has_linkedin_embed": true,
+      "status": "pending screenshot visual verification"
+    },
+    {
+      "post_id": 22043,
+      "linkedin_post_ids": [
+        "7218259766173732865"
+      ],
+      "has_linkedin_embed": true,
+      "status": "pending screenshot visual verification"
+    },
+    {
+      "post_id": 21997,
+      "linkedin_post_ids": [
+        "7262132335368712192"
+      ],
+      "has_linkedin_embed": true,
+      "status": "pending screenshot visual verification"
+    },
+    {
+      "post_id": 21994,
+      "linkedin_post_ids": [
+        "7510316197628833792",
+        "7509209720285556737"
+      ],
+      "has_linkedin_embed": true,
+      "status": "pending screenshot visual verification"
+    },
+    {
+      "post_id": 21993,
+      "linkedin_post_ids": [
+        "7457864709816500224",
+        "7467620141632139264"
+      ],
+      "has_linkedin_embed": true,
+      "status": "pending screenshot visual verification"
+    },
+    {
+      "post_id": 21956,
+      "linkedin_post_ids": [
+        "7513652857431134209"
+      ],
+      "has_linkedin_embed": false,
+      "status": "pending screenshot visual verification"
+    },
+    {
+      "post_id": 21931,
+      "linkedin_post_ids": [
+        "7506758944862711808"
+      ],
+      "has_linkedin_embed": false,
+      "status": "pending screenshot visual verification"
+    },
+    {
+      "post_id": 21878,
+      "linkedin_post_ids": [
+        "7204076023947165696"
+      ],
+      "has_linkedin_embed": false,
+      "status": "pending screenshot visual verification"
+    },
+    {
+      "post_id": 18275,
+      "linkedin_post_ids": [
+        "7317881843003846656"
+      ],
+      "has_linkedin_embed": true,
+      "status": "pending screenshot visual verification"
+    },
+    {
+      "post_id": 16475,
+      "linkedin_post_ids": [
+        "7212067371983728641"
+      ],
+      "has_linkedin_embed": false,
+      "status": "pending screenshot visual verification"
+    },
+    {
+      "post_id": 14023,
+      "linkedin_post_ids": [
+        "7329499092634484736"
+      ],
+      "has_linkedin_embed": false,
+      "status": "pending screenshot visual verification"
+    },
+    {
+      "post_id": 11163,
+      "linkedin_post_ids": [
+        "7212067371983728641"
+      ],
+      "has_linkedin_embed": false,
+      "status": "pending screenshot visual verification"
+    },
+    {
+      "post_id": 4153,
+      "linkedin_post_ids": [
+        "7223348548040323073"
+      ],
+      "has_linkedin_embed": false,
+      "status": "pending screenshot visual verification"
+    },
+    {
+      "post_id": 3440,
+      "linkedin_post_ids": [
+        "7161339431742803968"
+      ],
+      "has_linkedin_embed": false,
+      "status": "pending screenshot visual verification"
+    },
+    {
+      "post_id": 955,
+      "linkedin_post_ids": [
+        "7108493461007290368"
+      ],
+      "has_linkedin_embed": false,
+      "status": "pending screenshot visual verification"
+    },
+    {
+      "post_id": 328,
+      "linkedin_post_ids": [
+        "7090287682420965376",
+        "7090287681498222593"
+      ],
+      "has_linkedin_embed": false,
+      "status": "pending screenshot visual verification"
+    }
+  ]
+}
