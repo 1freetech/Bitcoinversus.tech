@@ -65,9 +65,9 @@
     ]
   },
   "next_category": {
-    "number": 21,
-    "name": "Automotive & Electric Vehicles",
-    "eligibility": "Next in sequence; previous publication explicitly accepted with disclosed verification limitations."
+    "number": 1,
+    "name": "Bitcoin",
+    "eligibility": "Editor-directed restart on 2026-12-01. Begin next cycle at Bitcoin; preserve existing history and AWS exclusion."
   },
   "history": [
     {
@@ -804,6 +804,56 @@
         }
       ],
       "previous_confirmed_wordpress_id": 28335
+    },
+    {
+      "date": "2026-12-01",
+      "editor_instruction": "Start at #1",
+      "from_category": 21,
+      "to_category": 1,
+      "skipped": [
+        {
+          "number": 21,
+          "name": "Automotive & Electric Vehicles",
+          "status": "skipped by editor for current cycle; not counted as primary-series publication"
+        },
+        {
+          "number": 22,
+          "name": "Space & Science",
+          "status": "skipped by editor for current cycle; not counted as primary-series publication"
+        },
+        {
+          "number": 23,
+          "name": "Finance & Markets",
+          "status": "skipped by editor for current cycle; not counted as primary-series publication"
+        },
+        {
+          "number": 24,
+          "name": "Business & Industry",
+          "status": "skipped by editor for current cycle; not counted as primary-series publication"
+        },
+        {
+          "number": 25,
+          "name": "Sports & Technology",
+          "status": "skipped by editor for current cycle; not counted as primary-series publication"
+        },
+        {
+          "number": 26,
+          "name": "Culture & Technology",
+          "status": "skipped by editor for current cycle; not counted as primary-series publication"
+        },
+        {
+          "number": 27,
+          "name": "Evergreen Technical Explainers",
+          "status": "skipped by editor for current cycle; not counted as primary-series publication"
+        },
+        {
+          "number": 28,
+          "name": "Autonomous Driving",
+          "status": "skipped by editor for current cycle; not counted as primary-series publication"
+        }
+      ],
+      "previous_confirmed_wordpress_id": 38539,
+      "reason": "Editor-directed restart; preserve publication history and existing exclusions."
     }
   ],
   "editorial_exclusions": [
