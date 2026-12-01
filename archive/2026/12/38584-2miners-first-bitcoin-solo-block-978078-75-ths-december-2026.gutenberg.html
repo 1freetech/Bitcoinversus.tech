@@ -1,0 +1,32 @@
+<!-- wp:paragraph --><p>Mining pool operator 2Miners confirmed in its <a href="https://2miners.com/blog/november-2026-work-progress-our-own-fault-tolerant-cloud-new-neb-pool-and-the-first-bitcoin-solo-block/">December 1 operational report</a> that its Bitcoin solo service recorded its first successful block since opening in March. The pool attributes block 978,078, mined November 29, to one machine averaging approximately 75 TH/s during the preceding day. An independent <a href="https://sochain.com/btc/blocks?before=978081">SoChain block listing</a> identifies 2Miners as the mining pool and records 6,432 transactions. Unlike our recent analysis of a <a href="https://bitcoinversus.tech/2026/11/30/bitcoin-blackout-mining-centralization-24-percent-hashrate-research-2026/">regional mining outage</a>, the event illustrates the probabilistic behavior of an individual miner rather than a network-wide change in computing power.</p><!-- /wp:paragraph -->
+
+<!-- wp:paragraph --><p>2Miners announced the discovery on its public Telegram channel on November 29 at 15:34 UTC. The original announcement identified the block, the miner’s approximate hashrate and the expected waiting time.</p><!-- /wp:paragraph -->
+
+<!-- wp:paragraph --><p><a href="https://t.me/news2miners/1353">View the original Telegram announcement</a> or consult its <a href="https://telemoon.app/channel/news2miners/posts">independently indexed channel record</a> for the announcement text.</p><!-- /wp:paragraph -->
+
+<!-- wp:paragraph --><p>The following independent video from Red Fox Crypto demonstrates how a small-scale solo miner assesses the probability of discovering a block. The equipment is unrelated to the winning machine:</p><!-- /wp:paragraph -->
+<!-- wp:embed {"url":"https://www.youtube.com/watch?v=pu1IOaJYUsk","type":"video","providerNameSlug":"youtube","responsive":true} --><figure class="wp-block-embed is-type-video is-provider-youtube wp-block-embed-youtube"><div class="wp-block-embed__wrapper">
+https://www.youtube.com/watch?v=pu1IOaJYUsk
+</div></figure><!-- /wp:embed -->
+
+<!-- wp:heading --><h2 class="wp-block-heading">Why a small ASIC can find a valid block</h2><!-- /wp:heading -->
+
+<!-- wp:paragraph --><p>Bitcoin proof of work requires miners to produce a block-header hash below the current network target. Every independent trial has a small probability of success. Greater hashrate increases the number of trials per second, not the quality of each trial. A 75 TH/s machine can therefore produce a qualifying hash before an industrial facility does, even though the facility has a much greater expected rate of block discovery.</p><!-- /wp:paragraph -->
+
+<!-- wp:paragraph --><p>The pool reports an expected waiting time of approximately 260 years at the observed machine hashrate and prevailing difficulty. Assuming unchanged difficulty and uninterrupted operation, a Poisson approximation gives an expected daily discovery probability near 1 in 95,000 (approximately 1 in 96,000 according to 2Miners), consistent with the operator's rounded estimate. An expected waiting time is not a deadline or guarantee: a miner can discover a block immediately or operate for many years without one. Our <a href="https://bitcoinversus.tech/2026/11/30/power-efficiency-theory-the-retrospective-prospective-four-year-interval-standard/">four-year mining efficiency methodology</a> examines throughput over standardized periods rather than extrapolating from rare individual outcomes.</p><!-- /wp:paragraph -->
+
+<!-- wp:heading --><h2 class="wp-block-heading">Block revenue and payout variance</h2><!-- /wp:heading -->
+
+<!-- wp:paragraph --><p>SoChain lists transaction fees of 0.00693401 BTC. Added to the 3.125 BTC subsidy, the gross block reward equals 3.13193401 BTC. Applying the operator's stated 1.5% service fee produces an estimated net reward of 3.084955 BTC. The pool reports approximately 3.085 BTC paid to the successful miner; the individual payout has not been separately traced.</p><!-- /wp:paragraph -->
+
+<!-- wp:paragraph --><p>Conventional pooled mining distributes rewards according to a payout method tied to contributed work. Solo-pool participants instead accept far greater revenue variance in exchange for retaining the qualifying reward after applicable fees. Expected revenue and realized revenue are not interchangeable. Electricity, cooling, uptime and hardware acquisition costs continue even during a prolonged period without a block. Our <a href="https://bitcoinversus.tech/2026/11/30/jordan-50mw-bitcoin-mining-electricity-break-even-cryptocarbonapp-november-2026/">Jordan mining electricity analysis</a> illustrates why energy expenditure remains fundamental to mining economics.</p><!-- /wp:paragraph -->
+
+<!-- wp:paragraph --><p>The following earlier SoloFury tutorial explains how to interpret solo-pool and miner dashboards. It does not depict the winning machine:</p><!-- /wp:paragraph -->
+
+<!-- wp:embed {"url":"https://www.youtube.com/watch?v=APQnB_XHkI4","type":"video","providerNameSlug":"youtube","responsive":true} --><figure class="wp-block-embed is-type-video is-provider-youtube wp-block-embed-youtube"><div class="wp-block-embed__wrapper">
+https://www.youtube.com/watch?v=APQnB_XHkI4
+</div></figure><!-- /wp:embed -->
+
+<!-- wp:heading --><h2 class="wp-block-heading">Operational implications</h2><!-- /wp:heading -->
+
+<!-- wp:paragraph --><p>A solo-pool service provides block templates, share monitoring and a path for submitting valid work to the network. Reliably connecting the ASIC to a functioning service matters because outages interrupt productive hashing. Neither the winning machine's precise model nor its electrical consumption was established by the operator's announcement. The <a href="https://bitcoinversus.tech/2026/11/30/power-efficiency-theory-the-quantification-of-power-projection/">quantification of power projection</a> requires distinguishing computational throughput from input power. One rare block demonstrates that a modest miner can participate in consensus, but it does not establish profitability, machine efficiency or a predictable return on investment.</p><!-- /wp:paragraph -->
