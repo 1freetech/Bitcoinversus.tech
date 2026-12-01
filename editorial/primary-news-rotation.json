@@ -32,36 +32,41 @@
   ],
   "reconciliation_note": "New standalone primary-news ledger created because no existing canonical primary-news cursor file was located. Previous cursor inferred from WordPress #38250 (semiconductors); historical independent-series assignment not confirmed. Other series untouched.",
   "last_confirmed_publication": {
-    "category_number": 4,
-    "category": "ASICs & Mining Hardware",
-    "wordpress_id": 38626,
-    "title": "Bitaxe Developers Identify 6,904 Active Hashing Units per BM1373 ASIC",
-    "url": "https://bitcoinversus.tech/2026/12/01/bitaxe-bm1373-6904-active-small-cores-naja-duo-telemetry-december-2026/",
-    "published_site_time": "2026-12-01T15:38:32-05:00",
-    "archive": "archive/2026/12/38626-bitaxe-bm1373-6904-active-small-cores-naja-duo-telemetry-december-2026.md",
-    "archive_commit": "95e8ee11132b15cb258a2434e3d61316523a1926",
+    "category_number": 5,
+    "category": "Semiconductors & Processors",
+    "wordpress_id": 38648,
+    "title": "Samsung Display Plans €210 Million ams OSRAM Investment to Develop Ultra-Small MicroLEDs",
+    "url": "https://bitcoinversus.tech/2026/12/01/samsung-display-ams-osram-210-million-microled-semiconductor-manufacturing-november-2026/",
+    "published_site_time": "2026-12-01T15:42:42-05:00",
+    "archive": "archive/2026/12/38648-samsung-display-ams-osram-210-million-microled-semiconductor-manufacturing-november-2026.md",
+    "archive_commit": "33e827dbc16bd8a64447fa66d1b75f8cb53c8796",
     "status": "published with outstanding verification",
     "verification": {
       "wordpress_view": "publish",
-      "signed_out_http": 200,
+      "public_http": 200,
       "canonical_match": true,
-      "featured_media": 38622,
+      "featured_media": 38644,
       "attachment_dimensions": [
         1200,
         630
       ],
       "smartchart_catalog_review": 100,
-      "chart_decision": "Core count comparison given in prose; no numerical table. No article-specific chart added.",
+      "chart_decision": "No numerical table; footprint scaling described in prose. No article-specific chart added.",
       "primary_sources": [
-        "https://github.com/bitaxeorg/ESP-Miner/issues/2102",
-        "https://github.com/bitaxeorg/ESP-Miner/issues/2106",
-        "https://github.com/bitaxeorg/naja-duo"
+        "https://global.samsungdisplay.com/31499?type=main",
+        "https://ams-osram.com/documents/d/ams-osram/ad-hoc_2026_en_ams-osram-strategic-sdc-partnership",
+        "https://ams-osram.cn/documents/d/ams-osram/ams-osram-strategic-sdc-partnership"
       ],
-      "primary_issue_closed": "2026-12-01",
-      "historical_reddit": "https://www.reddit.com/r/SoloSatoshi/comments/1w83f0m/bitaxe_naja_duo_full_detailed_video_review_is/",
-      "reddit_directly_opened": true,
+      "source_pdf_pages_visually_inspected": [
+        "Regulatory announcement page 1",
+        "Investor presentation page 5"
+      ],
+      "official_pdf_media": 38641,
+      "pdf_object_present": true,
+      "reddit_discovery": "https://www.reddit.com/r/u_spgcsm/comments/1y9booh/semiconductor_industry_weekly_update_week_48_2026/",
+      "reddit_source_opened": true,
       "reddit_blockquote_present": true,
-      "contextual_youtube": "gknNIwWRnR8",
+      "contextual_youtube": "zmA5zIgI184",
       "video_iframe_present": true,
       "internal_links_in_rendered_body": 4,
       "internal_link_http_status": [
@@ -71,17 +76,18 @@
         200
       ],
       "aws_exclusion": "No AWS references in rendered article body.",
-      "duplicate_check": "Targeted WordPress and GitHub searches found no matching story."
+      "duplicate_check": "Canon FPA-6300AS6 rejected because existing post 35531; Samsung Display ams OSRAM targeted WP and GitHub searches found no dedicated matching story."
     },
     "verification_limits": [
-      "Approved original watermark not applied or verified.",
-      "Original developer issue linked; historical Reddit and video provide hardware context, not the December announcement. No exact current social announcement embedded.",
-      "Direct YouTube retrieval failed; actual playback, interactive Reddit rendering, public cover pixels and desktop/mobile appearance not independently tested."
+      "Approved original watermark not recovered or applied; Library asset search returned no results.",
+      "Original Reddit discovery roundup is secondary reporting, not an official company social announcement.",
+      "Actual public cover pixels, PDF scrolling, video playback, interactive Reddit rendering and desktop/mobile appearance not independently tested.",
+      "No article-specific SmartChart added."
     ]
   },
   "next_category": {
-    "number": 5,
-    "name": "Semiconductors & Processors",
+    "number": 6,
+    "name": "Artificial Intelligence",
     "eligibility": "Next in sequence; resolve outstanding QA or obtain editor acceptance before advancing."
   },
   "history": [
@@ -898,6 +904,60 @@
         "Approved original watermark not applied or verified.",
         "Original developer issue linked; historical Reddit and video provide hardware context, not the December announcement. No exact current social announcement embedded.",
         "Direct YouTube retrieval failed; actual playback, interactive Reddit rendering, public cover pixels and desktop/mobile appearance not independently tested."
+      ]
+    },
+    {
+      "category_number": 5,
+      "category": "Semiconductors & Processors",
+      "wordpress_id": 38648,
+      "title": "Samsung Display Plans €210 Million ams OSRAM Investment to Develop Ultra-Small MicroLEDs",
+      "url": "https://bitcoinversus.tech/2026/12/01/samsung-display-ams-osram-210-million-microled-semiconductor-manufacturing-november-2026/",
+      "published_site_time": "2026-12-01T15:42:42-05:00",
+      "archive": "archive/2026/12/38648-samsung-display-ams-osram-210-million-microled-semiconductor-manufacturing-november-2026.md",
+      "archive_commit": "33e827dbc16bd8a64447fa66d1b75f8cb53c8796",
+      "status": "published with outstanding verification",
+      "verification": {
+        "wordpress_view": "publish",
+        "public_http": 200,
+        "canonical_match": true,
+        "featured_media": 38644,
+        "attachment_dimensions": [
+          1200,
+          630
+        ],
+        "smartchart_catalog_review": 100,
+        "chart_decision": "No numerical table; footprint scaling described in prose. No article-specific chart added.",
+        "primary_sources": [
+          "https://global.samsungdisplay.com/31499?type=main",
+          "https://ams-osram.com/documents/d/ams-osram/ad-hoc_2026_en_ams-osram-strategic-sdc-partnership",
+          "https://ams-osram.cn/documents/d/ams-osram/ams-osram-strategic-sdc-partnership"
+        ],
+        "source_pdf_pages_visually_inspected": [
+          "Regulatory announcement page 1",
+          "Investor presentation page 5"
+        ],
+        "official_pdf_media": 38641,
+        "pdf_object_present": true,
+        "reddit_discovery": "https://www.reddit.com/r/u_spgcsm/comments/1y9booh/semiconductor_industry_weekly_update_week_48_2026/",
+        "reddit_source_opened": true,
+        "reddit_blockquote_present": true,
+        "contextual_youtube": "zmA5zIgI184",
+        "video_iframe_present": true,
+        "internal_links_in_rendered_body": 4,
+        "internal_link_http_status": [
+          200,
+          200,
+          200,
+          200
+        ],
+        "aws_exclusion": "No AWS references in rendered article body.",
+        "duplicate_check": "Canon FPA-6300AS6 rejected because existing post 35531; Samsung Display ams OSRAM targeted WP and GitHub searches found no dedicated matching story."
+      },
+      "verification_limits": [
+        "Approved original watermark not recovered or applied; Library asset search returned no results.",
+        "Original Reddit discovery roundup is secondary reporting, not an official company social announcement.",
+        "Actual public cover pixels, PDF scrolling, video playback, interactive Reddit rendering and desktop/mobile appearance not independently tested.",
+        "No article-specific SmartChart added."
       ]
     }
   ],
