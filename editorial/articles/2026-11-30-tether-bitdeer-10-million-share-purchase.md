@@ -4,6 +4,7 @@ Published: 2026-11-30
 WordPress: https://bitcoinversus.tech/2026/11/30/tether-10-million-bitdeer-share-purchase-17-9-percent-november-2026/
 Post ID: 38244
 Independent story lineup: #6 (QA pending)
+QA correction: Removed unsupported Binance Square embed; replaced with attributed Binance News report and direct source link. Actual screenshot unavailable.
 Featured media: 38237
 SmartCharts: 38239, 38240
 
@@ -11,14 +12,8 @@ SmartCharts: 38239, 38240
 <p>Tether's investment group acquired 3,715,943 Class A shares of Bitcoin mining and AI infrastructure company Bitdeer Technologies Group (NASDAQ: BTDR) on November 25, 2026. An amended <a href="https://www.sec.gov/Archives/edgar/data/2025889/000110465926132244/0001104659-26-132244-index.htm">Schedule 13D filed November 27</a> discloses the purchases and a resulting 41,445,453-share position. The transaction illustrates the intersection between stablecoin businesses and capital-intensive computing infrastructure, a relationship also evident in our coverage of <a href="https://bitcoinversus.tech/2026/10/24/tether-mdk-15-bitcoin-mining-companies-open-source-automation/">Tether's open-source mining automation initiative</a>.</p>
 <!-- /wp:paragraph -->
 
-<!-- wp:embed {"url":"https://www.binance.com/en/square/post/392853212448087","type":"rich","responsive":true} -->
-<figure class="wp-block-embed is-type-rich"><div class="wp-block-embed__wrapper">
-https://www.binance.com/en/square/post/392853212448087
-</div></figure>
-<!-- /wp:embed -->
-
 <!-- wp:paragraph -->
-<p>Crypto Economy reported the transaction on <a href="https://www.binance.com/en/square/post/392853212448087">Binance Square</a>, linking the regulatory disclosure. The filing, rather than commentary about the investment, establishes the transaction details.</p>
+<p><a href="https://www.binance.com/en/square/post/392757822140015">Binance News reported on Binance Square</a> that Tether acquired approximately 3.72 million Bitdeer shares in two open-market transactions. Its report cites the SEC disclosure and confirms the resulting 17.9% Class A stake. The regulatory filing remains the primary source for the transaction.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:heading -->
