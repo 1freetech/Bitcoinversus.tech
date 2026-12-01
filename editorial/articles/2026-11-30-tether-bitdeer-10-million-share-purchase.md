@@ -4,16 +4,12 @@ Published: 2026-11-30
 WordPress: https://bitcoinversus.tech/2026/11/30/tether-10-million-bitdeer-share-purchase-17-9-percent-november-2026/
 Post ID: 38244
 Independent story lineup: #6 (QA pending)
-QA correction: Exact original Binance Square source link restored; inline preview unavailable. Screenshot import #38248 not visually verified and not inserted.
+QA correction: Per user instruction, original Binance Square URL is a contextual hyperlink in the opening paragraph; standalone source notice and alternate link removed.
 Featured media: 38237
 SmartCharts: 38239, 38240
 
 <!-- wp:paragraph -->
-<p>Tether's investment group acquired 3,715,943 Class A shares of Bitcoin mining and AI infrastructure company Bitdeer Technologies Group (NASDAQ: BTDR) on November 25, 2026. An amended <a href="https://www.sec.gov/Archives/edgar/data/2025889/000110465926132244/0001104659-26-132244-index.htm">Schedule 13D filed November 27</a> discloses the purchases and a resulting 41,445,453-share position. The transaction illustrates the intersection between stablecoin businesses and capital-intensive computing infrastructure, a relationship also evident in our coverage of <a href="https://bitcoinversus.tech/2026/10/24/tether-mdk-15-bitcoin-mining-companies-open-source-automation/">Tether's open-source mining automation initiative</a>.</p>
-<!-- /wp:paragraph -->
-
-<!-- wp:paragraph -->
-<p><a href="https://www.binance.com/en/square/post/392853212448087">Original Binance Square post</a> (inline preview unavailable). A separate <a href="https://www.binance.com/en/square/post/392757822140015">Binance News report</a> describes the acquisition of approximately 3.72 million Bitdeer shares in two open-market transactions. The SEC disclosure remains the primary source for the transaction.</p>
+<p>Tether's investment group acquired 3,715,943 Class A shares of Bitcoin mining and AI infrastructure company Bitdeer Technologies Group (NASDAQ: BTDR) on November 25, 2026. An amended <a href="https://www.sec.gov/Archives/edgar/data/2025889/000110465926132244/0001104659-26-132244-index.htm">Schedule 13D filed November 27</a> discloses the purchases and a resulting 41,445,453-share position. The transaction illustrates the intersection between stablecoin businesses and capital-intensive computing infrastructure, a relationship also evident in our coverage of <a href="https://bitcoinversus.tech/2026/10/24/tether-mdk-15-bitcoin-mining-companies-open-source-automation/">Tether's open-source mining automation initiative</a>. The transaction also received <a href="https://www.binance.com/en/square/post/392853212448087">coverage on Binance Square</a>.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:heading -->
