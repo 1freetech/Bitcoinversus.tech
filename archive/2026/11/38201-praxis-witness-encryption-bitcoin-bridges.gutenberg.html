@@ -1,0 +1,83 @@
+<!-- wp:paragraph -->
+<p>A November 21, 2026 cryptography preprint by David Tse, Nikhil Vanjani and Psi Vesely proposes a general-purpose mechanism for unlocking encrypted information when a mathematical condition is satisfied. The 66-page <a href="https://eprint.iacr.org/2026/2971">Praxis paper</a>, approved for posting by the Cryptology ePrint Archive on November 23, has implications for Bitcoin infrastructure because a conditional release mechanism could reduce reliance on intermediaries. It remains a research construction rather than a deployed Bitcoin bridge. Our earlier <a href="https://bitcoinversus.tech/2026/10/03/shielded-bitcoin-zcash-style-privacy-no-consensus-change/">Shielded Bitcoin analysis</a> examined another approach to extending Bitcoin functionality without changing its consensus rules.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Co-author David Tse announced the research on November 23:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:embed {"url":"https://twitter.com/dntse/status/2124858372386337089","type":"rich","providerNameSlug":"twitter","responsive":true} -->
+<figure class="wp-block-embed is-type-rich is-provider-twitter wp-block-embed-twitter"><div class="wp-block-embed__wrapper">
+https://twitter.com/dntse/status/2124858372386337089
+</div></figure>
+<!-- /wp:embed -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Replacing a human decision with a mathematical condition</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Ordinary public-key encryption associates access with possession of a private key. Witness encryption instead defines an independently checkable condition for access. A witness is evidence that satisfies the condition. For example, a program could check whether a specified transaction was included in an authenticated history. The corresponding encrypted information would become recoverable by a party holding qualifying evidence, subject to the cryptographic construction and its assumptions.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>The distinction matters for cross-chain systems. Bitcoin nodes enforce Bitcoin consensus, not arbitrary rules from another network. A bridge consequently needs a mechanism linking external events to Bitcoin spending authorization. A conditional encryption system could shift part of that responsibility into cryptographic proof verification, but cannot independently determine which external ledger should be trusted. Our <a href="https://bitcoinversus.tech/2026/11/30/chainlink-ccip-11-blockchain-support-retirement-november-2026/">cross-chain infrastructure coverage</a> illustrates why verification and interoperability remain separate engineering concerns.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Read the original research</h2>
+<!-- /wp:heading -->
+
+<!-- wp:file {"id":38196,"href":"https://bitcoinversus.wordpress.com/wp-content/uploads/2026/11/praxis-practical-witness-encryption-2026-2971.pdf","displayPreview":true} -->
+<div class="wp-block-file"><object class="wp-block-file__embed" data="https://bitcoinversus.wordpress.com/wp-content/uploads/2026/11/praxis-practical-witness-encryption-2026-2971.pdf" type="application/pdf" style="width:100%;height:500px" aria-label="Praxis: Practical Witness Encryption for NP, complete research paper"></object><a href="https://bitcoinversus.wordpress.com/wp-content/uploads/2026/11/praxis-practical-witness-encryption-2026-2971.pdf">Praxis: Practical Witness Encryption for NP (66-page PDF)</a></div>
+<!-- /wp:file -->
+
+<!-- wp:paragraph -->
+<p><em>David Tse, Nikhil Vanjani and Psi Vesely, November 2026. Unmodified preprint distributed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. <a href="https://eprint.iacr.org/2026/2971">Publisher record</a> | <a href="https://arxiv.org/abs/2611.28552">arXiv record</a>.</em></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">The cost of eliminating intermediaries</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>The authors estimate a 7.88 GiB ciphertext at their specified 100-bit security level. Section 6.3 and the comparison on page 3 describe substantial computational and storage requirements despite the improvement over earlier general constructions. The proposed system uses a Groth16 proof verifier and depends on a correctly conducted setup. The paper also provides formal proofs for specified properties using Lean 4.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>For deployment engineers, ciphertext size is not the only constraint. Replication, bandwidth, storage availability, recovery procedures and proof generation all affect service reliability. A bridge must also prevent conflicting withdrawal authorizations and establish how it handles chain reorganizations. None of those operational guarantees follows automatically from a smaller ciphertext. Our <a href="https://bitcoinversus.tech/2026/11/30/nist-cisa-ir-8587-cloud-identity-token-signing-key-security-2026/">coverage of signing-key protection</a> provides related context for designing systems that depend on verifiable authorization.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>An earlier Bitcoin Magazine interview with BitVM creator Robin Linus provides background on the bridge verification problem:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:embed {"url":"https://www.youtube.com/watch?v=lx9ZfbxEyUU","type":"video","providerNameSlug":"youtube","responsive":true} -->
+<figure class="wp-block-embed is-type-video is-provider-youtube wp-block-embed-youtube"><div class="wp-block-embed__wrapper">
+https://www.youtube.com/watch?v=lx9ZfbxEyUU
+</div></figure>
+<!-- /wp:embed -->
+
+<!-- wp:paragraph -->
+<p><em>Bitcoin Magazine, April 25, 2026. The interview discusses earlier BitVM research, not a Praxis implementation.</em></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">From cryptographic feasibility to production</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>The relevant next steps are independent cryptographic review, reproducible hardware benchmarks and an end-to-end bridge implementation with a documented security model. Developers would need to evaluate the setup ceremony, parameter choices, data availability, proof generation and recovery from failed withdrawals. The potential advance is architectural: authorization could rely more heavily on evidence than on a designated operator. As our <a href="https://bitcoinversus.tech/2026/11/19/quantum-computing-complete-guide-qubits-algorithms-bitcoin/">cryptographic computing guide</a> explains, mathematical security arguments and practical implementation security require separate evaluation. Praxis offers an avenue for further research, not proof that Bitcoin bridges are ready to operate without intermediaries.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p><em>BitcoinVersus.Tech Editor's Note: We volunteer daily to ensure the credibility of the information on our platform is Verifiably True. If you would like to support our independent research, please scan the QR code below.</em></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":24043,"sizeSlug":"large","linkDestination":"none"} -->
+<figure class="wp-block-image size-large"><img src="https://bitcoinversus.wordpress.com/wp-content/uploads/2026/10/bitcoinversus-donation-qr-5000-sats-original.png" alt="BitcoinVersus.Tech donation QR code" class="wp-image-24043" /></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p><em>BitcoinVersus.tech is not a financial advisor. The platform reports on financial subjects purely for informational purposes.</em></p>
+<!-- /wp:paragraph -->
