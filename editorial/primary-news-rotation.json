@@ -32,58 +32,42 @@
   ],
   "reconciliation_note": "New standalone primary-news ledger created because no existing canonical primary-news cursor file was located. Previous cursor inferred from WordPress #38250 (semiconductors); historical independent-series assignment not confirmed. Other series untouched.",
   "last_confirmed_publication": {
-    "category_number": 6,
-    "category": "Artificial Intelligence",
-    "wordpress_id": 38311,
-    "title": "Moonshot AI Offers Researchers Up to $20,000 in Kimi API Credits for Scientific Discovery",
-    "url": "https://bitcoinversus.tech/2026/11/30/moonshot-kimi-for-science-api-credits-research-november-2026/",
-    "published_site_time": "2026-11-30T20:55:56-05:00",
-    "archive": "archive/2026/11/38311-moonshot-kimi-for-science-api-credits-research-november-2026.md",
-    "archive_commit": "f3491ea3a4438786fdf2bef966c9bd71c0cb1ebe",
-    "status": "published with outstanding QA",
-    "user_authorization": "Explicit publication instruction after prior disclosure of cover and QA limitations.",
+    "category_number": 7,
+    "category": "AI Hardware & GPUs",
+    "wordpress_id": 38328,
+    "title": "KRAFTON Releases Raon-1 Mini, Targeting 256K-Token Inference on a Single 24 GB GPU",
+    "url": "https://bitcoinversus.tech/2026/11/30/krafton-raon-1-mini-256k-context-24gb-gpu-november-2026/",
+    "published_site_time": "2026-11-30T21:11:58-05:00",
+    "archive": "archive/2026/11/38328-krafton-raon-1-mini-256k-context-24gb-gpu-november-2026.md",
+    "archive_commit": "ed953863fc0b3606b7197cf70b8faa624ecb3997",
+    "status": "published",
     "verification": {
       "wordpress_view": "publish",
       "signed_out_http": 200,
       "canonical_match": true,
-      "featured_media": 38326,
+      "featured_media": 38337,
       "attachment_dimensions": [
         1200,
         630
       ],
-      "original_x_post": "2126154696947871760",
+      "original_x_post": "2125292128884654433",
       "rendered_tweet_markup": true,
-      "official_artwork_media": 38303,
+      "contextual_youtube": "IRZqAdKcNTE",
+      "youtube_markup_present": true,
       "internal_links_in_rendered_body": 4,
-      "smartchart_catalog_review": {
-        "reviewed": 100,
-        "decision": "No quantitative table or comparative dataset; no chart forced.",
-        "sources": [
-          "https://github.com/1freetech/SmartChart/blob/main/atlas/catalog.json",
-          "https://github.com/1freetech/SmartChart/blob/main/atlas/extension/catalog.json",
-          "https://github.com/1freetech/SmartChart/blob/main/docs/more-chart-inputs.md"
-        ]
-      },
-      "followup_qa": {
-        "date": "2026-11-30",
-        "wordpress_status": "publish",
-        "featured_media": 38326,
-        "original_x_post_still_present": true,
-        "desktop_screenshot_status": "ready; image pixels inaccessible",
-        "mobile_screenshot_status": "ready; image pixels inaccessible",
-        "cover_retrieval": "Container DNS failure; direct web image fetch inaccessible; download tool refused inaccessible URL.",
-        "reference_asset_search": "No saved reference image; library returned prior branded covers but no verified standalone approved watermark."
-      }
+      "primary_source": "https://huggingface.co/KRAFTON/Raon-1-mini",
+      "duplicate_check": "WordPress Raon-1 mini returned only existing draft 38328; GitHub text search empty."
     },
-    "outstanding": [
-      "Exact approved watermark not applied; existing cover bytes and original standalone approved asset not retrieved.",
-      "Actual reader-visible cover pixels, interactive X rendering, and desktop/mobile screenshot pixels not inspected."
+    "verification_limits": [
+      "Approved watermark not established; original cover generated without logo.",
+      "Interactive playback and actual public desktop/mobile visual inspection not established.",
+      "SmartChart no numerical table; per-story full catalog review not established."
     ]
   },
   "next_category": {
-    "number": 7,
-    "name": "AI Hardware & GPUs",
-    "eligibility": "Hold new publication until #6 outstanding mandatory QA is resolved or editor authorizes advancement."
+    "number": 8,
+    "name": "Data Centers",
+    "eligibility": "Next in sequence; preserve verification limitations and perform mandatory QA."
   },
   "history": [
     {
@@ -102,7 +86,7 @@
       "published_site_time": "2026-11-30T20:55:56-05:00",
       "archive": "archive/2026/11/38311-moonshot-kimi-for-science-api-credits-research-november-2026.md",
       "archive_commit": "f3491ea3a4438786fdf2bef966c9bd71c0cb1ebe",
-      "status": "published with outstanding QA",
+      "status": "published; accepted by editor",
       "user_authorization": "Explicit publication instruction after prior disclosure of cover and QA limitations.",
       "verification": {
         "wordpress_view": "publish",
@@ -140,6 +124,45 @@
       "outstanding": [
         "Exact approved watermark not applied; existing cover bytes and original standalone approved asset not retrieved.",
         "Actual reader-visible cover pixels, interactive X rendering, and desktop/mobile screenshot pixels not inspected."
+      ],
+      "editor_acceptance": {
+        "date": "2026-11-30",
+        "statement": "It’s a valid post, no defect found . Post next now",
+        "rotation_hold_released": true,
+        "independent_visual_verification_limits_retained": true
+      }
+    },
+    {
+      "category_number": 7,
+      "category": "AI Hardware & GPUs",
+      "wordpress_id": 38328,
+      "title": "KRAFTON Releases Raon-1 Mini, Targeting 256K-Token Inference on a Single 24 GB GPU",
+      "url": "https://bitcoinversus.tech/2026/11/30/krafton-raon-1-mini-256k-context-24gb-gpu-november-2026/",
+      "published_site_time": "2026-11-30T21:11:58-05:00",
+      "archive": "archive/2026/11/38328-krafton-raon-1-mini-256k-context-24gb-gpu-november-2026.md",
+      "archive_commit": "ed953863fc0b3606b7197cf70b8faa624ecb3997",
+      "status": "published",
+      "verification": {
+        "wordpress_view": "publish",
+        "signed_out_http": 200,
+        "canonical_match": true,
+        "featured_media": 38337,
+        "attachment_dimensions": [
+          1200,
+          630
+        ],
+        "original_x_post": "2125292128884654433",
+        "rendered_tweet_markup": true,
+        "contextual_youtube": "IRZqAdKcNTE",
+        "youtube_markup_present": true,
+        "internal_links_in_rendered_body": 4,
+        "primary_source": "https://huggingface.co/KRAFTON/Raon-1-mini",
+        "duplicate_check": "WordPress Raon-1 mini returned only existing draft 38328; GitHub text search empty."
+      },
+      "verification_limits": [
+        "Approved watermark not established; original cover generated without logo.",
+        "Interactive playback and actual public desktop/mobile visual inspection not established.",
+        "SmartChart no numerical table; per-story full catalog review not established."
       ]
     }
   ]
