@@ -32,49 +32,51 @@
   ],
   "reconciliation_note": "New standalone primary-news ledger created because no existing canonical primary-news cursor file was located. Previous cursor inferred from WordPress #38250 (semiconductors); historical independent-series assignment not confirmed. Other series untouched.",
   "last_confirmed_publication": {
-    "category_number": 15,
-    "category": "Renewable Energy",
-    "wordpress_id": 28713,
-    "title": "Bharat Petroleum Orders Mumbai Wave-Energy Site Assessment",
-    "url": "https://bitcoinversus.tech/2026/11/30/bharat-petroleum-eco-wave-power-mumbai-site-assessment-2026/",
-    "published_site_time": "2026-11-30T23:21:09-05:00",
-    "archive": "archive/2026/11/28713-bharat-petroleum-eco-wave-power-mumbai-site-assessment-2026.md",
-    "archive_commit": "38d29c4c3645e3c8af6631c5de8c798f86749846",
+    "category_number": 16,
+    "category": "Electrical Engineering",
+    "wordpress_id": 38376,
+    "title": "ABB Introduces 6,000 A Modular Switchgear With Upgradable Circuit Breaker Protection",
+    "url": "https://bitcoinversus.tech/2026/11/30/abb-reliagear-sg-3-6000a-modular-switchgear-electrical-protection-november-2026/",
+    "published_site_time": "2026-11-30T23:25:38-05:00",
+    "archive": "archive/2026/11/38376-abb-reliagear-sg-3-6000a-modular-switchgear-electrical-protection-november-2026.md",
+    "archive_commit": "d115d5ff01681ef613205d87c1522ca34aa39abd",
     "status": "published with outstanding verification",
     "verification": {
       "wordpress_view": "publish",
       "signed_out_http": 200,
       "canonical_match": true,
-      "featured_media": 38425,
+      "featured_media": 38446,
       "attachment_dimensions": [
         1200,
         630
       ],
       "smartchart_catalog_review": 100,
-      "chart_decision": "No matched quantitative pilot dataset or numerical table.",
-      "credited_photographs": [
-        28710,
-        28711
+      "chart_decision": "No numerical table or matched performance dataset.",
+      "video_ids": [
+        "xEAM_ti5xn0",
+        "HSANjiQGFgU"
       ],
-      "contextual_ap_youtube": "WvwSJjHh18M",
-      "youtube_iframe_present": true,
+      "video_iframe_markup_present": true,
       "internal_links_in_rendered_body": 4,
       "aws_exclusion": "No AWS references in rendered article body.",
       "primary_sources": [
-        "https://www.sec.gov/Archives/edgar/data/1846715/000121390026113574/ea031001401ex99-1.htm",
-        "https://www.ecowavepower.com/eco-wave-power-announces-major-milestone-in-collaboration-with-fortune-500-energy-giant-bharat-petroleum-as-first-purchase-order-is-issued-for-wave-energy-project-in-india/"
+        "https://electrification.us.abb.com/products/switchgear/reliagear-sg-30",
+        "https://electrification.us.abb.com/news"
       ],
-      "duplicate_check": "Targeted WordPress search returned existing draft 28713 only; GitHub slug search empty."
+      "manufacturer_photo": "Viewed source photograph; WordPress upload timed out twice, linked source in article instead.",
+      "duplicate_check": "WordPress returned only existing draft 38376; GitHub slug search empty."
     },
     "verification_limits": [
       "Approved original watermark not applied or verified.",
-      "Official announcement located in LinkedIn company feed, but exact individual post link or usable screenshot unavailable; no broken LinkedIn embed inserted.",
-      "Actual cover pixels, video playback and desktop/mobile visual appearance not independently inspected."
+      "ABB social announcement found in LinkedIn repost, but original individual post screenshot unavailable; no broken LinkedIn embed inserted.",
+      "Video markup present; direct YouTube retrieval failed, playback and content not independently reverified.",
+      "Actual cover pixels and desktop/mobile appearance not independently inspected.",
+      "PDF technical presentation screenshot failed with cache miss; manufacturer HTML specifications verified."
     ]
   },
   "next_category": {
-    "number": 16,
-    "name": "Electrical Engineering",
+    "number": 17,
+    "name": "Mechanical & Industrial Engineering",
     "eligibility": "Next in sequence; resolve outstanding QA or obtain editor acceptance before advancing."
   },
   "history": [
@@ -477,6 +479,49 @@
         "Approved original watermark not applied or verified.",
         "Official announcement located in LinkedIn company feed, but exact individual post link or usable screenshot unavailable; no broken LinkedIn embed inserted.",
         "Actual cover pixels, video playback and desktop/mobile visual appearance not independently inspected."
+      ]
+    },
+    {
+      "category_number": 16,
+      "category": "Electrical Engineering",
+      "wordpress_id": 38376,
+      "title": "ABB Introduces 6,000 A Modular Switchgear With Upgradable Circuit Breaker Protection",
+      "url": "https://bitcoinversus.tech/2026/11/30/abb-reliagear-sg-3-6000a-modular-switchgear-electrical-protection-november-2026/",
+      "published_site_time": "2026-11-30T23:25:38-05:00",
+      "archive": "archive/2026/11/38376-abb-reliagear-sg-3-6000a-modular-switchgear-electrical-protection-november-2026.md",
+      "archive_commit": "d115d5ff01681ef613205d87c1522ca34aa39abd",
+      "status": "published with outstanding verification",
+      "verification": {
+        "wordpress_view": "publish",
+        "signed_out_http": 200,
+        "canonical_match": true,
+        "featured_media": 38446,
+        "attachment_dimensions": [
+          1200,
+          630
+        ],
+        "smartchart_catalog_review": 100,
+        "chart_decision": "No numerical table or matched performance dataset.",
+        "video_ids": [
+          "xEAM_ti5xn0",
+          "HSANjiQGFgU"
+        ],
+        "video_iframe_markup_present": true,
+        "internal_links_in_rendered_body": 4,
+        "aws_exclusion": "No AWS references in rendered article body.",
+        "primary_sources": [
+          "https://electrification.us.abb.com/products/switchgear/reliagear-sg-30",
+          "https://electrification.us.abb.com/news"
+        ],
+        "manufacturer_photo": "Viewed source photograph; WordPress upload timed out twice, linked source in article instead.",
+        "duplicate_check": "WordPress returned only existing draft 38376; GitHub slug search empty."
+      },
+      "verification_limits": [
+        "Approved original watermark not applied or verified.",
+        "ABB social announcement found in LinkedIn repost, but original individual post screenshot unavailable; no broken LinkedIn embed inserted.",
+        "Video markup present; direct YouTube retrieval failed, playback and content not independently reverified.",
+        "Actual cover pixels and desktop/mobile appearance not independently inspected.",
+        "PDF technical presentation screenshot failed with cache miss; manufacturer HTML specifications verified."
       ]
     }
   ],
