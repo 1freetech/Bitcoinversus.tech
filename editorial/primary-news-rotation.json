@@ -32,49 +32,60 @@
   ],
   "reconciliation_note": "New standalone primary-news ledger created because no existing canonical primary-news cursor file was located. Previous cursor inferred from WordPress #38250 (semiconductors); historical independent-series assignment not confirmed. Other series untouched.",
   "last_confirmed_publication": {
-    "category_number": 1,
-    "category": "Bitcoin",
-    "wordpress_id": 38573,
-    "title": "Bitcoin Developers Revisit BIP Editor Staffing as Osuntokun Plans Year-End Departure",
-    "url": "https://bitcoinversus.tech/2026/12/01/bitcoin-bip-editor-team-refresh-osuntokun-year-end-departure-december-2026/",
-    "published_site_time": "2026-12-01T14:54:37-05:00",
-    "archive": "archive/2026/12/38573-bitcoin-bip-editor-team-refresh-osuntokun-year-end-departure-december-2026.md",
-    "archive_commit": "e01c23ea226250fc53a8a494ec5ea1c66ece9ad0",
+    "category_number": 2,
+    "category": "Bitcoin Mining",
+    "wordpress_id": 38580,
+    "title": "American Bitcoin’s $460 Million Hut 8 Agreement Puts 14.9 EH/s of Mining Capacity in Transition",
+    "url": "https://bitcoinversus.tech/2026/12/01/american-bitcoin-hut8-460-million-miner-relocation-149-ehs-december-2026/",
+    "published_site_time": "2026-12-01T15:29:53-05:00",
+    "archive": "archive/2026/12/38580-american-bitcoin-hut8-460-million-miner-relocation-149-ehs-december-2026.md",
+    "archive_commit": "d8c28f76946477f270992e391fd39bce5913ace2",
     "status": "published with outstanding verification",
     "verification": {
       "wordpress_view": "publish",
       "signed_out_http": 200,
       "canonical_match": true,
-      "featured_media": 38571,
+      "featured_media": 38578,
       "attachment_dimensions": [
         1200,
         630
       ],
       "smartchart_catalog_review": 100,
-      "chart_decision": "Qualitative governance story, no numerical table or matched quantitative series.",
-      "reddit_discovery_post": "https://www.reddit.com/r/Bitcoin/comments/1y6td7w/bitcoin_core_and_cln_disclosures_bip_editors/",
-      "reddit_source_directly_opened": true,
+      "smartchart_media": 38585,
+      "smartchart_type": "Horizontal bar",
+      "smartchart_generation": "Custom renderer using SmartChart format and colors; generated source pixels visually inspected, not independently inspected on published page.",
+      "chart_values_ehs": [
+        25,
+        14.9,
+        10.1
+      ],
+      "official_pdf_media": 38576,
+      "pdf_object_present": true,
+      "source_pdf_pages_visually_inspected": [
+        4,
+        5
+      ],
+      "reddit_secondary_post": "https://www.reddit.com/r/MarketFluxHub/comments/1ya2tf1/american_bitcoin_to_receive_up_to_460_million/",
       "reddit_blockquote_present": true,
-      "contextual_youtube": "gqZY8K2C52I",
+      "contextual_youtube": "N-YQFnBJcoA",
       "video_iframe_present": true,
       "internal_links_in_rendered_body": 4,
       "aws_exclusion": "No AWS references in rendered article body.",
       "primary_sources": [
-        "https://groups.google.com/g/bitcoindev/c/zCmHEGbCADQ/m/0nXgyto-AQAJ",
-        "https://bitcoin.org/bip/3/",
-        "https://bitcoinops.org/en/newsletters/2026/11/27/"
+        "https://www.abtc.com/news-and-insights/460-million-transaction-announcement",
+        "https://www.sec.gov/Archives/edgar/data/1755953/000119312526482829/abtc-20261127.htm"
       ],
       "duplicate_check": "Targeted WordPress and GitHub searches returned no matching story."
     },
     "verification_limits": [
       "Approved original watermark not applied or verified.",
-      "Actual cover pixels, interactive Reddit rendering, video playback and desktop/mobile appearance not independently inspected.",
-      "YouTube interview identified by indexed description; historical context, not footage of November discussion."
+      "Original company social announcement not found; secondary Reddit discussion embedded and correctly identified.",
+      "Actual public cover and chart pixels, PDF scrolling, Reddit interaction, video playback, and desktop/mobile appearance not independently tested."
     ]
   },
   "next_category": {
-    "number": 2,
-    "name": "Bitcoin Mining",
+    "number": 3,
+    "name": "Cryptocurrency",
     "eligibility": "Next in sequence; resolve outstanding QA or obtain editor acceptance before advancing."
   },
   "history": [
@@ -743,6 +754,58 @@
         "Approved original watermark not applied or verified.",
         "Actual cover pixels, interactive Reddit rendering, video playback and desktop/mobile appearance not independently inspected.",
         "YouTube interview identified by indexed description; historical context, not footage of November discussion."
+      ]
+    },
+    {
+      "category_number": 2,
+      "category": "Bitcoin Mining",
+      "wordpress_id": 38580,
+      "title": "American Bitcoin’s $460 Million Hut 8 Agreement Puts 14.9 EH/s of Mining Capacity in Transition",
+      "url": "https://bitcoinversus.tech/2026/12/01/american-bitcoin-hut8-460-million-miner-relocation-149-ehs-december-2026/",
+      "published_site_time": "2026-12-01T15:29:53-05:00",
+      "archive": "archive/2026/12/38580-american-bitcoin-hut8-460-million-miner-relocation-149-ehs-december-2026.md",
+      "archive_commit": "d8c28f76946477f270992e391fd39bce5913ace2",
+      "status": "published with outstanding verification",
+      "verification": {
+        "wordpress_view": "publish",
+        "signed_out_http": 200,
+        "canonical_match": true,
+        "featured_media": 38578,
+        "attachment_dimensions": [
+          1200,
+          630
+        ],
+        "smartchart_catalog_review": 100,
+        "smartchart_media": 38585,
+        "smartchart_type": "Horizontal bar",
+        "smartchart_generation": "Custom renderer using SmartChart format and colors; generated source pixels visually inspected, not independently inspected on published page.",
+        "chart_values_ehs": [
+          25,
+          14.9,
+          10.1
+        ],
+        "official_pdf_media": 38576,
+        "pdf_object_present": true,
+        "source_pdf_pages_visually_inspected": [
+          4,
+          5
+        ],
+        "reddit_secondary_post": "https://www.reddit.com/r/MarketFluxHub/comments/1ya2tf1/american_bitcoin_to_receive_up_to_460_million/",
+        "reddit_blockquote_present": true,
+        "contextual_youtube": "N-YQFnBJcoA",
+        "video_iframe_present": true,
+        "internal_links_in_rendered_body": 4,
+        "aws_exclusion": "No AWS references in rendered article body.",
+        "primary_sources": [
+          "https://www.abtc.com/news-and-insights/460-million-transaction-announcement",
+          "https://www.sec.gov/Archives/edgar/data/1755953/000119312526482829/abtc-20261127.htm"
+        ],
+        "duplicate_check": "Targeted WordPress and GitHub searches returned no matching story."
+      },
+      "verification_limits": [
+        "Approved original watermark not applied or verified.",
+        "Original company social announcement not found; secondary Reddit discussion embedded and correctly identified.",
+        "Actual public cover and chart pixels, PDF scrolling, Reddit interaction, video playback, and desktop/mobile appearance not independently tested."
       ]
     }
   ],
