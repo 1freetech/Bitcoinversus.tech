@@ -4,7 +4,7 @@ Published: 2026-11-30
 WordPress: https://bitcoinversus.tech/2026/11/30/tether-10-million-bitdeer-share-purchase-17-9-percent-november-2026/
 Post ID: 38244
 Independent story lineup: #6 (QA pending)
-QA correction: Removed unsupported Binance Square embed; replaced with attributed Binance News report and direct source link. Actual screenshot unavailable.
+QA correction: Exact original Binance Square source link restored; inline preview unavailable. Screenshot import #38248 not visually verified and not inserted.
 Featured media: 38237
 SmartCharts: 38239, 38240
 
@@ -13,7 +13,7 @@ SmartCharts: 38239, 38240
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph -->
-<p><a href="https://www.binance.com/en/square/post/392757822140015">Binance News reported on Binance Square</a> that Tether acquired approximately 3.72 million Bitdeer shares in two open-market transactions. Its report cites the SEC disclosure and confirms the resulting 17.9% Class A stake. The regulatory filing remains the primary source for the transaction.</p>
+<p><a href="https://www.binance.com/en/square/post/392853212448087">Original Binance Square post</a> (inline preview unavailable). A separate <a href="https://www.binance.com/en/square/post/392757822140015">Binance News report</a> describes the acquisition of approximately 3.72 million Bitdeer shares in two open-market transactions. The SEC disclosure remains the primary source for the transaction.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:heading -->
