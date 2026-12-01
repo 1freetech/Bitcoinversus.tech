@@ -32,42 +32,50 @@
   ],
   "reconciliation_note": "New standalone primary-news ledger created because no existing canonical primary-news cursor file was located. Previous cursor inferred from WordPress #38250 (semiconductors); historical independent-series assignment not confirmed. Other series untouched.",
   "last_confirmed_publication": {
-    "category_number": 20,
-    "category": "Gaming",
-    "wordpress_id": 38539,
-    "title": "No Man’s Sky Targets Sharper PS5 Graphics With Sony’s QSSR Upscaling",
-    "url": "https://bitcoinversus.tech/2026/12/01/no-mans-sky-ps5-qssr-upscaling-hello-games-november-2026/",
-    "published_site_time": "2026-12-01T14:51:16-05:00",
-    "archive": "archive/2026/12/38539-no-mans-sky-ps5-qssr-upscaling-hello-games-november-2026.md",
-    "archive_commit": "b85ebc52429dcc207a660217e691fe8cb4037c17",
-    "status": "published; accepted by editor with outstanding verification",
-    "user_authorization": "Publish Gaming draft #38539 now with the explicitly disclosed outstanding verification limitations. Verify publication and update the rotation ledger.",
+    "category_number": 1,
+    "category": "Bitcoin",
+    "wordpress_id": 38573,
+    "title": "Bitcoin Developers Revisit BIP Editor Staffing as Osuntokun Plans Year-End Departure",
+    "url": "https://bitcoinversus.tech/2026/12/01/bitcoin-bip-editor-team-refresh-osuntokun-year-end-departure-december-2026/",
+    "published_site_time": "2026-12-01T14:54:37-05:00",
+    "archive": "archive/2026/12/38573-bitcoin-bip-editor-team-refresh-osuntokun-year-end-departure-december-2026.md",
+    "archive_commit": "e01c23ea226250fc53a8a494ec5ea1c66ece9ad0",
+    "status": "published with outstanding verification",
     "verification": {
       "wordpress_view": "publish",
-      "featured_media": 38545,
+      "signed_out_http": 200,
+      "canonical_match": true,
+      "featured_media": 38571,
       "attachment_dimensions": [
         1200,
         630
       ],
-      "original_x_post": "2126056515056599170",
-      "rendered_tweet_markup": true,
-      "youtube_markup": "6BbuDs4J_0o",
+      "smartchart_catalog_review": 100,
+      "chart_decision": "Qualitative governance story, no numerical table or matched quantitative series.",
+      "reddit_discovery_post": "https://www.reddit.com/r/Bitcoin/comments/1y6td7w/bitcoin_core_and_cln_disclosures_bip_editors/",
+      "reddit_source_directly_opened": true,
+      "reddit_blockquote_present": true,
+      "contextual_youtube": "gqZY8K2C52I",
+      "video_iframe_present": true,
       "internal_links_in_rendered_body": 4,
-      "footer_present": true,
-      "qr_media_24043_present": true,
-      "aws_exclusion": true,
-      "smartchart_catalog_review": 100
+      "aws_exclusion": "No AWS references in rendered article body.",
+      "primary_sources": [
+        "https://groups.google.com/g/bitcoindev/c/zCmHEGbCADQ/m/0nXgyto-AQAJ",
+        "https://bitcoin.org/bip/3/",
+        "https://bitcoinops.org/en/newsletters/2026/11/27/"
+      ],
+      "duplicate_check": "Targeted WordPress and GitHub searches returned no matching story."
     },
     "verification_limits": [
-      "Original approved watermark absent/unverified.",
-      "Direct X retrieval blocked; original social identity corroborated by indexed reporting.",
-      "Actual video playback, interactive X rendering, independent public cover pixels and desktop/mobile appearance not verified."
+      "Approved original watermark not applied or verified.",
+      "Actual cover pixels, interactive Reddit rendering, video playback and desktop/mobile appearance not independently inspected.",
+      "YouTube interview identified by indexed description; historical context, not footage of November discussion."
     ]
   },
   "next_category": {
-    "number": 1,
-    "name": "Bitcoin",
-    "eligibility": "Editor-directed restart on 2026-12-01. Begin next cycle at Bitcoin; preserve existing history and AWS exclusion."
+    "number": 2,
+    "name": "Bitcoin Mining",
+    "eligibility": "Next in sequence; resolve outstanding QA or obtain editor acceptance before advancing."
   },
   "history": [
     {
@@ -694,6 +702,47 @@
         "Original approved watermark absent/unverified.",
         "Direct X retrieval blocked; original social identity corroborated by indexed reporting.",
         "Actual video playback, interactive X rendering, independent public cover pixels and desktop/mobile appearance not verified."
+      ]
+    },
+    {
+      "category_number": 1,
+      "category": "Bitcoin",
+      "wordpress_id": 38573,
+      "title": "Bitcoin Developers Revisit BIP Editor Staffing as Osuntokun Plans Year-End Departure",
+      "url": "https://bitcoinversus.tech/2026/12/01/bitcoin-bip-editor-team-refresh-osuntokun-year-end-departure-december-2026/",
+      "published_site_time": "2026-12-01T14:54:37-05:00",
+      "archive": "archive/2026/12/38573-bitcoin-bip-editor-team-refresh-osuntokun-year-end-departure-december-2026.md",
+      "archive_commit": "e01c23ea226250fc53a8a494ec5ea1c66ece9ad0",
+      "status": "published with outstanding verification",
+      "verification": {
+        "wordpress_view": "publish",
+        "signed_out_http": 200,
+        "canonical_match": true,
+        "featured_media": 38571,
+        "attachment_dimensions": [
+          1200,
+          630
+        ],
+        "smartchart_catalog_review": 100,
+        "chart_decision": "Qualitative governance story, no numerical table or matched quantitative series.",
+        "reddit_discovery_post": "https://www.reddit.com/r/Bitcoin/comments/1y6td7w/bitcoin_core_and_cln_disclosures_bip_editors/",
+        "reddit_source_directly_opened": true,
+        "reddit_blockquote_present": true,
+        "contextual_youtube": "gqZY8K2C52I",
+        "video_iframe_present": true,
+        "internal_links_in_rendered_body": 4,
+        "aws_exclusion": "No AWS references in rendered article body.",
+        "primary_sources": [
+          "https://groups.google.com/g/bitcoindev/c/zCmHEGbCADQ/m/0nXgyto-AQAJ",
+          "https://bitcoin.org/bip/3/",
+          "https://bitcoinops.org/en/newsletters/2026/11/27/"
+        ],
+        "duplicate_check": "Targeted WordPress and GitHub searches returned no matching story."
+      },
+      "verification_limits": [
+        "Approved original watermark not applied or verified.",
+        "Actual cover pixels, interactive Reddit rendering, video playback and desktop/mobile appearance not independently inspected.",
+        "YouTube interview identified by indexed description; historical context, not footage of November discussion."
       ]
     }
   ],
