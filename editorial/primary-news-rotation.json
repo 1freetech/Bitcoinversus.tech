@@ -32,52 +32,42 @@
   ],
   "reconciliation_note": "New standalone primary-news ledger created because no existing canonical primary-news cursor file was located. Previous cursor inferred from WordPress #38250 (semiconductors); historical independent-series assignment not confirmed. Other series untouched.",
   "last_confirmed_publication": {
-    "category_number": 19,
-    "category": "Apple & Mobile Technology",
-    "wordpress_id": 38482,
-    "title": "Apple Music Replay ’26 Adds an All-Time Listening Analytics Dashboard",
-    "url": "https://bitcoinversus.tech/2026/11/30/apple-music-replay-26-all-time-listening-analytics-november-2026/",
-    "published_site_time": "2026-11-30T23:35:41-05:00",
-    "archive": "archive/2026/11/38482-apple-music-replay-26-all-time-listening-analytics-november-2026.md",
-    "archive_commit": "79cfafaf611baf209743597011cc00ac4df3335d",
-    "status": "published with outstanding verification",
+    "category_number": 20,
+    "category": "Gaming",
+    "wordpress_id": 38539,
+    "title": "No Man’s Sky Targets Sharper PS5 Graphics With Sony’s QSSR Upscaling",
+    "url": "https://bitcoinversus.tech/2026/12/01/no-mans-sky-ps5-qssr-upscaling-hello-games-november-2026/",
+    "published_site_time": "2026-12-01T14:51:16-05:00",
+    "archive": "archive/2026/12/38539-no-mans-sky-ps5-qssr-upscaling-hello-games-november-2026.md",
+    "archive_commit": "b85ebc52429dcc207a660217e691fe8cb4037c17",
+    "status": "published; accepted by editor with outstanding verification",
+    "user_authorization": "Publish Gaming draft #38539 now with the explicitly disclosed outstanding verification limitations. Verify publication and update the rotation ledger.",
     "verification": {
       "wordpress_view": "publish",
-      "signed_out_http": 200,
-      "canonical_match": true,
-      "featured_media": 38481,
+      "featured_media": 38545,
       "attachment_dimensions": [
         1200,
         630
       ],
-      "smartchart_catalog_review": 100,
-      "chart_decision": "Qualitative analytics article; no numerical table or comparative data requiring a chart.",
-      "reddit_discovery_post": "https://www.reddit.com/r/AppleMusic/comments/1y9cn0t/replay_all_time_section_is_this_new/",
-      "reddit_source_directly_opened": true,
-      "reddit_blockquote_present": true,
-      "official_images": [
-        38478,
-        38479
-      ],
-      "official_source_images_visually_inspected": true,
+      "original_x_post": "2126056515056599170",
+      "rendered_tweet_markup": true,
+      "youtube_markup": "6BbuDs4J_0o",
       "internal_links_in_rendered_body": 4,
-      "aws_exclusion": "No AWS references in rendered article body.",
-      "primary_sources": [
-        "https://www.apple.com/newsroom/2026/11/apple-music-replay-launches-redesigned-highlight-reel-and-all-time-view/",
-        "https://support.apple.com/en-ie/109356"
-      ],
-      "duplicate_check": "WordPress and GitHub targeted searches returned no matching story."
+      "footer_present": true,
+      "qr_media_24043_present": true,
+      "aws_exclusion": true,
+      "smartchart_catalog_review": 100
     },
     "verification_limits": [
-      "Approved original watermark not applied or verified.",
-      "Actual cover pixels and desktop/mobile browser appearance not independently inspected.",
-      "Reddit thread directly retrieved and embed markup confirmed, but interactive native rendering not tested."
+      "Original approved watermark absent/unverified.",
+      "Direct X retrieval blocked; original social identity corroborated by indexed reporting.",
+      "Actual video playback, interactive X rendering, independent public cover pixels and desktop/mobile appearance not verified."
     ]
   },
   "next_category": {
-    "number": 20,
-    "name": "Gaming",
-    "eligibility": "Next in sequence; resolve outstanding QA or obtain editor acceptance before advancing."
+    "number": 21,
+    "name": "Automotive & Electric Vehicles",
+    "eligibility": "Next in sequence; previous publication explicitly accepted with disclosed verification limitations."
   },
   "history": [
     {
@@ -671,6 +661,39 @@
         "Approved original watermark not applied or verified.",
         "Actual cover pixels and desktop/mobile browser appearance not independently inspected.",
         "Reddit thread directly retrieved and embed markup confirmed, but interactive native rendering not tested."
+      ]
+    },
+    {
+      "category_number": 20,
+      "category": "Gaming",
+      "wordpress_id": 38539,
+      "title": "No Man’s Sky Targets Sharper PS5 Graphics With Sony’s QSSR Upscaling",
+      "url": "https://bitcoinversus.tech/2026/12/01/no-mans-sky-ps5-qssr-upscaling-hello-games-november-2026/",
+      "published_site_time": "2026-12-01T14:51:16-05:00",
+      "archive": "archive/2026/12/38539-no-mans-sky-ps5-qssr-upscaling-hello-games-november-2026.md",
+      "archive_commit": "b85ebc52429dcc207a660217e691fe8cb4037c17",
+      "status": "published; accepted by editor with outstanding verification",
+      "user_authorization": "Publish Gaming draft #38539 now with the explicitly disclosed outstanding verification limitations. Verify publication and update the rotation ledger.",
+      "verification": {
+        "wordpress_view": "publish",
+        "featured_media": 38545,
+        "attachment_dimensions": [
+          1200,
+          630
+        ],
+        "original_x_post": "2126056515056599170",
+        "rendered_tweet_markup": true,
+        "youtube_markup": "6BbuDs4J_0o",
+        "internal_links_in_rendered_body": 4,
+        "footer_present": true,
+        "qr_media_24043_present": true,
+        "aws_exclusion": true,
+        "smartchart_catalog_review": 100
+      },
+      "verification_limits": [
+        "Original approved watermark absent/unverified.",
+        "Direct X retrieval blocked; original social identity corroborated by indexed reporting.",
+        "Actual video playback, interactive X rendering, independent public cover pixels and desktop/mobile appearance not verified."
       ]
     }
   ],
