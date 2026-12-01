@@ -32,46 +32,47 @@
   ],
   "reconciliation_note": "New standalone primary-news ledger created because no existing canonical primary-news cursor file was located. Previous cursor inferred from WordPress #38250 (semiconductors); historical independent-series assignment not confirmed. Other series untouched.",
   "last_confirmed_publication": {
-    "category_number": 11,
-    "category": "Programming",
-    "wordpress_id": 38381,
-    "title": "Rust Glancer 0.5.0 Targets rust-analyzer Responsiveness With Under 100 MB of Idle RAM",
-    "url": "https://bitcoinversus.tech/2026/11/30/rust-glancer-050-persistent-analysis-idle-memory-rust-language-server-november-2026/",
-    "published_site_time": "2026-11-30T22:57:36-05:00",
-    "archive": "archive/2026/11/38381-rust-glancer-050-persistent-analysis-idle-memory-rust-language-server-november-2026.md",
-    "archive_commit": "7d17b8ea266a9b5b042ccb59a51ec4064d31a3f4",
+    "category_number": 12,
+    "category": "Cybersecurity",
+    "wordpress_id": 38391,
+    "title": "easyDNS Breach Exposes Customer AWS Keys and Email Password Hashes",
+    "url": "https://bitcoinversus.tech/2026/11/30/easydns-data-breach-aws-access-keys-email-password-hashes-november-2026/",
+    "published_site_time": "2026-11-30T23:00:32-05:00",
+    "archive": "archive/2026/11/38391-easydns-data-breach-aws-access-keys-email-password-hashes-november-2026.md",
+    "archive_commit": "10ec1b6c3cc4dc1765ab38f25f12d545b6f6a765",
     "status": "published with outstanding verification",
     "verification": {
       "wordpress_view": "publish",
       "signed_out_http": 200,
       "canonical_match": true,
-      "featured_media": 38380,
+      "featured_media": 38390,
       "attachment_dimensions": [
         1200,
         630
       ],
       "smartchart_catalog_review": 100,
-      "chart_decision": "Qualitative analysis; no matched quantitative dataset reproduced.",
-      "reddit_discovery_post": "https://www.reddit.com/r/rust/comments/1y4brll/rust_glancer_050_matching_rustanalyzer_performance/",
+      "chart_decision": "Qualitative incident analysis; no comparable dataset or numerical table.",
+      "reddit_discovery_post": "https://www.reddit.com/r/pwnhub/comments/1y9cnzk/easydns_breach_exposes_100000_customer_records/",
       "rendered_reddit_blockquote": true,
-      "developer_demo_media": 38378,
-      "developer_demo_source": "https://rust-glancer.github.io/assets/2026-11-24-0_5_0/showcase.mp4",
-      "video_markup_present": true,
+      "contextual_youtube": "bib9vy5okOE",
+      "youtube_iframe_present": true,
       "internal_links_in_rendered_body": 4,
       "primary_sources": [
-        "https://rust-glancer.github.io/blog/0-5-0/",
-        "https://rust-glancer.github.io/changelog/0-5-0/"
+        "https://easydns.com/blog/2026/11/27/easydns-data-breach/",
+        "https://easydns.com/blog/2026/11/26/urgent-rotate-aws-keys-stored-in-easydns-cp-immediately/",
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html"
       ],
-      "duplicate_check": "Targeted WordPress and GitHub searches for Rust Glancer returned no matches before creation."
+      "duplicate_check": "Targeted WordPress easyDNS and GitHub easydns-data-breach searches returned no matches."
     },
     "verification_limits": [
       "Original watermark not applied or verified.",
-      "Actual cover pixels, Reddit interactive rendering, video playback and desktop/mobile browser appearance not independently inspected."
+      "Actual cover pixels, interactive media playback and desktop/mobile visual appearance not independently inspected.",
+      "Reddit is a community discovery thread, not the company announcement; independent direct web fetch of Reddit failed but WordPress blockquote present."
     ]
   },
   "next_category": {
-    "number": 12,
-    "name": "Cybersecurity",
+    "number": 13,
+    "name": "Robotics & Automation",
     "eligibility": "Next in sequence; resolve outstanding QA or obtain editor acceptance before advancing."
   },
   "history": [
@@ -312,6 +313,45 @@
       "verification_limits": [
         "Original watermark not applied or verified.",
         "Actual cover pixels, Reddit interactive rendering, video playback and desktop/mobile browser appearance not independently inspected."
+      ]
+    },
+    {
+      "category_number": 12,
+      "category": "Cybersecurity",
+      "wordpress_id": 38391,
+      "title": "easyDNS Breach Exposes Customer AWS Keys and Email Password Hashes",
+      "url": "https://bitcoinversus.tech/2026/11/30/easydns-data-breach-aws-access-keys-email-password-hashes-november-2026/",
+      "published_site_time": "2026-11-30T23:00:32-05:00",
+      "archive": "archive/2026/11/38391-easydns-data-breach-aws-access-keys-email-password-hashes-november-2026.md",
+      "archive_commit": "10ec1b6c3cc4dc1765ab38f25f12d545b6f6a765",
+      "status": "published with outstanding verification",
+      "verification": {
+        "wordpress_view": "publish",
+        "signed_out_http": 200,
+        "canonical_match": true,
+        "featured_media": 38390,
+        "attachment_dimensions": [
+          1200,
+          630
+        ],
+        "smartchart_catalog_review": 100,
+        "chart_decision": "Qualitative incident analysis; no comparable dataset or numerical table.",
+        "reddit_discovery_post": "https://www.reddit.com/r/pwnhub/comments/1y9cnzk/easydns_breach_exposes_100000_customer_records/",
+        "rendered_reddit_blockquote": true,
+        "contextual_youtube": "bib9vy5okOE",
+        "youtube_iframe_present": true,
+        "internal_links_in_rendered_body": 4,
+        "primary_sources": [
+          "https://easydns.com/blog/2026/11/27/easydns-data-breach/",
+          "https://easydns.com/blog/2026/11/26/urgent-rotate-aws-keys-stored-in-easydns-cp-immediately/",
+          "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html"
+        ],
+        "duplicate_check": "Targeted WordPress easyDNS and GitHub easydns-data-breach searches returned no matches."
+      },
+      "verification_limits": [
+        "Original watermark not applied or verified.",
+        "Actual cover pixels, interactive media playback and desktop/mobile visual appearance not independently inspected.",
+        "Reddit is a community discovery thread, not the company announcement; independent direct web fetch of Reddit failed but WordPress blockquote present."
       ]
     }
   ],
