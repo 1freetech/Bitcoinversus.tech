@@ -32,43 +32,43 @@
   ],
   "reconciliation_note": "New standalone primary-news ledger created because no existing canonical primary-news cursor file was located. Previous cursor inferred from WordPress #38250 (semiconductors); historical independent-series assignment not confirmed. Other series untouched.",
   "last_confirmed_publication": {
-    "category_number": 5,
-    "category": "Semiconductors & Processors",
-    "wordpress_id": 38648,
-    "title": "Samsung Display Plans €210 Million ams OSRAM Investment to Develop Ultra-Small MicroLEDs",
-    "url": "https://bitcoinversus.tech/2026/12/01/samsung-display-ams-osram-210-million-microled-semiconductor-manufacturing-november-2026/",
-    "published_site_time": "2026-12-01T15:42:42-05:00",
-    "archive": "archive/2026/12/38648-samsung-display-ams-osram-210-million-microled-semiconductor-manufacturing-november-2026.md",
-    "archive_commit": "33e827dbc16bd8a64447fa66d1b75f8cb53c8796",
-    "status": "published with outstanding verification",
+    "category_number": 6,
+    "category": "Artificial Intelligence",
+    "wordpress_id": 38672,
+    "title": "Ai2 Opens 1,707 Olmicro Training Checkpoints and Five Small Hybrid Language Models",
+    "url": "https://bitcoinversus.tech/2026/12/01/ai2-olmicro-1707-training-checkpoints-five-hybrid-language-models-november-2026/",
+    "published_site_time": "2026-12-01T16:18:56-05:00",
+    "archive": "archive/2026/12/38672-ai2-olmicro-1707-training-checkpoints-five-hybrid-language-models-november-2026.md",
+    "archive_commit": "3da2d618e4f63fc7cac035f30fe3d0571c362484",
+    "status": "published with outstanding functional verification",
     "verification": {
       "wordpress_view": "publish",
       "public_http": 200,
       "canonical_match": true,
-      "featured_media": 38644,
+      "featured_media": 38686,
       "attachment_dimensions": [
         1200,
         630
       ],
+      "watermark_provenance": "Recovered bitmap crop from approved original John Deere Sunset Skid-Steer Stunt Demo.png, resized and composited once bottom-left; local final JPEG visually inspected before upload.",
       "smartchart_catalog_review": 100,
-      "chart_decision": "No numerical table; footprint scaling described in prose. No article-specific chart added.",
+      "smartchart_media": 38687,
+      "smartchart_generation": "Custom grouped-bar rendering using SmartChart format and colors; local final chart visually inspected.",
       "primary_sources": [
-        "https://global.samsungdisplay.com/31499?type=main",
-        "https://ams-osram.com/documents/d/ams-osram/ad-hoc_2026_en_ams-osram-strategic-sdc-partnership",
-        "https://ams-osram.cn/documents/d/ams-osram/ams-osram-strategic-sdc-partnership"
+        "https://allenai.org/blog/olmicro",
+        "https://huggingface.co/blog/allenai/olmicro",
+        "https://allenai.org/papers/olmicro",
+        "https://github.com/allenai/olmicro"
       ],
-      "source_pdf_pages_visually_inspected": [
-        "Regulatory announcement page 1",
-        "Investor presentation page 5"
-      ],
-      "official_pdf_media": 38641,
-      "pdf_object_present": true,
-      "reddit_discovery": "https://www.reddit.com/r/u_spgcsm/comments/1y9booh/semiconductor_industry_weekly_update_week_48_2026/",
-      "reddit_source_opened": true,
-      "reddit_blockquote_present": true,
-      "contextual_youtube": "zmA5zIgI184",
-      "video_iframe_present": true,
-      "internal_links_in_rendered_body": 4,
+      "official_pdf_media": 38670,
+      "official_pdf_embed_markup": true,
+      "official_context_memory_figure": 38673,
+      "original_x_post": "https://x.com/allen_ai/status/2127440274473292054",
+      "original_x_provenance": "Corroborated by indexed launch record; direct X retrieval returned 403.",
+      "x_embed_markup": true,
+      "reddit_post": "https://www.reddit.com/r/artificial/comments/1y9oxly/ai2_releases_olmicro_five_fully_open_small/",
+      "reddit_embed_markup": true,
+      "internal_links": 4,
       "internal_link_http_status": [
         200,
         200,
@@ -76,18 +76,23 @@
         200
       ],
       "aws_exclusion": "No AWS references in rendered article body.",
-      "duplicate_check": "Canon FPA-6300AS6 rejected because existing post 35531; Samsung Display ams OSRAM targeted WP and GitHub searches found no dedicated matching story."
+      "duplicate_check": "Recheck found existing draft 38672; updated it rather than creating duplicate.",
+      "footer_present": true,
+      "qr_media": 24043,
+      "screenshot_capture_status": {
+        "desktop": "ready",
+        "mobile": "ready"
+      }
     },
     "verification_limits": [
-      "Approved original watermark not recovered or applied; Library asset search returned no results.",
-      "Original Reddit discovery roundup is secondary reporting, not an official company social announcement.",
-      "Actual public cover pixels, PDF scrolling, video playback, interactive Reddit rendering and desktop/mobile appearance not independently tested.",
-      "No article-specific SmartChart added."
+      "Actual desktop and mobile screenshot pixels inaccessible; screenshot link service reported ready but direct retrieval failed.",
+      "Interactive X/Reddit rendering, PDF scrolling, and public cover/chart/official figure pixels not independently inspected; local cover and custom chart pixels inspected before upload.",
+      "Original X permalink corroborated; direct retrieval denied."
     ]
   },
   "next_category": {
-    "number": 6,
-    "name": "Artificial Intelligence",
+    "number": 7,
+    "name": "AI Hardware & GPUs",
     "eligibility": "Next in sequence; resolve outstanding QA or obtain editor acceptance before advancing."
   },
   "history": [
@@ -958,6 +963,65 @@
         "Original Reddit discovery roundup is secondary reporting, not an official company social announcement.",
         "Actual public cover pixels, PDF scrolling, video playback, interactive Reddit rendering and desktop/mobile appearance not independently tested.",
         "No article-specific SmartChart added."
+      ]
+    },
+    {
+      "category_number": 6,
+      "category": "Artificial Intelligence",
+      "wordpress_id": 38672,
+      "title": "Ai2 Opens 1,707 Olmicro Training Checkpoints and Five Small Hybrid Language Models",
+      "url": "https://bitcoinversus.tech/2026/12/01/ai2-olmicro-1707-training-checkpoints-five-hybrid-language-models-november-2026/",
+      "published_site_time": "2026-12-01T16:18:56-05:00",
+      "archive": "archive/2026/12/38672-ai2-olmicro-1707-training-checkpoints-five-hybrid-language-models-november-2026.md",
+      "archive_commit": "3da2d618e4f63fc7cac035f30fe3d0571c362484",
+      "status": "published with outstanding functional verification",
+      "verification": {
+        "wordpress_view": "publish",
+        "public_http": 200,
+        "canonical_match": true,
+        "featured_media": 38686,
+        "attachment_dimensions": [
+          1200,
+          630
+        ],
+        "watermark_provenance": "Recovered bitmap crop from approved original John Deere Sunset Skid-Steer Stunt Demo.png, resized and composited once bottom-left; local final JPEG visually inspected before upload.",
+        "smartchart_catalog_review": 100,
+        "smartchart_media": 38687,
+        "smartchart_generation": "Custom grouped-bar rendering using SmartChart format and colors; local final chart visually inspected.",
+        "primary_sources": [
+          "https://allenai.org/blog/olmicro",
+          "https://huggingface.co/blog/allenai/olmicro",
+          "https://allenai.org/papers/olmicro",
+          "https://github.com/allenai/olmicro"
+        ],
+        "official_pdf_media": 38670,
+        "official_pdf_embed_markup": true,
+        "official_context_memory_figure": 38673,
+        "original_x_post": "https://x.com/allen_ai/status/2127440274473292054",
+        "original_x_provenance": "Corroborated by indexed launch record; direct X retrieval returned 403.",
+        "x_embed_markup": true,
+        "reddit_post": "https://www.reddit.com/r/artificial/comments/1y9oxly/ai2_releases_olmicro_five_fully_open_small/",
+        "reddit_embed_markup": true,
+        "internal_links": 4,
+        "internal_link_http_status": [
+          200,
+          200,
+          200,
+          200
+        ],
+        "aws_exclusion": "No AWS references in rendered article body.",
+        "duplicate_check": "Recheck found existing draft 38672; updated it rather than creating duplicate.",
+        "footer_present": true,
+        "qr_media": 24043,
+        "screenshot_capture_status": {
+          "desktop": "ready",
+          "mobile": "ready"
+        }
+      },
+      "verification_limits": [
+        "Actual desktop and mobile screenshot pixels inaccessible; screenshot link service reported ready but direct retrieval failed.",
+        "Interactive X/Reddit rendering, PDF scrolling, and public cover/chart/official figure pixels not independently inspected; local cover and custom chart pixels inspected before upload.",
+        "Original X permalink corroborated; direct retrieval denied."
       ]
     }
   ],
