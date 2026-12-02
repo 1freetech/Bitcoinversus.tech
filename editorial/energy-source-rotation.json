@@ -25,17 +25,11 @@
     "status": "Published; public HTTP 200 and exact archive readback verified",
     "qa": "Watermark, playback, visual QA, originating social post and in-article SmartChart outstanding"
   },
-  "active_slot": 10,
-  "active_category": "Petroleum",
+  "active_slot": 11,
+  "active_category": "Bioenergy",
   "research": {
-    "status": "published",
-    "headline": "BPCL Approves ₹1.27 Trillion Refinery and Petrochemical Complex With 9 Million Tonnes of Annual Crude Capacity",
-    "event_date": "2026-11-28",
-    "sources": [
-      "https://nsearchives.nseindia.in/corporate/BPCL22_28112026131021_SEintimationAPrefienryV6sd.pdf",
-      "https://www.reuters.com/business/energy/indias-bpcl-raise-89-billion-debt-new-andhra-refinery-2026-11-30/",
-      "https://www.reuters.com/business/energy/bpcl-talks-sell-20-stake-new-southern-india-refinery-saudi-aramco-source-says-2026-12-01/"
-    ]
+    "status": "research underway",
+    "duplicate_excluded": 36904
   },
   "other_rotations": "unchanged",
   "previous_confirmed_publication": {
@@ -47,29 +41,19 @@
     "status": "published; verified HTTP 200 and archive exact readback",
     "qa": "Watermark, actual video playback, chart pixels, complete SmartChart catalog review and original social post remain unresolved."
   },
-  "rotation_status": "Petroleum published; cursor held at #10 until QA clearance or explicit authorization to advance",
+  "rotation_status": "Editor authorized advance to #11; previous QA remains documented.",
   "previous_research": {
     "status": "published",
-    "headline": "U.S. Extends Availability of Orlando’s 464.5 MW Coal Unit Through February 2027",
-    "event_date": "2026-11-30",
-    "effective_date": "2026-12-01",
-    "expiration": "2027-02-28",
+    "headline": "BPCL Approves ₹1.27 Trillion Refinery and Petrochemical Complex With 9 Million Tonnes of Annual Crude Capacity",
+    "event_date": "2026-11-28",
     "sources": [
-      "https://www.energy.gov/ceser/federal-power-act-section-202c-orlando-utilities-commission-ouc-order-no-202-26-53",
-      "https://www.energy.gov/articles/energy-secretary-prevents-shutdown-coal-fired-power-generation-florida",
-      "https://www.ouc.com/about/news/oucs-long-term-energy-plan-ensures-affordable-and-sustainable-electricity/",
-      "https://www.edf.org/media/trump-administration-unlawfully-extends-orlando-area-coal-plant-third-time-costs-families",
-      "https://publicrecordservice.com/record/2026/12/doe-order-202-26-53-stanton-unit-1-third-202c-order-after-michigan-ruling/"
-    ],
-    "contextual_media_candidates": [
-      "https://www.youtube.com/watch?v=u0MS1D2vfGs",
-      "https://www.youtube.com/watch?v=BLH_OPhtcOY"
-    ],
-    "duplicate_check": "WordPress publish/draft/future search Stanton and GitHub Stanton found only unrelated sports articles.",
-    "data_notes": "DOE reported 66,230 MWh January 31–February 6; 464.5 MW rating reported by Public Record Service. Availability is not constant generation. OUC proposed reserve margin increase from 15% to 20%; recommendation not completed retrofit. EDF cost and legal assertions require attribution. Originating social publication and playback not verified."
+      "https://nsearchives.nseindia.in/corporate/BPCL22_28112026131021_SEintimationAPrefienryV6sd.pdf",
+      "https://www.reuters.com/business/energy/indias-bpcl-raise-89-billion-debt-new-andhra-refinery-2026-11-30/",
+      "https://www.reuters.com/business/energy/bpcl-talks-sell-20-stake-new-southern-india-refinery-saudi-aramco-source-says-2026-12-01/"
+    ]
   },
-  "next_after_petroleum_publication": {
-    "slot": 11,
-    "category": "Bioenergy"
+  "next_after_bioenergy_publication": {
+    "slot": 12,
+    "category": "Marine & Tidal Energy"
   }
 }
