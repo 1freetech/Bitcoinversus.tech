@@ -1,0 +1,31 @@
+<!-- wp:paragraph --><p>Roc reached its first numbered release on November 30, 2026, marking eight years of development for an open-source functional programming language designed for rapid builds and efficient execution. In his <a href="https://rtfeldman.com/roc-0.1.0">release announcement</a>, creator Richard Feldman confirmed version 0.1.0 and described a compiler capable of producing standalone native executables or WebAssembly. The release follows a substantial compiler rewrite from Rust to Zig, completed earlier in 2026. For readers exploring systems development, our <a href="https://bitcoinversus.tech/2026/10/08/oszig-001-what-is-zig-source-files-toolchain-first-program/">Zig toolchain lesson</a> explains the technology behind the rewritten compiler.</p><!-- /wp:paragraph -->
+
+<!-- wp:heading --><h2 class="wp-block-heading">From Source Code to Executables</h2><!-- /wp:heading -->
+
+<!-- wp:paragraph --><p>A compiler translates a source program into another representation that can execute on a target machine. Roc's compiler implementation now uses Zig, but Roc applications remain written in Roc. The distinction matters: the implementation language determines how the compiler itself is developed, while the application language determines the abstractions available to programmers. Our <a href="https://bitcoinversus.tech/2026/10/09/osrust-001-what-is-rust-rustup-rustc-cargo-ownership-first-program/">Rust fundamentals</a> introduces the original implementation language and its ownership model.</p><!-- /wp:paragraph -->
+
+<!-- wp:embed {"url":"https://www.youtube.com/watch?v=XSXGf3oN2yU","type":"video","providerNameSlug":"youtube","responsive":true,"className":"wp-embed-aspect-16-9 wp-has-aspect-ratio"} --><figure class="wp-block-embed is-type-video is-provider-youtube wp-block-embed-youtube wp-embed-aspect-16-9 wp-has-aspect-ratio"><div class="wp-block-embed__wrapper">
+https://www.youtube.com/watch?v=XSXGf3oN2yU
+</div><figcaption class="wp-element-caption"><em>GOTO Conferences, 2026: Feldman and Anjana Vakil discuss the compiler rewrite.</em></figcaption></figure><!-- /wp:embed -->
+
+<!-- wp:heading --><h2 class="wp-block-heading">Functional Programming and Platform Boundaries</h2><!-- /wp:heading -->
+
+<!-- wp:paragraph --><p>Roc uses functional programming, static dispatch and Hindley–Milner type inference. Type inference allows a compiler to derive many types from expressions rather than requiring programmers to annotate every binding. Static dispatch can resolve calls at compilation time, enabling specialization and avoiding some runtime dispatch overhead. These design choices differ from the explicit variable declarations introduced in our <a href="https://bitcoinversus.tech/2026/11/05/oszig-002-variables-types-const-var-mutability/">Zig variables and types lesson</a>.</p><!-- /wp:paragraph -->
+
+<!-- wp:paragraph --><p>Roc also separates applications from platforms. A platform provides capabilities such as input/output and integration with the operating environment, while application code expresses business logic against the platform interface. Purity inference helps distinguish computations without observable side effects from operations that interact with external state. The architecture is intended to support safety guarantees across application code without relying on conventional unrestricted foreign-function calls. Developers still need to assess platform implementation quality and deployment risks separately.</p><!-- /wp:paragraph -->
+
+<!-- wp:embed {"url":"https://www.youtube.com/watch?v=a7qEOtkkDb8","type":"video","providerNameSlug":"youtube","responsive":true,"className":"wp-embed-aspect-16-9 wp-has-aspect-ratio"} --><figure class="wp-block-embed is-type-video is-provider-youtube wp-block-embed-youtube wp-embed-aspect-16-9 wp-has-aspect-ratio"><div class="wp-block-embed__wrapper">
+https://www.youtube.com/watch?v=a7qEOtkkDb8
+</div><figcaption class="wp-element-caption"><em>Richard Feldman's August 2026 preview of Roc 0.1.0, before the numbered release.</em></figcaption></figure><!-- /wp:embed -->
+
+<!-- wp:heading --><h2 class="wp-block-heading">Performance Goals and Early Adoption</h2><!-- /wp:heading -->
+
+<!-- wp:paragraph --><p>Feldman describes faster development builds than Go and runtime performance approaching Rust as design objectives, not universal guarantees. Compilation latency and execution speed measure different properties. A fast incremental rebuild can improve a programmer's iteration cycle without necessarily producing the fastest executable. Optimized build performance depends on compilation settings, workload, target architecture and memory behavior. Our <a href="https://bitcoinversus.tech/2026/10/08/osgo-001-what-is-go-packages-toolchain-go-run-go-build-first-program/">Go build and toolchain overview</a> provides a useful comparison for developers interested in compilation workflows.</p><!-- /wp:paragraph -->
+
+<!-- wp:paragraph --><p>The announcement highlights community projects including web frameworks, native graphical interfaces, a game engine, emulation, and machine-learning tooling. Their existence demonstrates experimentation across several application domains, rather than establishing production reliability for every workload. The <a href="https://roc-lang.org/">official Roc website</a> also offers browser-based compiler access and links to examples, installation instructions and documentation.</p><!-- /wp:paragraph -->
+
+<!-- wp:heading --><h2 class="wp-block-heading">What Version 0.1.0 Means</h2><!-- /wp:heading -->
+
+<!-- wp:paragraph --><p>The release creates a named milestone for experimentation and feedback, not a claim of version 1.0 stability. Feldman expects a subsequent bug-fix release and lists concurrency primitives, improved testing, debugging and faster cold or optimized builds among areas under exploration. Developers evaluating Roc should reproduce benchmarks on their own hardware, test the required platforms and track compatibility changes before committing production systems. Community discussion is available in the <a href="https://www.reddit.com/r/roc_lang/comments/1ya40dg/roc_version_010_eight_years_in_the_making/">Roc subreddit release thread</a>.</p><!-- /wp:paragraph -->
+
+<!-- wp:block {"ref":33935} /-->
