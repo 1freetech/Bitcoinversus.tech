@@ -2,6 +2,11 @@
 
 WordPress draft #38764. Both reverse ledgers confirm Java .011 after JavaScript .008. Targeted WordPress and three-repository searches found no existing .011 lesson. Reviewed v10.0, LieTracker README, 280 registered blocks, site settings and all 100 SmartChart names. Primary Dev.java guides on generics and List, Set, Map consulted; indexed tutorial references K1iu1kXkVoA (Coding with John) and BGTx91t8q50 (Telusko, collections section starting 11:03:45). OpenJDK javac 21.0.12.1 compiled the Main.java example using -Xlint:all -Werror; Java execution returned six PASS lines for list order/duplicates, unique racks, duplicate rejection, key replacement, present zero, missing key. Separate Invalid.java compilation returned nonzero and the expected incompatible int to String error. Five objectives taught, five exercises/answers. Readback: {"status":"draft","featured":38769,"iframes":[true,true],"internal":4,"footer":true,"qr":true,"boxed":false,"lab":true,"negative":true,"answers":true}. No meaningful empirical dataset; no chart forced. Cover #38769, 1200x630 metadata, provisional oil painting following the previous colored-pencil lesson, artwork pixels not independently inspected. Approved watermark media #34354 direct retrieval failed DNS in container; not applied. Actual tutorial playback and public desktop/mobile visuals unverified. Draft not published, rotation unchanged.
 
+## Subsequent correction audit — December 1, 2026
+
+Recovered the exact 341x51 pixel watermark crop from the archived Sunset Skid-Steer Stunt Demo.png (x=15..355, y=840..890), uploaded as WordPress attachment 38795, not a byte-identical retrieval of standalone watermark 34354. Confirmed both intended video identities using indexed YouTube results; corrected Telusko fallback link to the verified 11:03:45 chapter (39825 seconds), saved and read back with both intended iframe IDs. WordPress screenshot service returned desktop/mobile and cover screenshot URLs, but pixels could not be retrieved; actual playback and responsive visual inspection remain unverified. Existing Java cover attachment 38769 bytes could not be downloaded. Two attempted replacement generations were rejected for incorrect extra branding, text panels and unverified QR / publication and verification claims. Neither generated image was uploaded or assigned to the lesson. Original watermark crop not composited onto cover; draft remains unpublished because the user requested correction before publication. No rotation advancement. Prior code checks not rerun.
+
+
 <!-- wp:paragraph -->
 <p>Open-Source Java Programming • Intermediate • Estimated study time: 45 minutes.</p>
 <!-- /wp:paragraph -->
@@ -47,7 +52,7 @@ https://www.youtube.com/watch?v=K1iu1kXkVoA
 <!-- wp:embed {"url":"https://www.youtube.com/watch?v=BGTx91t8q50","type":"video","providerNameSlug":"youtube","responsive":true,"className":"wp-embed-aspect-16-9 wp-has-aspect-ratio"} -->
 <figure class="wp-block-embed is-type-video is-provider-youtube wp-block-embed-youtube wp-embed-aspect-16-9 wp-has-aspect-ratio"><div class="wp-block-embed__wrapper">
 https://www.youtube.com/watch?v=BGTx91t8q50
-</div><figcaption>Telusko covers the Java Collections API beginning at 11:03:45, including ArrayList, Set and Map in successive sections. <a href="https://www.youtube.com/watch?v=BGTx91t8q50">Watch at source.</a></figcaption></figure>
+</div><figcaption>Telusko covers the Java Collections API beginning at 11:03:45, including ArrayList, Set and Map in successive sections. <a href="https://www.youtube.com/watch?v=BGTx91t8q50&amp;t=39825s">Watch the collections chapter at 11:03:45.</a></figcaption></figure>
 <!-- /wp:embed -->
 
 <!-- wp:heading -->
