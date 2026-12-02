@@ -1,5 +1,7 @@
 # BitcoinVersus.Tech Content Authoring Standards
 
+**Current concise execution prompt (December 1, 2026):** [Master Engineer v12.1 — Ultra-Condensed](editorial/MASTER_RECURSIVE_LEARNING_CONTENT_ENGINEER_V12.1.md). Apply with compatible detailed v12.0 and rotation policies; preserve all cursors and permissions.
+
 **Company-neutral coverage — effective December 1, 2026:** No company is categorically excluded, including Amazon and AWS. Select stories on editorial merit, relevance, technical significance and verifiable evidence; apply equal standards to every company. Supersedes all prior standing company exclusions. Preserve historical records, independent rotation positions and existing permissions.
 
 ## Governing master workflow — December 1, 2026 (v12.0)
