@@ -1,0 +1,49 @@
+<!-- wp:paragraph -->
+<p>Vishay Intertechnology introduced its Sfernice WLMO industrial wireless position interface on November 24, 2026. According to the <a href="https://www.vishay.com/en/company/press/product-releases/energy/WLMO/">manufacturer announcement</a>, the module can acquire signals from two analog position sensors and transmit their readings through a private 2.4 GHz radio network. Applications include equipment condition monitoring and actuator-position verification, where additional cabling may complicate installations such as <a href="https://bitcoinversus.tech/2026/12/01/hyundai-kia-first-production-mobed-robot-korad-radioactive-waste-facility-2026/">industrial inspection systems</a>.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":39430,"sizeSlug":"full","linkDestination":"none"} -->
+<figure class="wp-block-image size-full"><img src="https://bitcoinversus.wordpress.com/wp-content/uploads/2026/12/pr47261493-wlmo_300dpi_200px-1.png" alt="Vishay WLMO sensor node" class="wp-image-39430" /><figcaption class="wp-element-caption">Manufacturer press photograph: Vishay Intertechnology.</figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">From analog position to digital telemetry</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Unlike a conventional wired transmitter, the battery-powered node combines sensor excitation, analog acquisition and radio communication. It accepts contact-based potentiometric sensors or compatible contactless devices. Its sealed connectors provide physical interfaces for the sensors; the receiving gateway must implement Vishay's proprietary communication layer. LoRa modulation alone does not establish interoperability with standard LoRaWAN infrastructure.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>The manufacturer's technical documentation specifies a 12-bit analog-to-digital converter. Twelve binary bits represent 4,096 possible quantization codes. For an ideal linear sensor spanning 100 millimeters, the nominal quantization interval would be approximately 100 / 4,096 = 0.0244 mm. Actual accuracy depends on the sensor, reference stability, electrical noise, calibration and converter performance. Resolution must not be confused with measurement accuracy. Related <a href="https://bitcoinversus.tech/2026/12/01/nerdqaxe-plus-plus-startup-psu-fault-power-telemetry-november-2026/">power telemetry diagnostics</a> illustrate why measured signals require interpretation.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Radio link budget and reporting intervals</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>The manufacturer rates RF output at 8.5 dBm and receiver sensitivity at −140 dBm. Subtracting the sensitivity threshold from output power produces a nominal link budget of 148.5 dB before antenna gains, losses and required fade margin. Output power of 8.5 dBm corresponds to about 7.08 mW, not the entire node's electrical consumption. The stated maximum range of two kilometers assumes favorable outdoor conditions and the highest spreading factor. Metallic enclosures, obstructions and interference may substantially reduce reach.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Five selectable center frequencies and six spreading-factor settings allow engineers to trade airtime, sensitivity and interference exposure. The data sheet permits frame intervals from 20 seconds to 10 million seconds. Long intervals can conserve energy but increase the age of the latest reading. A monitoring system must select reporting intervals according to process dynamics, not solely battery longevity. The distinction resembles the throughput and energy constraints faced by <a href="https://bitcoinversus.tech/2026/12/01/israel-altair-100-million-alt1550-5g-eredcap-modem-2026/">low-power cellular telemetry devices</a>.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Battery endurance and deployment limits</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Vishay advertises battery operation of up to two years and specifies an IP67 enclosure. Neither figure guarantees performance across every installation. Battery life depends on sensor excitation, radio airtime, reporting intervals, temperature and battery chemistry. IP67 addresses ingress protection under defined test conditions; it does not establish explosion protection or a functional-safety integrity level.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>The node offers a practical retrofit path for low-frequency monitoring, but engineers should validate radio coverage, data freshness, calibration and gateway compatibility before deployment. A wireless reporting channel should not replace a certified safety interlock without an appropriate safety assessment. As <a href="https://bitcoinversus.tech/2026/11/30/siemens-pia-ibot-2-amberg-relay-material-feeding-november-2026/">factory automation systems</a> become more distributed, reliable acquisition and communication remain essential to meaningful operational visibility. Vishay reports availability of samples and production quantities with a 14-week lead time.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Technical reference: <a href="https://www.vishay.com/docs/50089/wlmo.pdf">Vishay WLMO data sheet, document 50089</a>.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:block {"ref":33935} /-->
