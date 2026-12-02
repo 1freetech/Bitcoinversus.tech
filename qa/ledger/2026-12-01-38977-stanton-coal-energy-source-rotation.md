@@ -1,0 +1,6 @@
+# Energy source rotation #9 — Coal
+
+- Published post 38977 on December 1, 2026: https://bitcoinversus.tech/2026/12/01/orlando-stanton-464-5-mw-coal-unit-doe-extension-february-2027/ . Independent WordPress view readback and signed-out HTTP 200 verified. Four linked posts verified published; 533 words in saved body; two YouTube iframes present, exact playback not tested. Both contextual videos predate the latest order, not originating announcement.
+- Featured attachment 38982, metadata 1200×630; public OG rendition 1024×538; original approved watermark not recovered, cover pixels and mobile/desktop layout unverified. Chart attachment 38985 manually rendered zero-based bars using 15% and 20% from OUC plan, with SmartChart styling, not the canonical Python renderer; chart markup present but public pixels not inspected. SmartChart README and base catalog consulted, not complete 100-type review. Master Engineer v11 exact file not located. Originating social post not found; exhaustive platform discovery not completed. Publication at user's express request, not full QA clearance.
+- Archive commit 5860b687b3a5195bec83960d3740de9971f6cff9, exact readback verified.
+- Coal published; next eligible #10 Petroleum. Keep cursor at #9 pending remaining QA or explicit authorization to advance; other rotations unchanged.
