@@ -1,0 +1,8 @@
+# WordPress draft 39237 — QA repair record
+
+- Date: 2026-12-01. Status: DRAFT / BLOCKED. Title: Russia Tightens Residential Electricity Tariff Bands to Target Informal Crypto Mining.
+- Verified legal text: https://www.consultant.ru/document/cons_doc_LAW_549945/dd2e2d34d62aeb666880d8efa9a619ec5569de29/ ; retained registration threshold: https://www.consultant.ru/document/cons_doc_LAW_489545/ .
+- Saved and separately retrieved draft: chart media 39261, grouped bars for federal maximum first-band kWh/month; official FAS Telegram embed blocks https://t.me/fasrussia/5086 and https://t.me/fasrussia/5099 ; approved synced footer reference 33935; 4 internal links; approximately 577 words including captions and source links. Chart generated using QuickChart (SmartChart-style); not native SmartChart execution. Catalog list of 100 types previously retrieved. Chart media metadata reports 2400×1260; pixel and live page checks unavailable. Source posts confirmed in official channel; functional embed rendering not demonstrated.
+- Cover absent; original watermark ID 34354 identified, but image bytes could not be retrieved by web tool. Exact approved composite, artwork sequence, signed-out public rendering, actual embed functionality and desktop/mobile inspection remain unverified. No publication exception granted.
+- Independent Bitcoin Mining Bitesize ledger records #01 post 38973 published, #02 ASIC Hardware post 39022 still draft per separate WordPress read. No evidence establishes 39237 as the current scheduled entry; do not advance or overwrite that cursor. No other rotation changed.
+- No publication or published-article archive claimed. This file is a draft QA record only.
