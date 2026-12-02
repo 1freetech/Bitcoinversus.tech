@@ -116,3 +116,7 @@ For each “Post next story now” command, return the **verified live URL**, a 
 ## Current governing policy — December 1, 2026
 
 [Master Recursive Learning & Content Engineer v12.0](https://github.com/1freetech/Bitcoinversus.tech/blob/main/editorial/MASTER_RECURSIVE_LEARNING_CONTENT_ENGINEER_V12.0.md). Historical v4.0 remains available for provenance and compatible detailed rules. For current operation the master v12.0 workflow takes precedence over conflicting earlier instructions.
+
+## Master Rotation System v12.0 — December 1, 2026
+
+Apply [Master Rotation System v12.0](https://github.com/1freetech/Bitcoinversus.tech/blob/main/editorial/MASTER_ROTATION_SYSTEM_V12.0.md) for current rotation operations alongside Engineer v12.0. The primary sequence is #0 Bitaxe & At-Home Mining, #1 Bitcoin Mining, #2 Bitcoin, through #28 Autonomous Driving, then wrap to #0. Preserve all independent series' canonical sequences, live cursors and historical records; the policy update is not a reset. No company exclusions. Public headlines describe the actual story, not editorial category or rotation number; retain required curriculum identifiers. Review the complete SmartChart catalog before selection. Publish only after required checks or explicit disclosed editor exception, and advance only the applicable ledger with verified evidence. Preserve task-specific permissions and schedules.
