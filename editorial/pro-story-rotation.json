@@ -3,15 +3,15 @@
   "updated": "2026-11-30",
   "scope": "Independent professional beat rotation; not the 28-category primary-news cursor.",
   "last_confirmed_publication": {
-    "beat": 16,
-    "category": "Culture & Technology",
-    "wordpress_id": 38690,
-    "title": "Oxford Names Slopaganda Its 2026 Word of the Year as AI Reshapes Digital Culture",
-    "url": "https://bitcoinversus.tech/2026/12/01/oxford-slopaganda-word-of-year-2026-ai-propaganda-digital-culture/",
-    "published_site_time": "2026-12-01T18:29:12",
-    "archive": "archive/2026/12/38690-oxford-slopaganda-word-of-year.md",
-    "archive_commit": "3ed5eb0358f0d1fd8576e71c40ce800c286026b0",
-    "featured_media": 38696,
+    "beat": 1,
+    "category": "Bitcoin, Bitcoin Mining & Cryptocurrency",
+    "wordpress_id": 38723,
+    "title": "Stratum Local Proposes Compact Binary Mining Jobs Directly From Personal Bitcoin Core Nodes",
+    "url": "https://bitcoinversus.tech/2026/12/01/stratum-local-binary-mining-protocol-bitcoin-core-bitaxe-december-2026/",
+    "published_site_time": "2026-12-01T19:25:02",
+    "archive": "archive/2026/12/38723-stratum-local-binary-mining-protocol.md",
+    "archive_commit": "38152f4b5eafb2339be188dbc616ade45c1c3cc8",
+    "featured_media": 38726,
     "attachment_dimensions": [
       1200,
       630
@@ -19,26 +19,28 @@
     "verification": {
       "wordpress_status": "publish",
       "archive_readback": true,
-      "rendered_reddit_blockquote": true,
-      "discovery_post": "1ya846o",
+      "discovery_post": "https://delvingbitcoin.org/t/stratum-local-a-binary-local-mining-protocol-for-home-miners-and-lans/3146",
+      "source_excerpt_confirmed": true,
+      "native_social_embed": false,
       "rendered_youtube_iframes": [
-        "j8BnN3b7T8Q",
-        "drg2UmUVwTg"
+        "Iz90KaPIe3c",
+        "nrWUPNREL8k"
       ],
       "internal_links": 4,
       "smartchart_catalog_reviewed": 100,
-      "words": 440,
+      "words": 479,
       "screenshot_capture_status": "ready; desktop 1200 and mobile 390; actual pixels not inspected"
     },
     "qa_status": "open",
     "unverified": [
+      "Native original social post embed or inspected screenshot",
       "Approved original watermark application",
       "Actual cover and screenshot pixels",
-      "Interactive Reddit widget and video playback",
+      "Interactive video playback",
       "Desktop/mobile visual layout",
       "Exhaustive social platform discovery"
     ],
-    "notes": "Original watermark DNS download failure; direct social/video requests cache miss. Prior QA remains open."
+    "notes": "Original developer forum directly retrieved; WordPress embed degraded to plain link, replaced with attributed excerpt. Approved watermark download DNS failure. Prior QA remains open."
   },
   "history": [
     {
@@ -652,12 +654,50 @@
         "Exhaustive social platform discovery"
       ],
       "notes": "Approved watermark download failed DNS; prior QA remains open."
+    },
+    {
+      "beat": 16,
+      "category": "Culture & Technology",
+      "wordpress_id": 38690,
+      "title": "Oxford Names Slopaganda Its 2026 Word of the Year as AI Reshapes Digital Culture",
+      "url": "https://bitcoinversus.tech/2026/12/01/oxford-slopaganda-word-of-year-2026-ai-propaganda-digital-culture/",
+      "published_site_time": "2026-12-01T18:29:12",
+      "archive": "archive/2026/12/38690-oxford-slopaganda-word-of-year.md",
+      "archive_commit": "3ed5eb0358f0d1fd8576e71c40ce800c286026b0",
+      "featured_media": 38696,
+      "attachment_dimensions": [
+        1200,
+        630
+      ],
+      "verification": {
+        "wordpress_status": "publish",
+        "archive_readback": true,
+        "rendered_reddit_blockquote": true,
+        "discovery_post": "1ya846o",
+        "rendered_youtube_iframes": [
+          "j8BnN3b7T8Q",
+          "drg2UmUVwTg"
+        ],
+        "internal_links": 4,
+        "smartchart_catalog_reviewed": 100,
+        "words": 440,
+        "screenshot_capture_status": "ready; desktop 1200 and mobile 390; actual pixels not inspected"
+      },
+      "qa_status": "open",
+      "unverified": [
+        "Approved original watermark application",
+        "Actual cover and screenshot pixels",
+        "Interactive Reddit widget and video playback",
+        "Desktop/mobile visual layout",
+        "Exhaustive social platform discovery"
+      ],
+      "notes": "Original watermark DNS download failure; direct social/video requests cache miss. Prior QA remains open."
     }
   ],
   "next_scheduled_beat": {
-    "number": 1,
-    "category": "Bitcoin, Bitcoin Mining & Cryptocurrency",
-    "eligibility": "Normal 16-beat wraparound after publication of beat 16; outstanding mandatory QA remains."
+    "number": 2,
+    "category": "ASICs, Semiconductors & Processors",
+    "eligibility": "Normal continuation of new cycle; outstanding mandatory QA remains."
   },
   "reconciliation_note": "Existing primary-news ledger independently also records post 38328 as primary slot 7; classification conflict noted, primary ledger left unchanged. Pro assignment is grounded in explicit editor instructions and draft archive.",
   "rotation_overrides": [
