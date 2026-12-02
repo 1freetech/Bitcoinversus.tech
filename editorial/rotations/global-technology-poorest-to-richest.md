@@ -17,6 +17,8 @@ Updated 2026-12-01. Ranking: IMF October 2026 WEO nominal GDP per capita, common
 | 011 | Sierra Leone | 39179 | 39161, 39162 | Published with open defects |
 | 012 | Liberia | 39218 | 39190 | Published with open defects |
 | 013 | The Gambia | 39219 | 39191, 39192 | Published with open defects |
+| 014 | Democratic Republic of the Congo | 39263 | 39248, 39250 | Published with open defects |
+| 015 | Ethiopia | 39265 | 39251, 39252 | Published with open defects |
 
-Next: #014 Democratic Republic of the Congo; #015 Ethiopia.
-Thirteen published posts and seventeen chart attachments verified via WordPress readback in prior run; Liberia and Gambia publication rechecked. Chart metadata dimensions 1200×630; actual pixels, branding, public browser rendering, mobile QA unverified. Covers absent for #001–003; assigned for #004–013; exact watermark pending or unverified. Authentic social embeds and live media tests outstanding. Synced footer missing for #003–005. Source archives for #006–013 verified; earlier archive completeness unverified.
+Next: #016 Rwanda; #017 Chad.
+Fifteen published articles and twenty-one chart attachments recorded. #014–015 publication, four new chart references and metadata dimensions 1200×630 independently verified by WordPress readback. Previous seventeen chart attachments were checked in the preceding run; not re-audited visually. All 100 SmartChart catalog entries reviewed before selection, not individual rendered examples. Actual chart pixels, original branding, desktop/mobile rendering and social embed functionality remain unverified. Standalone ARECOMS notice unavailable; state agency and S&P report corroborate suspension. USGS PDF text table retrieved; screenshot returned 403. Covers absent for #001–003; assigned for #004–015; original watermark pending or unverified. Synced footer missing #003–005. Exact source archives #006–015 verified; earlier archive completeness unverified.
