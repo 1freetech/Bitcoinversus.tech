@@ -1,6 +1,7 @@
 {
   "series": "primary-news",
   "sequence": [
+    "Bitaxe / At-Home Mining",
     "Bitcoin Mining",
     "Bitcoin",
     "Cryptocurrency",
@@ -1641,6 +1642,50 @@
         "Autonomous Driving"
       ],
       "change": "Swap Bitcoin Mining and Bitcoin for new cycle; retain all other positions and historical records."
+    },
+    {
+      "date": "2026-12-01",
+      "editor_instruction": "Add Bitaxe/ At home mining to the rotation #0",
+      "previous_sequence": [
+        "Bitcoin Mining",
+        "Bitcoin",
+        "Cryptocurrency",
+        "ASICs & Mining Hardware",
+        "Semiconductors & Processors",
+        "Artificial Intelligence",
+        "AI Hardware & GPUs",
+        "Data Centers",
+        "Networking & Fiber Optics",
+        "Linux, Windows & Software",
+        "Programming",
+        "Cybersecurity",
+        "Robotics & Automation",
+        "Energy & Power",
+        "Renewable Energy",
+        "Electrical Engineering",
+        "Mechanical & Industrial Engineering",
+        "Consumer Technology",
+        "Apple & Mobile Technology",
+        "Gaming",
+        "Automotive & Electric Vehicles",
+        "Space & Science",
+        "Finance & Markets",
+        "Business & Industry",
+        "Sports & Technology",
+        "Culture & Technology",
+        "Evergreen Technical Explainers",
+        "Autonomous Driving"
+      ],
+      "change": "Insert category #0 Bitaxe / At-Home Mining; retain all existing category numbers, current cursor, exclusions, history and other series. Wrap from #28 to #0."
     }
-  ]
+  ],
+  "sequence_numbering": {
+    "first": 0,
+    "last": 28,
+    "total": 29,
+    "rule": "Array index is the category number. After #28, continue at #0; then #1 through #28. Preserve the current cycle position."
+  },
+  "category_scope": {
+    "0": "Bitaxe and other small-scale home/solo Bitcoin mining: open-source ASIC hardware, AxeOS/NerdOS and firmware, mining controllers, hashrate and energy efficiency, power and cooling, home-miner builds, solo-pool infrastructure and independently verified block discoveries. Deduplicate against #1 Bitcoin Mining and #4 ASICs & Mining Hardware."
+  }
 }
