@@ -15,6 +15,8 @@ Updated 2026-12-01. Ranking: IMF October 2026 WEO nominal GDP per capita, common
 | 009 | Somalia | 39127 | 39107, 39116 | Published with open defects |
 | 010 | Central African Republic | 39177 | 39158, 39159 | Published with open defects |
 | 011 | Sierra Leone | 39179 | 39161, 39162 | Published with open defects |
+| 012 | Liberia | 39218 | 39190 | Published with open defects |
+| 013 | The Gambia | 39219 | 39191, 39192 | Published with open defects |
 
-Next: #012 Liberia; #013 The Gambia.
-All eleven published posts and fourteen distinct SmartChart attachments verified via WordPress readback; all chart metadata dimensions 1200×630. All chart source figures checked against UNDP, World Bank, Internet Society Pulse, DataReportal, GeoCables and Sierra Leone MoCTI. Actual chart pixels, branding, public browser rendering and mobile QA remain unverified; fresh media download failed DNS resolution. Covers absent for #001–003; assigned for #004–011, exact original watermark pending or unverified. Authentic social embeds and live media tests remain outstanding. Synced footer missing for #003–005 in source readback. Exact source archives for #006–011 verified in editorial/archives/global-technology-country/. Earlier archive completeness unverified.
+Next: #014 Democratic Republic of the Congo; #015 Ethiopia.
+Thirteen published posts and seventeen chart attachments verified via WordPress readback in prior run; Liberia and Gambia publication rechecked. Chart metadata dimensions 1200×630; actual pixels, branding, public browser rendering, mobile QA unverified. Covers absent for #001–003; assigned for #004–013; exact watermark pending or unverified. Authentic social embeds and live media tests outstanding. Synced footer missing for #003–005. Source archives for #006–013 verified; earlier archive completeness unverified.
