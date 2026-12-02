@@ -1,0 +1,37 @@
+# Natural gas mining rotation #7 — draft #39228
+
+V12 and authoring standards reviewed, LieTracker README reviewed. Prior #6 39168 published and canonical rotation cursor #7 confirmed. Targeted WordPress published/draft and GitHub searches found prior #36512 focused on AI expansion, not the November 24 EIA fuel price data or fixed-price gas purchase model; linked rather than repeating the AI announcement. Direct EIA and SEC sources retrieved. 509 words, four internal links, synced footer ref 33935. All 100 SmartChart types enumerated; zero-baseline horizontal bars chosen. Chart 39217 generated in approved color scheme using custom PNG renderer, source pixels displayed and inspected, not native SmartChart engine. Historical BBC video UFrFsAAzRYg reused for the same facility with date/context distinction, actual playback unverified. No current original social post retrieved; exhaustive platform search incomplete. Approved cover upload from Library failed because attachment download URL unavailable and container DNS unavailable; featured media 0. No cover or watermark verified. Public visuals and actual media playback not checked. V12 publication gate: draft held pending correction or explicit authorized exception. Cursor remains #7.
+
+## Exact saved Gutenberg source
+
+<!-- wp:paragraph --><p>New York’s electricity producers paid an average of $4.75 per million British thermal units (MMBtu) for delivered natural gas during January–September 2026, compared with $4.12 in the equivalent 2025 period, according to the <a href="https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=table_4_13_b">November 24 U.S. Energy Information Administration release</a>. The agency reports a 15% increase. Meanwhile, Vulcan Infrastructure and Power, formerly Greenidge Generation, disclosed a fixed-price natural gas purchase commitment that illustrates how a vertically integrated Bitcoin miner can manage fuel-price exposure. Our <a href="https://bitcoinversus.tech/2026/11/28/vulcan-greenidge-dresden-106mw-power-14mw-ai-hpc-columbus-2026/">earlier Vulcan coverage</a> examined its separate AI infrastructure plans.</p><!-- /wp:paragraph -->
+
+<!-- wp:paragraph --><p>The statewide figures are delivered fuel costs for electricity producers, not electricity tariffs charged to miners:</p><!-- /wp:paragraph -->
+
+<!-- wp:image {"id":39217,"sizeSlug":"full","linkDestination":"none"} --><figure class="wp-block-image size-full"><img src="https://bitcoinversus.wordpress.com/wp-content/uploads/2026/12/new-york-natural-gas-delivered-cost-smartchart-2026.png" alt="New York power sector average delivered natural gas cost: $4.12 per MMBtu January–September 2025 versus $4.75 in 2026" class="wp-image-39217" /><figcaption class="wp-element-caption">Source: EIA Electric Power Monthly Table 4.13.B, November 24, 2026. Year-to-date comparisons.</figcaption></figure><!-- /wp:image -->
+
+<!-- wp:heading --><h2 class="wp-block-heading">A commercial gas-powered mining facility</h2><!-- /wp:heading -->
+
+<!-- wp:paragraph --><p>Vulcan’s <a href="https://www.sec.gov/Archives/edgar/data/1844971/000092189526003251/form424b714132012_11232026.htm">November 23 prospectus supplement</a> describes a 106 MW nameplate power station in Torrey, New York, supplying its adjacent computing facility and selling electricity to NYISO. As of September 30, the company reported 2.7 EH/s of aggregate mining capacity across its operations, including 1.7 EH/s for hosted machines and 1.0 EH/s for self-mining. Those company-wide figures are not a measurement of continuous hashrate at the New York plant alone.</p><!-- /wp:paragraph -->
+
+<!-- wp:paragraph --><p>The following historical BBC report examines the former Greenidge plant and its environmental controversy; it is not footage of the 2026 fuel contract:</p><!-- /wp:paragraph -->
+
+<!-- wp:embed {"url":"https://www.youtube.com/watch?v=UFrFsAAzRYg","type":"video","providerNameSlug":"youtube","responsive":true} --><figure class="wp-block-embed is-type-video is-provider-youtube wp-block-embed-youtube"><div class="wp-block-embed__wrapper">
+https://www.youtube.com/watch?v=UFrFsAAzRYg
+</div></figure><!-- /wp:embed -->
+
+<!-- wp:heading --><h2 class="wp-block-heading">The gas purchase commitment</h2><!-- /wp:heading -->
+
+<!-- wp:paragraph --><p>In its <a href="https://www.sec.gov/Archives/edgar/data/1844971/000162828026074207/gree-20260930.htm">third-quarter Form 10-Q</a>, Vulcan reported commitments to purchase 1.35 million MMBtu of natural gas at $3.502/MMBtu through February 28, 2027, representing approximately $4.7 million. The company describes the fixed-price forward purchase as a commodity-risk mitigation measure. The contract covers a different period and commercial boundary from the EIA statewide delivered-price average, so the difference is not a verified discount or net saving.</p><!-- /wp:paragraph -->
+
+<!-- wp:heading --><h2 class="wp-block-heading">Converting fuel price into electricity cost</h2><!-- /wp:heading -->
+
+<!-- wp:paragraph --><p>A generator’s heat rate measures thermal fuel input per kilowatt-hour of electricity produced. The <a href="https://www.eia.gov/TodayinEnergy/detail.php?id=61444">EIA engineering explanation</a> distinguishes combined-cycle plants from gas-fired steam and simple-cycle units. At an illustrative heat rate of 10,000 Btu/kWh, a fuel price of $3.502/MMBtu implies $0.03502/kWh in fuel expense. At $4.75/MMBtu it implies $0.04750/kWh. Neither value establishes Vulcan’s actual heat rate, delivered electricity cost or overall generating expense.</p><!-- /wp:paragraph -->
+
+<!-- wp:paragraph --><p>The filing reports a company-owned fleet average efficiency of 20.8 J/TH. Assuming a facility power usage effectiveness of 1.10, a fleet producing 1 PH/s at that efficiency consumes 549.12 kWh over 24 hours. At the modeled lower fuel-cost rate, fuel expense equals approximately $19.23 per PH/s per day. A hypothetical 9 J/TH fleet would consume 237.6 kWh and cost approximately $8.32 on the same basis. Our <a href="https://bitcoinversus.tech/2026/12/01/bitcoin-hashprice-record-low-25-93-breakeven-21-6-jth-november-2026/">hashprice analysis</a> explains why revenue must be assessed separately.</p><!-- /wp:paragraph -->
+
+<!-- wp:heading --><h2 class="wp-block-heading">Reliability and environmental limits</h2><!-- /wp:heading -->
+
+<!-- wp:paragraph --><p>Vulcan reported approximately 35 days offline during the first nine months of 2026 for switchgear replacement and maintenance. As our <a href="https://bitcoinversus.tech/2026/12/01/online-ups-double-conversion-static-bypass-power-protection-explained/">electrical infrastructure explanation</a> shows, fuel availability does not guarantee computing uptime. Natural gas combustion releases carbon dioxide, while upstream methane leakage and plant efficiency influence lifecycle emissions. Unlike the <a href="https://bitcoinversus.tech/2026/12/01/bitcoin-mining-energy-source-6-geothermal-el-salvador-chinameca-tecapa/">geothermal mining case</a>, gas generation incurs recurring commodity fuel costs. Operators must weigh fuel, transportation, maintenance, environmental compliance, competing grid sales and ASIC performance before concluding that on-site gas generation improves profitability.</p><!-- /wp:paragraph -->
+
+<!-- wp:block {"ref":33935} /-->
