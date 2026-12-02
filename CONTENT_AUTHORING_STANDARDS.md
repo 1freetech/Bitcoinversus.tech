@@ -1,5 +1,7 @@
 # BitcoinVersus.Tech Content Authoring Standards
 
+**Company-neutral coverage — effective December 1, 2026:** No company is categorically excluded, including Amazon and AWS. Select stories on editorial merit, relevance, technical significance and verifiable evidence; apply equal standards to every company. Supersedes all prior standing company exclusions. Preserve historical records, independent rotation positions and existing permissions.
+
 ## Governing master workflow — December 1, 2026 (v12.0)
 
 The current governing operating specification is [Master Recursive Learning & Content Engineer v12.0](editorial/MASTER_RECURSIVE_LEARNING_CONTENT_ENGINEER_V12.0.md). Apply it to every new article, lesson, brief, evergreen feature, specialized series and editorial repair. Retain earlier policies for historical provenance and compatible requirements; v12.0 takes precedence where it explicitly changes them.
