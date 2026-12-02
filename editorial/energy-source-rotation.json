@@ -17,6 +17,43 @@
     "Emerging Energy Technologies"
   ],
   "last_confirmed_publication": {
+    "slot": 4,
+    "category": "Wind",
+    "wordpress_id": 39687,
+    "url": "https://bitcoinversus.tech/2026/12/02/vestas-romania-germany-141mw-wind-turbine-orders-december-2026/",
+    "date": "2026-12-02",
+    "status": "Published; public HTTP 200 and exact archive readback verified",
+    "qa": "Original watermark, originating social embed, actual playback and hosted pixel/device inspection outstanding"
+  },
+  "active_slot": 4,
+  "active_category": "Wind",
+  "research": {
+    "status": "published",
+    "headline": "Vestas Wins 141 MW of Wind Turbine Orders in Romania and Germany",
+    "event_date": "2026-12-02",
+    "sources": [
+      "https://www.vestas.com/en/investor/announcements/wind-turbines-orders",
+      "https://www.placera.se/pressmeddelanden/vestas-wind-systems-vestas-wins-orders-in-romania-and-germany-for-a-total-of-141-mw-20261202",
+      "https://origin-203f71657c2dc5fa22dd0762fea06293.windtech-international.com/projects-and-contracts/vestas-secures-wind-turbine-orders-in-romania-and-germany",
+      "https://www.vestas.com/en/energy-solutions/onshore-wind-turbines/enventus-platform/v162-6-2-mw/"
+    ],
+    "smartchart": {
+      "types_reviewed": 100,
+      "selected": 11,
+      "format": "Stacked bars",
+      "attachment": 39690,
+      "rounded_project_mw": [
+        99,
+        42
+      ],
+      "reported_total_mw": 141,
+      "turbine_rating_sum_mw": 141.2,
+      "generated_pixels_inspected": true,
+      "renderer": "manual SmartChart-style PNG"
+    }
+  },
+  "other_rotations": "unchanged",
+  "previous_confirmed_publication": {
     "slot": 3,
     "category": "Solar",
     "wordpress_id": 39682,
@@ -25,9 +62,8 @@
     "status": "Published; public HTTP 200 and exact archive readback verified",
     "qa": "Original watermark, originating social embed, actual playback and hosted pixel/device inspection outstanding"
   },
-  "active_slot": 3,
-  "active_category": "Solar",
-  "research": {
+  "rotation_status": "Wind published; active cursor #4 pending QA clearance or explicit advancement",
+  "previous_research": {
     "status": "published",
     "headline": "TotalEnergies Agrees to Acquire 7 GW Enerparc Solar Portfolio",
     "event_date": "2026-12-02",
@@ -47,39 +83,6 @@
       "renderer": "manual SmartChart-style PNG"
     }
   },
-  "other_rotations": "unchanged",
-  "previous_confirmed_publication": {
-    "slot": 2,
-    "category": "Nuclear Fusion",
-    "wordpress_id": 39673,
-    "url": "https://bitcoinversus.tech/2026/12/02/iter-seventh-tokamak-sector-1400-tonne-lift-november-2026/",
-    "date": "2026-12-02",
-    "status": "Published; public HTTP 200 and exact archive readback verified",
-    "qa": "Original watermark, exact originating social embed, actual playback and hosted pixel/device inspection outstanding"
-  },
-  "rotation_status": "Solar published; active cursor #3 pending QA clearance or explicit advancement",
-  "previous_research": {
-    "status": "published",
-    "headline": "ITER Installs Seventh Tokamak Sector in a 1,400-Tonne Lifting Operation",
-    "event_date": "2026-11-26",
-    "announcement_date": "2026-11-27",
-    "sources": [
-      "https://www.iter.org/iter-installs-seventh-sector-module-its-tightest-lift-yet",
-      "https://www.iter.org/node/20687/tight-squeeze",
-      "https://www.nucnet.org/news/iter-completes-most-challenging-lift-yet-with-1-400-tonne-tokamak-module-11-1-2026"
-    ],
-    "smartchart": {
-      "types_reviewed": 100,
-      "selected": 28,
-      "format": "Donut",
-      "attachment": 39679,
-      "installed": 7,
-      "remaining": 2,
-      "total": 9,
-      "generated_pixels_inspected": true,
-      "renderer": "manual SmartChart-style PNG"
-    }
-  },
   "authorized_skips": [
     {
       "slot": 12,
@@ -88,8 +91,8 @@
       "status": "Skipped by explicit editor instruction; not published in current cycle"
     }
   ],
-  "next_after_solar_publication": {
-    "slot": 4,
-    "category": "Wind"
+  "next_after_wind_publication": {
+    "slot": 5,
+    "category": "Hydroelectric"
   }
 }
