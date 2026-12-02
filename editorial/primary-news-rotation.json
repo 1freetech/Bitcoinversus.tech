@@ -71,7 +71,7 @@
   "next_category": {
     "number": 11,
     "name": "Programming",
-    "eligibility": "Editor-directed restart; AWS excluded; apply Master Engineer v12.0 and mandatory QA."
+    "eligibility": "Editor-directed restart; no company exclusions; apply Master Engineer v12.0 and mandatory QA."
   },
   "history": [
     {
@@ -1855,9 +1855,7 @@
       "reason": "Explicit editor-directed restart at Programming; retain historical publications, category #0, existing exclusions and other independent rotations."
     }
   ],
-  "editorial_exclusions": [
-    "AWS (Amazon Web Services): exclude from story selection and multimedia per editor instruction."
-  ],
+  "editorial_exclusions": [],
   "additional_publications": [
     {
       "category_number": 9,
@@ -2065,5 +2063,9 @@
   },
   "category_scope": {
     "0": "Bitaxe and other small-scale home/solo Bitcoin mining: open-source ASIC hardware, AxeOS/NerdOS and firmware, mining controllers, hashrate and energy efficiency, power and cooling, home-miner builds, solo-pool infrastructure and independently verified block discoveries. Deduplicate against #1 Bitcoin Mining and #4 ASICs & Mining Hardware."
+  },
+  "company_coverage_policy": {
+    "effective": "2026-12-01",
+    "rule": "No company is categorically excluded, including AWS and Amazon. Historical exclusion records remain factual."
   }
 }
