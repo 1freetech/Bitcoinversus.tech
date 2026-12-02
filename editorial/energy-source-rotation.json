@@ -25,9 +25,24 @@
     "status": "Published; public HTTP 200 and exact archive readback verified",
     "qa": "Original watermark, originating social screenshot, actual playback and hosted pixel/device inspection outstanding"
   },
-  "active_slot": 4,
-  "active_category": "Wind",
+  "active_slot": 5,
+  "active_category": "Hydroelectric",
   "research": {
+    "status": "research underway",
+    "headline": "Repowered Hydro Seeks License to Restore 684 kW Connecticut Hydropower Plant"
+  },
+  "other_rotations": "unchanged",
+  "previous_confirmed_publication": {
+    "slot": 3,
+    "category": "Solar",
+    "wordpress_id": 39240,
+    "url": "https://bitcoinversus.tech/2026/12/01/powerbank-nova-scotia-five-community-solar-projects-25-93-mw-2026/",
+    "date": "2026-12-01",
+    "status": "Published; public HTTP 200 and exact archive readback verified",
+    "qa": "Corrected headline, primary-source milestones, developer fees distinction and official government video; public HTTP 200 and archive exact readback verified. Original watermark, originating social post, actual playback and hosted image/device pixels remain unverified."
+  },
+  "rotation_status": "Editor requested next story; previous QA retained.",
+  "previous_research": {
     "status": "published",
     "headline": "RWE and TotalEnergies Combine Three German Offshore Wind Projects Into a 5 GW Hub",
     "event_date": "2026-12-01",
@@ -54,48 +69,8 @@
       "renderer": "manual SmartChart-style PNG"
     }
   },
-  "other_rotations": "unchanged",
-  "previous_confirmed_publication": {
-    "slot": 3,
-    "category": "Solar",
-    "wordpress_id": 39240,
-    "url": "https://bitcoinversus.tech/2026/12/01/powerbank-nova-scotia-five-community-solar-projects-25-93-mw-2026/",
-    "date": "2026-12-01",
-    "status": "Published; public HTTP 200 and exact archive readback verified",
-    "qa": "Corrected headline, primary-source milestones, developer fees distinction and official government video; public HTTP 200 and archive exact readback verified. Original watermark, originating social post, actual playback and hosted image/device pixels remain unverified."
-  },
-  "rotation_status": "Wind published; active cursor held at #4 pending QA clearance or explicit authorization to advance",
-  "previous_research": {
-    "status": "published",
-    "headline": "PowerBank to Develop Five Nova Scotia Community Solar Projects Totaling 25.93 MW DC",
-    "event_date": "2026-11-30",
-    "sources": [
-      "https://www.sec.gov/Archives/edgar/data/2011053/000149315226054656/ex99-1.htm",
-      "https://powerbankcorp.com/news/powerbank-receives-final-environmental-permit-for-c-14-million-nova-scotia-community-solar-project-backed-by-c-4-55-million-in-federal-and-provincial-grants-and-tax-credits",
-      "https://novascotia.ca/programs/community-solar/"
-    ],
-    "smartchart": {
-      "types_reviewed": 100,
-      "selected": 16,
-      "format": "Waterfall",
-      "attachment": 39246,
-      "values_mw_dc": [
-        12.44,
-        25.93,
-        38.37
-      ],
-      "generated_pixels_inspected": true,
-      "renderer": "manual SmartChart-style PNG"
-    },
-    "qa_followup": {
-      "archive_commit": "e3242d263c8755202f9e9040150338bb5aeaf19d",
-      "government_video": "8F8DrVJ9Bv4",
-      "desktop_mobile_capture_status": "ready, pixels inaccessible",
-      "remaining": "watermark, original social post, actual playback, public visual inspection"
-    }
-  },
-  "next_after_wind_publication": {
-    "slot": 5,
-    "category": "Hydroelectric"
+  "next_after_hydro_publication": {
+    "slot": 6,
+    "category": "Geothermal"
   }
 }
