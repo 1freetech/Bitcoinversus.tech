@@ -2258,7 +2258,7 @@
         "public_web_retrieval": "failed"
       },
       "verification_limits": [
-        "Approved watermark not applied; original file bytes inaccessible. Live page pixels, playback/PDF interaction, social discovery and internal link destination verification incomplete.",
+        "Approved watermark not applied; original file bytes inaccessible. Live page pixels, playback/PDF interaction, social discovery incomplete.",
         "Closing date difference in original SEC documents remains disclosed."
       ],
       "rotation_note": "Supplemental publication; category already completed by newer canonical ledger; preserve current cursor.",
@@ -2286,7 +2286,18 @@
         "archive_exact": true,
         "url": "https://bitcoinversus.tech/2026/12/01/blackbaud-414-million-debt-funded-share-repurchase-december-2026/",
         "watermark": "not applied; original image bytes unavailable",
-        "public_page": "web retrieval failed; visual QA unverified"
+        "public_page": "Independent web retrieval failed; WordPress screenshot service reports public site capture ready; screenshot pixels inaccessible.",
+        "internal_link_destinations": {
+          "checked": 4,
+          "published": 4,
+          "canonical_url_match": 4,
+          "method": "WordPress view by exact slug"
+        },
+        "screenshot_capture": {
+          "desktop": "ready; public site",
+          "mobile": "ready; public site",
+          "pixels": "retrieval inaccessible; not visually inspected"
+        }
       }
     },
     {
@@ -2311,7 +2322,7 @@
         "public_web_retrieval": "failed"
       },
       "verification_limits": [
-        "Approved watermark not applied; original file bytes inaccessible. Live page pixels, playback/PDF interaction, social discovery and internal link destination verification incomplete."
+        "Approved watermark not applied; original file bytes inaccessible. Live page pixels, playback/PDF interaction, social discovery incomplete."
       ],
       "rotation_note": "Supplemental publication; category already completed by newer canonical ledger; preserve current cursor.",
       "followup_qa": {
@@ -2338,7 +2349,18 @@
         "archive_exact": true,
         "url": "https://bitcoinversus.tech/2026/12/01/mn8-greenbacker-acquisition-6-2-gw-december-2026/",
         "watermark": "not applied; original image bytes unavailable",
-        "public_page": "web retrieval failed; visual QA unverified"
+        "public_page": "Independent web retrieval failed; WordPress screenshot service reports public site capture ready; screenshot pixels inaccessible.",
+        "internal_link_destinations": {
+          "checked": 4,
+          "published": 4,
+          "canonical_url_match": 4,
+          "method": "WordPress view by exact slug"
+        },
+        "screenshot_capture": {
+          "desktop": "ready; public site",
+          "mobile": "ready; public site",
+          "pixels": "retrieval inaccessible; not visually inspected"
+        }
       }
     }
   ],
