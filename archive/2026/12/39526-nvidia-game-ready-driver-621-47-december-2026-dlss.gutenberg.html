@@ -1,0 +1,53 @@
+<!-- wp:paragraph -->
+<p>NVIDIA released GeForce Game Ready driver 621.47 on December 1, 2026, ahead of three December game launches and updates. The <a href="https://www.nvidia.com/en-us/geforce/drivers/details/288950/">official Windows driver listing</a> identifies a 1.04 GB WHQL-certified package. NVIDIA’s <a href="https://www.nvidia.com/en-us/geforce/news/path-of-exile-2-geforce-rtx-spark-game-ready-driver/">technical announcement</a> outlines optimizations for Path of Exile 2 and Rayman Legends Retold, plus upcoming DLSS support in Assetto Corsa EVO. Driver availability should not be confused with the release of the corresponding game updates.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Three releases, different rendering workloads</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Rayman Legends Retold is scheduled for PC on December 3. NVIDIA lists DLSS 4.5 Super Resolution, Multi Frame Generation, Reflex, DLAA and ray-traced specular reflections. Assetto Corsa EVO’s planned December 9 early-access update adds a free-roam environment and support for frame generation and Reflex while updating its super-resolution implementation. Path of Exile 2 is scheduled to leave early access December 11, with Super Resolution and Reflex support; NVIDIA describes an optional upgrade to DLSS 4.5 Super Resolution through its app.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>The Assetto Corsa developer’s February trailer documents an earlier stage of the game’s development, not the forthcoming December update:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:html -->
+<figure>[youtube https://www.youtube.com/watch?v=guk1uOR1zjo&amp;w=100&amp;h=400]<figcaption>Assetto Corsa Official — version 0.5 trailer, February 12, 2026.</figcaption></figure>
+<!-- /wp:html -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Why frame rate and latency differ</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>A game engine constructs a scene, simulates its state, submits rendering commands and presents images. Super resolution reconstructs a higher-resolution image from a lower-resolution render, reducing some of the underlying pixel-processing workload. Frame generation instead creates intermediate display images between conventionally rendered frames. Generated images can improve visual motion continuity without increasing the frequency of game simulation or input sampling by the same amount.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>For example, a hypothetical 60 frames per second corresponds to an average 16.67 milliseconds per frame, while 120 frames per second corresponds to 8.33 milliseconds. Those are mathematical frame intervals, not measured latency or benchmark results for driver 621.47. A competitive player should examine system latency, frame-time consistency and native rendering throughput alongside displayed frame rate. Related coverage of <a href="https://bitcoinversus.tech/2026/11/28/samsung-odyssey-g6-g60h-1100hz-gaming-monitor-600hz-qhd-november-2026/">high-refresh-rate monitors</a> explains why display timing alone is not the full latency budget.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Neural rendering also depends on the available hardware and game integration, as illustrated by <a href="https://bitcoinversus.tech/2026/11/30/arm-mali-g2-ultra-nx-neural-super-sampling-infinity-nikki-3-november-2026/">Arm’s mobile neural upscaling deployment</a>. A driver update does not make every advertised feature available on every graphics processor.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Driver verification and reproducibility</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>The release notes identify a color-rendering correction for Nioh 3. WHQL certification indicates a Windows compatibility testing process, not a guarantee of defect-free behavior on every combination of GPU, game, firmware and operating system. Earlier Path of Exile 2 developer communication illustrates why shader-cache and device errors require separate investigation:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:html -->
+<figure>[youtube https://www.youtube.com/watch?v=XDEJLOHcdWw&amp;w=100&amp;h=400]<figcaption>Path of Exile 2 — July 29, 2026, earlier shader and device-removed fixes.</figcaption></figure>
+<!-- /wp:html -->
+
+<!-- wp:paragraph -->
+<p>A useful benchmark holds the scene, resolution, settings, game build and hardware constant while comparing average frame rate, low-percentile performance and input-to-display latency. Report native rendering and generated-frame modes separately. Such controls also matter for <a href="https://bitcoinversus.tech/2026/11/30/ge-proton11-15-linux-gaming-controller-wayland-video-compatibility-november-2026/">Linux gaming compatibility</a> and <a href="https://bitcoinversus.tech/2026/11/20/geforce-now-vega-os-fire-tv-sticks-cloud-pc-games-november-2026/">cloud gaming</a>, where additional software and network layers can change performance. The December driver is available now; independent measurements of the three forthcoming releases remain necessary before attributing any performance gains to version 621.47.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:block {"ref":33935} /-->
