@@ -33,43 +33,49 @@
   ],
   "reconciliation_note": "New standalone primary-news ledger created because no existing canonical primary-news cursor file was located. Previous cursor inferred from WordPress #38250 (semiconductors); historical independent-series assignment not confirmed. Other series untouched.",
   "last_confirmed_publication": {
-    "category_number": 24,
-    "category": "Business & Industry",
-    "wordpress_id": 39581,
-    "title": "Trelleborg Completes Cascade Gasket Acquisition, Adding Aerospace Manufacturing in Washington",
-    "url": "https://bitcoinversus.tech/2026/12/01/trelleborg-cascade-gasket-acquisition-aerospace-seals-december-2026/",
-    "published_site_time": "2026-12-01T23:35:10",
-    "archive": "archive/2026/12/39581-trelleborg-cascade-gasket-acquisition-aerospace-seals-december-2026.gutenberg.html",
-    "archive_commit": "35ccebd0c0b4d5406a1464603ea8233c6822d590",
-    "status": "published with explicitly authorized QA limitations",
-    "editor_authorization": "Publish WordPress drafts #39579, #39580 and #39581 now with the explicitly disclosed outstanding QA limitations. Independently verify each publication, archive and advance the primary rotation to #25 without overwriting newer progress.",
+    "category_number": 25,
+    "category": "Sports & Technology",
+    "wordpress_id": 39615,
+    "title": "Hudl Gains Scouting Video and Data Rights for Four Chinese Football Competitions",
+    "url": "https://bitcoinversus.tech/2026/12/02/hudl-wyscout-chinese-professional-football-league-scouting-rights-november-2026/",
+    "published_site_time": "2026-12-02T18:45:09",
+    "archive": "archive/2026/12/39615-hudl-wyscout-chinese-professional-football-league-scouting-rights-november-2026.gutenberg.html",
+    "archive_commit": "b30c923717805a36e71c1f9c528a452c139234b6",
+    "status": "published with open QA defects",
+    "editor_authorization": "Editor directed 'Post next story now' after prior disclosed QA limitations; treated as authorization to proceed.",
     "verification": {
       "wordpress_edit": "publish",
       "wordpress_view": "publish",
       "archive_exact_readback": true,
-      "featured_media": 0,
+      "featured_media": 39692,
+      "attachment_dimensions": [
+        1200,
+        630
+      ],
       "internal_links": 4,
+      "internal_link_destination_records": 4,
+      "media_ids": [
+        39706,
+        39707
+      ],
+      "rendered_image_markup": true,
       "footer_ref": 33935,
-      "rendered_footer": true,
       "rendered_qr": true,
       "smartchart_catalog_metadata_review": 100,
-      "smartchart_type": "Timeline",
-      "smartchart_media": 39594,
-      "chart_markup": true,
-      "pdf_object_markup": true,
-      "youtube_iframes": 2,
-      "public_web_retrieval": "failed"
+      "chart_decision": "No measured comparative dataset; no chart forced.",
+      "primary_source": "https://www.hudl.com/blog/hudl-chinese-professional-football-league-announce-multi-year-rights-agreement",
+      "public_web_retrieval": "inaccessible via web tool"
     },
     "verification_limits": [
-      "Independent public URL retrieval returned inaccessible via web tool; actual public appearance, chart pixels, playback, PDF interaction and desktop/mobile layout unverified.",
-      "Original cover and approved watermark absent; comprehensive social discovery and originating embed verification incomplete.",
-      "Internal link destination and SEO verification incomplete; standalone SmartChart application not executed."
+      "Public signed-out access, desktop/mobile visual rendering, actual image pixels and watermark identity not independently confirmed.",
+      "Comprehensive social discovery and exact originating social embed not completed; two official still images used, no video playback claimed.",
+      "Full SmartChart application not executed; catalog metadata reviewed."
     ]
   },
   "next_category": {
-    "number": 25,
-    "name": "Sports & Technology",
-    "eligibility": "Apply Engineer v12.2; preserve independent rotations."
+    "number": 26,
+    "name": "Culture & Technology",
+    "eligibility": "Preserve independent rotations; apply current Master Engineer requirements."
   },
   "history": [
     {
@@ -1799,6 +1805,46 @@
         "Independent public URL retrieval returned inaccessible via web tool; actual public appearance, chart pixels, playback, PDF interaction and desktop/mobile layout unverified.",
         "Original cover and approved watermark absent; comprehensive social discovery and originating embed verification incomplete.",
         "Internal link destination and SEO verification incomplete; standalone SmartChart application not executed."
+      ]
+    },
+    {
+      "category_number": 25,
+      "category": "Sports & Technology",
+      "wordpress_id": 39615,
+      "title": "Hudl Gains Scouting Video and Data Rights for Four Chinese Football Competitions",
+      "url": "https://bitcoinversus.tech/2026/12/02/hudl-wyscout-chinese-professional-football-league-scouting-rights-november-2026/",
+      "published_site_time": "2026-12-02T18:45:09",
+      "archive": "archive/2026/12/39615-hudl-wyscout-chinese-professional-football-league-scouting-rights-november-2026.gutenberg.html",
+      "archive_commit": "b30c923717805a36e71c1f9c528a452c139234b6",
+      "status": "published with open QA defects",
+      "editor_authorization": "Editor directed 'Post next story now' after prior disclosed QA limitations; treated as authorization to proceed.",
+      "verification": {
+        "wordpress_edit": "publish",
+        "wordpress_view": "publish",
+        "archive_exact_readback": true,
+        "featured_media": 39692,
+        "attachment_dimensions": [
+          1200,
+          630
+        ],
+        "internal_links": 4,
+        "internal_link_destination_records": 4,
+        "media_ids": [
+          39706,
+          39707
+        ],
+        "rendered_image_markup": true,
+        "footer_ref": 33935,
+        "rendered_qr": true,
+        "smartchart_catalog_metadata_review": 100,
+        "chart_decision": "No measured comparative dataset; no chart forced.",
+        "primary_source": "https://www.hudl.com/blog/hudl-chinese-professional-football-league-announce-multi-year-rights-agreement",
+        "public_web_retrieval": "inaccessible via web tool"
+      },
+      "verification_limits": [
+        "Public signed-out access, desktop/mobile visual rendering, actual image pixels and watermark identity not independently confirmed.",
+        "Comprehensive social discovery and exact originating social embed not completed; two official still images used, no video playback claimed.",
+        "Full SmartChart application not executed; catalog metadata reviewed."
       ]
     }
   ],
