@@ -25,9 +25,24 @@
     "status": "Published; public HTTP 200 and exact archive readback verified",
     "qa": "Original watermark, exact originating social embed, actual playback and hosted pixel/device inspection outstanding"
   },
-  "active_slot": 2,
-  "active_category": "Nuclear Fusion",
+  "active_slot": 3,
+  "active_category": "Solar",
   "research": {
+    "status": "research underway",
+    "headline": "TotalEnergies Agrees to Acquire 7 GW Enerparc Solar Portfolio"
+  },
+  "other_rotations": "unchanged",
+  "previous_confirmed_publication": {
+    "slot": 1,
+    "category": "Nuclear Fission",
+    "wordpress_id": 39657,
+    "url": "https://bitcoinversus.tech/2026/12/01/bruce-c-nuclear-4800mw-impact-statement-site-licence-2026/",
+    "date": "2026-12-01",
+    "status": "Published; public HTTP 200 and exact archive readback verified",
+    "qa": "Original watermark, exact originating social embed, actual playback and hosted pixel/device inspection outstanding"
+  },
+  "rotation_status": "Editor authorized advancement to #3; prior QA retained.",
+  "previous_research": {
     "status": "published",
     "headline": "ITER Installs Seventh Tokamak Sector in a 1,400-Tonne Lifting Operation",
     "event_date": "2026-11-26",
@@ -49,38 +64,6 @@
       "renderer": "manual SmartChart-style PNG"
     }
   },
-  "other_rotations": "unchanged",
-  "previous_confirmed_publication": {
-    "slot": 1,
-    "category": "Nuclear Fission",
-    "wordpress_id": 39657,
-    "url": "https://bitcoinversus.tech/2026/12/01/bruce-c-nuclear-4800mw-impact-statement-site-licence-2026/",
-    "date": "2026-12-01",
-    "status": "Published; public HTTP 200 and exact archive readback verified",
-    "qa": "Original watermark, exact originating social embed, actual playback and hosted pixel/device inspection outstanding"
-  },
-  "rotation_status": "Nuclear Fusion published; active cursor #2 pending QA clearance or explicit advancement",
-  "previous_research": {
-    "status": "published",
-    "headline": "Bruce Power Files Assessment and Site Licence Application for 4.8 GW Nuclear Expansion",
-    "event_date": "2026-11-27",
-    "sources": [
-      "https://www.brucepower.com/2026/11/27/bruce-c-project-meets-key-milestone-with-submission-of-impact-statement-and-licence-to-prepare-site-application-as-bruce-power-advances-plan-to-power-ontario-and-its-economy/",
-      "https://www.cnsc-ccsn.gc.ca/eng/reactors/power-plants/bruce-nuclear-generating-station/",
-      "https://www.cnsc-ccsn.gc.ca/eng/reactors/new-reactor-power-plant-projects/new-reactor-power-plant-facilities/bruce-c-nuclear-project/",
-      "https://www.world-nuclear-news.org/articles/milestone-submissions-for-bruce-c-project"
-    ],
-    "smartchart": {
-      "types_reviewed": 100,
-      "selected": 9,
-      "format": "Horizontal bar",
-      "attachment": 39660,
-      "existing_installed_mw": 6232,
-      "proposed_max_mw": 4800,
-      "generated_pixels_inspected": true,
-      "renderer": "manual SmartChart-style PNG"
-    }
-  },
   "authorized_skips": [
     {
       "slot": 12,
@@ -89,8 +72,8 @@
       "status": "Skipped by explicit editor instruction; not published in current cycle"
     }
   ],
-  "next_after_fusion_publication": {
-    "slot": 3,
-    "category": "Solar"
+  "next_after_solar_publication": {
+    "slot": 4,
+    "category": "Wind"
   }
 }
