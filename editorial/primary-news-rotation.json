@@ -33,53 +33,46 @@
   ],
   "reconciliation_note": "New standalone primary-news ledger created because no existing canonical primary-news cursor file was located. Previous cursor inferred from WordPress #38250 (semiconductors); historical independent-series assignment not confirmed. Other series untouched.",
   "last_confirmed_publication": {
-    "category_number": 12,
-    "category": "Cybersecurity",
-    "wordpress_id": 39224,
-    "title": "CISA Warns AI-Assisted Intrusions Demand Faster Containment and Stronger Network Segmentation",
-    "url": "https://bitcoinversus.tech/2026/12/01/cisa-agentic-ai-cyber-intrusions-defensive-engineering-segmentation-november-2026/",
-    "published_site_time": "2026-12-01T21:37:44",
-    "archive": "archive/2026/12/39224-cisa-agentic-ai-cyber-intrusions-defensive-engineering-segmentation-november-2026.gutenberg.html",
-    "archive_commit": "caf84dc9cccee2dabed37b8611bf029caa109a5a",
+    "category_number": 13,
+    "category": "Robotics & Automation",
+    "wordpress_id": 39273,
+    "title": "Hyundai and Kia Deliver First Production MobED Robot for Radioactive Waste Facility Inspections",
+    "url": "https://bitcoinversus.tech/2026/12/01/hyundai-kia-first-production-mobed-robot-korad-radioactive-waste-facility-2026/",
+    "published_site_time": "2026-12-01T21:45:50",
+    "archive": "archive/2026/12/39273-hyundai-kia-first-production-mobed-robot-korad-radioactive-waste-facility-2026.gutenberg.html",
+    "archive_commit": "0f0b1615cd4ca84f4f46aeb4efc99001ca6fe0e6",
     "status": "published with authorized outstanding QA limitations",
-    "editor_authorization": "Publish Cybersecurity WordPress draft #39224 now with the explicitly disclosed outstanding QA limitations. Verify publication, archive it and advance the primary rotation.",
+    "editor_authorization": "Publish Robotics & Automation WordPress draft #39273 now with the explicitly disclosed outstanding QA limitations. Verify publication, archive it and advance the primary rotation.",
     "verification": {
+      "wordpress_edit": "publish",
       "wordpress_view": "publish",
       "public_http": 200,
       "canonical_match": true,
-      "featured_media": 39220,
+      "featured_media": 39282,
       "attachment_dimensions": [
         1200,
         630
       ],
       "archive_exact_readback": true,
       "video_iframes": [
-        "githvcvFPpM",
-        "8XuqFwgFYUk"
+        "yK4F2Qgsd64",
+        "WfaYrxCwad0"
       ],
-      "pdf_media": 39221,
-      "pdf_object_markup": true,
       "internal_links": 4,
-      "internal_link_http_status": [
-        200,
-        200,
-        200,
-        200
-      ],
       "footer_ref": 33935,
       "rendered_footer": true,
       "rendered_qr": true,
       "smartchart_catalog_review": 100
     },
     "verification_limits": [
-      "Approved watermark #34354 located but not applied; image retrieval failed during draft QA.",
-      "Direct CISA alert access returned HTTP 403; corroborated by AHA reporting and NCSC guidance; exact originating social post screenshot unavailable.",
-      "PDF viewer behavior, video playback, cover pixels and responsive layout not independently tested."
+      "Cover dimensions corrected to 1200 × 630 by publication time; approved watermark application and actual image pixels not independently verified.",
+      "Video playback and desktop/mobile responsive appearance remain untested; iframe markup is not proof of playback.",
+      "Exact originating social announcement not located in prior draft review; platform discovery incomplete."
     ]
   },
   "next_category": {
-    "number": 13,
-    "name": "Robotics & Automation",
+    "number": 14,
+    "name": "Energy & Power",
     "eligibility": "Next in editor-directed sequence; no company exclusions; apply Master Engineer v12.0 and mandatory QA."
   },
   "history": [
@@ -1462,6 +1455,44 @@
         "Approved watermark #34354 located but not applied; image retrieval failed during draft QA.",
         "Direct CISA alert access returned HTTP 403; corroborated by AHA reporting and NCSC guidance; exact originating social post screenshot unavailable.",
         "PDF viewer behavior, video playback, cover pixels and responsive layout not independently tested."
+      ]
+    },
+    {
+      "category_number": 13,
+      "category": "Robotics & Automation",
+      "wordpress_id": 39273,
+      "title": "Hyundai and Kia Deliver First Production MobED Robot for Radioactive Waste Facility Inspections",
+      "url": "https://bitcoinversus.tech/2026/12/01/hyundai-kia-first-production-mobed-robot-korad-radioactive-waste-facility-2026/",
+      "published_site_time": "2026-12-01T21:45:50",
+      "archive": "archive/2026/12/39273-hyundai-kia-first-production-mobed-robot-korad-radioactive-waste-facility-2026.gutenberg.html",
+      "archive_commit": "0f0b1615cd4ca84f4f46aeb4efc99001ca6fe0e6",
+      "status": "published with authorized outstanding QA limitations",
+      "editor_authorization": "Publish Robotics & Automation WordPress draft #39273 now with the explicitly disclosed outstanding QA limitations. Verify publication, archive it and advance the primary rotation.",
+      "verification": {
+        "wordpress_edit": "publish",
+        "wordpress_view": "publish",
+        "public_http": 200,
+        "canonical_match": true,
+        "featured_media": 39282,
+        "attachment_dimensions": [
+          1200,
+          630
+        ],
+        "archive_exact_readback": true,
+        "video_iframes": [
+          "yK4F2Qgsd64",
+          "WfaYrxCwad0"
+        ],
+        "internal_links": 4,
+        "footer_ref": 33935,
+        "rendered_footer": true,
+        "rendered_qr": true,
+        "smartchart_catalog_review": 100
+      },
+      "verification_limits": [
+        "Cover dimensions corrected to 1200 × 630 by publication time; approved watermark application and actual image pixels not independently verified.",
+        "Video playback and desktop/mobile responsive appearance remain untested; iframe markup is not proof of playback.",
+        "Exact originating social announcement not located in prior draft review; platform discovery incomplete."
       ]
     }
   ],
