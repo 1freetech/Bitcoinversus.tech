@@ -7,6 +7,15 @@
 
 - Retest: corrected internal link count from three to four by linking the published Ergo launch story. Final readback: {"status":"draft","viewStatus":"draft","internalLinks":4,"chart":true,"xBlockquote":true,"xID":true,"youtubeIframe":true,"footerRef":true,"footerRendered":true,"qr":true,"bodyWords":583}.
 
+## QA repair and retest — December 1, 2026
+
+- Retrieved complete accessible LieTracker master ledger (2,243 lines, 275,117 characters), reviewed all extracted incident headings and relevant prevention rules; no claim of line-by-line independent review of every transcript. Directly re-opened six linked external sources, corroborated AMD 614 GB/s, Cerebras 44 GB SRAM and 21 PB/s, Micron HBM4 >2.8 TB/s, and SRAM/DRAM cell definitions. Confirmed four internal target posts have WordPress publish status.
+- Corrected chart: retrieved native SmartChart source, locally executed adapted bar-only layout and SVG serialization based on desktop/smartchart.py lines 100–280 with editorial palette and labels. Initial 1 GiB label clipped; corrected placement and visually inspected final 800×450 PNG (1,4,16 GiB, zero baseline, correct labels and source assumptions). Uploaded inspected file reference file_000000003d9c8212ba6fcc80810fa3ef as media 39201. WordPress metadata 800×450; old chart removed from article. Full native app execution and actual served PNG pixels not verified (public asset retrieval failed; WordPress filesize differs from local). Local visual QA is distinct from public verification.
+- Corrected exact footer sentence in this article alone, using canonical pattern content with singular initiative, original QR and disclaimer. Inlined as a scoped fallback instead of editing shared pattern 33935 globally; future synced updates no longer automatically apply to this draft. Shared pattern discrepancy remains.
+- Added official SK hynix GTC report and original X and YouTube fallback links. Exact X page blocked and YouTube direct retrieval throttled; third-party reference corroborates interview URL; actual playback unavailable. No full cross-platform discovery or desktop/mobile public layout verification.
+- Retried approved watermark 34354 and cover downloads via container and web: DNS and inaccessible URL failures; GitHub search and saved reference/library search produced no usable original asset bytes. Watermark not applied. Cover 39142 remains provisional. No global rotation confirmation.
+- Final draft readback: {"editStatus":"draft","viewStatus":"draft","featured":39142,"newChart":true,"oldChart":false,"footerExact":true,"qrCount":1,"internalLinks":4,"xBlockquote":true,"xID":true,"youtubeIframe":true,"officialSKhynix":true,"xFallback":true,"videoFallback":true,"seoPresent":true,"bodyWords":615}. Release remains BLOCKED under v12.0 because required original watermark and public functional checks remain unresolved; no current-article waiver. No published article or rotation advancement claimed.
+
 ## Exact saved Gutenberg draft
 
 <!-- wp:paragraph --><p>Amazon’s December 1 announcement of <a href="https://www.aboutamazon.com/news/aws/aws-trainium3sr-ai-inference-chip">Trainium3SR</a> illustrates why memory architecture increasingly shapes AI inference performance. As our <a href="https://bitcoinversus.tech/2026/12/01/jeff-bezos-amazon-ergo-1-1-trillion-open-weight-trainium3sr-december-2026/">Ergo launch report</a> notes, the design combines a Trainium3 processor with a dedicated SRAM-based accelerator for token generation. Our <a href="https://bitcoinversus.tech/2026/12/01/amazon-trainium3sr-nvidia-rubin-groq-cerebras-disaggregated-inference-architecture-december-2026/">comparison of disaggregated inference architectures</a> examined competing implementations; the underlying engineering question concerns where weights, activations and attention state reside, and how quickly they can reach arithmetic units.</p><!-- /wp:paragraph -->
@@ -25,9 +34,11 @@
 
 <!-- wp:paragraph --><p>High-bandwidth memory is not a third fundamental memory cell technology: it is a stacked DRAM architecture. Vertically connected dies and wide interfaces deliver parallel data transfers within advanced packages. <a href="https://investors.micron.com/news/press-release/2026/Micron-in-High-Volume-Production-of-HBM4-Designed-for-NVIDIA-Vera-Rubin-PCIe-Gen6-SSD-and-SOCAMM2-03-16-2026/default.aspx">Micron announced volume production</a> of 36 GB, 12-high HBM4 in March 2026, specifying more than 2.8 TB/s per stack. That figure is not directly equivalent to CPU socket bandwidth or distributed wafer SRAM bandwidth. Our <a href="https://bitcoinversus.tech/2026/11/07/google-cloud-a5x-vera-rubin-1152gb-hbm4-bare-metal-ga-november-2026/">Vera Rubin cloud infrastructure coverage</a> illustrates deployment at system scale.</p><!-- /wp:paragraph -->
 
-<!-- wp:paragraph --><p>SK hynix highlighted stacked memory and other memory tiers at GTC in March 2026:</p><!-- /wp:paragraph -->
+<!-- wp:paragraph --><p>SK hynix documented stacked memory and other memory tiers in its <a href="https://news.skhynix.com/en/gtc-2026-exhibition-booth/">official GTC 2026 exhibition report</a>. The company’s related social post is embedded below:</p><!-- /wp:paragraph -->
 
 <!-- wp:shortcode -->[embed]https://twitter.com/SKhynix/status/2033779101287489810[/embed]<!-- /wp:shortcode -->
+
+<!-- wp:paragraph --><p><a href="https://x.com/SKhynix/status/2033779101287489810">View the original post on X</a> if the embed is unavailable.</p><!-- /wp:paragraph -->
 
 <!-- wp:heading --><h2 class="wp-block-heading">Why context length changes the memory equation</h2><!-- /wp:heading -->
 
@@ -35,7 +46,7 @@
 
 <!-- wp:paragraph --><p>For an illustrative transformer with 32 layers, eight KV heads, head dimension 128 and BF16 elements of two bytes, an uncompressed cache requires 2 × 32 × 8 × 128 × 2 = 131,072 bytes per token per sequence. At 8,192, 32,768 and 131,072 tokens, the cache occupies 1, 4 and 16 GiB respectively. Model weights, allocator overhead and intermediate activations are excluded. Real implementations may use quantization, sliding windows or different attention structures:</p><!-- /wp:paragraph -->
 
-<!-- wp:image {"id":39143,"sizeSlug":"full","linkDestination":"none"} --><figure class="wp-block-image size-full"><img src="https://bitcoinversus.wordpress.com/wp-content/uploads/2026/12/ai-inference-kv-cache-context-capacity.png" alt="Modeled KV cache capacity: 1 GiB at 8192 tokens, 4 GiB at 32768 and 16 GiB at 131072." class="wp-image-39143" /><figcaption class="wp-element-caption">BitcoinVersus.Tech analytical example. One sequence, BF16, 32 layers, eight KV heads, head dimension 128; not a hardware measurement.</figcaption></figure><!-- /wp:image -->
+<!-- wp:image {"id":39201,"sizeSlug":"full","linkDestination":"none"} --><figure class="wp-block-image size-full"><img src="https://bitcoinversus.wordpress.com/wp-content/uploads/2026/12/kv-cache-native-smartchart-verified.png" alt="Modeled KV cache capacity: 1 GiB at 8192 tokens, 4 GiB at 32768 and 16 GiB at 131072." class="wp-image-39201" /><figcaption class="wp-element-caption">BitcoinVersus.Tech analytical example. One sequence, BF16, 32 layers, eight KV heads, head dimension 128; not a hardware measurement.</figcaption></figure><!-- /wp:image -->
 
 <!-- wp:paragraph --><p>Micron’s Jeremy Werner discusses the broader inference memory hierarchy in the following interview with The Circuit:</p><!-- /wp:paragraph -->
 
@@ -43,8 +54,13 @@
 https://www.youtube.com/watch?v=IRhuHt51AXg
 </div></figure><!-- /wp:embed -->
 
+<!-- wp:paragraph --><p><a href="https://www.youtube.com/watch?v=IRhuHt51AXg">Watch the interview on YouTube</a> if the player is unavailable.</p><!-- /wp:paragraph -->
+
 <!-- wp:heading --><h2 class="wp-block-heading">Engineering implications</h2><!-- /wp:heading -->
 
 <!-- wp:paragraph --><p>A well-designed inference system assigns memory according to access frequency, working-set size and latency targets. SRAM favors local, frequently reused data; HBM balances accelerator bandwidth with capacity; conventional DRAM expands available memory. Benchmark matched models and context lengths, recording tail latency, sustained throughput and whole-system joules per output token. Peak memory bandwidth alone establishes neither energy efficiency nor delivered inference speed. Featured artwork is conceptual.</p><!-- /wp:paragraph -->
 
-<!-- wp:block {"ref":33935} /-->
+<!-- wp:paragraph --><p><em><strong>Editor's Note:</strong> We volunteer daily to ensure the credibility of the information on this platform is Verifiably True. If you would like to support to help further secure the integrity of our research initiative, please scan the QR code below</em></p><!-- /wp:paragraph -->
+<!-- wp:image {"id":24043,"sizeSlug":"full","linkDestination":"none"} --><figure class="wp-block-image size-full"><img src="https://bitcoinversus.wordpress.com/wp-content/uploads/2026/10/bitcoinversus-donation-qr-5000-sats-original.png" alt="BitcoinVersus.Tech donation QR code for 5,000 satoshis" class="wp-image-24043" /></figure><!-- /wp:image -->
+<!-- wp:paragraph --><p><em>For mobile scanning, open the article on another display and scan the QR code with a Bitcoin wallet. The voluntary donation amount is 5,000 sats. Verify the receiving address <strong>3C9o19EH5HSiwEPyCTmEKzxhNCbo2X6TTb</strong> before sending.</em></p><!-- /wp:paragraph -->
+<!-- wp:paragraph --><p><em>BitcoinVersus.Tech publishes technology and financial journalism for informational purposes and does not provide financial, investment, or legal advice.</em></p><!-- /wp:paragraph -->
