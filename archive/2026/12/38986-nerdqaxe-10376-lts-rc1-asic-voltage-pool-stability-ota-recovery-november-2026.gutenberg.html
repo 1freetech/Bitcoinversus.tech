@@ -1,0 +1,29 @@
+<!-- wp:paragraph --><p>The developers of ESP-Miner-NerdQAxePlus released version 1.0.37.6-LTS-rc.1 on November 26, 2026. The <a href="https://github.com/shufps/ESP-Miner-NerdQAxePlus/releases/tag/v1.0.37.6-LTS-rc.1">official release record</a> identifies maintenance changes affecting pool connectivity, concurrent tasks, session controls, voltage management and over-the-air (OTA) updates. The package is labeled a prerelease, not a stable production upgrade. It belongs to the long-term-support branch rather than the separate 1.1.3 candidate discussed in our <a href="https://bitcoinversus.tech/2026/11/29/nerdqaxe-113-rc1-bitcoin-mining-dual-fan-ethernet-november-2026/">earlier fan telemetry and Ethernet coverage</a>.</p><!-- /wp:paragraph -->
+
+<!-- wp:heading --><h2 class="wp-block-heading">Software reliability affects physical mining operations</h2><!-- /wp:heading -->
+
+<!-- wp:paragraph --><p>An ASIC performs specialized hashing computations, but the surrounding microcontroller coordinates work allocation, network connections and equipment monitoring. The ESP-Miner project supports multiple Nerd mining boards with distinct power-delivery and cooling arrangements. A firmware fault can interrupt useful work even when the hashing chips themselves are functional. Conversely, an electrical fault can stop mining despite a responsive network interface. Our <a href="https://bitcoinversus.tech/2026/12/01/nerdqaxe-plus-plus-startup-psu-fault-power-telemetry-november-2026/">recent NerdQAxe startup investigation</a> explains why hardware measurements and firmware indications must be evaluated separately.</p><!-- /wp:paragraph -->
+
+<!-- wp:paragraph --><p>The maintenance candidate includes changes to the ordering of concurrent tasks, management of pool connection data and handling of log-stream connections. Such changes are intended to reduce the risk of conflicting software operations or access to invalid data. The <a href="https://freedom.tech/posts/2026-11-26-nerdqaxe-1-0-37/">November 26 Freedom.Tech release summary</a> independently identifies the same areas of maintenance. The available release description does not establish the frequency of the original faults or quantify an uptime improvement.</p><!-- /wp:paragraph -->
+
+<!-- wp:heading --><h2 class="wp-block-heading">Voltage control and recovery from unsuccessful updates</h2><!-- /wp:heading -->
+
+<!-- wp:paragraph --><p>The release also lists improvements to pool input validation, NerdAxe voltage handling and error paths during OTA updates. Voltage control is particularly important because ASICs operate within hardware-specific electrical and thermal limits. Firmware must coordinate power regulation with clock settings, monitoring and startup behavior. Changes to the controller should not be interpreted as permission to exceed the board's documented operating conditions.</p><!-- /wp:paragraph -->
+
+<!-- wp:paragraph --><p>The following Vortex Bitcoin tutorial from August 2025 provides historical context for NerdQAxe++ configuration and firmware management. It predates the current candidate; its update procedure should not be treated as model-specific instructions for the new release:</p><!-- /wp:paragraph -->
+
+<!-- wp:embed {"url":"https://www.youtube.com/watch?v=zAdrc3VIxuE","type":"video","providerNameSlug":"youtube","responsive":true} --><figure class="wp-block-embed is-type-video is-provider-youtube wp-block-embed-youtube"><div class="wp-block-embed__wrapper">
+https://www.youtube.com/watch?v=zAdrc3VIxuE
+</div></figure><!-- /wp:embed -->
+
+<!-- wp:paragraph --><p>Firmware updates modify the software stored in the miner's flash memory. An interrupted or incompatible update may prevent normal operation. The following July 2026 community report illustrates an earlier owner's recovery difficulty after attempting an LTS update. It is not evidence that the November candidate causes the same problem:</p><!-- /wp:paragraph -->
+
+<!-- wp:embed {"url":"https://www.reddit.com/r/BitAxe/comments/1v7mwnp/cant_connect_bricked_nerdqaxe_to_web_flasher/","type":"rich","providerNameSlug":"reddit","responsive":true} --><figure class="wp-block-embed is-type-rich is-provider-reddit wp-block-embed-reddit"><div class="wp-block-embed__wrapper">
+https://www.reddit.com/r/BitAxe/comments/1v7mwnp/cant_connect_bricked_nerdqaxe_to_web_flasher/
+</div></figure><!-- /wp:embed -->
+
+<!-- wp:heading --><h2 class="wp-block-heading">Choosing the appropriate firmware branch</h2><!-- /wp:heading -->
+
+<!-- wp:paragraph --><p>The <a href="https://github.com/shufps/nerd-os-rs">NerdOS Rust repository</a> describes the newer implementation as the successor to the original C/C++ codebase. Our <a href="https://bitcoinversus.tech/2026/11/29/nerdos-rust-beta-2-pause-resume-bitcoin-mining-november-2026/">coverage of the Rust beta</a> discusses its separate pause-and-resume functionality. Operators should identify the board revision, review the official compatibility documentation, and distinguish stable packages from test builds before changing software.</p><!-- /wp:paragraph -->
+
+<!-- wp:paragraph --><p>A controlled validation would compare accepted pool shares, restart frequency, network errors, wall power and temperature before and after an update under comparable conditions. The <a href="https://bitcoinversus.tech/2026/12/01/bitcoin-hashprice-record-low-25-93-breakeven-21-6-jth-november-2026/">recent hashprice analysis</a> illustrates why predictable uptime and electrical efficiency matter to miners. No independent performance benchmark accompanied the November 26 release, and no hashrate or energy-efficiency improvement can be inferred from its maintenance notes alone.</p><!-- /wp:paragraph -->
