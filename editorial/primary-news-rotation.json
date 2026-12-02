@@ -33,51 +33,53 @@
   ],
   "reconciliation_note": "New standalone primary-news ledger created because no existing canonical primary-news cursor file was located. Previous cursor inferred from WordPress #38250 (semiconductors); historical independent-series assignment not confirmed. Other series untouched.",
   "last_confirmed_publication": {
-    "category_number": 11,
-    "category": "Programming",
-    "wordpress_id": 39176,
-    "title": "Odin’s December Compiler Update Cuts Reported Code-Checking Time From 29.4 to 2 Seconds",
-    "url": "https://bitcoinversus.tech/2026/12/01/odin-dev-2026-12-compiler-escape-analysis-check-time-29-4-2-seconds/",
-    "published_site_time": "2026-12-01T21:32:32",
-    "archive": "archive/2026/12/39176-odin-dev-2026-12-compiler-escape-analysis-check-time-29-4-2-seconds.gutenberg.html",
-    "archive_commit": "351683222dba75cc13c37c93e8a62b65080edfc6",
+    "category_number": 12,
+    "category": "Cybersecurity",
+    "wordpress_id": 39224,
+    "title": "CISA Warns AI-Assisted Intrusions Demand Faster Containment and Stronger Network Segmentation",
+    "url": "https://bitcoinversus.tech/2026/12/01/cisa-agentic-ai-cyber-intrusions-defensive-engineering-segmentation-november-2026/",
+    "published_site_time": "2026-12-01T21:37:44",
+    "archive": "archive/2026/12/39224-cisa-agentic-ai-cyber-intrusions-defensive-engineering-segmentation-november-2026.gutenberg.html",
+    "archive_commit": "caf84dc9cccee2dabed37b8611bf029caa109a5a",
     "status": "published with authorized outstanding QA limitations",
-    "editor_authorization": "Publish WordPress draft #39176 now with the explicitly disclosed outstanding QA limitations, verify publication, archive the article and advance the primary rotation ledger.",
+    "editor_authorization": "Publish Cybersecurity WordPress draft #39224 now with the explicitly disclosed outstanding QA limitations. Verify publication, archive it and advance the primary rotation.",
     "verification": {
       "wordpress_view": "publish",
-      "featured_media": 39170,
+      "public_http": 200,
+      "canonical_match": true,
+      "featured_media": 39220,
       "attachment_dimensions": [
         1200,
         630
       ],
       "archive_exact_readback": true,
-      "smartchart_media": 39172,
-      "smartchart_catalog_review": 100,
-      "chart_values_seconds": [
-        29.4,
-        2
+      "video_iframes": [
+        "githvcvFPpM",
+        "8XuqFwgFYUk"
       ],
-      "chart_time_reduction_percent": 93.19727891156462,
-      "chart_speedup": 14.7,
-      "chart_rendered_markup": true,
-      "youtube_iframe": "jNxn5GDchFM",
-      "reddit_markup": "1rroa7l",
+      "pdf_media": 39221,
+      "pdf_object_markup": true,
       "internal_links": 4,
-      "aws_exclusion": true,
+      "internal_link_http_status": [
+        200,
+        200,
+        200,
+        200
+      ],
       "footer_ref": 33935,
       "rendered_footer": true,
-      "rendered_qr": true
+      "rendered_qr": true,
+      "smartchart_catalog_review": 100
     },
     "verification_limits": [
-      "Original approved watermark not applied.",
-      "Exact originating social announcement not located.",
-      "Uploaded chart and cover pixels, responsive layout, interactive embeds and actual multimedia playback not independently inspected.",
-      "Public page access not independently established."
+      "Approved watermark #34354 located but not applied; image retrieval failed during draft QA.",
+      "Direct CISA alert access returned HTTP 403; corroborated by AHA reporting and NCSC guidance; exact originating social post screenshot unavailable.",
+      "PDF viewer behavior, video playback, cover pixels and responsive layout not independently tested."
     ]
   },
   "next_category": {
-    "number": 12,
-    "name": "Cybersecurity",
+    "number": 13,
+    "name": "Robotics & Automation",
     "eligibility": "Next in editor-directed sequence; no company exclusions; apply Master Engineer v12.0 and mandatory QA."
   },
   "history": [
@@ -1415,6 +1417,51 @@
         "Exact originating social announcement not located.",
         "Uploaded chart and cover pixels, responsive layout, interactive embeds and actual multimedia playback not independently inspected.",
         "Public page access not independently established."
+      ]
+    },
+    {
+      "category_number": 12,
+      "category": "Cybersecurity",
+      "wordpress_id": 39224,
+      "title": "CISA Warns AI-Assisted Intrusions Demand Faster Containment and Stronger Network Segmentation",
+      "url": "https://bitcoinversus.tech/2026/12/01/cisa-agentic-ai-cyber-intrusions-defensive-engineering-segmentation-november-2026/",
+      "published_site_time": "2026-12-01T21:37:44",
+      "archive": "archive/2026/12/39224-cisa-agentic-ai-cyber-intrusions-defensive-engineering-segmentation-november-2026.gutenberg.html",
+      "archive_commit": "caf84dc9cccee2dabed37b8611bf029caa109a5a",
+      "status": "published with authorized outstanding QA limitations",
+      "editor_authorization": "Publish Cybersecurity WordPress draft #39224 now with the explicitly disclosed outstanding QA limitations. Verify publication, archive it and advance the primary rotation.",
+      "verification": {
+        "wordpress_view": "publish",
+        "public_http": 200,
+        "canonical_match": true,
+        "featured_media": 39220,
+        "attachment_dimensions": [
+          1200,
+          630
+        ],
+        "archive_exact_readback": true,
+        "video_iframes": [
+          "githvcvFPpM",
+          "8XuqFwgFYUk"
+        ],
+        "pdf_media": 39221,
+        "pdf_object_markup": true,
+        "internal_links": 4,
+        "internal_link_http_status": [
+          200,
+          200,
+          200,
+          200
+        ],
+        "footer_ref": 33935,
+        "rendered_footer": true,
+        "rendered_qr": true,
+        "smartchart_catalog_review": 100
+      },
+      "verification_limits": [
+        "Approved watermark #34354 located but not applied; image retrieval failed during draft QA.",
+        "Direct CISA alert access returned HTTP 403; corroborated by AHA reporting and NCSC guidance; exact originating social post screenshot unavailable.",
+        "PDF viewer behavior, video playback, cover pixels and responsive layout not independently tested."
       ]
     }
   ],
