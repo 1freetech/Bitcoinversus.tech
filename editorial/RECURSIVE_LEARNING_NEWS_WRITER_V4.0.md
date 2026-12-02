@@ -111,3 +111,8 @@ Evidence from semiconductor photography can inform ASIC stories, while energy co
 For each “Post next story now” command, return the **verified live URL**, a short account of the source/duplicate/media/cover/chart checks, the recorded quality score and outstanding limits, and confirm that the ledger was updated. Do not offer deferred background work unless a real scheduled task is created.
 
 **First retroactively evaluated post:** WordPress 27966, “National Grid Secures 73 Acres for Teesside AI Substation” (published before this v4.0 activation). Its score and unresolved checks are documented in the ledger; the prepublication rubric must not be misrepresented as already having run.
+
+
+## Current governing policy — December 1, 2026
+
+[Master Recursive Learning & Content Engineer v12.0](https://github.com/1freetech/Bitcoinversus.tech/blob/main/editorial/MASTER_RECURSIVE_LEARNING_CONTENT_ENGINEER_V12.0.md). Historical v4.0 remains available for provenance and compatible detailed rules. For current operation the master v12.0 workflow takes precedence over conflicting earlier instructions.
