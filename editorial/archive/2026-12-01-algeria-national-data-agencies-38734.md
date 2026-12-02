@@ -1,0 +1,41 @@
+# Algeria Creates National Data Center and Software Agencies to Build AI and Cloud&nbsp;Infrastructure
+
+- WordPress post: 38734
+- URL: https://bitcoinversus.tech/2026/12/01/algeria-national-data-center-software-agencies-ai-cloud-november-2026/
+- Published: 2026-12-01T19:42:58 (site local time)
+- Global technology country rotation #003 Algeria; next #004 Andorra.
+- QA: WordPress published readback confirms cover 38744, original government PDF attachment 38761, native 500px PDF viewer markup and fallback link, two YouTube embeds and individual IT Prenariat LinkedIn source link. Original government decree pages independently visually reviewed via PDF screenshots. Local 1200x630 branded cover inspected in previous turn; actual public asset pixels and page rendering, mobile PDF scrolling and video playback not independently verified. LinkedIn individual post visual capture failed; link remains, not a verified visual embed. No native SmartChart artifact. Published on user instruction to publish now; outstanding requirements explicitly remain.
+
+## Published Gutenberg source
+
+<!-- wp:paragraph --><p>Algeria has established national agencies for data-center development and public-sector software under the High Commissioner for Digitalisation (HCN). Presidential decrees 26-362 and 26-363, signed November 15 and published in the <a href="https://www.joradp.dz/FTP/JO-FRANCAIS/2026/F2026081.pdf">November 22, 2026 Official Journal No. 81</a>, assign responsibilities for AI computing infrastructure, cloud services and national information systems. The development follows a broader regional emphasis on physical and digital infrastructure, illustrated by <a href="https://bitcoinversus.tech/2026/12/01/afghanistan-telecom-tower-expansion-november-2026/">Afghanistan’s telecommunications expansion</a>.</p><!-- /wp:paragraph -->
+
+<!-- wp:paragraph --><p>Algerian technology advisory organization IT Prenariat identified the two agencies in its <a href="https://fr.linkedin.com/posts/itprenariat_num%C3%A9risation-deux-nouvelles-agences-nationales-activity-7531683040528396288-6BAZ">individual LinkedIn announcement</a>. <a href="https://algerie-eco.com/2026/11/28/numerisation-trois-nouveaux-organismes-places-sous-la-tutelle-du-hcn/">Algérie Eco reported on November 28</a> that HCN described the new institutions as part of its strategy for a more integrated national digital ecosystem. A separate decree, 26-359, reorganizes the electronic certification authority. The decrees create institutional mandates rather than confirm completed facilities.</p><!-- /wp:paragraph -->
+
+<!-- wp:heading --><h2 class="wp-block-heading">A national infrastructure operator</h2><!-- /wp:heading -->
+
+<!-- wp:paragraph --><p>Under Article 5 of decree 26-362, the data-center agency will build, manage, upgrade and maintain assigned facilities and associated infrastructure, including systems intended for AI and emerging technologies. Public-sector requests receive priority within available capacity. The mandate also permits commercial data centers and cloud services, technical consulting and issuance of compliance certificates in coordination with relevant stakeholders. Article 29 excludes infrastructure associated with national defense and security.</p><!-- /wp:paragraph -->
+
+<!-- wp:paragraph --><p>The engineering challenge extends beyond installing servers. A functioning facility needs electrical distribution, backup power, thermal management, fire protection, monitoring and network connectivity. Capacity planning must account for critical IT load separately from total facility demand. Our coverage of <a href="https://bitcoinversus.tech/2026/12/01/iceland-borealis-blonduos-7600-square-meter-ai-data-center-12mw-november-2026/">Iceland’s Borealis expansion</a> explains why contracted power is not equivalent to deployed computing capacity.</p><!-- /wp:paragraph -->
+
+<!-- wp:paragraph --><p>The official legal text is available in French: <a href="https://www.joradp.dz/FTP/JO-FRANCAIS/2026/F2026081.pdf#page=10">Official Journal No. 81, decree 26-362, pages 10–12, and decree 26-363 beginning on page 13 (PDF)</a>.</p><!-- /wp:paragraph -->
+
+<!-- wp:file {"id":38761,"href":"https://bitcoinversus.wordpress.com/wp-content/uploads/2026/12/algeria-journal-81-2026.pdf","displayPreview":true,"previewHeight":500} --><div class="wp-block-file"><object class="wp-block-file__embed" data="https://bitcoinversus.wordpress.com/wp-content/uploads/2026/12/algeria-journal-81-2026.pdf" type="application/pdf" style="width:100%;height:500px" aria-label="Algeria Official Journal No. 81, November 22, 2026"></object><a id="wp-block-file--algeria-journal-81" href="https://bitcoinversus.wordpress.com/wp-content/uploads/2026/12/algeria-journal-81-2026.pdf">Read the Official Journal No. 81 (PDF)</a></div><!-- /wp:file -->
+
+<!-- wp:embed {"url":"https://www.youtube.com/watch?v=SislEu9eABU","type":"video","providerNameSlug":"youtube","responsive":true,"className":"wp-embed-aspect-16-9 wp-has-aspect-ratio"} --><figure class="wp-block-embed is-type-video is-provider-youtube wp-block-embed-youtube wp-embed-aspect-16-9 wp-has-aspect-ratio"><div class="wp-block-embed__wrapper">
+https://www.youtube.com/watch?v=SislEu9eABU
+</div><figcaption class="wp-element-caption">Algerian public television, July 6, 2026: background on the existing national data center, not footage of the November decrees.</figcaption></figure><!-- /wp:embed -->
+
+<!-- wp:heading --><h2 class="wp-block-heading">Software architecture and reusable components</h2><!-- /wp:heading -->
+
+<!-- wp:paragraph --><p>Decree 26-363 assigns a separate agency responsibility for developing and integrating information systems, operating systems and AI-oriented solutions. It also calls for a national reference architecture and a shared repository of reusable software components for public institutions. Reusing maintained components can reduce repeated implementation work, provided their interfaces, dependencies, versioning and security updates are coordinated. Centralization also creates risks when a defective shared dependency reaches multiple services.</p><!-- /wp:paragraph -->
+
+<!-- wp:paragraph --><p>Interoperability requires documented interfaces and consistent identity, data and access-control policies. Reliable communication between facilities remains important even when workloads share common software. Our <a href="https://bitcoinversus.tech/2026/11/29/bandwidth-delay-product-tcp-window-100gbps-rtt-network-throughput-explained/">bandwidth-delay product analysis</a> demonstrates why nominal link speeds alone do not establish actual application performance.</p><!-- /wp:paragraph -->
+
+<!-- wp:embed {"url":"https://www.youtube.com/watch?v=Yu_XvUwxTu8","type":"video","providerNameSlug":"youtube","responsive":true,"className":"wp-embed-aspect-16-9 wp-has-aspect-ratio"} --><figure class="wp-block-embed is-type-video is-provider-youtube wp-block-embed-youtube wp-embed-aspect-16-9 wp-has-aspect-ratio"><div class="wp-block-embed__wrapper">
+https://www.youtube.com/watch?v=Yu_XvUwxTu8
+</div><figcaption class="wp-element-caption">Professor Farès Boubakour, July 16, 2026: analysis of Algeria's national digital strategy, published before the new decrees.</figcaption></figure><!-- /wp:embed -->
+
+<!-- wp:heading --><h2 class="wp-block-heading">From legal authority to measurable outcomes</h2><!-- /wp:heading -->
+
+<!-- wp:paragraph --><p>The decrees do not disclose a construction schedule, GPU inventory, rack capacity or megawatt allocation for a particular new facility. Progress should therefore be assessed using commissioning records, certified capacity, service availability, audited security controls and software adoption. Commercial cloud offerings also need clear service-level commitments and recovery procedures. As <a href="https://bitcoinversus.tech/2026/11/29/georgia-silk-cloud-nvidia-hgx-b300-ai-infrastructure-2027-october-2026/">Georgia’s planned AI computing deployment</a> illustrates, proposed infrastructure and operating hardware are distinct milestones. Algeria’s new framework creates organizations responsible for turning national digital ambitions into engineered systems; implementation remains the test.</p><!-- /wp:paragraph -->
