@@ -32,41 +32,40 @@
   ],
   "reconciliation_note": "New standalone primary-news ledger created because no existing canonical primary-news cursor file was located. Previous cursor inferred from WordPress #38250 (semiconductors); historical independent-series assignment not confirmed. Other series untouched.",
   "last_confirmed_publication": {
-    "category_number": 9,
-    "category": "Networking & Fiber Optics",
-    "wordpress_id": 38747,
-    "title": "NTT, 1Finity and NEC Trial Management of One Million Optical Paths With 50% Less Recovery Workload",
-    "url": "https://bitcoinversus.tech/2026/12/01/ntt-1finity-nec-open-apn-one-million-optical-paths-recovery-workload-december-2026/",
-    "published_site_time": "2026-12-01T19:41:55",
-    "archive": "archive/2026/12/38747-ntt-1finity-nec-open-apn-one-million-optical-paths-recovery-workload-december-2026.gutenberg.html",
-    "archive_commit": "22b0a094ce6752e480c0ad134013f32719f172f4",
-    "status": "published with open defects",
-    "editor_instruction": "Post next in rotation",
-    "editor_instruction_interpretation": "Proceed with existing next-slot draft after preceding disclosure; no claim of explicit acceptance of every QA defect.",
+    "category_number": 1,
+    "category": "Bitcoin Mining",
+    "wordpress_id": 38815,
+    "title": "Bitcoin Hashprice Hits Record Low of $25.93, Pushing Five-Cent Power Breakeven to 21.6 J/TH",
+    "url": "https://bitcoinversus.tech/2026/12/01/bitcoin-hashprice-record-low-25-93-breakeven-21-6-jth-november-2026/",
+    "published_site_time": "2026-12-01T19:53:50",
+    "archive": "archive/2026/12/38815-bitcoin-hashprice-record-low-25-93-breakeven-21-6-jth-november-2026.gutenberg.html",
+    "archive_commit": "be55a513e603c5e3126099ff8e7da0af09b40a16",
+    "status": "published with authorized outstanding QA limitations",
+    "editor_authorization": "Publish WordPress draft #38815 now with the explicitly disclosed outstanding QA limitations, verify publication, archive the article and advance the primary rotation ledger.",
     "verification": {
       "wordpress_view": "publish",
-      "featured_media": 38743,
-      "archive_exact_readback": true,
-      "original_figures": [
-        38738,
-        38739
+      "featured_media": 38812,
+      "attachment_dimensions": [
+        1200,
+        630
       ],
-      "youtube_markup": "7cU1sDgxv9Y",
+      "archive_exact_readback": true,
+      "source_chart_media": 38808,
+      "reddit_markup": "1y6yz2m",
       "internal_links": 4,
-      "aws_exclusion": true,
-      "primary_source": "https://group.ntt/en/newsrelease/2026/12/01/261201a.html"
+      "aws_exclusion": true
     },
     "verification_limits": [
-      "Original watermark not applied; cover 1376 × 768.",
-      "No exact current social announcement located; contextual official NTT video and two source figures embedded.",
-      "Actual video playback, public-page access, cover and figure pixels, and desktop/mobile appearance unverified.",
-      "Full SmartChart catalog review not independently established; no article-specific chart."
+      "Original approved watermark not applied.",
+      "Customized SmartChart preview was not uploaded; original Luxor chart retained.",
+      "Actual public cover and chart pixels, interactive Reddit rendering and desktop/mobile appearance not independently tested.",
+      "Full SmartChart catalog review not established."
     ]
   },
   "next_category": {
-    "number": 1,
-    "name": "Bitcoin Mining",
-    "eligibility": "Editor-directed restart on 2026-12-01; Bitcoin Mining first, Bitcoin second; preserve history and AWS exclusion."
+    "number": 2,
+    "name": "Bitcoin",
+    "eligibility": "Next in editor-directed sequence; preserve AWS exclusion and documented QA requirements."
   },
   "history": [
     {
@@ -1146,6 +1145,37 @@
         "No exact current social announcement located; contextual official NTT video and two source figures embedded.",
         "Actual video playback, public-page access, cover and figure pixels, and desktop/mobile appearance unverified.",
         "Full SmartChart catalog review not independently established; no article-specific chart."
+      ]
+    },
+    {
+      "category_number": 1,
+      "category": "Bitcoin Mining",
+      "wordpress_id": 38815,
+      "title": "Bitcoin Hashprice Hits Record Low of $25.93, Pushing Five-Cent Power Breakeven to 21.6 J/TH",
+      "url": "https://bitcoinversus.tech/2026/12/01/bitcoin-hashprice-record-low-25-93-breakeven-21-6-jth-november-2026/",
+      "published_site_time": "2026-12-01T19:53:50",
+      "archive": "archive/2026/12/38815-bitcoin-hashprice-record-low-25-93-breakeven-21-6-jth-november-2026.gutenberg.html",
+      "archive_commit": "be55a513e603c5e3126099ff8e7da0af09b40a16",
+      "status": "published with authorized outstanding QA limitations",
+      "editor_authorization": "Publish WordPress draft #38815 now with the explicitly disclosed outstanding QA limitations, verify publication, archive the article and advance the primary rotation ledger.",
+      "verification": {
+        "wordpress_view": "publish",
+        "featured_media": 38812,
+        "attachment_dimensions": [
+          1200,
+          630
+        ],
+        "archive_exact_readback": true,
+        "source_chart_media": 38808,
+        "reddit_markup": "1y6yz2m",
+        "internal_links": 4,
+        "aws_exclusion": true
+      },
+      "verification_limits": [
+        "Original approved watermark not applied.",
+        "Customized SmartChart preview was not uploaded; original Luxor chart retained.",
+        "Actual public cover and chart pixels, interactive Reddit rendering and desktop/mobile appearance not independently tested.",
+        "Full SmartChart catalog review not established."
       ]
     }
   ],
