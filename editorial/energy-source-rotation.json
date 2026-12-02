@@ -25,9 +25,24 @@
     "status": "Published; public HTTP 200 and exact archive readback verified",
     "qa": "Original watermark, originating social announcement, actual video playback, interactive PDF and hosted pixel/device inspection outstanding"
   },
-  "active_slot": 9,
-  "active_category": "Coal",
+  "active_slot": 10,
+  "active_category": "Petroleum",
   "research": {
+    "status": "research underway",
+    "headline": "Aramco and S-OIL Inaugurate $7 Billion Shaheen Petrochemical Complex"
+  },
+  "other_rotations": "unchanged",
+  "previous_confirmed_publication": {
+    "slot": 8,
+    "category": "Flared & Stranded Gas",
+    "wordpress_id": 39435,
+    "url": "https://bitcoinversus.tech/2026/12/01/bc-regulator-lng-canada-flare-monitoring-october-2028/",
+    "date": "2026-12-01",
+    "status": "Published; public HTTP 200 and exact archive readback verified",
+    "qa": "Original watermark, exact originating social announcement, actual playback, interactive PDF and hosted pixel/device inspection outstanding"
+  },
+  "rotation_status": "Editor authorized advancement to #10; prior QA retained.",
+  "previous_research": {
     "status": "published",
     "headline": "China Shenhua’s First 660 MW Bozhou Coal Unit Enters Commercial Operation",
     "event_date": "2026-11-29",
@@ -49,40 +64,8 @@
     },
     "pdf_attachment": 39487
   },
-  "other_rotations": "unchanged",
-  "previous_confirmed_publication": {
-    "slot": 8,
-    "category": "Flared & Stranded Gas",
-    "wordpress_id": 39435,
-    "url": "https://bitcoinversus.tech/2026/12/01/bc-regulator-lng-canada-flare-monitoring-october-2028/",
-    "date": "2026-12-01",
-    "status": "Published; public HTTP 200 and exact archive readback verified",
-    "qa": "Original watermark, exact originating social announcement, actual playback, interactive PDF and hosted pixel/device inspection outstanding"
-  },
-  "rotation_status": "Coal published; active cursor held at #9 pending QA clearance or explicit authorization to advance",
-  "previous_research": {
-    "status": "published",
-    "headline": "BC Regulator Extends LNG Canada Flare Monitoring Through October 2028",
-    "event_date": "2026-11-26",
-    "sources": [
-      "https://www.bc-er.ca/news/bcer-amends-lng-canada-black-smoke-order-issued-following-flaring-non-compliance-iu-2026-09/",
-      "https://www.bc-er.ca/files/enforcement/Enforcement-Order/LNG-Canada-Development-Inc.-General-Order-2026-0032-01-Amendment-1.pdf",
-      "https://www.mykitimatnow.com/8282/news/energy-utilities/lng/lng-canada-seeks-temporary-permission-for-increased-flaring/",
-      "https://www.lngcanada.ca/news/community-notification-planned-flaring-32/"
-    ],
-    "smartchart": {
-      "types_reviewed": 100,
-      "selected": 34,
-      "format": "Gantt / timeline",
-      "attachment": 39459,
-      "reporting_months": 25,
-      "generated_pixels_inspected": true,
-      "renderer": "manual SmartChart-style PNG"
-    },
-    "pdf_attachment": 39461
-  },
-  "next_after_coal_publication": {
-    "slot": 10,
-    "category": "Petroleum"
+  "next_after_petroleum_publication": {
+    "slot": 11,
+    "category": "Bioenergy"
   }
 }
