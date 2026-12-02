@@ -33,38 +33,50 @@
   ],
   "reconciliation_note": "New standalone primary-news ledger created because no existing canonical primary-news cursor file was located. Previous cursor inferred from WordPress #38250 (semiconductors); historical independent-series assignment not confirmed. Other series untouched.",
   "last_confirmed_publication": {
-    "category_number": 2,
-    "category": "Bitcoin",
-    "wordpress_id": 38842,
-    "title": "Lightning Development Kit Improves Bitcoin Channel Recovery With Durable State Tracking and Urgent Fee Targets",
-    "url": "https://bitcoinversus.tech/2026/12/01/bitcoin-lightning-development-kit-durable-monitor-state-urgent-recovery-fees-november-2026/",
-    "published_site_time": "2026-12-01T20:00:28",
-    "archive": "archive/2026/12/38842-bitcoin-lightning-development-kit-durable-monitor-state-urgent-recovery-fees-november-2026.gutenberg.html",
-    "archive_commit": "f4d5be6ec8f822d6516fed59902edb6776e00462",
+    "category_number": 3,
+    "category": "Cryptocurrency",
+    "wordpress_id": 38885,
+    "title": "Tether Launches USD₮ on LayerZero’s Zero Blockchain With Integrated Cross-Chain Transport",
+    "url": "https://bitcoinversus.tech/2026/12/01/tether-usdt-layerzero-zero-usdt0-cross-chain-transport-november-2026/",
+    "published_site_time": "2026-12-01T20:23:59",
+    "archive": "archive/2026/12/38885-tether-usdt-layerzero-zero-usdt0-cross-chain-transport-november-2026.gutenberg.html",
+    "archive_commit": "296ab6da9efbc6367510c6ef99e677559d063997",
     "status": "published with authorized outstanding QA limitations",
-    "editor_authorization": "Publish WordPress draft #38842 now with the explicitly disclosed outstanding QA limitations, verify publication, archive the article and advance the primary rotation ledger.",
+    "editor_authorization": "Publish WordPress draft #38885 with the explicitly disclosed QA limitations, verify publication, archive it and advance the rotation.",
     "verification": {
       "wordpress_view": "publish",
-      "featured_media": 38841,
+      "public_http": 200,
+      "canonical_match": true,
+      "featured_media": 38884,
       "attachment_dimensions": [
         1200,
         630
       ],
       "archive_exact_readback": true,
-      "youtube_markup": "30RnUU2xSoE",
-      "reddit_markup": "1y6td7w",
+      "x_embed_markup": [
+        "2127417518071693554",
+        "2127542785196892494"
+      ],
+      "youtube_markup": "30r9WpVUD5I",
       "internal_links": 4,
-      "aws_exclusion": true
+      "internal_link_http_status": [
+        200,
+        200,
+        200,
+        200
+      ],
+      "aws_exclusion": true,
+      "footer_present": true
     },
     "verification_limits": [
-      "Original approved watermark not applied.",
-      "Independent public-page visual testing and multimedia playback not established."
+      "Original approved watermark not applied; unrelated generated replacement images rejected.",
+      "Interactive social embed rendering, video playback and independent desktop/mobile visual inspection not established."
     ]
   },
   "next_category": {
-    "number": 3,
-    "name": "Cryptocurrency",
-    "eligibility": "Next in editor-directed sequence; preserve AWS exclusion and documented QA requirements."
+    "number": 4,
+    "name": "ASICs & Mining Hardware",
+    "eligibility": "Next in editor-directed sequence; preserve category #0, AWS exclusion and documented QA requirements."
   },
   "history": [
     {
@@ -1204,6 +1216,47 @@
       "verification_limits": [
         "Original approved watermark not applied.",
         "Independent public-page visual testing and multimedia playback not established."
+      ]
+    },
+    {
+      "category_number": 3,
+      "category": "Cryptocurrency",
+      "wordpress_id": 38885,
+      "title": "Tether Launches USD₮ on LayerZero’s Zero Blockchain With Integrated Cross-Chain Transport",
+      "url": "https://bitcoinversus.tech/2026/12/01/tether-usdt-layerzero-zero-usdt0-cross-chain-transport-november-2026/",
+      "published_site_time": "2026-12-01T20:23:59",
+      "archive": "archive/2026/12/38885-tether-usdt-layerzero-zero-usdt0-cross-chain-transport-november-2026.gutenberg.html",
+      "archive_commit": "296ab6da9efbc6367510c6ef99e677559d063997",
+      "status": "published with authorized outstanding QA limitations",
+      "editor_authorization": "Publish WordPress draft #38885 with the explicitly disclosed QA limitations, verify publication, archive it and advance the rotation.",
+      "verification": {
+        "wordpress_view": "publish",
+        "public_http": 200,
+        "canonical_match": true,
+        "featured_media": 38884,
+        "attachment_dimensions": [
+          1200,
+          630
+        ],
+        "archive_exact_readback": true,
+        "x_embed_markup": [
+          "2127417518071693554",
+          "2127542785196892494"
+        ],
+        "youtube_markup": "30r9WpVUD5I",
+        "internal_links": 4,
+        "internal_link_http_status": [
+          200,
+          200,
+          200,
+          200
+        ],
+        "aws_exclusion": true,
+        "footer_present": true
+      },
+      "verification_limits": [
+        "Original approved watermark not applied; unrelated generated replacement images rejected.",
+        "Interactive social embed rendering, video playback and independent desktop/mobile visual inspection not established."
       ]
     }
   ],
