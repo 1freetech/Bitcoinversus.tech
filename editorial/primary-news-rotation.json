@@ -33,16 +33,16 @@
   ],
   "reconciliation_note": "New standalone primary-news ledger created because no existing canonical primary-news cursor file was located. Previous cursor inferred from WordPress #38250 (semiconductors); historical independent-series assignment not confirmed. Other series untouched.",
   "last_confirmed_publication": {
-    "category_number": 21,
-    "category": "Automotive & Electric Vehicles",
-    "wordpress_id": 39520,
-    "title": "NIO Reports 34,323 November EV Deliveries as Firefly Exceeds 10,000",
-    "url": "https://bitcoinversus.tech/2026/12/01/nio-november-2026-34323-ev-deliveries-firefly-10430/",
-    "published_site_time": "2026-12-01T22:42:19",
-    "archive": "archive/2026/12/39520-nio-november-2026-34323-ev-deliveries-firefly-10430.gutenberg.html",
-    "archive_commit": "376f87222708901b02a75b8ab234287a6cd2b231",
+    "category_number": 22,
+    "category": "Space & Science",
+    "wordpress_id": 39556,
+    "title": "Euclid Discovers a 360-Million-Solar-Mass Black Hole From the Universe’s First 630 Million Years",
+    "url": "https://bitcoinversus.tech/2026/12/01/euclid-quasar-j1504-6252-redshift-8-13-black-hole-november-2026/",
+    "published_site_time": "2026-12-01T22:46:30",
+    "archive": "archive/2026/12/39556-euclid-quasar-j1504-6252-redshift-8-13-black-hole-november-2026.gutenberg.html",
+    "archive_commit": "34a19568846371a57aae00c1e47413ba56a6041a",
     "status": "published with explicitly authorized QA limitations",
-    "editor_authorization": "Publish WordPress drafts #39516, #39518 and #39520 now with the explicitly disclosed outstanding QA limitations. Independently verify each publication, archive and advance the primary rotation to #22.",
+    "editor_authorization": "Publish WordPress draft #39556 now with the explicitly disclosed outstanding QA limitations. Independently verify publication, archive and advance the primary rotation to #23 Finance & Markets.",
     "verification": {
       "wordpress_edit": "publish",
       "wordpress_view": "publish",
@@ -52,19 +52,26 @@
       "footer_ref": 33935,
       "rendered_footer": true,
       "rendered_qr": true,
-      "youtube_iframes": 1,
-      "official_infographic_markup": true
+      "smartchart_catalog_metadata_review": 100,
+      "smartchart_type": "09 horizontal bar",
+      "smartchart_media": 39555,
+      "chart_markup": true,
+      "esa_image_media": 39553,
+      "image_markup": true,
+      "pdf_media": 39554,
+      "pdf_object_markup": true,
+      "public_web_retrieval": "failed"
     },
     "verification_limits": [
-      "Independent public URL retrieval failed; public browser access, desktop/mobile layout and actual media playback unverified.",
-      "Original cover, approved watermark and SmartChart absent; comprehensive social discovery and original embed verification outstanding.",
-      "Internal link destination and SEO verification incomplete."
+      "Independent public URL retrieval returned inaccessible; browser access, desktop/mobile appearance, actual chart/image pixels and PDF interaction unverified.",
+      "Original featured cover and approved watermark absent.",
+      "Comprehensive social discovery, original embed verification, internal link destination and SEO checks incomplete."
     ]
   },
   "next_category": {
-    "number": 22,
-    "name": "Space & Science",
-    "eligibility": "Apply Engineer v12.2; preserve independent rotations."
+    "number": 23,
+    "name": "Finance & Markets",
+    "eligibility": "Apply Engineer v12.3; preserve independent rotations."
   },
   "history": [
     {
@@ -1690,6 +1697,42 @@
         "Independent public URL retrieval failed; public browser access, desktop/mobile layout and actual media playback unverified.",
         "Original cover, approved watermark and SmartChart absent; comprehensive social discovery and original embed verification outstanding.",
         "Internal link destination and SEO verification incomplete."
+      ]
+    },
+    {
+      "category_number": 22,
+      "category": "Space & Science",
+      "wordpress_id": 39556,
+      "title": "Euclid Discovers a 360-Million-Solar-Mass Black Hole From the Universe’s First 630 Million Years",
+      "url": "https://bitcoinversus.tech/2026/12/01/euclid-quasar-j1504-6252-redshift-8-13-black-hole-november-2026/",
+      "published_site_time": "2026-12-01T22:46:30",
+      "archive": "archive/2026/12/39556-euclid-quasar-j1504-6252-redshift-8-13-black-hole-november-2026.gutenberg.html",
+      "archive_commit": "34a19568846371a57aae00c1e47413ba56a6041a",
+      "status": "published with explicitly authorized QA limitations",
+      "editor_authorization": "Publish WordPress draft #39556 now with the explicitly disclosed outstanding QA limitations. Independently verify publication, archive and advance the primary rotation to #23 Finance & Markets.",
+      "verification": {
+        "wordpress_edit": "publish",
+        "wordpress_view": "publish",
+        "archive_exact_readback": true,
+        "featured_media": 0,
+        "internal_links": 4,
+        "footer_ref": 33935,
+        "rendered_footer": true,
+        "rendered_qr": true,
+        "smartchart_catalog_metadata_review": 100,
+        "smartchart_type": "09 horizontal bar",
+        "smartchart_media": 39555,
+        "chart_markup": true,
+        "esa_image_media": 39553,
+        "image_markup": true,
+        "pdf_media": 39554,
+        "pdf_object_markup": true,
+        "public_web_retrieval": "failed"
+      },
+      "verification_limits": [
+        "Independent public URL retrieval returned inaccessible; browser access, desktop/mobile appearance, actual chart/image pixels and PDF interaction unverified.",
+        "Original featured cover and approved watermark absent.",
+        "Comprehensive social discovery, original embed verification, internal link destination and SEO checks incomplete."
       ]
     }
   ],
