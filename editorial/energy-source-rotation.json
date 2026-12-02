@@ -25,9 +25,24 @@
     "status": "Published; public HTTP 200 and exact archive readback verified",
     "qa": "Original watermark, exact originating social announcement, actual playback and hosted pixel/device inspection outstanding"
   },
-  "active_slot": 6,
-  "active_category": "Geothermal",
+  "active_slot": 7,
+  "active_category": "Natural Gas",
   "research": {
+    "status": "research underway",
+    "headline": "YPF, Eni and XRG Approve $50.75 Billion Argentina LNG Development"
+  },
+  "other_rotations": "unchanged",
+  "previous_confirmed_publication": {
+    "slot": 5,
+    "category": "Hydroelectric",
+    "wordpress_id": 39350,
+    "url": "https://bitcoinversus.tech/2026/12/01/repowered-hydro-willimantic-684-kw-connecticut-hydropower-license-2026/",
+    "date": "2026-12-01",
+    "status": "Published; public HTTP 200 and exact archive readback verified",
+    "qa": "Original watermark, originating social announcement, actual playback and hosted pixel/device inspection outstanding"
+  },
+  "rotation_status": "Editor authorized advancement to #7; prior QA retained.",
+  "previous_research": {
     "status": "published",
     "headline": "Blacktail Delivers Wellhead for Mazama’s Athena Geothermal Project in Oregon",
     "event_date": "2026-12-01",
@@ -48,39 +63,8 @@
       "renderer": "manual SmartChart-style PNG"
     }
   },
-  "other_rotations": "unchanged",
-  "previous_confirmed_publication": {
-    "slot": 5,
-    "category": "Hydroelectric",
-    "wordpress_id": 39350,
-    "url": "https://bitcoinversus.tech/2026/12/01/repowered-hydro-willimantic-684-kw-connecticut-hydropower-license-2026/",
-    "date": "2026-12-01",
-    "status": "Published; public HTTP 200 and exact archive readback verified",
-    "qa": "Original watermark, originating social announcement, actual playback and hosted pixel/device inspection outstanding"
-  },
-  "rotation_status": "Geothermal published; active cursor held at #6 pending QA clearance or explicit authorization to advance",
-  "previous_research": {
-    "status": "published",
-    "headline": "Repowered Hydro Seeks License to Restore 684 kW Connecticut Hydropower Plant",
-    "event_date": "2026-11-30",
-    "sources": [
-      "https://thefederalregister.org/documents/2026-24230/repowered-hydro-llc-notice-of-application-tendered-for-filing-with-the-commission-and-soliciting-additional-study-reques"
-    ],
-    "smartchart": {
-      "types_reviewed": 100,
-      "selected": 9,
-      "format": "Horizontal bar",
-      "attachment": 39355,
-      "annual_mwh": [
-        5991.84,
-        2500
-      ],
-      "generated_pixels_inspected": true,
-      "renderer": "manual SmartChart-style PNG"
-    }
-  },
-  "next_after_geothermal_publication": {
-    "slot": 7,
-    "category": "Natural Gas"
+  "next_after_natural_gas_publication": {
+    "slot": 8,
+    "category": "Flared & Stranded Gas"
   }
 }
