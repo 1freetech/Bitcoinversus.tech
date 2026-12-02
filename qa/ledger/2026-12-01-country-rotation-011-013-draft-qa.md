@@ -1,0 +1,7 @@
+# Country rotation 011–013 — v12.0 draft QA
+
+- Grenada: draft 39195, 467 words, cover 39207, chart 39225, archive qa/drafts/country-rotation/011-grenada-39195.json; commit 445c80c462a08c2974d7cad30107c3537d20a5d9.
+- Saint Vincent and the Grenadines: draft 39197, 455 words, cover 39209, chart 39227, archive qa/drafts/country-rotation/012-saint-vincent-grenadines-39197.json; commit 211fd743d1fde67537363d5e46303f0c3d64f305.
+- Barbados: draft 39198, 446 words, cover 39211, chart 39231, archive qa/drafts/country-rotation/013-barbados-39198.json; commit 3c60c4c2129aaafa2e30ebbb0a85ed30abfb9b4c.
+- All three archives exact readback verified. Four internal links, two saved body media blocks and synced footer reference 33935 each. Cover dimensions 1200 x 630 confirmed in metadata. All 100 SmartChart formats reviewed; three source rasters inspected. Original watermark asset DNS failure; hosted chart pixels, cover, playback, footer and desktop/mobile rendering unverified. Social discovery and historical deduplication incomplete. Grenada Nov 25 update covers Nov 13 inspection; SVG full tender PDF retrieval and upload failed; Barbados Nov 23 workshop. SVG and Grenada historical/context videos not footage of current news.
+- Publication blocked pending repairs or explicit authorization of exceptions. 10/195 published; current #011 Grenada. #014 Antigua and Barbuda follows verified release of #011–013.
