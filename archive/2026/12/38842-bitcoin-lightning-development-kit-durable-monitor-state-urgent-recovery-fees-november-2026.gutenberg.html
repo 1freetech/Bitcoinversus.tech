@@ -1,0 +1,29 @@
+<!-- wp:paragraph --><p>Bitcoin's Lightning Development Kit (LDK) received two changes intended to protect funds during channel closure and node recovery, according to the <a href="https://bitcoinops.org/en/newsletters/2026/11/27/">November 27 Bitcoin Optech newsletter</a>. The underlying patches entered the development branch on November 22 and 23. They address different problems: determining the urgency of an onchain recovery transaction and ensuring that payment information survives asynchronous storage operations. The work complements our <a href="https://bitcoinversus.tech/2026/12/01/lnd-historical-confirmations-channel-closure-persistence-november-2026/">recent coverage of Lightning Network Daemon channel-state fixes</a>. LDK and LND are separate implementations.</p><!-- /wp:paragraph -->
+
+<!-- wp:heading --><h2 class="wp-block-heading">Payment state must survive a restart</h2><!-- /wp:heading -->
+
+<!-- wp:paragraph --><p>Lightning payment channels use hash time-locked contracts (HTLCs) to coordinate conditional transfers. A payment preimage is the information that satisfies the hash condition. A forwarding node relies on that information to claim the corresponding incoming payment after paying an outgoing obligation. If a channel closes unexpectedly, recovery may involve an onchain claim rather than ordinary cooperative settlement. Losing essential recovery data at the wrong moment can therefore create financial exposure.</p><!-- /wp:paragraph -->
+
+<!-- wp:paragraph --><p>The <a href="https://git.rust-bitcoin.org/lightningdevkit/rust-lightning/pulls/5663">merged persistence patch, LDK #5663</a> addresses a situation in which the channel monitor rejects an update to a closed channel while still acquiring information needed for recovery. Previously, an asynchronously stored update could be treated as durable before the necessary write completed. The patch records such updates and tracks their persistence. The library's <a href="https://lightningdevkit.org/building-a-node-with-ldk/setting-up-a-channel-manager">integration documentation</a> emphasizes the importance of durable channel-monitor storage. Our <a href="https://bitcoinversus.tech/2026/11/18/lnd-65536-counter-overflow-settled-lightning-payments-restart-2026/">earlier LND payment-state article</a> examines another implementation's distinct persistence problem.</p><!-- /wp:paragraph -->
+
+<!-- wp:paragraph --><p>The following educational video from Bitcoin Developers explains how LDK receives information about the underlying Bitcoin blockchain. It predates the November patches:</p><!-- /wp:paragraph -->
+
+<!-- wp:embed {"url":"https://www.youtube.com/watch?v=30RnUU2xSoE","type":"video","providerNameSlug":"youtube","responsive":true} --><figure class="wp-block-embed is-type-video is-provider-youtube wp-block-embed-youtube"><div class="wp-block-embed__wrapper">
+https://www.youtube.com/watch?v=30RnUU2xSoE
+</div></figure><!-- /wp:embed -->
+
+<!-- wp:heading --><h2 class="wp-block-heading">Recovery transactions have deadlines</h2><!-- /wp:heading -->
+
+<!-- wp:paragraph --><p>The <a href="https://git.rust-bitcoin.org/lightningdevkit/rust-lightning/pulls/5678">second merged patch, LDK #5678</a> changes how the library prioritizes recovery transactions following detection of an obsolete, revoked channel commitment. Bitcoin's confirmation times and prevailing transaction fees affect whether funds can be recovered within applicable timelocks. LDK now selects its urgent onchain confirmation target for the affected claims, even when the latest channel commitment contains no pending HTLCs. The change improves the library's fee-target selection; it cannot guarantee timely confirmation under every network condition.</p><!-- /wp:paragraph -->
+
+<!-- wp:paragraph --><p>The maintainer's December 1 reference to a backport pull request is visible in the project history, but its completion and inclusion in a packaged release were not independently confirmed. Users should distinguish a merged development change from an available wallet or node update. The related <a href="https://bitcoinversus.tech/2026/11/29/btcpay-server-core-lightning-restricted-runes-rest-november-2026/">BTCPay Server integration coverage</a> illustrates why payment software may depend on a separate Lightning component.</p><!-- /wp:paragraph -->
+
+<!-- wp:paragraph --><p>The following Bitcoin Optech community announcement links to the November 27 technical newsletter containing both LDK changes:</p><!-- /wp:paragraph -->
+
+<!-- wp:embed {"url":"https://www.reddit.com/r/Bitcoin/comments/1y6td7w/bitcoin_core_and_cln_disclosures_bip_editors/","type":"rich","providerNameSlug":"reddit","responsive":true} --><figure class="wp-block-embed is-type-rich is-provider-reddit wp-block-embed-reddit"><div class="wp-block-embed__wrapper">
+https://www.reddit.com/r/Bitcoin/comments/1y6td7w/bitcoin_core_and_cln_disclosures_bip_editors/
+</div></figure><!-- /wp:embed -->
+
+<!-- wp:heading --><h2 class="wp-block-heading">What wallet developers should verify</h2><!-- /wp:heading -->
+
+<!-- wp:paragraph --><p>Integrators should review upstream release notes, confirm the version bundled into their application, and test recovery under interrupted storage writes and channel closures in a controlled environment. Backups must be compatible with the implementation's recovery procedures. As our <a href="https://bitcoinversus.tech/2026/11/29/bitcoin-core-encryptwallet-deprecation-existing-wallet-encryption-backup-november-2026/">Bitcoin Core wallet backup coverage</a> explains, possessing a backup does not alone establish that it contains every item required for recovery. Neither LDK patch establishes a consensus change to Bitcoin or proves that all Lightning implementations share the same defects.</p><!-- /wp:paragraph -->
