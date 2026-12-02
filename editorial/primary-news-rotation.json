@@ -63,9 +63,9 @@
     ]
   },
   "next_category": {
-    "number": 5,
-    "name": "Semiconductors & Processors",
-    "eligibility": "Next in editor-directed sequence; preserve category #0, AWS exclusion and documented QA requirements."
+    "number": 21,
+    "name": "Automotive & Electric Vehicles",
+    "eligibility": "Editor-directed restart; exclude AWS; mandatory QA."
   },
   "history": [
     {
@@ -1640,6 +1640,95 @@
       ],
       "previous_confirmed_wordpress_id": 38747,
       "reason": "Editor-directed restart with Bitcoin Mining first; preserve all categories and historical numbering."
+    },
+    {
+      "date": "2026-12-01",
+      "editor_instruction": "Explicitly restart the primary rotation at #21 — Automotive & Electric Vehicles, excluding AWS, and publish the next story.",
+      "from_category": 5,
+      "to_category": 21,
+      "skipped": [
+        {
+          "number": 5,
+          "name": "Semiconductors & Processors",
+          "status": "skipped by explicit editor restart; not counted as publication"
+        },
+        {
+          "number": 6,
+          "name": "Artificial Intelligence",
+          "status": "skipped by explicit editor restart; not counted as publication"
+        },
+        {
+          "number": 7,
+          "name": "AI Hardware & GPUs",
+          "status": "skipped by explicit editor restart; not counted as publication"
+        },
+        {
+          "number": 8,
+          "name": "Data Centers",
+          "status": "skipped by explicit editor restart; not counted as publication"
+        },
+        {
+          "number": 9,
+          "name": "Networking & Fiber Optics",
+          "status": "skipped by explicit editor restart; not counted as publication"
+        },
+        {
+          "number": 10,
+          "name": "Linux, Windows & Software",
+          "status": "skipped by explicit editor restart; not counted as publication"
+        },
+        {
+          "number": 11,
+          "name": "Programming",
+          "status": "skipped by explicit editor restart; not counted as publication"
+        },
+        {
+          "number": 12,
+          "name": "Cybersecurity",
+          "status": "skipped by explicit editor restart; not counted as publication"
+        },
+        {
+          "number": 13,
+          "name": "Robotics & Automation",
+          "status": "skipped by explicit editor restart; not counted as publication"
+        },
+        {
+          "number": 14,
+          "name": "Energy & Power",
+          "status": "skipped by explicit editor restart; not counted as publication"
+        },
+        {
+          "number": 15,
+          "name": "Renewable Energy",
+          "status": "skipped by explicit editor restart; not counted as publication"
+        },
+        {
+          "number": 16,
+          "name": "Electrical Engineering",
+          "status": "skipped by explicit editor restart; not counted as publication"
+        },
+        {
+          "number": 17,
+          "name": "Mechanical & Industrial Engineering",
+          "status": "skipped by explicit editor restart; not counted as publication"
+        },
+        {
+          "number": 18,
+          "name": "Consumer Technology",
+          "status": "skipped by explicit editor restart; not counted as publication"
+        },
+        {
+          "number": 19,
+          "name": "Apple & Mobile Technology",
+          "status": "skipped by explicit editor restart; not counted as publication"
+        },
+        {
+          "number": 20,
+          "name": "Gaming",
+          "status": "skipped by explicit editor restart; not counted as publication"
+        }
+      ],
+      "previous_confirmed_wordpress_id": 38986
     }
   ],
   "editorial_exclusions": [
