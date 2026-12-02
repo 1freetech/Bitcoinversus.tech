@@ -13,6 +13,8 @@ Updated 2026-12-01. Ranking: IMF October 2026 WEO nominal GDP per capita, common
 | 007 | Malawi | 39085 | 39076 | Published with open defects |
 | 008 | Niger | 39126 | 39105 | Published with open defects |
 | 009 | Somalia | 39127 | 39107, 39116 | Published with open defects |
+| 010 | Central African Republic | 39177 | 39158, 39159 | Published with open defects |
+| 011 | Sierra Leone | 39179 | 39161, 39162 | Published with open defects |
 
-Next: #010 Central African Republic.
-All nine published posts and ten distinct chart attachments verified via WordPress readback; all chart metadata dimensions 1200×630; source values checked against original UNDP, World Bank, Internet Society and DataReportal sources. Actual pixels, chart branding, public browser rendering and mobile QA unverified because WordPress media host DNS unavailable in inspection environment. Covers absent for #001–003; assigned for #004–009, original watermark unverified or pending. Original social embeds and live playback remain open. Synced footer missing for #003–005 in source readback. Exact source archives for #006–009 verified in editorial/archives/global-technology-country/. Earlier archive completeness unverified.
+Next: #012 Liberia; #013 The Gambia.
+All eleven published posts and fourteen distinct SmartChart attachments verified via WordPress readback; all chart metadata dimensions 1200×630. All chart source figures checked against UNDP, World Bank, Internet Society Pulse, DataReportal, GeoCables and Sierra Leone MoCTI. Actual chart pixels, branding, public browser rendering and mobile QA remain unverified; fresh media download failed DNS resolution. Covers absent for #001–003; assigned for #004–011, exact original watermark pending or unverified. Authentic social embeds and live media tests remain outstanding. Synced footer missing for #003–005 in source readback. Exact source archives for #006–011 verified in editorial/archives/global-technology-country/. Earlier archive completeness unverified.
