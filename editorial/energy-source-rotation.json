@@ -25,9 +25,24 @@
     "status": "Published; public HTTP 200 and exact archive readback verified",
     "qa": "Original watermark, exact originating social announcement, actual playback, interactive PDF and hosted pixel/device inspection outstanding"
   },
-  "active_slot": 8,
-  "active_category": "Flared & Stranded Gas",
+  "active_slot": 9,
+  "active_category": "Coal",
   "research": {
+    "status": "research underway",
+    "headline": "China Shenhua’s First 660 MW Bozhou Coal Unit Enters Commercial Operation"
+  },
+  "other_rotations": "unchanged",
+  "previous_confirmed_publication": {
+    "slot": 7,
+    "category": "Natural Gas",
+    "wordpress_id": 39386,
+    "url": "https://bitcoinversus.tech/2026/12/01/ypf-eni-xrg-argentina-lng-50-75-billion-investment-12-mtpa-2026/",
+    "date": "2026-12-01",
+    "status": "Published; public HTTP 200 and exact archive readback verified",
+    "qa": "Original watermark, exact originating social announcement, actual playback and hosted pixel/device inspection outstanding"
+  },
+  "rotation_status": "Editor authorized advancement to #9; prior QA retained.",
+  "previous_research": {
     "status": "published",
     "headline": "BC Regulator Extends LNG Canada Flare Monitoring Through October 2028",
     "event_date": "2026-11-26",
@@ -48,42 +63,8 @@
     },
     "pdf_attachment": 39461
   },
-  "other_rotations": "unchanged",
-  "previous_confirmed_publication": {
-    "slot": 7,
-    "category": "Natural Gas",
-    "wordpress_id": 39386,
-    "url": "https://bitcoinversus.tech/2026/12/01/ypf-eni-xrg-argentina-lng-50-75-billion-investment-12-mtpa-2026/",
-    "date": "2026-12-01",
-    "status": "Published; public HTTP 200 and exact archive readback verified",
-    "qa": "Original watermark, exact originating social announcement, actual playback and hosted pixel/device inspection outstanding"
-  },
-  "rotation_status": "Flared & Stranded Gas published; active cursor held at #8 pending QA clearance or explicit authorization to advance",
-  "previous_research": {
-    "status": "published",
-    "headline": "YPF, Eni and XRG Approve $50.75 Billion Argentina LNG Development",
-    "event_date": "2026-11-30",
-    "sources": [
-      "https://www.sec.gov/Archives/edgar/data/904851/000155485526002449/MainDocument.htm",
-      "https://www.eni.com/en-IT/media/press-release/2026/11/pr-eni-ypf-xrg-announce-investment-argentina-lng.html",
-      "https://www.reuters.com/business/energy/argentina-lng-project-wins-final-nod-ypf-partners-2026-11-30/"
-    ],
-    "smartchart": {
-      "types_reviewed": 100,
-      "selected": 28,
-      "format": "Donut",
-      "attachment": 39396,
-      "equity_shares_percent": [
-        36,
-        32,
-        32
-      ],
-      "generated_pixels_inspected": true,
-      "renderer": "manual SmartChart-style PNG"
-    }
-  },
-  "next_after_flared_gas_publication": {
-    "slot": 9,
-    "category": "Coal"
+  "next_after_coal_publication": {
+    "slot": 10,
+    "category": "Petroleum"
   }
 }
