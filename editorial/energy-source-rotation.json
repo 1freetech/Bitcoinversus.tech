@@ -25,9 +25,24 @@
     "status": "Published; public HTTP 200 and exact archive readback verified",
     "qa": "Original watermark, exact originating social embed, actual playback, interactive PDF and hosted pixel/device inspection outstanding"
   },
-  "active_slot": 13,
-  "active_category": "Emerging Energy Technologies",
+  "active_slot": 1,
+  "active_category": "Nuclear Fission",
   "research": {
+    "status": "research underway",
+    "headline": "Bruce Power Files Assessment and Site Licence Application for 4.8 GW Nuclear Expansion"
+  },
+  "other_rotations": "unchanged",
+  "previous_confirmed_publication": {
+    "slot": 11,
+    "category": "Bioenergy",
+    "wordpress_id": 39567,
+    "url": "https://bitcoinversus.tech/2026/12/01/japan-investment-adviser-shimane-ehime-biomass-25-2mw-2026/",
+    "date": "2026-12-01",
+    "status": "Published; public HTTP 200 and exact archive readback verified",
+    "qa": "Original watermark, originating social announcement, actual playback, interactive PDF and hosted pixel/device inspection outstanding"
+  },
+  "rotation_status": "Editor authorized next cycle; prior skip and QA retained.",
+  "previous_research": {
     "status": "published",
     "headline": "Fraunhofer Tests Stiesdal’s 3.1 MW Hydrogen Electrolyzer Across 11 Load Settings",
     "event_date": "2026-11-24",
@@ -92,41 +107,6 @@
     },
     "pdf_attachment": 39625
   },
-  "other_rotations": "unchanged",
-  "previous_confirmed_publication": {
-    "slot": 11,
-    "category": "Bioenergy",
-    "wordpress_id": 39567,
-    "url": "https://bitcoinversus.tech/2026/12/01/japan-investment-adviser-shimane-ehime-biomass-25-2mw-2026/",
-    "date": "2026-12-01",
-    "status": "Published; public HTTP 200 and exact archive readback verified",
-    "qa": "Original watermark, originating social announcement, actual playback, interactive PDF and hosted pixel/device inspection outstanding"
-  },
-  "rotation_status": "Emerging energy published; slot #12 explicitly skipped; active cursor #13 pending QA clearance or explicit advancement",
-  "previous_research": {
-    "status": "published",
-    "headline": "Japan Investment Adviser Agrees to Acquire Two Biomass Plants Totaling 25.2 MW",
-    "event_date": "2026-11-30",
-    "sources": [
-      "https://fs2.magicalir.net/tdnet/2026/7172/20261130588937.pdf",
-      "https://www.bioenergy-news.com/news/japan-investment-adviser-acquires-biomass-plants-from-toyota-tsusho/"
-    ],
-    "smartchart": {
-      "types_reviewed": 100,
-      "selected": 16,
-      "format": "Waterfall",
-      "attachment": 39587,
-      "values_mw": [
-        78.5,
-        12.7,
-        12.5,
-        103.7
-      ],
-      "generated_pixels_inspected": true,
-      "renderer": "manual SmartChart-style PNG"
-    },
-    "pdf_attachment": 39573
-  },
   "authorized_skips": [
     {
       "slot": 12,
@@ -135,8 +115,8 @@
       "status": "Skipped by explicit editor instruction; not published in current cycle"
     }
   ],
-  "next_after_emerging_publication": {
-    "slot": 1,
-    "category": "Nuclear Fission"
+  "next_after_fission_publication": {
+    "slot": 2,
+    "category": "Nuclear Fusion"
   }
 }
