@@ -32,65 +32,40 @@
   ],
   "reconciliation_note": "New standalone primary-news ledger created because no existing canonical primary-news cursor file was located. Previous cursor inferred from WordPress #38250 (semiconductors); historical independent-series assignment not confirmed. Other series untouched.",
   "last_confirmed_publication": {
-    "category_number": 8,
-    "category": "Data Centers",
-    "wordpress_id": 38713,
-    "title": "Hut 8 Targets Q2 2027 for Its First In-House AI Data Center Build-Out Under $7.2 Billion Lease",
-    "url": "https://bitcoinversus.tech/2026/12/01/hut8-200mw-inhouse-ai-data-center-7-2-billion-lease-december-2026/",
-    "published_site_time": "2026-12-01T19:01:17-05:00",
-    "archive": "archive/2026/12/38713-hut8-200mw-inhouse-ai-data-center-7-2-billion-lease-december-2026.md",
-    "archive_commit": "770dfa36152b228153d4a426d4a84469bd2accf2",
-    "status": "published with outstanding verification",
+    "category_number": 9,
+    "category": "Networking & Fiber Optics",
+    "wordpress_id": 38747,
+    "title": "NTT, 1Finity and NEC Trial Management of One Million Optical Paths With 50% Less Recovery Workload",
+    "url": "https://bitcoinversus.tech/2026/12/01/ntt-1finity-nec-open-apn-one-million-optical-paths-recovery-workload-december-2026/",
+    "published_site_time": "2026-12-01T19:41:55",
+    "archive": "archive/2026/12/38747-ntt-1finity-nec-open-apn-one-million-optical-paths-recovery-workload-december-2026.gutenberg.html",
+    "archive_commit": "22b0a094ce6752e480c0ad134013f32719f172f4",
+    "status": "published with open defects",
+    "editor_instruction": "Post next in rotation",
+    "editor_instruction_interpretation": "Proceed with existing next-slot draft after preceding disclosure; no claim of explicit acceptance of every QA defect.",
     "verification": {
       "wordpress_view": "publish",
-      "public_http": 200,
-      "canonical_match": true,
-      "featured_media": 38711,
-      "attachment_dimensions": [
-        1200,
-        630
+      "featured_media": 38743,
+      "archive_exact_readback": true,
+      "original_figures": [
+        38738,
+        38739
       ],
-      "smartchart_catalog_review": 100,
-      "smartchart_media": 38714,
-      "smartchart_generation": "Custom horizontal-bar renderer in SmartChart style; source pixels inspected before upload.",
-      "chart_values_mw": [
-        1330,
-        1530
-      ],
-      "primary_sources": [
-        "https://www.sec.gov/Archives/edgar/data/1964789/000110465926133026/tm2630922d1_ex99-1.htm",
-        "https://cdn.sanity.io/files/2iccs2ie/production/638bef261a18be7d015f5eac4589cb02f9ba66c8.pdf"
-      ],
-      "source_pdf_page_visually_inspected": 5,
-      "official_pdf_media": 38712,
-      "pdf_embed_markup": true,
-      "reddit_discovery": "https://www.reddit.com/r/Wiseek/comments/1ya5ank/hut_hut_8_inks_18year_72b_ai_data_center_lease/",
-      "reddit_source_directly_opened": true,
-      "reddit_embed_markup": true,
-      "contextual_youtube": "gksxSf8_uiQ",
-      "video_iframe_present": true,
+      "youtube_markup": "7cU1sDgxv9Y",
       "internal_links": 4,
-      "internal_link_http_status": [
-        200,
-        200,
-        200,
-        200
-      ],
-      "aws_exclusion": "No AWS references in rendered article body; tenant not identified in source.",
-      "duplicate_check": "XTX Kajaani opening rejected due to published post 36889; Hut 8 lease targeted searches found no matching dedicated article. Separate mining transaction post 38580 linked.",
-      "footer_present": true,
-      "qr_media": 24043
+      "aws_exclusion": true,
+      "primary_source": "https://group.ntt/en/newsrelease/2026/12/01/261201a.html"
     },
     "verification_limits": [
-      "Approved original watermark not applied; generated cover bytes inaccessible for compositing.",
-      "Reddit discovery post is automated secondary coverage, not original company social announcement.",
-      "Actual cover pixels, public chart pixels, interactive Reddit rendering, video playback, PDF scrolling, desktop/mobile appearance not independently tested.",
-      "Undisclosed tenant cannot be independently identified."
+      "Original watermark not applied; cover 1376 × 768.",
+      "No exact current social announcement located; contextual official NTT video and two source figures embedded.",
+      "Actual video playback, public-page access, cover and figure pixels, and desktop/mobile appearance unverified.",
+      "Full SmartChart catalog review not independently established; no article-specific chart."
     ]
   },
   "next_category": {
-    "number": 9,
-    "name": "Networking & Fiber Optics",
+    "number": 10,
+    "name": "Linux, Windows & Software",
     "eligibility": "Next in sequence; resolve outstanding QA or obtain editor acceptance before advancing."
   },
   "history": [
@@ -1139,6 +1114,38 @@
         "Reddit discovery post is automated secondary coverage, not original company social announcement.",
         "Actual cover pixels, public chart pixels, interactive Reddit rendering, video playback, PDF scrolling, desktop/mobile appearance not independently tested.",
         "Undisclosed tenant cannot be independently identified."
+      ]
+    },
+    {
+      "category_number": 9,
+      "category": "Networking & Fiber Optics",
+      "wordpress_id": 38747,
+      "title": "NTT, 1Finity and NEC Trial Management of One Million Optical Paths With 50% Less Recovery Workload",
+      "url": "https://bitcoinversus.tech/2026/12/01/ntt-1finity-nec-open-apn-one-million-optical-paths-recovery-workload-december-2026/",
+      "published_site_time": "2026-12-01T19:41:55",
+      "archive": "archive/2026/12/38747-ntt-1finity-nec-open-apn-one-million-optical-paths-recovery-workload-december-2026.gutenberg.html",
+      "archive_commit": "22b0a094ce6752e480c0ad134013f32719f172f4",
+      "status": "published with open defects",
+      "editor_instruction": "Post next in rotation",
+      "editor_instruction_interpretation": "Proceed with existing next-slot draft after preceding disclosure; no claim of explicit acceptance of every QA defect.",
+      "verification": {
+        "wordpress_view": "publish",
+        "featured_media": 38743,
+        "archive_exact_readback": true,
+        "original_figures": [
+          38738,
+          38739
+        ],
+        "youtube_markup": "7cU1sDgxv9Y",
+        "internal_links": 4,
+        "aws_exclusion": true,
+        "primary_source": "https://group.ntt/en/newsrelease/2026/12/01/261201a.html"
+      },
+      "verification_limits": [
+        "Original watermark not applied; cover 1376 × 768.",
+        "No exact current social announcement located; contextual official NTT video and two source figures embedded.",
+        "Actual video playback, public-page access, cover and figure pixels, and desktop/mobile appearance unverified.",
+        "Full SmartChart catalog review not independently established; no article-specific chart."
       ]
     }
   ],
