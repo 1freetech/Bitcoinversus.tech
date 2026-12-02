@@ -136,3 +136,8 @@ Primary coverage includes:
 ## License
 
 The software repository is intended to be open source. Article text, original research, trademarks, and editorial media may carry separate rights. Add the repository's final license file before treating all content as freely reusable.
+
+
+## Editorial governance — December 1, 2026
+
+[Master Recursive Learning & Content Engineer v12.0](https://github.com/1freetech/Bitcoinversus.tech/blob/main/editorial/MASTER_RECURSIVE_LEARNING_CONTENT_ENGINEER_V12.0.md). Editorial work follows the canonical master specification and current Content Authoring Standards. This governs content operations, not the Astro deployment pipeline.
