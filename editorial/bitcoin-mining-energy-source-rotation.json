@@ -19,40 +19,44 @@
   ],
   "numbering": "1–15; wrap from 15 to 1",
   "last_publication": {
-    "category_number": 7,
-    "category": "Natural Gas",
-    "wordpress_id": 39228,
+    "category_number": 8,
+    "category": "Flared & Stranded Gas",
+    "wordpress_id": 39277,
     "date": "2026-12-01",
-    "url": "https://bitcoinversus.tech/2026/12/01/new-york-natural-gas-costs-vulcan-fixed-price-bitcoin-mining-2026/",
+    "url": "https://bitcoinversus.tech/2026/12/01/alberta-gas-flaring-644-million-cubic-metres-stranded-bitcoin-mining-2026/",
     "status": "published with explicitly authorized QA limitations; WordPress readback and signed-out HTTP 200 verified",
     "verification": {
-      "word_count_at_construction": 509,
+      "word_count_at_construction": 489,
       "internal_links": 4,
-      "featured_media": 0,
-      "chart_media": 39217,
-      "video_id": "UFrFsAAzRYg",
+      "featured_media": 39272,
+      "cover_dimensions": [
+        1200,
+        630
+      ],
+      "chart_media": 39271,
+      "source_photo": 39268,
+      "video_id": "Q_BigzY7liU",
       "footer_ref": 33935,
-      "archive": "editorial/archive/2026-12-01-39228-natural-gas-vulcan-fuel-cost.gutenberg.html",
-      "archive_commit": "3e6ee5deef956c724d5bea3e73b153e63401d013",
+      "archive": "editorial/archive/2026-12-01-39277-flared-stranded-gas-alberta-sterling.gutenberg.html",
+      "archive_commit": "915ff6f29c1570ae5feccecad85531f016f5f1fa",
       "archive_exact_readback": true,
       "public_http_status": 200,
       "canonical_verified": true,
       "primary_sources": [
-        "https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=table_4_13_b",
-        "https://www.sec.gov/Archives/edgar/data/1844971/000092189526003251/form424b714132012_11232026.htm",
-        "https://www.sec.gov/Archives/edgar/data/1844971/000162828026074207/gree-20260930.htm"
+        "https://www.aer.ca/data-and-performance-reports/statistical-reports/st60",
+        "https://www.aquis.eu/stock-exchange/announcements/6023437"
       ],
       "limits": [
-        "Featured cover absent after upload failure; approved watermark not applied; signed-out Open Graph image falls back to chart.",
-        "Historical BBC video reused with context, actual playback unverified; exact current originating social post not retrieved.",
-        "Custom SmartChart-style rendering, source pixels inspected, public chart pixels and desktop/mobile appearance not independently inspected.",
-        "Fuel expense and PUE sensitivity are modeled, not actual plant generating costs."
+        "Provisional official company photo cover without approved watermark; no new rotated artwork.",
+        "Exact current originating social announcement not located; actual video playback and independent public desktop/mobile visuals unverified.",
+        "Reuters aggregation of underlying Alberta monthly data not independently reproduced.",
+        "Custom SmartChart-style chart; source pixels inspected, public chart pixels not independently inspected. Mining scenario hypothetical."
       ]
     }
   },
   "next_category": {
-    "number": 8,
-    "name": "Flared & Stranded Gas"
+    "number": 9,
+    "name": "Coal"
   },
   "other_rotations": "unchanged",
   "history": [
@@ -264,6 +268,38 @@
           "Existing cover artwork reused rather than newly generated.",
           "Historical originating X post included; current originating announcement not located; actual video/social playback and independent public desktop/mobile visual inspection unverified.",
           "SmartChart-style custom rendering; hypothetical mining numbers, not actual fleet performance."
+        ]
+      }
+    },
+    {
+      "category_number": 7,
+      "category": "Natural Gas",
+      "wordpress_id": 39228,
+      "date": "2026-12-01",
+      "url": "https://bitcoinversus.tech/2026/12/01/new-york-natural-gas-costs-vulcan-fixed-price-bitcoin-mining-2026/",
+      "status": "published with explicitly authorized QA limitations; WordPress readback and signed-out HTTP 200 verified",
+      "verification": {
+        "word_count_at_construction": 509,
+        "internal_links": 4,
+        "featured_media": 0,
+        "chart_media": 39217,
+        "video_id": "UFrFsAAzRYg",
+        "footer_ref": 33935,
+        "archive": "editorial/archive/2026-12-01-39228-natural-gas-vulcan-fuel-cost.gutenberg.html",
+        "archive_commit": "3e6ee5deef956c724d5bea3e73b153e63401d013",
+        "archive_exact_readback": true,
+        "public_http_status": 200,
+        "canonical_verified": true,
+        "primary_sources": [
+          "https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=table_4_13_b",
+          "https://www.sec.gov/Archives/edgar/data/1844971/000092189526003251/form424b714132012_11232026.htm",
+          "https://www.sec.gov/Archives/edgar/data/1844971/000162828026074207/gree-20260930.htm"
+        ],
+        "limits": [
+          "Featured cover absent after upload failure; approved watermark not applied; signed-out Open Graph image falls back to chart.",
+          "Historical BBC video reused with context, actual playback unverified; exact current originating social post not retrieved.",
+          "Custom SmartChart-style rendering, source pixels inspected, public chart pixels and desktop/mobile appearance not independently inspected.",
+          "Fuel expense and PUE sensitivity are modeled, not actual plant generating costs."
         ]
       }
     }
