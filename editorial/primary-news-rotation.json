@@ -1,8 +1,8 @@
 {
   "series": "primary-news",
   "sequence": [
-    "Bitcoin",
     "Bitcoin Mining",
+    "Bitcoin",
     "Cryptocurrency",
     "ASICs & Mining Hardware",
     "Semiconductors & Processors",
@@ -64,9 +64,9 @@
     ]
   },
   "next_category": {
-    "number": 10,
-    "name": "Linux, Windows & Software",
-    "eligibility": "Next in sequence; resolve outstanding QA or obtain editor acceptance before advancing."
+    "number": 1,
+    "name": "Bitcoin Mining",
+    "eligibility": "Editor-directed restart on 2026-12-01; Bitcoin Mining first, Bitcoin second; preserve history and AWS exclusion."
   },
   "history": [
     {
@@ -1363,6 +1363,111 @@
       ],
       "previous_confirmed_wordpress_id": 38539,
       "reason": "Editor-directed restart; preserve publication history and existing exclusions."
+    },
+    {
+      "date": "2026-12-01",
+      "editor_instruction": "Start with #1 bitcoin mining",
+      "from_category": 10,
+      "to_category": 1,
+      "skipped": [
+        {
+          "number": 10,
+          "name": "Linux, Windows & Software",
+          "status": "skipped by editor for current cycle; not counted as primary-series publication"
+        },
+        {
+          "number": 11,
+          "name": "Programming",
+          "status": "skipped by editor for current cycle; not counted as primary-series publication"
+        },
+        {
+          "number": 12,
+          "name": "Cybersecurity",
+          "status": "skipped by editor for current cycle; not counted as primary-series publication"
+        },
+        {
+          "number": 13,
+          "name": "Robotics & Automation",
+          "status": "skipped by editor for current cycle; not counted as primary-series publication"
+        },
+        {
+          "number": 14,
+          "name": "Energy & Power",
+          "status": "skipped by editor for current cycle; not counted as primary-series publication"
+        },
+        {
+          "number": 15,
+          "name": "Renewable Energy",
+          "status": "skipped by editor for current cycle; not counted as primary-series publication"
+        },
+        {
+          "number": 16,
+          "name": "Electrical Engineering",
+          "status": "skipped by editor for current cycle; not counted as primary-series publication"
+        },
+        {
+          "number": 17,
+          "name": "Mechanical & Industrial Engineering",
+          "status": "skipped by editor for current cycle; not counted as primary-series publication"
+        },
+        {
+          "number": 18,
+          "name": "Consumer Technology",
+          "status": "skipped by editor for current cycle; not counted as primary-series publication"
+        },
+        {
+          "number": 19,
+          "name": "Apple & Mobile Technology",
+          "status": "skipped by editor for current cycle; not counted as primary-series publication"
+        },
+        {
+          "number": 20,
+          "name": "Gaming",
+          "status": "skipped by editor for current cycle; not counted as primary-series publication"
+        },
+        {
+          "number": 21,
+          "name": "Automotive & Electric Vehicles",
+          "status": "skipped by editor for current cycle; not counted as primary-series publication"
+        },
+        {
+          "number": 22,
+          "name": "Space & Science",
+          "status": "skipped by editor for current cycle; not counted as primary-series publication"
+        },
+        {
+          "number": 23,
+          "name": "Finance & Markets",
+          "status": "skipped by editor for current cycle; not counted as primary-series publication"
+        },
+        {
+          "number": 24,
+          "name": "Business & Industry",
+          "status": "skipped by editor for current cycle; not counted as primary-series publication"
+        },
+        {
+          "number": 25,
+          "name": "Sports & Technology",
+          "status": "skipped by editor for current cycle; not counted as primary-series publication"
+        },
+        {
+          "number": 26,
+          "name": "Culture & Technology",
+          "status": "skipped by editor for current cycle; not counted as primary-series publication"
+        },
+        {
+          "number": 27,
+          "name": "Evergreen Technical Explainers",
+          "status": "skipped by editor for current cycle; not counted as primary-series publication"
+        },
+        {
+          "number": 28,
+          "name": "Autonomous Driving",
+          "status": "skipped by editor for current cycle; not counted as primary-series publication"
+        }
+      ],
+      "previous_confirmed_wordpress_id": 38747,
+      "reason": "Editor-directed restart with Bitcoin Mining first; preserve all categories and historical numbering."
     }
   ],
   "editorial_exclusions": [
@@ -1407,6 +1512,43 @@
         "Desktop/mobile capture service reports ready; actual screenshot pixels not inspected.",
         "Public cover pixels not independently retrieved; local uploaded cover inspected."
       ]
+    }
+  ],
+  "sequence_revisions": [
+    {
+      "date": "2026-12-01",
+      "editor_instruction": "Start with #1 bitcoin mining",
+      "previous_sequence": [
+        "Bitcoin",
+        "Bitcoin Mining",
+        "Cryptocurrency",
+        "ASICs & Mining Hardware",
+        "Semiconductors & Processors",
+        "Artificial Intelligence",
+        "AI Hardware & GPUs",
+        "Data Centers",
+        "Networking & Fiber Optics",
+        "Linux, Windows & Software",
+        "Programming",
+        "Cybersecurity",
+        "Robotics & Automation",
+        "Energy & Power",
+        "Renewable Energy",
+        "Electrical Engineering",
+        "Mechanical & Industrial Engineering",
+        "Consumer Technology",
+        "Apple & Mobile Technology",
+        "Gaming",
+        "Automotive & Electric Vehicles",
+        "Space & Science",
+        "Finance & Markets",
+        "Business & Industry",
+        "Sports & Technology",
+        "Culture & Technology",
+        "Evergreen Technical Explainers",
+        "Autonomous Driving"
+      ],
+      "change": "Swap Bitcoin Mining and Bitcoin for new cycle; retain all other positions and historical records."
     }
   ]
 }
