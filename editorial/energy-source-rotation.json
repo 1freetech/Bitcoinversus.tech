@@ -25,9 +25,25 @@
     "status": "Published; public HTTP 200 and exact archive readback verified",
     "qa": "Original watermark, exact originating social embed, actual playback and hosted pixel/device inspection outstanding"
   },
-  "active_slot": 1,
-  "active_category": "Nuclear Fission",
+  "active_slot": 2,
+  "active_category": "Nuclear Fusion",
   "research": {
+    "status": "draft",
+    "wordpress_id": 39673,
+    "headline": "ITER Installs Seventh Tokamak Sector in a 1,400-Tonne Lifting Operation"
+  },
+  "other_rotations": "unchanged",
+  "previous_confirmed_publication": {
+    "slot": 13,
+    "category": "Emerging Energy Technologies",
+    "wordpress_id": 39620,
+    "url": "https://bitcoinversus.tech/2026/12/01/fraunhofer-stiesdal-3-1mw-hydrogen-electrolyzer-efficiency-load-2026/",
+    "date": "2026-12-01",
+    "status": "Published; public HTTP 200 and exact archive readback verified",
+    "qa": "Original watermark, exact originating social embed, actual playback, interactive PDF and hosted pixel/device inspection outstanding"
+  },
+  "rotation_status": "Editor authorized advancement to #2; prior QA retained.",
+  "previous_research": {
     "status": "published",
     "headline": "Bruce Power Files Assessment and Site Licence Application for 4.8 GW Nuclear Expansion",
     "event_date": "2026-11-27",
@@ -48,82 +64,6 @@
       "renderer": "manual SmartChart-style PNG"
     }
   },
-  "other_rotations": "unchanged",
-  "previous_confirmed_publication": {
-    "slot": 13,
-    "category": "Emerging Energy Technologies",
-    "wordpress_id": 39620,
-    "url": "https://bitcoinversus.tech/2026/12/01/fraunhofer-stiesdal-3-1mw-hydrogen-electrolyzer-efficiency-load-2026/",
-    "date": "2026-12-01",
-    "status": "Published; public HTTP 200 and exact archive readback verified",
-    "qa": "Original watermark, exact originating social embed, actual playback, interactive PDF and hosted pixel/device inspection outstanding"
-  },
-  "rotation_status": "New cycle Nuclear Fission published; active cursor #1 pending QA clearance or explicit advancement",
-  "previous_research": {
-    "status": "published",
-    "headline": "Fraunhofer Tests Stiesdal’s 3.1 MW Hydrogen Electrolyzer Across 11 Load Settings",
-    "event_date": "2026-11-24",
-    "sources": [
-      "https://stiesdalhydrogen.com/about/news/fraunhofer-confirms-performance-of-stiesdals-electrolyser/",
-      "https://stiesdalhydrogen.com/wp-content/uploads/sites/4/2026/11/FraunhoferIWES-3.1-MW-Efficiency-and-Purity-02.10.26.pdf",
-      "https://globalhydrogenreview.com/hydrogen/01122026/fraunhofer-confirms-performance-of-stiesdals-electrolyser/"
-    ],
-    "smartchart": {
-      "types_reviewed": 100,
-      "selected": 24,
-      "format": "Scatter plot",
-      "attachment": 39630,
-      "characteristic_load_and_kwh_per_kg": [
-        [
-          29,
-          54.6
-        ],
-        [
-          35,
-          54.3
-        ],
-        [
-          40,
-          53.6
-        ],
-        [
-          50,
-          53.1
-        ],
-        [
-          61,
-          53.2
-        ],
-        [
-          72,
-          53.5
-        ],
-        [
-          83,
-          53.6
-        ],
-        [
-          95,
-          53.7
-        ],
-        [
-          100,
-          53.9
-        ],
-        [
-          103,
-          54
-        ],
-        [
-          105,
-          54
-        ]
-      ],
-      "generated_pixels_inspected": true,
-      "renderer": "manual SmartChart-style PNG"
-    },
-    "pdf_attachment": 39625
-  },
   "authorized_skips": [
     {
       "slot": 12,
@@ -132,8 +72,8 @@
       "status": "Skipped by explicit editor instruction; not published in current cycle"
     }
   ],
-  "next_after_fission_publication": {
-    "slot": 2,
-    "category": "Nuclear Fusion"
+  "next_after_fusion_publication": {
+    "slot": 3,
+    "category": "Solar"
   }
 }
