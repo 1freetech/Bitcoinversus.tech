@@ -1,0 +1,33 @@
+<!-- wp:paragraph --><p>Raspberry Pi announced on November 30 that its operating-system installation images will be refreshed daily rather than at intervals of several months. The <a href="https://www.raspberrypi.com/news/a-new-approach-to-raspberry-pi-os-releases/">official announcement</a> explains that newly installed systems should begin with more recent security patches. Standard desktop images also stop bundling Chromium and Firefox, although the maintainer clarifies that the Full edition retains both browsers. The change matters for embedded deployments such as our earlier <a href="https://bitcoinversus.tech/2026/10/10/1995-gps-time-server-raspberry-pi-5/">Raspberry Pi time-server coverage</a>, where a browser may not be necessary.</p><!-- /wp:paragraph -->
+
+<!-- wp:heading --><h2 class="wp-block-heading">A shorter exposure window</h2><!-- /wp:heading -->
+
+<!-- wp:paragraph --><p>An installation image is a snapshot of packaged software, not a live view of its repositories. If a vulnerability is repaired upstream after the snapshot was built, a system installed from that older artifact may initially contain vulnerable code. Rebuilding images each day narrows that gap but cannot guarantee that every flaw has been discovered or repaired. The <a href="https://www.raspberrypi.com/software/operating-systems/">December 1 download listing</a> identifies current Debian 13 (Trixie) builds using the Linux 6.18 kernel. It also provides legacy Debian 12 images using Linux 6.12. Each build lists a file-integrity hash and a software bill of materials, useful for inventory and reproducibility.</p><!-- /wp:paragraph -->
+
+<!-- wp:paragraph --><p>Daily images do not mean that installed systems update automatically each day. Existing installations still need an update process. Our <a href="https://bitcoinversus.tech/2026/11/30/core-lightning-2612rc2-static-linux-builds-adaptive-payment-routing-november-2026/">Core Lightning packaging report</a> illustrates how application distribution and operating-system dependency management are separate concerns.</p><!-- /wp:paragraph -->
+
+<!-- wp:heading --><h2 class="wp-block-heading">Browser installation becomes optional</h2><!-- /wp:heading -->
+
+<!-- wp:image {"id":38771,"sizeSlug":"full","linkDestination":"none"} --><figure class="wp-block-image size-full"><img src="https://bitcoinversus.wordpress.com/wp-content/uploads/2026/12/wiz-1024x741-1.jpg" alt="First-boot wizard offering Chromium, Firefox or no browser" class="wp-image-38771" /><figcaption class="wp-element-caption">Source: Raspberry Pi, November 30 release announcement. Official browser selection interface.</figcaption></figure><!-- /wp:image -->
+
+<!-- wp:paragraph --><p>On standard desktop installations, the initial setup wizard offers Chromium, Firefox or neither. When no browser is installed, opening a web link can trigger a browser-installation utility. The Full edition provides an alternative for deployments that require a browser before they have internet connectivity. The policy reduces unnecessary installed software rather than preventing users from installing other browsers.</p><!-- /wp:paragraph -->
+
+<!-- wp:paragraph --><p>A <a href="https://www.reddit.com/r/LinuxTeck/comments/1ya4ysx/would_you_prefer_linux_distros_to_ship_without_a/">December 1 indexed community discussion</a> raises the question of whether Linux distributions should bundle a browser. The following discussion is community commentary, not a manufacturer announcement; its direct page could not be retrieved during verification:</p><!-- /wp:paragraph -->
+
+<!-- wp:embed {"url":"https://www.reddit.com/r/LinuxTeck/comments/1ya4ysx/would_you_prefer_linux_distros_to_ship_without_a/","type":"rich","providerNameSlug":"reddit","responsive":true} --><figure class="wp-block-embed is-type-rich is-provider-reddit wp-block-embed-reddit"><div class="wp-block-embed__wrapper">
+https://www.reddit.com/r/LinuxTeck/comments/1ya4ysx/would_you_prefer_linux_distros_to_ship_without_a/
+</div></figure><!-- /wp:embed -->
+
+<!-- wp:heading --><h2 class="wp-block-heading">Operational implications for embedded systems</h2><!-- /wp:heading -->
+
+<!-- wp:paragraph --><p>For administrators, the change creates a choice between a regularly refreshed base image and a version-pinned deployment artifact. A production fleet should record the image date and checksum, validate upgrades on a representative device and retain a tested recovery path. The ability to reproduce a deployment matters for workloads such as the <a href="https://bitcoinversus.tech/2026/11/01/brainchip-akd1500-raspberry-pi-5-neuromorphic-ai-dev-kit-2026/">Raspberry Pi edge-AI development kit</a> previously covered on BitcoinVersus.Tech.</p><!-- /wp:paragraph -->
+
+<!-- wp:image {"id":38772,"sizeSlug":"full","linkDestination":"none"} --><figure class="wp-block-image size-full"><img src="https://bitcoinversus.wordpress.com/wp-content/uploads/2026/12/about-1024x688-1.jpg" alt="Control Centre About screen with system and update information" class="wp-image-38772" /><figcaption class="wp-element-caption">Source: Raspberry Pi. The new About page reports software and hardware details.</figcaption></figure><!-- /wp:image -->
+
+<!-- wp:paragraph --><p>The following official Raspberry Pi Imager tutorial predates the new policy and explains the image-writing tool:</p><!-- /wp:paragraph -->
+
+<!-- wp:embed {"url":"https://www.youtube.com/watch?v=O4IQE2E8oOw","type":"video","providerNameSlug":"youtube","responsive":true} --><figure class="wp-block-embed is-type-video is-provider-youtube wp-block-embed-youtube"><div class="wp-block-embed__wrapper">
+https://www.youtube.com/watch?v=O4IQE2E8oOw
+</div></figure><!-- /wp:embed -->
+
+<!-- wp:paragraph --><p>Raspberry Pi recommends regular package maintenance. Kernel and graphics updates may require a restart or validation against dependent applications, as our <a href="https://bitcoinversus.tech/2026/11/22/mesa-26-3-radv-amd-anti-lag-torx-ai-linux-gaming-2026/">Mesa Linux graphics coverage</a> demonstrates. A newer image improves the initial software baseline, but ongoing patching and deployment testing remain necessary.</p><!-- /wp:paragraph -->
