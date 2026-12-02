@@ -33,45 +33,52 @@
   ],
   "reconciliation_note": "New standalone primary-news ledger created because no existing canonical primary-news cursor file was located. Previous cursor inferred from WordPress #38250 (semiconductors); historical independent-series assignment not confirmed. Other series untouched.",
   "last_confirmed_publication": {
-    "category_number": 22,
-    "category": "Space & Science",
-    "wordpress_id": 39104,
-    "title": "ALMA Detects Titanium Monoxide Around a Forming Star 1,350 Light-Years Away",
-    "url": "https://bitcoinversus.tech/2026/12/01/alma-orion-source-i-titanium-monoxide-protostar-refractory-minerals-november-2026/",
-    "published_site_time": "2026-12-01T21:21:59",
-    "archive": "archive/2026/12/39104-alma-orion-source-i-titanium-monoxide-protostar-refractory-minerals-november-2026.gutenberg.html",
-    "archive_commit": "20c390d08d158bd2c987bd318e1ffa4741871235",
+    "category_number": 11,
+    "category": "Programming",
+    "wordpress_id": 39176,
+    "title": "Odin’s December Compiler Update Cuts Reported Code-Checking Time From 29.4 to 2 Seconds",
+    "url": "https://bitcoinversus.tech/2026/12/01/odin-dev-2026-12-compiler-escape-analysis-check-time-29-4-2-seconds/",
+    "published_site_time": "2026-12-01T21:32:32",
+    "archive": "archive/2026/12/39176-odin-dev-2026-12-compiler-escape-analysis-check-time-29-4-2-seconds.gutenberg.html",
+    "archive_commit": "351683222dba75cc13c37c93e8a62b65080edfc6",
     "status": "published with authorized outstanding QA limitations",
-    "editor_authorization": "Publish WordPress draft #39104 now with the explicitly disclosed outstanding QA limitations, verify publication, archive the article and advance the primary rotation ledger.",
+    "editor_authorization": "Publish WordPress draft #39176 now with the explicitly disclosed outstanding QA limitations, verify publication, archive the article and advance the primary rotation ledger.",
     "verification": {
       "wordpress_view": "publish",
-      "featured_media": 39101,
+      "featured_media": 39170,
       "attachment_dimensions": [
         1200,
         630
       ],
       "archive_exact_readback": true,
-      "official_image": 39095,
-      "pdf_media": 39098,
-      "pdf_object_markup": true,
-      "youtube_iframe": "6o1vMGzJS08",
+      "smartchart_media": 39172,
+      "smartchart_catalog_review": 100,
+      "chart_values_seconds": [
+        29.4,
+        2
+      ],
+      "chart_time_reduction_percent": 93.19727891156462,
+      "chart_speedup": 14.7,
+      "chart_rendered_markup": true,
+      "youtube_iframe": "jNxn5GDchFM",
+      "reddit_markup": "1rroa7l",
       "internal_links": 4,
       "aws_exclusion": true,
       "footer_ref": 33935,
       "rendered_footer": true,
-      "rendered_qr": true,
-      "smartchart_catalog_review": 100
+      "rendered_qr": true
     },
     "verification_limits": [
       "Original approved watermark not applied.",
-      "PDF screenshot retrieval and exact originating social announcement outstanding.",
-      "Independent public-page access, PDF viewer behavior, video playback and responsive visual testing not independently established."
+      "Exact originating social announcement not located.",
+      "Uploaded chart and cover pixels, responsive layout, interactive embeds and actual multimedia playback not independently inspected.",
+      "Public page access not independently established."
     ]
   },
   "next_category": {
-    "number": 11,
-    "name": "Programming",
-    "eligibility": "Editor-directed restart; no company exclusions; apply Master Engineer v12.0 and mandatory QA."
+    "number": 12,
+    "name": "Cybersecurity",
+    "eligibility": "Next in editor-directed sequence; no company exclusions; apply Master Engineer v12.0 and mandatory QA."
   },
   "history": [
     {
@@ -1365,6 +1372,49 @@
         "Original approved watermark not applied.",
         "PDF screenshot retrieval and exact originating social announcement outstanding.",
         "Independent public-page access, PDF viewer behavior, video playback and responsive visual testing not independently established."
+      ]
+    },
+    {
+      "category_number": 11,
+      "category": "Programming",
+      "wordpress_id": 39176,
+      "title": "Odin’s December Compiler Update Cuts Reported Code-Checking Time From 29.4 to 2 Seconds",
+      "url": "https://bitcoinversus.tech/2026/12/01/odin-dev-2026-12-compiler-escape-analysis-check-time-29-4-2-seconds/",
+      "published_site_time": "2026-12-01T21:32:32",
+      "archive": "archive/2026/12/39176-odin-dev-2026-12-compiler-escape-analysis-check-time-29-4-2-seconds.gutenberg.html",
+      "archive_commit": "351683222dba75cc13c37c93e8a62b65080edfc6",
+      "status": "published with authorized outstanding QA limitations",
+      "editor_authorization": "Publish WordPress draft #39176 now with the explicitly disclosed outstanding QA limitations, verify publication, archive the article and advance the primary rotation ledger.",
+      "verification": {
+        "wordpress_view": "publish",
+        "featured_media": 39170,
+        "attachment_dimensions": [
+          1200,
+          630
+        ],
+        "archive_exact_readback": true,
+        "smartchart_media": 39172,
+        "smartchart_catalog_review": 100,
+        "chart_values_seconds": [
+          29.4,
+          2
+        ],
+        "chart_time_reduction_percent": 93.19727891156462,
+        "chart_speedup": 14.7,
+        "chart_rendered_markup": true,
+        "youtube_iframe": "jNxn5GDchFM",
+        "reddit_markup": "1rroa7l",
+        "internal_links": 4,
+        "aws_exclusion": true,
+        "footer_ref": 33935,
+        "rendered_footer": true,
+        "rendered_qr": true
+      },
+      "verification_limits": [
+        "Original approved watermark not applied.",
+        "Exact originating social announcement not located.",
+        "Uploaded chart and cover pixels, responsive layout, interactive embeds and actual multimedia playback not independently inspected.",
+        "Public page access not independently established."
       ]
     }
   ],
