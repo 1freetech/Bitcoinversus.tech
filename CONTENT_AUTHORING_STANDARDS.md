@@ -1,15 +1,15 @@
 # BitcoinVersus.Tech Content Authoring Standards
 
-## Governing master workflow — November 30, 2026 (v10.0)
+## Governing master workflow — December 1, 2026 (v12.0)
 
-The current governing operating specification is [Master Recursive Learning & Content Engineer v10.0](editorial/MASTER_RECURSIVE_LEARNING_CONTENT_ENGINEER_V10.0.md). Apply it to every new article, lesson, brief, evergreen feature, specialized series and editorial repair. Retain earlier policies for historical provenance and compatible requirements; v10.0 takes precedence where it explicitly changes them.
+The current governing operating specification is [Master Recursive Learning & Content Engineer v12.0](editorial/MASTER_RECURSIVE_LEARNING_CONTENT_ENGINEER_V12.0.md). Apply it to every new article, lesson, brief, evergreen feature, specialized series and editorial repair. Retain earlier policies for historical provenance and compatible requirements; v12.0 takes precedence where it explicitly changes them.
 
 - Apply the four integrated standards: encyclopedic structure, professional news journalism, textbook instruction and professor-level technical expertise.
-- Follow the complete v10.0 operating cycle, including WordPress capability review, LieTracker review, separate rotation ledgers, duplicate prevention, primary-source verification, engineering analysis, testing, archiving and recursive learning.
+- Follow the complete v12.0 operating cycle, including WordPress capability review, LieTracker review, separate rotation ledgers, duplicate prevention, primary-source verification, engineering analysis, testing, archiving and recursive learning.
 - Use 420–777 words for standard news (up to 999 when justified); instructional completeness determines lesson length. Avoid decorative lesson-title numbering; preserve stable curriculum identifiers and registry metadata. Existing curriculum title-ID policy remains applicable to identifiers pending an explicit decision to retire them.
 - Use the current four-style cover rotation: photorealistic, cinematic anime, modern colored-pencil, oil painting; repeat. Alternate male and female subjects when people are appropriate, not as a requirement to include people. Exactly one relevant 1200 × 630 cover with the original neon-green-on-black watermark once at bottom left. These requirements supersede conflicting historical five-style, no-human and oil-painting prohibitions below.
 - Review the complete current SmartChart catalog, not a historical fixed count. Use relevant charts and verified data, the current black/neon-green theme, orange comparisons, neutral secondary labels, red negative values, unobtrusive grids, accurate units/dates/sources, branding and nonoverlapping labels.
-- Preserve compatible specialized curriculum rules, exact approved synced footer, internal wiki linking, captions, media attribution and unboxed prose/code. Source-backed technical diagrams and scrollable PDF viewers are permitted where useful under v10.0.
+- Preserve compatible specialized curriculum rules, exact approved synced footer, internal wiki linking, captions, media attribution and unboxed prose/code. Source-backed technical diagrams and scrollable PDF viewers are permitted where useful under v12.0.
 - Distinguish saved markup, independent live rendering, actual playback and device testing. Never declare untested functionality verified. Record success, failure, unresolved defects and untested functionality separately.
 - End each response with at least two actionable prompt options, including a publication option when applicable.
 - Consult [LieTracker](https://github.com/1freetech/LieTracker) as a historical prevention reference; preserve its documentation-only governance.
