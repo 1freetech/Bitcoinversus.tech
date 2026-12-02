@@ -11,6 +11,8 @@ Updated 2026-12-01. Ranking: IMF October 2026 WEO nominal GDP per capita, common
 | 005 | Madagascar | 39038 | 39030 | Published with open defects |
 | 006 | Mozambique | 39084 | 39075 | Published with open defects |
 | 007 | Malawi | 39085 | 39076 | Published with open defects |
+| 008 | Niger | 39126 | 39105 | Published with open defects |
+| 009 | Somalia | 39127 | 39107, 39116 | Published with open defects |
 
-Next: #008 Niger; #009 Somalia; #010 Central African Republic.
-All seven posts and distinct chart attachments verified by WordPress readback; dimensions 1200×630 and source data checked. Actual chart pixels and browser/mobile rendering unverified (host DNS unavailable). Covers absent for #001–003; assigned for #004–007, original watermark unverified or pending. Social/media playback and live QA open. Synced footer missing for #003–005 in source readback. Exact source archives for #006–007 are in editorial/archives/global-technology-country/. Earlier archive completeness unverified.
+Next: #010 Central African Republic.
+All nine published posts and ten distinct chart attachments verified via WordPress readback; all chart metadata dimensions 1200×630; source values checked against original UNDP, World Bank, Internet Society and DataReportal sources. Actual pixels, chart branding, public browser rendering and mobile QA unverified because WordPress media host DNS unavailable in inspection environment. Covers absent for #001–003; assigned for #004–009, original watermark unverified or pending. Original social embeds and live playback remain open. Synced footer missing for #003–005 in source readback. Exact source archives for #006–009 verified in editorial/archives/global-technology-country/. Earlier archive completeness unverified.
