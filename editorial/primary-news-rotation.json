@@ -33,47 +33,29 @@
   ],
   "reconciliation_note": "New standalone primary-news ledger created because no existing canonical primary-news cursor file was located. Previous cursor inferred from WordPress #38250 (semiconductors); historical independent-series assignment not confirmed. Other series untouched.",
   "last_confirmed_publication": {
-    "category_number": 13,
-    "category": "Robotics & Automation",
-    "wordpress_id": 39273,
-    "title": "Hyundai and Kia Deliver First Production MobED Robot for Radioactive Waste Facility Inspections",
-    "url": "https://bitcoinversus.tech/2026/12/01/hyundai-kia-first-production-mobed-robot-korad-radioactive-waste-facility-2026/",
-    "published_site_time": "2026-12-01T21:45:50",
-    "archive": "archive/2026/12/39273-hyundai-kia-first-production-mobed-robot-korad-radioactive-waste-facility-2026.gutenberg.html",
-    "archive_commit": "0f0b1615cd4ca84f4f46aeb4efc99001ca6fe0e6",
-    "status": "published with authorized outstanding QA limitations",
-    "editor_authorization": "Publish Robotics & Automation WordPress draft #39273 now with the explicitly disclosed outstanding QA limitations. Verify publication, archive it and advance the primary rotation.",
+    "category_number": 14,
+    "category": "Energy & Power",
+    "wordpress_id": 39348,
+    "title": "Germany Offers 23.4 GW of Grid Connections to 54 Projects as Demand Reaches 156&nbsp;GW",
+    "url": "https://bitcoinversus.tech/2026/12/01/germany-23-4-gw-grid-connection-offers-156-gw-demand-december-2026/",
+    "published_site_time": "2026-12-01T22:04:57",
+    "archive": "archive/2026/12/39348-germany-grid-connection-offers.gutenberg.html",
+    "archive_commit": "2ed7db31ceec5afb48591884f8d0839a5ce1b628",
+    "status": "published with previously disclosed QA limitations",
+    "editor_authorization": "Publish next 2, following disclosed draft 39348 limitations",
     "verification": {
-      "wordpress_edit": "publish",
       "wordpress_view": "publish",
-      "public_http": 200,
-      "canonical_match": true,
-      "featured_media": 39282,
-      "attachment_dimensions": [
-        1200,
-        630
-      ],
       "archive_exact_readback": true,
-      "video_iframes": [
-        "yK4F2Qgsd64",
-        "WfaYrxCwad0"
-      ],
-      "internal_links": 4,
-      "footer_ref": 33935,
-      "rendered_footer": true,
-      "rendered_qr": true,
-      "smartchart_catalog_review": 100
+      "featured_media": 0
     },
     "verification_limits": [
-      "Cover dimensions corrected to 1200 × 630 by publication time; approved watermark application and actual image pixels not independently verified.",
-      "Video playback and desktop/mobile responsive appearance remain untested; iframe markup is not proof of playback.",
-      "Exact originating social announcement not located in prior draft review; platform discovery incomplete."
+      "Independent public web fetch failed; cover and approved watermark absent; SmartChart not inserted; playback, rendered footer, social and responsive testing unverified."
     ]
   },
   "next_category": {
-    "number": 14,
-    "name": "Energy & Power",
-    "eligibility": "Next in editor-directed sequence; no company exclusions; apply Master Engineer v12.0 and mandatory QA."
+    "number": 15,
+    "name": "Renewable Energy",
+    "eligibility": "Apply Engineer v12.1; preserve independent rotations."
   },
   "history": [
     {
@@ -1493,6 +1475,26 @@
         "Cover dimensions corrected to 1200 × 630 by publication time; approved watermark application and actual image pixels not independently verified.",
         "Video playback and desktop/mobile responsive appearance remain untested; iframe markup is not proof of playback.",
         "Exact originating social announcement not located in prior draft review; platform discovery incomplete."
+      ]
+    },
+    {
+      "category_number": 14,
+      "category": "Energy & Power",
+      "wordpress_id": 39348,
+      "title": "Germany Offers 23.4 GW of Grid Connections to 54 Projects as Demand Reaches 156&nbsp;GW",
+      "url": "https://bitcoinversus.tech/2026/12/01/germany-23-4-gw-grid-connection-offers-156-gw-demand-december-2026/",
+      "published_site_time": "2026-12-01T22:04:57",
+      "archive": "archive/2026/12/39348-germany-grid-connection-offers.gutenberg.html",
+      "archive_commit": "2ed7db31ceec5afb48591884f8d0839a5ce1b628",
+      "status": "published with previously disclosed QA limitations",
+      "editor_authorization": "Publish next 2, following disclosed draft 39348 limitations",
+      "verification": {
+        "wordpress_view": "publish",
+        "archive_exact_readback": true,
+        "featured_media": 0
+      },
+      "verification_limits": [
+        "Independent public web fetch failed; cover and approved watermark absent; SmartChart not inserted; playback, rendered footer, social and responsive testing unverified."
       ]
     }
   ],
