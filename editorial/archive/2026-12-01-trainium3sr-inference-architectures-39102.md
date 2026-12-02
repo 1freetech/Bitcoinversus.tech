@@ -1,0 +1,46 @@
+# Beyond 2,200 Tokens per Second: Amazon Trainium3SR vs. NVIDIA Rubin–Groq and Cerebras Inference Architectures
+
+- WordPress ID: 39102; publication date (site local): 2026-12-01T21:21:57; URL: https://bitcoinversus.tech/2026/12/01/amazon-trainium3sr-nvidia-rubin-groq-cerebras-disaggregated-inference-architecture-december-2026/
+- Status: PUBLISHED WITH OPEN DEFECTS, explicitly authorized by editor. Existing draft promoted in place.
+- Independent WordPress edit and view readback: {"editStatus":"publish","viewStatus":"publish","featured":39093,"diagram":true,"chart":true,"youtubeIframe":true,"footerRef":true,"footerRendered":true,"qr":true,"internalLinks":4}.
+- Public URL check attempted; web retrieval returned Internal Error, URL inaccessible via web tool. Signed-out public access, HTTP status and independent browser inspection not confirmed.
+- Outstanding QA: original approved watermark asset 34354 not applied; oil-painting cover 39093 dimensions 1200×630 per metadata, global cover rotation unverified; chart 39094 externally rendered in SmartChart style, native SmartChart execution and actual chart/cover pixel checks unverified. Source diagram 39096 and keynote iframe retained in rendered HTML, actual media playback and desktop/mobile layout unverified. Social discovery and LieTracker review incomplete. Footer pattern 33935 retained with previously disclosed wording discrepancy; shared pattern unchanged. No full compliance claimed.
+- Prior draft record: qa/ledger/2026-12-01-39102-trainium3sr-inference-architectures-draft.md. Standalone requested follow-up; no rotation cursor changed.
+
+## Exact published Gutenberg source
+
+<!-- wp:paragraph --><p>Amazon's December 1, 2026, introduction of Trainium3SR highlights a competitive shift in AI infrastructure: different processors can handle different parts of a single inference request. As our <a href="https://bitcoinversus.tech/2026/12/01/jeff-bezos-amazon-ergo-1-1-trillion-open-weight-trainium3sr-december-2026/">Ergo launch coverage</a> explains, Amazon reports output exceeding 400 tokens per second on Trainium3 and reaching a peak of 2,200 with its new SRAM-based accelerator. NVIDIA's Rubin and Groq architecture and the earlier AWS–Cerebras partnership reveal alternative approaches to reducing memory-related bottlenecks.</p><!-- /wp:paragraph -->
+
+<!-- wp:heading --><h2 class="wp-block-heading">Why prefill and decode favor different processors</h2><!-- /wp:heading -->
+
+<!-- wp:paragraph --><p>Prefill processes prompt tokens in parallel and constructs a key-value (KV) cache containing attention state. Decode generates additional tokens autoregressively, repeatedly accessing model weights and accumulated context. At low batch sizes, memory traffic can dominate arithmetic time. High-bandwidth memory (HBM) provides substantial capacity and bandwidth, while on-chip static random-access memory (SRAM) offers rapid access at the expense of silicon area and storage density. Our <a href="https://bitcoinversus.tech/2026/11/30/aws-trainium-neuron-234-moe-utilization-mxfp8-training-november-2026/">Neuron software analysis</a> discusses the utilization challenges of sparse expert routing.</p><!-- /wp:paragraph -->
+
+<!-- wp:heading --><h2 class="wp-block-heading">Amazon: heterogeneous prefill and decode</h2><!-- /wp:heading -->
+
+<!-- wp:paragraph --><p>Amazon's <a href="https://www.aboutamazon.com/news/aws/aws-trainium3sr-ai-inference-chip">silicon announcement</a> assigns prefill to Trainium3 and token generation to a separate SRAM accelerator connected through a shared software stack and scale-out network. Ergo has 1.1 trillion total parameters but activates approximately 55 billion per token. Sparse activation does not remove the need to make other experts available. Amazon has not disclosed a directly comparable SRAM capacity, bandwidth or system power figure in the launch documentation. Trainium3SR is in limited preview, so production availability and sustained performance remain important questions.</p><!-- /wp:paragraph -->
+
+<!-- wp:heading --><h2 class="wp-block-heading">NVIDIA: splitting attention and expert computation</h2><!-- /wp:heading -->
+
+<!-- wp:paragraph --><p>NVIDIA's <a href="https://developer.nvidia.com/blog/inside-nvidia-groq-3-lpx-the-low-latency-inference-accelerator-for-the-nvidia-vera-rubin-platform/">Groq 3 LPX technical documentation</a> describes a rack of 256 LPUs containing a combined 128 GB of SRAM and 40 PB/s of aggregate on-chip memory bandwidth. One supported configuration assigns attention and KV-cache storage to Rubin GPUs while LPUs execute feed-forward networks (FFNs), including mixture-of-experts layers. Intermediate activations cross the interconnect within the decode loop. Other configurations support whole-decode offload and speculative decoding.</p><!-- /wp:paragraph -->
+
+<!-- wp:image {"id":39096,"sizeSlug":"full","linkDestination":"none"} --><figure class="wp-block-image size-full"><img src="https://bitcoinversus.wordpress.com/wp-content/uploads/2026/12/nvidia-rubin-groq-attention-ffn-decode-loop.webp" alt="NVIDIA source diagram of Rubin attention and Groq feed-forward computation in a repeated decode loop." class="wp-image-39096" /><figcaption class="wp-element-caption">Source: NVIDIA Technical Blog, Figure 6. The diagram depicts attention–FFN disaggregation, not every supported deployment configuration.</figcaption></figure><!-- /wp:image -->
+
+<!-- wp:paragraph --><p>NVIDIA's <a href="https://developer.nvidia.com/blog/how-nvidia-groq-3-lpx-unlocks-ultrafast-interactivity-at-long-context-on-nvidia-vera-rubin/">later technical report</a> cites Artificial Analysis testing at 3,431 output tokens per second on Gemma 4 31B with a 100K-token input context. That measurement concerns a different model and workload from Ergo Turbo; it cannot establish which architecture is faster under identical conditions. NVIDIA introduced LPX during its March GTC keynote:</p><!-- /wp:paragraph -->
+
+<!-- wp:embed {"url":"https://www.youtube.com/watch?v=jw_o0xr8MWU","type":"video","providerNameSlug":"youtube","responsive":true,"className":"wp-embed-aspect-16-9 wp-has-aspect-ratio"} --><figure class="wp-block-embed is-type-video is-provider-youtube wp-block-embed-youtube wp-embed-aspect-16-9 wp-has-aspect-ratio"><div class="wp-block-embed__wrapper">
+https://www.youtube.com/watch?v=jw_o0xr8MWU
+</div></figure><!-- /wp:embed -->
+
+<!-- wp:heading --><h2 class="wp-block-heading">Cerebras: memory distributed across a silicon wafer</h2><!-- /wp:heading -->
+
+<!-- wp:paragraph --><p>The <a href="https://www.cerebras.ai/blog/disaggregated-inference">March AWS–Cerebras partnership</a> combines Trainium prefill with CS-3 decode via Elastic Fabric Adapter networking. Cerebras reports 44 GB of SRAM and 21 PB/s of aggregate on-chip memory bandwidth per WSE-3 wafer-scale processor. These per-wafer figures must not be treated as directly equivalent to NVIDIA's per-rack specifications. Model partitioning, interconnect traffic and memory allocation constrain usable throughput. Our <a href="https://bitcoinversus.tech/2026/11/08/20-types-of-processors-cpus-gpus-quantum-neurons-2026/">processor architecture guide</a> provides broader hardware context.</p><!-- /wp:paragraph -->
+
+<!-- wp:heading --><h2 class="wp-block-heading">What faster decoding actually saves</h2><!-- /wp:heading -->
+
+<!-- wp:paragraph --><p>For a hypothetical 5,000-token response, constant output rates of 400 and 2,200 tokens per second imply decode durations of 12.50 and 2.27 seconds. If prefill, queuing and tool execution collectively add ten seconds, total modeled durations become 22.50 and 12.27 seconds. The same rate increase produces different end-to-end gains when fixed overhead changes. The scenarios below are calculations, not measured request latency:</p><!-- /wp:paragraph -->
+
+<!-- wp:image {"id":39094,"sizeSlug":"full","linkDestination":"none"} --><figure class="wp-block-image size-full"><img src="https://bitcoinversus.wordpress.com/wp-content/uploads/2026/12/ergo-modeled-decode-overhead-latency.png" alt="Modeled five thousand token response latency at 400 and 2200 tokens per second with one and ten seconds of assumed overhead." class="wp-image-39094" /><figcaption class="wp-element-caption">BitcoinVersus.Tech illustrative latency model. Rates selected from Amazon's announced threshold and peak; overhead is assumed, not observed.</figcaption></figure><!-- /wp:image -->
+
+<!-- wp:paragraph --><p>A controlled evaluation must hold model, precision, prompt distribution, output length and quality targets constant. Measure time to first token, inter-token latency, aggregate throughput, tail latency, whole-system energy per output token and cost per successful task. Software orchestration matters, as our <a href="https://bitcoinversus.tech/2026/11/15/sglang-consortium-nvidia-amd-intel-google-open-ai-inference-november-2026/">SGLang coverage</a> explains. No common-workload power or cost measurement establishes a winner among these architectures. The competition is increasingly about coordinating specialized memory and compute resources, not simply maximizing theoretical FLOPS. Featured artwork is conceptual.</p><!-- /wp:paragraph -->
+
+<!-- wp:block {"ref":33935} /-->
