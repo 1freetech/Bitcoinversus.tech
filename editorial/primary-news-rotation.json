@@ -33,28 +33,29 @@
   ],
   "reconciliation_note": "New standalone primary-news ledger created because no existing canonical primary-news cursor file was located. Previous cursor inferred from WordPress #38250 (semiconductors); historical independent-series assignment not confirmed. Other series untouched.",
   "last_confirmed_publication": {
-    "category_number": 14,
-    "category": "Energy & Power",
-    "wordpress_id": 39348,
-    "title": "Germany Offers 23.4 GW of Grid Connections to 54 Projects as Demand Reaches 156&nbsp;GW",
-    "url": "https://bitcoinversus.tech/2026/12/01/germany-23-4-gw-grid-connection-offers-156-gw-demand-december-2026/",
-    "published_site_time": "2026-12-01T22:04:57",
-    "archive": "archive/2026/12/39348-germany-grid-connection-offers.gutenberg.html",
-    "archive_commit": "2ed7db31ceec5afb48591884f8d0839a5ce1b628",
-    "status": "published with previously disclosed QA limitations",
-    "editor_authorization": "Publish next 2, following disclosed draft 39348 limitations",
+    "category_number": 15,
+    "category": "Renewable Energy",
+    "wordpress_id": 39370,
+    "title": "Scatec Starts 126 MW Noko Solar Project in South Africa and Plans 288 MW Mercury Transfer",
+    "url": "https://bitcoinversus.tech/2026/12/01/scatec-lyra-noko-126-mw-mercury-288-mw-solar-south-africa-2026/",
+    "published_site_time": "2026-12-01T22:23:56",
+    "archive": "archive/2026/12/39370-scatec-noko-solar.gutenberg.html",
+    "archive_commit": "eb5bb854f8881f69813aaf228f3ae3ff61308b21",
+    "status": "published with explicitly authorized QA limitations",
+    "editor_authorization": "Publish WordPress draft #39370 now with the explicitly disclosed outstanding QA limitations. Verify publication, archive and advance the primary rotation.post now",
     "verification": {
+      "wordpress_edit": "publish",
       "wordpress_view": "publish",
       "archive_exact_readback": true,
       "featured_media": 0
     },
     "verification_limits": [
-      "Independent public web fetch failed; cover and approved watermark absent; SmartChart not inserted; playback, rendered footer, social and responsive testing unverified."
+      "Cover and watermark absent; SmartChart insertion and PDF viewer incomplete; social discovery, playback, responsive layout and independent public web accessibility unverified."
     ]
   },
   "next_category": {
-    "number": 15,
-    "name": "Renewable Energy",
+    "number": 16,
+    "name": "Electrical Engineering",
     "eligibility": "Apply Engineer v12.1; preserve independent rotations."
   },
   "history": [
@@ -1495,6 +1496,27 @@
       },
       "verification_limits": [
         "Independent public web fetch failed; cover and approved watermark absent; SmartChart not inserted; playback, rendered footer, social and responsive testing unverified."
+      ]
+    },
+    {
+      "category_number": 15,
+      "category": "Renewable Energy",
+      "wordpress_id": 39370,
+      "title": "Scatec Starts 126 MW Noko Solar Project in South Africa and Plans 288 MW Mercury Transfer",
+      "url": "https://bitcoinversus.tech/2026/12/01/scatec-lyra-noko-126-mw-mercury-288-mw-solar-south-africa-2026/",
+      "published_site_time": "2026-12-01T22:23:56",
+      "archive": "archive/2026/12/39370-scatec-noko-solar.gutenberg.html",
+      "archive_commit": "eb5bb854f8881f69813aaf228f3ae3ff61308b21",
+      "status": "published with explicitly authorized QA limitations",
+      "editor_authorization": "Publish WordPress draft #39370 now with the explicitly disclosed outstanding QA limitations. Verify publication, archive and advance the primary rotation.post now",
+      "verification": {
+        "wordpress_edit": "publish",
+        "wordpress_view": "publish",
+        "archive_exact_readback": true,
+        "featured_media": 0
+      },
+      "verification_limits": [
+        "Cover and watermark absent; SmartChart insertion and PDF viewer incomplete; social discovery, playback, responsive layout and independent public web accessibility unverified."
       ]
     }
   ],
