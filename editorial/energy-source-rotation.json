@@ -25,9 +25,24 @@
     "status": "Published; public HTTP 200 and exact archive readback verified",
     "qa": "Original watermark, originating social announcement, actual playback and hosted pixel/device inspection outstanding"
   },
-  "active_slot": 5,
-  "active_category": "Hydroelectric",
+  "active_slot": 6,
+  "active_category": "Geothermal",
   "research": {
+    "status": "research underway",
+    "headline": "Blacktail Delivers Wellhead for Mazama’s Athena Geothermal Project in Oregon"
+  },
+  "other_rotations": "unchanged",
+  "previous_confirmed_publication": {
+    "slot": 4,
+    "category": "Wind",
+    "wordpress_id": 39312,
+    "url": "https://bitcoinversus.tech/2026/12/01/rwe-totalenergies-windbostel-5gw-german-offshore-wind-hub-2026/",
+    "date": "2026-12-01",
+    "status": "Published; public HTTP 200 and exact archive readback verified",
+    "qa": "Original watermark, originating social screenshot, actual playback and hosted pixel/device inspection outstanding"
+  },
+  "rotation_status": "Editor authorized advance to #6; previous QA retained.",
+  "previous_research": {
     "status": "published",
     "headline": "Repowered Hydro Seeks License to Restore 684 kW Connecticut Hydropower Plant",
     "event_date": "2026-11-30",
@@ -47,46 +62,8 @@
       "renderer": "manual SmartChart-style PNG"
     }
   },
-  "other_rotations": "unchanged",
-  "previous_confirmed_publication": {
-    "slot": 4,
-    "category": "Wind",
-    "wordpress_id": 39312,
-    "url": "https://bitcoinversus.tech/2026/12/01/rwe-totalenergies-windbostel-5gw-german-offshore-wind-hub-2026/",
-    "date": "2026-12-01",
-    "status": "Published; public HTTP 200 and exact archive readback verified",
-    "qa": "Original watermark, originating social screenshot, actual playback and hosted pixel/device inspection outstanding"
-  },
-  "rotation_status": "Hydroelectric published; active cursor held at #5 pending QA clearance or explicit authorization to advance",
-  "previous_research": {
-    "status": "published",
-    "headline": "RWE and TotalEnergies Combine Three German Offshore Wind Projects Into a 5 GW Hub",
-    "event_date": "2026-12-01",
-    "sources": [
-      "https://www.rwe.com/en/press/rwe-offshore-wind-gmbh/2026-12-01-rwe-and-totalenergies-merge-three-sites-to-create-a-5-gw-offshore-wind-hub-in-germany/",
-      "https://totalenergies.com/newsroom/allemagne-totalenergies-et-rwe-fusionnent-trois-projets-pour-creer-un-cluster-eolien-en-mer-de-5-gw-533222/?lang=eng",
-      "https://www.cliffordchance.com/news/news/2026/12/clifford-chance-advises-totalenergies-on-creation-of-5-gw-offshore-wind-hub-in-germany-with-rwe.html"
-    ],
-    "smartchart": {
-      "types_reviewed": 100,
-      "selected": 11,
-      "format": "Stacked bars",
-      "attachment": 39322,
-      "projects_gw": [
-        2,
-        2,
-        1
-      ],
-      "equity_percent": [
-        60,
-        40
-      ],
-      "generated_pixels_inspected": true,
-      "renderer": "manual SmartChart-style PNG"
-    }
-  },
-  "next_after_hydro_publication": {
-    "slot": 6,
-    "category": "Geothermal"
+  "next_after_geothermal_publication": {
+    "slot": 7,
+    "category": "Natural Gas"
   }
 }
