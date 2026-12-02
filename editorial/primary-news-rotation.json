@@ -33,39 +33,49 @@
   ],
   "reconciliation_note": "New standalone primary-news ledger created because no existing canonical primary-news cursor file was located. Previous cursor inferred from WordPress #38250 (semiconductors); historical independent-series assignment not confirmed. Other series untouched.",
   "last_confirmed_publication": {
-    "category_number": 4,
-    "category": "ASICs & Mining Hardware",
-    "wordpress_id": 38986,
-    "title": "NerdQAxe LTS Firmware Candidate Targets ASIC Voltage Control, Pool Stability and Update Recovery",
-    "url": "https://bitcoinversus.tech/2026/12/01/nerdqaxe-10376-lts-rc1-asic-voltage-pool-stability-ota-recovery-november-2026/",
-    "published_site_time": "2026-12-01T21:08:32",
-    "archive": "archive/2026/12/38986-nerdqaxe-10376-lts-rc1-asic-voltage-pool-stability-ota-recovery-november-2026.gutenberg.html",
-    "archive_commit": "1783f5c055158159ea06d41cfa863d8323be5e5b",
-    "status": "published with authorized outstanding QA limitations",
-    "editor_authorization": "Publish WordPress draft #38986 now with the explicitly disclosed outstanding QA limitations, verify publication, archive the article and advance the primary rotation ledger.",
+    "category_number": 21,
+    "category": "Automotive & Electric Vehicles",
+    "wordpress_id": 39039,
+    "title": "Factorial Adds Sixth Major Automaker Partner to Advance 450 Wh/kg Solid-State EV Battery&nbsp;Target",
+    "url": "https://bitcoinversus.tech/2026/12/01/factorial-solstice-sixth-automaker-solid-state-battery-450-wh-kg-december-2026/",
+    "published_site_time": "2026-12-01T21:12:25",
+    "archive": "archive/2026/12/39039-factorial-solstice-sixth-automaker-solid-state-battery-450-wh-kg-december-2026.gutenberg.html",
+    "archive_commit": "353dbb9f5dee6b8d7b4cd2e2143133825b3f1334",
+    "status": "published at explicit editor request with outstanding QA limitations",
     "verification": {
       "wordpress_view": "publish",
-      "featured_media": 38984,
+      "public_http": 200,
+      "canonical_match": true,
+      "featured_media": 39036,
       "attachment_dimensions": [
         1200,
         630
       ],
-      "archive_exact_readback": true,
-      "youtube_markup": "zAdrc3VIxuE",
-      "reddit_markup": "1v7mwnp",
+      "reddit_markup": true,
+      "manufacturer_artwork": true,
       "internal_links": 4,
-      "aws_exclusion": true
+      "internal_link_http_status": [
+        200,
+        200,
+        200,
+        200
+      ],
+      "aws_exclusion": true,
+      "footer_present": true,
+      "smartchart_catalog_review": 100,
+      "archive_exact_readback": true
     },
     "verification_limits": [
-      "Original approved watermark not applied.",
-      "Exact current social announcement not located; contextual Reddit discussion and YouTube tutorial embedded.",
-      "Independent public-page visual inspection and multimedia playback not established."
+      "Approved standalone watermark not recovered or applied; actual cover pixels and desktop/mobile appearance not independently inspected.",
+      "Reddit discussion retrieved and embed markup checked; official originating social post not located, interactive rendering not tested.",
+      "Official manufacturer artwork inspected at source and uploaded; public image pixels not inspected.",
+      "No video included; article uses official graphic and directly retrieved community discussion. No comparative measured dataset; no SmartChart forced."
     ]
   },
   "next_category": {
-    "number": 21,
-    "name": "Automotive & Electric Vehicles",
-    "eligibility": "Editor-directed restart; exclude AWS; mandatory QA."
+    "number": 22,
+    "name": "Space & Science",
+    "eligibility": "Next in editor-directed sequence; AWS excluded; resolve outstanding QA or obtain editor acceptance."
   },
   "history": [
     {
@@ -1283,6 +1293,46 @@
         "Original approved watermark not applied.",
         "Exact current social announcement not located; contextual Reddit discussion and YouTube tutorial embedded.",
         "Independent public-page visual inspection and multimedia playback not established."
+      ]
+    },
+    {
+      "category_number": 21,
+      "category": "Automotive & Electric Vehicles",
+      "wordpress_id": 39039,
+      "title": "Factorial Adds Sixth Major Automaker Partner to Advance 450 Wh/kg Solid-State EV Battery&nbsp;Target",
+      "url": "https://bitcoinversus.tech/2026/12/01/factorial-solstice-sixth-automaker-solid-state-battery-450-wh-kg-december-2026/",
+      "published_site_time": "2026-12-01T21:12:25",
+      "archive": "archive/2026/12/39039-factorial-solstice-sixth-automaker-solid-state-battery-450-wh-kg-december-2026.gutenberg.html",
+      "archive_commit": "353dbb9f5dee6b8d7b4cd2e2143133825b3f1334",
+      "status": "published at explicit editor request with outstanding QA limitations",
+      "verification": {
+        "wordpress_view": "publish",
+        "public_http": 200,
+        "canonical_match": true,
+        "featured_media": 39036,
+        "attachment_dimensions": [
+          1200,
+          630
+        ],
+        "reddit_markup": true,
+        "manufacturer_artwork": true,
+        "internal_links": 4,
+        "internal_link_http_status": [
+          200,
+          200,
+          200,
+          200
+        ],
+        "aws_exclusion": true,
+        "footer_present": true,
+        "smartchart_catalog_review": 100,
+        "archive_exact_readback": true
+      },
+      "verification_limits": [
+        "Approved standalone watermark not recovered or applied; actual cover pixels and desktop/mobile appearance not independently inspected.",
+        "Reddit discussion retrieved and embed markup checked; official originating social post not located, interactive rendering not tested.",
+        "Official manufacturer artwork inspected at source and uploaded; public image pixels not inspected.",
+        "No video included; article uses official graphic and directly retrieved community discussion. No comparative measured dataset; no SmartChart forced."
       ]
     }
   ],
