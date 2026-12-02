@@ -25,9 +25,23 @@
     "status": "Published; public HTTP 200 and exact archive readback verified",
     "qa": "Original watermark, originating social announcement, actual playback, interactive PDF and hosted pixel/device inspection outstanding"
   },
-  "active_slot": 11,
-  "active_category": "Bioenergy",
+  "active_slot": 13,
+  "active_category": "Emerging Energy Technologies",
   "research": {
+    "status": "research underway"
+  },
+  "other_rotations": "unchanged",
+  "previous_confirmed_publication": {
+    "slot": 10,
+    "category": "Petroleum",
+    "wordpress_id": 39529,
+    "url": "https://bitcoinversus.tech/2026/12/01/aramco-s-oil-shaheen-7-billion-petrochemical-complex-2026/",
+    "date": "2026-12-01",
+    "status": "Published; public HTTP 200 and exact archive readback verified",
+    "qa": "Original watermark, exact originating social post, actual playback, interactive PDF and hosted pixel/device inspection outstanding"
+  },
+  "rotation_status": "Editor authorized skipping #12 and advancing to #13; previous QA retained.",
+  "previous_research": {
     "status": "published",
     "headline": "Japan Investment Adviser Agrees to Acquire Two Biomass Plants Totaling 25.2 MW",
     "event_date": "2026-11-30",
@@ -51,40 +65,16 @@
     },
     "pdf_attachment": 39573
   },
-  "other_rotations": "unchanged",
-  "previous_confirmed_publication": {
-    "slot": 10,
-    "category": "Petroleum",
-    "wordpress_id": 39529,
-    "url": "https://bitcoinversus.tech/2026/12/01/aramco-s-oil-shaheen-7-billion-petrochemical-complex-2026/",
-    "date": "2026-12-01",
-    "status": "Published; public HTTP 200 and exact archive readback verified",
-    "qa": "Original watermark, exact originating social post, actual playback, interactive PDF and hosted pixel/device inspection outstanding"
-  },
-  "rotation_status": "Bioenergy published; active cursor held at #11 pending QA clearance or explicit authorization to advance",
-  "previous_research": {
-    "status": "published",
-    "headline": "Aramco and S-OIL Inaugurate $7 Billion Shaheen Petrochemical Complex",
-    "event_date": "2026-11-25",
-    "sources": [
-      "https://www.aramco.com/en/news-media/news/2026/aramco-and-s-oil-inaugurate-shaheen-project",
-      "https://s-oil.com/en/m/relation/NewsView.aspx?BoardDataIndex=15642&PageNo=1&SCategory=&SType=&SWord=",
-      "https://www.reuters.com/business/energy/aramco-s-oil-inaugurate-7-billion-petrochemicals-complex-south-korea-2026-11-25/"
-    ],
-    "smartchart": {
-      "types_reviewed": 100,
-      "selected": 7,
-      "format": "Slopegraph",
-      "attachment": 39541,
-      "baseline_percent": 12,
-      "projected_percent": 25,
-      "generated_pixels_inspected": true,
-      "renderer": "manual SmartChart-style PNG"
-    },
-    "pdf_attachment": 39536
-  },
-  "next_after_bioenergy_publication": {
-    "slot": 12,
-    "category": "Marine & Tidal Energy"
+  "authorized_skips": [
+    {
+      "slot": 12,
+      "category": "Marine & Tidal Energy",
+      "date": "2026-12-01",
+      "status": "Skipped by explicit editor instruction; not published in current cycle"
+    }
+  ],
+  "next_after_emerging_publication": {
+    "slot": 1,
+    "category": "Nuclear Fission"
   }
 }
