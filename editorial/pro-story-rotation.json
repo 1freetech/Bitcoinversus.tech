@@ -3,35 +3,35 @@
   "updated": "2026-12-03",
   "scope": "Independent professional beat rotation; not the 28-category primary-news cursor.",
   "last_confirmed_publication": {
-    "beat": 4,
-    "category": "Data Centers, Networking & Fiber Optics",
-    "wordpress_id": 40122,
-    "title": "CC Communications Picks Ribbon to Build a Nevada Data Center Interconnect",
-    "url": "https://bitcoinversus.tech/2026/12/03/cc-communications-ribbon-nevada-data-center-interconnect-wave-dark-fiber/",
-    "published_site_time": "2026-12-03T07:03:29",
-    "published_utc": "2026-12-03T12:03:29Z",
-    "archive": "archive/2026/12/40122-cc-communications-ribbon-nevada-data-center-interconnect-wave-dark-fiber.gutenberg.html",
-    "archive_commit": "ee859fddc3e37876b49eeb480ad59b2f6960c3b1",
-    "featured_media": 40121,
+    "beat": 5,
+    "category": "Software, Programming & Cybersecurity",
+    "wordpress_id": 40222,
+    "title": "TinyGo 0.45 Expands Reflection and Adds Initial ESP32-P4 Support",
+    "url": "https://bitcoinversus.tech/2026/12/03/tinygo-045-reflection-esp32-p4-go-126-december-2026/",
+    "published_site_time": "2026-12-03T11:32:58",
+    "published_utc": "2026-12-03T16:32:58Z",
+    "archive": "archive/2026/12/40222-tinygo-045-reflection-esp32-p4.gutenberg.html",
+    "archive_commit": "cec5da3e719e5ae580fbefcebfda84f515b5a544",
+    "featured_media": 40220,
     "attachment_dimensions": [
       1200,
       630
     ],
-    "smartchart_media": 40119,
-    "native_video_media": 40120,
+    "smartchart_media": 40219,
+    "native_video_media": 40221,
     "verification": {
       "wordpress_status": "publish",
       "signed_out_http": 200,
       "archive_readback": true,
       "approved_watermark_asset": 34354,
       "watermark_once_bottom_left": true,
-      "cover_style": "modern colored-pencil concept",
+      "cover_style": "cinematic anime editorial illustration",
       "source_images_full_decode": true,
       "hosted_images_exact_rgb": true,
       "internal_links": 4,
-      "journalism_words_excluding_headings_and_captions": 433,
+      "journalism_words_excluding_headings_and_captions": 536,
       "smartchart_catalog_reviewed": 100,
-      "smartchart_type": 9,
+      "smartchart_type": 26,
       "signed_out_layout_widths": [
         1200,
         390
@@ -40,7 +40,7 @@
         34,
         34
       ],
-      "native_video_sha256": "a72da51d5ed3065a94a921d7282667504e1de114809c46d29fac239b1a47e7bf",
+      "native_video_sha256": "3fe91b12e8fbd074013ba7c29a050775c3c2a38ba9705f4227ed96ecd21c3601",
       "canonical_and_seo_description": true,
       "footer_ref": 33935,
       "footer_text": "our research initiatives",
@@ -48,7 +48,7 @@
       "visual_public_inspection": true
     },
     "qa_status": "complete",
-    "notes": "Dec 1 Ribbon announcement, deployment in progress; no stated endpoints, launch rate, timeline or route. 800/400/0 Gb/s model explicitly hypothetical. Color-pencil concept is not the actual site. No exact originating social post verified; none embedded. QR displayed, not scanned."
+    "notes": "TinyGo 0.45.0 with Go 1.27.4 and LLVM 22.1.4 compiled a local Linux x64 StructOf + Value.Call fixture which printed 42. No physical ESP32-P4 or Pico hardware benchmark or test. Source release December 1 UTC, project writeup December 2. No verified exact originating social post embedded."
   },
   "history": [
     {
@@ -829,11 +829,59 @@
       },
       "qa_status": "complete",
       "notes": "Dec 1 Ribbon announcement, deployment in progress; no stated endpoints, launch rate, timeline or route. 800/400/0 Gb/s model explicitly hypothetical. Color-pencil concept is not the actual site. No exact originating social post verified; none embedded. QR displayed, not scanned."
+    },
+    {
+      "beat": 5,
+      "category": "Software, Programming & Cybersecurity",
+      "wordpress_id": 40222,
+      "title": "TinyGo 0.45 Expands Reflection and Adds Initial ESP32-P4 Support",
+      "url": "https://bitcoinversus.tech/2026/12/03/tinygo-045-reflection-esp32-p4-go-126-december-2026/",
+      "published_site_time": "2026-12-03T11:32:58",
+      "published_utc": "2026-12-03T16:32:58Z",
+      "archive": "archive/2026/12/40222-tinygo-045-reflection-esp32-p4.gutenberg.html",
+      "archive_commit": "cec5da3e719e5ae580fbefcebfda84f515b5a544",
+      "featured_media": 40220,
+      "attachment_dimensions": [
+        1200,
+        630
+      ],
+      "smartchart_media": 40219,
+      "native_video_media": 40221,
+      "verification": {
+        "wordpress_status": "publish",
+        "signed_out_http": 200,
+        "archive_readback": true,
+        "approved_watermark_asset": 34354,
+        "watermark_once_bottom_left": true,
+        "cover_style": "cinematic anime editorial illustration",
+        "source_images_full_decode": true,
+        "hosted_images_exact_rgb": true,
+        "internal_links": 4,
+        "journalism_words_excluding_headings_and_captions": 536,
+        "smartchart_catalog_reviewed": 100,
+        "smartchart_type": 26,
+        "signed_out_layout_widths": [
+          1200,
+          390
+        ],
+        "native_video_frames_per_width": [
+          34,
+          34
+        ],
+        "native_video_sha256": "3fe91b12e8fbd074013ba7c29a050775c3c2a38ba9705f4227ed96ecd21c3601",
+        "canonical_and_seo_description": true,
+        "footer_ref": 33935,
+        "footer_text": "our research initiatives",
+        "qr_asset": 24043,
+        "visual_public_inspection": true
+      },
+      "qa_status": "complete",
+      "notes": "TinyGo 0.45.0 with Go 1.27.4 and LLVM 22.1.4 compiled a local Linux x64 StructOf + Value.Call fixture which printed 42. No physical ESP32-P4 or Pico hardware benchmark or test. Source release December 1 UTC, project writeup December 2. No verified exact originating social post embedded."
     }
   ],
   "next_scheduled_beat": {
-    "number": 5,
-    "category": "Software, Programming & Cybersecurity",
+    "number": 6,
+    "category": "Robotics, Automation & Industrial Systems",
     "eligibility": "Normal continuation of the independently verified professional news rotation."
   },
   "reconciliation_note": "Existing primary-news ledger independently also records post 38328 as primary slot 7; classification conflict noted, primary ledger left unchanged. Pro assignment is grounded in explicit editor instructions and draft archive.",
