@@ -1,0 +1,63 @@
+{
+  "wordpress_id": 40233,
+  "title": "What Bitcoin Miners Pay for Power: 3.2¢ at Riot, About 4¢ at MARA",
+  "public_url": "https://bitcoinversus.tech/2026/12/03/diesel-price-547-bitcoin-mining-generator-fuel-cost-december-2026/",
+  "original_publish_utc": "2026-12-03T17:39:35Z",
+  "observed_revision_utc": "2026-12-03T17:49:53.967Z",
+  "archive_path": "editorial/archive/2026-12-03-40233-mining-power-procurement-revision.gutenberg.html",
+  "original_archive": "editorial/archive/2026-12-03-40233-petroleum-diesel-mining.gutenberg.html",
+  "original_archive_commit": "0754fc268de61ee75a6c639f3b9b2c7273b88fa2",
+  "reason": "Editor requested industry procurement and actual operator disclosures instead of a retail diesel proxy. Replaced the lead, headline, chart, cover and video. Kept the old URL and the retail diesel figure only as a clearly limited backup model. No new publication and no rotation cursor change.",
+  "sources": {
+    "riot": {
+      "rate_cents_per_kwh": 3.2,
+      "quarter": "Q3 2026",
+      "scope": "Net effect of power credits, not a utility tariff",
+      "url": "https://www.sec.gov/Archives/edgar/data/1167419/000110465926122368/riot-ex99d2.htm"
+    },
+    "mara": {
+      "rate_cents_per_kwh": 4,
+      "quarter": "Q3 and nine months to September 2026",
+      "scope": "Owned mining purchased electricity, excludes third-party hosting",
+      "url": "https://www.sec.gov/Archives/edgar/data/1507605/000150760526000028/mara-20260930.htm"
+    },
+    "cambridge": {
+      "median_cents_per_kwh": 4.5,
+      "middle_half": [
+        3.85,
+        5.5
+      ],
+      "scope": "Direct electricity survey snapshot June 2024, not a current price index",
+      "url": "https://www.jbs.cam.ac.uk/faculty-research/centres/alternative-finance/publications/cambridge-digital-mining-industry-report/"
+    },
+    "sterling": {
+      "energy_per_btc_usd": 19400,
+      "scope": "Operator’s initial energy estimate, not a per-kWh rate",
+      "url": "https://www.investegate.co.uk/announcement/rns/sterling-digital-plc--asic/west-texas-mining-site-fully-operational-/9878221"
+    },
+    "360_energy": {
+      "advertised_cents_per_kwh": 2.5,
+      "scope": "Provider figure on behind-the-meter pipeline-quality gas, not an independently verified bill and excludes separately purchased customer equipment.",
+      "url": "https://www.360energyco.com/bitcoin-mining"
+    }
+  },
+  "media": {
+    "cover": 40237,
+    "chart": 40235,
+    "video": 40236,
+    "footer": 33935
+  },
+  "qa": {
+    "signed_out_http_200": true,
+    "verified_390_and_1200_css_pixels": true,
+    "qr_visible_not_scanned": true,
+    "open_captioned_video_frames_verified": 34,
+    "hosted_images_exact_decoded_rgb": true,
+    "verified_mark_on_actual_page": true,
+    "hosted_video_exact_bytes": true,
+    "internal_links_http_200": 4,
+    "external_links_http_200": 7,
+    "chart_catalog_review": 100,
+    "chart_type": 9
+  }
+}
