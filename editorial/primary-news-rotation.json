@@ -33,24 +33,24 @@
   ],
   "reconciliation_note": "New standalone primary-news ledger created because no existing canonical primary-news cursor file was located. Previous cursor inferred from WordPress #38250 (semiconductors); historical independent-series assignment not confirmed. Other series untouched.",
   "last_confirmed_publication": {
-    "category_number": 16,
-    "category": "Electrical Engineering",
-    "wordpress_id": 40211,
-    "title": "Eaton Adds an Aluminum Option to Its 800 A PowerWave 2 Busway",
-    "url": "https://bitcoinversus.tech/2026/12/03/eaton-powerwave-2-800a-aluminum-busway-december-2026/",
-    "published_site_time": "2026-12-03T10:35:46",
-    "published_at_utc": "2026-12-03T15:35:46Z",
-    "archive": "archive/2026/12/40211-eaton-800a-aluminum-busway.gutenberg.html",
-    "archive_commit": "3bf1d80a481b1e47ffbbf13ff5af43ecf5294df5",
+    "category_number": 15,
+    "category": "Renewable Energy",
+    "wordpress_id": 40269,
+    "title": "NCPC Approves Site Plans for DC Water’s 669 kW Fort Reno Solar Project",
+    "url": "https://bitcoinversus.tech/2026/12/03/dc-water-fort-reno-solar-site-plan-ncpc-december-2026/",
+    "published_site_time": "2026-12-03T15:03:23",
+    "published_at_utc": "2026-12-03T20:03:23Z",
+    "archive": "archive/2026/12/40269-fort-reno-solar.gutenberg.html",
+    "archive_commit": "045da298d168da80bb374663f50616f8a5c384ba",
     "archive_exact_readback": true,
     "status": "Published and verified",
     "verification": {
       "wordpress_edit": "publish",
       "signed_out_http": 200,
-      "canonical": "https://bitcoinversus.tech/2026/12/03/eaton-powerwave-2-800a-aluminum-busway-december-2026/",
-      "featured_media": 40209,
-      "chart_media": 40208,
-      "native_video_media": 40210,
+      "canonical": "https://bitcoinversus.tech/2026/12/03/dc-water-fort-reno-solar-site-plan-ncpc-december-2026/",
+      "featured_media": 40267,
+      "chart_media": 40266,
+      "native_video_media": 40268,
       "approved_watermark": 34354,
       "smartchart_catalog_review": 100,
       "smartchart_selected": 9,
@@ -62,16 +62,16 @@
       "actual_video_frames_per_width": 34,
       "footer_ref": 33935,
       "qr": 24043,
-      "qa": "qa/ledger/2026-12-03-40211-eaton-800a-aluminum-busway.json"
+      "qa": "qa/ledger/2026-12-03-40269-fort-reno-solar.json"
     },
     "limitations": [
-      "No verified installed pricing, comparative mass or loss reduction announced. kVA and kW examples are calculations, not measured performance or allowed rack power.",
-      "Eaton’s official announcement and guide were directly readable via web research; the separate automated link client received 403 from Eaton, so regional reader access is not established. No exact social post or matched current product demo embedded."
+      "Advisory planning action only, not a construction or commissioning report. Applicant nameplate, not measured output, storage duration or savings.",
+      "No matching primary social post was located in reviewed sources. The QR was visually present but not scanned."
     ]
   },
   "next_category": {
-    "number": 15,
-    "name": "Renewable Energy"
+    "number": 14,
+    "name": "Energy & Power"
   },
   "history": [
     {
@@ -2656,6 +2656,43 @@
         "No verified installed pricing, comparative mass or loss reduction announced. kVA and kW examples are calculations, not measured performance or allowed rack power.",
         "Eaton’s official announcement and guide were directly readable via web research; the separate automated link client received 403 from Eaton, so regional reader access is not established. No exact social post or matched current product demo embedded."
       ]
+    },
+    {
+      "category_number": 15,
+      "category": "Renewable Energy",
+      "wordpress_id": 40269,
+      "title": "NCPC Approves Site Plans for DC Water’s 669 kW Fort Reno Solar Project",
+      "url": "https://bitcoinversus.tech/2026/12/03/dc-water-fort-reno-solar-site-plan-ncpc-december-2026/",
+      "published_site_time": "2026-12-03T15:03:23",
+      "published_at_utc": "2026-12-03T20:03:23Z",
+      "archive": "archive/2026/12/40269-fort-reno-solar.gutenberg.html",
+      "archive_commit": "045da298d168da80bb374663f50616f8a5c384ba",
+      "archive_exact_readback": true,
+      "status": "Published and verified",
+      "verification": {
+        "wordpress_edit": "publish",
+        "signed_out_http": 200,
+        "canonical": "https://bitcoinversus.tech/2026/12/03/dc-water-fort-reno-solar-site-plan-ncpc-december-2026/",
+        "featured_media": 40267,
+        "chart_media": 40266,
+        "native_video_media": 40268,
+        "approved_watermark": 34354,
+        "smartchart_catalog_review": 100,
+        "smartchart_selected": 9,
+        "internal_links_verified": 4,
+        "widths": [
+          1200,
+          390
+        ],
+        "actual_video_frames_per_width": 34,
+        "footer_ref": 33935,
+        "qr": 24043,
+        "qa": "qa/ledger/2026-12-03-40269-fort-reno-solar.json"
+      },
+      "limitations": [
+        "Advisory planning action only, not a construction or commissioning report. Applicant nameplate, not measured output, storage duration or savings.",
+        "No matching primary social post was located in reviewed sources. The QR was visually present but not scanned."
+      ]
     }
   ],
   "supplemental_publications": [
@@ -4009,5 +4046,5 @@
     "rule": "No company is categorically excluded, including AWS and Amazon. Historical exclusion records remain factual."
   },
   "direction": "descending",
-  "rotation_status": "Descending cursor #16 Electrical Engineering after verified public release and exact archive of #40111; separate reverse news cursor unchanged."
+  "rotation_status": "Descending cursor #14 Energy & Power after verified public release and exact archive of #40269; standalone reverse news unchanged."
 }
