@@ -1,0 +1,41 @@
+<!-- wp:paragraph -->
+<p>CC Communications is building a data center interconnect with optical transport equipment and automation from Ribbon Communications: the Nevada carrier plans to sell both managed wavelength circuits and dark fiber to enterprises and data center operators. Those two services use the same basic medium, but they put responsibility for the optics, monitoring and recovery in different hands.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Ribbon’s <a href="https://ribboncommunications.com/company/media-center/press-releases/cc-communications-selects-ribbon-build-high-capacity-data-center-interconnect-network">December 1 announcement</a> names the Apollo transport family and MUSE automation platform. Ribbon says MUSE can provision and reconfigure links and issue degradation alerts. The announcement describes a deployment in progress. It does not specify routes, endpoints, line rates, an in-service date or contractual restoration times. The <a href="https://ribboncommunications.com/products/service-provider-products/apollo-optical-networking">Apollo portfolio</a> lists 400G and 800G coherent options, but their availability in the product line does not establish what this network will deliver.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">A wavelength and a fiber pair solve different problems</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>With a managed wavelength service, the carrier typically lights the fiber and presents a defined handoff at each end. A customer buys a circuit rather than selecting and operating the optical line system. With dark fiber, the carrier leases an unlit strand or pair; the customer normally supplies the optics and manages the resulting link. That adds control over equipment and upgrades, but it also makes the customer responsible for matching optics to the span and supporting the link. The <a href="https://bitcoinversus.tech/2026/11/19/osntc-044-800g-optical-dom-rx-power-fec-troubleshooting/">received-power and error readings used to diagnose 800G optics</a> help explain why that responsibility matters.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:video {"id":40120} -->
+<figure class="wp-block-video"><video controls playsinline preload="metadata" src="https://bitcoinversus.wordpress.com/wp-content/uploads/2026/12/dci-dark-fiber-wave-explainer.mp4"></video><figcaption class="wp-element-caption">A captioned explanation of where the carrier’s duties end for each service and why two circuits can still share a failure point.</figcaption></figure>
+<!-- /wp:video -->
+
+<!-- wp:paragraph -->
+<p>Transport between buildings is also different from the Ethernet fabric inside them. A <a href="https://bitcoinversus.tech/2026/11/30/bentaus-drivenets-2560-gpu-ethernet-fabric-power-throughput-november-2026/">GPU cluster’s internal Ethernet fabric</a> is designed around how its servers exchange traffic. An interconnect must instead meet the latency, bandwidth and recovery requirements of the traffic actually crossing between sites. An optical circuit that carries storage replication reliably is not automatically suitable for tightly synchronized training.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Count the paths, not just the wavelengths</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Two 400 Gb/s wavelengths can furnish 800 Gb/s of nominal aggregate line rate. If both share a span, one cut can eliminate both. If each runs over a truly separate route, losing one leaves 400 Gb/s before considering overhead or any bottleneck elsewhere. A customer must also confirm that its equipment can shift traffic onto the surviving circuit. As with <a href="https://bitcoinversus.tech/2026/12/02/ethernet-link-aggregation-hash-collisions-four-100g-links/">aggregated Ethernet links</a>, combined capacity is not a promise that a single flow receives the sum.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":40119,"sizeSlug":"full","linkDestination":"none"} -->
+<figure class="wp-block-image size-full"><img src="https://bitcoinversus.wordpress.com/wp-content/uploads/2026/12/dci-wavelength-failure-smartchart.png" alt="Illustrative available optical line rates: 800 gigabits per second with both waves up, 400 with one distinct route lost and zero with a shared span lost." class="wp-image-40119" /><figcaption class="wp-element-caption">Illustrative line rates, not measurements or quoted capacity for the CC Communications project. The one-route-loss case assumes the two routes do not share the failed span.</figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>CC Communications itself distinguishes a <a href="https://www.cccomm.net/services/internet">collapsed ring it already operates</a> from physically separate routes: its description says redundancy resides in the same fiber bundle. That is not a diagram of the new network. Buyers should ask for the shared spans and facility entrances, available capacity after a failure, and the results of a failover test. A <a href="https://bitcoinversus.tech/2026/11/28/zayo-monet-third-us-brazil-subsea-fiber-route-november-2026/">separate route announcement</a> illustrates why the path itself, not just the number of ports, is the important disclosure.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:block {"ref":33935} /-->
