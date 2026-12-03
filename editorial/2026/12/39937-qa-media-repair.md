@@ -1,0 +1,9 @@
+# WordPress #39937 — QA repair
+
+Status: draft, not published. Rotation remains #2. No exception authorization for remaining defects in current request.
+
+- Recovered Library banner 2172 × 724 matching approved watermark asset dimensions and appearance; resized 240 × 80 and composited bottom-left of 1200 × 630 replacement cover. Local pixel equality of resized patch verified. Existing conceptual Fusion Reactor Control Room Library artwork used because original WordPress draft cover could not be downloaded; art-style rotation and prior usage not established. Exact original WordPress watermark bytes not independently compared.
+- Chart #39960: grouped-bar geometry transcribed from SmartChart atlas_renderers.py blob f94fb71b11216ce605e4fba08a075f7384cc935e (selected branch), native SVG exporter executed from older local smartchart.py; theme and annotation adjustments made. Full current native app not executed. Local PNG inspected; legend overlap corrected and final image reinspected; six values verified. Cover #39961: local final image inspected. WordPress uploads and draft readback confirmed.
+- Event date November 18 confirmed by project November 24 announcement; Fusion for Energy report November 23; ITER digest November 30. Technical source https://fusionforenergy.europa.eu/news/jt60sa-vacuum-pumping-commissioning-upgrades/ .
+- Saved rendered markup checks: {"chart":true,"social":true,"video1":true,"video2":true,"footer":true,"qr":true,"cover":39961}. Markup does not prove playback or public rendering. Desktop and mobile draft preview screenshot service returned ready, but screenshot retrieval failed; pixels not inspected. Direct social post and video playback not independently reverified. Public access not verified (draft).
+- Publication blocked by remaining editorial QA gate. No published archive or cursor advancement.
