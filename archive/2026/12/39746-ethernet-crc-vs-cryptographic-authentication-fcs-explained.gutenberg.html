@@ -1,0 +1,57 @@
+<!-- wp:paragraph -->
+<p>An Ethernet frame can pass its frame check sequence (FCS) and still carry a message from an untrusted source. The distinction matters for network technicians because a clean physical link does not establish the security of the information passing across it. A cyclic redundancy check (CRC) detects many accidental changes, while cryptographic authentication addresses deliberate modification and message origin. The two mechanisms solve different problems and may operate together on the same network.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">How Ethernet detects corrupted frames</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Ethernet uses a 32-bit CRC in its FCS. The transmitter calculates a value from the protected frame fields, and a receiver checks the incoming frame against the expected relationship. A mismatch indicates corruption; a match means no error was detected by the check, not that every bit has necessarily remained unchanged. The <a href="https://csrc.nist.gov/glossary/term/cyclic_redundancy_check">NIST definition of CRC</a> distinguishes noncryptographic checksums from cryptographic integrity mechanisms.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>CRC arithmetic treats bits as polynomial coefficients over a two-element field. Addition and subtraction correspond to exclusive OR, without carries or borrows. The generator polynomial and frame length affect which error patterns can be detected. The following illustration uses a 16-bit polynomial to demonstrate different representation conventions; it does not depict the Ethernet CRC-32 polynomial:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":39743,"sizeSlug":"full","linkDestination":"none"} -->
+<figure class="wp-block-image size-full"><img src="https://bitcoinversus.wordpress.com/wp-content/uploads/2026/12/crc-polynomial-representation-example.png" alt="CRC-16 polynomial representation conventions" class="wp-image-39743" /><figcaption class="wp-element-caption">Maxslug, <a href="https://commons.wikimedia.org/wiki/File:CRC_Polynomial_Representation_Example.png">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>; unmodified illustration.</figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>An FCS failure is not the same as an error corrected by <a href="https://bitcoinversus.tech/2026/11/14/osntc-041-ethernet-fec-rs-fec-100g-400g-error-counters-troubleshooting/">forward error correction</a>. FEC can reconstruct certain corrupted symbols within the limits of its code. The FCS checks frame integrity after reception. A technician examining <a href="https://bitcoinversus.tech/2026/10/09/osntc-021-troubleshooting-switch-ports-link-status-errors-vlans/">switch-port error counters</a> should therefore distinguish corrected FEC events, uncorrectable codewords and frame-level CRC errors, rather than treating all three as interchangeable.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Why a valid checksum cannot authenticate a sender</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>A 32-bit CRC has 2<sup>32</sup>, or 4,294,967,296, possible output values. Because many different messages map to the same output space, collisions exist. Under an idealized uniform-output assumption, an independent random candidate matches a specified value with probability 1 in 2<sup>32</sup>. That figure is not a universal undetected Ethernet error rate: actual detection depends on the generator, message length and error pattern. <a href="https://datatracker.ietf.org/doc/html/rfc3385">RFC 3385</a> discusses these distinctions in the context of storage protocols.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>The CRC has no secret key. A receiver cannot infer who created a frame merely because its checksum is internally consistent. A cryptographic message authentication code (MAC), by contrast, uses secret key material so that a receiver possessing the appropriate key can verify the protected message. <a href="https://www.rfc-editor.org/rfc/rfc2104">RFC 2104</a> describes HMAC, a construction based on keyed hashing:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":39744,"sizeSlug":"full","linkDestination":"none"} -->
+<figure class="wp-block-image size-full"><img src="https://bitcoinversus.wordpress.com/wp-content/uploads/2026/12/hmac-data-flow-quadrescence.png" alt="Inner and outer hashing operations in HMAC" class="wp-image-39744" /><figcaption class="wp-element-caption">Quadrescence, <a href="https://commons.wikimedia.org/wiki/File:Hash-based_Message_Authentication_Code_-Data_flow_diagarm.svg">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>; PNG rendering of the original diagram.</figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>A message authentication code is distinct from an Ethernet MAC address. The former is cryptographic verification data; the latter identifies an interface at the data-link layer and is not, on its own, proof of identity. Likewise, an unkeyed cryptographic hash only establishes a useful integrity comparison when the reference digest is obtained through a trustworthy mechanism.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Diagnose the layer that actually failed</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>The practical question is whether a problem involves transmission quality, data integrity or trust. A rising FCS error count can justify inspecting optics, cabling and link configuration. A clean FCS counter does not validate application credentials or software provenance. The same distinction applies to <a href="https://bitcoinversus.tech/2026/10/27/osftc-013-firmware-image-integrity-hash-signature-verification/">firmware image verification</a>, where a trusted signature and hardware compatibility must be assessed separately.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>The <a href="https://bitcoinversus.tech/2026/12/02/ethernet-link-aggregation-hash-collisions-four-100g-links/">link aggregation explainer</a> illustrates another independent issue: traffic distribution across member interfaces. Operational reliability requires understanding which metric or mechanism answers which engineering question. A healthy Ethernet link is valuable, but physical error detection is not a substitute for cryptographic authentication.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:block {"ref":33935} /-->
