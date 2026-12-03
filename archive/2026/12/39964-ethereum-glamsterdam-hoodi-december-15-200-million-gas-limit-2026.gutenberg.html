@@ -1,0 +1,31 @@
+<!-- wp:paragraph --><p>The Ethereum Foundation announced on December 1 that Glamsterdam is scheduled to activate on the Hoodi public test network on December 15, 2026, at 19:12:24 UTC. The <a href="https://blog.ethereum.org/2026/12/01/glamsterdam-hoodi-reschedule">official schedule</a> identifies epoch 143,616 and slot 4,595,712 as the activation boundary, alongside a planned block gas limit of 200 million. Ethereum's production network has no confirmed activation date. Our earlier <a href="https://bitcoinversus.tech/2026/10/11/ethereum-glamsterdam-upgrade-live-sepolia/">coverage of Glamsterdam on Sepolia</a> documented the preceding public testnet stage.</p><!-- /wp:paragraph -->
+
+<!-- wp:paragraph --><p>The Foundation originally scheduled Hoodi for October 26. Developers postponed the event on October 22 to examine potential effects of revised state-creation costs on deployed contracts. Following consultation, core developers decided to proceed without altering the protocol specification. The revised date therefore represents a renewed testing milestone rather than a completed production upgrade.</p><!-- /wp:paragraph -->
+
+<!-- wp:heading --><h2 class="wp-block-heading">Separating block construction from validation</h2><!-- /wp:heading -->
+
+<!-- wp:paragraph --><p>Under <a href="https://eips.ethereum.org/EIPS/eip-7732">EIP-7732</a>, a validator proposing a consensus block can include a builder's signed commitment instead of immediately transmitting the entire execution payload. The builder subsequently reveals the payload. Payment enforcement moves into the consensus rules, reducing dependence on trusted intermediaries for that exchange. A designated subset of validators checks timely delivery and availability of associated blob data.</p><!-- /wp:paragraph -->
+
+<!-- wp:paragraph --><p>The design shifts execution validation away from the initial consensus critical path. More processing time can accommodate larger workloads, but performance still depends on implementation quality, network latency and the ability of builders to deliver payloads reliably. The proposal also introduces new validator duties. Readers following our <a href="https://bitcoinversus.tech/2026/11/30/japan-open-chain-tokyo-hardfork-merge-completed-staked-authority-november-2026/">Japan Open Chain hard-fork coverage</a> will recognize the importance of coordinated client changes across network participants.</p><!-- /wp:paragraph -->
+
+<!-- wp:paragraph --><p>The Foundation links to the following background explanation of Ethereum upgrade governance:</p><!-- /wp:paragraph -->
+
+<!-- wp:html --><figure>[youtube https://www.youtube.com/watch?v=HoclxIBR2EM&amp;w=560&amp;h=315]<figcaption>Tim Beiko on Ethereum governance (background) — <a href="https://www.youtube.com/watch?v=HoclxIBR2EM">Watch on YouTube</a>.</figcaption></figure><!-- /wp:html -->
+
+<!-- wp:heading --><h2 class="wp-block-heading">Parallel access to blockchain state</h2><!-- /wp:heading -->
+
+<!-- wp:paragraph --><p>Ethereum's virtual machine must reproduce the same final state on independent computers. <a href="https://eips.ethereum.org/EIPS/eip-7928">EIP-7928</a> requires block-level access lists that identify touched accounts and storage locations, recording relevant changes. Clients can use the information to organize concurrent database reads and validation work while preserving deterministic outcomes. Transactions affecting the same storage locations still require correct dependency handling; parallelism does not remove ordering constraints. Our <a href="https://bitcoinversus.tech/2026/11/29/ossolidity-006-mappings-key-value-storage-default-values-presence-checks/">Solidity storage lesson</a> explains the underlying key-value model.</p><!-- /wp:paragraph -->
+
+<!-- wp:paragraph --><p>The next scheduled test also combines revised resource accounting with a higher gas ceiling. Gas measures protocol-defined work, not elapsed seconds or electrical energy. Under <a href="https://eips.ethereum.org/EIPS/eip-8037">EIP-8037</a>, state creation is separately accounted for and repriced. Contracts with fixed execution budgets may require additional testing. The <a href="https://eips.ethereum.org/EIPS/eip-8261">gas-limit schedule</a> establishes the Hoodi ceiling, matching Sepolia's planned configuration without implying a particular transaction throughput.</p><!-- /wp:paragraph -->
+
+<!-- wp:heading --><h2 class="wp-block-heading">What operators must establish</h2><!-- /wp:heading -->
+
+<!-- wp:paragraph --><p>Node operators need compatible execution and consensus clients before the fork. Validator operators also need to review their validator software, builder interfaces and newly assigned duties. The Foundation's release tables remain subject to updates. Mainnet users do not need to migrate assets or install software solely because of the Hoodi announcement.</p><!-- /wp:paragraph -->
+
+<!-- wp:paragraph --><p>A useful engineering evaluation will compare execution latency, missed attestations, payload availability, state growth and hardware resource usage under representative workloads. No measured throughput improvement is established by the announcement alone. As our <a href="https://bitcoinversus.tech/2026/11/29/ethereum-keccak-256-post-quantum-cryptography-recommendation-november-2026/">Ethereum cryptography coverage</a> illustrates, proposed protocol improvements require independent verification before production deployment.</p><!-- /wp:paragraph -->
+
+<!-- wp:paragraph --><p>The Foundation also links to a scheduled viewing party for the Hoodi activation. The event remains in the future as of December 2:</p><!-- /wp:paragraph -->
+
+<!-- wp:html --><figure>[youtube https://www.youtube.com/watch?v=w6ucv7ShQAk&amp;w=560&amp;h=315]<figcaption>Hoodi activation viewing party (scheduled, not completed footage) — <a href="https://www.youtube.com/watch?v=w6ucv7ShQAk">Watch on YouTube</a>.</figcaption></figure><!-- /wp:html -->
+
+<!-- wp:block {"ref":33935} /-->
