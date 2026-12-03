@@ -1,0 +1,34 @@
+<!-- wp:paragraph -->
+<p>Kazakhstan's State Revenue Committee met licensed cryptocurrency exchange operators on November 26, 2026 to discuss draft Tax Code amendments. The <a href="https://www.gov.kz/org/kgd/press/news/details/1338015?lang=en">committee's November 27 announcement</a> outlines a proposed obligation for digital asset service providers to transmit client transaction information to tax authorities. It also describes a contemplated personal income tax exemption for qualifying digital asset sales through Kazakhstani providers during 2026–2028. <a href="https://crypto.news/kazakhstan-crypto-tax-break-transaction-reporting/">December 2 coverage by crypto.news</a> corroborates the consultation. Neither measure is established as enacted by the meeting announcement. The proposal concerns financial software and regulatory data infrastructure, distinct from Kazakhstan's <a href="https://bitcoinversus.tech/2026/09/25/kazakhstan-turns-oil-field-gas-into-mining-power/">Bitcoin mining power infrastructure</a>.</p>
+<!-- /wp:paragraph -->
+<!-- wp:heading -->
+<h2 class="wp-block-heading">From exchange records to regulatory reports</h2>
+<!-- /wp:heading -->
+<!-- wp:paragraph -->
+<p>The committee says that cryptocurrency exchange offices have been permitted to operate since May 1, 2026. The November discussion involved firms licensed by the National Bank, while some exchanges within the Astana International Financial Centre and mining pools already provide information to revenue authorities. The parties intend to develop a reporting format together. The announcement does not specify required fields, transmission frequency or a final implementation date. An illustrative reporting architecture is shown below:</p>
+<!-- /wp:paragraph -->
+<!-- wp:image {"id":39771,"sizeSlug":"full","linkDestination":"none"} -->
+<figure class="wp-block-image size-full"><img src="https://bitcoinversus.wordpress.com/wp-content/uploads/2026/12/kazakhstan-crypto-reporting-flow.png" alt="Conceptual regulatory reporting pipeline; not an official Kazakhstan interface specification." class="wp-image-39771" /><figcaption class="wp-element-caption">Conceptual regulatory reporting pipeline; not an official Kazakhstan interface specification.</figcaption></figure>
+<!-- /wp:image -->
+<!-- wp:paragraph -->
+<p>An exchange typically records orders, completed trades, deposits, withdrawals and associated fees. An implementation may validate records against a common schema before submitting them through an authenticated channel. The regulatory reporting system would require clear definitions to distinguish a completed trade from a canceled order or internal transfer. Our <a href="https://bitcoinversus.tech/2026/12/02/kenya-luno-circle-usdc-payment-infrastructure-december-2026/">Kenya stablecoin infrastructure report</a> discusses related issues of transaction state and settlement.</p>
+<!-- /wp:paragraph -->
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Reconciliation and data integrity</h2>
+<!-- /wp:heading -->
+<!-- wp:paragraph -->
+<p>A blockchain transaction identifier alone may not establish a customer's taxable transaction. Custodial platforms can maintain internal account ledgers without generating a separate blockchain transaction for every trade. Reconciliation between custody records and trading records helps detect mismatches and duplicate entries. The following conceptual diagram illustrates the control:</p>
+<!-- /wp:paragraph -->
+<!-- wp:image {"id":39772,"sizeSlug":"full","linkDestination":"none"} -->
+<figure class="wp-block-image size-full"><img src="https://bitcoinversus.wordpress.com/wp-content/uploads/2026/12/kazakhstan-crypto-reconciliation-flow.png" alt="Illustrative reconciliation and exception review; not a mandated reporting process." class="wp-image-39772" /><figcaption class="wp-element-caption">Illustrative reconciliation and exception review; not a mandated reporting process.</figcaption></figure>
+<!-- /wp:image -->
+<!-- wp:paragraph -->
+<p>Access restrictions, encryption, audit logging and controls over record corrections are important when reporting sensitive financial information. The <a href="https://bitcoinversus.tech/2026/10/04/finance-citi-coinbase-stablecoin-payments-bank-rails/">Citi and Coinbase payment rails report</a> examines a separate example of interaction between financial institutions and blockchain settlement systems.</p>
+<!-- /wp:paragraph -->
+<!-- wp:heading -->
+<h2 class="wp-block-heading">A proposed exemption, not a confirmed tax change</h2>
+<!-- /wp:heading -->
+<!-- wp:paragraph -->
+<p>A <a href="https://primeminister.kz/en/news/at-the-21st-meeting-of-project-office-for-the-implementation-of-new-tax-code-another-package-of-amendments-to-draft-document-was-formed-31644">July government statement</a> specifies the contemplated exemption window as January 1, 2026 through December 31, 2028. The November consultation continues development of the proposed rules. The existing framework and eventual adopted amendments must be distinguished when determining an individual's obligations. The exemption is not a blanket authorization to disregard current tax requirements. As our <a href="https://bitcoinversus.tech/2026/12/02/latvia-fintech-pulse-25-licences-509-million-december-2026/">Latvia fintech licensing report</a> illustrates, regulatory authorization is separate from operational performance. The next milestones in Kazakhstan are publication of final legal amendments, a defined reporting specification and evidence that the associated information systems function as intended.</p>
+<!-- /wp:paragraph -->
+<!-- wp:block {"ref":33935} /-->
