@@ -33,44 +33,50 @@
   ],
   "reconciliation_note": "New standalone primary-news ledger created because no existing canonical primary-news cursor file was located. Previous cursor inferred from WordPress #38250 (semiconductors); historical independent-series assignment not confirmed. Other series untouched.",
   "last_confirmed_publication": {
-    "category_number": 26,
-    "category": "Culture & Technology",
-    "wordpress_id": 39737,
-    "title": "Pérez Art Museum’s AI Sculpture Responds to Visitor Movement Across Three Screens",
-    "url": "https://bitcoinversus.tech/2026/12/02/pamm-techno-firma-ai-sculpture-computer-vision-miami-art-week-2026/",
-    "published_site_time": "2026-12-02T19:50:25",
-    "published_at_utc": "2026-12-03T00:50:25Z",
-    "archive": "archive/2026/12/39737-pamm-techno-firma-ai-sculpture-computer-vision-miami-art-week-2026.gutenberg.html",
-    "archive_commit": "94befa9e9a554e26f3930b27ce28b246e704e473",
+    "category_number": 27,
+    "category": "Evergreen Technical Explainers",
+    "wordpress_id": 39746,
+    "title": "Why a Valid Ethernet CRC Cannot Authenticate a Sender",
+    "url": "https://bitcoinversus.tech/2026/12/02/ethernet-crc-vs-cryptographic-authentication-fcs-explained/",
+    "published_site_time": "2026-12-02T20:04:49",
+    "published_at_utc": "2026-12-03T01:04:49Z",
+    "archive": "archive/2026/12/39746-ethernet-crc-vs-cryptographic-authentication-fcs-explained.gutenberg.html",
+    "archive_commit": "4b772722d865eb9cb70bb7b657ec46e854f0ae20",
     "archive_exact_readback": true,
-    "status": "published with open QA defects",
+    "status": "published with authorized outstanding QA limitations",
+    "editor_authorization": "Publish WordPress draft #39746 now with the explicitly disclosed outstanding QA limitations. Independently verify publication, archive and advance to #28.",
     "verification": {
-      "signed_out_http": 200,
-      "canonical_match": true,
-      "featured_media": 39731,
-      "attachment_dimensions": [
-        1200,
-        630
-      ],
-      "media_ids": [
-        39733,
-        39734
+      "wordpress_view": "publish",
+      "wordpress_edit": "publish",
+      "password_protected": false,
+      "featured_media": 0,
+      "rendered_image_markup": [
+        39743,
+        39744
       ],
       "internal_links": 4,
       "footer_ref": 33935,
-      "primary_source": "https://www.pamm.org/en/guide/techno-firma/"
+      "rendered_footer": true,
+      "rendered_qr": true,
+      "smartchart_catalog_review": 100,
+      "smartchart_decision": "No quantitative dataset requiring a chart; two conceptual source diagrams used.",
+      "screenshot_capture": {
+        "desktop": "ready",
+        "mobile": "ready",
+        "site_visibility": "public",
+        "pixels_inspected": false
+      },
+      "signed_out_http": null
     },
     "limitations": [
-      "Exact approved watermark not composited or verified.",
-      "Desktop/mobile visual inspection and actual image display not independently confirmed; no video playback claimed.",
-      "Social discovery incomplete; source image reuse permissions not independently established.",
-      "SmartChart catalog metadata and final 20 chart filenames reviewed; no chart inserted. Full application not executed."
-    ],
-    "editor_authorization": "User directed immediate publication in opposite rotation directions and requested disclosure of failures; no separate explicit waiver of outstanding QA was obtained."
+      "No featured cover; exact approved watermark not applied.",
+      "Independent signed-out public retrieval unsuccessful: web retrieval unavailable and curl DNS resolution failed (HTTP 000, not a server response). WordPress readback and public screenshot service status confirmed publication; screenshot pixels not inspected.",
+      "Actual image display, independent visual desktop/mobile QA, source license verification, destination link checks and full social discovery not completed. No claim of full compliance."
+    ]
   },
   "next_category": {
-    "number": 27,
-    "name": "Evergreen Technical Explainers"
+    "number": 28,
+    "name": "Autonomous Driving"
   },
   "history": [
     {
@@ -1840,6 +1846,84 @@
         "Public signed-out access, desktop/mobile visual rendering, actual image pixels and watermark identity not independently confirmed.",
         "Comprehensive social discovery and exact originating social embed not completed; two official still images used, no video playback claimed.",
         "Full SmartChart application not executed; catalog metadata reviewed."
+      ]
+    },
+    {
+      "category_number": 26,
+      "category": "Culture & Technology",
+      "wordpress_id": 39737,
+      "title": "Pérez Art Museum’s AI Sculpture Responds to Visitor Movement Across Three Screens",
+      "url": "https://bitcoinversus.tech/2026/12/02/pamm-techno-firma-ai-sculpture-computer-vision-miami-art-week-2026/",
+      "published_site_time": "2026-12-02T19:50:25",
+      "published_at_utc": "2026-12-03T00:50:25Z",
+      "archive": "archive/2026/12/39737-pamm-techno-firma-ai-sculpture-computer-vision-miami-art-week-2026.gutenberg.html",
+      "archive_commit": "94befa9e9a554e26f3930b27ce28b246e704e473",
+      "archive_exact_readback": true,
+      "status": "published with open QA defects",
+      "verification": {
+        "signed_out_http": 200,
+        "canonical_match": true,
+        "featured_media": 39731,
+        "attachment_dimensions": [
+          1200,
+          630
+        ],
+        "media_ids": [
+          39733,
+          39734
+        ],
+        "internal_links": 4,
+        "footer_ref": 33935,
+        "primary_source": "https://www.pamm.org/en/guide/techno-firma/"
+      },
+      "limitations": [
+        "Exact approved watermark not composited or verified.",
+        "Desktop/mobile visual inspection and actual image display not independently confirmed; no video playback claimed.",
+        "Social discovery incomplete; source image reuse permissions not independently established.",
+        "SmartChart catalog metadata and final 20 chart filenames reviewed; no chart inserted. Full application not executed."
+      ],
+      "editor_authorization": "User directed immediate publication in opposite rotation directions and requested disclosure of failures; no separate explicit waiver of outstanding QA was obtained."
+    },
+    {
+      "category_number": 27,
+      "category": "Evergreen Technical Explainers",
+      "wordpress_id": 39746,
+      "title": "Why a Valid Ethernet CRC Cannot Authenticate a Sender",
+      "url": "https://bitcoinversus.tech/2026/12/02/ethernet-crc-vs-cryptographic-authentication-fcs-explained/",
+      "published_site_time": "2026-12-02T20:04:49",
+      "published_at_utc": "2026-12-03T01:04:49Z",
+      "archive": "archive/2026/12/39746-ethernet-crc-vs-cryptographic-authentication-fcs-explained.gutenberg.html",
+      "archive_commit": "4b772722d865eb9cb70bb7b657ec46e854f0ae20",
+      "archive_exact_readback": true,
+      "status": "published with authorized outstanding QA limitations",
+      "editor_authorization": "Publish WordPress draft #39746 now with the explicitly disclosed outstanding QA limitations. Independently verify publication, archive and advance to #28.",
+      "verification": {
+        "wordpress_view": "publish",
+        "wordpress_edit": "publish",
+        "password_protected": false,
+        "featured_media": 0,
+        "rendered_image_markup": [
+          39743,
+          39744
+        ],
+        "internal_links": 4,
+        "footer_ref": 33935,
+        "rendered_footer": true,
+        "rendered_qr": true,
+        "smartchart_catalog_review": 100,
+        "smartchart_decision": "No quantitative dataset requiring a chart; two conceptual source diagrams used.",
+        "screenshot_capture": {
+          "desktop": "ready",
+          "mobile": "ready",
+          "site_visibility": "public",
+          "pixels_inspected": false
+        },
+        "signed_out_http": null
+      },
+      "limitations": [
+        "No featured cover; exact approved watermark not applied.",
+        "Independent signed-out public retrieval unsuccessful: web retrieval unavailable and curl DNS resolution failed (HTTP 000, not a server response). WordPress readback and public screenshot service status confirmed publication; screenshot pixels not inspected.",
+        "Actual image display, independent visual desktop/mobile QA, source license verification, destination link checks and full social discovery not completed. No claim of full compliance."
       ]
     }
   ],
