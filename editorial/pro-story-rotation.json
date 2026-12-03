@@ -1,47 +1,43 @@
 {
   "series": "pro-story-beat",
-  "updated": "2026-11-30",
+  "updated": "2026-12-03",
   "scope": "Independent professional beat rotation; not the 28-category primary-news cursor.",
   "last_confirmed_publication": {
-    "beat": 2,
-    "category": "ASICs, Semiconductors & Processors",
-    "wordpress_id": 38774,
-    "title": "Avicena Raises Over $100 Million to Commercialize 1 Tbps MicroLED Optical Interconnects",
-    "url": "https://bitcoinversus.tech/2026/12/01/avicena-series-c-100-million-microled-lightbundle-1tbps-commercialization-december-2026/",
-    "published_site_time": "2026-12-01T19:45:39",
-    "archive": "archive/2026/12/38774-avicena-microled-series-c.md",
-    "archive_commit": "cf1850db2afe60a2e71540fe134439dc8dd5eaf9",
-    "featured_media": 38781,
+    "beat": 3,
+    "category": "Artificial Intelligence, GPUs & Computing Infrastructure",
+    "wordpress_id": 39700,
+    "title": "MLPerf Client 2.5 Measures Local AI Agents Beyond Tokens per Second",
+    "url": "https://bitcoinversus.tech/2026/12/03/mlperf-client-2-5-local-ai-agent-benchmark-december-2026/",
+    "published_site_time": "2026-12-03T02:35:02",
+    "published_utc": "2026-12-03T07:35:02Z",
+    "archive": "archive/2026/12/39700-mlperf-client-25-agent-workloads.md",
+    "archive_commit": "8778e0d97f79d26b252d6f732c87ddc1d871fad7",
+    "featured_media": 39703,
     "attachment_dimensions": [
       1200,
       630
     ],
-    "product_image_media": 38779,
+    "smartchart_media": 39702,
+    "source_diagram_media": 40075,
+    "native_video_media": 40074,
     "verification": {
       "wordpress_status": "publish",
+      "signed_out_http": 200,
       "archive_readback": true,
-      "rendered_reddit_blockquote": true,
-      "discovery_post": "1y9booh",
-      "rendered_youtube_iframes": [
-        "EwJNvIM3Dbs",
-        "0NKyZaiKRuQ"
-      ],
-      "official_product_image_markup": true,
-      "source_photo_inspected": true,
+      "approved_watermark_asset": 34354,
+      "source_images_full_decode": true,
       "internal_links": 4,
       "smartchart_catalog_reviewed": 100,
-      "words": 440,
-      "screenshot_capture_status": "ready; desktop 1200 and mobile 390; actual pixels not inspected"
+      "signed_out_layout_widths": [
+        1200,
+        390
+      ],
+      "native_video_frames_per_width": [
+        34,
+        34
+      ]
     },
-    "qa_status": "open",
-    "unverified": [
-      "Approved original watermark application",
-      "Actual cover, imported photo and screenshot pixels",
-      "Interactive Reddit widget and video playback",
-      "Desktop/mobile visual layout",
-      "Exhaustive social platform discovery"
-    ],
-    "notes": "Approved watermark inaccessible. Reddit alternate URL repaired markup for exact original post. Prior QA remains open."
+    "qa_status": "complete"
   },
   "history": [
     {
@@ -733,12 +729,53 @@
         "Exhaustive social platform discovery"
       ],
       "notes": "Original developer forum directly retrieved; WordPress embed degraded to plain link, replaced with attributed excerpt. Approved watermark download DNS failure. Prior QA remains open."
+    },
+    {
+      "beat": 2,
+      "category": "ASICs, Semiconductors & Processors",
+      "wordpress_id": 38774,
+      "title": "Avicena Raises Over $100 Million to Commercialize 1 Tbps MicroLED Optical Interconnects",
+      "url": "https://bitcoinversus.tech/2026/12/01/avicena-series-c-100-million-microled-lightbundle-1tbps-commercialization-december-2026/",
+      "published_site_time": "2026-12-01T19:45:39",
+      "archive": "archive/2026/12/38774-avicena-microled-series-c.md",
+      "archive_commit": "cf1850db2afe60a2e71540fe134439dc8dd5eaf9",
+      "featured_media": 38781,
+      "attachment_dimensions": [
+        1200,
+        630
+      ],
+      "product_image_media": 38779,
+      "verification": {
+        "wordpress_status": "publish",
+        "archive_readback": true,
+        "rendered_reddit_blockquote": true,
+        "discovery_post": "1y9booh",
+        "rendered_youtube_iframes": [
+          "EwJNvIM3Dbs",
+          "0NKyZaiKRuQ"
+        ],
+        "official_product_image_markup": true,
+        "source_photo_inspected": true,
+        "internal_links": 4,
+        "smartchart_catalog_reviewed": 100,
+        "words": 440,
+        "screenshot_capture_status": "ready; desktop 1200 and mobile 390; actual pixels not inspected"
+      },
+      "qa_status": "open",
+      "unverified": [
+        "Approved original watermark application",
+        "Actual cover, imported photo and screenshot pixels",
+        "Interactive Reddit widget and video playback",
+        "Desktop/mobile visual layout",
+        "Exhaustive social platform discovery"
+      ],
+      "notes": "Approved watermark inaccessible. Reddit alternate URL repaired markup for exact original post. Prior QA remains open."
     }
   ],
   "next_scheduled_beat": {
-    "number": 3,
-    "category": "Artificial Intelligence, GPUs & Computing Infrastructure",
-    "eligibility": "Normal continuation of pro cycle; outstanding mandatory QA remains."
+    "number": 4,
+    "category": "Data Centers, Networking & Fiber Optics",
+    "eligibility": "Normal continuation of the independently verified professional news rotation."
   },
   "reconciliation_note": "Existing primary-news ledger independently also records post 38328 as primary slot 7; classification conflict noted, primary ledger left unchanged. Pro assignment is grounded in explicit editor instructions and draft archive.",
   "rotation_overrides": [
