@@ -1,0 +1,49 @@
+<!-- wp:paragraph -->
+<p>Open-source Bitcoin mining firmware WarpAxe released two updates on December 2, 2026, UTC. <a href="https://git.warppool.org/dvb-projekt/dvb-WarpAxe/releases/tag/v0.1.51">Version 0.1.51</a> prevents a failed authentication check on a protected primary pool from automatically sending miners to an unencrypted internet backup. <a href="https://git.warppool.org/dvb-projekt/dvb-WarpAxe/releases/tag/v0.1.52">Version 0.1.52</a> subsequently addresses a rare startup crash. The security change follows the <a href="https://braiins.com/blog/bitcoin-hashrate-hijacking-unencrypted-stratum-v1">November 25 Braiins report</a> on mining traffic diversion. Earlier <a href="https://bitcoinversus.tech/2026/11/28/warpaxe-0150-bitcoin-miner-voltage-regulator-fan-protection-november-2026/">WarpAxe 0.1.50 coverage</a> focused on cooling and hardware protection.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Why a backup pool can undermine authentication</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Mining pools distribute jobs to mining devices and receive proof-of-work shares. A miner can continue generating hashes even if its connection no longer terminates at the intended server. The Braiins investigation describes traffic being redirected to impersonating pool servers through manipulation of internet routing. The Border Gateway Protocol, or BGP, exchanges reachability information among networks. A route to an address is not cryptographic proof of the identity of the server answering there.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Transport Layer Security (TLS) with proper certificate validation provides endpoint authentication in addition to encryption. Stratum V2 can authenticate the mining pool through its authority key. The distinction resembles the difference between a valid checksum and a <a href="https://bitcoinversus.tech/2026/12/02/ethernet-crc-vs-cryptographic-authentication-fcs-explained/">cryptographically authenticated message</a>: successful transport alone does not establish trust.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":39775,"sizeSlug":"large","linkDestination":"none"} -->
+<figure class="wp-block-image size-large"><img src="https://bitcoinversus.wordpress.com/wp-content/uploads/2026/12/warpaxe-dec2026-web-pool.png" alt="WarpAxe pool settings with protocol and authentication choices" class="wp-image-39775" /><figcaption class="wp-element-caption">Source: <a href="https://git.warppool.org/dvb-projekt/dvb-WarpAxe">WarpAxe project documentation</a>. Earlier v0.1.50 interface, not a live test of the December update.</figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Failing closed when trust cannot be established</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>The new fallback policy distinguishes an unreachable primary pool from one whose credentials fail validation. When the protected primary fails authentication, the firmware prevents automatic fallback to a public plaintext endpoint. It can still use an authenticated backup or a local-network backup. An ordinary timeout continues to trigger the existing fallback behavior after three attempts, according to the developer.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Failing closed favors integrity over uninterrupted operation. Pausing mining may reduce productive uptime, but continuing against an untrusted destination could consume electricity without crediting the intended account. Operators should review both primary and backup settings, verify trusted keys independently, and investigate authentication warnings rather than disabling validation. A local endpoint is not inherently secure merely because it resides on a private network.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":39776,"sizeSlug":"large","linkDestination":"none"} -->
+<figure class="wp-block-image size-large"><img src="https://bitcoinversus.wordpress.com/wp-content/uploads/2026/12/warpaxe-dec2026-web-pool-pin.png" alt="WarpAxe prompt displaying a self-signed pool key fingerprint" class="wp-image-39776" /><figcaption class="wp-element-caption">Source: <a href="https://git.warppool.org/dvb-projekt/dvb-WarpAxe">WarpAxe documentation</a>. Earlier fingerprint verification interface; compare with a trusted source before accepting a key.</figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Reliability fixes and limits of the release</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Version 0.1.52 replaces a standard-library message channel in the pool task with a simpler queue to avoid a stack-alignment hazard on the Xtensa processor. The project reports more than 12 hours of crash-free testing on a NerdQAxe++ and a Bitaxe Gamma, not a statistically established field failure rate. The preceding update also fixes certain share rejections following a change in pool difficulty and corrects per-chip nonce attribution on the Naja Duo. The underlying BM1373 core-count revision was covered in our <a href="https://bitcoinversus.tech/2026/12/01/bitaxe-bm1373-6904-active-small-cores-naja-duo-telemetry-december-2026/">ASIC telemetry report</a>.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Home miners should check board compatibility and firmware provenance before installing any alternative firmware. The project publishes checksums and signatures for release images. As with the <a href="https://bitcoinversus.tech/2026/12/01/nerdqaxe-10376-lts-rc1-asic-voltage-pool-stability-ota-recovery-november-2026/">NerdQAxe firmware recovery work</a>, a successful update is not proof of uninterrupted operation under every condition. Neither December release establishes an increase in physical hashing speed or energy efficiency. Its principal value is more reliable and trustworthy delivery of work.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:block {"ref":33935} /-->
