@@ -1,0 +1,7 @@
+# Warrensburg hydropower publication #40086
+
+https://bitcoinversus.tech/2026/12/03/warrensburg-2-9mw-ferc-relicensing-hydropower-flexible-mining-december-2026/
+
+Original November 30 FERC notice, docket P-9074-054, read in government HTML and official two-page GPO PDF. Ready for environmental review, not a license grant, added capacity or a Bitcoin project. Average annual output 11.7 GWh. 2.9 × 8760 / 1000 = 25.404 GWh full-rating reference; implied factor 46.1%. Hypothetical steady 1 MW load: 8.76 GWh, does not imply hourly matching. No hourly output or tariff claimed.
+
+Approved watermark #34354 applied once at bottom left of the new cinematic illustration, exact original cover/chart RGB after download. Reviewed all 100 SmartChart entries; native #9 Bar geometry. Original open-caption English H.264/AAC explainer, full bytes compared and decoded, 34 real video frames after 2 sec at 390 and 1200 px signed out, no layout overflow. Four didactic internal links returned 200; approved footer #33935 plural and QR #24043 rendered, no scan claim. FERC HTML is the main link; original PDF linked as reference, not a claimed inline PDF viewer; no exact original social post verified. Exact Gutenberg archive archive/2026/12/40086-warrensburg-hydro.gutenberg.html at 596d7e42a19339aaa2d37f9fe443ea1ce2137dbe, independent readback matched. Only the mining-energy cursor advanced from #5 to #6. Separate Beat and PDF lane holds unchanged.
