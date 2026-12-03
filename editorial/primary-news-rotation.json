@@ -2156,18 +2156,18 @@
       "published_site_time": "2026-12-02T21:11:44",
       "published_at_utc": "2026-12-03T02:11:44Z",
       "archive": "archive/2026/12/39902-ai2-dr-tulu-2-4b-simulated-search-training-benchmarks-december-2026.gutenberg.html",
-      "archive_commit": "1dce69dc4a999da4ccd54b7103f35c9ba9f7d7cb",
+      "archive_commit": "5b9eeadce9c1343d6f9b12afa4008d43e61b08ce",
       "archive_exact_readback": true,
-      "status": "published with authorized outstanding QA limitations",
+      "status": "published with remaining QA limitations after partial correction",
       "editor_authorization": "Publish WordPress draft #39902 now with the explicitly disclosed outstanding QA limitations. Verify publication, archive and advance to #7 — AI Hardware & GPUs.",
       "verification": {
         "wordpress_view": "publish",
         "wordpress_edit": "publish",
         "password_protected": false,
-        "featured_media": 0,
+        "featured_media": 39940,
         "chart_attachment": 39895,
         "chart_markup": true,
-        "video_reference": "4i0W9qAf8K8",
+        "video_reference": null,
         "internal_links": 4,
         "footer_ref": 33935,
         "rendered_footer": true,
@@ -2180,12 +2180,53 @@
           "site_visibility": "public",
           "pixels_inspected": false
         },
-        "signed_out_http": null
+        "signed_out_http": 200,
+        "canonical_match": true,
+        "attachment_dimensions": [
+          1200,
+          630
+        ],
+        "internal_links_http_200": 4,
+        "pdf_attachment": 39936,
+        "pdf_preview_markup": true
       },
       "limitations": [
-        "Original featured cover and approved watermark missing.",
-        "Alternative chart renderer; chart pixels, video playback, comprehensive social discovery and independent desktop/mobile visual inspection unverified.",
-        "Screenshot service reports public site and ready captures; independent signed-out article retrieval not established."
+        "Final cover watermark pixel inspection and cover style rotation unverified.",
+        "Chart uses alternative renderer; actual chart pixels and published desktop/mobile display unverified.",
+        "PDF preview markup verified but actual browser display unverified; social post linked but not verified as functional embed; complete platform discovery incomplete."
+      ],
+      "qa_corrections": [
+        {
+          "date": "2026-12-02",
+          "archive_commit": "5b9eeadce9c1343d6f9b12afa4008d43e61b08ce",
+          "signed_out_http": 200,
+          "canonical_match": true,
+          "internal_links_http_200": 4,
+          "old_featured_media": 0,
+          "new_featured_media": 39940,
+          "cover_dimensions": [
+            1200,
+            630
+          ],
+          "original_cover_source_attachment": 39939,
+          "approved_watermark_compositor_input": 34354,
+          "cover_original_pixels_inspected": true,
+          "composited_cover_pixels_inspected": false,
+          "chart_attachment": 39895,
+          "chart_values_source_verified": true,
+          "chart_pixels_inspected": false,
+          "removed_unverified_video": "4i0W9qAf8K8",
+          "primary_report_pdf_attachment": 39936,
+          "pdf_preview_markup": true,
+          "pdf_browser_render_unverified": true,
+          "original_social_link": "https://x.com/allen_ai/status/2127798089943556132",
+          "social_embed_unverified": true,
+          "limitations": [
+            "Final cover watermark pixel inspection and cover style rotation unverified.",
+            "Chart uses alternative renderer; actual chart pixels and published desktop/mobile display unverified.",
+            "PDF preview markup verified but actual browser display unverified; social post linked but not verified as functional embed; complete platform discovery incomplete."
+          ]
+        }
       ]
     }
   ],
