@@ -1,0 +1,7 @@
+# Publication QA — reverse primary #19 Apple & Mobile Technology
+
+WordPress #40016 published 2026-12-02 22:34:26 site time, https://bitcoinversus.tech/2026/12/02/android-december-drop-tap-to-share-asl-transcription-december-2026/ . Explicit editor exception authorized publication and reverse advancement. Independent WordPress edit/view readbacks confirm publish, no password, cover 40014 (1200×630 metadata), body image references 40012/40013, four internal links, corrected Pixel 11 rollout history, attribution, footer 33935 and rendered QR. Four internal destinations were publicly opened during preceding QA retest. Exact published Gutenberg archive archive/2026/12/40016-android-december-drop-tap-to-share-asl-transcription-december-2026.gutenberg.html commit 21da77bb604565d26bb8a7294b7af33f89400d18 verified byte-for-byte. Initial archive write returned 409 conflict; retried successfully after checking path.
+
+Remaining limitations: original watermark not applied, hosted cover/body image pixels and desktop/mobile browser layout unverified, comprehensive social discovery incomplete, canonical v13.0 file unavailable; signed-out live page accessibility not independently established. No video playback claim; two still image media elements. Classification PUBLISHED WITH OPEN DEFECTS.
+
+Canonical reverse cursor advanced from #19 to #18 Consumer Technology, commit c74aed1b78be92951ecce22616ac7df963685d23, exact ledger readback verified. Other rotation cursors unchanged.
