@@ -1,0 +1,41 @@
+<!-- wp:paragraph -->
+<p>Sure is upgrading the fixed connections that carry traffic from mobile sites in Guernsey, Jersey and the Isle of Man: Adtran says the phased rollout includes more than 170 FSP 150 devices and supports both 1 and 10 Gb/s Ethernet services. It is a backhaul upgrade, not an announcement that 170 new towers are active or that phone users will see 10 Gb/s.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Backhaul is the link between the mobile site and the operator’s wider fixed network. The radio handles the wireless connection to a phone. The transport equipment takes the resulting traffic onward to the rest of the network. According to <a href="https://www.adtran.com/en/newsroom/press-releases/20261201-sure-advances-5g-expansion-across-guernsey-jersey-and-the-isle-of-man-with-adtran">Adtran’s December 1 announcement</a>, Sure is using the same equipment family to terminate Ethernet services at sites with different needs, rather than installing a full router at every location. Fibre Technologies Limited is helping deliver the project.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">A consistent handoff across different sites</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>This equipment marks where the mobile site hands traffic to the fixed network. A common handoff can make it easier to compare faults across sites: a technician can separate a failing optical interface from a wider transport problem before investigating the radio. The announcement cites remote management, resilient power options and Adtran transceivers under the same support arrangement. It does not say which sites use which rate, how many devices are active, or whether routes are physically separate. Hardware redundancy alone does not imply <a href="https://bitcoinversus.tech/2026/12/03/cc-communications-ribbon-nevada-data-center-interconnect-wave-dark-fiber/">route diversity</a>.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>A practical example: if the traffic leaving a site peaks below 1 Gb/s and the radio is already the limiting link, a 10 Gb/s handoff does not make the handset faster. At a busier site where traffic regularly queues at the handoff, additional backhaul capacity can reduce that particular bottleneck.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:video {"id":40124} -->
+<figure class="wp-block-video"><video controls playsinline preload="metadata" src="https://bitcoinversus.wordpress.com/wp-content/uploads/2026/12/sure-backhaul-vs-mobile-speed-explainer.mp4"></video><figcaption class="wp-element-caption">A captioned explanation of the difference between backhaul capacity, the radio link and the speed measured on a phone.</figcaption></figure>
+<!-- /wp:video -->
+
+<!-- wp:paragraph -->
+<p>A 10 Gb/s link offers ten times the nominal line rate of a 1 Gb/s link. As an ideal comparison, one decimal gigabyte contains eight gigabits. At those rates, sending that amount over an otherwise idle link takes 0.8 or 8 seconds, before headers, contention and other delays. The math compares one link at a time. It cannot be used to compute total capacity across the islands without knowing how the circuits are assigned and <a href="https://bitcoinversus.tech/2026/12/02/ethernet-link-aggregation-hash-collisions-four-100g-links/">how traffic is distributed</a>.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":40125,"sizeSlug":"full","linkDestination":"none"} -->
+<figure class="wp-block-image size-full"><img src="https://bitcoinversus.wordpress.com/wp-content/uploads/2026/12/sure-backhaul-transfer-time-smartchart.png" alt="A 1-gigabyte ideal transfer takes 0.8 seconds over 10 Gb/s or eight seconds over 1 Gb/s." class="wp-image-40125" /><figcaption class="wp-element-caption">Ideal times for the same transfer at the two announced link rates, not a measured mobile download.</figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">What to watch after the equipment goes in</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Sure’s <a href="https://www.sure.com/guernsey/5g/">Guernsey upgrade page</a> describes work progressing site by site. For customers, the useful evidence is where service has cut over and how it performs at busy times. For network teams, two useful checks are whether a newly connected site has clean <a href="https://bitcoinversus.tech/2026/11/19/osntc-044-800g-optical-dom-rx-power-fec-troubleshooting/">optical and error readings</a> and what service stays available during a fault. The <a href="https://bitcoinversus.tech/2026/10/12/osfoec-009-optical-network-protection-restoration/">difference between protection and restoration</a> matters here: a spare path helps only if the network can switch traffic to it and the path itself survives.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:block {"ref":33935} /-->
