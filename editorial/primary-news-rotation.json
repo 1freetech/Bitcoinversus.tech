@@ -2169,9 +2169,9 @@
       "published_site_time": "2026-12-02T21:11:44",
       "published_at_utc": "2026-12-03T02:11:44Z",
       "archive": "archive/2026/12/39902-ai2-dr-tulu-2-4b-simulated-search-training-benchmarks-december-2026.gutenberg.html",
-      "archive_commit": "5b9eeadce9c1343d6f9b12afa4008d43e61b08ce",
+      "archive_commit": "d2cc99f0a74e6d07629892c2e7fec9b9e12c87b8",
       "archive_exact_readback": true,
-      "status": "published with remaining QA limitations after partial correction",
+      "status": "published with remaining visual QA limitations after native social embed and accessibility correction",
       "editor_authorization": "Publish WordPress draft #39902 now with the explicitly disclosed outstanding QA limitations. Verify publication, archive and advance to #7 — AI Hardware & GPUs.",
       "verification": {
         "wordpress_view": "publish",
@@ -2201,12 +2201,16 @@
         ],
         "internal_links_http_200": 4,
         "pdf_attachment": 39936,
-        "pdf_preview_markup": true
+        "pdf_preview_markup": true,
+        "chart_alt_exact_values_verified": true,
+        "social_native_embed_rendered": true
       },
       "limitations": [
-        "Final cover watermark pixel inspection and cover style rotation unverified.",
-        "Chart uses alternative renderer; actual chart pixels and published desktop/mobile display unverified.",
-        "PDF preview markup verified but actual browser display unverified; social post linked but not verified as functional embed; complete platform discovery incomplete."
+        "Final composited cover pixels, watermark placement and cover style rotation remain unverified.",
+        "Chart uses alternative renderer; actual chart pixels remain inaccessible.",
+        "PDF viewer object and download links verified in markup; actual browser display unverified.",
+        "Native X post content and widget script confirmed in rendered HTML; browser hydration unverified; complete social platform discovery incomplete.",
+        "Fresh desktop and mobile screenshot URLs returned ready; screenshot and media retrieval blocked by web internal errors and container DNS failure."
       ],
       "qa_corrections": [
         {
@@ -2238,6 +2242,35 @@
             "Final cover watermark pixel inspection and cover style rotation unverified.",
             "Chart uses alternative renderer; actual chart pixels and published desktop/mobile display unverified.",
             "PDF preview markup verified but actual browser display unverified; social post linked but not verified as functional embed; complete platform discovery incomplete."
+          ]
+        },
+        {
+          "date": "2026-12-02",
+          "archive_commit": "d2cc99f0a74e6d07629892c2e7fec9b9e12c87b8",
+          "signed_out_http": 200,
+          "canonical_match": true,
+          "featured_media": 39940,
+          "cover_dimensions": [
+            1200,
+            630
+          ],
+          "chart_attachment": 39895,
+          "chart_values_source_verified": true,
+          "chart_alt_exact_values_verified": true,
+          "native_social_embed": "https://twitter.com/allen_ai/status/2127798089943556132",
+          "social_rendered_blockquote_verified": true,
+          "social_widget_script_present": true,
+          "social_browser_hydration_unverified": true,
+          "pdf_attachment": 39936,
+          "pdf_mime_verified": true,
+          "pdf_preview_markup": true,
+          "desktop_mobile_screenshot_status": "ready; pixel retrieval failed",
+          "limitations": [
+            "Final composited cover pixels, watermark placement and cover style rotation remain unverified.",
+            "Chart uses alternative renderer; actual chart pixels remain inaccessible.",
+            "PDF viewer object and download links verified in markup; actual browser display unverified.",
+            "Native X post content and widget script confirmed in rendered HTML; browser hydration unverified; complete social platform discovery incomplete.",
+            "Fresh desktop and mobile screenshot URLs returned ready; screenshot and media retrieval blocked by web internal errors and container DNS failure."
           ]
         }
       ]
