@@ -1,0 +1,55 @@
+<!-- wp:paragraph -->
+<p>Three mining pool labels accounted for nearly two-thirds of Bitcoin's November block production, according to the <a href="https://www.simplemining.io/insights/post/bitcoin-market-report-november-2026">monthly market report published by Simple Mining on December 1, 2026</a>. Foundry USA, AntPool and F2Pool collectively produced 2,631 of the 4,213 blocks identified in the report, equivalent to 62.45%. The figures quantify observed block attribution rather than ownership of the physical machines supplying computational work. Earlier reporting on <a href="https://bitcoinversus.tech/2026/12/01/2miners-first-bitcoin-solo-block-978078-75-ths-december-2026/">a solo block discovered by a 75 TH/s miner</a> illustrates why block discovery is probabilistic, even when mining power differs considerably between participants.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Measuring concentration across a month</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Foundry USA accounted for 1,043 blocks, AntPool for 867 and F2Pool for 721. Together they produced 2,631 blocks; the remaining labels accounted for 1,582. Dividing the combined count by the monthly total gives 62.45% after rounding. Pool labels are derived from block attribution and are not necessarily a complete map of the organizations coordinating templates or owning equipment.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":40022,"sizeSlug":"full","linkDestination":"none"} -->
+<figure class="wp-block-image size-full"><img src="https://bitcoinversus.wordpress.com/wp-content/uploads/2026/12/november-2026-mining-pool-block-share-smartchart.png" alt="Foundry USA 24.76%; AntPool 20.58%; F2Pool 17.11%; all other pools 37.55%." class="wp-image-40022" /><figcaption class="wp-element-caption">SmartChart #9 — observed November block shares. Data: Simple Mining, December 1, 2026. Other pools are grouped, not one operator.</figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>A pool typically distributes work to ASIC miners and accounts for submitted shares, allowing miners to receive more regular payments than they would expect from independent solo operation. Pool operators may coordinate machines belonging to many independent customers. A large pool share therefore does not demonstrate common ownership of the associated ASIC fleet. Conversely, a smaller pool label does not necessarily guarantee independent template construction.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Network conditions and operational resilience</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>The month contained 4,213 blocks, or about 140.4 per day, against a nominal ten-minute target of 144 per day. Difficulty changed twice. The <a href="https://www.mempool.space/mining">mempool.space mining dashboard</a> records the November 27 adjustment to approximately 145.09 trillion, consistent with <a href="https://bitcoinversus.tech/2026/11/28/bitcoin-mining-difficulty-145-09-trillion-7-61-percent-november-27-2026/">earlier coverage of the 7.61% increase</a>. Difficulty responds to earlier block production, not instantaneously to changes in connected mining power.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Operators also face operational dependencies beyond pool share. Network interruptions, service availability and authentication failures can affect the amount of useful work delivered. <a href="https://bitcoinversus.tech/2026/12/01/2miners-rcp-replicated-database-mining-pool-failover-december-2026/">Recent improvements to replicated mining pool infrastructure</a> demonstrate the relevance of redundant back-end services, although redundancy alone does not resolve concentration of transaction selection.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Separating payment coordination from block construction</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>The <a href="https://stratumprotocol.org/specification/06-job-declaration-protocol/">Stratum V2 Job Declaration specification</a> describes a mechanism through which miners can propose their own block templates to compatible pools. Such architecture can distribute transaction-selection authority while retaining pooled reward accounting. The following historical interview explores the practical role of Stratum V2 in Bitcoin mining:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:embed {"url":"https://www.youtube.com/watch?v=_IO247R8BSU","type":"video","providerNameSlug":"youtube","responsive":true,"className":"wp-embed-aspect-16-9 wp-has-aspect-ratio"} -->
+<figure class="wp-block-embed is-type-video is-provider-youtube wp-block-embed-youtube wp-embed-aspect-16-9 wp-has-aspect-ratio"><div class="wp-block-embed__wrapper">
+https://www.youtube.com/watch?v=_IO247R8BSU
+</div></figure>
+<!-- /wp:embed -->
+
+<!-- wp:paragraph -->
+<p>Protocol adoption and actual operating configurations determine whether miners exercise that capability. Support for a newer transport protocol alone does not prove independent template selection. Another proposed approach, <a href="https://bitcoinversus.tech/2026/12/01/stratum-local-binary-mining-protocol-bitcoin-core-bitaxe-december-2026/">Stratum Local</a>, explores direct mining jobs from personal Bitcoin Core nodes. Both developments highlight the distinction between producing hashes, choosing transactions and distributing mining rewards.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>November's concentration figure provides a useful baseline, but does not establish coordinated control or a demonstrated attack. The strongest analysis combines observed pool shares with independent evidence about template construction, physical ownership, failover arrangements and miners' ability to redirect their machines. Monthly statistics are one measurement of mining infrastructure, not a complete decentralization audit.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:block {"ref":33935} /-->
