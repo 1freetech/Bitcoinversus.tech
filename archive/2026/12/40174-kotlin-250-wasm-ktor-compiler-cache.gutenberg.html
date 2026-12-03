@@ -1,0 +1,53 @@
+<!-- wp:paragraph -->
+<p>JetBrains released Kotlin 2.5.0 on December 2, 2026, marking the Kotlin/Wasm target as stable. The <a href="https://kotlinlang.org/docs/whatsnew25.html">official release documentation</a> describes the milestone alongside language, tooling and compiler changes. Earlier <a href="https://bitcoinversus.tech/2026/11/26/kotlin-2-5-rc2-unused-return-value-checker-firefox-android-2026/">coverage of the release candidate</a> examined the unused return value checker; the final release establishes a separate production milestone for Kotlin/Wasm.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">What WebAssembly stabilization means</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>WebAssembly is a portable binary instruction format executed by compatible runtimes. Kotlin's Wasm compiler translates source programs into modules that can execute in supported browsers or other WebAssembly environments. Unlike a requirement to rewrite every component in JavaScript, the approach can allow developers to reuse Kotlin application logic across targets.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>JetBrains now applies its compatibility rules to stable Kotlin/Wasm APIs. However, JavaScript interoperability, WebAssembly Component Model support and the WasmImport and WasmExport annotations remain outside the stabilization guarantee. Production readiness therefore applies to a defined component rather than every possible integration. Compiler architecture matters across languages, as illustrated by our <a href="https://bitcoinversus.tech/2026/12/01/roc-010-first-numbered-release-zig-compiler-rewrite-november-2026/">report on Roc's compiler rewrite</a>.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:video {"id":40226} -->
+<figure class="wp-block-video"><video controls playsinline preload="metadata" src="https://bitcoinversus.wordpress.com/wp-content/uploads/2026/12/kotlin-250-wasm-explainer.mp4"></video><figcaption class="wp-element-caption">BitcoinVersus walkthrough: what became stable, how JetBrains measured compilation, and what to check in a different project.</figcaption></figure>
+<!-- /wp:video -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Compiler caches and build latency</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>The Kotlin Gradle plugin now keeps compiler caches for an entire build session, rather than clearing them after each build operation. The build tools API is now enabled by default for Kotlin/JS, Kotlin/Wasm, and Kotlin metadata targets. JetBrains reports that compilation tasks in its Ktor project benchmark averaged 20 seconds instead of 22, excluding Kotlin/Native compilation tasks. The measured reduction in elapsed time is approximately 9.1%. The underlying engineering trade-off is that retaining cached information can increase memory consumption while avoiding repeated work.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":40224,"sizeSlug":"full","linkDestination":"none"} -->
+<figure class="wp-block-image size-full"><img src="https://bitcoinversus.wordpress.com/wp-content/uploads/2026/12/kotlin-250-ktor-smartchart.png" alt="JetBrains Ktor compilation benchmark: 22 seconds before and 20 seconds with persistent compiler caches" class="wp-image-40224" /><figcaption class="wp-element-caption">Source: JetBrains’ Kotlin 2.5.0 release documentation. Ktor compilation tasks, excluding Kotlin/Native. Vendor benchmark, not independently reproduced.</figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>A compiler cache stores intermediate information that may remain valid during subsequent operations. Its usefulness depends on correctly determining when a source change invalidates earlier results. Developers should measure both clean builds and incremental builds alongside memory usage rather than extrapolating a single benchmark to every repository. Our <a href="https://bitcoinversus.tech/2026/12/01/odin-dev-2026-12-compiler-escape-analysis-check-time-29-4-2-seconds/">Odin compiler performance coverage</a> provides another example of how workload-specific measurements characterize compiler improvements.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Binary size and compatibility</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Kotlin 2.5.0 also extends class sharing to suspend lambdas, allowing the compiler to reuse generated classes for functions with matching shapes. JetBrains reports average deployed Wasm binary reductions of three to four percent. Additional dynamic calls may affect runtime performance, so smaller binaries should not be interpreted automatically as faster application execution.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Before adoption, teams should test browser compatibility, JavaScript boundaries, dependency resolution, application correctness and memory consumption under representative workloads. The experimental browser testing configuration now supports Chromium, Firefox and WebKit through Playwright. Testing across engines is especially relevant where programs rely on platform-specific behavior. Our <a href="https://bitcoinversus.tech/2026/11/30/rust-glancer-050-persistent-analysis-idle-memory-rust-language-server-november-2026/">Rust tooling report</a> examines a related balance between persistent analysis and resource consumption.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>The <a href="https://blog.jetbrains.com/kotlin/2026/12/kotlin-2-5-0-released/">release announcement</a> establishes a milestone in Kotlin's multiplatform development. Its practical value will depend on application requirements and measurements from real deployments, not merely the stable label.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:block {"ref":33935} /-->
