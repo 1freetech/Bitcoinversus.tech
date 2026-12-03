@@ -1,0 +1,49 @@
+<!-- wp:paragraph -->
+<p>A link aggregation group (LAG) with four 100 Gb/s members has 400 Gb/s of nominal capacity in each direction when all four members are available. Yet one member can fill while another sits idle. On a conventional per-flow implementation, the switch assigns each flow to a member using a hash of selected packet fields. The number of physical ports sets the ceiling; the diversity and size of the flows determine how much of that ceiling the workload can use.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>A simple three-member example shows how physical connections form one logical link:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":39716,"sizeSlug":"full","linkDestination":"none"} -->
+<figure class="wp-block-image size-full"><img src="https://bitcoinversus.wordpress.com/wp-content/uploads/2026/12/lacp-three-member-topology-jamj2000.jpg" alt="Two switches joined by three parallel Ethernet member links in one EtherChannel bundle" class="wp-image-39716" /><figcaption class="wp-element-caption">Three physical links connect two switches in one logical bundle. Diagram: <a href="https://commons.wikimedia.org/wiki/File:Etherchannel_-_LACP.jpg">Jamj2000 via Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, unmodified.</figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Four flows do not guarantee four working paths</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>As <a href="https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/lan-wan/lan-wan/m_lnsw-flow-portchannel-load.html">Cisco’s forwarding documentation</a> explains, a switch can identify flows from header fields and map them to member links. A hash collision here means two flows pick the same output member, not that Ethernet frames collide on the wire. Keeping frames from one conversation on a member helps preserve order. The <a href="https://bitcoinversus.tech/2026/10/08/osntc-020-link-aggregation-lacp-etherchannel-port-channels-member-links-load-balancing-failure-recovery/">LACP lesson</a> explains how the ports form a bundle. Formation and traffic distribution are separate questions.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Suppose each of four distinct flows independently lands on one of four members with equal probability. There are 4<sup>4</sup>, or 256, equally likely assignments. Only 4 × 3 × 2 × 1 = 24 assignments put one flow on every member. The probability of all four members receiving a flow is 24/256, or 9.375%. At least one collision occurs in the other 90.625% of assignments. These probabilities describe a simplified hash model, not a switch benchmark or failure rate.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":39698,"sizeSlug":"full","linkDestination":"none"} -->
+<figure class="wp-block-image size-full"><img src="https://bitcoinversus.wordpress.com/wp-content/uploads/2026/12/lag-four-flow-occupancy-distribution.png" alt="Modeled probabilities by occupied member links: one, 1.56%; two, 32.81%; three, 56.25%; four, 9.38%." class="wp-image-39698" /><figcaption class="wp-element-caption">In 24 of the 256 equally likely four-flow assignments, every member receives one flow.</figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>A particular member stays empty with probability (3/4)<sup>n</sup> after <em>n</em> independent assignments. Multiplying the chance that one member is occupied by four gives the expected number of occupied members: 4 × [1 − (3/4)<sup>n</sup>]. With four flows the expectation is about 2.73 members; with eight flows it is about 3.60. More members carrying traffic does not mean equal byte rates. One large transfer can still dominate a link while several smaller flows share another.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Measure each member before tuning the network</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Start by comparing egress octet and discard counters per member over the same interval, then verify that each expected member actually forwards. A full member beside an underused member points to a different problem than a bundle missing a port. The <a href="https://bitcoinversus.tech/2026/10/09/osntc-021-troubleshooting-switch-ports-link-status-errors-vlans/">switch-port troubleshooting guide</a> covers physical state and errors. Check the hash inputs on both endpoints; the receiving device’s outbound policy does not control the sender’s choice.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Where authorized, compare one test stream with several streams that differ in fields the device actually hashes. The <a href="https://docs.kernel.org/networking/bonding.html">Linux bonding documentation</a> describes how Layer 2 and Layer 3+4 policies can select different members for traffic to the same peer. Check <a href="https://bitcoinversus.tech/2026/11/29/bandwidth-delay-product-tcp-window-100gbps-rtt-network-throughput-explained/">TCP window and round-trip time</a> before attributing every throughput limit to a bundle. Routed <a href="https://bitcoinversus.tech/2026/10/06/ecmp-in-networking/">equal-cost multipath</a> can pose a similar distribution problem at a different layer. Treat the aggregate port rate as a budget shared by flows, not a speed promised to each transfer.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>The <a href="https://1.ieee802.org/tsn/802-1ax-rev/">IEEE 802.1AX project page</a> provides the standards context. For the reasoning behind frame distribution and ordering, see Clause 6 of the <a href="https://1.ieee802.org/wp-content/uploads/2019/03/802-1AX-Rev-d1-0.pdf">IEEE working-group draft (PDF)</a>. The draft is not the published standard.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:block {"ref":33935} /-->
