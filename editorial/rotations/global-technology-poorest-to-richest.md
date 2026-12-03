@@ -49,8 +49,9 @@ Updated 2026-12-02. Ranking: IMF October 2026 WEO nominal GDP per capita, common
 | 043 | Palestine (West Bank and Gaza) | 39892 | 39890 | Published with open defects |
 | 044 | Cambodia | 40049 | 40053 | Published; static media verified, device QA open |
 | 045 | Mauritania | 40096 | 40094 | Published; signed-out desktop/mobile and playback verified |
+| 046 | Kiribati | 40178 | 40177 | Published and verified |
 
-Next: #046 Kiribati (IMF October 2026 WEO nominal GDP per capita; current Data Mapper result KIR $3,057.611, MRT $3,014.577). This economic cursor is independent of the area and reverse-alphabetical Kiribati slots.
+Next: #047 Haiti (IMF October 2026 WEO nominal GDP per capita, Haiti $3,095.368 after Kiribati $3,057.611). Economic cursor only; independent area and alphabetical lanes unchanged.
 Ranking caveat: Senegal's $1,934 is a 2025 last-available IMF value in the October 2026 edition, not a confirmed 2026 projection (https://www.worldometers.info/gdp/gdp-per-capita/). Its #033 position is preserved as explicitly requested; historical entries not renumbered. Third-party StatisticsTimes GDP indicators table has an apparent Senegal row labeling inconsistency; verify subsequent sequence against IMF before each run.
 
 Forty-four published articles and sixty-eight current chart references recorded (superseded attachments retained in the media library). #034–035 publication status, four chart references, two 1200×630 cover metadata records, four internal links per article and synced footer references verified by WordPress readback. Exact source archives #034–035 committed and verified. All 100 SmartChart manifest entries and advanced input schemas reviewed before selection; individual example images not visually inspected. Four media placements checked in saved markup, with colon introductions, captions and intervening text. Primary Tajik National Bank and government statements retrieved, December 2 NAVO report corroborates pilot commencement; example payment allocation not observed transaction data. Cameroon ART consultation retrieved; no completed deployment implied. Public permalink fetches failed; live chart pixels, original watermark, desktop/mobile layout and event-specific social embeds remain unverified. Prior outstanding defects remain open; exact source archives #006–035 verified in respective runs; earlier archive completeness unverified.
@@ -138,3 +139,8 @@ Forty-four published articles and sixty-eight current chart references recorded 
 
 - WordPress #40096: https://bitcoinversus.tech/2026/12/03/mauritania-30000-rural-electricity-connections-afdb-solar-storage-december-2026/, published 2026-12-03T09:36:06Z. Signed-out preview verified at 390 and 1200 px. Cover #40095, SmartChart #40094, native video #40093.
 - Exact published Gutenberg archive: editorial/archives/global-technology-country/40096.html; commit 6fab52c6f76250bb147aa6264968ed4b329d3757; exact readback verified. qa/ledger/2026-12-03-40096-mauritania-rural-electrification.md documents the QA. Only the economic cursor advanced to #046 Kiribati; area and reverse-alphabetical cursors unchanged.
+
+## #046 Kiribati — December 3, 2026
+
+- WordPress #40178: https://bitcoinversus.tech/2026/12/03/kiribati-bonriki-solar-farm-rainwater-groundwater-study/, published 14:04:18 UTC. Verified 390 px and 1200 px signed-out layout and actual native video playback. Cover #40176, SmartChart #40177, video #40175.
+- Exact published Gutenberg archive: editorial/archives/global-technology-country/40178.html; commit 7d2f7f92e4f23df3b45b682fafe0ae6c927c5fa5; exact readback verified. qa/ledger/2026-12-03-40178-kiribati-bonriki-rainwater.md documents QA. Only this economic series advances to #047 Haiti.

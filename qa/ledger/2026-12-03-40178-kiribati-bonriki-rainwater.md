@@ -1,0 +1,8 @@
+# #40178 Bonriki water assessment (economic rotation only)
+
+Published December 3, 2026 at 14:04:18 UTC: https://bitcoinversus.tech/2026/12/03/kiribati-bonriki-solar-farm-rainwater-groundwater-study/
+
+- Primary World Bank OP00483558 and supporting South Tarawa project documentation. Official opening date November 24, still-open expressions-of-interest deadline December 18. Used the pending consultation as the angle after searching for more recent qualifying primary news; no claim that later secondary reposts were a fresh opening. No consultancy award, measured yield, recharge approval or construction claim. Distinct water-system topic from the separate area causeway award and alphabetical fiber project.
+- 434 prose words; four relevant signed-out HTTP 200 internal links. Catalog of all 100 checked, single SmartChart Bar #009; 1000 m² × 0.010 m = 10 m³, 80% = 8 m³, explicitly hypothetical, not a groundwater recharge estimate.
+- Unique modern colored-pencil concept cover #40176 with approved original watermark once; chart #40177 and English captioned explainer #40175 were exact hosted pixels or bytes as applicable. Full native video decode and 34 actual frames beyond two seconds on each public layout. Signed-out public 200 and canonical; SEO, visuals, footer and QR validated at 390 and 1200 px, no horizontal overflow. QR not scanned. Searched for an exact originating social item; none found, not embedded. Project document linked, not rehosted.
+- Archive exact readback at editorial/archives/global-technology-country/40178.html, 7d2f7f92e4f23df3b45b682fafe0ae6c927c5fa5. IMF October 2026 WEO cached official Data Mapper response shows KIR 3057.611 and HTI next at 3095.368. No unrelated cursor writes.
