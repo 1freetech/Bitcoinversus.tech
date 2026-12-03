@@ -1,0 +1,61 @@
+<!-- wp:paragraph -->
+<p>Foundation Devices published <a href="https://github.com/Foundation-Devices/passport2/releases/tag/v2.4.0">Passport Core firmware v2.4.0</a> on December 1, 2026. The Bitcoin hardware signing device can now register Native SegWit Miniscript policies and sign messages associated with Taproot addresses using BIP-322. The stable release also revises transaction review, backup validation and firmware installation checks. Together, the changes expand the range of wallet policies supported by a dedicated signer while strengthening checks on information received from companion applications.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Spending policies beyond a single key</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p><a href="https://github.com/bitcoin/bips/blob/master/bip-0379.md">BIP-379</a> describes Miniscript, a structured representation of a subset of Bitcoin Script. A wallet can express alternative spending conditions, such as a primary signing key or a recovery key subject to a timelock. Bitcoin consensus rules enforce the resulting script; the hardware signer helps its operator interpret and authorize a proposed transaction. A timelock does not transfer funds automatically. It determines when a particular spending condition may become satisfiable.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Passport Core can register policies used by Liana wallets, including inheritance and multisignature arrangements. The signer displays spending paths in readable language and retains policy information in encrypted backups. Our <a href="https://bitcoinversus.tech/2026/11/22/liana-16-taproot-bip138-bitcoin-wallet-security-electrum-2026/">Liana 16 coverage</a> examines a related wallet implementation, while <a href="https://bitcoinversus.tech/2026/12/01/taprim-taproot-bitcoin-wallet-spending-policy-miniscript-november-2026/">Taprim</a> illustrates how developers can analyze spending conditions. Native SegWit policy registration should not be confused with support for arbitrary Taproot script policies.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Foundation previously demonstrated how the Passport signer communicates with Sparrow Wallet:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:embed {"url":"https://www.youtube.com/watch?v=tbT6tlr0uyk","type":"video","providerNameSlug":"youtube","responsive":true,"className":"wp-embed-aspect-16-9 wp-has-aspect-ratio"} -->
+<figure class="wp-block-embed is-type-video is-provider-youtube wp-block-embed-youtube wp-embed-aspect-16-9 wp-has-aspect-ratio"><div class="wp-block-embed__wrapper">
+https://www.youtube.com/watch?v=tbT6tlr0uyk
+</div><figcaption class="wp-element-caption">Foundation: historical Passport and Sparrow integration tutorial; not a demonstration of firmware 2.4.0.</figcaption></figure>
+<!-- /wp:embed -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Taproot signatures without a payment</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p><a href="https://github.com/bitcoin/bips/blob/master/bip-0322.mediawiki">BIP-322</a> specifies generic Bitcoin message signing based on script satisfaction. A compatible verifier can assess a proof associated with an address and message. Signing a message differs from broadcasting a payment transaction; it does not prove the signer's legal identity, ownership of every wallet balance or exclusive access to the relevant keys. Passport Core now supports Taproot message signing with compatible versions of Sparrow and Envoy. It can also receive longer messages through microSD rather than relying exclusively on optical transfer.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Transaction review and firmware integrity</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>A partially signed Bitcoin transaction (PSBT) conveys transaction information between wallet software and signing devices. The update strengthens checks that outputs labeled as change actually belong to the wallet. It also addresses decoding failures involving mixed address types and improves presentation of timelocks and amounts associated with OP_RETURN outputs. As our <a href="https://bitcoinversus.tech/2026/12/02/ethernet-crc-vs-cryptographic-authentication-fcs-explained/">authentication explainer</a> emphasizes, receiving well-formed data is distinct from establishing its authenticity.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Foundation reports stronger checks during firmware staging, stricter validation of imported multisignature configurations and additional safeguards around seed creation and sensitive memory. The <a href="https://bitcoinversus.tech/2026/10/27/osftc-013-firmware-image-integrity-hash-signature-verification/">firmware integrity lesson</a> explains why a digest comparison and trusted signature verification serve different purposes. Users should consult the vendor's installation instructions and confirm the correct device variant before updating.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>The vendor's earlier manual setup tutorial illustrates the device's general operating workflow:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:embed {"url":"https://www.youtube.com/watch?v=UKzMHsjJFYU","type":"video","providerNameSlug":"youtube","responsive":true,"className":"wp-embed-aspect-16-9 wp-has-aspect-ratio"} -->
+<figure class="wp-block-embed is-type-video is-provider-youtube wp-block-embed-youtube wp-embed-aspect-16-9 wp-has-aspect-ratio"><div class="wp-block-embed__wrapper">
+https://www.youtube.com/watch?v=UKzMHsjJFYU
+</div><figcaption class="wp-element-caption">Foundation: earlier manual Passport setup tutorial; some setup screens differ in the new firmware.</figcaption></figure>
+<!-- /wp:embed -->
+
+<!-- wp:paragraph -->
+<p>The December release establishes a documented feature and security milestone, not an independent guarantee against compromise. Wallet policy verification, trustworthy backups and careful review of every signing request remain essential.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:block {"ref":33935} /-->
