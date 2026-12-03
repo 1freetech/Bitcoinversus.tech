@@ -1,4 +1,4 @@
-# Freeport flare-gas recovery — 100-format SmartChart compatibility audit
+# Freeport flare-gas recovery — 100-format SmartChart compatibility audit (rejected duplicate candidate)
 
 Manifest dd4c93701870b98b8cc0ff1008747a15382d178a; 100 formats individually screened; advanced data contracts retrieved. Not a new full-resolution visual inspection of every chart. Primary source: https://www.federalregister.gov/d/2026-23609 (notice November 19, filing October 30, intervention deadline December 7, 2026 at 5 p.m. ET, docket CP27-12-000). Recovery for reprocessing, not mining. No measured gas flow or electricity allocation reported in notice. Separate hypothetical model: 0.25, 0.5, 1 MMscf/day; assumed HHV 1,000 Btu/scf; assumed net electrical efficiency 35% on HHV basis; 3,412 Btu/kWh. Net MW = flow scf/day × 1000 × 0.35 / (3412 × 24 × 1000). Results 1.069, 2.137, 4.274 MW. Constant flow and no competing uses assumed, no measured or Freeport-specific result. #9 bar selected, #13 and #22 alternatives.
 
@@ -104,3 +104,5 @@ Manifest dd4c93701870b98b8cc0ff1008747a15382d178a; 100 formats individually scre
 | 98 | Lorenz curve | No order book or population distribution. |
 | 99 | Efficient frontier | No independent multivariate dataset, geometry, optimization or clusters. |
 | 100 | Dendrogram | No independent multivariate dataset, geometry, optimization or clusters. |
+
+**Disposition:** WordPress search for CP27-12-000 returned published post #38742. Candidate rejected; no new Freeport draft or rotation advancement. Retained as an audit of the rejected candidate only.
