@@ -1,0 +1,41 @@
+<!-- wp:paragraph -->
+<p>U.S. on-highway diesel fell to $5.474 per gallon in the November 30 survey, but cheaper fuel did not make diesel electricity cheap. At that retail benchmark, one manufacturer-rated generator works out to about 40.4 cents per kilowatt-hour in fuel alone at full continuous load. That figure answers a narrower question than profitability: what the fuel bill might look like before a Bitcoin mine pays for the generator, site or cooling.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>The <a href="https://www.eia.gov/dnav/pet/pet_pri_gnd_a_epd2d_pte_dpgal_w.htm">U.S. Energy Information Administration</a> released the survey on December 1. The national average was 22.1 cents per gallon below the previous week and 87.8 cents below October 26. It is a tax-inclusive road-fuel benchmark, not a delivered off-road price or a quote for any mine. Comparing it with <a href="https://bitcoinversus.tech/2026/12/01/axp-oilfield-petroleum-production-gas-to-power-bitcoin-mining-2026/">oilfield gas-to-power</a> also requires care. Burning purchased diesel is different from running on gas produced alongside crude oil.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">What the fuel curve does to each kilowatt-hour</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>The <a href="https://emc.cat.com/n/api/pubdirect?media_string_id=LEHE1209-#page=3">Caterpillar C32B specification</a> gives this configuration an 830 kW continuous electrical rating and lists 61.3 gallons per hour at full continuous load, with the fan. That is about 13.5 kWh per gallon at the generator. Multiply hourly fuel use by $5.474, then divide by 830 kW: the modeled fuel bill is about $336 per hour for 830 kWh of electrical output. Using the same machine and load at the October 26 retail benchmark gives 46.9 cents per kWh. The other load points tell a different story:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":40231,"sizeSlug":"full","linkDestination":"none"} -->
+<figure class="wp-block-image size-full"><img src="https://bitcoinversus.wordpress.com/wp-content/uploads/2026/12/diesel-mining-fuel-only-smartchart.png" alt="Bar chart: for one 830 kW continuous diesel generator, modeled fuel costs 40.4 cents per kWh at full load, 41.0 at 75%, 42.9 at half, and 51.2 at quarter load." class="wp-image-40231" /><figcaption class="wp-element-caption">The modeled cost per kilowatt-hour rises as this machine runs at lower loads. The calculations use the EIA’s November 30 retail diesel benchmark and Caterpillar’s continuous-duty fuel curve.</figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>Part load changes that calculation. At 50% of the continuous rating, the machine makes 415 kW and uses 32.5 gallons per hour, or about 42.9 cents per kWh at the same price. At 25%, it uses less fuel per hour but yields less electricity per gallon, pushing fuel cost to about 51.2 cents per kWh. This is one manufacturer's fuel curve, not a rule for all generators. A mine that can turn down individual units might respond differently from one that leaves a single large engine lightly loaded.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:video {"id":40230} -->
+<figure class="wp-block-video"><video controls playsinline preload="metadata" src="https://bitcoinversus.wordpress.com/wp-content/uploads/2026/12/diesel-mining-fuel-only-explainer.mp4"></video><figcaption class="wp-element-caption">This walkthrough shows how retail diesel prices and generator load affect the fuel cost per unit of electricity.</figcaption></figure>
+<!-- /wp:video -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">A mining load is not the same as a generator rating</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>The example uses rated electrical output at the generator boundary, not measured output at a mine. Transformers, ventilation, pumps and network equipment can leave less power for ASICs. Our <a href="https://bitcoinversus.tech/2026/12/02/gomining-caprock-17-mw-5500-s21-pro-power-budget-december-2026/">look at a 17 MW Texas mine</a> shows why separating whole-site megawatts from usable mining load matters. The fuel estimate also excludes maintenance, storage, labor and financing. A real project would need delivered quotes, an applicable generator duty rating and site-specific permitting before any comparison with a utility tariff.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>A short outage has a different decision rule from around-the-clock mining. Keeping critical controls online can have value even when burning diesel for every ASIC is hard to justify. On a <a href="https://bitcoinversus.tech/2026/12/02/dieppe-le-treport-500mw-offshore-wind-flexible-bitcoin-mining-december-2026/">variable-power site</a>, shutting down some machines is another option. And just as in our <a href="https://bitcoinversus.tech/2026/12/03/nigeria-enugu-660mw-coal-power-bitcoin-mining-electricity-december-2026/">coal power case study</a>, a modeled fuel number is not a measured site rate. The useful comparison is delivered fuel cost per usable kilowatt-hour at the load the mine actually expects to run.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:block {"ref":33935} /-->
