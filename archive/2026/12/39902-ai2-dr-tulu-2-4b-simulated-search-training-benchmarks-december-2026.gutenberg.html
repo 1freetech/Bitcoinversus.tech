@@ -1,0 +1,59 @@
+<!-- wp:paragraph -->
+<p>The Allen Institute for AI (Ai2) released DR Tulu 2 on December 1, 2026, alongside a framework for constructing local research environments. The <a href="https://allenai.org/blog/dr-tulu2">announcement</a> describes a four-billion-parameter agent trained to retrieve documents, investigate questions and synthesize evidence. Ai2’s evaluations place the model ahead of the other open deep-research agents tested on nine of ten benchmarks. The results suggest that research-specific training can improve the usefulness of relatively small models without increasing their parameter counts.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Training the search process rather than memorizing answers</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>A research agent must decide which queries to submit, which documents to examine and when enough evidence has been collected. Reinforcement learning rewards successful behavior across repeated attempts. Unlike a conventional question-answering system, the agent can interact with an information source before composing a response.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>DR-Anything constructs a searchable document collection from seed questions, supporting material and competing results. A local BM25 retriever ranks documents using term frequency and related statistics. Ai2 uses reinforcement learning directly on Qwen3.5-4B, rather than training the model to imitate responses from a larger teacher. Our <a href="https://bitcoinversus.tech/2026/11/30/anthropic-six-week-frontier-ai-pretraining-delay-security-january-2027/">frontier training coverage</a> examines a separate challenge: securing the systems used to train advanced models.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Benchmark improvement across three domains</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>The researchers report average scores of 30.8 for the starting model, 42.7 after general-web training, 44.3 after science training and 49.3 after finance training. The overall improvement is 18.5 points. The <a href="https://huggingface.co/allenai/DR-Tulu2-4B">released model card</a> identifies the baseline and comparison models, including Qwen3.5-397B at 50.2 and GPT-6.1 Sol at 67.9. The average combines different task metrics; it should not be interpreted as a universal probability of a correct answer.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":39895,"sizeSlug":"large","linkDestination":"none"} -->
+<figure class="wp-block-image size-large"><img src="https://bitcoinversus.wordpress.com/wp-content/uploads/2026/12/dr-tulu2-benchmark-training-stages-smartchart.png" alt="Four training stages with benchmark scores rising from 30.8 to 49.3" class="wp-image-39895" /><figcaption class="wp-element-caption">BitcoinVersus.Tech visualization of Ai2-reported stage averages across ten research benchmarks. See the <a href="https://bitcoinversus.tech/2026/11/29/smartchart-100-data-driven-charts-six-advanced-methods/">SmartChart catalog</a> for visualization methods. Results are not independently reproduced.</figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>Ai2’s earlier presentation explains the original DR Tulu project and provides context for the successor:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:embed {"url":"https://www.youtube.com/watch?v=4i0W9qAf8K8","type":"video","providerNameSlug":"youtube","responsive":true,"className":"wp-embed-aspect-16-9 wp-has-aspect-ratio"} -->
+<figure class="wp-block-embed is-type-video is-provider-youtube wp-block-embed-youtube wp-embed-aspect-16-9 wp-has-aspect-ratio"><div class="wp-block-embed__wrapper">
+https://www.youtube.com/watch?v=4i0W9qAf8K8
+</div><figcaption class="wp-element-caption">Ai2, November 18, 2025: original DR Tulu training recipe, not a demonstration of DR Tulu 2.</figcaption></figure>
+<!-- /wp:embed -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Search infrastructure changes the cost equation</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Ai2 reports search API expenses of $17.52 for the simulated experiment versus $4,548 for live-web training, a reduction of approximately 99.6%. These figures exclude other training expenses, such as accelerator time and storage. Local search can remove network rate limits from repeated training queries, but collecting documents and maintaining an index still requires resources. The growing demand for <a href="https://bitcoinversus.tech/2026/12/01/ddr5-gddr7-hbm3e-hbm4-hbm4e-ai-infrastructure-memory-bandwidth-2026/">AI memory bandwidth and capacity</a> remains relevant to the broader infrastructure cost.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Open weights do not establish independent reliability</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>The model card reports roughly 100,000 GPU hours of training and releases weights under Apache 2.0. Its safety evaluation was conducted without search tools and therefore does not establish the safety of an autonomous research agent interacting with external websites. Retrieved pages may contain inaccurate information or instructions that attempt to redirect agent behavior. Our <a href="https://bitcoinversus.tech/2026/12/01/cisa-agentic-ai-cyber-intrusions-defensive-engineering-segmentation-november-2026/">agentic AI security coverage</a> illustrates why tool permissions and containment matter.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>DR Tulu 2 provides a reproducible research direction, but its strongest claims require independent evaluation under comparable search budgets, scoring methods and model configurations. In practical research, a well-supported answer remains more important than the number of searches performed.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:block {"ref":33935} /-->
