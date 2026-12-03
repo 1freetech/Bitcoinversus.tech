@@ -75,8 +75,8 @@
     ]
   },
   "next_category": {
-    "number": 3,
-    "name": "Cryptocurrency"
+    "number": 5,
+    "name": "Semiconductors & Processors"
   },
   "history": [
     {
@@ -2957,6 +2957,24 @@
       "to_category": 11,
       "previous_confirmed_wordpress_id": 39104,
       "reason": "Explicit editor-directed restart at Programming; retain historical publications, category #0, existing exclusions and other independent rotations."
+    },
+    {
+      "date": "2026-12-02",
+      "from_category": 3,
+      "to_category": 5,
+      "skipped_categories": [
+        {
+          "number": 3,
+          "name": "Cryptocurrency"
+        },
+        {
+          "number": 4,
+          "name": "ASICs & Mining Hardware"
+        }
+      ],
+      "after_wordpress_id": 39832,
+      "authorization": "Start at number 5",
+      "status": "authorized skip; no publication claimed"
     }
   ],
   "editorial_exclusions": [],
