@@ -1,0 +1,57 @@
+<!-- wp:paragraph -->
+<p>A November 28 report in the <a href="https://github.com/bitaxeorg/ESP-Miner/issues/2138">ESP-Miner firmware issue tracker</a> questions the voltage-regulator compensation configuration used for the Bitaxe Gamma Hex 1300. The contributor reports regulator temperatures approximately 5–10°C higher than expected, along with current spikes and a need for higher ASIC core voltage to maintain an acceptable error rate. The report remains in the project backlog, without an associated fix or maintainer-confirmed diagnosis in the inspected record. Earlier coverage of the <a href="https://bitcoinversus.tech/2026/11/07/bitaxe-gamma-hex-1300-six-bm1370-liquid-cooling-10-5-ths-november-2026/">Gamma Hex 1300</a> introduced the six-chip home miner's liquid-cooled architecture.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Why regulator compensation matters</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>The <a href="https://github.com/bitaxeorg/BitaxeGammaHex">open hardware project</a> uses six BM1370 hashing ASICs. A voltage regulator converts the higher supply voltage into the much lower core voltage required by the chips. Texas Instruments describes the <a href="https://www.ti.com/product/TPS546D24A">TPS546D24A</a> as a 40 A synchronous buck converter with programmable internal compensation and the ability to operate in parallel with compatible converters. Its PMBus interface supports configuration and telemetry, including output current, voltage and die temperature.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Compensation shapes how the regulator responds to changes in load and voltage. A suitable control loop must balance speed against stability: an overly aggressive response can cause excessive ringing, whereas a sluggish response can allow voltage excursions when demand changes. The following Texas Instruments instructional video explains the general principle, rather than testing the Gamma Hex:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:embed {"url":"https://www.youtube.com/watch?v=533DjHzYmzw","type":"video","providerNameSlug":"youtube","responsive":true,"className":"wp-embed-aspect-16-9 wp-has-aspect-ratio"} -->
+<figure class="wp-block-embed is-type-video is-provider-youtube wp-block-embed-youtube wp-embed-aspect-16-9 wp-has-aspect-ratio"><div class="wp-block-embed__wrapper">
+https://www.youtube.com/watch?v=533DjHzYmzw
+</div></figure>
+<!-- /wp:embed -->
+
+<!-- wp:paragraph -->
+<p>The reported temperature difference cannot by itself establish the cause. Board layout, current sharing, heatsink contact, airflow, ambient temperature and sensor accuracy can all affect the measured result. Liquid cooling the hashing chips does not automatically ensure adequate airflow across the power circuitry.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Power efficiency and useful work</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>The issue also highlights why operators should distinguish a selected ASIC clock from useful hashing throughput. Invalid results consume energy but cannot contribute accepted mining shares. Additional voltage may improve operating margins in some circumstances, but it can also raise power consumption and thermal stress. A useful efficiency measurement divides electrical input in watts by sustained valid hashrate in TH/s to obtain J/TH. Earlier reporting on <a href="https://bitcoinversus.tech/2026/11/28/warpaxe-0150-bitcoin-miner-voltage-regulator-fan-protection-november-2026/">WarpAxe regulator cooling and fan protection</a> illustrates the importance of monitoring power components separately.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>A historical hardware review provides context for the six-chip design and its cooling system. Its results do not independently confirm the November firmware report:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:embed {"url":"https://www.youtube.com/watch?v=glg_hKnpkTE","type":"video","providerNameSlug":"youtube","responsive":true,"className":"wp-embed-aspect-16-9 wp-has-aspect-ratio"} -->
+<figure class="wp-block-embed is-type-video is-provider-youtube wp-block-embed-youtube wp-embed-aspect-16-9 wp-has-aspect-ratio"><div class="wp-block-embed__wrapper">
+https://www.youtube.com/watch?v=glg_hKnpkTE
+</div></figure>
+<!-- /wp:embed -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">What a validated correction would require</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>A controlled comparison would require identical board revisions, ambient conditions, cooling arrangements and mining workloads. Engineers would need to observe regulator temperature, output ripple, transient response, current sharing, wall power and accepted work across repeatable tests. The issue contains proposed configuration changes but no independently reproduced test dataset. A measured before-and-after efficiency chart would therefore be premature.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Owners should avoid changing regulator protection thresholds or undocumented register values based on a single issue report. Maintain manufacturer-supported settings, adequate cooling and appropriate power supplies; disconnect equipment safely if overheating or repeated electrical faults occur. Follow the upstream project for a reviewed firmware correction. As demonstrated by <a href="https://bitcoinversus.tech/2026/12/02/warpaxe-0151-0152-mining-pool-authentication-fallback-boot-crash-december-2026/">recent mining firmware reliability work</a> and <a href="https://bitcoinversus.tech/2026/11/29/nerdqaxe-113-rc1-bitcoin-mining-dual-fan-ethernet-november-2026/">NerdQAxe fan telemetry improvements</a>, identifying an issue is only the beginning of establishing reliable operation. A confirmed repair requires evidence, not merely a proposed configuration.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:block {"ref":33935} /-->
