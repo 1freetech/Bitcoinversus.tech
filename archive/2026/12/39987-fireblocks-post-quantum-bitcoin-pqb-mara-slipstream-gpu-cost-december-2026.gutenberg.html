@@ -1,0 +1,69 @@
+<!-- wp:paragraph -->
+<p>Fireblocks released an experimental open-source Bitcoin transaction format on December 1 designed to protect individual outputs against future quantum attacks without changing Bitcoin's consensus rules. In its <a href="https://www.fireblocks.com/blog/post-quantum-bitcoin-pqb-launch">research announcement</a>, the digital asset security company estimated that preparing a spend costs about $3 in rented GPU computation, compared with $59 for an earlier construction developed by StarkWare. The estimate excludes miner fees and is not a retail transaction price. The work adds a new approach to the ongoing discussion surrounding <a href="https://bitcoinversus.tech/2026/11/22/btq-28nm-qcim-chip-bitcoin-quantum-fork-external-audit-2026/">Bitcoin's proposed post-quantum upgrades</a>.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Measuring the engineering improvement</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>The reported reduction is approximately 94.9%, calculated as the difference between $59 and $3 divided by $59. The underlying locking script also shrinks from 9,923 bytes to 4,696 bytes, or roughly 52.7%. These measurements describe two different resources: off-chain computation and script storage. Neither establishes an equivalent reduction in total transaction fees, confirmation latency or electricity consumption.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":39981,"sizeSlug":"full","linkDestination":"none"} -->
+<figure class="wp-block-image size-full"><img src="https://bitcoinversus.wordpress.com/wp-content/uploads/2026/12/pqb-gpu-compute-cost-smartchart.png" alt="Estimated GPU computation cost: StarkWare QSB $59; Fireblocks PQB $3, excluding miner fees." class="wp-image-39981" /><figcaption class="wp-element-caption">SmartChart #9 — GPU computation cost per spend. Source: Fireblocks research announcement, December 1, 2026. Estimates exclude miner fees.</figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>The cost of preparing a transaction depends on GPU pricing, implementation efficiency and the amount of computation required. Storage overhead has a different economic effect because block space is scarce. At a given feerate, larger transaction weight generally results in a higher mining fee; script bytes alone do not establish total virtual transaction size.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Combining cryptographic protections</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Bitcoin authorizes spending through digital signatures, with modern Taproot outputs relying on Schnorr signatures and many older output types using ECDSA. Both use elliptic curve mathematics vulnerable in principle to a sufficiently powerful fault-tolerant quantum computer running Shor's algorithm. No demonstrated quantum computer has established the ability to break Bitcoin's full-strength keys at the scale required. Earlier coverage of <a href="https://bitcoinversus.tech/2026/12/01/taprim-taproot-bitcoin-wallet-spending-policy-miniscript-november-2026/">Taproot spending-policy analysis</a> explains why an output's authorization conditions matter.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Fireblocks combines hash-based one-time signatures with an ordinary ECDSA signature and estimates security under its stated cryptographic assumptions. Its research does not automatically change the spending conditions of existing Bitcoin outputs. The company posted its announcement on Reddit:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:embed {"url":"https://www.reddit.com/r/fireblocks/comments/1ya6hle/postquantum_bitcoin_transactions_without_a_soft/","type":"rich","providerNameSlug":"reddit","responsive":true} -->
+<figure class="wp-block-embed is-type-rich is-provider-reddit wp-block-embed-reddit"><div class="wp-block-embed__wrapper">
+https://www.reddit.com/r/fireblocks/comments/1ya6hle/postquantum_bitcoin_transactions_without_a_soft/
+</div></figure>
+<!-- /wp:embed -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Consensus validity versus relay policy</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>The <a href="https://foundation.mara.com/articles/fireblocks-announces-post-quantum-bitcoin-using-slipstream">MARA Foundation</a> confirms that the research uses its Slipstream submission service. Bitcoin nodes distinguish transactions that satisfy consensus rules from transactions that satisfy local mempool acceptance policy. A transaction can therefore be valid in a mined block even when ordinary peers decline to relay it. The distinction matters for <a href="https://bitcoinversus.tech/2026/11/29/bitcoin-core-encryptwallet-deprecation-existing-wallet-encryption-backup-november-2026/">Bitcoin Core</a> operators because relay rules and wallet functionality are separate from protocol consensus.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>A recent interview with MARA Foundation head Isabel Foxen Duke provides background on quantum exposure and protocol upgrade discussions:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:embed {"url":"https://www.youtube.com/watch?v=2ciCBKxbhOM","type":"video","providerNameSlug":"youtube","responsive":true} -->
+<figure class="wp-block-embed is-type-video is-provider-youtube wp-block-embed-youtube"><div class="wp-block-embed__wrapper">
+https://www.youtube.com/watch?v=2ciCBKxbhOM
+</div></figure>
+<!-- /wp:embed -->
+
+<!-- wp:paragraph -->
+<p>Reliance on direct miner submission introduces availability and inclusion risks absent from ordinary peer-to-peer propagation. Users must also consider implementation maturity, independent cryptographic review, backup and recovery support, and future policy changes. A lower research computation estimate cannot guarantee production wallet safety.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">An interim research path</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>The open-source project and <a href="https://pqbexplorer.com/">PQB Explorer</a> make the construction available for inspection. A broadly adopted upgrade would address a different problem: making quantum-resistant authorization practical across the network. As with <a href="https://bitcoinversus.tech/2026/12/02/passport-core-240-miniscript-taproot-message-signing-security-december-2026/">hardware wallet spending-policy improvements</a>, the relevant question is whether independently tested mechanisms preserve security throughout the entire transaction lifecycle. The Fireblocks work is a research milestone, not a recommendation to migrate funds into experimental scripts.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:block {"ref":33935} /-->
