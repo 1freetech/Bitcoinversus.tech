@@ -50,8 +50,9 @@ Updated 2026-12-02. Ranking: IMF October 2026 WEO nominal GDP per capita, common
 | 044 | Cambodia | 40049 | 40053 | Published; static media verified, device QA open |
 | 045 | Mauritania | 40096 | 40094 | Published; signed-out desktop/mobile and playback verified |
 | 046 | Kiribati | 40178 | 40177 | Published and verified |
+| 047 | Haiti | 40251 | 40249 | Published and verified |
 
-Next: #047 Haiti (IMF October 2026 WEO nominal GDP per capita, Haiti $3,095.368 after Kiribati $3,057.611). Economic cursor only; independent area and alphabetical lanes unchanged.
+Next: #048 Côte d’Ivoire (IMF October 2026 WEO nominal GDP per capita, Côte d’Ivoire $3,263.942 after Haiti $3,095.368). Economic cursor only; independent area and alphabetical lanes unchanged.
 Ranking caveat: Senegal's $1,934 is a 2025 last-available IMF value in the October 2026 edition, not a confirmed 2026 projection (https://www.worldometers.info/gdp/gdp-per-capita/). Its #033 position is preserved as explicitly requested; historical entries not renumbered. Third-party StatisticsTimes GDP indicators table has an apparent Senegal row labeling inconsistency; verify subsequent sequence against IMF before each run.
 
 Forty-four published articles and sixty-eight current chart references recorded (superseded attachments retained in the media library). #034–035 publication status, four chart references, two 1200×630 cover metadata records, four internal links per article and synced footer references verified by WordPress readback. Exact source archives #034–035 committed and verified. All 100 SmartChart manifest entries and advanced input schemas reviewed before selection; individual example images not visually inspected. Four media placements checked in saved markup, with colon introductions, captions and intervening text. Primary Tajik National Bank and government statements retrieved, December 2 NAVO report corroborates pilot commencement; example payment allocation not observed transaction data. Cameroon ART consultation retrieved; no completed deployment implied. Public permalink fetches failed; live chart pixels, original watermark, desktop/mobile layout and event-specific social embeds remain unverified. Prior outstanding defects remain open; exact source archives #006–035 verified in respective runs; earlier archive completeness unverified.
@@ -144,3 +145,9 @@ Forty-four published articles and sixty-eight current chart references recorded 
 
 - WordPress #40178: https://bitcoinversus.tech/2026/12/03/kiribati-bonriki-solar-farm-rainwater-groundwater-study/, published 14:04:18 UTC. Verified 390 px and 1200 px signed-out layout and actual native video playback. Cover #40176, SmartChart #40177, video #40175.
 - Exact published Gutenberg archive: editorial/archives/global-technology-country/40178.html; commit 7d2f7f92e4f23df3b45b682fafe0ae6c927c5fa5; exact readback verified. qa/ledger/2026-12-03-40178-kiribati-bonriki-rainwater.md documents QA. Only this economic series advances to #047 Haiti.
+
+
+## #047 Haiti — December 3, 2026
+
+- WordPress #40251: https://bitcoinversus.tech/2026/12/03/haiti-world-vision-110-solar-kits-health-facilities-december-2026/, published 2026-12-03T18:36:38 UTC. Verified signed-out 390 px and 1200 px, including live native video. Cover #40248, SmartChart #40249, video #40250.
+- Exact published Gutenberg: editorial/archives/global-technology-country/40251.html, commit 70c4ca957279531a2508f9518c443072bbd9cc1f; readback matched. QA: qa/ledger/2026-12-03-40251-haiti-clinic-solar-kits.md. The next slot is #048 Côte d’Ivoire under the same October 2026 WEO order. No changes to other lanes.
