@@ -19,7 +19,7 @@
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p>The researchers report average scores of 30.8 for the starting model, 42.7 after general-web training, 44.3 after science training and 49.3 after finance training. The overall improvement is 18.5 points. The <a href="https://huggingface.co/allenai/DR-Tulu2-4B">released model card</a> identifies the baseline and comparison models, including Qwen3.5-397B at 50.2 and GPT-6.1 Sol at 67.9. The average combines different task metrics; it should not be interpreted as a universal probability of a correct answer.</p>
+<p>The researchers report average scores of 30.8 for the starting model, 42.7 after general-web training, 44.3 after science training and 49.3 after finance training. The overall improvement is 18.5 points. The <a href="https://huggingface.co/allenai/DR-Tulu2-4B">released model card</a> identifies the baseline and comparison models, including Qwen3.5-397B at 50.2 and GPT-6.1 Sol at 67.9. The average combines different task metrics; it should not be interpreted as a universal probability of a correct answer. Nine benchmarks used live-web retrieval; BrowseComp-Plus used a fixed document collection. Tongyi DeepResearch with a separate page summarizer scored 39.6 on average and led BrowseComp-Plus by 0.5 points (53.6 versus 53.1).</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:image {"id":39895,"sizeSlug":"large","linkDestination":"none"} -->
@@ -27,14 +27,16 @@
 <!-- /wp:image -->
 
 <!-- wp:paragraph -->
-<p>Ai2’s earlier presentation explains the original DR Tulu project and provides context for the successor:</p>
+<p>Ai2’s <a href="https://allenai.org/papers/dr-tulu2">technical report</a> documents the experimental setup, full benchmark results and cost comparison:</p>
 <!-- /wp:paragraph -->
 
-<!-- wp:embed {"url":"https://www.youtube.com/watch?v=4i0W9qAf8K8","type":"video","providerNameSlug":"youtube","responsive":true,"className":"wp-embed-aspect-16-9 wp-has-aspect-ratio"} -->
-<figure class="wp-block-embed is-type-video is-provider-youtube wp-block-embed-youtube wp-embed-aspect-16-9 wp-has-aspect-ratio"><div class="wp-block-embed__wrapper">
-https://www.youtube.com/watch?v=4i0W9qAf8K8
-</div><figcaption class="wp-element-caption">Ai2, November 18, 2025: original DR Tulu training recipe, not a demonstration of DR Tulu 2.</figcaption></figure>
-<!-- /wp:embed -->
+<!-- wp:file {"id":39936,"href":"https://bitcoinversus.wordpress.com/wp-content/uploads/2026/12/ai2-dr-tulu-2-technical-report-december-2026.pdf","displayPreview":true,"previewHeight":500} -->
+<div class="wp-block-file"><object class="wp-block-file__embed" data="https://bitcoinversus.wordpress.com/wp-content/uploads/2026/12/ai2-dr-tulu-2-technical-report-december-2026.pdf" type="application/pdf" style="width:100%;height:500px" aria-label="DR Tulu 2 technical report PDF"></object><a id="wp-block-file--media-39936" href="https://bitcoinversus.wordpress.com/wp-content/uploads/2026/12/ai2-dr-tulu-2-technical-report-december-2026.pdf">DR Tulu 2: Scaling Simulated Environments for Deep Research Agents (PDF)</a><a href="https://bitcoinversus.wordpress.com/wp-content/uploads/2026/12/ai2-dr-tulu-2-technical-report-december-2026.pdf" class="wp-block-file__button wp-element-button" download aria-describedby="wp-block-file--media-39936">Download</a></div>
+<!-- /wp:file -->
+
+<!-- wp:paragraph -->
+<p>Ai2 also announced the release on <a href="https://x.com/allen_ai/status/2127798089943556132">X</a>. The announcement is linked for readers who want the original social post.</p>
+<!-- /wp:paragraph -->
 
 <!-- wp:heading -->
 <h2 class="wp-block-heading">Search infrastructure changes the cost equation</h2>
@@ -49,7 +51,7 @@ https://www.youtube.com/watch?v=4i0W9qAf8K8
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p>The model card reports roughly 100,000 GPU hours of training and releases weights under Apache 2.0. Its safety evaluation was conducted without search tools and therefore does not establish the safety of an autonomous research agent interacting with external websites. Retrieved pages may contain inaccurate information or instructions that attempt to redirect agent behavior. Our <a href="https://bitcoinversus.tech/2026/12/01/cisa-agentic-ai-cyber-intrusions-defensive-engineering-segmentation-november-2026/">agentic AI security coverage</a> illustrates why tool permissions and containment matter.</p>
+<p>The model card reports roughly 100,000 GPU hours of training and releases weights under Apache 2.0. Its safety evaluation used 4,469 prompts without search tools and therefore does not establish the safety of an autonomous research agent interacting with external websites. The mean safe-or-refused response rate across six harmful-request benchmarks fell from 91.5% for the base model to 89.8% for DR Tulu 2. Retrieved pages may contain inaccurate information or instructions that attempt to redirect agent behavior. Our <a href="https://bitcoinversus.tech/2026/12/01/cisa-agentic-ai-cyber-intrusions-defensive-engineering-segmentation-november-2026/">agentic AI security coverage</a> illustrates why tool permissions and containment matter.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph -->
