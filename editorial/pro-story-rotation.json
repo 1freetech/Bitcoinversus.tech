@@ -3,28 +3,28 @@
   "updated": "2026-12-04",
   "scope": "Independent professional beat rotation; not the 28-category primary-news cursor.",
   "last_confirmed_publication": {
-    "beat": 7,
-    "category": "Energy, Power & Renewables",
-    "wordpress_id": 40313,
-    "title": "PJM Weighs Clearer Rules for Paying Crypto Miners to Cut Power",
-    "url": "https://bitcoinversus.tech/2026/12/03/pjm-crypto-mining-demand-response-manual-11-first-read/",
-    "published_site_time": "2026-12-03T21:33:53",
-    "published_utc": "2026-12-04T02:33:53Z",
-    "archive": "archive/2026/12/40313-pjm-crypto-mining-demand-response-manual-11.gutenberg.html",
-    "archive_commit": "7dbcf391d8080e37b3fa767a744116d599bbf9e2",
-    "archive_blob": "17930cafa253bb8e92266bb69bb2c1908b6ca2a0",
-    "featured_media": 40311,
+    "beat": 8,
+    "category": "Electrical, Mechanical & Infrastructure Engineering",
+    "wordpress_id": 40328,
+    "title": "Bhutan Records 296 MW on Two Lines Serving Bitdeer’s Bitcoin Mine",
+    "url": "https://bitcoinversus.tech/2026/12/03/bhutan-grid-bitdeer-jigmeling-bitcoin-mine-296-mw/",
+    "published_site_time": "2026-12-03T22:30:53",
+    "published_utc": "2026-12-04T03:30:53Z",
+    "archive": "archive/2026/12/40328-bhutan-grid-bitdeer-jigmeling-bitcoin-mine.gutenberg.html",
+    "archive_commit": "74e3f57a6144a44dc8f8e5b6fecaaae453e0bbcb",
+    "archive_blob": "2d1d8e22e3472d4de3ac4df31962a3d0415e937e",
+    "featured_media": 40327,
     "attachment_dimensions": [
       1200,
       630
     ],
-    "smartchart_media": 40310,
-    "native_video_media": 40312,
+    "smartchart_media": 40325,
+    "source_photo_media": 40326,
     "verification": {
       "wordpress_status": "publish",
       "signed_out_http": 200,
       "archive_readback": true,
-      "qa_path": "qa/ledger/2026-12-03-40313-pjm-crypto-mining-demand-response.json",
+      "qa_path": "qa/ledger/2026-12-03-40328-jigmeling-bitcoin-mine-grid-readings.json",
       "approved_watermark_asset": 34354,
       "watermark_once_bottom_left": true,
       "smartchart_catalog_reviewed": 100,
@@ -33,15 +33,17 @@
         1200,
         390
       ],
-      "native_video_frames_per_width": [
-        34,
-        34
-      ],
       "footer_ref": 33935,
-      "visual_public_inspection": true
+      "visual_public_inspection": true,
+      "lead_embed_rotation": {
+        "used": 1,
+        "style": "sourced photo",
+        "skipped": [],
+        "next": 2
+      }
     },
     "qa_status": "complete with documented verification scope",
-    "notes": "First read scheduled, not new rule. Proposal milestones and out-of-scope baseline/metering rules attributed to PJM issue charge. Example is illustrative only."
+    "notes": "Four public BPSO grid snapshots summed; 500 MW listed electrical capacity not measured use, uptime, generation source, hashrate or tariff."
   },
   "history": [
     {
@@ -962,14 +964,57 @@
       },
       "qa_status": "complete with documented verification scope",
       "notes": "First read scheduled, not new rule. Proposal milestones and out-of-scope baseline/metering rules attributed to PJM issue charge. Example is illustrative only."
+    },
+    {
+      "beat": 8,
+      "category": "Electrical, Mechanical & Infrastructure Engineering",
+      "wordpress_id": 40328,
+      "title": "Bhutan Records 296 MW on Two Lines Serving Bitdeer’s Bitcoin Mine",
+      "url": "https://bitcoinversus.tech/2026/12/03/bhutan-grid-bitdeer-jigmeling-bitcoin-mine-296-mw/",
+      "published_site_time": "2026-12-03T22:30:53",
+      "published_utc": "2026-12-04T03:30:53Z",
+      "archive": "archive/2026/12/40328-bhutan-grid-bitdeer-jigmeling-bitcoin-mine.gutenberg.html",
+      "archive_commit": "74e3f57a6144a44dc8f8e5b6fecaaae453e0bbcb",
+      "archive_blob": "2d1d8e22e3472d4de3ac4df31962a3d0415e937e",
+      "featured_media": 40327,
+      "attachment_dimensions": [
+        1200,
+        630
+      ],
+      "smartchart_media": 40325,
+      "source_photo_media": 40326,
+      "verification": {
+        "wordpress_status": "publish",
+        "signed_out_http": 200,
+        "archive_readback": true,
+        "qa_path": "qa/ledger/2026-12-03-40328-jigmeling-bitcoin-mine-grid-readings.json",
+        "approved_watermark_asset": 34354,
+        "watermark_once_bottom_left": true,
+        "smartchart_catalog_reviewed": 100,
+        "smartchart_type": 9,
+        "signed_out_layout_widths": [
+          1200,
+          390
+        ],
+        "footer_ref": 33935,
+        "visual_public_inspection": true,
+        "lead_embed_rotation": {
+          "used": 1,
+          "style": "sourced photo",
+          "skipped": [],
+          "next": 2
+        }
+      },
+      "qa_status": "complete with documented verification scope",
+      "notes": "Four public BPSO grid snapshots summed; 500 MW listed electrical capacity not measured use, uptime, generation source, hashrate or tariff."
     }
   ],
   "next_scheduled_beat": {
-    "number": 8,
-    "category": "Electrical, Mechanical & Infrastructure Engineering",
+    "number": 9,
+    "category": "Consumer & Mobile Technology",
     "eligibility": "Normal continuation of the independently verified professional news rotation."
   },
-  "reconciliation_note": "PJM's December 2 mining demand-response first-read proposal is a directly mining-related professional Energy, Power & Renewables publication. No other cursor changed.",
+  "reconciliation_note": "BPSO's four morning telemetry snapshots of the lines serving Bitdeer Jigmeling are directly mining-related electrical infrastructure reporting. Other story cursors were not changed.",
   "rotation_overrides": [
     {
       "date": "2026-11-30",
