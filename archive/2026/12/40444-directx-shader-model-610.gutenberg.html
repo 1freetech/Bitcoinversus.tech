@@ -1,0 +1,57 @@
+<!-- wp:paragraph -->
+<p>Microsoft moved Shader Model 6.10 from preview to general availability on December 2 with DirectX 12 Agility SDK 1.621 and compiler build DXC 1.10.2611. The release lets Windows game developers ship shaders that use a common interface for GPU-accelerated matrix operations. The distinction for players is simple: a feature can be ready for developers to ship without becoming available on every graphics card or appearing in games already installed.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Why game engines want matrix operations</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>A game uses shaders to tell the GPU how to process geometry, pixels or other data. A matrix operation combines numbers in a regular pattern, such as multiplying a block of image features by a set of model weights. The <a href="https://devblogs.microsoft.com/directx/agility-sdk-1-621-retail-and-shader-model-6-10/">DirectX release notes</a> describe LinAlg Matrix as a common HLSL interface for neural rendering, machine learning and image processing. HLSL is the shading language used in DirectX. An engine can express the operation in that language without tying its source code to a separate vendor API for each GPU.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>A neural image filter, for example, can use matrix multiplications to combine information from neighboring pixels. A developer still has to choose the model, write the rendering integration and measure whether the new path earns its cost. Coverage of <a href="https://bitcoinversus.tech/2026/11/01/arm-neural-dawn-mobile-game-download-ai-ray-tracing-five-devices-2026/">Arm’s Neural Dawn demonstration</a> shows a separate use of learned rendering techniques. It is not a benchmark for Microsoft’s Windows implementation.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Compiler support is not hardware support</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>An updated compiler can accept the shader, but that does not tell the game whether a specific operation is accelerated on the player’s device. The <a href="https://microsoft.github.io/DirectX-Specs/d3d/D3D12LinearAlgebraRuntimeFeatureSupport.html">Direct3D feature specification</a> provides runtime capability queries. An engine can probe the actual device and keep a fallback rendering path available for systems that do not report the necessary support.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":40443,"sizeSlug":"full","linkDestination":"none"} -->
+<figure class="wp-block-image size-full"><img src="https://bitcoinversus.wordpress.com/wp-content/uploads/2026/12/directx-feature-tier-spec-excerpt.png" alt="Microsoft’s specification lists separate results for no linear algebra support and support for Tier 1." class="wp-image-40443" /><figcaption class="wp-element-caption">The runtime can distinguish a device with no linear algebra support from one that reports Tier 1. Cropped screenshot of <a href="https://microsoft.github.io/DirectX-Specs/d3d/D3D12LinearAlgebraRuntimeFeatureSupport.html">Microsoft and contributors’ DirectX specification</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>The difference appears in <a href="https://gpuopen.com/learn/amd-directx12-agility-sdk-december-2026/">AMD’s December driver table</a>. It lists several new SDK features on both Radeon RX 7000 and RX 9000 hardware, but lists LinAlg Matrix support on RX 9000 and the named Radeon AI PRO models, not RX 7000. The initial AMD release is optional rather than a promise that every player’s installed driver has the feature. Our <a href="https://bitcoinversus.tech/2026/11/28/dxvk-3-2-vulkan-present-timing-linux-gaming-november-2026/">DXVK frame-pacing coverage</a> illustrates a different reason to test the runtime path instead of reasoning from a game’s graphics API label alone.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Choose a rendering path</h3>
+<!-- /wp:heading -->
+
+<!-- wp:details -->
+<details class="wp-block-details"><summary>The device reports no linear algebra support</summary><!-- wp:paragraph -->
+<p>Keep the existing rendering path active. A compatible shader compiler does not change capabilities on the device.</p>
+<!-- /wp:paragraph --></details>
+<!-- /wp:details -->
+
+<!-- wp:details -->
+<details class="wp-block-details"><summary>The device reports Tier 1</summary><!-- wp:paragraph -->
+<p>Check the operation and input format needed by the effect. Then compare output and frame time on the actual device before enabling it for players.</p>
+<!-- /wp:paragraph --></details>
+<!-- /wp:details -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">What a studio can verify today</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p><a href="https://devblogs.microsoft.com/pix/pix-2612-02/">Microsoft PIX 2612.02</a> can step through shaders using LinAlg. The PIX team says inspection of matrix variables in the shader debugger is planned for a later December update. That difference matters when a studio tries to explain a wrong intermediate result. <a href="https://bitcoinversus.tech/2026/10/03/gaming-gears-of-war-e-day-advanced-shader-delivery-95-percent/">Advanced Shader Delivery</a> addresses a separate problem, the cost of getting shaders ready to run, while the <a href="https://bitcoinversus.tech/2026/12/04/godot-w4-games-console-porting-tools-ps5-xbox-2027/">Godot console-porting story</a> illustrates why shipping a tool does not ship a game. For DirectX teams, the first release decision is which hardware gets the matrix path and what everyone else sees.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:block {"ref":33935} /-->
