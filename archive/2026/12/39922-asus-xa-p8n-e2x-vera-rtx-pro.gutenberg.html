@@ -1,0 +1,59 @@
+<!-- wp:paragraph -->
+<p>ASUS introduced the XA P8N-E2X on December 1, 2026, at NVIDIA GTC Washington, D.C.: the 4U system combines CPU-based agent orchestration and dedicated graphics accelerators. The <a href="https://press.asus.com/news/press-releases/asus-xa-p8n-e2x-nvidia-vera-rtx-pro-server-gtc-washington-dc-2026/">manufacturer's announcement, posted December 3,</a> describes a 4U server combining two NVIDIA Vera processors, up to eight RTX PRO 6000 Blackwell Server Edition accelerators and eight 400 Gb/s network ports. NVIDIA's broader Vera RTX PRO platform is designed to accelerate the data processing and tool execution required by AI agents, not simply the generation of model tokens.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Separating orchestration from acceleration</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Each Vera processor contains 88 CPU cores, yielding 176 physical cores across both sockets. CPUs can execute application logic, manage requests and prepare inputs while GPUs accelerate parallel operations. An agent that invokes external services or executes code may spend substantial time outside its language model. Adding GPU compute alone does not necessarily eliminate these delays. The new system extends the architecture explored in our <a href="https://bitcoinversus.tech/2026/10/12/asus-launches-2u-vera-cpu-server-for-ai-agents/">earlier Vera CPU server coverage</a> with dedicated GPU acceleration.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Installed GPU memory and electrical demand</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>NVIDIA lists <a href="https://www.nvidia.com/en-us/data-center/rtx-pro-6000-blackwell-server-edition/">96 GB of GDDR7 per RTX PRO 6000 Server Edition GPU</a>. Across eight cards, the installed capacity totals 768 GB. NVIDIA's announced two-GPU platform configuration would provide 192 GB. Neither aggregate capacity automatically constitutes one contiguous address space; applications must distribute model weights, intermediate tensors and other allocations across devices when necessary. Our <a href="https://bitcoinversus.tech/2026/12/01/ddr5-gddr7-hbm3e-hbm4-hbm4e-ai-infrastructure-memory-bandwidth-2026/">memory technology comparison</a> explains the distinction between memory capacity and bandwidth.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":39917,"sizeSlug":"large","linkDestination":"none"} -->
+<figure class="wp-block-image size-large"><img src="https://bitcoinversus.wordpress.com/wp-content/uploads/2026/12/vera-rtx-pro-aggregate-gpu-memory-two-eight-gpu-smartchart.png" alt="Aggregate GDDR7 capacity of 192 GB for two RTX PRO 6000 GPUs and 768 GB for eight GPUs" class="wp-image-39917" /><figcaption class="wp-element-caption">BitcoinVersus.Tech calculation: 96 GB per accelerator multiplied by the GPU count. Installed memory, not unified memory or independently measured usable capacity.</figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>ASUS specifies support for cards rated up to 600 W each. Eight accelerators therefore represent up to 4.8 kW of GPU power alone. Processors, network interfaces, fans, storage and power conversion introduce additional demand. The arithmetic is a component-level upper-bound calculation, not a measured server wall-power figure or a recommendation for circuit sizing.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Feeding the accelerators</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Eight 400 Gb/s QSFP interfaces yield 3,200 Gb/s of nominal aggregate link bandwidth, equivalent to 400 GB/s before protocol overhead. That figure does not establish attainable application throughput, and combining the links does not make one network flow 3.2 Tb/s. The site's <a href="https://bitcoinversus.tech/2026/12/02/ethernet-link-aggregation-hash-collisions-four-100g-links/">link aggregation analysis</a> explains why distribution across ports matters.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>The <a href="https://developer.nvidia.com/blog/scaling-data-processing-for-agentic-workloads-with-nvidia-reference-architecture">NVIDIA data-processing reference architecture</a> describes using data processing units and accelerated libraries to move information through enterprise AI pipelines. Network bandwidth, GPU memory bandwidth and CPU-to-CPU fabric bandwidth measure different paths through the system. They cannot be added to calculate an overall computing speed. Our <a href="https://bitcoinversus.tech/2026/12/01/ucie-nvlink-infinity-fabric-ualink-die-to-die-ai-scale-up-interconnects-2026/">interconnect comparison</a> explores related scale-up architectures.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>NVIDIA's GTC spotlight sessions provide broader context for the announced computing platform:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:embed {"url":"https://www.youtube.com/watch?v=RqZM1E16sDc","type":"video","providerNameSlug":"youtube","responsive":true,"className":"wp-embed-aspect-16-9 wp-has-aspect-ratio"} -->
+<figure class="wp-block-embed is-type-video is-provider-youtube wp-block-embed-youtube wp-embed-aspect-16-9 wp-has-aspect-ratio"><div class="wp-block-embed__wrapper">
+https://www.youtube.com/watch?v=RqZM1E16sDc
+</div><figcaption class="wp-element-caption">NVIDIA GTC Washington, D.C. spotlight sessions, December 1, 2026.</figcaption></figure>
+<!-- /wp:embed -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Availability and verification</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>NVIDIA's <a href="https://nvidianews.nvidia.com/news/nvidia-and-us-technology-leaders-make-agents-faster-and-safer">platform announcement</a> schedules systems from named partners for the first half of 2027. ASUS did not disclose a specific XA P8N-E2X price or shipment date in its announcement. Independent workload benchmarks, system power measurements and validated thermal performance will be necessary to establish the server's practical operating economics.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:block {"ref":33935} /-->
