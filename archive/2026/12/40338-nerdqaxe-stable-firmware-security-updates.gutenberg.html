@@ -1,0 +1,64 @@
+<!-- wp:paragraph -->
+<p>NerdQAxe maintainers published two stable firmware updates on December 3: <a href="https://github.com/shufps/ESP-Miner-NerdQAxePlus/releases/tag/v1.1.3">v1.1.3</a> for the main C/C++ line and <a href="https://github.com/shufps/ESP-Miner-NerdQAxePlus/releases/tag/v1.0.37.6-LTS">v1.0.37.6-LTS</a> for the long-term support line. The final tags point to the same commits as their respective release candidates. The change is that both builds are now offered as stable downloads, and the maintainers have formally directed new features to a separate Rust firmware project.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">What the updates protect</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>The release notes describe stronger checks on messages miners receive from pools. Stratum is the protocol a miner uses to get work and send back shares, which are proofs of work a pool uses to account for participation. The maintenance builds reject malformed data before the device uses it. That is a separate defense from authenticating the pool: a trusted pool can still send bad data by mistake. Our <a href="https://bitcoinversus.tech/2026/12/02/warpaxe-0151-0152-mining-pool-authentication-fallback-boot-crash-december-2026/">WarpAxe coverage</a> explains the other side of that distinction, what happens when pool authentication itself fails.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>The LTS release also improves recovery after a failed over-the-air update and adds safeguards to keep remote login and logging behavior within their intended boundaries. The maintainer describes the LTS changes as backports, meaning selected fixes were brought into the older line rather than importing the newer line’s features. Our <a href="https://bitcoinversus.tech/2026/12/01/nerdqaxe-10376-lts-rc1-asic-voltage-pool-stability-ota-recovery-november-2026/">LTS candidate coverage</a> describes the earlier testing release; that candidate was not a separate new set of fixes arriving on December 3.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:group {"className":"nerdqaxe-release-guide","layout":{"type":"default"}} -->
+<div class="wp-block-group nerdqaxe-release-guide">
+<!-- wp:paragraph -->
+<p><strong>Which firmware line are you on?</strong> Open the matching option:</p>
+<!-- /wp:paragraph -->
+<!-- wp:details -->
+<details class="wp-block-details"><summary>I’m on the 1.1.x line</summary>
+<!-- wp:paragraph -->
+<p>The December stable tag is v1.1.3. Read the maintainer’s release notes and match your exact board before choosing a download.</p>
+<!-- /wp:paragraph -->
+</details>
+<!-- /wp:details -->
+
+<!-- wp:details -->
+<details class="wp-block-details"><summary>I’m on the LTS line</summary>
+<!-- wp:paragraph -->
+<p>The December maintenance update is v1.0.37.6-LTS. The release backports selected fixes without requiring a move to the main line.</p>
+<!-- /wp:paragraph -->
+</details>
+<!-- /wp:details -->
+
+<!-- wp:details -->
+<details class="wp-block-details"><summary>I want to try new features</summary>
+<!-- wp:paragraph -->
+<p>NerdOS Rust is a separate firmware project. Check its supported boards and the status of the specific feature before evaluating a test build.</p>
+<!-- /wp:paragraph -->
+</details>
+<!-- /wp:details -->
+</div>
+<!-- /wp:group -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Two maintenance lines, one home for new features</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>The main release pairs the security work with NerdAxe Gaia telemetry and display refinements. The <a href="https://bitcoinversus.tech/2026/11/29/nerdqaxe-113-rc1-bitcoin-mining-dual-fan-ethernet-november-2026/">earlier main-line candidate</a> previewed those changes. Feature freeze does not mean instant end of support: the maintainer says fixes may still appear in the 1.1.x line, while new capabilities will be developed in <a href="https://github.com/shufps/nerd-os-rs">NerdOS Rust</a>. Its ability to mine directly against a personal Bitcoin Core node is described as experimental; the stable C/C++ update does not add it.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":40336,"sizeSlug":"full","linkDestination":"none"} -->
+<figure class="wp-block-image size-full"><img src="https://bitcoinversus.wordpress.com/wp-content/uploads/2026/12/nerdqaxe-stable-lts-rust-release-diagram.png" alt="NerdQAxe has two stable maintenance updates, v1.1.3 and v1.0.37.6-LTS, while new features are developed separately in NerdOS Rust." class="wp-image-40336" /><figcaption class="wp-element-caption">The main and LTS updates are maintenance releases. The Rust project is a separate development path.</figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>For a miner already running reliably, the practical distinction is between patching the existing firmware line and deliberately evaluating a different one. Confirm the board model and the installed branch before selecting an image. The release lists multiple board-specific downloads, and a version number on its own does not establish compatibility. Our <a href="https://bitcoinversus.tech/2026/11/29/nerdos-rust-beta-2-pause-resume-bitcoin-mining-november-2026/">NerdOS Rust beta report</a> covers the experimental branch separately. The release notes describe developer fixes; they are not an independent hardware test or evidence that any particular home miner was compromised.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:block {"ref":33935} /-->
