@@ -1,37 +1,38 @@
 {
   "series": "pro-story-beat",
-  "updated": "2026-12-03",
+  "updated": "2026-12-04",
   "scope": "Independent professional beat rotation; not the 28-category primary-news cursor.",
   "last_confirmed_publication": {
-    "beat": 5,
-    "category": "Software, Programming & Cybersecurity",
-    "wordpress_id": 40222,
-    "title": "TinyGo 0.45 Expands Reflection and Adds Initial ESP32-P4 Support",
-    "url": "https://bitcoinversus.tech/2026/12/03/tinygo-045-reflection-esp32-p4-go-126-december-2026/",
-    "published_site_time": "2026-12-03T11:32:58",
-    "published_utc": "2026-12-03T16:32:58Z",
-    "archive": "archive/2026/12/40222-tinygo-045-reflection-esp32-p4.gutenberg.html",
-    "archive_commit": "cec5da3e719e5ae580fbefcebfda84f515b5a544",
-    "featured_media": 40220,
+    "beat": 6,
+    "category": "Robotics, Automation & Industrial Systems",
+    "wordpress_id": 40278,
+    "title": "All3 Plans to Use Its Mantis Robot to Build a German Health Centre",
+    "url": "https://bitcoinversus.tech/2026/12/03/all3-mantis-robot-simmozheim-health-centre-contract/",
+    "published_site_time": "2026-12-03T19:32:29",
+    "published_utc": "2026-12-04T00:32:29Z",
+    "archive": "archive/2026/12/40278-all3-mantis-robot-simmozheim-health-centre-contract.gutenberg.html",
+    "archive_commit": "70f2cc2ba702acfcb5b5589a5481af3dbb3ca1cd",
+    "featured_media": 40281,
     "attachment_dimensions": [
       1200,
       630
     ],
-    "smartchart_media": 40219,
-    "native_video_media": 40221,
+    "smartchart_media": 40279,
+    "native_video_media": 40280,
     "verification": {
       "wordpress_status": "publish",
       "signed_out_http": 200,
       "archive_readback": true,
       "approved_watermark_asset": 34354,
       "watermark_once_bottom_left": true,
-      "cover_style": "cinematic anime editorial illustration",
+      "cover_style": "photorealistic editorial illustration, not a documentary photo",
       "source_images_full_decode": true,
       "hosted_images_exact_rgb": true,
       "internal_links": 4,
-      "journalism_words_excluding_headings_and_captions": 536,
+      "primary_links": 3,
+      "journalism_words_excluding_headings_and_captions": 437,
       "smartchart_catalog_reviewed": 100,
-      "smartchart_type": 26,
+      "smartchart_type": 9,
       "signed_out_layout_widths": [
         1200,
         390
@@ -40,15 +41,17 @@
         34,
         34
       ],
-      "native_video_sha256": "3fe91b12e8fbd074013ba7c29a050775c3c2a38ba9705f4227ed96ecd21c3601",
+      "native_video_sha256": "f256521d30f2c5ce0d2ce3ca386a59e56070db1b7ec063fb26ef598d9ddb1a85",
       "canonical_and_seo_description": true,
       "footer_ref": 33935,
       "footer_text": "our research initiatives",
       "qr_asset": 24043,
-      "visual_public_inspection": true
+      "qr_displayed_not_scanned": true,
+      "visual_public_inspection": true,
+      "qa_path": "qa/ledger/2026-12-03-40278-mantis-simmozheim-contract.json"
     },
     "qa_status": "complete",
-    "notes": "TinyGo 0.45.0 with Go 1.27.4 and LLVM 22.1.4 compiled a local Linux x64 StructOf + Value.Call fixture which printed 42. No physical ESP32-P4 or Pico hardware benchmark or test. Source release December 1 UTC, project writeup December 2. No verified exact originating social post embedded."
+    "notes": "Company-reported contract award. On-site deployment is planned, not begun. 135/45/180 kg and 35° are earlier vendor configurations or lab demonstrations; no shift-level durability, economics or safety certification asserted. No exact originating social post was embedded; original captioned English explainer is not event footage."
   },
   "history": [
     {
@@ -877,11 +880,62 @@
       },
       "qa_status": "complete",
       "notes": "TinyGo 0.45.0 with Go 1.27.4 and LLVM 22.1.4 compiled a local Linux x64 StructOf + Value.Call fixture which printed 42. No physical ESP32-P4 or Pico hardware benchmark or test. Source release December 1 UTC, project writeup December 2. No verified exact originating social post embedded."
+    },
+    {
+      "beat": 6,
+      "category": "Robotics, Automation & Industrial Systems",
+      "wordpress_id": 40278,
+      "title": "All3 Plans to Use Its Mantis Robot to Build a German Health Centre",
+      "url": "https://bitcoinversus.tech/2026/12/03/all3-mantis-robot-simmozheim-health-centre-contract/",
+      "published_site_time": "2026-12-03T19:32:29",
+      "published_utc": "2026-12-04T00:32:29Z",
+      "archive": "archive/2026/12/40278-all3-mantis-robot-simmozheim-health-centre-contract.gutenberg.html",
+      "archive_commit": "70f2cc2ba702acfcb5b5589a5481af3dbb3ca1cd",
+      "featured_media": 40281,
+      "attachment_dimensions": [
+        1200,
+        630
+      ],
+      "smartchart_media": 40279,
+      "native_video_media": 40280,
+      "verification": {
+        "wordpress_status": "publish",
+        "signed_out_http": 200,
+        "archive_readback": true,
+        "approved_watermark_asset": 34354,
+        "watermark_once_bottom_left": true,
+        "cover_style": "photorealistic editorial illustration, not a documentary photo",
+        "source_images_full_decode": true,
+        "hosted_images_exact_rgb": true,
+        "internal_links": 4,
+        "primary_links": 3,
+        "journalism_words_excluding_headings_and_captions": 437,
+        "smartchart_catalog_reviewed": 100,
+        "smartchart_type": 9,
+        "signed_out_layout_widths": [
+          1200,
+          390
+        ],
+        "native_video_frames_per_width": [
+          34,
+          34
+        ],
+        "native_video_sha256": "f256521d30f2c5ce0d2ce3ca386a59e56070db1b7ec063fb26ef598d9ddb1a85",
+        "canonical_and_seo_description": true,
+        "footer_ref": 33935,
+        "footer_text": "our research initiatives",
+        "qr_asset": 24043,
+        "qr_displayed_not_scanned": true,
+        "visual_public_inspection": true,
+        "qa_path": "qa/ledger/2026-12-03-40278-mantis-simmozheim-contract.json"
+      },
+      "qa_status": "complete",
+      "notes": "Company-reported contract award. On-site deployment is planned, not begun. 135/45/180 kg and 35° are earlier vendor configurations or lab demonstrations; no shift-level durability, economics or safety certification asserted. No exact originating social post was embedded; original captioned English explainer is not event footage."
     }
   ],
   "next_scheduled_beat": {
-    "number": 6,
-    "category": "Robotics, Automation & Industrial Systems",
+    "number": 7,
+    "category": "Energy, Power & Renewables",
     "eligibility": "Normal continuation of the independently verified professional news rotation."
   },
   "reconciliation_note": "Existing primary-news ledger independently also records post 38328 as primary slot 7; classification conflict noted, primary ledger left unchanged. Pro assignment is grounded in explicit editor instructions and draft archive.",
