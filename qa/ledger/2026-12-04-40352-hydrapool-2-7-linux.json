@@ -1,0 +1,96 @@
+{
+  "slot": "2026-12-04T08:30:00Z",
+  "post": {
+    "category_number": 10,
+    "category": "Linux, Windows & Software",
+    "wordpress_id": 40352,
+    "title": "Hydrapool 2.7.0 Moves Bitcoin Mining Share Writes Off Miner Connections",
+    "url": "https://bitcoinversus.tech/2026/12/04/hydrapool-2-7-0-linux-bitcoin-mining-share-storage-migration/",
+    "published_site_time": "2026-12-04T03:38:27",
+    "published_at_utc": "2026-12-04T08:38:27Z",
+    "archive": "archive/2026/12/40352-hydrapool-2-7-linux-share-storage.gutenberg.html",
+    "archive_commit": "006ffed7803cd40213abd8d9e6aef19d64949e05",
+    "archive_blob": "47cd018a8ec7e7aabbb7ee9712aa7ea79653c985",
+    "archive_exact_readback": true,
+    "status": "published and independently verified",
+    "verification": {
+      "signed_out_http": 200,
+      "canonical_match": true,
+      "widths": [
+        1200,
+        390
+      ],
+      "internal_links_http_200": 4,
+      "source_links_http_200": 3,
+      "featured_media": 40351,
+      "cover_dimensions": [
+        1200,
+        630
+      ],
+      "cover_style": "photorealistic",
+      "approved_watermark_asset": 34354,
+      "diagram_media": 40350,
+      "interactive_control_toggles": {
+        "desktop_keyboard": 3,
+        "mobile_touch": 3
+      },
+      "smartchart_catalog_reviewed": 100,
+      "smartchart_selected": null,
+      "footer_ref": 33935,
+      "footer_wording": "our research initiatives",
+      "donation_qr_id": 24043,
+      "qa": "qa/ledger/2026-12-04-40352-hydrapool-2-7-linux.json",
+      "lead_embed_rotation": {
+        "start": 2,
+        "used": 5,
+        "style": "interactive upgrade guide",
+        "skipped": [
+          {
+            "number": 2,
+            "reason": "No pertinent source footage for the share worker or store migration. Old Telehash donation demonstrations are not release evidence."
+          },
+          {
+            "number": 3,
+            "reason": "No genuine originating social post announcing v2.7.0 was found in targeted social search; old Umbrel packaging mention and release aggregators are not equivalents."
+          },
+          {
+            "number": 4,
+            "reason": "Official release and docs are HTML; no relevant official PDF or comparable embeddable document."
+          }
+        ],
+        "next": 6
+      }
+    },
+    "limitations": [
+      "Both official Linux release archive SHA-256 values and ELF machine headers were independently checked. No code execution, production migration, pool connection, share latency or throughput test.",
+      "Signed-in preview unavailable. Signed-out direct browser functional/visual audit passed at both widths; QR displayed, not scanned."
+    ]
+  },
+  "primary_sources": [
+    "https://github.com/256foundation/hydrapool/releases/tag/v2.7.0",
+    "https://hydrapool.org/explanation/two-ledgers",
+    "https://hydrapool.org/reference/public-instances"
+  ],
+  "software_release_published": "2026-11-30T15:31:23Z",
+  "dedup": {
+    "exact_match": false,
+    "related_prior_nairobi_lab_article": 40348,
+    "prior_mention_hydrapool_without_this_release": true
+  },
+  "asset_qa": {
+    "cover_diagram_hosted_rgba_exact": true,
+    "mark_once": [
+      16,
+      544
+    ],
+    "static_media_and_guide_visually_inspected": true
+  },
+  "artifact_checks": {
+    "official_linux_aarch64_sha256": "ca2a7c61f1d60b6d01a15e119915d0d885d30a6058e601f338a7877b7462c461",
+    "official_linux_x86_64_sha256": "e3390c372a33d0eaeb6e25f7727a28212e61c6dc6e0a5ed0ba3ead0c82674532",
+    "elf_machine_headers_verified": true,
+    "executed": false,
+    "config_example_correct_mode": true
+  },
+  "chart_selection": "No benchmarking observations; qualitative component diagram rather than any of 100 quantitative layouts."
+}

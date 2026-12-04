@@ -33,16 +33,16 @@
   ],
   "reconciliation_note": "New standalone primary-news ledger created because no existing canonical primary-news cursor file was located. Previous cursor inferred from WordPress #38250 (semiconductors); historical independent-series assignment not confirmed. Other series untouched.",
   "last_confirmed_publication": {
-    "category_number": 11,
-    "category": "Programming",
-    "wordpress_id": 40348,
-    "title": "Nairobi’s Bitcoin Mining Lab Will Help Developers Test and Submit Open-Source Code",
-    "url": "https://bitcoinversus.tech/2026/12/04/nairobi-node-nbo-open-source-bitcoin-mining-lab-developers/",
-    "published_site_time": "2026-12-04T02:30:35",
-    "published_at_utc": "2026-12-04T07:30:35Z",
-    "archive": "archive/2026/12/40348-nairobi-open-source-mining-lab.gutenberg.html",
-    "archive_commit": "99bdbdfb62f6963664375f844fe7e077d03790ee",
-    "archive_blob": "7a575dfc73d18c6c0821c4578bb900d45ddb4318",
+    "category_number": 10,
+    "category": "Linux, Windows & Software",
+    "wordpress_id": 40352,
+    "title": "Hydrapool 2.7.0 Moves Bitcoin Mining Share Writes Off Miner Connections",
+    "url": "https://bitcoinversus.tech/2026/12/04/hydrapool-2-7-0-linux-bitcoin-mining-share-storage-migration/",
+    "published_site_time": "2026-12-04T03:38:27",
+    "published_at_utc": "2026-12-04T08:38:27Z",
+    "archive": "archive/2026/12/40352-hydrapool-2-7-linux-share-storage.gutenberg.html",
+    "archive_commit": "006ffed7803cd40213abd8d9e6aef19d64949e05",
+    "archive_blob": "47cd018a8ec7e7aabbb7ee9712aa7ea79653c985",
     "archive_exact_readback": true,
     "status": "published and independently verified",
     "verification": {
@@ -53,40 +53,54 @@
         390
       ],
       "internal_links_http_200": 4,
-      "source_links_http_200": 8,
-      "featured_media": 40347,
+      "source_links_http_200": 3,
+      "featured_media": 40351,
       "cover_dimensions": [
         1200,
         630
       ],
-      "cover_style": "oil painting",
+      "cover_style": "photorealistic",
       "approved_watermark_asset": 34354,
-      "diagram_media": 40345,
-      "source_image_media": 40346,
-      "source_image_license": "CERN-OHL-S-2.0",
+      "diagram_media": 40350,
+      "interactive_control_toggles": {
+        "desktop_keyboard": 3,
+        "mobile_touch": 3
+      },
       "smartchart_catalog_reviewed": 100,
       "smartchart_selected": null,
       "footer_ref": 33935,
       "footer_wording": "our research initiatives",
       "donation_qr_id": 24043,
-      "qa": "qa/ledger/2026-12-04-40348-nairobi-mining-lab.json",
+      "qa": "qa/ledger/2026-12-04-40352-hydrapool-2-7-linux.json",
       "lead_embed_rotation": {
-        "start": 1,
-        "used": 1,
-        "style": "authentic sourced hardware render",
-        "skipped": [],
-        "next": 2
+        "start": 2,
+        "used": 5,
+        "style": "interactive upgrade guide",
+        "skipped": [
+          {
+            "number": 2,
+            "reason": "No pertinent source footage for the share worker or store migration. Old Telehash donation demonstrations are not release evidence."
+          },
+          {
+            "number": 3,
+            "reason": "No genuine originating social post announcing v2.7.0 was found in targeted social search; old Umbrel packaging mention and release aggregators are not equivalents."
+          },
+          {
+            "number": 4,
+            "reason": "Official release and docs are HTML; no relevant official PDF or comparable embeddable document."
+          }
+        ],
+        "next": 6
       }
     },
     "limitations": [
-      "December 3 partner announcement, not opening confirmation or software shipped by the lab. Size, dates and named test deployments not established.",
-      "Found organizer permalinks in official partner newsroom; direct social retrieval did not produce playable/visible originals, so no social embed. TikTok excluded from search retrieval by robots.",
-      "Signed-in preview unavailable; visually inspected published signed-out layout at both widths. QR displayed but not scanned."
+      "Both official Linux release archive SHA-256 values and ELF machine headers were independently checked. No code execution, production migration, pool connection, share latency or throughput test.",
+      "Signed-in preview unavailable. Signed-out direct browser functional/visual audit passed at both widths; QR displayed, not scanned."
     ]
   },
   "next_category": {
-    "number": 10,
-    "name": "Linux, Windows & Software"
+    "number": 9,
+    "name": "Networking & Fiber Optics"
   },
   "history": [
     {
@@ -2904,6 +2918,72 @@
         "Found organizer permalinks in official partner newsroom; direct social retrieval did not produce playable/visible originals, so no social embed. TikTok excluded from search retrieval by robots.",
         "Signed-in preview unavailable; visually inspected published signed-out layout at both widths. QR displayed but not scanned."
       ]
+    },
+    {
+      "category_number": 10,
+      "category": "Linux, Windows & Software",
+      "wordpress_id": 40352,
+      "title": "Hydrapool 2.7.0 Moves Bitcoin Mining Share Writes Off Miner Connections",
+      "url": "https://bitcoinversus.tech/2026/12/04/hydrapool-2-7-0-linux-bitcoin-mining-share-storage-migration/",
+      "published_site_time": "2026-12-04T03:38:27",
+      "published_at_utc": "2026-12-04T08:38:27Z",
+      "archive": "archive/2026/12/40352-hydrapool-2-7-linux-share-storage.gutenberg.html",
+      "archive_commit": "006ffed7803cd40213abd8d9e6aef19d64949e05",
+      "archive_blob": "47cd018a8ec7e7aabbb7ee9712aa7ea79653c985",
+      "archive_exact_readback": true,
+      "status": "published and independently verified",
+      "verification": {
+        "signed_out_http": 200,
+        "canonical_match": true,
+        "widths": [
+          1200,
+          390
+        ],
+        "internal_links_http_200": 4,
+        "source_links_http_200": 3,
+        "featured_media": 40351,
+        "cover_dimensions": [
+          1200,
+          630
+        ],
+        "cover_style": "photorealistic",
+        "approved_watermark_asset": 34354,
+        "diagram_media": 40350,
+        "interactive_control_toggles": {
+          "desktop_keyboard": 3,
+          "mobile_touch": 3
+        },
+        "smartchart_catalog_reviewed": 100,
+        "smartchart_selected": null,
+        "footer_ref": 33935,
+        "footer_wording": "our research initiatives",
+        "donation_qr_id": 24043,
+        "qa": "qa/ledger/2026-12-04-40352-hydrapool-2-7-linux.json",
+        "lead_embed_rotation": {
+          "start": 2,
+          "used": 5,
+          "style": "interactive upgrade guide",
+          "skipped": [
+            {
+              "number": 2,
+              "reason": "No pertinent source footage for the share worker or store migration. Old Telehash donation demonstrations are not release evidence."
+            },
+            {
+              "number": 3,
+              "reason": "No genuine originating social post announcing v2.7.0 was found in targeted social search; old Umbrel packaging mention and release aggregators are not equivalents."
+            },
+            {
+              "number": 4,
+              "reason": "Official release and docs are HTML; no relevant official PDF or comparable embeddable document."
+            }
+          ],
+          "next": 6
+        }
+      },
+      "limitations": [
+        "Both official Linux release archive SHA-256 values and ELF machine headers were independently checked. No code execution, production migration, pool connection, share latency or throughput test.",
+        "Signed-in preview unavailable. Signed-out direct browser functional/visual audit passed at both widths; QR displayed, not scanned."
+      ]
     }
   ],
   "supplemental_publications": [
@@ -4257,5 +4337,5 @@
     "rule": "No company is categorically excluded, including AWS and Amazon. Historical exclusion records remain factual."
   },
   "direction": "descending",
-  "rotation_status": "Descending primary-news cursor #10 Linux, Windows & Software after verified Node NBO #40348; all other series untouched."
+  "rotation_status": "Descending primary-news cursor #9 Networking & Fiber Optics after verified Hydrapool #40352; other series untouched."
 }
