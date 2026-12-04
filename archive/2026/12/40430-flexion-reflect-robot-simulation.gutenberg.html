@@ -1,0 +1,57 @@
+<!-- wp:paragraph -->
+<p>Flexion launched Reflect v1.5 on December 3, the first release trained with its Flexion Unified Skill Engine, or FUSE. The company reported that one round of calibration narrowed the gap between simulation and hardware for a tube-insertion task from 12 to 5 percentage points. The result highlights a distinction: making a robot practice faster in software is not the same as making the software predict what the robot can do.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">How the simulator learns from the hardware</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>In the <a href="https://flexion.ai/news/fuse-a-new-post-training-paradigm-for-robot-learning">release report</a>, Flexion describes a loop that starts with the real setup, builds a simulation, trains a controller and tests the resulting behavior on the physical machine. The controller is a policy: it chooses actions from observations rather than following a fixed list of moves. Reinforcement learning adjusts the policy according to how well its actions score in the simulated task.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>The difficulty in tube insertion is contact. A slight offset between the tube and its opening can turn forward motion into sideways pressure or a jam. If the software underestimates friction, gives the robot a cleaner sensor signal or represents a joint as stiffer than it is, the policy can learn moves that only work in the model. Our look at <a href="https://bitcoinversus.tech/2026/09/27/flexiv-rizon-4-displayport-insertion-nvidia-isaac/">Flexiv’s connector-insertion work</a> shows why the forces at the point of contact matter.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Two checks for simulation transfer</h3>
+<!-- /wp:heading -->
+
+<!-- wp:details -->
+<details class="wp-block-details"><summary>When simulated contact is too forgiving</summary><!-- wp:paragraph -->
+<p>A small alignment error can produce binding on a physical fixture. Compare what the simulator predicts for the same starting positions, rather than comparing unrelated runs.</p>
+<!-- /wp:paragraph --></details>
+<!-- /wp:details -->
+
+<!-- wp:details -->
+<details class="wp-block-details"><summary>When a better score means something</summary><!-- wp:paragraph -->
+<p>Run the controller on hardware after adjusting the model. Track changes both in prediction error and in physical success. A narrow gap can also occur when both versions fail.</p>
+<!-- /wp:paragraph --></details>
+<!-- /wp:details -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">A smaller prediction error, not a universal success rate</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Flexion says a basic simulator predicted 98% insertion success, yet the controller trained in it failed every physical attempt. With Flexion’s own simulator, average prediction error across starting poses was 12 percentage points before a calibration loop and 5 afterward, a reduction of 7 points. The company reports that physical insertion success rose from 85% to 96% in the same comparison. The plot tracks prediction error, not the robot’s success rate.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":40428,"sizeSlug":"full","linkDestination":"none"} -->
+<figure class="wp-block-image size-full"><img src="https://bitcoinversus.wordpress.com/wp-content/uploads/2026/12/flexion-tube-insertion-gap.png" alt="Flexion’s mean prediction error across tube-insertion start poses fell from 12 to 5 percentage points after one calibration loop." class="wp-image-40428" /><figcaption class="wp-element-caption">Flexion reported a seven-point reduction in mean prediction error after one calibration loop. The zero-based bars show percentage points of error, not percentages of successful insertions.</figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>Calibration means updating the model using evidence from the physical setup, not merely running more copies of the same simulation. Flexion’s <a href="https://flexion.ai/news/niantic-spatial-flexion-and-nvidia-closing-the-sim2real-gap-for-humanoids">earlier work on simulation transfer</a> describes how reconstructed environments can narrow the gap. Bitcoin Versus has also covered <a href="https://bitcoinversus.tech/2026/11/05/nvidia-releases-four-cosmos-3-models-for-interactive-robot-simulation/">interactive robot simulators</a> and <a href="https://bitcoinversus.tech/2026/11/07/ai2-toyblocks-85336-simulated-robot-training-demonstrations-2026/">synthetic demonstration datasets</a>; neither scale nor realism by itself verifies a trained controller on hardware.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">What counts as evidence for a factory</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>The company also reports roughly 98% aggregate success across 800 physical runs of eight skills it selected, with 100 runs per skill. Those are company-run tests, not a blind sample of everything a factory might ask a robot to handle. A plant evaluating insertion would want the same test repeated across its own fixtures, tolerances and wear conditions, with failures counted separately from any successful retries. <a href="https://bitcoinversus.tech/2026/10/16/osrec-011-whole-body-control-hierarchical-quadratic-programming/">Our guide to robot control</a> explains why sensing, contact and actuator limits can break assumptions that hold in software.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:block {"ref":33935} /-->
