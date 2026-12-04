@@ -1,0 +1,67 @@
+<!-- wp:paragraph -->
+<p>The Godot Foundation said on December 4 that W4 Games donated the source code, tools and infrastructure behind its commercial console ports. The foundation plans to make the middleware free to developers licensed by the console manufacturers, with a rollout in 2027. The distinction for studios is straightforward: the donation removes a planned software licensing cost, not the platform approval process.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">What W4 Games transferred</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>The <a href="https://godotengine.org/article/godot-foundation-receives-donation-of-console-porting-technology-from-w4-games/">joint announcement</a> names PlayStation 5 and Xbox Series X|S as the first intended targets. The foundation is working toward Nintendo Switch support but did not confirm a rollout date for it. W4 said the middleware has already helped ship dozens of titles. Those were uses of the existing commercial technology, not evidence that the foundation's new access program has opened.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Ownership of the tooling matters more than a temporary discount. The foundation says it will maintain the export templates and provide source access under the MIT license, except where other licenses apply. Access is limited to developers licensed by the relevant console manufacturer. W4 will remain the foundation's recommended enterprise support partner, so studios can still buy help with integration or customization. Our <a href="https://bitcoinversus.tech/2026/09/21/godot-w4-games-18-million-tencent-open-source-gaming/">earlier W4 Games coverage</a> looked at the commercial ecosystem. The December transfer changes who maintains and distributes the ports.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Why exporting is not the same as shipping</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>A Godot export pairs a game's project data with a runtime compiled for the target platform. The <a href="https://docs.godotengine.org/en/stable/tutorials/export/exporting_projects.html">export documentation</a> distinguishes a playable build from a resource-only package, which lacks the executable. A studio can keep the same scenes and scripts while swapping in a target runtime and integrating platform-specific behavior. The <a href="https://bitcoinversus.tech/2026/10/14/defold-vs-godot-vs-unity/">comparison of Defold, Godot and Unity</a> explains why engine choice and distribution tooling are separate decisions.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":40415,"sizeSlug":"full","linkDestination":"none"} -->
+<figure class="wp-block-image size-full"><img src="https://bitcoinversus.wordpress.com/wp-content/uploads/2026/12/godot-export-manager.png" alt="Godot’s public export template manager shows desktop package choices and a mobile category, but no console option." class="wp-image-40415" /><figcaption class="wp-element-caption">The public Godot template manager illustrates how runtimes are installed by target. It does not show the donated console tools. Screenshot: <a href="https://docs.godotengine.org/en/stable/tutorials/export/exporting_projects.html">Juan Linietsky, Ariel Manzur and the Godot community</a>, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>; converted to PNG without edits.</figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>The <a href="https://godotengine.org/consoles/">foundation's console guide</a> separates middleware from porting services. Middleware gives the team a runtime to build on. The team still needs to validate controller assignment, save behavior, suspend and resume, and performance on the target hardware. Console services for multiplayer or achievements may also need platform-specific project code. An <a href="https://bitcoinversus.tech/2026/09/29/gaming-microsoft-releases-a-complete-xbox-multiplayer-sample-for-godot/">Xbox multiplayer sample for Godot</a> illustrates the difference between getting the engine running and integrating a platform service.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Console release readiness checklist</h3>
+<!-- /wp:heading -->
+
+<!-- wp:details -->
+<details class="wp-block-details"><summary>Do I already have approval for the target console?</summary><!-- wp:paragraph -->
+<p>Check developer licensing with the relevant platform holder. The foundation has not announced open downloads or a replacement for approval.</p>
+<!-- /wp:paragraph --></details>
+<!-- /wp:details -->
+
+<!-- wp:details -->
+<details class="wp-block-details"><summary>Can the build run reliably on target hardware?</summary><!-- wp:paragraph -->
+<p>Test gamepad reconnects, display readability, save recovery, resume behavior and frame pacing on the target. A successful export is only a build milestone.</p>
+<!-- /wp:paragraph --></details>
+<!-- /wp:details -->
+
+<!-- wp:details -->
+<details class="wp-block-details"><summary>Is the build ready for platform review?</summary><!-- wp:paragraph -->
+<p>Budget for platform-service integration and certification work separately from middleware licensing. Confirm requirements through the platform’s licensed developer materials.</p>
+<!-- /wp:paragraph --></details>
+<!-- /wp:details -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">What studios can plan before access opens</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Porting teams can start by listing platform-specific dependencies and testing assumptions that came from PC builds. A game that stores its progress as an ordinary desktop file, for example, should separate the save format from the storage API. A team can preserve the game data while adapting the storage calls and testing loss of power or interruption during a write. Teams can also plan regression tests independently of engine upgrades; our coverage of <a href="https://bitcoinversus.tech/2026/11/22/godot-4-8-beta-4-123-fixes-gdscript-trails-november-2026/">Godot 4.8 beta fixes</a> shows why version-specific behavior belongs in a test plan.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>The practical budget change is one line item. Authorized studios may eventually avoid a middleware licensing fee, while engineering, hardware, platform-specific testing and certification still require time and money. The foundation has not published a date for general access or a Nintendo release commitment. Until it does, treat the donation as a change to the porting supply chain, not a new export button available in the public editor.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:block {"ref":33935} /-->
