@@ -1,0 +1,143 @@
+{
+  "beat": 1,
+  "category": "Bitcoin, Bitcoin Mining & Cryptocurrency",
+  "wordpress_id": 40465,
+  "title": "Superplanet Starts Trading as SUPA After Metaplanet Transfers 2,100 Bitcoin",
+  "url": "https://bitcoinversus.tech/2026/12/04/superplanet-supa-nasdaq-metaplanet-2100-bitcoin-transfer/",
+  "published_utc": "2026-12-04T21:37:14Z",
+  "published_site_time": "2026-12-04T16:37:14",
+  "archive": "archive/2026/12/40465-superplanet-metaplanet-bitcoin.gutenberg.html",
+  "archive_commit": "1346631ac2524ece6fe3fb6f42d6aeecf4ab4085",
+  "archive_blob": "b9308ca43fb0f329014fee6aef7096012486d3d7",
+  "featured_media": 40464,
+  "attachment_dimensions": [
+    1200,
+    630
+  ],
+  "chart_media": 40463,
+  "verification": {
+    "wordpress_status": "publish",
+    "signed_out_http": 200,
+    "archive_readback": true,
+    "qa_path": "qa/ledger/2026-12-04-40465-superplanet-metaplanet-bitcoin.json",
+    "approved_watermark_asset": 34354,
+    "watermark_once_bottom_left": true,
+    "smartchart_catalog_reviewed": 100,
+    "smartchart_type": 9,
+    "signed_out_layout_widths": [
+      1200,
+      390
+    ],
+    "visual_public_inspection": true,
+    "footer_ref": 33935,
+    "lead_embed_rotation": {
+      "start": 2,
+      "used": 5,
+      "style": "native interactive disclosure",
+      "next": 6,
+      "skipped": [
+        {
+          "number": 2,
+          "reason": "No relevant first-party video for the December closing and ticker change located."
+        },
+        {
+          "number": 3,
+          "reason": "Exact CEO post rendered standalone; native iframe stayed hidden in theme test, and WordPress stripped explicit iframe on render. Removed from final post."
+        },
+        {
+          "number": 4,
+          "reason": "Methodology PDF returns 200 and remains linked; native inline PDF capability not verified/browser reports PDF viewer disabled. Story leads with the SEC HTML closing filings, not the PDF research rotation."
+        }
+      ]
+    }
+  },
+  "qa_status": "PUBLISHED & FULLY VERIFIED",
+  "notes": "Dec 1 close, Dec 2 SEC disclosure, Dec 3 SUPA start. Existing issuer, not IPO. Dec 4 methodology illustration uses mixed dates; 2,100 BTC transferred internally.",
+  "series": "Professional Technology News",
+  "direction": "forward with wrap",
+  "cycle_identifier": "existing professional cycle wrapped from beat 11 post #40449",
+  "next_eligible": {
+    "number": 2,
+    "category": "ASICs & Semiconductors",
+    "eligibility": "Continue after verified professional beat 1; independent of primary and other cycles."
+  },
+  "primary_sources": [
+    "https://www.sec.gov/Archives/edgar/data/1621672/000143774926038615/ex_1053202.htm",
+    "https://ir.superplanet.com/news-events/press-releases/detail/313/metaplanet-launches-superplanet-on-nasdaq-completing-2100",
+    "https://www.sec.gov/Archives/edgar/data/1621672/000143774926038615/slgg20261113d_8k.htm",
+    "https://metaplanet.jp/disclosure-pdf/140120261204591916.pdf",
+    "https://www.nasdaq.com/market-activity/stocks/supa"
+  ],
+  "dedup": {
+    "wordpress_statuses": [
+      "publish",
+      "draft",
+      "pending",
+      "future",
+      "private"
+    ],
+    "word": "Superplanet",
+    "only_current_draft": 40465,
+    "archive_scan": "No prior exact event match in main archive/editorial/qa for Superplanet, 90.91% with Metaplanet, or exact Dec 4 PDFs."
+  },
+  "numbers": {
+    "common_only_percent": 92.158186651,
+    "with_668023_prefunded_warrants_percent": 90.910555564,
+    "illustrative_subsidiary_btc": 2155,
+    "illustrative_attributed_btc": 1959,
+    "illustrative_difference_btc": 196,
+    "illustrative_attributed_group": 43859,
+    "balances": "mixed-date issuer illustration; not a blockchain balance or sale"
+  },
+  "browser": {
+    "draft": "Exact server-rendered saved draft body, on live matching theme; verified chart, cover, QR decoded as image and disclosure.",
+    "public": [
+      {
+        "w": 1200,
+        "http": 200,
+        "overflow": 0,
+        "seo": [
+          "https://bitcoinversus.tech/2026/12/04/superplanet-supa-nasdaq-metaplanet-2100-bitcoin-transfer/",
+          "Superplanet began trading as SUPA on Nasdaq after Metaplanet moved 2,100 BTC into the subsidiary. The transfer did not add coins to the group’s treasury.",
+          "max-image-preview:large"
+        ],
+        "xStatus": "not used",
+        "disclosure": true,
+        "links": 8
+      },
+      {
+        "w": 390,
+        "http": 200,
+        "overflow": 0,
+        "seo": [
+          "https://bitcoinversus.tech/2026/12/04/superplanet-supa-nasdaq-metaplanet-2100-bitcoin-transfer/",
+          "Superplanet began trading as SUPA on Nasdaq after Metaplanet moved 2,100 BTC into the subsidiary. The transfer did not add coins to the group’s treasury.",
+          "max-image-preview:large"
+        ],
+        "xStatus": "not used",
+        "disclosure": true,
+        "links": 8
+      }
+    ]
+  },
+  "links": "4 internal and 4 external HTTP 200; Nasdaq confirmed separately by web read but shell 503, not linked in article.",
+  "media_checks": "Exact hosted cover and chart RGB; actual chart visually inspected; disclosure tested by keyboard/Tap, expands and collapses.",
+  "social_search": {
+    "platforms": [
+      "X",
+      "Reddit",
+      "YouTube",
+      "LinkedIn",
+      "Facebook",
+      "Instagram",
+      "TikTok",
+      "Threads",
+      "Telegram",
+      "Bluesky"
+    ],
+    "limitation": "Indexed coverage only; TikTok blocked by robots."
+  },
+  "open_defects": [],
+  "authorized_exceptions": [],
+  "learning": "Test a native embed within the actual page theme before keeping it; use issuer HTML closing date and separate mixed-date modeled numbers."
+}
