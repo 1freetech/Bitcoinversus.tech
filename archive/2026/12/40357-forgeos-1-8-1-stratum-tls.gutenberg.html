@@ -1,0 +1,45 @@
+<!-- wp:paragraph -->
+<p><a href="https://github.com/WantClue/forge-os/releases/tag/v1.8.1">ForgeOS 1.8.1 arrived December 2</a> with two changes for BitForge Nano operators: the maintainer lists fixes for Stratum connections using TLS, and the dashboard now recognizes SoloLuck and can link to a miner’s statistics. The release notes do not say which TLS checks changed. The SoloLuck link does not switch the miner to a new pool.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>The <a href="https://github.com/WantClueTechnologies/BitForge-Nano">BitForge Nano is an open hardware Bitcoin miner</a> built around BM1370 mining chips and an ESP32-S3 controller. The controller runs the firmware and maintains the network connection. If a connection fails, functioning hash chips alone cannot keep receiving work or submit shares to the intended pool. That is separate from how a pool writes its shares to disk, the focus of the <a href="https://bitcoinversus.tech/2026/12/04/hydrapool-2-7-0-linux-bitcoin-mining-share-storage-migration/">Hydrapool release</a>.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:video {"id":40355} -->
+<figure class="wp-block-video"><video controls preload="metadata" src="https://bitcoinversus.wordpress.com/wp-content/uploads/2026/12/forgeos-stratum-tls-explainer.mp4"></video><figcaption class="wp-element-caption">BitcoinVersus.tech explainer: What TLS adds to a mining pool connection. Captions are built into the video.</figcaption></figure>
+<!-- /wp:video -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Encryption and identity are different checks</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Stratum lets a pool send mining jobs and lets a miner submit shares, which show that it did work at the pool’s requested difficulty. Transport Layer Security, or TLS, can protect that exchange in transit. A client also needs a way to confirm the server is the one it meant to reach. The <a href="https://www.rfc-editor.org/rfc/rfc9525">IETF’s service-identity standard</a> describes how clients match the expected service identity against the server certificate.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>For a miner, an encrypted session isn't by itself proof of correct pool identity. That distinction mattered in <a href="https://bitcoinversus.tech/2026/11/26/bitcoin-mining-hashrate-hijacking-braiins-stratum-v1-november-2026/">Braiins’ earlier reporting on unencrypted mining connections</a> and in the separate <a href="https://bitcoinversus.tech/2026/12/02/warpaxe-0151-0152-mining-pool-authentication-fallback-boot-crash-december-2026/">WarpAxe firmware coverage</a>. Neither report establishes how ForgeOS 1.8.1 handles a given certificate, hostname or fallback. No live handshake, fallback behavior or pool interoperability was tested for the article.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":40354,"sizeSlug":"full","linkDestination":"none"} -->
+<figure class="wp-block-image size-full"><img src="https://bitcoinversus.wordpress.com/wp-content/uploads/2026/12/forgeos-pool-tls-diagram.png" alt="Encryption protects traffic in transit; server identity confirms the miner reached the intended pool endpoint." class="wp-image-40354" /><figcaption class="wp-element-caption">Encrypting the connection and checking the pool’s identity are separate tasks. Conceptual diagram: BitcoinVersus.tech.</figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>TLS and Stratum V2 are also not interchangeable labels. A Stratum V1 session can run over TLS without becoming V2. ForgeOS’s <a href="https://github.com/WantClue/forge-os/releases/tag/v1.8">November 4 release notes</a> already list V2 work. The December patch does not announce a new V2 rollout, and a protocol label does not tell you whether a pool supports every feature, such as <a href="https://bitcoinversus.tech/2026/11/22/foundry-usa-pool-stratum-v2-customer-testing-miner-job-declaration-november-2026/">letting miners submit their own block templates</a>.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">A stats link, not a pool preset</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>The <a href="https://github.com/WantClue/forge-os/pull/41">SoloLuck contribution</a> recognizes a hostname the miner has already entered and displays a link to the matching stats page. It does not add a connection preset, set a port or move mining traffic. If you update, confirm that the primary and fallback destinations still match the pool’s own instructions. A stats link is useful for checking credited shares, not for verifying the identity of a network peer.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>BitcoinVersus.tech matched the three published downloads to the SHA-256 digests shown by GitHub. That verifies the files retrieved, not how they behave once installed. The maintainer has not provided enough detail in the release notes to say whether any given TLS failure or certificate issue is resolved.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:block {"ref":33935} /-->
