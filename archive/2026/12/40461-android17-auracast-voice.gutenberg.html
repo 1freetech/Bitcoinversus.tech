@@ -1,0 +1,51 @@
+<!-- wp:paragraph -->
+<p>Google’s December Android 17 release puts a phone microphone on the other side of Bluetooth audio: a supported handset can now send live speech to nearby people using compatible earbuds, headphones or hearing devices. Google <a href="https://blog.google/products-and-platforms/platforms/android/android-17-december-2026-release/">announced the Auracast voice preview on December 1</a>. The feature is part of the operating-system release, separate from December’s <a href="https://bitcoinversus.tech/2026/12/02/android-december-drop-tap-to-share-asl-transcription-december-2026/">tap-to-share and sign-language transcription update</a>.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">One microphone, many listeners</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>In an ordinary one-to-one Bluetooth audio connection, the phone sends audio to a particular device over a connection set up for that device. With Auracast, the transmitter announces that a stream is available and sends audio packets that multiple in-range receivers can tune into. The <a href="https://www.bluetooth.com/auracast/how-it-works/">Bluetooth Special Interest Group’s description</a> separates the transmitter, the assistant that helps locate and select the broadcast, and the receiver that plays the audio. The assistant and receiver can be separate devices, such as a phone that selects a stream for hearing aids.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Google says a speaker can use the phone’s built-in microphone or a connected wired headset microphone. The Bluetooth broadcast carries live voice; it does not create a group call or give listeners a return microphone channel. Nor does every Bluetooth headset automatically qualify. As with <a href="https://bitcoinversus.tech/2026/11/29/apple-iphone-duo-camera-face-unlock-ios-27-3-beta-biometric-security-2026/">handset features that depend on a particular camera and software combination</a>, the Android version alone does not tell you what the hardware can do.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Discovery and playback are separate</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>A QR scan or a near-field communication (NFC) tap can help a listener join a public broadcast; neither carries the live audio. The phone can also show nearby streams in the Audio streams tile or send a notification when one is available. Discovery only tells the listener what is available nearby. The receiving device still needs support for the <a href="https://bitcoinversus.tech/2026/10/08/what-is-bluetooth/">Bluetooth</a> broadcast itself.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":40460,"sizeSlug":"full","linkDestination":"none"} -->
+<figure class="wp-block-image size-full"><img src="https://bitcoinversus.wordpress.com/wp-content/uploads/2026/12/aosp-broadcast-requirements.png" alt="Three Android compatibility requirements for a device that reports support as an LE Audio broadcast source." class="wp-image-40460" /><figcaption class="wp-element-caption">Android specifies separate technical requirements for devices that report broadcast-source support, including periodic advertising. Cropped from the <a href="https://source.android.com/docs/compatibility/17/android-17-cdd?hl=en">Android Open Source Project compatibility definition</a> under the <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0 license</a>.</figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>The <a href="https://developer.android.com/develop/connectivity/bluetooth/ble-audio/overview">Android developer guide</a> distinguishes general Low Energy Audio support from broadcast-source support. The latter tells software whether a phone supports the broadcast role. It does not establish that Google’s microphone preview is enabled on that phone. Google’s <a href="https://support.google.com/pixelphone/thread/479958812/google-pixel-update-december-2026">December Pixel update notice</a> describes a rollout in phases by device and carrier; its software update list is not a compatibility list for each preview feature.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:details -->
+<details class="wp-block-details"><summary>Can a phone join without an NFC tap?</summary><!-- wp:paragraph -->
+<p>Yes, on a compatible phone. Google also lists the Audio streams Quick Settings tile and QR scanning as ways to find and join a public broadcast. The tap is one way to get the information needed to join; compatible receivers still get the sound via Bluetooth LE Audio.</p>
+<!-- /wp:paragraph --></details>
+<!-- /wp:details -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">What changes for hearing access</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>The microphone preview expands on earlier Android work that let <a href="https://blog.google/feed/auracast-hearing-aids-earbuds/">compatible hearing aids receive public Auracast streams</a>. Google also says the December release can offer on-device captions and translation for connected broadcasts, alongside hearing-aid controls on the lock screen. Captions complement the audio; they do not replace <a href="https://bitcoinversus.tech/2026/11/29/apple-tv-sign-language-interpretation-asl-bsl-november-2026/">sign-language interpretation</a> or make an incompatible receiver play a broadcast.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>For a classroom or public venue, a phone can be a useful way to try the setup with compatible receivers, but the announcement does not establish usable range, room coverage or latency. Check the source phone and each listener’s device together before relying on the preview as the only way to hear an announcement.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:block {"ref":33935} /-->
