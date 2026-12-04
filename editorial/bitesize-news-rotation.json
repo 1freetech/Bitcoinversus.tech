@@ -1,13 +1,44 @@
 {
   "rotation": "Bitesize News",
-  "updated_date": "2026-12-03",
-  "current_category_number": 12,
-  "current_category": "Cybersecurity",
+  "updated_date": "2026-12-04",
+  "current_category_number": 13,
+  "current_category": "Robotics & Automation",
   "next_eligible": {
-    "number": 12,
-    "category": "Cybersecurity"
+    "number": 13,
+    "category": "Robotics & Automation"
   },
   "last_published": {
+    "number": 12,
+    "category": "Cybersecurity",
+    "wordpress_id": 40338,
+    "title": "NerdQAxe Ships Two Security Updates as New Features Move to Rust",
+    "url": "https://bitcoinversus.tech/2026/12/04/nerdqaxe-stable-firmware-security-updates-rust-feature-freeze/",
+    "status": "PUBLISHED AND VERIFIED",
+    "published_utc": "2026-12-04T05:29:49Z",
+    "archive_path": "archive/2026/12/40338-nerdqaxe-stable-firmware-security-updates.gutenberg.html",
+    "archive_commit": "540ff92a60a145976209f9d63ad5ee272f498776",
+    "archive_blob": "df86b8fcaf1683a48ca642a41d77087a170fcf5e",
+    "public_http_status": 200,
+    "featured_media": 40337,
+    "diagram_media": 40336,
+    "qa_path": "qa/ledger/2026-12-04-40338-bitesize-nerdqaxe-stable-security.json",
+    "lead_embed_rotation": {
+      "used": 5,
+      "style": "interactive tool",
+      "skipped": [
+        {
+          "number": 3,
+          "reason": "Targeted public-source search did not verify an originating social post announcing these stable tags."
+        },
+        {
+          "number": 4,
+          "reason": "Primary release notes are HTML; no authentic relevant public PDF was found."
+        }
+      ],
+      "next": 6
+    }
+  },
+  "previous_evidence": {
     "number": 11,
     "category": "Programming",
     "wordpress_id": 40174,
@@ -23,8 +54,7 @@
     "video_media": 40226,
     "qa_path": "qa/ledger/2026-12-03-40174-bitesize-kotlin-25-published.json"
   },
-  "previous_evidence": "archive/2026/12/40127-sure-adtran-170-ethernet-backhaul-guernsey-jersey-isle-of-man.gutenberg.html",
-  "advance_authorization": "Standing editor authorization. Moved only after visual, playback, and exact archive verification.",
+  "advance_authorization": "Existing autonomous hourly mining publication instructions; exact publicly verified Bitesize #12 article and archive readback.",
   "scope": "Independent Bitesize News only; all other rotation files unchanged.",
   "provenance": "New dedicated cursor file created because attempted existing cursor paths returned 404; historical publication ledgers retained.",
   "history": [
@@ -100,6 +130,37 @@
       "chart_media": 40224,
       "video_media": 40226,
       "qa_path": "qa/ledger/2026-12-03-40174-bitesize-kotlin-25-published.json"
+    },
+    {
+      "number": 12,
+      "category": "Cybersecurity",
+      "wordpress_id": 40338,
+      "title": "NerdQAxe Ships Two Security Updates as New Features Move to Rust",
+      "url": "https://bitcoinversus.tech/2026/12/04/nerdqaxe-stable-firmware-security-updates-rust-feature-freeze/",
+      "status": "PUBLISHED AND VERIFIED",
+      "published_utc": "2026-12-04T05:29:49Z",
+      "archive_path": "archive/2026/12/40338-nerdqaxe-stable-firmware-security-updates.gutenberg.html",
+      "archive_commit": "540ff92a60a145976209f9d63ad5ee272f498776",
+      "archive_blob": "df86b8fcaf1683a48ca642a41d77087a170fcf5e",
+      "public_http_status": 200,
+      "featured_media": 40337,
+      "diagram_media": 40336,
+      "qa_path": "qa/ledger/2026-12-04-40338-bitesize-nerdqaxe-stable-security.json",
+      "lead_embed_rotation": {
+        "used": 5,
+        "style": "interactive tool",
+        "skipped": [
+          {
+            "number": 3,
+            "reason": "Targeted public-source search did not verify an originating social post announcing these stable tags."
+          },
+          {
+            "number": 4,
+            "reason": "Primary release notes are HTML; no authentic relevant public PDF was found."
+          }
+        ],
+        "next": 6
+      }
     }
   ]
 }
