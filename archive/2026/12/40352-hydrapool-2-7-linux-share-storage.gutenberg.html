@@ -1,0 +1,65 @@
+<!-- wp:paragraph -->
+<p><a href="https://github.com/256foundation/hydrapool/releases/tag/v2.7.0">Hydrapool 2.7.0 shipped on November 30</a> with a change for operators who host their own Bitcoin mining pool: a dedicated worker now saves accepted shares so miner connections no longer wait for the corresponding database writes. The Linux release also changes the on-disk store on first startup. Operators who want a way back to 2.6.0 need to preserve a copy from before the upgrade.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>A share shows that a miner completed enough work to meet the pool’s target, even if the work does not find a Bitcoin block. A pool can receive thousands of shares between blocks. With pay-per-last-N-shares, or PPLNS, the pool allocates eligible rewards using a window of recent shares rather than paying a fixed amount for each share. Our <a href="https://bitcoinversus.tech/2026/10/11/centralized-vs-decentralized-vs-solo-bitcoin-mining-pools/">guide to solo and shared mining pools</a> covers why those arrangements behave differently.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">What changed on the miner connection</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Stratum carries jobs and share submissions between miners and the pool. In Hydrapool 2.7.0, writing accepted shares to disk is a separate job from handling the miner’s connection. If storage slows down, moving writes out of the connection handler removes one source of waiting there. Storage still has to keep up, and the release notes do not report measured latency, throughput or changes in miners’ share acceptance rates.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":40350,"sizeSlug":"full","linkDestination":"none"} -->
+<figure class="wp-block-image size-full"><img src="https://bitcoinversus.wordpress.com/wp-content/uploads/2026/12/hydrapool-share-worker-diagram.png" alt="Stratum miner connections pass accepted shares to a separate worker that handles database writes." class="wp-image-40350" /><figcaption class="wp-element-caption">Hydrapool 2.7.0 sends accepted shares to a dedicated storage worker. Conceptual diagram, not performance data. BitcoinVersus.tech.</figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>Hydrapool’s <a href="https://hydrapool.org/explanation/two-ledgers">documentation on the two accounting models</a> distinguishes an operator-run pool from a peer-validated sharechain. The release updates the shared P2Pool V2 library to 0.19.1, but running Hydrapool in its normal operator mode does not turn it into a peer-run pool. How shares are saved is also separate from <a href="https://bitcoinversus.tech/2026/11/22/datum-gateway-051-foreman-own-block-templates-bitcoin-mining-2026/">who builds the block template</a> or <a href="https://bitcoinversus.tech/2026/12/04/gridpool-bitcoin-mining-payout-accounting-advisory-beta-fix/">whether a payout is recorded on Bitcoin’s active chain</a>.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">What to check before upgrading</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>The publisher says the upgraded store cannot be read by 2.6.0 or earlier. Keep the previous configuration and a separate pre-upgrade backup of the store. The packaged example uses <code>mode = "hydrapool"</code> for operator-run PPLNS; the release notes say leaving out that mode selects P2Pool V2 sharechain mode. Open the item that applies to your setup:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:group {"className":"hydrapool-upgrade-guide","layout":{"type":"default"}} -->
+<div class="wp-block-group hydrapool-upgrade-guide">
+<!-- wp:details -->
+<details class="wp-block-details"><summary>I already run Hydrapool 2.6.0 or older</summary>
+<!-- wp:paragraph -->
+<p>Keep a copy of the pre-upgrade store separate from the working directory. Rolling back means restoring that older copy with the older software; changes recorded after that backup are not in it.</p>
+<!-- /wp:paragraph -->
+</details>
+<!-- /wp:details -->
+
+<!-- wp:details -->
+<details class="wp-block-details"><summary>I am starting a standalone PPLNS pool</summary>
+<!-- wp:paragraph -->
+<p>Check the supplied configuration against the release notes. The example explicitly selects Hydrapool mode, rather than relying on the fallback mode.</p>
+<!-- /wp:paragraph -->
+</details>
+<!-- /wp:details -->
+
+<!-- wp:details -->
+<details class="wp-block-details"><summary>I use the foundation’s public endpoint</summary>
+<!-- wp:paragraph -->
+<p>A pool you host is not the same as the public donation instance. The operator’s public-instance documentation says the donation endpoint pays the foundation, not connected miners.</p>
+<!-- /wp:paragraph -->
+</details>
+<!-- /wp:details -->
+</div>
+<!-- /wp:group -->
+
+<!-- wp:paragraph -->
+<p>BitcoinVersus.tech downloaded both the x86-64 and ARM64 Linux archives, matched them to the publisher’s SHA-256 checksums and inspected the main binaries’ architecture headers. Those checks confirm the archives and their target architectures, not migration behavior or live pool performance. The public <a href="https://hydrapool.org/reference/public-instances">256 Foundation instance</a> is a donation endpoint, not a default payout pool for connected miners. The software release is also separate from the <a href="https://bitcoinversus.tech/2026/12/04/nairobi-node-nbo-open-source-bitcoin-mining-lab-developers/">new Nairobi mining lab partnership</a>; the project did not attribute the update to the lab.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:block {"ref":33935} /-->
