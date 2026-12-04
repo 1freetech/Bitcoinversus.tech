@@ -1,0 +1,45 @@
+<!-- wp:paragraph -->
+<p><a href="https://www.256foundation.org/newsroom/open-source-mining-lab-node-nbo">The 256 Foundation announced on December 3</a> that it is joining an open-source Bitcoin mining lab at Node NBO in Nairobi: engineers will be able to work on mining software and hardware at the bench and test their changes at Gridless sites. The foundation says its role includes bringing the open mining stack, helping review designs and giving developers a way to submit changes to the projects that maintain the code.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Gridless co-founder Erik Hersman outlined the lab, and the foundation named Gridless, Btrust and Block’s Proto team as other partners. The announcement described benches, grants and access to rural test sites. It did not specify a grant amount, a lab opening date, the first sites that would host tests or any software release produced by the lab.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Which part would an engineer change?</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>A mining stack splits the work across several components. <a href="https://emberone.org/">Ember One</a> is a reference design for the hashboard, where specialized chips perform the repeated hash computations. <a href="https://github.com/256foundation/libreboard">Libre Board</a> is the reference design for the controller, which connects the compute module to the hashboards. The board rendering shows that boundary: the controller carries connectors and the compute module rather than the array of mining chips.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":40346,"sizeSlug":"full","linkDestination":"none"} -->
+<figure class="wp-block-image size-full"><img src="https://bitcoinversus.wordpress.com/wp-content/uploads/2026/12/nbo-libre-board-source-render.png" alt="Front-side CAD render of Libre Board, including its compute module area and hashboard connectors." class="wp-image-40346" /><figcaption class="wp-element-caption"><a href="https://github.com/256foundation/libreboard/blob/b1065108ce819d418a3cc63e42e48c2789c0ff73/assets/renders/libreboard_front.png">Official Libre Board CAD render</a> by the 256 Foundation’s Libre Board project, <a href="https://github.com/256foundation/libreboard/blob/b1065108ce819d418a3cc63e42e48c2789c0ff73/LICENSE">CERN-OHL-S-2.0</a>, unchanged. It shows the reference design, not hardware photographed at Node NBO.</figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p><a href="https://mujina.org/">Mujina</a> is the firmware that runs the mining hardware. Work on a board driver or a temperature-reading discrepancy belongs there, rather than in the pool’s payout code. We previously covered <a href="https://bitcoinversus.tech/2026/11/19/mujina-open-source-bitcoin-miner-firmware-s19-installer-2026/">Mujina’s separate Antminer installer work</a>; the Nairobi announcement adds a route for new contributors to test and submit changes, not a claim of broader hardware compatibility.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p><a href="https://hydrapool.org/explanation/status">Hydrapool</a> is the separate Rust pool project. It records shares and calculates payouts for an operator-run pool. That layer also differs from <a href="https://bitcoinversus.tech/2026/11/22/datum-gateway-051-foreman-own-block-templates-bitcoin-mining-2026/">DATUM’s approach to miner-selected block templates</a>. And as the <a href="https://bitcoinversus.tech/2026/12/04/gridpool-bitcoin-mining-payout-accounting-advisory-beta-fix/">recent GridPool disclosure</a> showed in a separate project, pool accounting is not the same thing as validating a Bitcoin block.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">What would count as progress?</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Consider a contributor adding support for a controller revision. A useful bench result would identify the hardware and firmware build, say what was measured and give another engineer enough information to reproduce the ordinary operating result. A field retest could show whether the change still works under longer runs or on a second unit. Neither step alone puts the change into a release. A public pull request gives the maintainer a specific change and its evidence to review.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":40345,"sizeSlug":"full","linkDestination":"none"} -->
+<figure class="wp-block-image size-full"><img src="https://bitcoinversus.wordpress.com/wp-content/uploads/2026/12/nbo-bench-to-upstream.png" alt="An illustrative sequence goes from bench testing to field retesting, then submission to upstream maintainers." class="wp-image-40345" /><figcaption class="wp-element-caption">An illustrative route from a local hardware test to a public code contribution. Diagram: BitcoinVersus.tech.</figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>The foundation says lab artifacts such as bench tooling, diagnostics and test results can live in <a href="https://github.com/256foundation">its public GitHub organization</a>. That matters more than a demonstration on one rig. The milestones worth watching are a reproducible report, a merged change and a release that carries it. The open mining projects already have public work underway, including the foundation’s <a href="https://bitcoinversus.tech/2026/12/01/256-foundation-red-team-mining-firmware-security-advent-calendar-december-2026/">separate security disclosure program</a>. Neither existing code nor an announced lab partnership should be counted as a new lab result.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:block {"ref":33935} /-->
