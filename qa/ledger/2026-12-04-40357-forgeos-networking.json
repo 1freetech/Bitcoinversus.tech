@@ -1,0 +1,88 @@
+{
+  "slot": "2026-12-04T09:30:00Z",
+  "post": {
+    "category_number": 9,
+    "category": "Networking & Fiber Optics",
+    "wordpress_id": 40357,
+    "title": "ForgeOS 1.8.1 Ships Stratum TLS Fixes for BitForge Nano Miners",
+    "url": "https://bitcoinversus.tech/2026/12/04/forgeos-1-8-1-bitforge-nano-stratum-tls-fixes/",
+    "published_site_time": "2026-12-04T04:39:13",
+    "published_at_utc": "2026-12-04T09:39:13Z",
+    "archive": "archive/2026/12/40357-forgeos-1-8-1-stratum-tls.gutenberg.html",
+    "archive_commit": "d8672598510dd0583af67d02b8b0ebd010b4843a",
+    "archive_blob": "9746737465dc5e8b2eb8ded55a00ae73adab4a4e",
+    "archive_exact_readback": true,
+    "status": "published and independently verified",
+    "verification": {
+      "signed_out_http": 200,
+      "canonical_match": true,
+      "widths": [
+        1200,
+        390
+      ],
+      "internal_links_http_200": 4,
+      "source_links_http_200": 5,
+      "featured_media": 40356,
+      "cover_dimensions": [
+        1200,
+        630
+      ],
+      "cover_style": "cinematic anime",
+      "approved_watermark_asset": 34354,
+      "diagram_media": 40354,
+      "native_video_media": 40355,
+      "actual_decoded_video_frames": [
+        34,
+        34
+      ],
+      "smartchart_catalog_reviewed": 100,
+      "smartchart_selected": null,
+      "footer_ref": 33935,
+      "footer_wording": "our research initiatives",
+      "donation_qr_id": 24043,
+      "qa": "qa/ledger/2026-12-04-40357-forgeos-networking.json",
+      "lead_embed_rotation": {
+        "start": 6,
+        "used": 6,
+        "style": "original open-captioned explainer",
+        "skipped": [],
+        "next": 1
+      }
+    },
+    "limitations": [
+      "Maintainer's nonspecific TLS fix note cannot establish exact authentication, hostname, failure or fallback behavior. No patch reproduction, flash, Stratum endpoint testing or runtime assertions.",
+      "No exact originating release social was verified in targeted discovery; TikTok robots blocked.",
+      "Signed-in preview unavailable. Signed-out live audit inspected on both widths, QR displayed but not scanned."
+    ]
+  },
+  "primary_sources": [
+    "https://github.com/WantClue/forge-os/releases/tag/v1.8.1",
+    "https://github.com/WantClue/forge-os/releases/tag/v1.8",
+    "https://github.com/WantClue/forge-os/pull/41",
+    "https://www.rfc-editor.org/rfc/rfc9525",
+    "https://github.com/WantClueTechnologies/BitForge-Nano"
+  ],
+  "software_release_published": "2026-12-02T08:48:45Z",
+  "artifact_sha256_verified": {
+    "factory": "d98b3dd19fb4243dc61acd8332b3e929651fec09be4741b5169271a16670ad76",
+    "firmware": "8a04aba6951b9c9872aa5bf0810bf8769ea5ae060992c303da6292bcba132ced",
+    "web_ui": "96dbe29ca25dc45f4e95b5fcc97e747647f49d8d4ee86af6b3e71e018c38acc9"
+  },
+  "verified_editorial_distinction": "Public SoloLuck shortcut adds stats link only, not pool preset. Prior v1.8 already lists Stratum V2 work.",
+  "dedup": {
+    "exact_match": false,
+    "related_prior_warpaxe": 39779,
+    "related_prior_braiins": 35610
+  },
+  "asset_qa": {
+    "cover_diagram_hosted_rgba_exact": true,
+    "mark_once": [
+      16,
+      544
+    ],
+    "video_byte_exact_and_full_ffmpeg_decode": true,
+    "open_captions": true,
+    "live_screenshots_visually_inspected": true
+  },
+  "chart_selection": "No quantitative dataset. Qualitative diagram is better than a quantitative plot."
+}

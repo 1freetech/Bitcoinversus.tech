@@ -33,16 +33,16 @@
   ],
   "reconciliation_note": "New standalone primary-news ledger created because no existing canonical primary-news cursor file was located. Previous cursor inferred from WordPress #38250 (semiconductors); historical independent-series assignment not confirmed. Other series untouched.",
   "last_confirmed_publication": {
-    "category_number": 10,
-    "category": "Linux, Windows & Software",
-    "wordpress_id": 40352,
-    "title": "Hydrapool 2.7.0 Moves Bitcoin Mining Share Writes Off Miner Connections",
-    "url": "https://bitcoinversus.tech/2026/12/04/hydrapool-2-7-0-linux-bitcoin-mining-share-storage-migration/",
-    "published_site_time": "2026-12-04T03:38:27",
-    "published_at_utc": "2026-12-04T08:38:27Z",
-    "archive": "archive/2026/12/40352-hydrapool-2-7-linux-share-storage.gutenberg.html",
-    "archive_commit": "006ffed7803cd40213abd8d9e6aef19d64949e05",
-    "archive_blob": "47cd018a8ec7e7aabbb7ee9712aa7ea79653c985",
+    "category_number": 9,
+    "category": "Networking & Fiber Optics",
+    "wordpress_id": 40357,
+    "title": "ForgeOS 1.8.1 Ships Stratum TLS Fixes for BitForge Nano Miners",
+    "url": "https://bitcoinversus.tech/2026/12/04/forgeos-1-8-1-bitforge-nano-stratum-tls-fixes/",
+    "published_site_time": "2026-12-04T04:39:13",
+    "published_at_utc": "2026-12-04T09:39:13Z",
+    "archive": "archive/2026/12/40357-forgeos-1-8-1-stratum-tls.gutenberg.html",
+    "archive_commit": "d8672598510dd0583af67d02b8b0ebd010b4843a",
+    "archive_blob": "9746737465dc5e8b2eb8ded55a00ae73adab4a4e",
     "archive_exact_readback": true,
     "status": "published and independently verified",
     "verification": {
@@ -53,54 +53,43 @@
         390
       ],
       "internal_links_http_200": 4,
-      "source_links_http_200": 3,
-      "featured_media": 40351,
+      "source_links_http_200": 5,
+      "featured_media": 40356,
       "cover_dimensions": [
         1200,
         630
       ],
-      "cover_style": "photorealistic",
+      "cover_style": "cinematic anime",
       "approved_watermark_asset": 34354,
-      "diagram_media": 40350,
-      "interactive_control_toggles": {
-        "desktop_keyboard": 3,
-        "mobile_touch": 3
-      },
+      "diagram_media": 40354,
+      "native_video_media": 40355,
+      "actual_decoded_video_frames": [
+        34,
+        34
+      ],
       "smartchart_catalog_reviewed": 100,
       "smartchart_selected": null,
       "footer_ref": 33935,
       "footer_wording": "our research initiatives",
       "donation_qr_id": 24043,
-      "qa": "qa/ledger/2026-12-04-40352-hydrapool-2-7-linux.json",
+      "qa": "qa/ledger/2026-12-04-40357-forgeos-networking.json",
       "lead_embed_rotation": {
-        "start": 2,
-        "used": 5,
-        "style": "interactive upgrade guide",
-        "skipped": [
-          {
-            "number": 2,
-            "reason": "No pertinent source footage for the share worker or store migration. Old Telehash donation demonstrations are not release evidence."
-          },
-          {
-            "number": 3,
-            "reason": "No genuine originating social post announcing v2.7.0 was found in targeted social search; old Umbrel packaging mention and release aggregators are not equivalents."
-          },
-          {
-            "number": 4,
-            "reason": "Official release and docs are HTML; no relevant official PDF or comparable embeddable document."
-          }
-        ],
-        "next": 6
+        "start": 6,
+        "used": 6,
+        "style": "original open-captioned explainer",
+        "skipped": [],
+        "next": 1
       }
     },
     "limitations": [
-      "Both official Linux release archive SHA-256 values and ELF machine headers were independently checked. No code execution, production migration, pool connection, share latency or throughput test.",
-      "Signed-in preview unavailable. Signed-out direct browser functional/visual audit passed at both widths; QR displayed, not scanned."
+      "Maintainer's nonspecific TLS fix note cannot establish exact authentication, hostname, failure or fallback behavior. No patch reproduction, flash, Stratum endpoint testing or runtime assertions.",
+      "No exact originating release social was verified in targeted discovery; TikTok robots blocked.",
+      "Signed-in preview unavailable. Signed-out live audit inspected on both widths, QR displayed but not scanned."
     ]
   },
   "next_category": {
-    "number": 9,
-    "name": "Networking & Fiber Optics"
+    "number": 8,
+    "name": "Data Centers"
   },
   "history": [
     {
@@ -2984,6 +2973,61 @@
         "Both official Linux release archive SHA-256 values and ELF machine headers were independently checked. No code execution, production migration, pool connection, share latency or throughput test.",
         "Signed-in preview unavailable. Signed-out direct browser functional/visual audit passed at both widths; QR displayed, not scanned."
       ]
+    },
+    {
+      "category_number": 9,
+      "category": "Networking & Fiber Optics",
+      "wordpress_id": 40357,
+      "title": "ForgeOS 1.8.1 Ships Stratum TLS Fixes for BitForge Nano Miners",
+      "url": "https://bitcoinversus.tech/2026/12/04/forgeos-1-8-1-bitforge-nano-stratum-tls-fixes/",
+      "published_site_time": "2026-12-04T04:39:13",
+      "published_at_utc": "2026-12-04T09:39:13Z",
+      "archive": "archive/2026/12/40357-forgeos-1-8-1-stratum-tls.gutenberg.html",
+      "archive_commit": "d8672598510dd0583af67d02b8b0ebd010b4843a",
+      "archive_blob": "9746737465dc5e8b2eb8ded55a00ae73adab4a4e",
+      "archive_exact_readback": true,
+      "status": "published and independently verified",
+      "verification": {
+        "signed_out_http": 200,
+        "canonical_match": true,
+        "widths": [
+          1200,
+          390
+        ],
+        "internal_links_http_200": 4,
+        "source_links_http_200": 5,
+        "featured_media": 40356,
+        "cover_dimensions": [
+          1200,
+          630
+        ],
+        "cover_style": "cinematic anime",
+        "approved_watermark_asset": 34354,
+        "diagram_media": 40354,
+        "native_video_media": 40355,
+        "actual_decoded_video_frames": [
+          34,
+          34
+        ],
+        "smartchart_catalog_reviewed": 100,
+        "smartchart_selected": null,
+        "footer_ref": 33935,
+        "footer_wording": "our research initiatives",
+        "donation_qr_id": 24043,
+        "qa": "qa/ledger/2026-12-04-40357-forgeos-networking.json",
+        "lead_embed_rotation": {
+          "start": 6,
+          "used": 6,
+          "style": "original open-captioned explainer",
+          "skipped": [],
+          "next": 1
+        }
+      },
+      "limitations": [
+        "Maintainer's nonspecific TLS fix note cannot establish exact authentication, hostname, failure or fallback behavior. No patch reproduction, flash, Stratum endpoint testing or runtime assertions.",
+        "No exact originating release social was verified in targeted discovery; TikTok robots blocked.",
+        "Signed-in preview unavailable. Signed-out live audit inspected on both widths, QR displayed but not scanned."
+      ]
     }
   ],
   "supplemental_publications": [
@@ -4337,5 +4381,5 @@
     "rule": "No company is categorically excluded, including AWS and Amazon. Historical exclusion records remain factual."
   },
   "direction": "descending",
-  "rotation_status": "Descending primary-news cursor #9 Networking & Fiber Optics after verified Hydrapool #40352; other series untouched."
+  "rotation_status": "Descending primary-news cursor #8 Data Centers after verified ForgeOS #40357; other series untouched."
 }
