@@ -33,16 +33,16 @@
   ],
   "reconciliation_note": "New standalone primary-news ledger created because no existing canonical primary-news cursor file was located. Previous cursor inferred from WordPress #38250 (semiconductors); historical independent-series assignment not confirmed. Other series untouched.",
   "last_confirmed_publication": {
-    "category_number": 9,
-    "category": "Networking & Fiber Optics",
-    "wordpress_id": 40357,
-    "title": "ForgeOS 1.8.1 Ships Stratum TLS Fixes for BitForge Nano Miners",
-    "url": "https://bitcoinversus.tech/2026/12/04/forgeos-1-8-1-bitforge-nano-stratum-tls-fixes/",
-    "published_site_time": "2026-12-04T04:39:13",
-    "published_at_utc": "2026-12-04T09:39:13Z",
-    "archive": "archive/2026/12/40357-forgeos-1-8-1-stratum-tls.gutenberg.html",
-    "archive_commit": "d8672598510dd0583af67d02b8b0ebd010b4843a",
-    "archive_blob": "9746737465dc5e8b2eb8ded55a00ae73adab4a4e",
+    "category_number": 8,
+    "category": "Data Centers",
+    "wordpress_id": 40362,
+    "title": "New U.S. Grid-Cost Law Covers Bitcoin Mining Sites",
+    "url": "https://bitcoinversus.tech/2026/12/04/us-grid-cost-law-bitcoin-mining-non-firm-transmission/",
+    "published_site_time": "2026-12-04T05:38:24",
+    "published_at_utc": "2026-12-04T10:38:24Z",
+    "archive": "archive/2026/12/40362-us-grid-cost-law-bitcoin-mining.gutenberg.html",
+    "archive_commit": "72dd0607eee32382f7abe7b574c9d1fee7ed7cb7",
+    "archive_blob": "f6cfa6d3dc3f44d649c5680d2f5382e69db6fba4",
     "archive_exact_readback": true,
     "status": "published and independently verified",
     "verification": {
@@ -53,43 +53,40 @@
         390
       ],
       "internal_links_http_200": 4,
-      "source_links_http_200": 5,
-      "featured_media": 40356,
+      "source_links_http_200": 4,
+      "featured_media": 40361,
       "cover_dimensions": [
         1200,
         630
       ],
-      "cover_style": "cinematic anime",
+      "cover_style": "modern colored-pencil",
       "approved_watermark_asset": 34354,
-      "diagram_media": 40354,
-      "native_video_media": 40355,
-      "actual_decoded_video_frames": [
-        34,
-        34
-      ],
+      "screenshot_media": 40359,
+      "diagram_media": 40360,
+      "hosted_original_pixel_matches": 3,
       "smartchart_catalog_reviewed": 100,
       "smartchart_selected": null,
       "footer_ref": 33935,
       "footer_wording": "our research initiatives",
       "donation_qr_id": 24043,
-      "qa": "qa/ledger/2026-12-04-40357-forgeos-networking.json",
+      "qa": "qa/ledger/2026-12-04-40362-us-grid-cost-law-data-centers.json",
       "lead_embed_rotation": {
-        "start": 6,
-        "used": 6,
-        "style": "original open-captioned explainer",
+        "start": 1,
+        "used": 1,
+        "style": "authentic source screenshot, enrolled bill page 104",
         "skipped": [],
-        "next": 1
+        "next": 2
       }
     },
     "limitations": [
-      "Maintainer's nonspecific TLS fix note cannot establish exact authentication, hostname, failure or fallback behavior. No patch reproduction, flash, Stratum endpoint testing or runtime assertions.",
-      "No exact originating release social was verified in targeted discovery; TikTok robots blocked.",
-      "Signed-in preview unavailable. Signed-out live audit inspected on both widths, QR displayed but not scanned."
+      "Signed-in preview unavailable; signed-out Chromium static QA at 1200 and 390 with script requests disabled, visually inspected. Donation QR displayed but not scanned.",
+      "Targeted social discovery was incomplete (TikTok robots blocked); the enrolled PDF is the primary source and lead embed.",
+      "No FERC tariff or eligibility outcome inferred. No numerical chart justified without verified tariff or site cost series."
     ]
   },
   "next_category": {
-    "number": 8,
-    "name": "Data Centers"
+    "number": 7,
+    "name": "AI Hardware & GPUs"
   },
   "history": [
     {
@@ -3028,6 +3025,58 @@
         "No exact originating release social was verified in targeted discovery; TikTok robots blocked.",
         "Signed-in preview unavailable. Signed-out live audit inspected on both widths, QR displayed but not scanned."
       ]
+    },
+    {
+      "category_number": 8,
+      "category": "Data Centers",
+      "wordpress_id": 40362,
+      "title": "New U.S. Grid-Cost Law Covers Bitcoin Mining Sites",
+      "url": "https://bitcoinversus.tech/2026/12/04/us-grid-cost-law-bitcoin-mining-non-firm-transmission/",
+      "published_site_time": "2026-12-04T05:38:24",
+      "published_at_utc": "2026-12-04T10:38:24Z",
+      "archive": "archive/2026/12/40362-us-grid-cost-law-bitcoin-mining.gutenberg.html",
+      "archive_commit": "72dd0607eee32382f7abe7b574c9d1fee7ed7cb7",
+      "archive_blob": "f6cfa6d3dc3f44d649c5680d2f5382e69db6fba4",
+      "archive_exact_readback": true,
+      "status": "published and independently verified",
+      "verification": {
+        "signed_out_http": 200,
+        "canonical_match": true,
+        "widths": [
+          1200,
+          390
+        ],
+        "internal_links_http_200": 4,
+        "source_links_http_200": 4,
+        "featured_media": 40361,
+        "cover_dimensions": [
+          1200,
+          630
+        ],
+        "cover_style": "modern colored-pencil",
+        "approved_watermark_asset": 34354,
+        "screenshot_media": 40359,
+        "diagram_media": 40360,
+        "hosted_original_pixel_matches": 3,
+        "smartchart_catalog_reviewed": 100,
+        "smartchart_selected": null,
+        "footer_ref": 33935,
+        "footer_wording": "our research initiatives",
+        "donation_qr_id": 24043,
+        "qa": "qa/ledger/2026-12-04-40362-us-grid-cost-law-data-centers.json",
+        "lead_embed_rotation": {
+          "start": 1,
+          "used": 1,
+          "style": "authentic source screenshot, enrolled bill page 104",
+          "skipped": [],
+          "next": 2
+        }
+      },
+      "limitations": [
+        "Signed-in preview unavailable; signed-out Chromium static QA at 1200 and 390 with script requests disabled, visually inspected. Donation QR displayed but not scanned.",
+        "Targeted social discovery was incomplete (TikTok robots blocked); the enrolled PDF is the primary source and lead embed.",
+        "No FERC tariff or eligibility outcome inferred. No numerical chart justified without verified tariff or site cost series."
+      ]
     }
   ],
   "supplemental_publications": [
@@ -4381,5 +4430,5 @@
     "rule": "No company is categorically excluded, including AWS and Amazon. Historical exclusion records remain factual."
   },
   "direction": "descending",
-  "rotation_status": "Descending primary-news cursor #8 Data Centers after verified ForgeOS #40357; other series untouched."
+  "rotation_status": "Verified descending category #8 Data Centers; next #7 AI Hardware & GPUs. Independent ledgers unchanged."
 }
