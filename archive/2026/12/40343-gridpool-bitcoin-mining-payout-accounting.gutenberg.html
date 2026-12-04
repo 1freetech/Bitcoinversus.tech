@@ -1,0 +1,45 @@
+<!-- wp:paragraph -->
+<p><a href="https://redteam.256foundation.org/">The 256 Foundation disclosed a GridPool payment-accounting flaw on December 3</a>: older versions of the Bitcoin mining pool’s reference node could mark mining work as paid without a corresponding Bitcoin block. Grid Labs had already published the fix in <a href="https://github.com/gridlabs-science/boot-protocol/releases/tag/v0.2.2-beta.2">v0.2.2-beta.2 on September 9</a>. The disclosure is new; the software is not. Grid Labs still labels the fixed build a pre-release, not a stable production version.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>The issue is in GridPool’s accounting, not Bitcoin’s consensus rules. The advisory did not establish that miners lost funds or that anyone exploited the flaw on the public network. It follows the foundation’s <a href="https://bitcoinversus.tech/2026/12/01/256-foundation-red-team-mining-firmware-security-advent-calendar-december-2026/">announcement of a 24-day mining security series</a>, which introduced the disclosure program before the details of the GridPool finding were public.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:video {"id":40341} -->
+<figure class="wp-block-video"><video controls preload="metadata" src="https://bitcoinversus.wordpress.com/wp-content/uploads/2026/12/gridpool-accounting-explainer.mp4"></video><figcaption class="wp-element-caption">BitcoinVersus.tech explainer: Why a pool’s accounting is not proof of a Bitcoin payout. Captions are built into the video.</figcaption></figure>
+<!-- /wp:video -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">What a pool record can and cannot prove</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p><a href="https://gridpool.net/">GridPool’s project documentation</a> describes a noncustodial system for sharing mining rewards. A miner can build its own block template while participating in a common payout arrangement. A template determines which transactions the miner tries to include. The payout calculation determines how participating miners divide a reward when the pool finds a valid block. They are separate decisions, as earlier work on <a href="https://bitcoinversus.tech/2026/11/22/datum-gateway-051-foreman-own-block-templates-bitcoin-mining-2026/">DATUM and miner-chosen block templates</a> illustrates.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>A share is evidence that a miner performed work at an agreed difficulty. Most shares do not meet Bitcoin’s higher difficulty target, so a pool can receive plenty of valid shares without finding a Bitcoin block. A share record is useful for accounting. It is not evidence by itself that a payout occurred. And a pool dashboard cannot make a block part of the active Bitcoin chain; a validating Bitcoin node determines which chain it accepts.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":40340,"sizeSlug":"full","linkDestination":"none"} -->
+<figure class="wp-block-image size-full"><img src="https://bitcoinversus.wordpress.com/wp-content/uploads/2026/12/gridpool-two-records.png" alt="GridPool tracks mining shares and calculates payouts; a Bitcoin node independently validates the active chain." class="wp-image-40340" /><figcaption class="wp-element-caption">A pool records shares and calculates allocations; a Bitcoin node validates the active chain. Diagram: BitcoinVersus.tech.</figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>That separation also helps explain why <a href="https://bitcoinversus.tech/2026/11/22/foundry-usa-pool-stratum-v2-customer-testing-miner-job-declaration-november-2026/">the ability to choose a block template</a> is not the same as the ability to verify a pool’s payment records. For GridPool operators, the foundation’s recommendation is to compare questionable pool events with a trusted Bitcoin node’s active chain and check the exact reference-node version they are running.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">What the update establishes</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>The foundation says it retested Grid Labs’ test builds in August and September and later confirmed the fix in the tagged pre-release by reviewing the source. The foundation did not report rerunning those tests on the release itself. Grid Labs separately reports passing its own regression tests and describes the build as an early beta for controlled testing. Neither claim is a guarantee that a given appliance or hosted deployment is already updated.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Check the running release on managed systems rather than assuming that a date in a dashboard, a generic download link, or an image tag labeled latest proves the patch is present. For a hosted setup, confirm the version with the operator. The distinction is the same one that matters for <a href="https://bitcoinversus.tech/2026/12/04/nerdqaxe-stable-firmware-security-updates-rust-feature-freeze/">mining firmware with separate release branches</a>: verify what is actually running, not just what is available to download.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:block {"ref":33935} /-->
