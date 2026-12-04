@@ -33,51 +33,63 @@
   ],
   "reconciliation_note": "New standalone primary-news ledger created because no existing canonical primary-news cursor file was located. Previous cursor inferred from WordPress #38250 (semiconductors); historical independent-series assignment not confirmed. Other series untouched.",
   "last_confirmed_publication": {
-    "category_number": 13,
-    "category": "Robotics & Automation",
-    "wordpress_id": 40293,
-    "title": "Serve Robotics Reports One-Third Fewer Human Interventions With New Sidewalk Navigation Model",
-    "url": "https://bitcoinversus.tech/2026/12/03/serve-robotics-shared-space-foundation-model-sidewalk-autonomy-december-2026/",
-    "published_site_time": "2026-12-03T20:13:54",
-    "published_at_utc": "2026-12-04T01:13:54Z",
-    "archive": "archive/2026/12/40293-serve-robotics-shared-space-foundation-model.gutenberg.html",
-    "archive_commit": "f8a7fcb9f5fcfc4184da85be9a249f0894b7fceb",
+    "category_number": 12,
+    "category": "Cybersecurity",
+    "wordpress_id": 40343,
+    "title": "GridPool Disclosure Points Bitcoin Miners to a September Beta Fix",
+    "url": "https://bitcoinversus.tech/2026/12/04/gridpool-bitcoin-mining-payout-accounting-advisory-beta-fix/",
+    "published_site_time": "2026-12-04T01:34:32",
+    "published_at_utc": "2026-12-04T06:34:32Z",
+    "archive": "archive/2026/12/40343-gridpool-bitcoin-mining-payout-accounting.gutenberg.html",
+    "archive_commit": "250b4b7e98d21f26a32226583e6ed84b62d96617",
+    "archive_blob": "68d94cb12298ebfe0a4af788566f52f2d991ce3b",
     "archive_exact_readback": true,
-    "status": "published with explicitly authorized open QA limitations",
-    "editor_authorization": "Publish WordPress draft #40293 now with the explicitly disclosed outstanding QA limitations. Verify publication, archive and advance the reverse rotation to #12 Cybersecurity.",
+    "status": "published and independently verified",
     "verification": {
-      "wordpress_edit": "publish",
-      "wordpress_view": "publish",
-      "password_protected": false,
-      "featured_media": 40290,
-      "attachment_dimensions": [
-        1376,
-        768
+      "signed_out_http": 200,
+      "canonical_match": true,
+      "widths": [
+        1200,
+        390
       ],
-      "internal_links": 4,
-      "internal_destinations_wordpress_view_verified": 4,
-      "smartchart_catalog_screened": 100,
+      "internal_links_http_200": 4,
+      "source_links_http_200": 3,
+      "featured_media": 40342,
+      "cover_dimensions": [
+        1200,
+        630
+      ],
+      "cover_style": "modern colored pencil",
+      "approved_watermark_asset": 34354,
+      "diagram_media": 40340,
+      "native_video_media": 40341,
+      "actual_decoded_video_frames": [
+        34,
+        34
+      ],
+      "smartchart_catalog_reviewed": 100,
       "smartchart_selected": null,
-      "video_ids": [
-        "cANWcCQZb8I",
-        "6Fih45bXR1g"
-      ],
-      "rendered_video_references": true,
       "footer_ref": 33935,
-      "signed_out_public_retrieval": "inaccessible via web tool",
-      "qa": "qa/ledger/2026-12-03-40293-serve-robotics.json"
+      "footer_wording": "our research initiatives",
+      "donation_qr_id": 24043,
+      "qa": "qa/ledger/2026-12-04-40343-gridpool-payment-accounting.json",
+      "lead_embed_rotation": {
+        "start": 6,
+        "used": 6,
+        "style": "original captioned explainer",
+        "skipped": [],
+        "next": 1
+      }
     },
     "limitations": [
-      "Cover dimensions 1376×768 instead of 1200×630; exact approved watermark #34354 not applied; cover pixels not independently inspected.",
-      "Actual video playback and desktop/mobile rendered appearance unverified.",
-      "Comprehensive social discovery incomplete.",
-      "100 chart format definitions screened; detailed suitability verification incomplete; no chart forced.",
-      "Signed-out public article retrieval attempted but inaccessible through web tool; WordPress edit and view statuses confirm publication."
+      "Independent tests of the advisory or the software were not performed. The foundation reports test-build retests plus later source review, not release execution. No observed victim losses or compromise claimed.",
+      "No exact originating social post for this advisory was verified in targeted search; TikTok retrieval blocked. No on-page direct social embed used.",
+      "Signed-in WordPress preview unavailable; visually inspected live signed-out renders and verified cover, diagram and actual playback at both widths. QR displayed but not scanned."
     ]
   },
   "next_category": {
-    "number": 12,
-    "name": "Cybersecurity"
+    "number": 11,
+    "name": "Programming"
   },
   "history": [
     {
@@ -2788,6 +2800,61 @@
         "100 chart format definitions screened; detailed suitability verification incomplete; no chart forced.",
         "Signed-out public article retrieval attempted but inaccessible through web tool; WordPress edit and view statuses confirm publication."
       ]
+    },
+    {
+      "category_number": 12,
+      "category": "Cybersecurity",
+      "wordpress_id": 40343,
+      "title": "GridPool Disclosure Points Bitcoin Miners to a September Beta Fix",
+      "url": "https://bitcoinversus.tech/2026/12/04/gridpool-bitcoin-mining-payout-accounting-advisory-beta-fix/",
+      "published_site_time": "2026-12-04T01:34:32",
+      "published_at_utc": "2026-12-04T06:34:32Z",
+      "archive": "archive/2026/12/40343-gridpool-bitcoin-mining-payout-accounting.gutenberg.html",
+      "archive_commit": "250b4b7e98d21f26a32226583e6ed84b62d96617",
+      "archive_blob": "68d94cb12298ebfe0a4af788566f52f2d991ce3b",
+      "archive_exact_readback": true,
+      "status": "published and independently verified",
+      "verification": {
+        "signed_out_http": 200,
+        "canonical_match": true,
+        "widths": [
+          1200,
+          390
+        ],
+        "internal_links_http_200": 4,
+        "source_links_http_200": 3,
+        "featured_media": 40342,
+        "cover_dimensions": [
+          1200,
+          630
+        ],
+        "cover_style": "modern colored pencil",
+        "approved_watermark_asset": 34354,
+        "diagram_media": 40340,
+        "native_video_media": 40341,
+        "actual_decoded_video_frames": [
+          34,
+          34
+        ],
+        "smartchart_catalog_reviewed": 100,
+        "smartchart_selected": null,
+        "footer_ref": 33935,
+        "footer_wording": "our research initiatives",
+        "donation_qr_id": 24043,
+        "qa": "qa/ledger/2026-12-04-40343-gridpool-payment-accounting.json",
+        "lead_embed_rotation": {
+          "start": 6,
+          "used": 6,
+          "style": "original captioned explainer",
+          "skipped": [],
+          "next": 1
+        }
+      },
+      "limitations": [
+        "Independent tests of the advisory or the software were not performed. The foundation reports test-build retests plus later source review, not release execution. No observed victim losses or compromise claimed.",
+        "No exact originating social post for this advisory was verified in targeted search; TikTok retrieval blocked. No on-page direct social embed used.",
+        "Signed-in WordPress preview unavailable; visually inspected live signed-out renders and verified cover, diagram and actual playback at both widths. QR displayed but not scanned."
+      ]
     }
   ],
   "supplemental_publications": [
@@ -4141,5 +4208,5 @@
     "rule": "No company is categorically excluded, including AWS and Amazon. Historical exclusion records remain factual."
   },
   "direction": "descending",
-  "rotation_status": "Reverse cursor #12 Cybersecurity after editor-authorized publication of #40293 with disclosed QA limitations."
+  "rotation_status": "Descending primary-news cursor #11 Programming after verified GridPool #40343; all other series untouched."
 }
