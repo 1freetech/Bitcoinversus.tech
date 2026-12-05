@@ -33,27 +33,28 @@
   ],
   "reconciliation_note": "New standalone primary-news ledger created because no existing canonical primary-news cursor file was located. Previous cursor inferred from WordPress #38250 (semiconductors); historical independent-series assignment not confirmed. Other series untouched.",
   "last_confirmed_publication": {
-    "category_number": 19,
-    "category": "Apple & Mobile Technology",
-    "wordpress_id": 41172,
-    "title": "Elliptic Labs Reports Four New Smartphone Launches Using Virtual Sensors",
-    "url": "https://bitcoinversus.tech/2026/12/05/elliptic-labs-four-smartphone-launches-virtual-sensors-december-2026/",
-    "archive": "archive/2026/12/41172-elliptic-labs-virtual-sensors.gutenberg.html",
-    "archive_commit": "90be07a72aa5a1b3947e9c8751396b896c861ab4",
+    "category_number": 18,
+    "category": "Consumer Technology",
+    "wordpress_id": 41188,
+    "title": "HTC Launches VIVEE Pocket AI Companion in Four Markets With Seven Voice Languages",
+    "url": "https://bitcoinversus.tech/2026/12/05/htc-vivee-pocket-ai-companion-four-markets-december-2026/",
+    "archive": "archive/2026/12/41188-htc-vivee-pocket-ai-companion.gutenberg.html",
+    "archive_commit": "ce6e6eefeadc33d9fb0913b9e4e40f1c893cce1f",
     "archive_exact_readback": true,
     "status": "Published; editor authorized advancement with open QA",
     "limitations": [
-      "Kioxia original branded cover #41170 is 1734x907, not exact 1200x630; canonical watermark asset not independently verified",
-      "Elliptic Labs original cover missing; second generated image rejected for unrelated invented publication details",
-      "Kioxia primary announcement Nov 27; fresh reporting Dec 4; proof of concept not HBM-equivalent benchmark",
-      "Both photos licensed contextual images; social and video material contextual; interactive playback, signed-out public access, responsive visual QA, comprehensive SmartChart and multimedia-history review not verified",
-      "Targeted duplicate search only; full word count and taxonomy mapping not independently checked"
+      "Hofheim cover #41183 dimensions 1734x907 not exact 1200x630; canonical watermark asset not composited; illustration labeled concept artwork",
+      "HTC featured cover missing: generated second image unrelated to HTC and rejected",
+      "Separate social embeds missing: Hofheim LinkedIn post identified but screenshot not verified; VIVEE individual social post URL not verified",
+      "Both photographs are licensed historical contextual photos, not images of the announced facility or device; both videos are contextual",
+      "Interactive playback, signed-out public access, responsive rendering, comprehensive SmartChart and prior media-history review not verified",
+      "Targeted duplicate checks only; internal link presence verified but destinations not independently tested; taxonomy mapping not independently verified"
     ],
-    "qa": "qa/ledger/2026-12-05-41171-41172-news-pair.json"
+    "qa": "qa/ledger/2026-12-05-41187-41188-news-pair.json"
   },
   "next_category": {
-    "number": 18,
-    "name": "Consumer Technology"
+    "number": 17,
+    "name": "Mechanical & Industrial Engineering"
   },
   "history": [
     {
@@ -3440,6 +3441,26 @@
         "Targeted duplicate search only; full word count and taxonomy mapping not independently checked"
       ],
       "qa": "qa/ledger/2026-12-05-41171-41172-news-pair.json"
+    },
+    {
+      "category_number": 18,
+      "category": "Consumer Technology",
+      "wordpress_id": 41188,
+      "title": "HTC Launches VIVEE Pocket AI Companion in Four Markets With Seven Voice Languages",
+      "url": "https://bitcoinversus.tech/2026/12/05/htc-vivee-pocket-ai-companion-four-markets-december-2026/",
+      "archive": "archive/2026/12/41188-htc-vivee-pocket-ai-companion.gutenberg.html",
+      "archive_commit": "ce6e6eefeadc33d9fb0913b9e4e40f1c893cce1f",
+      "archive_exact_readback": true,
+      "status": "Published; editor authorized advancement with open QA",
+      "limitations": [
+        "Hofheim cover #41183 dimensions 1734x907 not exact 1200x630; canonical watermark asset not composited; illustration labeled concept artwork",
+        "HTC featured cover missing: generated second image unrelated to HTC and rejected",
+        "Separate social embeds missing: Hofheim LinkedIn post identified but screenshot not verified; VIVEE individual social post URL not verified",
+        "Both photographs are licensed historical contextual photos, not images of the announced facility or device; both videos are contextual",
+        "Interactive playback, signed-out public access, responsive rendering, comprehensive SmartChart and prior media-history review not verified",
+        "Targeted duplicate checks only; internal link presence verified but destinations not independently tested; taxonomy mapping not independently verified"
+      ],
+      "qa": "qa/ledger/2026-12-05-41187-41188-news-pair.json"
     }
   ],
   "supplemental_publications": [
@@ -4986,5 +5007,5 @@
     "rule": "No company is categorically excluded, including AWS and Amazon. Historical exclusion records remain factual."
   },
   "direction": "descending",
-  "rotation_status": "Cursor #18; QA remains open"
+  "rotation_status": "Cursor #17; QA remains open"
 }
