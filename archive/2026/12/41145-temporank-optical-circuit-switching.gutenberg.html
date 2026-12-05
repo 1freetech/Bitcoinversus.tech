@@ -1,0 +1,77 @@
+<!-- wp:paragraph -->
+<p>A December 1 preprint proposes a way to reduce the time GPUs spend waiting for optical network connections: Jiaheng Xiong and Qiaolun Zhang report a maximum 1.63-fold numerical speedup over their fastest evaluated alternative and calculate a 60% reduction in required optical circuit switching resources for a separate representative configuration. The results are mathematical and numerical, not measurements from a production cluster.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">The cost of changing optical paths</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>An optical circuit switch (OCS) connects optical ports directly. When the destination changes, affected connections may become unavailable while the switch reconfigures. Collective communication, including AllReduce, exchanges information among accelerators in successive rounds. A delay in a synchronized round can hold up the entire group. Our <a href="https://bitcoinversus.tech/2026/11/26/oasis-ipronics-programmable-dark-fiber-optical-switching-portugal-2026/">coverage of programmable optical networks</a> examines the physical infrastructure behind flexible paths.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:embed {"url":"https://www.youtube.com/watch?v=MgoVNJdcoJk","type":"video","providerNameSlug":"youtube","responsive":true} -->
+<figure class="wp-block-embed is-type-video is-provider-youtube wp-block-embed-youtube"><div class="wp-block-embed__wrapper">
+https://www.youtube.com/watch?v=MgoVNJdcoJk
+</div><figcaption class="wp-element-caption">Rui Wang’s June 27, 2023 @Scale conference presentation describes Google’s Jupiter optical circuit switching and software-defined networking. Production architecture background, not a test of TempoRank. <a href="https://www.youtube.com/watch?v=MgoVNJdcoJk">Original source.</a></figcaption></figure>
+<!-- /wp:embed -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Changing rank placement rather than the collective</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>The authors’ <a href="https://arxiv.org/abs/2612.02749">TempoRank proposal</a> assigns logical GPU ranks to servers so that local transfers can take place while optical circuits are being prepared. Figure 1 uses eight GPUs across four servers, with equal-duration rounds and one switch. Contiguous rank placement produces two successive optical rounds; the second must wait for a reconfiguration. Rearranging the ranks places a local round between the optical rounds, masking the same switch delay.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>For round duration d and reconfiguration duration d, the example completes in 3d rather than 4d, a 25% time reduction. Both arrangements have 16 directed optical transfers. The improvement therefore arises from timing, not a reduction in the amount of traffic. Rank assignment and initial switch setup occur before execution in the model.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":41146,"sizeSlug":"full","linkDestination":"none"} -->
+<figure class="wp-block-image size-full"><img src="https://bitcoinversus.wordpress.com/wp-content/uploads/2026/12/temporank-collective-wait-stacked-time.png" alt="Three round durations of communication in both cases; contiguous placement incurs one additional round duration of waiting." class="wp-image-41146" /><figcaption class="wp-element-caption">Theoretical Figure 1 example: 4d versus 3d total elapsed time. Both placements make 16 directed optical transfers. Source: <a href="https://arxiv.org/pdf/2612.02749v1">Xiong and Zhang, Figure 1</a>. Bars show total useful and waiting time, not the precise sequence of rounds.</figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Different collectives, different resource requirements</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>For the authors’ 1,024-GPU example with eight GPUs per server, the theoretical maximum switching-resource savings are 42.9% for Recursive Doubling, 60% for Rabenseifner and 30% for Binary Bruck under the specified assumptions. In the Rabenseifner example, five switching resources become two. Each modeled OCS can represent multiple physical switches; the result does not establish a 60% saving in purchased hardware or overall network cost.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":41147,"sizeSlug":"full","linkDestination":"none"} -->
+<figure class="wp-block-image size-full"><img src="https://bitcoinversus.wordpress.com/wp-content/uploads/2026/12/patrick-finnegan-interbuilding-fiber-patch-panel.jpg" alt="Interbuilding fiber patch panel with orange cables and storage trays." class="wp-image-41147" /><figcaption class="wp-element-caption">Historical fiber patching equipment, not the paper’s modeled optical circuit switch. <a href="https://commons.wikimedia.org/wiki/File:Fiber_patch_panel_(14072890962).jpg">Patrick Finnegan, February 22, 2002</a>, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>.</figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>The numerical evaluation uses 32, 64 and 1,024 GPUs, assumes 100 GB/s transfer rates and adds 0.02 ms of fixed latency per round. The maximum reported speedup against the fastest baseline occurs for Binary Bruck on 64 GPUs, 256 MiB per GPU and 30 ms reconfiguration. Other methods can outperform TempoRank for small messages and long switching delays. Compare our <a href="https://bitcoinversus.tech/2026/12/01/sram-dram-hbm-ai-inference-memory-architecture-kv-cache-december-2026/">AI memory hierarchy analysis</a> for a complementary system bottleneck.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Read the original research</h2>
+<!-- /wp:heading -->
+
+<!-- wp:shortcode -->
+[googleapps domain="docs" dir="viewer" query="url=https%3A%2F%2Farxiv.org%2Fpdf%2F2612.02749v1&amp;embedded=true" width="100%" height="720" /]
+<!-- /wp:shortcode -->
+
+<!-- wp:paragraph -->
+<p>Xiong and Zhang, arXiv:2612.02749v1, December 1, 2026, 18 pages. <a href="https://arxiv.org/pdf/2612.02749v1">Open or download the original PDF directly</a>. Publisher-hosted document; not redistributed.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Practical design implications</h2>
+<!-- /wp:heading -->
+
+<!-- wp:embed {"url":"https://www.reddit.com/r/tomshardware/comments/1xnmi28/psiquantum_turns_its_photonics_knowhow_into_an/","type":"rich","providerNameSlug":"reddit","responsive":true} -->
+<figure class="wp-block-embed is-type-rich is-provider-reddit wp-block-embed-reddit"><div class="wp-block-embed__wrapper">
+https://www.reddit.com/r/tomshardware/comments/1xnmi28/psiquantum_turns_its_photonics_knowhow_into_an/
+</div><figcaption class="wp-element-caption">Community discussion of a separate photonic-switch prototype; contextual hardware reporting, not an announcement by the TempoRank authors. <a href="https://www.reddit.com/r/tomshardware/comments/1xnmi28/psiquantum_turns_its_photonics_knowhow_into_an/">Original source.</a></figcaption></figure>
+<!-- /wp:embed -->
+
+<!-- wp:paragraph -->
+<p>Network engineers need measurements of actual switching delay, port availability, contention and the cost of assigning workloads to particular servers. A production fabric may also require redundant paths, admission control and recovery mechanisms. Our <a href="https://bitcoinversus.tech/2026/12/01/ntt-1finity-nec-open-apn-one-million-optical-paths-recovery-workload-december-2026/">optical path management story</a> illustrates the operational side of reconfiguration. Alongside <a href="https://bitcoinversus.tech/2026/12/05/ai-data-center-flexible-inference-deadlines-profit-discounts-december-2026/">workload scheduling research</a>, TempoRank suggests that the timing of demand can matter as much as installed capacity. Real-cluster experiments are needed before translating the model into procurement decisions.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:block {"ref":33935} /-->
