@@ -1,0 +1,69 @@
+<!-- wp:paragraph -->
+<p>Intel researchers report that a compiler path using Helion achieved a 1.57× geometric-mean performance advantage over PyTorch Eager across 24 selected CPU inference kernels. Their <a href="https://arxiv.org/abs/2612.04467">December 2, 2026 preprint</a> also compares Triton, cuTile and Lighthouse, showing why preserving programmer-specified data organization can matter more than adding another optimization pass.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Why the compiler needs to understand tiles</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Matrix multiplication repeatedly combines values from two arrays. Dividing arrays into blocks allows a processor to reuse nearby data before retrieving another block from memory. The challenge resembles the locality problem in our <a href="https://bitcoinversus.tech/2026/12/05/linux-memory-reclaim-hotness-fragmentation-zswap-object-placement-december-2026/">Linux memory-reclamation analysis</a>, although the mechanism and performance metrics differ. For computation, good locality can prevent an arithmetic unit from sitting idle while memory is accessed.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":41194,"sizeSlug":"full","linkDestination":"none"} -->
+<figure class="wp-block-image size-full"><img src="https://bitcoinversus.wordpress.com/wp-content/uploads/2026/12/notdjey-xeon-workstation-2019.jpg" alt="Xeon workstation and monitors on a desk." class="wp-image-41194" /><figcaption class="wp-element-caption">Contextual photograph of a Xeon W-3175X workstation, not the benchmark machine. <a href="https://commons.wikimedia.org/wiki/File:XEON_W-3175X_-_46386894955.jpg">Notdjey, March 6, 2019</a>, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>; resized.</figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>Multi-Level Intermediate Representation (MLIR) gives compilers several abstraction levels at which to express and transform computation. The Intel team carries tile information from domain-specific languages into a shared register-level representation, then generates Advanced Matrix Extensions (AMX) instructions. A nano-kernel in this context is the innermost register-blocked computation, not an operating-system kernel. The distinction matters when diagnosing performance: an inefficient arrangement can remain inefficient even when every instruction is individually optimized.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Read the original research</h2>
+<!-- /wp:heading -->
+
+<!-- wp:shortcode -->
+[googleapps domain="docs" dir="viewer" query="url=https%3A%2F%2Farxiv.org%2Fpdf%2F2612.04467v1&amp;embedded=true" width="100%" height="720" /]
+<!-- /wp:shortcode -->
+
+<!-- wp:paragraph -->
+<p>Renato Golin, Julian Oppermann, Frank Schlimbach, Adam Siemieniuk, Arun Thangamani and Alexander Heinecke, Intel Corporation. <a href="https://arxiv.org/pdf/2612.04467v1">Read or download the original PDF</a>, arXiv:2612.04467v1. <a href="https://bitcoinversus.wordpress.com/wp-content/uploads/2026/12/intel-mlir-nanokernels-arxiv-2612-04467-v1.pdf">Download the hosted copy</a>. <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">One processor, four compiler paths</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Table 3 reports geometric means relative to Eager: Triton CPU 1.35×, cuTile CPU 1.36×, Helion MLIR 1.57× and Lighthouse 0.56×. Relative to Inductor, the figures are 1.33×, 1.33×, 1.54× and 0.55×. All configurations ran on the same AMX-enabled 64-core Xeon, using BF16 and 64 OpenMP threads. Tests covered inference rather than training. The selected operations are a subset of KernelBench, not an entire application benchmark.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":41193,"sizeSlug":"full","linkDestination":"none"} -->
+<figure class="wp-block-image size-full"><img src="https://bitcoinversus.wordpress.com/wp-content/uploads/2026/12/intel-mlir-cpu-kernel-speedup-dot-comparison.png" alt="Geometric-mean speedup over Eager and Inductor: Triton 1.35 and 1.33; cuTile 1.36 and 1.33; Helion 1.57 and 1.54; Lighthouse 0.56 and 0.55." class="wp-image-41193" /><figcaption class="wp-element-caption">Source: <a href="https://arxiv.org/pdf/2612.04467v1">Golin et al., Table 3</a>. Eager and Inductor comparisons use separate baselines; parity is 1×. Results on 24 selected inference kernels.</figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>The difference between the Helion and Lighthouse results illustrates why a common backend does not guarantee similar performance. Earlier decisions about layout, fusion and temporary buffers may determine the workload reaching that backend. A 1.57× throughput ratio corresponds to roughly 36.3% less execution time for equivalent work, if other costs are held fixed. It does not establish a 57% reduction in power or electricity. See our <a href="https://bitcoinversus.tech/2026/12/05/mamba-cgla-asic-rtx-4090-energy-latency-nara-december-2026/">accelerator latency and energy comparison</a> for the importance of measuring both.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:embed {"url":"https://www.youtube.com/watch?v=PZ7dlJTllSc","type":"video","providerNameSlug":"youtube","responsive":true} -->
+<figure class="wp-block-embed is-type-video is-provider-youtube wp-block-embed-youtube"><div class="wp-block-embed__wrapper">
+https://www.youtube.com/watch?v=PZ7dlJTllSc
+</div><figcaption class="wp-element-caption">EuroLLVM 2026: Adam Siemieniuk, Renato Golin and Rolf Morel discuss target-specific GEMM code generation in MLIR. Related work by two paper coauthors, not a presentation of the December benchmark. <a href="https://www.youtube.com/watch?v=PZ7dlJTllSc">Original source.</a></figcaption></figure>
+<!-- /wp:embed -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">What developers should measure next</h2>
+<!-- /wp:heading -->
+
+<!-- wp:embed {"url":"https://bsky.app/profile/jeremykun.com/post/3kyrjbk5qzt2y","type":"rich","providerNameSlug":"bluesky","responsive":true} -->
+<figure class="wp-block-embed is-type-rich is-provider-bluesky wp-block-embed-bluesky"><div class="wp-block-embed__wrapper">
+https://bsky.app/profile/jeremykun.com/post/3kyrjbk5qzt2y
+</div><figcaption class="wp-element-caption">Jeremy Kun, August 2, 2024, on contributing compiler work upstream to MLIR. Independent ecosystem context, not an endorsement of this paper. <a href="https://bsky.app/profile/jeremykun.com/post/3kyrjbk5qzt2y">Original source.</a></figcaption></figure>
+<!-- /wp:embed -->
+
+<!-- wp:paragraph -->
+<p>Portable source code and portable performance are different objectives. Developers should compare representative tensor shapes, data types, thread counts, numerical correctness and end-to-end latency. Compiler warm-up and deployment overhead can also change the economics of a short-lived service. Our <a href="https://bitcoinversus.tech/2026/12/05/oscpp-042-false-sharing-cache-line-contention/">cache-line contention lesson</a> and <a href="https://bitcoinversus.tech/2026/12/03/mlperf-client-2-5-local-ai-agent-benchmark-december-2026/">MLPerf Client analysis</a> offer complementary examples of choosing the right measurement. The research establishes a promising shared lowering strategy on one processor architecture; equivalent gains on other CPUs and complete models still need demonstration.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:block {"ref":33935} /-->
