@@ -33,24 +33,25 @@
   ],
   "reconciliation_note": "New standalone primary-news ledger created because no existing canonical primary-news cursor file was located. Previous cursor inferred from WordPress #38250 (semiconductors); historical independent-series assignment not confirmed. Other series untouched.",
   "last_confirmed_publication": {
-    "category_number": 3,
-    "category": "Cryptocurrency",
-    "wordpress_id": 40682,
-    "title": "Verus Changes Its Mining Algorithm as Network Recovery Begins",
-    "url": "https://bitcoinversus.tech/2026/12/05/verus-v1-3-verushash-2-3-mining-network-recovery-december-2026/",
-    "archive": "archive/2026/12/40682-verus-v1-3-verushash-2-3-mining-network-recovery-december-2026.gutenberg.html",
-    "archive_blob": "f4c98d3a4061cbcd57afae31c0aa8c368dd6c0e7",
+    "category_number": 2,
+    "category": "Bitcoin",
+    "wordpress_id": 40836,
+    "title": "Bitcoin Output Census Follow-Up Estimates 7.27 Million BTC Behind Public Keys or Previously Used Spending Conditions",
+    "url": "https://bitcoinversus.tech/2026/12/05/bitcoin-utxo-public-key-exposure-census-follow-up-727-million-btc-december-2026/",
+    "archive": "archive/2026/12/40836-bitcoin-utxo-public-key-exposure-census-follow-up-727-million-btc-december-2026.gutenberg.html",
+    "archive_blob": "7f803ea7f3906773ae63af8b190622e0101c2d7d",
     "archive_exact_readback": true,
-    "status": "WordPress published; editor authorized release with QA open",
+    "status": "WordPress published; editor directed release after disclosed QA exceptions",
     "limitations": [
-      "No featured cover; site AI image limit",
-      "Only one in-body multimedia embed",
-      "Public external retrieval, playback, responsive rendering and comprehensive multimedia/SmartChart review not verified"
+      "No featured cover; WordPress AI image limit",
+      "Independent public access, interactive media playback and responsive rendering unverified",
+      "Comprehensive SmartChart and prior-media review incomplete",
+      "Census findings reported, not independently recomputed"
     ]
   },
   "next_category": {
-    "number": 2,
-    "name": "Bitcoin"
+    "number": 1,
+    "name": "Bitcoin Mining"
   },
   "history": [
     {
@@ -3223,6 +3224,23 @@
         "Only one in-body multimedia embed",
         "Public external retrieval, playback, responsive rendering and comprehensive multimedia/SmartChart review not verified"
       ]
+    },
+    {
+      "category_number": 2,
+      "category": "Bitcoin",
+      "wordpress_id": 40836,
+      "title": "Bitcoin Output Census Follow-Up Estimates 7.27 Million BTC Behind Public Keys or Previously Used Spending Conditions",
+      "url": "https://bitcoinversus.tech/2026/12/05/bitcoin-utxo-public-key-exposure-census-follow-up-727-million-btc-december-2026/",
+      "archive": "archive/2026/12/40836-bitcoin-utxo-public-key-exposure-census-follow-up-727-million-btc-december-2026.gutenberg.html",
+      "archive_blob": "7f803ea7f3906773ae63af8b190622e0101c2d7d",
+      "archive_exact_readback": true,
+      "status": "WordPress published; editor directed release after disclosed QA exceptions",
+      "limitations": [
+        "No featured cover; WordPress AI image limit",
+        "Independent public access, interactive media playback and responsive rendering unverified",
+        "Comprehensive SmartChart and prior-media review incomplete",
+        "Census findings reported, not independently recomputed"
+      ]
     }
   ],
   "supplemental_publications": [
@@ -4618,5 +4636,5 @@
     "rule": "No company is categorically excluded, including AWS and Amazon. Historical exclusion records remain factual."
   },
   "direction": "descending",
-  "rotation_status": "Cursor #2; advanced following editor-authorized release and exact archival; QA remains open"
+  "rotation_status": "Cursor #1; editor-directed release confirmed in WordPress and archived; QA remains open"
 }
