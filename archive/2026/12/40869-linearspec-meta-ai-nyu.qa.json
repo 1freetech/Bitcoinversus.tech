@@ -1,0 +1,111 @@
+{
+  "wordpress_post_id": 40869,
+  "title": "Meta AI and NYU’s LinearSpec Reports 17.1% Faster Decoding on Long Image Documents",
+  "status": "PUBLISHED WITH OPEN DEFECTS",
+  "rotation": "PDF Story Rotation #6 — Artificial Intelligence",
+  "word_count_approx": 569,
+  "source": {
+    "title": "LinearSpec: Drafting from the Target’s Memory for Long-Context Speculative Decoding in Hybrid Vision-Language Models",
+    "authors": [
+      "Haiyu Wang",
+      "Sai Qian Zhang",
+      "Steven Li"
+    ],
+    "affiliations": [
+      "Meta AI",
+      "New York University"
+    ],
+    "submitted": "2026-12-02",
+    "version": "v1",
+    "url": "https://arxiv.org/abs/2612.02985",
+    "pdf": "https://arxiv.org/pdf/2612.02985v1",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "verified": "Primary arXiv metadata; PDF page 1 and page 21 screenshot visually inspected; 17.1% and 8.6% pooled page-image document decode-speed gains, Qwen3.5-4B, 160 prompts, versus DFlash and DSpark respectively."
+  },
+  "prior_media_review": [
+    38201,
+    38218,
+    40436,
+    40506,
+    40523
+  ],
+  "prior_review_scope": "All five completed PDF slots reviewed using WordPress saved content. Fewer than ten completed entries. No exact selected media reuse in those five. Complete creator/date identities of historical items not reconstructed.",
+  "media": [
+    {
+      "type": "external technical talk/live demo",
+      "platform": "YouTube",
+      "creator": "Modal / Shankha Biswas",
+      "url": "https://www.youtube.com/watch?v=kdo7KMAQcrE",
+      "placement": "After first technical explanation",
+      "date": "2026 (indexed as eight months prior); exact date not independently established",
+      "context": "Not the LinearSpec paper presentation."
+    },
+    {
+      "type": "line chart",
+      "media_id": 40870,
+      "platform": "WordPress",
+      "creator": "BitcoinVersus.tech",
+      "url": "https://bitcoinversus.wordpress.com/wp-content/uploads/2026/12/linearspec-context-length-decode-gains.png",
+      "placement": "After workload comparison",
+      "source": "Table 11, p. 21",
+      "series": {
+        "DFlash": [
+          4.2,
+          14.7,
+          28.7
+        ],
+        "DSpark": [
+          1.1,
+          8.9,
+          27.1
+        ]
+      },
+      "contexts": [
+        "8K",
+        "32K",
+        "128K"
+      ],
+      "note": "Long text includes synthetic retrieval; not the headline document set."
+    },
+    {
+      "type": "developer release social post",
+      "platform": "Reddit",
+      "creator": "ReVolta maintainer",
+      "date": "2026-10-23",
+      "url": "https://www.reddit.com/r/LocalLLaMA/comments/1xdqgps/revolta_012_dflash_speculative_decoding_running/",
+      "placement": "Before primary PDF",
+      "context": "Self-reported results on different model/hardware; not evidence for new paper."
+    },
+    {
+      "type": "primary PDF",
+      "media_id": 40862,
+      "platform": "arXiv / WordPress",
+      "creator": "Wang, Zhang and Li",
+      "date": "2026-12-02",
+      "url": "https://bitcoinversus.wordpress.com/wp-content/uploads/2026/12/linearspec-arxiv-2612-02985-v1.pdf",
+      "placement": "Original research section",
+      "note": "CC BY 4.0 source attribution and download link saved; WordPress reports upload successful; byte identity not independently confirmed."
+    }
+  ],
+  "smartchart_review": "Reviewed 40 core and 40 extension chart names/purposes plus 20 additional data contracts; chose line format for selected context lengths. External QuickChart renderer, not native SmartChart software. Data labels and pixels not inspected.",
+  "calculation": "24 KiB/token × 131072 tokens = 3 GiB; illustrative calculation excludes other allocations.",
+  "open_defects": [
+    "No featured cover: WordPress AI image generation quota exhausted; watermark asset metadata exists but container DNS retrieval failed; required 1200×630 approved original cover and watermark not satisfied.",
+    "Chart #40870 attached; image URL cannot be opened by available web tool and local DNS failed; visual label overlap, signature and rendering unverified.",
+    "PDF #40862 uploaded and native file/object/download block saved; independent hosted PDF access, exact byte identity, actual viewer and multi-page scrolling not verified.",
+    "YouTube playback and Reddit rendering not verified. Original author social announcement not found; related maintainer post clearly contextual. Complete ten-platform search not established.",
+    "No independent desktop/mobile rendering or comprehensive internal-link functionality checks. Separate authentic in-story photograph not obtained."
+  ],
+  "editorial_decision": "OSSTC.023 #40647 already published by separate execution; signed-out HTTP 200 confirmed, exact archive blob matches across three repositories; reverse cursor already OSC++.042. No duplicate lesson, no additional cursor advancement. PDF slot #6 remains pending.",
+  "gate": "Article-specific authorized QA exception only.",
+  "publication_status": "publish",
+  "url": "https://bitcoinversus.tech/2026/12/05/linearspec-meta-ai-nyu-long-context-speculative-decoding-171-percent-december-2026/",
+  "date_gmt": "2026-12-05T18:30:14",
+  "featured_media": 0,
+  "archive_path": "archive/2026/12/40869-linearspec-meta-ai-nyu.gutenberg.html",
+  "archive_commit": "6bf967a2f5c5575bc2355197358d24c235e15d04",
+  "archive_blob_sha": "f7bdbd493ba51eb9d1b8ba903b0cc32a5c4e60be",
+  "archive_verified": true,
+  "editor_authorization": "Explicit user authorization to publish draft #40869 including missing featured cover and disclosed open QA limitations; advance only PDF research rotation #6.",
+  "publication_verification": "WordPress separate edit/view readbacks, signed-out rendered-page server summary HTTP 200, public visibility, matching canonical URL and article title, zero missing image alt attributes and empty links. Functional multimedia playback, PDF scrolling, image pixels and desktop/mobile rendering not established by server summary."
+}
