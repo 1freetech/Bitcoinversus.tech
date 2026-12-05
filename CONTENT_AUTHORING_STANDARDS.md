@@ -1,5 +1,7 @@
 # BitcoinVersus.Tech Content Authoring Standards
 
+**Current multimedia amendment — December 4, 2026 (v13.3):** [Multimedia Diversity & Anti-Monotony Protocol](editorial/MASTER_ROTATION_SYSTEM_V13.3.md). Apply prospectively to every story and educational lesson alongside the existing governing standards. Review the preceding ten publications in the applicable rotation, vary platforms, creators, formats and placement, and preserve all publication gates, rotation cursors and schedules.
+
 **Current concise execution prompt (December 1, 2026):** [Master Engineer v12.1 — Ultra-Condensed](editorial/MASTER_RECURSIVE_LEARNING_CONTENT_ENGINEER_V12.1.md). Apply with compatible detailed v12.0 and rotation policies; preserve all cursors and permissions.
 
 **Company-neutral coverage — effective December 1, 2026:** No company is categorically excluded, including Amazon and AWS. Select stories on editorial merit, relevance, technical significance and verifiable evidence; apply equal standards to every company. Supersedes all prior standing company exclusions. Preserve historical records, independent rotation positions and existing permissions.
