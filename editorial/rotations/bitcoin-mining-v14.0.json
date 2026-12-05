@@ -3,13 +3,13 @@
   "date": "2026-12-05",
   "ascending": {
     "last_published": {
-      "category": 0,
-      "name": "Bitaxe & At-Home Mining",
-      "post": 40959
+      "category": 1,
+      "name": "Bitcoin Mining News",
+      "post": 41007
     },
     "next": {
-      "category": 1,
-      "name": "Bitcoin Mining News"
+      "category": 2,
+      "name": "ASICs & Mining Hardware"
     }
   },
   "descending": {
@@ -21,15 +21,19 @@
     "next": {
       "category": 16,
       "name": "Emerging Mining Technologies"
-    }
+    },
+    "pending_draft": 41008
   },
-  "advance_basis": "Both posts confirmed published by WordPress view context; identical article archive re-read from all three repositories. User instructed independent advancement.",
+  "advance_basis": "Ascending #1 published, public WordPress view confirmed, archive re-read from three repositories. Descending #16 remains pending matching oil-painting cover.",
   "qa_open": [
     "Actual multimedia playback not independently tested.",
     "Mobile and desktop screenshot service returned public captures but screenshot pixels could not be inspected.",
     "External public URL fetch unavailable via web tool; WordPress public view and screenshot service confirmed publication.",
-    "Full preceding-ten-post media/style diversity audit not verified."
+    "Full preceding-ten-post media/style diversity audit not verified.",
+    "41007: playback, screenshot pixel inspection and complete style review incomplete.",
+    "41008: rejected unrelated generated artworks; matching oil painting cover missing."
   ],
   "preserve_other_rotations": true,
-  "archive": "editorial/archive/2026-12-05-bitcoin-mining-dual-rotation-40959-40960.md"
+  "archive": "editorial/archive/2026-12-05-bitcoin-mining-dual-rotation-40959-40960.md",
+  "ascending_archive": "editorial/archive/2026-12-05-bitcoin-mining-ascending-01-41007.md"
 }
