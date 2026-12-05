@@ -33,27 +33,27 @@
   ],
   "reconciliation_note": "New standalone primary-news ledger created because no existing canonical primary-news cursor file was located. Previous cursor inferred from WordPress #38250 (semiconductors); historical independent-series assignment not confirmed. Other series untouched.",
   "last_confirmed_publication": {
-    "category_number": 21,
-    "category": "Automotive & Electric Vehicles",
-    "wordpress_id": 41080,
-    "title": "Honda Begins ALPHA Electric SUV Production in India With 51.3 kWh LFP Battery",
-    "url": "https://bitcoinversus.tech/2026/12/05/honda-alpha-electric-suv-india-production-51-3-kwh-lfp-december-2026/",
-    "archive": "archive/2026/12/41080-honda-alpha-production.gutenberg.html",
-    "archive_commit": "57cecd97ecc403b48b4ed3c9a437e366b1a12f00",
+    "category_number": 20,
+    "category": "Gaming",
+    "wordpress_id": 41108,
+    "title": "Xbox Adds Faster Shader Compilation, FSR 4.1.2 and Retail Console Devkits",
+    "url": "https://bitcoinversus.tech/2026/12/05/xbox-fsr-4-1-2-shader-compiler-retail-console-devkits-december-2026/",
+    "archive": "archive/2026/12/41108-xbox-shader-compiler-devkits.gutenberg.html",
+    "archive_commit": "553c28f08c66304a3c52706f6e2aa3e53b6f1ad7",
     "archive_exact_readback": true,
     "status": "Published; editor authorized advancement with open QA",
     "limitations": [
-      "Both original featured covers missing: direct WordPress image generation rejected due to exhausted site quota",
-      "Both photos are licensed historical contextual images, not photographs of the announced products; EUCLYD video is an earlier founder interview",
-      "EUCLYD arithmetic efficiency is company-reported; 2 nm estimate is projected; Honda range is manufacturer-reported certified range, not independent road test",
+      "Both original featured covers missing: image generation did not produce an image",
+      "Both photos are licensed contextual photographs; Xbox social post is community commentary, not official testing",
+      "MedGemma benchmark results and Xbox compiler improvements are vendor-reported, not independently reproduced",
       "Interactive playback, signed-out access, mobile/desktop visual QA, comprehensive SmartChart and prior multimedia-history review not verified",
       "Targeted duplicate checks performed, not exhaustive; full word count and taxonomy mapping not independently checked"
     ],
-    "qa": "qa/ledger/2026-12-05-41079-41080-news-pair.json"
+    "qa": "qa/ledger/2026-12-05-41106-41108-news-pair.json"
   },
   "next_category": {
-    "number": 20,
-    "name": "Gaming"
+    "number": 19,
+    "name": "Apple & Mobile Technology"
   },
   "history": [
     {
@@ -3402,6 +3402,25 @@
         "Targeted duplicate checks performed, not exhaustive; full word count and taxonomy mapping not independently checked"
       ],
       "qa": "qa/ledger/2026-12-05-41079-41080-news-pair.json"
+    },
+    {
+      "category_number": 20,
+      "category": "Gaming",
+      "wordpress_id": 41108,
+      "title": "Xbox Adds Faster Shader Compilation, FSR 4.1.2 and Retail Console Devkits",
+      "url": "https://bitcoinversus.tech/2026/12/05/xbox-fsr-4-1-2-shader-compiler-retail-console-devkits-december-2026/",
+      "archive": "archive/2026/12/41108-xbox-shader-compiler-devkits.gutenberg.html",
+      "archive_commit": "553c28f08c66304a3c52706f6e2aa3e53b6f1ad7",
+      "archive_exact_readback": true,
+      "status": "Published; editor authorized advancement with open QA",
+      "limitations": [
+        "Both original featured covers missing: image generation did not produce an image",
+        "Both photos are licensed contextual photographs; Xbox social post is community commentary, not official testing",
+        "MedGemma benchmark results and Xbox compiler improvements are vendor-reported, not independently reproduced",
+        "Interactive playback, signed-out access, mobile/desktop visual QA, comprehensive SmartChart and prior multimedia-history review not verified",
+        "Targeted duplicate checks performed, not exhaustive; full word count and taxonomy mapping not independently checked"
+      ],
+      "qa": "qa/ledger/2026-12-05-41106-41108-news-pair.json"
     }
   ],
   "supplemental_publications": [
@@ -4928,5 +4947,5 @@
     "rule": "No company is categorically excluded, including AWS and Amazon. Historical exclusion records remain factual."
   },
   "direction": "descending",
-  "rotation_status": "Cursor #20; QA remains open"
+  "rotation_status": "Cursor #19; QA remains open"
 }
