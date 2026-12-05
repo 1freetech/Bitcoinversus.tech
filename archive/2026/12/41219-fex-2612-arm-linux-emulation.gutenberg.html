@@ -1,0 +1,43 @@
+<!-- wp:paragraph -->
+<p>The FEX-Emu project tagged FEX 2612 on December 4, extending its x86-to-Arm Linux user-space translation layer with additional vector instructions and several compatibility fixes. The <a href="https://fex-emu.com/FEX-2612/">official release announcement</a> identifies AVX-IFMA, AVX-VNNI-INT8 and AVX-VNNI-INT16 support, changes affecting Windows applications through Wine, and a correction to first-run root-filesystem configuration. <a href="https://www.phoronix.com/news/FEX-2612-Released">Phoronix covered the release</a> on December 5. The update expands the instruction coverage of the emulator; it does not guarantee that every x86 program will run on every Arm processor.</p>
+<!-- /wp:paragraph -->
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Translating instructions rather than replacing the operating system</h2>
+<!-- /wp:heading -->
+<!-- wp:paragraph -->
+<p>FEX translates user-space machine instructions into instructions suitable for an Arm64 host. Its just-in-time compiler generates executable host code as needed. The host operating system still manages scheduling, virtual memory and hardware resources, while the translation layer must reproduce the guest instruction semantics. This differs from running an entire guest operating system inside a virtual machine. Wine can provide Windows application interfaces on Linux, complementing the instruction translation required when the application and host use different processor architectures.</p>
+<!-- /wp:paragraph -->
+<!-- wp:image {"id":41213,"sizeSlug":"large","linkDestination":"none"} -->
+<figure class="wp-block-image size-large"><img src="https://bitcoinversus.wordpress.com/wp-content/uploads/2026/12/raspberry-pi-arm-fex-context.jpg" alt="Arm-based Raspberry Pi 4 computer board" class="wp-image-41213" /><figcaption class="wp-element-caption">Arm-based single-board computer for architectural context, not a FEX 2612 test system. <a href="https://commons.wikimedia.org/wiki/File:Raspberry_Pi_4_Model_B_-_Top.jpg">Laserlicht / Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; resized.</figcaption></figure>
+<!-- /wp:image -->
+<!-- wp:paragraph -->
+<p>The release implements vector integer multiply-add and neural-network-oriented integer instructions. The project says AVX-IFMA translation currently requires host Scalable Vector Extension support because its alternative implementation would be too expensive. That distinction is important: an Arm64 processor does not necessarily implement every optional architectural extension. Software compatibility therefore depends on the host's actual capabilities as well as the guest instruction set.</p>
+<!-- /wp:paragraph -->
+<!-- wp:embed {"url":"https://www.youtube.com/watch?v=3yDXyW1WERg","type":"video","providerNameSlug":"youtube","responsive":true} -->
+<figure class="wp-block-embed is-type-video is-provider-youtube wp-block-embed-youtube"><div class="wp-block-embed__wrapper">
+https://www.youtube.com/watch?v=3yDXyW1WERg
+</div></figure>
+<!-- /wp:embed -->
+<!-- wp:paragraph -->
+<p>The earlier 39C3 technical presentation explains the FEX translation architecture and its relationship to running x86 applications on Arm; it is not a benchmark of this release.</p>
+<!-- /wp:paragraph -->
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Compatibility fixes and measurement</h2>
+<!-- /wp:heading -->
+<!-- wp:paragraph -->
+<p>The developers report a nearly twofold improvement from a specific SHA-1 peephole optimization, alongside fixes to stack growth, processor identification and instruction decoding. That figure describes the optimized code path, not a doubling of overall application performance. Another correction restores eight megabytes of previously occupied 32-bit guest address space. FEX also exposes additional Arm identification information through the guest CPUID interface to support architecture-dependent testing.</p>
+<!-- /wp:paragraph -->
+<!-- wp:embed {"url":"https://www.reddit.com/r/emulation/comments/1wjrznz/the_scourge_of_x86_emulation_fexemu/","type":"rich","providerNameSlug":"reddit","responsive":true} -->
+<figure class="wp-block-embed is-type-rich is-provider-reddit wp-block-embed-reddit"><div class="wp-block-embed__wrapper">
+https://www.reddit.com/r/emulation/comments/1wjrznz/the_scourge_of_x86_emulation_fexemu/
+</div></figure>
+<!-- /wp:embed -->
+<!-- wp:paragraph -->
+<p>The older community discussion concerns general x86 emulation challenges, not independent validation of version 2612. A meaningful comparison would control the application version, graphics driver, host CPU, instruction extensions, memory configuration and workload. Frame-time distributions, correctness tests and energy measurements are more informative than a single peak performance claim. The <a href="https://github.com/FEX-Emu/FEX/releases">project's release repository</a> provides the starting point for reproducible testing.</p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph -->
+<p>For deployment, instruction compatibility and execution speed are separate acceptance criteria. A successful translation of a newly supported operation does not establish that a demanding application meets its latency or throughput requirements.</p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph -->
+<p>Related coverage: <a href="https://bitcoinversus.tech/2026/12/05/xbox-fsr-4-1-2-shader-compiler-retail-console-devkits-december-2026/">shader compilation</a>; <a href="https://bitcoinversus.tech/2026/11/21/steamos-3-10-1-preview-hdmi-21-vrr-nvidia-linux-7-3-forza-2026/">Linux graphics compatibility</a>; <a href="https://bitcoinversus.tech/2026/12/05/pcie-bifurcation-explained-x16-four-nvme-drives-lane-groups/">PCIe architecture</a>; <a href="https://bitcoinversus.tech/2026/12/05/euclyd-first-silicon-8nm-4-1-picojoule-fpmac-december-2026/">programmable processor efficiency</a>. BitcoinVersus.tech.</p>
+<!-- /wp:paragraph -->
