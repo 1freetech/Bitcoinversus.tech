@@ -33,52 +33,23 @@
   ],
   "reconciliation_note": "New standalone primary-news ledger created because no existing canonical primary-news cursor file was located. Previous cursor inferred from WordPress #38250 (semiconductors); historical independent-series assignment not confirmed. Other series untouched.",
   "last_confirmed_publication": {
-    "category_number": 5,
-    "category": "Semiconductors & Processors",
-    "wordpress_id": 40400,
-    "title": "Maxell Plans to Double Semiconductor Process-Tape Capacity by May 2027",
-    "url": "https://bitcoinversus.tech/2026/12/04/maxell-kyoto-semiconductor-dicing-back-grinding-tape-capacity-may-2027/",
-    "published_site_time": "2026-12-04T08:44:13",
-    "published_at_utc": "2026-12-04T13:44:13Z",
-    "archive": "archive/2026/12/40400-maxell-semiconductor-process-tape-capacity.gutenberg.html",
-    "archive_commit": "9b8f191cfa42e1921e19eb16f93c3fb91858046b",
-    "archive_blob": "7e5609ca30484525987b2b14b9435cdf2c41fe43",
+    "category_number": 4,
+    "category": "ASICs & Mining Hardware",
+    "wordpress_id": 40405,
+    "title": "VIMU Z1 Mini Presale Lists Revised 55 kSol/s Zcash Mining Rating",
+    "url": "https://bitcoinversus.tech/2026/12/04/vimu-z1-mini-zcash-equihash-55-ksol-230w-presale-december-2026/",
+    "archive": "archive/2026/12/40405-vimu-z1-mini-zcash-equihash-55-ksol-230w-presale-december-2026.gutenberg.html",
+    "archive_blob": "f7026c979915e6677af280ab186c5e7f64f60b29",
     "archive_exact_readback": true,
-    "status": "published with explicitly authorized open QA limitations",
-    "editor_authorization": "Publish WordPress draft #40400 now with the explicitly disclosed outstanding QA limitations. Verify publication, archive and advance the reverse rotation to #4 ASICs & Mining Hardware.",
-    "verification": {
-      "wordpress_edit": "publish",
-      "wordpress_view": "publish",
-      "password_protected": false,
-      "featured_media": 40399,
-      "attachment_dimensions": [
-        1376,
-        768
-      ],
-      "manufacturer_media": [
-        40397,
-        40398
-      ],
-      "smartchart_catalog_reviewed": 100,
-      "smartchart_selected": 9,
-      "custom_smartchart_uploaded": false,
-      "rendered_manufacturer_media_references": true,
-      "internal_destinations_wordpress_view_verified": 4,
-      "footer_ref": 33935,
-      "signed_out_public_retrieval": "not independently verified in publication turn",
-      "qa": "qa/ledger/2026-12-04-40400-maxell-process-tape.json"
-    },
+    "status": "published; QA remains open",
     "limitations": [
-      "Cover dimensions 1376×768 instead of 1200×630; approved watermark #34354 not applied.",
-      "Custom SmartChart not uploaded; manufacturer photograph and process illustration included.",
-      "Hosted image pixels and desktop/mobile rendering remain unverified.",
-      "Comprehensive social discovery incomplete.",
-      "Independent signed-out public access not established; WordPress edit and view confirm publication."
+      "Full visual and multimedia QA not verified",
+      "Complete SmartChart review not verified"
     ]
   },
   "next_category": {
-    "number": 4,
-    "name": "ASICs & Mining Hardware"
+    "number": 3,
+    "name": "Cryptocurrency"
   },
   "history": [
     {
@@ -3220,6 +3191,21 @@
         "Comprehensive social discovery incomplete.",
         "Independent signed-out public access not established; WordPress edit and view confirm publication."
       ]
+    },
+    {
+      "category_number": 4,
+      "category": "ASICs & Mining Hardware",
+      "wordpress_id": 40405,
+      "title": "VIMU Z1 Mini Presale Lists Revised 55 kSol/s Zcash Mining Rating",
+      "url": "https://bitcoinversus.tech/2026/12/04/vimu-z1-mini-zcash-equihash-55-ksol-230w-presale-december-2026/",
+      "archive": "archive/2026/12/40405-vimu-z1-mini-zcash-equihash-55-ksol-230w-presale-december-2026.gutenberg.html",
+      "archive_blob": "f7026c979915e6677af280ab186c5e7f64f60b29",
+      "archive_exact_readback": true,
+      "status": "published; QA remains open",
+      "limitations": [
+        "Full visual and multimedia QA not verified",
+        "Complete SmartChart review not verified"
+      ]
     }
   ],
   "supplemental_publications": [
@@ -4615,5 +4601,5 @@
     "rule": "No company is categorically excluded, including AWS and Amazon. Historical exclusion records remain factual."
   },
   "direction": "descending",
-  "rotation_status": "Reverse cursor #4 ASICs & Mining Hardware after editor-authorized publication of #40400 with disclosed QA limitations."
+  "rotation_status": "Cursor #3; advanced by explicit editor instruction; QA open"
 }
