@@ -1,0 +1,74 @@
+{
+  "post_id": 40796,
+  "title": "OSC++.042: False Sharing and Cache-Line Contention in C++",
+  "status": "DRAFT / QA BLOCKED",
+  "rotation": "Reverse educational OSC++.042; both live ledgers agree; forward OSJava.012 preserved.",
+  "prior_review": [
+    40647,
+    40522,
+    40505,
+    40492,
+    40257,
+    40183,
+    39899,
+    39835,
+    39790,
+    39638
+  ],
+  "media": [
+    {
+      "platform": "Wikimedia Commons",
+      "creator": "Fritzchens Fritz",
+      "subject": "Intel Core i7-920 die",
+      "format": "CC0 photograph",
+      "date": "2009-04-12",
+      "placement": "After cache-line explanation",
+      "url": "https://commons.wikimedia.org/wiki/File:Nehalem_Corei7-920_0005_after_cleaning_(15990808944).jpg"
+    },
+    {
+      "platform": "YouTube",
+      "creator": "Valigo",
+      "format": "Technical demonstration",
+      "subject": "Cache lines and false sharing",
+      "date": "November 2026 (search listing approximate)",
+      "placement": "Following die photo",
+      "url": "https://www.youtube.com/watch?v=JYo_4wXFdJc"
+    },
+    {
+      "platform": "LinkedIn",
+      "creator": "Egor Garbuz",
+      "format": "Original technical experiment, existing linked screenshot",
+      "subject": "False-sharing benchmark dependence on operation",
+      "date": "Approximately October 2026 (source relative date)",
+      "placement": "After troubleshooting",
+      "url": "https://www.linkedin.com/posts/garbuzegor_cpp-lowlatency-activity-7511079686089867264-_0Is",
+      "media_id": 40798
+    }
+  ],
+  "cover": {
+    "media_id": 40800,
+    "width": 1200,
+    "height": 630,
+    "style": "Colored pencil per attachment metadata; registry expects oil painting",
+    "watermark_verified": false
+  },
+  "verification": {
+    "technical_sources": [
+      "https://eel.is/c%2B%2Bdraft/hardware.interference",
+      "https://docs.kernel.org/kernel-hacking/false-sharing.html"
+    ],
+    "code_test": "Manually copied saved C++ example, GCC 14.2.0 strict C++20 build, 3 runs identical: adjacent and separated 100000 100000; second offsets 8 64. No speed benchmark.",
+    "code_sha256_local": "3773176a40765762bea0deaf771ddbcda9b94d7cbd8d980393f7ad5e12563f27",
+    "code_presentation": "Three saved pre blocks changed to transparent wrapping HTML; stored markup confirmed; actual visual check unavailable.",
+    "photo": "Original image visually inspected and CC0 source verified.",
+    "social": "Original individual post verified; existing screenshot attachment metadata checked, pixels unavailable.",
+    "video": "Listing and creator verified; actual playback untested."
+  },
+  "limitations": [
+    "Cover and screenshot download unavailable due DNS or inaccessible web fetch; watermark, screenshot pixels and live mobile/desktop visual checks unverified.",
+    "Cover metadata says colored-pencil whereas ledger expects oil painting; no cover rotation advance.",
+    "Ten preceding candidate lessons reviewed; exact chronological reverse sequence not exhaustively reconciled; no reused URL in those ten. No exhaustive platform search or full historical curriculum audit.",
+    "No live publication under strict gate; actual playback unavailable."
+  ],
+  "archive_path": "qa/drafts/40796-oscpp-042-false-sharing.gutenberg.html"
+}
