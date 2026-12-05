@@ -33,8 +33,8 @@
     "Autonomous Driving"
   ],
   "next_category": {
-    "number": 0,
-    "name": "Bitaxe / At-Home Mining"
+    "number": 1,
+    "name": "Bitcoin Mining"
   },
   "history": [
     {
@@ -77,6 +77,25 @@
         "Full anti-repetition media audit and SmartChart catalogue review not completed"
       ],
       "qa": "qa/ledger/2026-12-05-40885-40887-v14-news-pair.json"
+    },
+    {
+      "category_number": 0,
+      "category": "Bitaxe / At-Home Mining",
+      "wordpress_id": 40913,
+      "title": "Bitaxe Operator Reports False Block-Found Notification on AxeOS 2.12.2",
+      "url": "https://bitcoinversus.tech/2026/12/05/bitaxe-axeos-false-block-found-notification-december-2026/",
+      "archive": "archive/2026/12/40913-bitaxe-false-block-notification.gutenberg.html",
+      "archive_commit": "193ee7b245b12a0ce29107be70b80be3c32a4857",
+      "archive_exact_readback": true,
+      "status": "Published; explicit editor authorization to advance with QA exceptions",
+      "limitations": [
+        "WordPress image generator quota exhausted; no original covers attached",
+        "Bitaxe contextual photo reused; permission not independently rechecked",
+        "Museum separate social embed missing",
+        "Actual playback, public page rendering, mobile QA and comprehensive prior-media review not verified",
+        "Full word count and category assignment not checked"
+      ],
+      "qa": "qa/ledger/2026-12-05-40913-40914-news-pair.json"
     }
   ],
   "rule": "Advance independently after verified publication; wrap #28 to #0. Do not modify descending cursor.",
@@ -88,23 +107,23 @@
     "Independent signed-out access"
   ],
   "last_confirmed_publication": {
-    "category_number": 28,
-    "category": "Autonomous Driving",
-    "wordpress_id": 40885,
-    "title": "Kodiak Publishes Safety Assessment Ahead of Driverless Highway Launch",
-    "url": "https://bitcoinversus.tech/2026/12/05/kodiak-2026-safety-assessment-driverless-highway-launch/",
-    "archive": "archive/2026/12/40885-kodiak-safety-assessment.gutenberg.html",
-    "archive_commit": "051c92c6677d2a329ef78f0d7d236267d67c369f",
+    "category_number": 0,
+    "category": "Bitaxe / At-Home Mining",
+    "wordpress_id": 40913,
+    "title": "Bitaxe Operator Reports False Block-Found Notification on AxeOS 2.12.2",
+    "url": "https://bitcoinversus.tech/2026/12/05/bitaxe-axeos-false-block-found-notification-december-2026/",
+    "archive": "archive/2026/12/40913-bitaxe-false-block-notification.gutenberg.html",
+    "archive_commit": "193ee7b245b12a0ce29107be70b80be3c32a4857",
     "archive_exact_readback": true,
-    "status": "Published; editor authorized cursor reconciliation with recorded QA exceptions",
+    "status": "Published; explicit editor authorization to advance with QA exceptions",
     "limitations": [
-      "Signed-out public URL retrieval failed in web tool; no claim of public browser rendering",
-      "Actual video playback, social scripts and mobile/desktop layout not tested",
-      "Cover originals 1731x909, not exact 1200x630; generated branding visible but canonical watermark asset not applied",
-      "Brief word counts estimated 393 and 412 including captions and link text; below 420-word standard",
-      "Full anti-repetition media audit and SmartChart catalogue review not completed"
+      "WordPress image generator quota exhausted; no original covers attached",
+      "Bitaxe contextual photo reused; permission not independently rechecked",
+      "Museum separate social embed missing",
+      "Actual playback, public page rendering, mobile QA and comprehensive prior-media review not verified",
+      "Full word count and category assignment not checked"
     ],
-    "qa": "qa/ledger/2026-12-05-40885-40887-v14-news-pair.json"
+    "qa": "qa/ledger/2026-12-05-40913-40914-news-pair.json"
   },
-  "rotation_status": "Cursor #0; QA exceptions recorded; editor authorized advance"
+  "rotation_status": "Cursor #1; editor-authorized advancement with QA open"
 }
