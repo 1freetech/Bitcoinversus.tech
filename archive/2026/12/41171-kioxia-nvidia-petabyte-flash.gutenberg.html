@@ -1,0 +1,37 @@
+<!-- wp:paragraph -->
+<p>Kioxia and NVIDIA have demonstrated a storage architecture designed to make datasets larger than a GPU rack's high-bandwidth memory accessible to accelerator workloads. The <a href="https://europe.kioxia.com/en-mea/business/news/2026/20261127-1.html">November 27 European announcement</a>, based on testing as of November 26, describes a GB200 NVL72 proof of concept incorporating 144 enterprise NVMe SSDs. <a href="https://www.techradar.com/pro/kioxia-says-enterprise-ssds-can-serve-as-a-viable-alternative-to-hbm-and-its-signed-up-nvidia-for-an-intense-new-demo-showing-off-144-ssds-that-expand-gpu-memory-past-1-petabyte-in-a-gb200-nvl72-rack">December 4 reporting</a> renewed attention to the approach. The flash capacity does not become physically equivalent to HBM.</p>
+<!-- /wp:paragraph -->
+<!-- wp:heading -->
+<h2 class="wp-block-heading">A petabyte of flash attached to a GPU rack</h2>
+<!-- /wp:heading -->
+<!-- wp:paragraph -->
+<p>Kioxia specifies eight 7.68 TB XD8 E1.S SSDs in each of 18 server nodes. Multiplying those capacities gives 61.44 TB of nominal storage per node and 1,105.92 TB across the rack, or approximately 1.106 PB in decimal units. Available formatted capacity may be lower. The proof of concept targets access to records as small as 512 bytes through NVIDIA's Scaled Accelerated Data Access software, abbreviated SCADA.</p>
+<!-- /wp:paragraph -->
+<!-- wp:image {"id":41168,"sizeSlug":"large","linkDestination":"none"} -->
+<figure class="wp-block-image size-large"><img src="https://bitcoinversus.wordpress.com/wp-content/uploads/2026/12/ocz-u2-ssd-context-kioxia.jpg" alt="Historical OCZ Z6300 U.2 NVMe SSD" class="wp-image-41168" /><figcaption class="wp-element-caption">Historical NVMe SSD in a different form factor; not a photograph of the XD8 or the experimental rack. <a href="https://commons.wikimedia.org/wiki/File:OCZ_Z6300_NVMe_flash_SSD,_U.2_(SFF-8639)_form-factor.jpg">Dmitry Nosachev / Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</figcaption></figure>
+<!-- /wp:image -->
+<!-- wp:paragraph -->
+<p>Two trillion 512-byte vectors would occupy approximately 1.024 PB before indexes, metadata and other overhead. That illustrates why the available storage is relevant to large-scale vector search and graph workloads. It does not establish that an arbitrary trillion-vector search will finish within a particular time. The companies have not published a comprehensive latency or throughput comparison in the cited announcement.</p>
+<!-- /wp:paragraph -->
+<!-- wp:embed {"url":"https://www.youtube.com/watch?v=tJpCrbA-N-w","type":"video","providerNameSlug":"youtube","responsive":true} -->
+<figure class="wp-block-embed is-type-video is-provider-youtube wp-block-embed-youtube"><div class="wp-block-embed__wrapper">
+https://www.youtube.com/watch?v=tJpCrbA-N-w
+</div></figure>
+<!-- /wp:embed -->
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Capacity does not eliminate memory hierarchy</h2>
+<!-- /wp:heading -->
+<!-- wp:paragraph -->
+<p>High-bandwidth memory provides rapid access to the data needed by GPU arithmetic. Flash storage supplies a much larger capacity at the expense of access latency and other constraints. Software that retrieves only relevant records from flash can reduce the need to stage an entire dataset in accelerator memory. The practical result depends on access locality, concurrent requests, queue behavior, caching, interconnect bandwidth and the amount of useful computation performed per transferred byte.</p>
+<!-- /wp:paragraph -->
+<!-- wp:embed {"url":"https://www.reddit.com/r/hardware/comments/1y9gagk/kioxia_nvidia_begin_11_pb_ssdbased_gpu_memory/","type":"rich","providerNameSlug":"reddit","responsive":true} -->
+<figure class="wp-block-embed is-type-rich is-provider-reddit wp-block-embed-reddit"><div class="wp-block-embed__wrapper">
+https://www.reddit.com/r/hardware/comments/1y9gagk/kioxia_nvidia_begin_11_pb_ssdbased_gpu_memory/
+</div></figure>
+<!-- /wp:embed -->
+<!-- wp:paragraph -->
+<p>The December 1 community discussion illustrates interest in the experiment, not independent benchmark verification. A production evaluation should report tail latency, sustained random-read throughput, effective usable capacity, power consumption, device endurance and end-to-end query performance under a defined workload. It should compare the same dataset and quality requirements across storage configurations. Until then, the result establishes a capacity-oriented proof of concept rather than a general replacement for HBM.</p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph -->
+<p>Related coverage: <a href="https://bitcoinversus.tech/2026/12/01/ddr5-gddr7-hbm3e-hbm4-hbm4e-ai-infrastructure-memory-bandwidth-2026/">AI memory bandwidth and capacity</a>; <a href="https://bitcoinversus.tech/2026/12/01/sram-dram-hbm-ai-inference-memory-architecture-kv-cache-december-2026/">inference memory architectures</a>; <a href="https://bitcoinversus.tech/2026/12/05/pcie-bifurcation-explained-x16-four-nvme-drives-lane-groups/">PCIe lane allocation</a>; <a href="https://bitcoinversus.tech/2026/12/04/asus-xa-p8n-e2x-vera-rtx-pro-eight-blackwell-gpu-december-2026/">eight-GPU server architecture</a>. Cover: original editorial illustration, not a product photograph. BitcoinVersus.tech.</p>
+<!-- /wp:paragraph -->
