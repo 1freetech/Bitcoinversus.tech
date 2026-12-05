@@ -33,10 +33,10 @@
     "Autonomous Driving"
   ],
   "cursor": {
-    "last_verified_publication": 40506,
-    "next_slot": 5,
-    "next_category": "Semiconductors & Processors",
-    "status": "Slot 4 publication confirmed by WordPress with explicit editor QA exception; exact archive verified. Slot 5 next."
+    "last_verified_publication": 40523,
+    "next_slot": 6,
+    "next_category": "Artificial Intelligence",
+    "status": "Slot 5 publication confirmed by WordPress and public server summary with explicit editor QA exception; exact archive verified. Slot 6 next."
   },
   "rules": [
     "Before every PDF story review current WordPress features, LieTracker and all current editorial rules; reconcile the saved PDF cursor with actual verified publications. Never reset other rotations.",
@@ -101,6 +101,21 @@
       "archive_commit": "fcdfd76f9e3c84bd863ee8755d63af284dba6335",
       "qa_archive": "archive/2026/12/40506-canaan-post-a16-asic-samples.qa.json",
       "status": "PUBLISHED WITH OPEN DEFECTS; explicitly authorized; WordPress readback and exact archive verified. Independent public fetch, native PDF viewer, chart pixels, cover watermark/dimensions and podcast playback unverified."
+    },
+    {
+      "slot": 5,
+      "category": "Semiconductors & Processors",
+      "date": "2026-12-04",
+      "post_id": 40523,
+      "url": "https://bitcoinversus.tech/2026/12/04/intel-foundry-gate-all-around-transistor-screening-simulation-257x-december-2026/",
+      "source": "https://arxiv.org/pdf/2612.02726v2",
+      "source_date": "2026-12-03",
+      "cover_media": 40525,
+      "chart_media": 40530,
+      "archive": "archive/2026/12/40523-intel-gaa-screening-simulation.gutenberg.html",
+      "archive_commit": "5099b33742c61b5855a7d7bb6c6695e3a4fc6180",
+      "qa_archive": "archive/2026/12/40523-intel-gaa-screening-simulation.qa.json",
+      "status": "PUBLISHED WITH OPEN DEFECTS; authorized. WordPress view/edit, signed-out HTTP 200 page summary and exact archives verified; native PDF viewer, chart pixels, cover watermark/dimensions, social discovery, video playback and responsive visual checks open."
     }
   ]
 }
