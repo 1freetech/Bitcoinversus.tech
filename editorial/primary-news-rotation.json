@@ -33,27 +33,26 @@
   ],
   "reconciliation_note": "New standalone primary-news ledger created because no existing canonical primary-news cursor file was located. Previous cursor inferred from WordPress #38250 (semiconductors); historical independent-series assignment not confirmed. Other series untouched.",
   "last_confirmed_publication": {
-    "category_number": 16,
-    "category": "Electrical Engineering",
-    "wordpress_id": 41220,
-    "title": "PowerAmerica Awards $20.8 Million for 24 Projects Including High-Voltage Solid-State Power Converters",
-    "url": "https://bitcoinversus.tech/2026/12/05/poweramerica-20-8-million-wide-bandgap-solid-state-transformers-december-2026/",
-    "archive": "archive/2026/12/41220-poweramerica-wide-bandgap-converters.gutenberg.html",
-    "archive_commit": "1a516168b0a8349f6d893885c82ff2fdedadbb90",
+    "category_number": 15,
+    "category": "Renewable Energy",
+    "wordpress_id": 41236,
+    "title": "Xcel Energy Confirms Commercial Operation of Colorado's 335 MW Arroyo 2 Solar Farm",
+    "url": "https://bitcoinversus.tech/2026/12/05/xcel-energy-arroyo-2-335mw-colorado-solar-december-2026/",
+    "archive": "archive/2026/12/41236-xcel-arroyo-2-solar.gutenberg.html",
+    "archive_commit": "dd3d6b25105dac5f641a818e104adc7662c53c34",
     "archive_exact_readback": true,
     "status": "Published; editor authorized advancement with open QA",
     "limitations": [
-      "Both featured covers missing: image generation did not start; WordPress AI image quota exhausted",
-      "Historical/contextual licensed photographs and videos; Reddit posts predate news and do not validate release/award performance",
-      "FEX assigned Linux+ category as no general software taxonomy was identified",
-      "Actual interactive playback, signed-out public access, mobile/desktop rendering, comprehensive SmartChart and prior multimedia-history review not verified",
-      "Targeted duplicate checks only; internal link presence verified but destinations not independently tested"
+      "Both original featured covers missing: image outputs depicted the previous rotation subjects and did not contain the required watermark; both were rejected",
+      "Separate licensed contextual photographs, historical explanatory videos and community discussion embeds are not direct coverage of the specific release or facility",
+      "Interactive playback, signed-out access, responsive rendering, comprehensive SmartChart and prior multimedia-history review not verified",
+      "Targeted duplicate checks only; internal links present but destination testing incomplete"
     ],
-    "qa": "qa/ledger/2026-12-05-41219-41220-news-pair.json"
+    "qa": "qa/ledger/2026-12-05-41235-41236-news-pair.json"
   },
   "next_category": {
-    "number": 15,
-    "name": "Renewable Energy"
+    "number": 14,
+    "name": "Energy & Power"
   },
   "history": [
     {
@@ -3498,6 +3497,24 @@
         "Targeted duplicate checks only; internal link presence verified but destinations not independently tested"
       ],
       "qa": "qa/ledger/2026-12-05-41219-41220-news-pair.json"
+    },
+    {
+      "category_number": 15,
+      "category": "Renewable Energy",
+      "wordpress_id": 41236,
+      "title": "Xcel Energy Confirms Commercial Operation of Colorado's 335 MW Arroyo 2 Solar Farm",
+      "url": "https://bitcoinversus.tech/2026/12/05/xcel-energy-arroyo-2-335mw-colorado-solar-december-2026/",
+      "archive": "archive/2026/12/41236-xcel-arroyo-2-solar.gutenberg.html",
+      "archive_commit": "dd3d6b25105dac5f641a818e104adc7662c53c34",
+      "archive_exact_readback": true,
+      "status": "Published; editor authorized advancement with open QA",
+      "limitations": [
+        "Both original featured covers missing: image outputs depicted the previous rotation subjects and did not contain the required watermark; both were rejected",
+        "Separate licensed contextual photographs, historical explanatory videos and community discussion embeds are not direct coverage of the specific release or facility",
+        "Interactive playback, signed-out access, responsive rendering, comprehensive SmartChart and prior multimedia-history review not verified",
+        "Targeted duplicate checks only; internal links present but destination testing incomplete"
+      ],
+      "qa": "qa/ledger/2026-12-05-41235-41236-news-pair.json"
     }
   ],
   "supplemental_publications": [
@@ -5044,5 +5061,5 @@
     "rule": "No company is categorically excluded, including AWS and Amazon. Historical exclusion records remain factual."
   },
   "direction": "descending",
-  "rotation_status": "Cursor #15; QA remains open"
+  "rotation_status": "Cursor #14; QA remains open"
 }
