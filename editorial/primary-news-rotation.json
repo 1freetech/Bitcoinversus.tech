@@ -33,28 +33,27 @@
   ],
   "reconciliation_note": "New standalone primary-news ledger created because no existing canonical primary-news cursor file was located. Previous cursor inferred from WordPress #38250 (semiconductors); historical independent-series assignment not confirmed. Other series untouched.",
   "last_confirmed_publication": {
-    "category_number": 18,
-    "category": "Consumer Technology",
-    "wordpress_id": 41188,
-    "title": "HTC Launches VIVEE Pocket AI Companion in Four Markets With Seven Voice Languages",
-    "url": "https://bitcoinversus.tech/2026/12/05/htc-vivee-pocket-ai-companion-four-markets-december-2026/",
-    "archive": "archive/2026/12/41188-htc-vivee-pocket-ai-companion.gutenberg.html",
-    "archive_commit": "ce6e6eefeadc33d9fb0913b9e4e40f1c893cce1f",
+    "category_number": 17,
+    "category": "Mechanical & Industrial Engineering",
+    "wordpress_id": 41210,
+    "title": "Baker Hughes Wins Four Modular LNG Compression Trains for Canada's 28 Million-Tonne Expansion",
+    "url": "https://bitcoinversus.tech/2026/12/05/baker-hughes-lng-canada-phase-2-four-modular-compression-trains-december-2026/",
+    "archive": "archive/2026/12/41210-baker-hughes-lng-compression-trains.gutenberg.html",
+    "archive_commit": "b979d314d35aad0ea5607fe99ebd305237d52dbf",
     "archive_exact_readback": true,
     "status": "Published; editor authorized advancement with open QA",
     "limitations": [
-      "Hofheim cover #41183 dimensions 1734x907 not exact 1200x630; canonical watermark asset not composited; illustration labeled concept artwork",
-      "HTC featured cover missing: generated second image unrelated to HTC and rejected",
-      "Separate social embeds missing: Hofheim LinkedIn post identified but screenshot not verified; VIVEE individual social post URL not verified",
-      "Both photographs are licensed historical contextual photos, not images of the announced facility or device; both videos are contextual",
-      "Interactive playback, signed-out public access, responsive rendering, comprehensive SmartChart and prior media-history review not verified",
-      "Targeted duplicate checks only; internal link presence verified but destinations not independently tested; taxonomy mapping not independently verified"
+      "Both original featured covers missing: image tool did not produce an image and WordPress image generator returned exhausted quota",
+      "Ayar networking-specific taxonomy search returned no matching category; default category retained; mechanical engineering category assigned",
+      "Photos and videos are historical/contextual and labeled; social posts are community commentary, not independent validation",
+      "Interactive playback, signed-out access, responsive rendering, comprehensive SmartChart and prior-media history audit not verified",
+      "Targeted duplicate searches only; internal links present but destinations not independently tested"
     ],
-    "qa": "qa/ledger/2026-12-05-41187-41188-news-pair.json"
+    "qa": "qa/ledger/2026-12-05-41209-41210-news-pair.json"
   },
   "next_category": {
-    "number": 17,
-    "name": "Mechanical & Industrial Engineering"
+    "number": 16,
+    "name": "Electrical Engineering"
   },
   "history": [
     {
@@ -3461,6 +3460,25 @@
         "Targeted duplicate checks only; internal link presence verified but destinations not independently tested; taxonomy mapping not independently verified"
       ],
       "qa": "qa/ledger/2026-12-05-41187-41188-news-pair.json"
+    },
+    {
+      "category_number": 17,
+      "category": "Mechanical & Industrial Engineering",
+      "wordpress_id": 41210,
+      "title": "Baker Hughes Wins Four Modular LNG Compression Trains for Canada's 28 Million-Tonne Expansion",
+      "url": "https://bitcoinversus.tech/2026/12/05/baker-hughes-lng-canada-phase-2-four-modular-compression-trains-december-2026/",
+      "archive": "archive/2026/12/41210-baker-hughes-lng-compression-trains.gutenberg.html",
+      "archive_commit": "b979d314d35aad0ea5607fe99ebd305237d52dbf",
+      "archive_exact_readback": true,
+      "status": "Published; editor authorized advancement with open QA",
+      "limitations": [
+        "Both original featured covers missing: image tool did not produce an image and WordPress image generator returned exhausted quota",
+        "Ayar networking-specific taxonomy search returned no matching category; default category retained; mechanical engineering category assigned",
+        "Photos and videos are historical/contextual and labeled; social posts are community commentary, not independent validation",
+        "Interactive playback, signed-out access, responsive rendering, comprehensive SmartChart and prior-media history audit not verified",
+        "Targeted duplicate searches only; internal links present but destinations not independently tested"
+      ],
+      "qa": "qa/ledger/2026-12-05-41209-41210-news-pair.json"
     }
   ],
   "supplemental_publications": [
@@ -5007,5 +5025,5 @@
     "rule": "No company is categorically excluded, including AWS and Amazon. Historical exclusion records remain factual."
   },
   "direction": "descending",
-  "rotation_status": "Cursor #17; QA remains open"
+  "rotation_status": "Cursor #16; QA remains open"
 }
