@@ -33,27 +33,23 @@
   ],
   "reconciliation_note": "New standalone primary-news ledger created because no existing canonical primary-news cursor file was located. Previous cursor inferred from WordPress #38250 (semiconductors); historical independent-series assignment not confirmed. Other series untouched.",
   "last_confirmed_publication": {
-    "category_number": 26,
-    "category": "Culture & Technology",
-    "wordpress_id": 40914,
-    "title": "Florida Museum Opens Digital Imaging Showcase on CT Scanning and 3D Specimens",
-    "url": "https://bitcoinversus.tech/2026/12/05/florida-museum-digital-imaging-ct-scans-3d-specimens-december-2026/",
-    "archive": "archive/2026/12/40914-florida-museum-digital-imaging.gutenberg.html",
-    "archive_commit": "3bbb8ffc43aea6cd6e4669fab2ed10d6d9d1c046",
+    "category_number": 25,
+    "category": "Sports & Technology",
+    "wordpress_id": 40956,
+    "title": "XbotGo Previews Three-Camera AI Basketball Production System Ahead of CES 2027",
+    "url": "https://bitcoinversus.tech/2026/12/05/xbotgo-falcon-fleet-three-camera-ai-basketball-production-december-2026/",
+    "archive": "archive/2026/12/40956-xbotgo-falcon-fleet-three-camera-ai-basketball-production-december-2026.gutenberg.html",
+    "archive_blob": "7e431e9d29cf20581b4465291c49931c5a0412c4",
     "archive_exact_readback": true,
-    "status": "Published; explicit editor authorization to advance with QA exceptions",
+    "status": "WordPress published; QA remains open",
     "limitations": [
-      "WordPress image generator quota exhausted; no original covers attached",
-      "Bitaxe contextual photo reused; permission not independently rechecked",
-      "Museum separate social embed missing",
-      "Actual playback, public page rendering, mobile QA and comprehensive prior-media review not verified",
-      "Full word count and category assignment not checked"
-    ],
-    "qa": "qa/ledger/2026-12-05-40913-40914-news-pair.json"
+      "Company press image 1200 × 630 attached; exact approved watermark absent",
+      "Actual playback, signed-out public access, responsive visual inspection and comprehensive SmartChart/prior-media review incomplete"
+    ]
   },
   "next_category": {
-    "number": 25,
-    "name": "Sports & Technology"
+    "number": 24,
+    "name": "Business & Industry"
   },
   "history": [
     {
@@ -3323,6 +3319,21 @@
         "Full word count and category assignment not checked"
       ],
       "qa": "qa/ledger/2026-12-05-40913-40914-news-pair.json"
+    },
+    {
+      "category_number": 25,
+      "category": "Sports & Technology",
+      "wordpress_id": 40956,
+      "title": "XbotGo Previews Three-Camera AI Basketball Production System Ahead of CES 2027",
+      "url": "https://bitcoinversus.tech/2026/12/05/xbotgo-falcon-fleet-three-camera-ai-basketball-production-december-2026/",
+      "archive": "archive/2026/12/40956-xbotgo-falcon-fleet-three-camera-ai-basketball-production-december-2026.gutenberg.html",
+      "archive_blob": "7e431e9d29cf20581b4465291c49931c5a0412c4",
+      "archive_exact_readback": true,
+      "status": "WordPress published; QA remains open",
+      "limitations": [
+        "Company press image 1200 × 630 attached; exact approved watermark absent",
+        "Actual playback, signed-out public access, responsive visual inspection and comprehensive SmartChart/prior-media review incomplete"
+      ]
     }
   ],
   "supplemental_publications": [
@@ -4754,5 +4765,5 @@
     "rule": "No company is categorically excluded, including AWS and Amazon. Historical exclusion records remain factual."
   },
   "direction": "descending",
-  "rotation_status": "Cursor #25; editor-authorized advancement with QA open"
+  "rotation_status": "Cursor #24; publication and archives verified; QA open"
 }
