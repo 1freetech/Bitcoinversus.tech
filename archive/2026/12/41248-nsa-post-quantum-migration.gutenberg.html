@@ -1,0 +1,43 @@
+<!-- wp:paragraph -->
+<p>The National Security Agency issued a December 2 advisory urging owners, operators and suppliers of U.S. National Security Systems to accelerate their migration to post-quantum cryptography. The <a href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/">NSA announcement</a> identifies recent cryptographic findings disclosed privately to the government by frontier technology companies, alongside the longer-term risk from quantum computing. The announcement does not establish that a cryptographically relevant quantum computer exists or that Bitcoin signatures have been broken.</p>
+<!-- /wp:paragraph -->
+<!-- wp:heading -->
+<h2 class="wp-block-heading">The difficult problem of immutable trust</h2>
+<!-- /wp:heading -->
+<!-- wp:paragraph -->
+<p>Public-key cryptography is used to authenticate software, establish communications keys and verify digital signatures. Quantum-resistant replacements address vulnerabilities that sufficiently capable quantum computers could introduce into certain mathematical assumptions. Replacing a communications protocol may be comparatively straightforward when all participating software can be updated. Replacing a signing algorithm embedded in hardware, however, may require a different trust architecture or replacement equipment.</p>
+<!-- /wp:paragraph -->
+<!-- wp:image {"id":41246,"sizeSlug":"large","linkDestination":"none"} -->
+<figure class="wp-block-image size-large"><img src="https://bitcoinversus.wordpress.com/wp-content/uploads/2026/12/ncipher-hsm-pqc-context.jpg" alt="Historical nCipher hardware security module" class="wp-image-41246" /><figcaption class="wp-element-caption">Historical hardware security module, photographed in 2008; not an NSA system. <a href="https://commons.wikimedia.org/wiki/File:NCipher_SCSI_Hardware_Security_Module.jpg">Alexander Klink / Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>.</figcaption></figure>
+<!-- /wp:image -->
+<!-- wp:paragraph -->
+<p>A hardware root of trust establishes the starting point for a chain of authentication. During secure boot, trusted verification code checks whether a subsequent software component carries a valid signature. If the initial verification mechanism is permanently encoded, replacing the signing scheme can be more difficult than updating an application. Equipment procurement consequently needs to account for the expected operating lifetime and the availability of future cryptographic changes.</p>
+<!-- /wp:paragraph -->
+<!-- wp:embed {"url":"https://www.youtube.com/watch?v=PYAk2PFU_dc","type":"video","providerNameSlug":"youtube","responsive":true} -->
+<figure class="wp-block-embed is-type-video is-provider-youtube wp-block-embed-youtube"><div class="wp-block-embed__wrapper">
+https://www.youtube.com/watch?v=PYAk2PFU_dc
+</div></figure>
+<!-- /wp:embed -->
+<!-- wp:paragraph -->
+<p>The independent December 3 video discusses the new guidance. It is commentary rather than an official technical demonstration.</p>
+<!-- /wp:paragraph -->
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Inventory before migration</h2>
+<!-- /wp:heading -->
+<!-- wp:paragraph -->
+<p>The agency recommends identifying cryptographic dependencies, assessing risk and prioritizing corrective measures. It particularly emphasizes firmware authentication, hardware trust anchors, appropriate acquisition requirements and the ability to upgrade algorithms. Long-lived encrypted information creates a separate risk: an adversary may retain ciphertext today and attempt to decrypt it if suitable capabilities emerge later. An inventory should identify what is protected, the duration of required confidentiality and the systems responsible for key management.</p>
+<!-- /wp:paragraph -->
+<!-- wp:embed {"url":"https://www.reddit.com/r/cybersecurity/comments/1yb3lu1/nsa_advises_immediate_transition_to_postquantum/","type":"rich","providerNameSlug":"reddit","responsive":true} -->
+<figure class="wp-block-embed is-type-rich is-provider-reddit wp-block-embed-reddit"><div class="wp-block-embed__wrapper">
+https://www.reddit.com/r/cybersecurity/comments/1yb3lu1/nsa_advises_immediate_transition_to_postquantum/
+</div></figure>
+<!-- /wp:embed -->
+<!-- wp:paragraph -->
+<p>The community discussion is not evidence of a successful attack. <a href="https://federalnewsnetwork.com/cybersecurity/2026/12/nsas-cryptography-warning-a-strategic-call-to-arms/">Federal News Network's December 3 reporting</a> describes accompanying official statements distinguishing the recent research from an immediate widespread cryptographic threat. The operational objective is to reduce migration risk through preparation and testing, not to assume all existing cryptography has already failed.</p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph -->
+<p>Cryptographic agility is not merely the ability to choose a different algorithm in a configuration file. A migration also needs sufficient memory and processing capacity for new algorithms, tested certificate and key-management workflows, and an operational rollback plan. Organizations should document exceptions for equipment that cannot be upgraded and assess the cost and timing of replacement.</p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph -->
+<p>For infrastructure teams, useful acceptance criteria include documented algorithm dependencies, compatible firmware updates, recovery procedures and verification that new and legacy components interoperate during transition. Related coverage: <a href="https://bitcoinversus.tech/2026/12/05/fex-2612-avx-ifma-vnni-arm-linux-emulation-december-2026/">processor instruction compatibility</a>; <a href="https://bitcoinversus.tech/2026/12/05/ayar-mediatek-tsmc-coupe-optical-engine-tapeout-200g-wavelength-december-2026/">optical infrastructure</a>; <a href="https://bitcoinversus.tech/2026/12/05/pypy-8-1-1-python-312-native-extension-jit-december-2026/">software compatibility</a>; <a href="https://bitcoinversus.tech/2026/12/05/prime-suewag-hofheim-20mw-data-center-frankfurt-december-2026/">data center infrastructure</a>. BitcoinVersus.tech.</p>
+<!-- /wp:paragraph -->
