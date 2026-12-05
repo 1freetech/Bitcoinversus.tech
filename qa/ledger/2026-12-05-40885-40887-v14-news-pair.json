@@ -1,0 +1,45 @@
+{
+  "date": "2026-12-05",
+  "protocol": "Content Engineer v14.0",
+  "publication": [
+    {
+      "id": 40885,
+      "status": "publish",
+      "link": "https://bitcoinversus.tech/2026/12/05/kodiak-2026-safety-assessment-driverless-highway-launch/",
+      "cover": 40876,
+      "youtube_iframe": true,
+      "social": true,
+      "photo": true
+    },
+    {
+      "id": 40887,
+      "status": "publish",
+      "link": "https://bitcoinversus.tech/2026/12/05/bitcoin-pacts-timestamp-collateral-quantum-vulnerable-coins-december-2026/",
+      "cover": 40877,
+      "youtube_iframe": true,
+      "social": true,
+      "photo": true
+    }
+  ],
+  "archives": [
+    {
+      "id": 40885,
+      "commit": "051c92c6677d2a329ef78f0d7d236267d67c369f",
+      "exact_readback": true
+    },
+    {
+      "id": 40887,
+      "commit": "3bcd5e7591cdf5eb295d84b82624117f026df8c3",
+      "exact_readback": true
+    }
+  ],
+  "lie_tracker_commit": "0c1e6b0dab30e3cabfe05b76c978f541a0d2a8bf",
+  "qa_open": [
+    "Signed-out public URL retrieval failed in web tool; no claim of public browser rendering",
+    "Actual video playback, social scripts and mobile/desktop layout not tested",
+    "Cover originals 1731x909, not exact 1200x630; generated branding visible but canonical watermark asset not applied",
+    "Brief word counts estimated 393 and 412 including captions and link text; below 420-word standard",
+    "Full anti-repetition media audit and SmartChart catalogue review not completed"
+  ],
+  "disposition": "Published on editor request; not fully v14 compliant; preserve rotation cursors pending QA clearance."
+}
