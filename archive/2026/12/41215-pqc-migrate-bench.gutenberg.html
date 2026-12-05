@@ -1,0 +1,65 @@
+<!-- wp:paragraph -->
+<p>Researchers at Louisiana State University and the University of Kentucky report that two AI coding agents completed only about half of the post-quantum cryptography migrations assigned to them: GPT-6.2 Sol resolved 12 of 22 tasks, and GLM 5.3 Flash resolved 11. Their December 3 <a href="https://arxiv.org/abs/2612.06106">PQCMigrate-Bench preprint</a> examines a practical security challenge rather than the mathematical strength of quantum-resistant algorithms.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Migration is an engineering problem</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Post-quantum cryptography replaces algorithms that could be vulnerable to future sufficiently capable quantum computers. NIST’s <a href="https://www.nccoe.nist.gov/applied-cryptography/migration-to-pqc">migration project</a> emphasizes discovering cryptographic dependencies and planning a transition. A system may use public-key algorithms in certificates, software updates, remote administration and service authentication. Our <a href="https://bitcoinversus.tech/2026/11/30/nist-cisa-ir-8587-cloud-identity-token-signing-key-security-2026/">cloud signing-key coverage</a> explains why those dependencies deserve attention before rollout.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:shortcode -->
+[googleapps domain="docs" dir="viewer" query="url=https%3A%2F%2Farxiv.org%2Fpdf%2F2612.06106v1&amp;embedded=true" width="100%" height="720" /]
+<!-- /wp:shortcode -->
+
+<!-- wp:paragraph -->
+<p>Krishna Upadhyay, Daniel Liu, A.B. Siddique and Umar Farooq, December 3, 2026, arXiv:2612.06106v1, 11 pages. <a href="https://arxiv.org/pdf/2612.06106v1">Open or download the original research PDF</a>.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">A passing local test is not enough</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>The benchmark uses historical changes in 17 open-source projects across nine languages. Independent grading checks both new requirements and existing behavior. The researchers report that neither agent completed either protocol-redesign task. Among the 44 combined attempts, 23 resolved the task, 17 failed a required test, three failed to build and one returned no usable test result.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":41216,"sizeSlug":"full","linkDestination":"none"} -->
+<figure class="wp-block-image size-full"><img src="https://bitcoinversus.wordpress.com/wp-content/uploads/2026/12/pqc-migration-benchmark-outcomes-22-tasks.png" alt="GPT: 12 resolved, 7 failed tests, 2 failed builds, 1 no report. GLM: 11 resolved, 10 failed tests, 1 failed build." class="wp-image-41216" /><figcaption class="wp-element-caption">Outcomes per model: GPT-6.2 Sol (12 resolved, 7 test failures, 2 build failures, 1 missing report); GLM 5.3 Flash (11 resolved, 10 test failures, 1 build failure). Source: <a href="https://arxiv.org/pdf/2612.06106v1">Upadhyay et al., Figure 3</a>.</figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>One lesson is to test communication between independent implementations, not merely two copies of the same modified software. Consistent behavior within one implementation can conceal incompatibilities with other systems. Regression tests should also cover the supported migration-period behavior of existing clients and servers. The <a href="https://bitcoinversus.tech/2026/12/05/bitcoin-shrincs-single-key-output-601-byte-witness-december-2026/">Bitcoin post-quantum signature proposal</a> illustrates a different domain where compatibility and deployment rules matter alongside cryptographic choices.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:embed {"url":"https://www.youtube.com/watch?v=0FKV5sXeQhI","type":"video","providerNameSlug":"youtube","responsive":true} -->
+<figure class="wp-block-embed is-type-video is-provider-youtube wp-block-embed-youtube"><div class="wp-block-embed__wrapper">
+https://www.youtube.com/watch?v=0FKV5sXeQhI
+</div><figcaption class="wp-element-caption">NIST National Cybersecurity Center of Excellence migration project presentation. Background on organizational migration rather than a report on the new benchmark. <a href="https://www.youtube.com/watch?v=0FKV5sXeQhI">Original source.</a></figcaption></figure>
+<!-- /wp:embed -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">From benchmark to operational controls</h2>
+<!-- /wp:heading -->
+
+<!-- wp:image {"id":41217,"sizeSlug":"full","linkDestination":"none"} -->
+<figure class="wp-block-image size-full"><img src="https://bitcoinversus.wordpress.com/wp-content/uploads/2026/12/alexander-klink-ncipher-hsm-2008.jpg" alt="Blue front panel of an nCipher SCSI hardware security module." class="wp-image-41217" /><figcaption class="wp-element-caption">Historical cryptographic hardware, not part of the experiment or a claim of post-quantum support. <a href="https://commons.wikimedia.org/wiki/File:NCipher_SCSI_Hardware_Security_Module.jpg">Alexander Klink, December 17, 2008</a>, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>; resized.</figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>Security teams should maintain an inventory of algorithms and their owners, use reviewed implementations and establish acceptance criteria before an automated change reaches production. Independent code review, compatibility testing and staged deployment remain necessary. Our <a href="https://bitcoinversus.tech/2026/12/05/linux-memory-reclaim-hotness-fragmentation-zswap-object-placement-december-2026/">Linux benchmark analysis</a> illustrates a related principle: a measured result is only as general as its test conditions.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:embed {"url":"https://www.reddit.com/r/rust/comments/1yd5ckz/official_announcement_rust_postquantum/","type":"rich","providerNameSlug":"reddit","responsive":true} -->
+<figure class="wp-block-embed is-type-rich is-provider-reddit wp-block-embed-reddit"><div class="wp-block-embed__wrapper">
+https://www.reddit.com/r/rust/comments/1yd5ckz/official_announcement_rust_postquantum/
+</div><figcaption class="wp-element-caption">December 5 Rust community discussion of the Rust Foundation’s post-quantum announcement. Community context, not evidence that the benchmark has been replicated. <a href="https://www.reddit.com/r/rust/comments/1yd5ckz/official_announcement_rust_postquantum/">Original source.</a></figcaption></figure>
+<!-- /wp:embed -->
+
+<!-- wp:paragraph -->
+<p>The authors acknowledge a selected sample of reproducible historical changes and only one attempt per model per task. Some historical code may have appeared in training data. Passing the benchmark does not certify broader standards conformance, resistance to side-channel attacks or a secure production deployment. The <a href="https://bitcoinversus.tech/2026/12/05/intel-helion-mlir-cpu-amx-nanokernels-157x-pytorch-december-2026/">compiler benchmark coverage</a> likewise distinguishes narrow evaluation from application-level performance. AI assistance can accelerate parts of the migration, but independent evidence must determine whether a security change is ready to ship.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:block {"ref":33935} /-->
