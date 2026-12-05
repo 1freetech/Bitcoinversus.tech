@@ -1,0 +1,123 @@
+{
+  "wordpress_post_id": 40924,
+  "title": "Japanese Researchers Project 3.4× RTX 4090 Energy Efficiency for Mamba ASIC, With a Latency Trade-Off",
+  "status": "PUBLISHED WITH OPEN DEFECTS",
+  "rotation": "PDF research #7 AI Hardware & GPUs",
+  "word_count_approx": 591,
+  "source": {
+    "authors": [
+      "Takuto Ando",
+      "Yasuhiko Nakashima"
+    ],
+    "affiliation": "Nara Institute of Science and Technology",
+    "submitted": "2026-12-03",
+    "version": "v1",
+    "url": "https://arxiv.org/abs/2612.05664",
+    "pdf": "https://arxiv.org/pdf/2612.05664v1",
+    "license": "arXiv nonexclusive distribution license; no general third-party redistribution; original external PDF linked",
+    "verification": "Source metadata, PDF text and screenshots of pages 1, 8, 9 inspected, including Figures 7 and 9 and Table 7. 732/167=4.3832; 1-167/732=77.19%; 81.3/1.04=78.17; 128/201=0.637; 128/676=0.189. FPGA timing measured; ASIC timing projected; all energy estimates modeled."
+  },
+  "deduplication": "WordPress CGLA published/draft/pending/future and source ID search; GitHub source ID search no matching records.",
+  "prior_media_review": [
+    38201,
+    38218,
+    40436,
+    40506,
+    40523,
+    40869
+  ],
+  "prior_review_scope": "All six completed PDF slots reviewed from saved WordPress content; fewer than ten. Creator identities and exact dates not reconstructed for all historical items.",
+  "media": [
+    {
+      "type": "photograph",
+      "platform": "Flickr / WordPress",
+      "creator": "SparkFun Electronics",
+      "date": "2013-07-16",
+      "url": "https://www.flickr.com/photos/sparkfun/9303578174/",
+      "license": "CC BY 2.0",
+      "media_id": 40926,
+      "placement": "Lead in-story image after architecture explanation",
+      "note": "Mojo v3 contextual FPGA board; explicitly not VPK180 test hardware."
+    },
+    {
+      "type": "scatter chart",
+      "platform": "WordPress",
+      "creator": "BitcoinVersus.tech",
+      "media_id": 40925,
+      "placement": "After measured versus modeled comparison",
+      "data": [
+        [
+          "CGLA ASIC projection",
+          81.3,
+          201
+        ],
+        [
+          "RTX 4090",
+          1.04,
+          676
+        ],
+        [
+          "GTX 1080 Ti",
+          0.949,
+          356
+        ],
+        [
+          "Jetson Orin",
+          13.45,
+          201.76
+        ]
+      ],
+      "units": [
+        "seconds, log axis",
+        "J/request, modeled"
+      ],
+      "note": "Selected SmartChart scatter after inspecting 40 core, 40 extension and 20 extra format definitions. External QuickChart renderer; visual pixels not verified."
+    },
+    {
+      "type": "external research PDF",
+      "platform": "arXiv",
+      "creator": "Ando and Nakashima",
+      "date": "2026-12-03",
+      "url": "https://arxiv.org/pdf/2612.05664v1",
+      "placement": "Original research section",
+      "note": "Direct original source fallback; no local copy due license."
+    },
+    {
+      "type": "university engineering demonstration",
+      "platform": "YouTube",
+      "creator": "Keio University Matsutani Lab",
+      "date": "2026-11-22 (lab announcement)",
+      "url": "https://www.youtube.com/watch?v=RUr2KZYuyhU",
+      "verification_source": "https://www.arc.ics.keio.ac.jp/our-mamba-fine-tuning-accelerator-demo-video",
+      "placement": "After original research",
+      "note": "Separate Mamba fine-tuning hardware experiment, not Nara prototype. Lab page identifies video, direct embed inaccessible to web tool."
+    },
+    {
+      "type": "community discussion",
+      "platform": "Reddit",
+      "creator": "r/FPGA community",
+      "date": "2026-02 (indexed approximate)",
+      "url": "https://www.reddit.com/r/FPGA/comments/1ra6sgw/projects_book_recommendations/",
+      "placement": "After university demo",
+      "note": "Contextual discussion of FPGA/Mamba research, not originating announcement. X, Bluesky and other social searches did not establish a better individual source; LinkedIn screenshot not available. Reddit repeats previous slot; no exact reuse identified."
+    }
+  ],
+  "limitations": [
+    "No featured cover: WordPress media generation returned site AI image limit; approved watermark and chart asset retrieval failed in container with DNS error.",
+    "No browser-level desktop/mobile verification, actual YouTube playback or Reddit rendering. No originating author social post identified.",
+    "External PDF block and direct link saved; native rendering and multipage scrolling unverified. License does not authorize copying PDF to WordPress.",
+    "Chart #40925 and photo #40926 saved in article; actual hosted pixels and label appearance unverified. Uploaded photo source is licensed and clearly contextual; not study prototype.",
+    "Full ten-platform search and all internal/external link functionality checks not established."
+  ],
+  "gate": "Article-specific authorized QA exception only.",
+  "publication_status": "publish",
+  "url": "https://bitcoinversus.tech/2026/12/05/mamba-cgla-asic-rtx-4090-energy-latency-nara-december-2026/",
+  "date_gmt": "2026-12-05T18:41:00",
+  "featured_media": 0,
+  "archive_path": "archive/2026/12/40924-mamba-cgla-asic-rtx-4090.gutenberg.html",
+  "archive_commit": "ca7b510f0ba69b79c5896fa061d1c46a11131b79",
+  "archive_blob_sha": "768963678a05be5a3b6b2b547f4607fb39032e6b",
+  "archive_verified": true,
+  "editor_authorization": "Explicit user authorization to publish draft #40924 including missing featured cover and disclosed outstanding QA; advance only PDF research rotation #7.",
+  "publication_verification": "Separate WordPress edit/view readbacks and signed-out rendered-page server summary HTTP 200, public visibility, matching title and canonical URL, zero missing image alt attributes and empty links. Actual playback, PDF scrolling, hosted image pixels and responsive browser QA not established."
+}
