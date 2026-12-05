@@ -1,0 +1,108 @@
+{
+  "wordpress_post_id": 41157,
+  "title": "Linux Memory Reclaim Recovers 48% Instead of 1.9% When Active Objects Are Grouped in Controlled Test",
+  "status": "PUBLISHED WITH OPEN DEFECTS",
+  "rotation": "PDF research #10 — Linux, Windows & Software",
+  "word_count_approx": 504,
+  "source": {
+    "author": "Lin Ju",
+    "affiliation": "Northeastern University",
+    "submitted": "2026-12-01",
+    "paper_date": "2026-11-27",
+    "url": "https://arxiv.org/abs/2612.02176",
+    "pdf": "https://arxiv.org/pdf/2612.02176v1",
+    "license": "arXiv nonexclusive distribution license; original source linked, not rehosted",
+    "verification": "Abstract, full text and PDF screenshots pp. 1, 7, 8, 9 inspected. Figure 3: at 5% hot objects, LZ4 packed 48.0%, scattered 1.9%; zstd packed 66.7%, scattered 2.6%. 36 runs, 4 GiB arena, one Ubuntu 24.04 VM, fixed hot objects; phase 2 temporary median slowdown 1.3–2.7×, no extra savings. Not a fleet benchmark."
+  },
+  "deduplication": "WordPress exact subject across published/draft/pending/future and GitHub source ID searched; no duplicate found.",
+  "prior_media_review": [
+    38201,
+    38218,
+    40436,
+    40506,
+    40523,
+    40869,
+    40924,
+    40967,
+    41145
+  ],
+  "prior_media_scope": "All nine prior PDF entries reviewed via saved content and media URLs. Historical creator/placement details not fully reconstructed.",
+  "media": [
+    {
+      "type": "grouped horizontal bars",
+      "media_id": 41158,
+      "platform": "WordPress",
+      "creator": "BitcoinVersus.tech",
+      "placement": "After page granularity explanation",
+      "data": {
+        "LZ4": [
+          48,
+          1.9
+        ],
+        "Zstandard": [
+          66.7,
+          2.6
+        ]
+      },
+      "verification": "All 100 SmartChart format names and descriptions/contracts reviewed. External QuickChart renderer, not native SmartChart. Upload, dimensions 1200x630 and rendered image markup verified; actual hosted pixels unverified."
+    },
+    {
+      "type": "contextual authentic photograph",
+      "media_id": 41159,
+      "platform": "Wikimedia Commons",
+      "creator": "ITEagle Europe – Sebastiaan Broekhoven",
+      "date": "2026-08-03",
+      "url": "https://commons.wikimedia.org/wiki/File:Samsung_32GB_DDR4-2133_ECC_LRDIMM_M386A4G40DM0-CPB_-_front_view.jpg",
+      "license": "CC BY-SA 4.0",
+      "placement": "After methodology",
+      "verification": "Original photo viewed and license checked. Uploaded image and rendered markup verified; hosted pixels unverified."
+    },
+    {
+      "type": "hands-on administration discussion",
+      "platform": "YouTube",
+      "creator": "Red Hat Enterprise Linux",
+      "date": "2024-10-18",
+      "url": "https://www.youtube.com/watch?v=oDmeSd37w_Q",
+      "placement": "After compression trade-off",
+      "verification": "Title, channel, date and chapter list checked; rendered iframe verified; playback unverified."
+    },
+    {
+      "type": "research PDF",
+      "platform": "arXiv / Google document viewer",
+      "creator": "Lin Ju",
+      "date": "2026-12-01",
+      "url": "https://arxiv.org/pdf/2612.02176v1",
+      "placement": "Original research section",
+      "verification": "Rendered draft iframe 100% wide and 720 px tall; fallback original PDF link saved; actual loading and scrolling unverified."
+    },
+    {
+      "type": "community project announcement",
+      "platform": "Reddit",
+      "creator": "Fedora Asahi Remix community",
+      "date": "2024-11-23",
+      "url": "https://www.reddit.com/r/AsahiLinux/comments/1gy0t86/psa_transitioning_from_zramswap_to_zswap/",
+      "placement": "Operational implications",
+      "verification": "Source post content checked; Reddit markup verified, widget rendering unverified. Separate deployment context."
+    }
+  ],
+  "diversity": "Lead chart instead of previous conference video, new hands-on Red Hat video rather than conference presentation, new photo and grouped chart. Reddit consecutive repeat justified by relevance of Asahi transition announcement; alternate X/Bluesky searches did not establish a better post. Full ten-platform discovery not completed.",
+  "internal_links": 4,
+  "cover_media": 0,
+  "limitations": [
+    "WordPress image generation returned site quota exhausted; missing original featured cover and approved watermark.",
+    "Actual PDF page loading, scrolling and mobile touch unverified.",
+    "Hosted chart/photo pixels, video playback, social widget and responsive visual QA unverified.",
+    "Complete link functionality and full canonical v14 file not independently established; applied known v14 requirements and retrieved v13.3 protocol."
+  ],
+  "gate": "Article-specific authorized QA exception only.",
+  "publication_status": "publish",
+  "url": "https://bitcoinversus.tech/2026/12/05/linux-memory-reclaim-hotness-fragmentation-zswap-object-placement-december-2026/",
+  "date_gmt": "2026-12-05T19:49:39",
+  "featured_media": 0,
+  "archive_path": "archive/2026/12/41157-linux-zswap-memory-reclaim.gutenberg.html",
+  "archive_commit": "f9814007c27453298f9ed6221a47e99ff9e12199",
+  "archive_blob_sha": "c3ffd5f1bd24abeb81a1ba97a3289fb30a440cd1",
+  "archive_verified": true,
+  "editor_authorization": "Explicit user authorization to publish draft #41157 including missing featured cover and disclosed outstanding QA; advance only PDF research rotation #10.",
+  "publication_verification": "Separate WordPress edit/view readbacks and signed-out rendered-page server summary HTTP 200, public visibility, matching title and canonical URL, zero missing image alt attributes and empty links. Published rendered HTML contains Google PDF viewer iframe width 100% height 720px with original arXiv URL and fallback, Reddit blockquote, YouTube iframe, photograph and chart. Actual viewer loading/scrolling, video playback, hosted image pixels and responsive browser QA not established."
+}
