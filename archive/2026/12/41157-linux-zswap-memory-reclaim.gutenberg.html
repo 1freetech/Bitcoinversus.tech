@@ -1,0 +1,73 @@
+<!-- wp:paragraph -->
+<p>A December 1 research preprint from Northeastern University examines how the arrangement of application objects affects Linux memory recovery: in a controlled experiment, grouping active objects together let the kernel recover 48.0% of charged memory with LZ4 compression, compared with 1.9% when the same 5% active subset was scattered across the allocation. The finding concerns a deliberately constructed workload, not a universal reduction in server memory requirements.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">The granularity mismatch</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Linux commonly manages memory in 4 KiB pages. An application may instead operate on individual objects just 64 bytes long. An often-accessed object can share a page with many inactive neighbors; the kernel cannot move only the inactive bytes into swap. As our <a href="https://bitcoinversus.tech/2026/12/05/osc-011-c-dynamic-memory-allocation-malloc-realloc-safe-buffer-growth/">C dynamic allocation lesson</a> explains, application-level allocation and operating-system memory accounting are distinct. Their interaction creates an opportunity for allocator design.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":41158,"sizeSlug":"full","linkDestination":"none"} -->
+<figure class="wp-block-image size-full"><img src="https://bitcoinversus.wordpress.com/wp-content/uploads/2026/12/linux-zswap-5-percent-hot-objects-memory-savings.png" alt="LZ4: 48% grouped versus 1.9% scattered; Zstandard: 66.7% grouped versus 2.6% scattered." class="wp-image-41158" /><figcaption class="wp-element-caption">Median of three runs per configuration, 5% active objects. Source: <a href="https://arxiv.org/pdf/2612.02176v1">Lin Ju, Figure 3, p. 8</a>.</figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">What the experiment measures</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Lin Ju’s <a href="https://arxiv.org/abs/2612.02176">13-page preprint</a> uses a 4 GiB allocation on one Ubuntu 24.04 cloud virtual machine with Linux 7.0. The 36 runs vary object placement, activity fraction, compression algorithm and repetition. The <a href="https://docs.kernel.org/admin-guide/cgroup-v2.html">cgroup v2 memory controller</a> requests reclaim, while <a href="https://docs.kernel.org/admin-guide/mm/zswap.html">zswap</a> compresses evicted pages into a RAM cache. Disk writeback was disabled, so the recovered memory represents net compression savings rather than movement to storage.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":41159,"sizeSlug":"full","linkDestination":"none"} -->
+<figure class="wp-block-image size-full"><img src="https://bitcoinversus.wordpress.com/wp-content/uploads/2026/12/iteagle-samsung-ddr4-server-memory-module.jpg" alt="Samsung 32 GB ECC DDR4 server memory module." class="wp-image-41159" /><figcaption class="wp-element-caption">Contextual server memory hardware, not the test machine’s module. Photograph: <a href="https://commons.wikimedia.org/wiki/File:Samsung_32GB_DDR4-2133_ECC_LRDIMM_M386A4G40DM0-CPB_-_front_view.jpg">ITEagle Europe – Sebastiaan Broekhoven</a>, August 3, 2026, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">The compression trade-off</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>At the same 5% active fraction, Zstandard increased the packed-layout saving to 66.7%; the scattered layout recovered only 2.6%. Compression alone cannot resolve mixed activity within pages. The study also reports that aggressively reclaiming beyond the inactive pages produced repeated faults and temporary median loop slowdowns of approximately 1.3–2.7 times baseline, without further net memory recovery.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:embed {"url":"https://www.youtube.com/watch?v=oDmeSd37w_Q","type":"video","providerNameSlug":"youtube","responsive":true} -->
+<figure class="wp-block-embed is-type-video is-provider-youtube wp-block-embed-youtube"><div class="wp-block-embed__wrapper">
+https://www.youtube.com/watch?v=oDmeSd37w_Q
+</div><figcaption class="wp-element-caption">Red Hat Enterprise Linux, October 18, 2024: hands-on discussion of Linux memory and swap diagnostics. General administration background rather than a reproduction of the experiment. <a href="https://www.youtube.com/watch?v=oDmeSd37w_Q">Original source.</a></figcaption></figure>
+<!-- /wp:embed -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Read the original research</h2>
+<!-- /wp:heading -->
+
+<!-- wp:shortcode -->
+[googleapps domain="docs" dir="viewer" query="url=https%3A%2F%2Farxiv.org%2Fpdf%2F2612.02176v1&amp;embedded=true" width="100%" height="720" /]
+<!-- /wp:shortcode -->
+
+<!-- wp:paragraph -->
+<p>Lin Ju, arXiv:2612.02176v1, submitted December 1, 2026. <a href="https://arxiv.org/pdf/2612.02176v1">Open or download the original PDF directly</a>. Publisher-hosted document; no local redistribution.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">What operators can take from the result</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Memory recovery is not a substitute for capacity planning. Monitoring should distinguish net memory recovered, compression overhead, page faults and application response time. The <a href="https://bitcoinversus.tech/2026/12/01/sram-dram-hbm-ai-inference-memory-architecture-kv-cache-december-2026/">memory hierarchy</a> imposes different costs at each tier, while <a href="https://bitcoinversus.tech/2026/12/05/oscpp-042-false-sharing-cache-line-contention/">cache-line contention</a> illustrates another consequence of data placement.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:embed {"url":"https://www.reddit.com/r/AsahiLinux/comments/1gy0t86/psa_transitioning_from_zramswap_to_zswap/","type":"rich","providerNameSlug":"reddit","responsive":true} -->
+<figure class="wp-block-embed is-type-rich is-provider-reddit wp-block-embed-reddit"><div class="wp-block-embed__wrapper">
+https://www.reddit.com/r/AsahiLinux/comments/1gy0t86/psa_transitioning_from_zramswap_to_zswap/
+</div><figcaption class="wp-element-caption">November 23, 2024 Fedora Asahi Remix community announcement describes a separate transition from zram plus swap to zswap; desktop context, not a validation of the new benchmark. <a href="https://www.reddit.com/r/AsahiLinux/comments/1gy0t86/psa_transitioning_from_zramswap_to_zswap/">Original source.</a></figcaption></figure>
+<!-- /wp:embed -->
+
+<!-- wp:paragraph -->
+<p>The research uses a fixed activity pattern, synthetic data and one machine type; moving live objects incurs overhead not measured here. Real applications change access patterns over time. Operators should validate any allocator or reclaim change against representative services, rather than directly copying experimental settings to production. As with <a href="https://bitcoinversus.tech/2026/12/05/ai-data-center-flexible-inference-deadlines-profit-discounts-december-2026/">data-center workload scheduling</a>, making better use of installed resources requires accounting for performance and the costs of intervention.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:block {"ref":33935} /-->
