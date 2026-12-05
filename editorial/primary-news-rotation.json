@@ -33,23 +33,27 @@
   ],
   "reconciliation_note": "New standalone primary-news ledger created because no existing canonical primary-news cursor file was located. Previous cursor inferred from WordPress #38250 (semiconductors); historical independent-series assignment not confirmed. Other series untouched.",
   "last_confirmed_publication": {
-    "category_number": 22,
-    "category": "Space & Science",
-    "wordpress_id": 41062,
-    "title": "Gaia Releases 1.5 Trillion Observations of 2.8 Billion Celestial Objects",
-    "url": "https://bitcoinversus.tech/2026/12/05/gaia-dr4-1-5-trillion-observations-2-8-billion-objects-december-2026/",
-    "archive": "archive/2026/12/41062-gaia-dr4-1-5-trillion-observations-2-8-billion-objects-december-2026.gutenberg.html",
-    "archive_blob": "16417c2aa17513b245834ed3890903bbec27de2b",
+    "category_number": 21,
+    "category": "Automotive & Electric Vehicles",
+    "wordpress_id": 41080,
+    "title": "Honda Begins ALPHA Electric SUV Production in India With 51.3 kWh LFP Battery",
+    "url": "https://bitcoinversus.tech/2026/12/05/honda-alpha-electric-suv-india-production-51-3-kwh-lfp-december-2026/",
+    "archive": "archive/2026/12/41080-honda-alpha-production.gutenberg.html",
+    "archive_commit": "57cecd97ecc403b48b4ed3c9a437e366b1a12f00",
     "archive_exact_readback": true,
-    "status": "WordPress published; QA remains open",
+    "status": "Published; editor authorized advancement with open QA",
     "limitations": [
-      "1200 × 630 licensed artist impression attached; approved watermark absent",
-      "Actual playback, independent public access, responsive visual inspection and comprehensive SmartChart/prior-media review incomplete"
-    ]
+      "Both original featured covers missing: direct WordPress image generation rejected due to exhausted site quota",
+      "Both photos are licensed historical contextual images, not photographs of the announced products; EUCLYD video is an earlier founder interview",
+      "EUCLYD arithmetic efficiency is company-reported; 2 nm estimate is projected; Honda range is manufacturer-reported certified range, not independent road test",
+      "Interactive playback, signed-out access, mobile/desktop visual QA, comprehensive SmartChart and prior multimedia-history review not verified",
+      "Targeted duplicate checks performed, not exhaustive; full word count and taxonomy mapping not independently checked"
+    ],
+    "qa": "qa/ledger/2026-12-05-41079-41080-news-pair.json"
   },
   "next_category": {
-    "number": 21,
-    "name": "Automotive & Electric Vehicles"
+    "number": 20,
+    "name": "Gaming"
   },
   "history": [
     {
@@ -3379,6 +3383,25 @@
         "1200 × 630 licensed artist impression attached; approved watermark absent",
         "Actual playback, independent public access, responsive visual inspection and comprehensive SmartChart/prior-media review incomplete"
       ]
+    },
+    {
+      "category_number": 21,
+      "category": "Automotive & Electric Vehicles",
+      "wordpress_id": 41080,
+      "title": "Honda Begins ALPHA Electric SUV Production in India With 51.3 kWh LFP Battery",
+      "url": "https://bitcoinversus.tech/2026/12/05/honda-alpha-electric-suv-india-production-51-3-kwh-lfp-december-2026/",
+      "archive": "archive/2026/12/41080-honda-alpha-production.gutenberg.html",
+      "archive_commit": "57cecd97ecc403b48b4ed3c9a437e366b1a12f00",
+      "archive_exact_readback": true,
+      "status": "Published; editor authorized advancement with open QA",
+      "limitations": [
+        "Both original featured covers missing: direct WordPress image generation rejected due to exhausted site quota",
+        "Both photos are licensed historical contextual images, not photographs of the announced products; EUCLYD video is an earlier founder interview",
+        "EUCLYD arithmetic efficiency is company-reported; 2 nm estimate is projected; Honda range is manufacturer-reported certified range, not independent road test",
+        "Interactive playback, signed-out access, mobile/desktop visual QA, comprehensive SmartChart and prior multimedia-history review not verified",
+        "Targeted duplicate checks performed, not exhaustive; full word count and taxonomy mapping not independently checked"
+      ],
+      "qa": "qa/ledger/2026-12-05-41079-41080-news-pair.json"
     }
   ],
   "supplemental_publications": [
@@ -4890,5 +4913,5 @@
     "rule": "No company is categorically excluded, including AWS and Amazon. Historical exclusion records remain factual."
   },
   "direction": "descending",
-  "rotation_status": "Cursor #21; publication and archives verified; QA open"
+  "rotation_status": "Cursor #20; QA remains open"
 }
