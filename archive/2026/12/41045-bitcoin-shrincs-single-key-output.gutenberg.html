@@ -1,0 +1,53 @@
+<!-- wp:paragraph -->
+<p>A <a href="https://mirror.b10c.me/lists/bitcoindev/0bdc0e18-8e1f-4081-82c6-3aca40387aeen%40googlegroups.com/T/">Dec. 4 request for comments</a> on Bitcoin’s development mailing list asks whether a single-key post-quantum payment deserves its own output format. The author, posting as MowBTC, estimates that the smallest proof needed to spend from the proposed format would be 601 bytes. It is an AI-assisted research sketch, not a numbered Bitcoin Improvement Proposal, an activated rule, or a new cryptographic result.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">A fixed rule or a programmable one?</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>A Bitcoin output records the conditions that must be met to spend its funds. The witness is the part of the spending transaction that supplies evidence, such as a signature, that those conditions were met. The sketch would bind an output to a SHRINCS public key and give it one fixed spending rule: prove authorization with that key. It reuses the <a href="https://github.com/SHRINCS/shrincs-bip/blob/main/SHRINCS.md">draft hash-based signature scheme</a> rather than inventing new mathematics.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>The other approach uses <a href="https://github.com/bitcoin/bips/blob/master/bip-0360.mediawiki">Pay-to-Merkle-Root, or P2MR</a>, and a proposed <a href="https://blog.blockstream.com/op_checkshrincs-a-hash-based-signature-opcode-for-post-quantum-bitcoin">Bitcoin Script instruction for verifying SHRINCS signatures</a>. P2MR would commit to a tree of spending rules. A spender would provide the chosen rule and the proof that it belongs to the tree. Those fields take space, but a wallet could, for example, express a separate recovery policy without asking the network to define a new output format for every policy. P2MR by itself does not add a post-quantum signature check.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":41043,"sizeSlug":"large","linkDestination":"none"} -->
+<figure class="wp-block-image size-large"><img src="https://bitcoinversus.wordpress.com/wp-content/uploads/2026/12/trezor-rajaram.jpg?w=920" alt="An early Trezor hardware wallet with a screen and two physical buttons" class="wp-image-41043" /><figcaption class="wp-element-caption">An early Trezor hardware wallet, shown for context. The photo does not establish support for SHRINCS. <a href="https://commons.wikimedia.org/wiki/File:Trezor_-_Hard_Wallet-_Cold_Storage_for_Cryptocurrency.jpg">Sanjev Rajaram / Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">What 601 bytes does and doesn’t buy</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>For the smallest compact case in the sketch, a 48-byte public key plus a 548-byte signature gives 596 bytes. Five more bytes describe the two fields and their lengths, yielding 601 bytes for the input witness. The figure is not the size of a whole transaction, a fee estimate, or a measurement of network throughput. The proposal gives no measured, like-for-like savings against the script-based option. A fair comparison would use the same signature mode and spending policy on both sides.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>The format also doesn’t remove a wallet’s need to track signing state reliably to keep signatures small. A backup path that does not rely on the same state can use a much larger signature. <a href="https://bitcoinversus.tech/2026/12/05/adam-back-bitcoin-quantum-threat-shrincs-post-quantum-signatures-december-2026/">Blockstream’s signature work</a> and <a href="https://bitcoinversus.tech/2026/12/02/fireblocks-post-quantum-bitcoin-pqb-mara-slipstream-gpu-cost-december-2026/">Fireblocks’ separate prototype</a> address different parts of the migration problem.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>The same draft lists compact stateful signatures ranging from 548 to 4,619 bytes and a 5,777-byte stateless signature. The lower bound is a useful design reference, not a typical wallet result. Engineers would also need to compare implementation, backup and recovery behavior, not just byte counts.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:embed {"url":"https://twitter.com/n1ckler/status/2092740384938226107","type":"rich","providerNameSlug":"twitter","responsive":true} -->
+<figure class="wp-block-embed is-type-rich is-provider-twitter wp-block-embed-twitter"><div class="wp-block-embed__wrapper">
+https://twitter.com/n1ckler/status/2092740384938226107
+</div><figcaption class="wp-element-caption">SHRINCS co-author Jonas Nick announced the underlying signature draft in August. The separate output-format question came later.</figcaption></figure>
+<!-- /wp:embed -->
+
+<!-- wp:embed {"url":"https://www.youtube.com/watch?v=HtYTndX27Qw","type":"video","providerNameSlug":"youtube","responsive":true} -->
+<figure class="wp-block-embed is-type-video is-provider-youtube wp-block-embed-youtube"><div class="wp-block-embed__wrapper">
+https://www.youtube.com/watch?v=HtYTndX27Qw
+</div><figcaption class="wp-element-caption">Jonas Nick presents the signature schemes at OPNEXT 2026. The talk predates the Dec. 4 request for comments. <a href="https://www.youtube.com/watch?v=HtYTndX27Qw">Watch directly on YouTube</a>.</figcaption></figure>
+<!-- /wp:embed -->
+
+<!-- wp:paragraph -->
+<p>The <a href="https://bitcoinversus.tech/2026/12/05/bitcoin-developers-post-quantum-signature-proposals-january-2027/">January drafting target</a> is not an activation date. Nor would a new output type settle <a href="https://bitcoinversus.tech/2026/12/05/bitcoin-pacts-timestamp-collateral-quantum-vulnerable-coins-december-2026/">how to handle coins that never migrate</a>. The question for review is whether a recurring block-space saving justifies a permanent new format, or whether the more flexible script route is good enough.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:block {"ref":33935} /-->
