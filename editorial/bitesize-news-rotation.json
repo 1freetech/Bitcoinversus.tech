@@ -1,13 +1,45 @@
 {
   "rotation": "Bitesize News",
   "updated_date": "2026-12-05",
-  "current_category_number": 18,
-  "current_category": "Consumer Technology",
+  "current_category_number": 19,
+  "current_category": "Apple & Mobile Technology",
   "next_eligible": {
-    "number": 18,
-    "category": "Consumer Technology"
+    "number": 19,
+    "category": "Apple & Mobile Technology"
   },
   "last_published": {
+    "number": 18,
+    "category": "Consumer Technology",
+    "wordpress_id": 40939,
+    "title": "WHOOP Plans Automatic Rep Counting for More Than 200 Strength Exercises",
+    "url": "https://bitcoinversus.tech/2026/12/05/whoop-motiontrace-automatic-rep-counting-motra-february-2027/",
+    "status": "PUBLISHED WITH OPEN DEFECTS",
+    "published_utc": "2026-12-05T18:44:31Z",
+    "archive_path": "archive/2026/12/40939-whoop-motiontrace.gutenberg.html",
+    "archive_commit": "576edb129e459bfaea82808941a5480e614f1127",
+    "archive_blob": "fc8dea06381d24db6cc37abf9fcd8a7c7b387be6",
+    "public_http_status": 200,
+    "featured_media": 40938,
+    "photo_media": 40934,
+    "qa_path": "qa/ledger/2026-12-05-40939-whoop-motiontrace-bitesize.json",
+    "qa_commit": "f642133d081b8df8747fec0c131214f6304765b5",
+    "limitations": [
+      "YouTube playback not verified; actual playback remained at zero in cloud browser tests."
+    ],
+    "lead_embed_rotation": {
+      "start": 2,
+      "used": 3,
+      "style": "originating social post",
+      "next": 4,
+      "skipped": [
+        {
+          "style": 2,
+          "reason": "Mandatory YouTube embed present; neither candidate played during QA, so video was not used as lead."
+        }
+      ]
+    }
+  },
+  "previous_evidence": {
     "number": 17,
     "category": "Mechanical & Industrial Engineering",
     "wordpress_id": 40513,
@@ -31,32 +63,7 @@
       "skipped": []
     }
   },
-  "previous_evidence": {
-    "number": 16,
-    "category": "Electrical Engineering",
-    "wordpress_id": 40473,
-    "title": "Hitachi Opens a 26-Panel Lab in Montréal to Test High-Voltage DC Controls",
-    "url": "https://bitcoinversus.tech/2026/12/04/hitachi-montreal-hvdc-simulation-centre-26-control-panels/",
-    "status": "PUBLISHED & FULLY VERIFIED",
-    "published_utc": "2026-12-04T22:37:37Z",
-    "published_site_time": "2026-12-04T17:37:37",
-    "archive_path": "archive/2026/12/40473-montreal-hvdc-lab.gutenberg.html",
-    "archive_commit": "91002a0b8fe989091b8f7c820eb7bb281b1c6776",
-    "archive_blob": "0dcc515e20da19b8e5acaaead98be381986132c8",
-    "public_http_status": 200,
-    "featured_media": 40472,
-    "chart_media": null,
-    "video_media": 40474,
-    "qa_path": "qa/ledger/2026-12-04-40473-montreal-hvdc-lab.json",
-    "lead_embed_rotation": {
-      "start": 6,
-      "used": 6,
-      "style": "original open-captioned explainer",
-      "next": 1,
-      "skipped": []
-    }
-  },
-  "advance_authorization": "Autonomous v13.2 Bitesize news; signed-out visual QA and exact archive readback.",
+  "advance_authorization": "Editor renewed publication instruction after the named story and YouTube limitation were disclosed; verified public access and exact archive readback.",
   "scope": "Independent Bitesize News only; all other rotation files unchanged.",
   "provenance": "New dedicated cursor file created because attempted existing cursor paths returned 404; historical publication ledgers retained.",
   "history": [
@@ -297,6 +304,38 @@
         "style": "public-domain archival foundry photo",
         "next": 2,
         "skipped": []
+      }
+    },
+    {
+      "number": 18,
+      "category": "Consumer Technology",
+      "wordpress_id": 40939,
+      "title": "WHOOP Plans Automatic Rep Counting for More Than 200 Strength Exercises",
+      "url": "https://bitcoinversus.tech/2026/12/05/whoop-motiontrace-automatic-rep-counting-motra-february-2027/",
+      "status": "PUBLISHED WITH OPEN DEFECTS",
+      "published_utc": "2026-12-05T18:44:31Z",
+      "archive_path": "archive/2026/12/40939-whoop-motiontrace.gutenberg.html",
+      "archive_commit": "576edb129e459bfaea82808941a5480e614f1127",
+      "archive_blob": "fc8dea06381d24db6cc37abf9fcd8a7c7b387be6",
+      "public_http_status": 200,
+      "featured_media": 40938,
+      "photo_media": 40934,
+      "qa_path": "qa/ledger/2026-12-05-40939-whoop-motiontrace-bitesize.json",
+      "qa_commit": "f642133d081b8df8747fec0c131214f6304765b5",
+      "limitations": [
+        "YouTube playback not verified; actual playback remained at zero in cloud browser tests."
+      ],
+      "lead_embed_rotation": {
+        "start": 2,
+        "used": 3,
+        "style": "originating social post",
+        "next": 4,
+        "skipped": [
+          {
+            "style": 2,
+            "reason": "Mandatory YouTube embed present; neither candidate played during QA, so video was not used as lead."
+          }
+        ]
       }
     }
   ]
