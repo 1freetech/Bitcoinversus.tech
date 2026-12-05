@@ -1,0 +1,73 @@
+<!-- wp:paragraph -->
+<p>Yale University researchers have developed an early-warning method for robotic AI policies: in simulation, the first alert arrived about 13–14% of the way through correctly detected failed episodes at a threshold calibrated to a 10% false-positive target. The December 3, 2026 <a href="https://arxiv.org/abs/2612.06308">preprint by Ziyao Shangguan, Ann Song and Tesca Fitzgerald</a> examines whether patterns inside a robot’s vision-language-action model can reveal trouble before the task ends.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Recognizing a developing failure</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>A robot can correctly interpret an instruction yet mishandle an object. Detecting that distinction is important because a retry or an operator intervention may cost less than completing an unsuccessful motion. In warehouse automation, as our <a href="https://bitcoinversus.tech/2026/12/05/boston-dynamics-stretch-50-million-box-unloads-december-2026/">Stretch Gen 2 report</a> explains, availability and recovery time influence throughput alongside nominal motion speed.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:embed {"url":"https://www.youtube.com/watch?v=T3Zkkr_NTSA","type":"video","providerNameSlug":"youtube","responsive":true} -->
+<figure class="wp-block-embed is-type-video is-provider-youtube wp-block-embed-youtube"><div class="wp-block-embed__wrapper">
+https://www.youtube.com/watch?v=T3Zkkr_NTSA
+</div><figcaption class="wp-element-caption">OpenVLA-OFT project summary video, linked from the authors’ 2025 project website. Demonstrations of a related policy, not footage of Yale’s new failure predictor. <a href="https://www.youtube.com/watch?v=T3Zkkr_NTSA">Original source.</a></figcaption></figure>
+<!-- /wp:embed -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Watching the model’s internal signals</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>The proposed WAIT method examines relationships among camera observations, action predictions, attention, attribution and latent representations. A recurrent neural network uses these measurements to estimate the final outcome as an episode proceeds. Unlike a simple alarm on an unusual camera frame, the approach can consider whether internal processing and predicted movements are becoming inconsistent. It uses outcome labels for training and does not require a human to annotate the precise instant each failure starts.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":41242,"sizeSlug":"full","linkDestination":"none"} -->
+<figure class="wp-block-image size-full"><img src="https://bitcoinversus.wordpress.com/wp-content/uploads/2026/12/yale-wait-robot-failure-warning-timing-tradeoff.png" alt="First alarm as percentage of correctly detected failed episode at three calibrated false-positive targets." class="wp-image-41242" /><figcaption class="wp-element-caption">Source: <a href="https://arxiv.org/pdf/2612.06308v1">Shangguan et al., Table 5</a>. Means over 40 task-disjoint folds; lines connect evaluated operating points only. At the 10% target, the corresponding standard deviations are 3.8, 4.5 and 3.5 percentage points for pi0.5, pi0-FAST and OpenVLA-OFT.</figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">The trade-off between earlier warnings and false alarms</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Table 5 evaluates three policies using 40 task-disjoint folds. At the 10% calibrated false-alarm target, mean first-detection times are 13.1% for pi0.5, 13.0% for pi0-FAST and 13.6% for OpenVLA-OFT. Tightening the target to 5% shifts those means to 16.9%, 13.1% and 17.8%. At 20%, they become 8.9%, 11.8% and 10.6%. These percentages describe progress through detected failed episodes, not the fraction of failures detected. They are not elapsed wall-clock seconds or proof of a 90% success rate.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Read the original study</h2>
+<!-- /wp:heading -->
+
+<!-- wp:shortcode -->
+[googleapps domain="docs" dir="viewer" query="url=https%3A%2F%2Farxiv.org%2Fpdf%2F2612.06308v1&amp;embedded=true" width="100%" height="720" /]
+<!-- /wp:shortcode -->
+
+<!-- wp:paragraph -->
+<p>Shangguan, Song and Fitzgerald, Yale University, arXiv:2612.06308v1, December 3, 2026, 27 pages. <a href="https://arxiv.org/pdf/2612.06308v1">Open or download the original PDF</a>. Original publisher-hosted copy; no local redistribution.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">From research to industrial monitoring</h2>
+<!-- /wp:heading -->
+
+<!-- wp:image {"id":41243,"sizeSlug":"full","linkDestination":"none"} -->
+<figure class="wp-block-image size-full"><img src="https://bitcoinversus.wordpress.com/wp-content/uploads/2026/12/ims-franka-emika-cebit-robot-arm-2017.jpg" alt="White articulated Franka Emika robotic arm above a table at CeBIT." class="wp-image-41243" /><figcaption class="wp-element-caption">Contextual photograph of a physical robot arm, not the Yale simulation or test equipment. <a href="https://commons.wikimedia.org/wiki/File:Franka_Emika2.jpg">Ims, March 23, 2017</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; resized.</figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>The experiment uses LIBERO-based simulated tasks, with certain language variations excluded after corrupted instructions were identified. The evaluation does not certify a physical safety system. Operators would need to measure missed failures, nuisance stops, recovery success, compute overhead and response latency on the actual machine. Safety-rated controllers and independent protective systems must remain separate from an experimental learned predictor.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:embed {"url":"https://bsky.app/profile/jbohnslav.bsky.social/post/3liz5zdgw2s2v","type":"rich","providerNameSlug":"bluesky","responsive":true} -->
+<figure class="wp-block-embed is-type-rich is-provider-bluesky wp-block-embed-bluesky"><div class="wp-block-embed__wrapper">
+https://bsky.app/profile/jbohnslav.bsky.social/post/3liz5zdgw2s2v
+</div><figcaption class="wp-element-caption">Jim RB, February 25, 2025, discussing ChatVLA and the problem of retaining knowledge during robot-policy training. Related community context, not a report of the Yale experiment. <a href="https://bsky.app/profile/jbohnslav.bsky.social/post/3liz5zdgw2s2v">Original source.</a></figcaption></figure>
+<!-- /wp:embed -->
+
+<!-- wp:paragraph -->
+<p>Model monitoring also consumes computational resources. Our <a href="https://bitcoinversus.tech/2026/12/05/intel-helion-mlir-cpu-amx-nanokernels-157x-pytorch-december-2026/">compiler benchmark coverage</a> and <a href="https://bitcoinversus.tech/2026/12/05/temporank-gpu-placement-optical-circuit-switching-december-2026/">optical-network research</a> illustrate how software and infrastructure affect latency. As with <a href="https://bitcoinversus.tech/2026/12/05/pqc-migrate-bench-ai-coding-agents-post-quantum-cryptography-december-2026/">independent security testing</a>, a model’s prediction must be checked against conditions beyond its training environment. The practical next step is establishing whether earlier alarms actually improve recovery and reduce downtime on physical robots.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:block {"ref":33935} /-->
