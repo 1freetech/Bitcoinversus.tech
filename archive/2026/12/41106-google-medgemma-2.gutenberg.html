@@ -1,0 +1,37 @@
+<!-- wp:paragraph -->
+<p>Google Research announced the general availability of MedGemma 2 on December 3, extending its healthcare-oriented model family beyond text and image questions into tool-assisted workflows. The <a href="https://research.google/blog/introducing-medgemma-2-our-most-capable-open-model-for-health-ai-developers/">technical announcement</a> describes two models based on Gemma 4: a mixture-of-experts model with 26 billion total parameters and four billion active per token, and a smaller Effective 4B model intended for constrained computing environments. Neither is a standalone clinical decision system.</p>
+<!-- /wp:paragraph -->
+<!-- wp:embed {"url":"https://www.youtube.com/watch?v=aZBP6Ay8YX4","type":"video","providerNameSlug":"youtube","responsive":true} -->
+<figure class="wp-block-embed is-type-video is-provider-youtube wp-block-embed-youtube"><div class="wp-block-embed__wrapper">
+https://www.youtube.com/watch?v=aZBP6Ay8YX4
+</div></figure>
+<!-- /wp:embed -->
+<!-- wp:heading -->
+<h2 class="wp-block-heading">A model that can request external information</h2>
+<!-- /wp:heading -->
+<!-- wp:paragraph -->
+<p>Instead of relying exclusively on information encoded in model weights, a tool-enabled application can construct a structured request for an external system. A surrounding application validates the request, performs the permitted operation and returns the result. In healthcare, that may involve retrieving an authorized record through FHIR or SQL or submitting a calculation to an isolated execution environment. Tool access does not automatically guarantee that a query is correct, authorized or clinically appropriate.</p>
+<!-- /wp:paragraph -->
+<!-- wp:image {"id":41103,"sizeSlug":"large","linkDestination":"none"} -->
+<figure class="wp-block-image size-large"><img src="https://bitcoinversus.wordpress.com/wp-content/uploads/2026/12/mri-workstation-medgemma-context.jpg" alt="Historical hospital MRI workstation" class="wp-image-41103" /><figcaption class="wp-element-caption">Hospital MRI workstation, 2018, contextual image; not a MedGemma deployment. <a href="https://commons.wikimedia.org/wiki/File:Wx_camera_1507512102648.jpg">Ptrump16 / Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</figcaption></figure>
+<!-- /wp:image -->
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Compute requirements and benchmark boundaries</h2>
+<!-- /wp:heading -->
+<!-- wp:paragraph -->
+<p>Google reports that the larger model can run at bfloat16 precision on one GPU with at least 80 GB of memory, while the smaller model can run on a 24 GB GPU. At two bytes per parameter, 26 billion parameters alone represent approximately 52 GB of nominal weight storage before runtime buffers and other overhead. Sparse activation reduces the amount of arithmetic performed per token; it does not necessarily mean only four billion parameters must be stored.</p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph -->
+<p>On MedCalc-Bench-Verified, Google reports relative accuracy gains against the corresponding Gemma 4 models of 10% for the 26B variant and 56% for E4B. A relative percentage improvement is not an increase of that many percentage points. The results describe particular evaluation tasks and do not establish safety across real-world clinical populations. The <a href="https://developers.google.com/health-ai-developer-foundations/medgemma/model-card">model card</a> provides information on intended use and limitations.</p>
+<!-- /wp:paragraph -->
+<!-- wp:embed {"url":"https://twitter.com/Google/status/2128538250834772238","type":"rich","providerNameSlug":"twitter","responsive":true} -->
+<figure class="wp-block-embed is-type-rich is-provider-twitter wp-block-embed-twitter"><div class="wp-block-embed__wrapper">
+https://twitter.com/Google/status/2128538250834772238
+</div></figure>
+<!-- /wp:embed -->
+<!-- wp:paragraph -->
+<p>The original announcement is embedded for context. Local deployment and quantization could reduce reliance on remote inference, but developers still need to test accuracy, data protection, permissions and operational behavior. Clinical applications require independent validation and appropriate professional oversight. A model's ability to generate executable code should never substitute for reviewing and testing the calculation.</p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph -->
+<p>Related coverage: <a href="https://bitcoinversus.tech/2026/12/02/ai2-dr-tulu-2-4b-simulated-search-training-benchmarks-december-2026/">compact research agents</a>; <a href="https://bitcoinversus.tech/2026/12/05/euclyd-first-silicon-8nm-4-1-picojoule-fpmac-december-2026/">inference silicon efficiency</a>; <a href="https://bitcoinversus.tech/2026/12/05/pcie-bifurcation-explained-x16-four-nvme-drives-lane-groups/">PCIe architecture</a>; <a href="https://bitcoinversus.tech/2026/11/18/google-deepmind-alphagenome-2-variant-recall-16-to-30-percent-2026/">AI in genomics</a>. BitcoinVersus.tech.</p>
+<!-- /wp:paragraph -->
