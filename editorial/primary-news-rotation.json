@@ -33,23 +33,24 @@
   ],
   "reconciliation_note": "New standalone primary-news ledger created because no existing canonical primary-news cursor file was located. Previous cursor inferred from WordPress #38250 (semiconductors); historical independent-series assignment not confirmed. Other series untouched.",
   "last_confirmed_publication": {
-    "category_number": 4,
-    "category": "ASICs & Mining Hardware",
-    "wordpress_id": 40405,
-    "title": "VIMU Z1 Mini Presale Lists Revised 55 kSol/s Zcash Mining Rating",
-    "url": "https://bitcoinversus.tech/2026/12/04/vimu-z1-mini-zcash-equihash-55-ksol-230w-presale-december-2026/",
-    "archive": "archive/2026/12/40405-vimu-z1-mini-zcash-equihash-55-ksol-230w-presale-december-2026.gutenberg.html",
-    "archive_blob": "f7026c979915e6677af280ab186c5e7f64f60b29",
+    "category_number": 3,
+    "category": "Cryptocurrency",
+    "wordpress_id": 40682,
+    "title": "Verus Changes Its Mining Algorithm as Network Recovery Begins",
+    "url": "https://bitcoinversus.tech/2026/12/05/verus-v1-3-verushash-2-3-mining-network-recovery-december-2026/",
+    "archive": "archive/2026/12/40682-verus-v1-3-verushash-2-3-mining-network-recovery-december-2026.gutenberg.html",
+    "archive_blob": "f4c98d3a4061cbcd57afae31c0aa8c368dd6c0e7",
     "archive_exact_readback": true,
-    "status": "published; QA remains open",
+    "status": "WordPress published; editor authorized release with QA open",
     "limitations": [
-      "Full visual and multimedia QA not verified",
-      "Complete SmartChart review not verified"
+      "No featured cover; site AI image limit",
+      "Only one in-body multimedia embed",
+      "Public external retrieval, playback, responsive rendering and comprehensive multimedia/SmartChart review not verified"
     ]
   },
   "next_category": {
-    "number": 3,
-    "name": "Cryptocurrency"
+    "number": 2,
+    "name": "Bitcoin"
   },
   "history": [
     {
@@ -3206,6 +3207,22 @@
         "Full visual and multimedia QA not verified",
         "Complete SmartChart review not verified"
       ]
+    },
+    {
+      "category_number": 3,
+      "category": "Cryptocurrency",
+      "wordpress_id": 40682,
+      "title": "Verus Changes Its Mining Algorithm as Network Recovery Begins",
+      "url": "https://bitcoinversus.tech/2026/12/05/verus-v1-3-verushash-2-3-mining-network-recovery-december-2026/",
+      "archive": "archive/2026/12/40682-verus-v1-3-verushash-2-3-mining-network-recovery-december-2026.gutenberg.html",
+      "archive_blob": "f4c98d3a4061cbcd57afae31c0aa8c368dd6c0e7",
+      "archive_exact_readback": true,
+      "status": "WordPress published; editor authorized release with QA open",
+      "limitations": [
+        "No featured cover; site AI image limit",
+        "Only one in-body multimedia embed",
+        "Public external retrieval, playback, responsive rendering and comprehensive multimedia/SmartChart review not verified"
+      ]
     }
   ],
   "supplemental_publications": [
@@ -4601,5 +4618,5 @@
     "rule": "No company is categorically excluded, including AWS and Amazon. Historical exclusion records remain factual."
   },
   "direction": "descending",
-  "rotation_status": "Cursor #3; advanced by explicit editor instruction; QA open"
+  "rotation_status": "Cursor #2; advanced following editor-authorized release and exact archival; QA remains open"
 }
