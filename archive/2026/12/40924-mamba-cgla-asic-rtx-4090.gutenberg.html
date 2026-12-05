@@ -1,0 +1,73 @@
+<!-- wp:paragraph -->
+<p>Researchers at Japan’s Nara Institute of Science and Technology have quantified an important AI accelerator trade-off: a <a href="https://arxiv.org/abs/2612.05664">December 3 preprint</a> reports a 4.38-fold improvement in compute time on its own programmable FPGA prototype, while projecting an ASIC implementation that consumes less energy per request than an RTX 4090 but takes considerably longer to complete the task.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">A different architecture for sequential computation</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Mamba is a state-space model that carries a bounded recurrent state through token generation. Rather than dedicating a circuit exclusively to one model, the researchers mapped selected operations onto a CPU-grounded linear array (CGLA), a programmable coarse-grained reconfigurable array. The host retains responsibility for other operations and recurrent-state management. Like the memory hierarchy discussed in our <a href="https://bitcoinversus.tech/2026/12/01/sram-dram-hbm-ai-inference-memory-architecture-kv-cache-december-2026/">AI inference architecture guide</a>, data placement and movement matter alongside arithmetic throughput.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":40926,"sizeSlug":"full","linkDestination":"none"} -->
+<figure class="wp-block-image size-full"><img src="https://bitcoinversus.wordpress.com/wp-content/uploads/2026/12/sparkfun-mojo-v3-fpga-board-2013.jpg" alt="SparkFun Mojo v3 FPGA development board" class="wp-image-40926" /><figcaption class="wp-element-caption">A separate example of FPGA development hardware, not the experimental VPK180 board. Photo: <a href="https://www.flickr.com/photos/sparkfun/9303578174/">SparkFun Electronics, July 16, 2013</a>, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>; source via Wikimedia Commons.</figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>In the actual prototype, four VPK180 boards implement 64 processing elements in total. The two optimizations address separate overheads: consolidating independent projection operations reduces dispatches, while retaining weights in direct-memory-access buffers reduces repeated preparation by the host.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Measured improvement versus modeled efficiency</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Figure 7 reports matched median compute times for Mamba-130M, generating 128 tokens. Grouping reduced the baseline 732-second interval to 284 seconds; retaining prepared weights reduced it further to 167 seconds. The overall reduction is approximately 77.2%. The prototype is still slower than the tested desktop GPUs. The model-compute benchmark is not an end-to-end serving measurement.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Figure 9 compares a projected 28 nm ASIC subsystem with measured runtimes and reference power budgets for existing NVIDIA systems. The ASIC estimate is 81.3 seconds and 201 joules; the RTX 4090 comparison is 1.04 seconds and 676 joules under its nominal combined host and GPU budget. The proposed ASIC therefore delivers about 0.64 tokens per joule against 0.19, but is about 78 times slower for the studied compute interval. Energy is estimated from power and elapsed time, not measured at the wall. The Jetson AGX Orin estimate is about 202 joules, almost identical to the proposed ASIC, with much lower latency.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":40925,"sizeSlug":"full","linkDestination":"none"} -->
+<figure class="wp-block-image size-full"><img src="https://bitcoinversus.wordpress.com/wp-content/uploads/2026/12/mamba-cgla-latency-modeled-energy-scatter.png" alt="Latency and modeled energy for four platforms running Mamba-130M, with a logarithmic time axis." class="wp-image-40925" /><figcaption class="wp-element-caption">Mamba-130M, batch 1, 128 output tokens. ASIC projection: 81.3 s / 201 J; RTX 4090: 1.04 s / 676 J; GTX 1080 Ti: 0.949 s / 356 J; Orin: 13.45 s / 201.76 J. All energy estimates are modeled; only GPU and Orin times measured. Source: <a href="https://arxiv.org/pdf/2612.05664v1">Figure 9 and section 4.5</a>.</figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>The comparison changes with the assumed power budget and scaling of communication phases. Section 5.2 models 387 joules when only execution accelerates rather than all relevant phases. As our <a href="https://bitcoinversus.tech/2026/12/03/mlperf-client-2-5-local-ai-agent-benchmark-december-2026/">MLPerf analysis</a> explains, one efficiency metric cannot substitute for application-level latency and throughput.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Original research</h2>
+<!-- /wp:heading -->
+
+<!-- wp:file {"href":"https://arxiv.org/pdf/2612.05664v1","displayPreview":true,"previewHeight":500} -->
+<div class="wp-block-file"><object></object><a href="https://arxiv.org/pdf/2612.05664v1">Open original 12-page PDF</a> · <a href="https://arxiv.org/pdf/2612.05664v1">Download from arXiv</a></div>
+<!-- /wp:file -->
+
+<!-- wp:paragraph -->
+<p>Takuto Ando and Yasuhiko Nakashima, <a href="https://arxiv.org/abs/2612.05664">arXiv:2612.05664v1</a>. Author review draft, December 3, 2026. The original document is linked rather than redistributed.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">A wider research direction</h2>
+<!-- /wp:heading -->
+
+<!-- wp:embed {"url":"https://www.youtube.com/watch?v=RUr2KZYuyhU","type":"video","providerNameSlug":"youtube","responsive":true} -->
+<figure class="wp-block-embed is-type-video is-provider-youtube wp-block-embed-youtube"><div class="wp-block-embed__wrapper">
+https://www.youtube.com/watch?v=RUr2KZYuyhU
+</div><figcaption class="wp-element-caption">Keio University’s Matsutani Lab, November 22, 2026: a separate FPGA experiment demonstrating Mamba fine-tuning. It is not footage of the Nara prototype or evidence for its energy projections. <a href="https://www.youtube.com/watch?v=RUr2KZYuyhU">Original source.</a></figcaption></figure>
+<!-- /wp:embed -->
+
+<!-- wp:embed {"url":"https://www.reddit.com/r/FPGA/comments/1ra6sgw/projects_book_recommendations/","type":"rich","providerNameSlug":"reddit","responsive":true} -->
+<figure class="wp-block-embed is-type-rich is-provider-reddit wp-block-embed-reddit"><div class="wp-block-embed__wrapper">
+https://www.reddit.com/r/FPGA/comments/1ra6sgw/projects_book_recommendations/
+</div><figcaption class="wp-element-caption">FPGA community discussion of research directions, including quantized Mamba-2 accelerators. Background context, not a report of the new study. <a href="https://www.reddit.com/r/FPGA/comments/1ra6sgw/projects_book_recommendations/">Original source.</a></figcaption></figure>
+<!-- /wp:embed -->
+
+<!-- wp:paragraph -->
+<p>The work complements <a href="https://bitcoinversus.tech/2026/12/05/linearspec-meta-ai-nyu-long-context-speculative-decoding-171-percent-december-2026/">recent long-context decoding research</a> and <a href="https://bitcoinversus.tech/2026/12/01/ddr5-gddr7-hbm3e-hbm4-hbm4e-ai-infrastructure-memory-bandwidth-2026/">memory bandwidth comparisons</a>. The engineering question is not whether a programmable array universally defeats a GPU, but whether a future physical accelerator can deliver a useful latency, energy and cost balance. Board-level power measurements, broader models and concurrent workloads remain essential before any production claim.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:block {"ref":33935} /-->
