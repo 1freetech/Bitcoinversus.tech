@@ -1,0 +1,71 @@
+{
+  "post_id": 40522,
+  "title": "OSSEC.020: Extracting Semiconductor Contact Resistance with the Transfer Length Method",
+  "status": "DRAFT / BLOCKED",
+  "rotation": "Reverse educational lessons — OSSEC.020",
+  "word_count_approx": 572,
+  "cover_media": 40524,
+  "media": [
+    40524,
+    40528
+  ],
+  "prior_media_review": [
+    40505,
+    40492,
+    40257,
+    39790,
+    39638,
+    39595,
+    39289,
+    39118,
+    38865,
+    38819
+  ],
+  "multimedia": [
+    {
+      "platform": "YouTube",
+      "creator": "Academic Talks",
+      "format": "Technical lecture",
+      "url": "https://www.youtube.com/watch?v=-ka0bqjR-Pg",
+      "placement": "After model definition",
+      "subject": "Transfer length method"
+    },
+    {
+      "platform": "Reddit",
+      "creator": "r/Semiconductors student discussion",
+      "date": "2026-07-12",
+      "format": "Community measurement discussion",
+      "url": "https://www.reddit.com/r/Semiconductors/comments/1uun2t5/how_do_i_build_a_diy_4point_probeam_i_on_the/",
+      "placement": "After failure modes",
+      "subject": "Four-point sheet resistance and calibration"
+    },
+    {
+      "platform": "WordPress",
+      "creator": "BitcoinVersus.tech",
+      "format": "Scatter plot",
+      "placement": "Worked example",
+      "media": 40528,
+      "subject": "Synthetic TLM data"
+    }
+  ],
+  "primary_sources": [
+    "https://oxford-emat-lab.github.io/semiconductor-characterisation/tlm/",
+    "https://fabweb.ece.illinois.edu/lab/devices/contacts.aspx",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC11924322/"
+  ],
+  "source_verification": "Oxford/Illinois reference and TLM reproducibility study; algebra independently calculated; synthetic dataset only.",
+  "smartchart_catalog_review": "40 base format names/purposes, 40 extension names/examples, 20 additional contracts/method limitations reviewed; selected scatter #24 or horizontal bar #9; charts rendered via external chart renderer, not native SmartChart software.",
+  "limitations": [
+    "Cover 1376x768; original approved watermark asset retrieval failed with DNS error.",
+    "Actual chart pixels/overlap, video playback, social rendering and desktop/mobile visual QA not verified.",
+    "Reddit repeats platform from two preceding lessons; searched X, Bluesky, Instagram, Facebook, TikTok, Threads, LinkedIn, Telegram, YouTube and Reddit; no better eligible alternate verified. Relevant LinkedIn posts excluded because screenshot unavailable.",
+    "Historical media review used ten preceding published candidates; complete creator-level identification and exact directional sequence not fully reconciled."
+  ],
+  "publication_gate": "Await fully verified QA or explicit draft-specific editor exception. Do not advance cursors.",
+  "internal_links": [
+    "https://bitcoinversus.tech/2026/10/08/ossec-006-long-channel-mosfet-operation-channel-formation-linear-pinch-off-saturation-square-law/",
+    "https://bitcoinversus.tech/2026/10/13/ossec-009-gate-all-around-nanosheet-electrostatics/",
+    "https://bitcoinversus.tech/2026/10/29/ossec-013-statistical-process-control-control-charts-cp-cpk-semiconductor-drift/",
+    "https://bitcoinversus.tech/2026/10/25/ossec-011-backside-power-delivery-ir-drop/"
+  ]
+}
