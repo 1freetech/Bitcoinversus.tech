@@ -1,0 +1,113 @@
+{
+  "wordpress_post_id": 41215,
+  "title": "AI Coding Agents Complete Only About Half of 22 Post-Quantum Cryptography Migration Tasks",
+  "status": "DRAFT / BLOCKED",
+  "rotation": "PDF research #12 — Cybersecurity",
+  "word_count_approx": 510,
+  "source": {
+    "title": "PQCMigrate-Bench: Can LLM Agents perform Real-World Post-Quantum Cryptographic Migrations?",
+    "authors": [
+      "Krishna Upadhyay",
+      "Daniel Liu",
+      "A.B. Siddique",
+      "Umar Farooq"
+    ],
+    "affiliations": [
+      "Louisiana State University",
+      "University of Kentucky"
+    ],
+    "submitted": "2026-12-03",
+    "version": "v1",
+    "url": "https://arxiv.org/abs/2612.06106",
+    "pdf": "https://arxiv.org/pdf/2612.06106v1",
+    "pages": 11,
+    "license": "arXiv license link indicates CC BY 4.0; PDF first page says AAAI all rights reserved; no rehosting because of apparent conflicting notices.",
+    "verification": "Submission record, full text and PDF screenshots pages 1, 4 and 7 checked. Figure 3: GPT-6.2 Sol 12 resolved, 7 failed tests, 2 failed builds, 1 no report; GLM 5.3 Flash 11 resolved, 10 failed tests, 1 failed build, 0 no report. 22 tasks per model, 17 projects, nine languages, neither resolved two protocol redesigns. One attempt per task; no production certification."
+  },
+  "deduplication": "WordPress PQCMigrate-Bench search across publish/draft/pending/future; GitHub source ID search; no duplicate identified. Related post-quantum coverage reviewed.",
+  "prior_media_review": [
+    38218,
+    40436,
+    40506,
+    40523,
+    40869,
+    40924,
+    40967,
+    41145,
+    41157,
+    41192
+  ],
+  "prior_media_scope": "Ten preceding published PDF entries inspected via WordPress stored source, URLs, block ordering and dates; full historical creator metadata not reconstructed.",
+  "media": [
+    {
+      "type": "research PDF",
+      "platform": "arXiv / Google document viewer",
+      "url": "https://arxiv.org/pdf/2612.06106v1",
+      "creator": "Upadhyay et al.",
+      "date": "2026-12-03",
+      "placement": "Immediately after migration context, lead multimedia",
+      "verification": "11-page source retrieved and screenshots inspected. Draft view contains 100% wide, 720 px iframe and direct original PDF fallback. Interactive loading, scrolling and touch unverified."
+    },
+    {
+      "type": "stacked horizontal outcome counts",
+      "platform": "WordPress",
+      "creator": "BitcoinVersus.tech",
+      "media_id": 41216,
+      "placement": "After benchmark methodology",
+      "data": {
+        "GPT": [
+          12,
+          7,
+          2,
+          1
+        ],
+        "GLM": [
+          11,
+          10,
+          1,
+          0
+        ]
+      },
+      "verification": "All 100 SmartChart formats/purposes/contracts reviewed; external QuickChart renderer, not native SmartChart. Uploaded 1200×630 chart and rendered markup checked; numeric counts also explicitly included in caption. Hosted pixels not independently inspected."
+    },
+    {
+      "type": "institutional project presentation",
+      "platform": "YouTube",
+      "creator": "NIST NCCoE project presentation",
+      "url": "https://www.youtube.com/watch?v=0FKV5sXeQhI",
+      "date": "Indexed 2025; exact date unverified",
+      "placement": "After independent interoperability testing",
+      "verification": "Indexed title and description checked against NIST project context; WordPress iframe confirmed; actual playback unverified."
+    },
+    {
+      "type": "authentic contextual photograph",
+      "platform": "Wikimedia Commons / WordPress",
+      "creator": "Alexander Klink",
+      "date": "2008-12-17",
+      "url": "https://commons.wikimedia.org/wiki/File:NCipher_SCSI_Hardware_Security_Module.jpg",
+      "license": "CC BY 3.0",
+      "media_id": 41217,
+      "placement": "Operational controls section",
+      "verification": "Original source photo viewed and license confirmed, resized with attribution, contextual historical HSM not tested or asserted to support PQC. Hosted image markup checked, hosted pixels not independently inspected."
+    },
+    {
+      "type": "community discussion of Rust Foundation announcement",
+      "platform": "Reddit",
+      "creator": "u/noop_noob",
+      "date": "2026-12-05",
+      "url": "https://www.reddit.com/r/rust/comments/1yd5ckz/official_announcement_rust_postquantum/",
+      "placement": "After operational control discussion",
+      "verification": "Original individual thread retrieved and context reviewed. Reddit blockquote present; widget unverified."
+    }
+  ],
+  "diversity": "PDF lead rather than prior photograph, institutional migration presentation rather than compiler conference talk, Reddit rather than Bluesky, historical HSM photo and stacked outcome decomposition. No exact media URL reuse among ten reviewed; complete search across all ten social platforms not performed.",
+  "cover_media": 0,
+  "internal_links": 4,
+  "limitations": [
+    "WordPress AI image generation returned site quota exhausted; missing original featured cover and approved watermark.",
+    "Actual PDF scrolling, viewer loading and touch navigation unverified.",
+    "Hosted chart/photo pixels, YouTube playback, Reddit widget, complete link functionality and responsive visual QA unverified.",
+    "Full canonical v14 file not independently retrieved; known v14 requirements and v13.3 protocol applied."
+  ],
+  "gate": "Await completed mandatory QA or explicit draft-specific editor exception before publication. No rotation advancement."
+}
