@@ -1,0 +1,127 @@
+{
+  "wordpress_post_id": 41192,
+  "title": "Intel’s Helion MLIR Compiler Path Runs Selected CPU AI Kernels 1.57× Faster Than PyTorch Eager",
+  "status": "PUBLISHED WITH OPEN DEFECTS",
+  "rotation": "PDF research #11 — Programming",
+  "word_count_approx": 556,
+  "source": {
+    "title": "Bridging Tiled Domain-Specific Languages to CPU Matrix Accelerator via MLIR Nano-Kernels",
+    "authors": [
+      "Renato Golin",
+      "Julian Oppermann",
+      "Frank Schlimbach",
+      "Adam Siemieniuk",
+      "Arun Thangamani",
+      "Alexander Heinecke"
+    ],
+    "affiliation": "Intel Corporation",
+    "submitted": "2026-12-02",
+    "version": "v1",
+    "url": "https://arxiv.org/abs/2612.04467",
+    "pdf": "https://arxiv.org/pdf/2612.04467v1",
+    "license": "CC BY 4.0",
+    "verification": "Abstract and paper text, screenshots of pages 1, 8 and 9 inspected. Table 3: Eager/Inductor geometric-mean speedup Triton 1.35/1.33; cuTile 1.36/1.33; Helion 1.57/1.54; Lighthouse 0.56/0.55. BF16, 64 threads, 24 selected KernelBench level-2 inference kernels, one AMX-enabled 64-core Xeon. 1−1/1.57=36.3% conditional execution time reduction, not power reduction. PDF tool reports 13 pages, abstract comment 12 pages; no page count asserted in article."
+  },
+  "deduplication": "WordPress MLIR nano search across publish/draft/pending/future, published source ID and Triton searches; GitHub source ID search no match.",
+  "prior_media_review": [
+    38201,
+    38218,
+    40436,
+    40506,
+    40523,
+    40869,
+    40924,
+    40967,
+    41145,
+    41157
+  ],
+  "prior_media_scope": "All ten completed entries reviewed via saved WordPress content, media URLs and dates; historical creator details not fully reconstructed.",
+  "media": [
+    {
+      "type": "authentic contextual photograph",
+      "platform": "Wikimedia Commons / WordPress",
+      "creator": "Notdjey",
+      "date": "2019-03-06",
+      "url": "https://commons.wikimedia.org/wiki/File:XEON_W-3175X_-_46386894955.jpg",
+      "license": "CC BY 2.0",
+      "media_id": 41194,
+      "placement": "After tile locality introduction",
+      "verification": "Source image pixels and license inspected; hosted asset and markup confirmed; hosted pixels inaccessible."
+    },
+    {
+      "type": "original research PDF",
+      "platform": "arXiv / Google document viewer",
+      "creator": "Golin et al.",
+      "date": "2026-12-02",
+      "url": "https://arxiv.org/pdf/2612.04467v1",
+      "media_id": 41195,
+      "hosted_url": "https://bitcoinversus.wordpress.com/wp-content/uploads/2026/12/intel-mlir-nanokernels-arxiv-2612-04467-v1.pdf",
+      "placement": "Early research section",
+      "verification": "Source PDF viewed; licensed hosted copy upload metadata 816062 bytes, not independently byte-compared. Draft view contains 100%-wide 720px Google viewer iframe and original/hosted fallback links; independent viewer retrieval failed. Functional scrolling and loading unverified."
+    },
+    {
+      "type": "paired dot comparison",
+      "platform": "WordPress",
+      "creator": "BitcoinVersus.tech",
+      "media_id": 41193,
+      "placement": "After Table 3 results",
+      "data": {
+        "Triton": [
+          1.35,
+          1.33
+        ],
+        "cuTile": [
+          1.36,
+          1.33
+        ],
+        "Helion": [
+          1.57,
+          1.54
+        ],
+        "Lighthouse": [
+          0.56,
+          0.55
+        ]
+      },
+      "verification": "Reviewed 100 SmartChart formats/purposes/contracts. External QuickChart rendering, not native SmartChart. Upload dimensions 1200×630, markup confirmed; hosted pixels inaccessible."
+    },
+    {
+      "type": "related conference technical talk",
+      "platform": "YouTube",
+      "creator": "EuroLLVM / Adam Siemieniuk, Renato Golin, Rolf Morel",
+      "date": "2026 (EuroLLVM)",
+      "url": "https://www.youtube.com/watch?v=PZ7dlJTllSc",
+      "placement": "After performance analysis",
+      "verification": "Title and presenter metadata indexed; related LLVM conference material found. WordPress iframe verified; direct video fetch failed; playback unverified."
+    },
+    {
+      "type": "individual Bluesky post",
+      "platform": "Bluesky",
+      "creator": "Jeremy Kun",
+      "date": "2024-08-02",
+      "url": "https://bsky.app/profile/jeremykun.com/post/3kyrjbk5qzt2y",
+      "placement": "Developer implications",
+      "verification": "Individual source post retrieved; rendered Bluesky blockquote confirmed; browser widget unverified. Contextual upstream compiler contribution, not announcement of new paper."
+    }
+  ],
+  "diversity": "Bluesky instead of Reddit; conference talk with two paper coauthors rather than administration tutorial; contextual photograph leads, early PDF and paired dot chart. No exact media URL reuse identified among ten reviewed. Full ten-platform discovery not established.",
+  "cover_media": 0,
+  "internal_links": 4,
+  "limitations": [
+    "WordPress image generation failed due to site AI image limit; no original featured cover or approved watermark.",
+    "Independent viewer retrieval failed; actual PDF loading, scrolling, touch navigation and zoom unverified.",
+    "Hosted chart/photo pixels inaccessible; actual video playback and social widget visibility unverified; desktop/mobile responsive QA not established.",
+    "Full v14 canonical file not independently retrieved; known v14 requirements and v13.3 protocol applied. Complete internal link functionality not verified."
+  ],
+  "gate": "Article-specific authorized QA exception only.",
+  "publication_status": "publish",
+  "url": "https://bitcoinversus.tech/2026/12/05/intel-helion-mlir-cpu-amx-nanokernels-157x-pytorch-december-2026/",
+  "date_gmt": "2026-12-05T21:40:41",
+  "featured_media": 0,
+  "archive_path": "archive/2026/12/41192-intel-mlir-nanokernels.gutenberg.html",
+  "archive_commit": "872224e95ab59cc3390d7cbf514f2fec9c1141f0",
+  "archive_blob_sha": "3bca34f7cfcda59c7e66e681666db12f67a55526",
+  "archive_verified": true,
+  "editor_authorization": "Explicit user authorization to publish draft #41192 including missing featured cover and disclosed outstanding QA; advance only PDF research rotation #11.",
+  "publication_verification": "Separate WordPress edit/view readbacks and signed-out rendered-page server summary HTTP 200, public visibility, matching title and canonical URL, zero missing image alt attributes and empty links. Published rendered HTML contains Google PDF viewer iframe width 100% height 720px with original arXiv URL, original/hosted PDF fallback, Bluesky blockquote, YouTube iframe, photograph and chart. Actual viewer loading/scrolling, video playback, hosted image pixels and responsive browser QA not established."
+}
