@@ -33,23 +33,27 @@
   ],
   "reconciliation_note": "New standalone primary-news ledger created because no existing canonical primary-news cursor file was located. Previous cursor inferred from WordPress #38250 (semiconductors); historical independent-series assignment not confirmed. Other series untouched.",
   "last_confirmed_publication": {
-    "category_number": 27,
-    "category": "Evergreen Technical Explainers",
-    "wordpress_id": 40901,
-    "title": "PCIe Bifurcation Explained: Why a Single x16 Slot Can Host Four NVMe Drives — or Just One",
-    "url": "https://bitcoinversus.tech/2026/12/05/pcie-bifurcation-explained-x16-four-nvme-drives-lane-groups/",
-    "archive": "archive/2026/12/40901-pcie-bifurcation-explained-x16-four-nvme-drives-lane-groups.gutenberg.html",
-    "archive_blob": "ccfff3eb13e03850fc5f72593a7899732c2cce66",
+    "category_number": 26,
+    "category": "Culture & Technology",
+    "wordpress_id": 40914,
+    "title": "Florida Museum Opens Digital Imaging Showcase on CT Scanning and 3D Specimens",
+    "url": "https://bitcoinversus.tech/2026/12/05/florida-museum-digital-imaging-ct-scans-3d-specimens-december-2026/",
+    "archive": "archive/2026/12/40914-florida-museum-digital-imaging.gutenberg.html",
+    "archive_commit": "3bbb8ffc43aea6cd6e4669fab2ed10d6d9d1c046",
     "archive_exact_readback": true,
-    "status": "WordPress published; QA remains open",
+    "status": "Published; explicit editor authorization to advance with QA exceptions",
     "limitations": [
-      "1200 × 630 original branded technical illustration attached; exact approved watermark asset not composited",
-      "WordPress rendered social and video markup verified, actual playback, signed-out live browser access, responsive inspection and full prior media/SmartChart review incomplete"
-    ]
+      "WordPress image generator quota exhausted; no original covers attached",
+      "Bitaxe contextual photo reused; permission not independently rechecked",
+      "Museum separate social embed missing",
+      "Actual playback, public page rendering, mobile QA and comprehensive prior-media review not verified",
+      "Full word count and category assignment not checked"
+    ],
+    "qa": "qa/ledger/2026-12-05-40913-40914-news-pair.json"
   },
   "next_category": {
-    "number": 26,
-    "name": "Culture & Technology"
+    "number": 25,
+    "name": "Sports & Technology"
   },
   "history": [
     {
@@ -3300,6 +3304,25 @@
         "1200 × 630 original branded technical illustration attached; exact approved watermark asset not composited",
         "WordPress rendered social and video markup verified, actual playback, signed-out live browser access, responsive inspection and full prior media/SmartChart review incomplete"
       ]
+    },
+    {
+      "category_number": 26,
+      "category": "Culture & Technology",
+      "wordpress_id": 40914,
+      "title": "Florida Museum Opens Digital Imaging Showcase on CT Scanning and 3D Specimens",
+      "url": "https://bitcoinversus.tech/2026/12/05/florida-museum-digital-imaging-ct-scans-3d-specimens-december-2026/",
+      "archive": "archive/2026/12/40914-florida-museum-digital-imaging.gutenberg.html",
+      "archive_commit": "3bbb8ffc43aea6cd6e4669fab2ed10d6d9d1c046",
+      "archive_exact_readback": true,
+      "status": "Published; explicit editor authorization to advance with QA exceptions",
+      "limitations": [
+        "WordPress image generator quota exhausted; no original covers attached",
+        "Bitaxe contextual photo reused; permission not independently rechecked",
+        "Museum separate social embed missing",
+        "Actual playback, public page rendering, mobile QA and comprehensive prior-media review not verified",
+        "Full word count and category assignment not checked"
+      ],
+      "qa": "qa/ledger/2026-12-05-40913-40914-news-pair.json"
     }
   ],
   "supplemental_publications": [
@@ -4715,5 +4738,5 @@
     "rule": "No company is categorically excluded, including AWS and Amazon. Historical exclusion records remain factual."
   },
   "direction": "descending",
-  "rotation_status": "Cursor #26; publication and archival verified; QA open"
+  "rotation_status": "Cursor #25; editor-authorized advancement with QA open"
 }
