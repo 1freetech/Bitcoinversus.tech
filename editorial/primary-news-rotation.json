@@ -33,27 +33,27 @@
   ],
   "reconciliation_note": "New standalone primary-news ledger created because no existing canonical primary-news cursor file was located. Previous cursor inferred from WordPress #38250 (semiconductors); historical independent-series assignment not confirmed. Other series untouched.",
   "last_confirmed_publication": {
-    "category_number": 20,
-    "category": "Gaming",
-    "wordpress_id": 41108,
-    "title": "Xbox Adds Faster Shader Compilation, FSR 4.1.2 and Retail Console Devkits",
-    "url": "https://bitcoinversus.tech/2026/12/05/xbox-fsr-4-1-2-shader-compiler-retail-console-devkits-december-2026/",
-    "archive": "archive/2026/12/41108-xbox-shader-compiler-devkits.gutenberg.html",
-    "archive_commit": "553c28f08c66304a3c52706f6e2aa3e53b6f1ad7",
+    "category_number": 19,
+    "category": "Apple & Mobile Technology",
+    "wordpress_id": 41172,
+    "title": "Elliptic Labs Reports Four New Smartphone Launches Using Virtual Sensors",
+    "url": "https://bitcoinversus.tech/2026/12/05/elliptic-labs-four-smartphone-launches-virtual-sensors-december-2026/",
+    "archive": "archive/2026/12/41172-elliptic-labs-virtual-sensors.gutenberg.html",
+    "archive_commit": "90be07a72aa5a1b3947e9c8751396b896c861ab4",
     "archive_exact_readback": true,
     "status": "Published; editor authorized advancement with open QA",
     "limitations": [
-      "Both original featured covers missing: image generation did not produce an image",
-      "Both photos are licensed contextual photographs; Xbox social post is community commentary, not official testing",
-      "MedGemma benchmark results and Xbox compiler improvements are vendor-reported, not independently reproduced",
-      "Interactive playback, signed-out access, mobile/desktop visual QA, comprehensive SmartChart and prior multimedia-history review not verified",
-      "Targeted duplicate checks performed, not exhaustive; full word count and taxonomy mapping not independently checked"
+      "Kioxia original branded cover #41170 is 1734x907, not exact 1200x630; canonical watermark asset not independently verified",
+      "Elliptic Labs original cover missing; second generated image rejected for unrelated invented publication details",
+      "Kioxia primary announcement Nov 27; fresh reporting Dec 4; proof of concept not HBM-equivalent benchmark",
+      "Both photos licensed contextual images; social and video material contextual; interactive playback, signed-out public access, responsive visual QA, comprehensive SmartChart and multimedia-history review not verified",
+      "Targeted duplicate search only; full word count and taxonomy mapping not independently checked"
     ],
-    "qa": "qa/ledger/2026-12-05-41106-41108-news-pair.json"
+    "qa": "qa/ledger/2026-12-05-41171-41172-news-pair.json"
   },
   "next_category": {
-    "number": 19,
-    "name": "Apple & Mobile Technology"
+    "number": 18,
+    "name": "Consumer Technology"
   },
   "history": [
     {
@@ -3421,6 +3421,25 @@
         "Targeted duplicate checks performed, not exhaustive; full word count and taxonomy mapping not independently checked"
       ],
       "qa": "qa/ledger/2026-12-05-41106-41108-news-pair.json"
+    },
+    {
+      "category_number": 19,
+      "category": "Apple & Mobile Technology",
+      "wordpress_id": 41172,
+      "title": "Elliptic Labs Reports Four New Smartphone Launches Using Virtual Sensors",
+      "url": "https://bitcoinversus.tech/2026/12/05/elliptic-labs-four-smartphone-launches-virtual-sensors-december-2026/",
+      "archive": "archive/2026/12/41172-elliptic-labs-virtual-sensors.gutenberg.html",
+      "archive_commit": "90be07a72aa5a1b3947e9c8751396b896c861ab4",
+      "archive_exact_readback": true,
+      "status": "Published; editor authorized advancement with open QA",
+      "limitations": [
+        "Kioxia original branded cover #41170 is 1734x907, not exact 1200x630; canonical watermark asset not independently verified",
+        "Elliptic Labs original cover missing; second generated image rejected for unrelated invented publication details",
+        "Kioxia primary announcement Nov 27; fresh reporting Dec 4; proof of concept not HBM-equivalent benchmark",
+        "Both photos licensed contextual images; social and video material contextual; interactive playback, signed-out public access, responsive visual QA, comprehensive SmartChart and multimedia-history review not verified",
+        "Targeted duplicate search only; full word count and taxonomy mapping not independently checked"
+      ],
+      "qa": "qa/ledger/2026-12-05-41171-41172-news-pair.json"
     }
   ],
   "supplemental_publications": [
@@ -4967,5 +4986,5 @@
     "rule": "No company is categorically excluded, including AWS and Amazon. Historical exclusion records remain factual."
   },
   "direction": "descending",
-  "rotation_status": "Cursor #19; QA remains open"
+  "rotation_status": "Cursor #18; QA remains open"
 }
