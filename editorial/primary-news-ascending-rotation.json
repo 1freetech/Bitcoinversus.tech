@@ -33,8 +33,8 @@
     "Autonomous Driving"
   ],
   "next_category": {
-    "number": 4,
-    "name": "ASICs & Mining Hardware"
+    "number": 5,
+    "name": "Semiconductors & Processors"
   },
   "history": [
     {
@@ -153,6 +153,25 @@
         "Full word count and taxonomy mapping not independently checked"
       ],
       "qa": "qa/ledger/2026-12-05-41020-41021-news-pair.json"
+    },
+    {
+      "category_number": 4,
+      "category": "ASICs & Mining Hardware",
+      "wordpress_id": 41063,
+      "title": "VIMU Lists $699 Z1 Lite Zcash Miner Rated at 40 kSol/s and 230 W",
+      "url": "https://bitcoinversus.tech/2026/12/05/vimu-z1-lite-40-ksol-230w-zcash-miner-december-2026/",
+      "archive": "archive/2026/12/41063-vimu-z1-lite-40k.gutenberg.html",
+      "archive_commit": "f7e4f16a24b21b36424d097fddafdebef9d7c6bc",
+      "archive_exact_readback": true,
+      "status": "Published; editor authorized advancement with open QA",
+      "limitations": [
+        "Both original featured covers missing: WordPress AI quota exhausted; no original cover created",
+        "Both videos contextual; VIMU photo depicts a different historical SHA-256 miner and is labeled accordingly; Mercury photo is historical MESSENGER imagery",
+        "Reddit embeds contextual, not official announcements; interactive playback, signed-out access, mobile/desktop visual QA, comprehensive SmartChart and prior multimedia-history review not verified",
+        "VIMU specifications are manufacturer ratings, not independently tested; reseller dispatch estimate sourced from indexed report whose full page was not retrievable",
+        "Targeted duplicate checks performed, not exhaustive; full word count and taxonomy mapping not independently checked"
+      ],
+      "qa": "qa/ledger/2026-12-05-41063-41064-news-pair.json"
     }
   ],
   "rule": "Advance independently after verified publication; wrap #28 to #0. Do not modify descending cursor.",
@@ -164,23 +183,23 @@
     "Independent signed-out access"
   ],
   "last_confirmed_publication": {
-    "category_number": 3,
-    "category": "Cryptocurrency",
-    "wordpress_id": 41020,
-    "title": "Lido Launches ETH and Wrapped Staked Ether Lending Market on Ethereum Mainnet",
-    "url": "https://bitcoinversus.tech/2026/12/05/lido-lend-eth-wsteth-isolated-lending-mainnet-december-2026/",
-    "archive": "archive/2026/12/41020-lido-lend-eth-wsteth.gutenberg.html",
-    "archive_commit": "41ec0023bb0aba0180405666ad1134a462d90f0a",
+    "category_number": 4,
+    "category": "ASICs & Mining Hardware",
+    "wordpress_id": 41063,
+    "title": "VIMU Lists $699 Z1 Lite Zcash Miner Rated at 40 kSol/s and 230 W",
+    "url": "https://bitcoinversus.tech/2026/12/05/vimu-z1-lite-40-ksol-230w-zcash-miner-december-2026/",
+    "archive": "archive/2026/12/41063-vimu-z1-lite-40k.gutenberg.html",
+    "archive_commit": "f7e4f16a24b21b36424d097fddafdebef9d7c6bc",
     "archive_exact_readback": true,
     "status": "Published; editor authorized advancement with open QA",
     "limitations": [
-      "Both original featured covers missing: WordPress AI quota exhausted and image generation attempt failed before producing an image",
-      "Both social embeds are contextual community discussions, not official announcements",
-      "YouTube videos provide historical/general context, not direct launch demonstrations",
-      "Interactive playback, signed-out access, mobile/desktop visual QA, comprehensive SmartChart and prior multimedia-history review not verified",
-      "Full word count and taxonomy mapping not independently checked"
+      "Both original featured covers missing: WordPress AI quota exhausted; no original cover created",
+      "Both videos contextual; VIMU photo depicts a different historical SHA-256 miner and is labeled accordingly; Mercury photo is historical MESSENGER imagery",
+      "Reddit embeds contextual, not official announcements; interactive playback, signed-out access, mobile/desktop visual QA, comprehensive SmartChart and prior multimedia-history review not verified",
+      "VIMU specifications are manufacturer ratings, not independently tested; reseller dispatch estimate sourced from indexed report whose full page was not retrievable",
+      "Targeted duplicate checks performed, not exhaustive; full word count and taxonomy mapping not independently checked"
     ],
-    "qa": "qa/ledger/2026-12-05-41020-41021-news-pair.json"
+    "qa": "qa/ledger/2026-12-05-41063-41064-news-pair.json"
   },
-  "rotation_status": "Cursor #4; QA remains open"
+  "rotation_status": "Cursor #5; QA remains open"
 }
