@@ -1,0 +1,104 @@
+{
+  "post_id": 40984,
+  "title": "OSEEC.034: Regenerative VFDs — Active Front Ends, Braking Energy and Harmonics",
+  "status": "DRAFT / OPEN QA",
+  "rotation": "Reverse OSEEC.034, stale .028 corrected in both ledgers; no reverse advancement; forward cursor preserved.",
+  "reconciliation": {
+    "latest_published_id": 35791,
+    "latest_published_lesson": "OSEEC.033",
+    "corrected_commits": [
+      "12032384e8b5ce84e24392562b41f8ae236d5b81",
+      "81b17c176e538d9348fec9b7074124758b50ca87"
+    ],
+    "published_late_lessons": [
+      32791,
+      34048,
+      34185,
+      34320,
+      34814,
+      35791
+    ],
+    "historic_002_duplicates": [
+      18106,
+      18475
+    ],
+    "scope": "Both pages of WordPress OSEEC search, prior .027 identity via direct get, targeted archive searches, four WordPress statuses for .034. Full historical archive parity not established."
+  },
+  "cover": {
+    "media_id": 40992,
+    "width": 1200,
+    "height": 630,
+    "style": "fine-art oil painting",
+    "watermark": "Generated text visible in original image; exact approved watermark asset not matched; resized hosted image pixels inaccessible."
+  },
+  "prior_review": [
+    40946,
+    40906,
+    40796,
+    40647,
+    40522,
+    40505,
+    40492,
+    40257,
+    39835,
+    39790
+  ],
+  "media": [
+    {
+      "platform": "Wikimedia Commons",
+      "creator": "Suyash.dwivedi",
+      "format": "Genuine photograph",
+      "subject": "VFD terminal compartment",
+      "url": "https://commons.wikimedia.org/wiki/File:Variable_Frequency_Drive_(VFD)_-_2.jpeg",
+      "date": "2018-01-18",
+      "placement": "After diode bridge explanation",
+      "media_id": 40988,
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "platform": "YouTube",
+      "creator": "U.S. Drives and Automation Training (ABB)",
+      "format": "Technical training session",
+      "subject": "AFE versus active filters",
+      "url": "https://www.youtube.com/watch?v=pAbTDZAgT7w",
+      "date": "2024-03-12",
+      "placement": "After AFE explanation"
+    },
+    {
+      "platform": "Reddit",
+      "creator": "r/PLC community",
+      "format": "Application discussion",
+      "subject": "Cable rewind line shared DC bus regeneration",
+      "url": "https://www.reddit.com/r/PLC/comments/1pjl3z9/cable_rewind_line_using_shared_dc_bus_for/",
+      "date": "2025 (search listing)",
+      "placement": "After worked energy example"
+    }
+  ],
+  "sources": [
+    "https://moen.nidec.com/en-US/drives/News-And-Media/Blog/Technical/Articles/2016/03/22/Basic-Principles-Of-Regenerative-Drive-Operation-Part-1",
+    "https://www.abb.com/global/en/areas/motion/drives/expertise-technology/power-regeneration",
+    "https://automotive.eaton.com/us/en-us/products/controls-drives-automation-sensors/harmonics/mitigating-harmonics-with-vfds.html"
+  ],
+  "verification": {
+    "draft_status": "draft",
+    "cover": 40992,
+    "video": true,
+    "social": true,
+    "photo": true,
+    "calculations": {
+      "dc_link_kJ": 200,
+      "returned_kJ": 180,
+      "returned_kWh": 0.05,
+      "hourly_kWh": 3,
+      "peak_kW": 18
+    },
+    "original_photo_pixels_inspected": true
+  },
+  "limitations": [
+    "Actual YouTube playback, social embed rendering, responsive inspection and hosted cover pixels not verified.",
+    "Exact approved watermark asset not matched; generated branding used.",
+    "LinkedIn WEG individual post found but screenshot pixels inaccessible; X and Facebook search yielded irrelevant results. Reddit platform repeat justified by relevance. No selected exact URLs repeated in ten reviewed prior candidate lessons.",
+    "Full v14.0 source document and comprehensive historical archive parity not established."
+  ],
+  "gate": "Draft retained until explicit editor authorization of unresolved mandatory defects. Corrected reverse identifier .034 remains current."
+}
