@@ -33,10 +33,10 @@
     "Autonomous Driving"
   ],
   "cursor": {
-    "last_verified_publication": 38218,
-    "next_slot": 3,
-    "next_category": "Cryptocurrency",
-    "status": "Next category identified but not advanced for publication; hold until outstanding QA or explicit exception. Slot 2 published, do not duplicate."
+    "last_verified_publication": 40436,
+    "next_slot": 4,
+    "next_category": "ASICs & Mining Hardware",
+    "status": "Slot 3 publication confirmed by WordPress with explicit editor QA exception; exact archive verified. Slot 4 next."
   },
   "rules": [
     "Before every PDF story review current WordPress features, LieTracker and all current editorial rules; reconcile the saved PDF cursor with actual verified publications. Never reset other rotations.",
@@ -72,6 +72,20 @@
       "archive_commit": "8e2652c478f8daa675bcb42ea05bd2bdbcd2f588",
       "cover_media": 38214,
       "status": "Published per explicit instruction; WordPress view PDF object and fallback link verified; archive readback verified. Open defects: originating social announcement not found; exact watermark missing (asset DNS failed); actual scroll/playback/mobile and signed-out URL unverified; PDF screenshot retrieval blocked; original paper figure used instead of new SmartChart. Four contextual internal links saved; public link testing incomplete."
+    },
+    {
+      "slot": 3,
+      "category": "Cryptocurrency",
+      "date": "2026-12-04",
+      "post_id": 40436,
+      "url": "https://bitcoinversus.tech/2026/12/04/eba-eu-stablecoin-market-value-16-of-45-e-money-tokens/",
+      "source": "https://www.eba.europa.eu/sites/default/files/2026-12/2b8940fd-27d2-435d-9623-a2624ab5f0a7/Report%20on%20stablecoin%20market%20developments.pdf",
+      "pdf_media": 40433,
+      "cover_media": 40435,
+      "archive": "archive/2026/12/40436-eba-eu-stablecoin-market-value.gutenberg.html",
+      "archive_commit": "6ab789f1ca009e3a8c61631470880824abd5587e",
+      "qa_archive": "archive/2026/12/40436-eba-eu-stablecoin-market-value.qa.json",
+      "status": "PUBLISHED WITH OPEN DEFECTS; explicitly authorized; WordPress edit/view readback and exact archive verified; public fetch and functional PDF viewer/scroll, desktop/mobile and video playback unverified."
     }
   ]
 }
