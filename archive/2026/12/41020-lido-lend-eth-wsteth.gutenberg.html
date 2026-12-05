@@ -1,0 +1,43 @@
+<!-- wp:paragraph -->
+<p>Lido announced on December 3 that its new decentralized lending protocol, Lido Lend, is operational on Ethereum mainnet. The first market pairs ether with wrapped staked ether (wstETH), a token representing exposure to ether deposited through Lido's staking infrastructure. The <a href="https://blog.lido.fi/presenting-lido-lend-security-first-lending/">launch announcement</a> describes isolated lending pools, security committees, alternative exit mechanisms and controls for disruptive market conditions. These mechanisms are intended to contain risk; they do not make lending deposits risk-free.</p>
+<!-- /wp:paragraph -->
+<!-- wp:image {"id":41009,"sizeSlug":"large","linkDestination":"none"} -->
+<figure class="wp-block-image size-large"><img src="https://bitcoinversus.wordpress.com/wp-content/uploads/2026/12/ethereum-medallion-lido-context.jpg" alt="Ethereum medallion photographed in moss" class="wp-image-41009" /><figcaption class="wp-element-caption">Contextual photograph of a physical Ethereum medallion, not Lido equipment. <a href="https://commons.wikimedia.org/wiki/File:Ethereum_Crypto_Sustainability.jpg">Edwin.images / Wikimedia Commons / Bybit</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</figcaption></figure>
+<!-- /wp:image -->
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Why pair ETH with wrapped staked ETH?</h2>
+<!-- /wp:heading -->
+<!-- wp:paragraph -->
+<p>Lido's existing staking protocol accepts ether and issues stETH, which reflects the economics of pooled staking. Its wrapped form represents shares without the same rebasing balance behavior. The <a href="https://lido.fi/how-lido-works/lido-staking-protocol">staking protocol explanation</a> and <a href="https://docs.lido.fi/contracts/lido/">contract documentation</a> describe the underlying deposit and accounting mechanisms. Both assets are economically related to ether, but their relative market prices may diverge when liquidity becomes strained or redemption becomes uncertain.</p>
+<!-- /wp:paragraph -->
+<!-- wp:embed {"url":"https://www.youtube.com/watch?v=wiwb-uxwvKo","type":"video","providerNameSlug":"youtube","responsive":true} -->
+<figure class="wp-block-embed is-type-video is-provider-youtube wp-block-embed-youtube"><div class="wp-block-embed__wrapper">
+https://www.youtube.com/watch?v=wiwb-uxwvKo
+</div></figure>
+<!-- /wp:embed -->
+<!-- wp:paragraph -->
+<p>The contextual video introduces liquid staking and decentralized finance. It predates the December launch and is not a demonstration of the newly released lending protocol.</p>
+<!-- /wp:paragraph -->
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Isolated markets and emergency permissions</h2>
+<!-- /wp:heading -->
+<!-- wp:paragraph -->
+<p>An isolated market separates collateral and borrowing activity from other pools, reducing the direct transmission of some losses. Lido says its Guardian Security Council will screen incoming borrower collateral for illicitly obtained assets. It also describes controls that can suspend new borrowing or pause a specific market, while stating that its controllers cannot transfer users' funds. That is an architectural claim by the project, not a finding from an independent code audit conducted for this report.</p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph -->
+<p>Alternative exit arrangements may help when available lending liquidity is insufficient for ordinary withdrawals. Their usefulness depends on the exact contractual terms, available collateral, market conditions and implementation. Correlated collateral can reduce certain price mismatches but cannot eliminate liquidation exposure, oracle errors, smart-contract defects or governance failures.</p>
+<!-- /wp:paragraph -->
+<!-- wp:embed {"url":"https://www.reddit.com/r/thegraph/comments/1yctwjp/how_to_read_lido_lend_with_a_few_graphql_queries/","type":"rich","providerNameSlug":"reddit","responsive":true} -->
+<figure class="wp-block-embed is-type-rich is-provider-reddit wp-block-embed-reddit"><div class="wp-block-embed__wrapper">
+https://www.reddit.com/r/thegraph/comments/1yctwjp/how_to_read_lido_lend_with_a_few_graphql_queries/
+</div></figure>
+<!-- /wp:embed -->
+<!-- wp:paragraph -->
+<p>This community discussion concerns querying protocol information. It is included for technical context and is not independent verification of the protocol's security.</p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph -->
+<p>The project says additional dollar-denominated markets are planned. The first deployment is therefore a narrower implementation than the broader product roadmap. Independent reviews of live contract permissions, collateral treatment, liquidity management and stress behavior will be important in assessing whether the system's safeguards function as described.</p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph -->
+<p>Related coverage: <a href="https://bitcoinversus.tech/2026/12/05/river-bitcoin-cold-wallet-migration-december-proof-of-reserves-2026/">custody and reserves</a>; <a href="https://bitcoinversus.tech/2026/12/05/bitcoin-pacts-timestamp-collateral-quantum-vulnerable-coins-december-2026/">cryptographic ownership</a>; <a href="https://bitcoinversus.tech/2026/12/05/espresso-pqsb-bitcoin-17-second-quantum-resistance-experiment-december-2026/">experimental security research</a>; <a href="https://bitcoinversus.tech/2026/11/29/securitize-q3-2026-5-billion-tokenized-assets-revenue-river-one-november-2026/">tokenized assets</a>. BitcoinVersus.tech.</p>
+<!-- /wp:paragraph -->
