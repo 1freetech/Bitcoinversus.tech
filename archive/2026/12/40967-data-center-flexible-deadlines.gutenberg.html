@@ -1,0 +1,73 @@
+<!-- wp:paragraph -->
+<p>A December 1 research preprint examines whether AI data centers can earn more by giving customers a choice of delivery deadlines: across 12 simulated workloads, the proposed scheduling and discount system increased modeled hourly profit by an average of 13.47% compared with a uniform 50% discount for a 24-hour deferral window. The result is a simulation, not a reported increase in operating profit at a commercial facility.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Why deadlines become an infrastructure resource</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>An interactive assistant needs to answer quickly; a batch document-processing job may have a deadline hours later. A facility can exploit that distinction by shifting eligible work away from congestion or expensive electricity periods. The paper, <a href="https://arxiv.org/abs/2612.02729">Trading Delay for Discounts</a>, by Zijun Zhan and five coauthors, considers user-selected contracts that trade scheduling flexibility for lower service prices. As discussed in our <a href="https://bitcoinversus.tech/2026/12/03/mlperf-client-2-5-local-ai-agent-benchmark-december-2026/">MLPerf analysis</a>, acceptable latency depends on the application.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":40973,"sizeSlug":"full","linkDestination":"none"} -->
+<figure class="wp-block-image size-full"><img src="https://bitcoinversus.wordpress.com/wp-content/uploads/2026/12/carl-lender-data-center-server-racks-2015.jpg" alt="Rows of server racks on a raised floor." class="wp-image-40973" /><figcaption class="wp-element-caption">Contextual photograph of server racks, not the research facility. <a href="https://commons.wikimedia.org/wiki/File:Datacenter_Server_Racks_(22370909788).jpg">Carl Lender, November 4, 2015</a>, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>; resized image.</figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Read the original research</h2>
+<!-- /wp:heading -->
+
+<!-- wp:shortcode -->
+[googleapps domain="docs" dir="viewer" query="url=https%3A%2F%2Farxiv.org%2Fpdf%2F2612.02729&amp;embedded=true" width="100%" height="720" /]
+<!-- /wp:shortcode -->
+
+<!-- wp:paragraph -->
+<p>Zhan et al., arXiv:2612.02729v1, 15 pages, December 1, 2026. <a href="https://arxiv.org/pdf/2612.02729">Open or download the original PDF directly</a>. The publisher-hosted paper is linked rather than republished; its <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0 license</a> limits commercial redistribution.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">What the simulation actually assumes</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>The authors pair a BurstGPT workload trace with California Independent System Operator-based electricity profiles. Their model assumes 4,096 inference replicas, each capable of 1,000 tokens per second, 260 W of idle power per replica and a facility PUE of 1.1. These are scenario inputs, not measured specifications of an existing campus. For example, idle replica power alone would total approximately 1.065 MW before applying the assumed PUE. See our <a href="https://bitcoinversus.tech/2026/12/01/sram-dram-hbm-ai-inference-memory-architecture-kv-cache-december-2026/">AI inference memory architecture guide</a> for other constraints affecting available throughput.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>In the 12-scenario comparison, average modeled profit rose from $914.54 per hour to $1,037.71, with individual improvements between 4.49% and 28.63%. Discount expenditure fell by an average of 13.30%. The gain depends on the amount of work that would otherwise be lost during bursts and the price of buying scheduling flexibility.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":40970,"sizeSlug":"full","linkDestination":"none"} -->
+<figure class="wp-block-image size-full"><img src="https://bitcoinversus.wordpress.com/wp-content/uploads/2026/12/data-center-flexible-deadlines-profit-range.png" alt="Modeled profit uplift range 4.49% to 28.63%; increase in average hourly profit 13.47%." class="wp-image-40970" /><figcaption class="wp-element-caption">Reported minimum and maximum across 12 scenarios: +4.49% and +28.63%; increase in mean hourly profit: +13.47%. Not a confidence interval. Source: <a href="https://arxiv.org/pdf/2612.02729">Section VI-C, p. 11</a>.</figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Grid coordination is not unlimited</h2>
+<!-- /wp:heading -->
+
+<!-- wp:embed {"url":"https://bsky.app/profile/volts.wtf/post/3mtynmcmskc2l","type":"rich","providerNameSlug":"bluesky","responsive":true} -->
+<figure class="wp-block-embed is-type-rich is-provider-bluesky wp-block-embed-bluesky"><div class="wp-block-embed__wrapper">
+https://bsky.app/profile/volts.wtf/post/3mtynmcmskc2l
+</div><figcaption class="wp-element-caption">David Roberts, Volts, August 26, 2026: discussion of flexible compute and grid demand. Independent industry context, not an announcement of the December research. <a href="https://bsky.app/profile/volts.wtf/post/3mtynmcmskc2l">Original source.</a></figcaption></figure>
+<!-- /wp:embed -->
+
+<!-- wp:paragraph -->
+<p>Shifting a workload changes when energy is consumed, not necessarily how much is consumed. Simultaneous deferrals across facilities can also move congestion rather than remove it. Operators must consider power delivery, thermal capacity, service guarantees and the cost of idle accelerators. The distinction matters alongside hardware advances such as the <a href="https://bitcoinversus.tech/2026/12/05/mamba-cgla-asic-rtx-4090-energy-latency-nara-december-2026/">Mamba accelerator energy and latency comparison</a>.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:embed {"url":"https://www.youtube.com/watch?v=8dk-Gbkrhr8","type":"video","providerNameSlug":"youtube","responsive":true} -->
+<figure class="wp-block-embed is-type-video is-provider-youtube wp-block-embed-youtube"><div class="wp-block-embed__wrapper">
+https://www.youtube.com/watch?v=8dk-Gbkrhr8
+</div><figcaption class="wp-element-caption">December 4, 2026 explainer on AI data-center grid flexibility and GPU power demand. Independent technical context. <a href="https://www.youtube.com/watch?v=8dk-Gbkrhr8">Original source.</a></figcaption></figure>
+<!-- /wp:embed -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">When immediate service wins</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>The study’s longer-horizon tests provide an important counterexample. At 168 hours, the proposed approach returned $938.76 per hour while the immediate-service baseline reached $1,065.57. Discounting flexibility is not automatically worthwhile when capacity shortages are infrequent. The largest tested optimization instance completed in 0.245 seconds, but solver time does not establish production readiness. Facilities should validate dispatch feasibility and customer response against actual telemetry. Improvements in model-serving performance, such as <a href="https://bitcoinversus.tech/2026/12/05/linearspec-meta-ai-nyu-long-context-speculative-decoding-171-percent-december-2026/">LinearSpec’s workload-dependent decoding gains</a>, can alter the economics of those decisions.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:block {"ref":33935} /-->
