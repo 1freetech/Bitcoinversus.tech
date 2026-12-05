@@ -1,0 +1,43 @@
+<!-- wp:paragraph -->
+<p>Dutch semiconductor developer EUCLYD announced on December 1 that it had brought up its first programmable inference silicon and executed a language model on a multichip laboratory board. The <a href="https://www.euclyd.ai/euclyds-first-silicon-achieves-major-breakthrough-in-ai-datacenter-cost-and-energy-efficiency">company announcement</a> reports 4.1 picojoules per 16-bit floating-point multiply-accumulate (FPMAC) on an 8 nm process, including associated SRAM reads. The result is a company-reported measurement of a particular operation, not an independently benchmarked commercial inference server.</p>
+<!-- /wp:paragraph -->
+<!-- wp:heading -->
+<h2 class="wp-block-heading">From silicon to a running model</h2>
+<!-- /wp:heading -->
+<!-- wp:paragraph -->
+<p>The company reports that ten weeks elapsed between receiving silicon from Samsung Foundry and running the language model. Its first chip implements a programmable processing element intended to be replicated across larger systems. Unlike a circuit fixed to one particular neural-network operation, programmable processors can adapt to changing workload requirements through software. The independent <a href="https://bits-chips.com/article/euclyd-runs-language-model-on-first-ai-inference-chips/">Bits&amp;Chips report</a> also describes the bring-up milestone.</p>
+<!-- /wp:paragraph -->
+<!-- wp:image {"id":41070,"sizeSlug":"large","linkDestination":"none"} -->
+<figure class="wp-block-image size-large"><img src="https://bitcoinversus.wordpress.com/wp-content/uploads/2026/12/silicon-wafer-euclyd-context.jpg" alt="Historical photograph of a silicon wafer" class="wp-image-41070" /><figcaption class="wp-element-caption">Generic silicon wafer photographed in 2010, not EUCLYD's chip. <a href="https://commons.wikimedia.org/wiki/File:Silicon_wafer.jpg">Inductiveload / Wikimedia Commons</a>, public domain.</figcaption></figure>
+<!-- /wp:image -->
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Translating picojoules into computational efficiency</h2>
+<!-- /wp:heading -->
+<!-- wp:paragraph -->
+<p>At 4.1 pJ per FPMAC, the reciprocal is about 244 billion multiply-accumulates per joule. Under the convention that a multiply and an addition count as two floating-point operations, the equivalent is approximately 488 GFLOPS/W for this measured operation. This conversion is not a system-level FLOPS/W score. Host processors, external memory, interconnects, power conversion, cooling and software execution introduce additional consumption.</p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph -->
+<p>EUCLYD projects energy below one picojoule per operation when its architecture is scaled to 2 nm. Relative to 4.1 pJ, that would imply more than a fourfold improvement in this metric. The 2 nm figure is a projection, not a measurement from the announced 8 nm chip. Manufacturing differences, circuit timing and memory behavior must be validated on physical silicon before that comparison can be treated as demonstrated.</p>
+<!-- /wp:paragraph -->
+<!-- wp:embed {"url":"https://www.youtube.com/watch?v=X7-7ECe4GbA","type":"video","providerNameSlug":"youtube","responsive":true} -->
+<figure class="wp-block-embed is-type-video is-provider-youtube wp-block-embed-youtube"><div class="wp-block-embed__wrapper">
+https://www.youtube.com/watch?v=X7-7ECe4GbA
+</div></figure>
+<!-- /wp:embed -->
+<!-- wp:paragraph -->
+<p>This earlier founder interview provides background on EUCLYD's strategy; it is not a demonstration of the December prototype.</p>
+<!-- /wp:paragraph -->
+<!-- wp:embed {"url":"https://www.reddit.com/r/accelerate/comments/1ycj2n5/euclyds_first_silicon_achieves_major_breakthrough/","type":"rich","providerNameSlug":"reddit","responsive":true} -->
+<figure class="wp-block-embed is-type-rich is-provider-reddit wp-block-embed-reddit"><div class="wp-block-embed__wrapper">
+https://www.reddit.com/r/accelerate/comments/1ycj2n5/euclyds_first_silicon_achieves_major_breakthrough/
+</div></figure>
+<!-- /wp:embed -->
+<!-- wp:heading -->
+<h2 class="wp-block-heading">What a production benchmark needs to show</h2>
+<!-- /wp:heading -->
+<!-- wp:paragraph -->
+<p>The important next step is a reproducible end-to-end inference comparison. A credible benchmark would identify the model, precision, context length, batch size, output rate, latency and measured system power. A device that excels at arithmetic may still spend considerable energy moving data between memories. Conversely, better locality and efficient scheduling can reduce those costs. Published measurements under equivalent workload conditions would allow operators to judge the practical significance of the chip independently of its architectural claims.</p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph -->
+<p>Related coverage: <a href="https://bitcoinversus.tech/2026/12/04/tsmc-fifth-arizona-chip-fab-groundbreaking-december-2026/">TSMC manufacturing expansion</a>; <a href="https://bitcoinversus.tech/2026/12/05/aqfp-sha256-simulation-landauer-limit-bitcoin-mining-follow-up/">experimental compute energy efficiency</a>; <a href="https://bitcoinversus.tech/2026/12/05/reversible-momentum-computing-landauer-bitcoin-mining-efficiency/">reversible logic research</a>; <a href="https://bitcoinversus.tech/2026/12/05/pcie-bifurcation-explained-x16-four-nvme-drives-lane-groups/">PCIe lane allocation</a>. BitcoinVersus.tech.</p>
+<!-- /wp:paragraph -->
