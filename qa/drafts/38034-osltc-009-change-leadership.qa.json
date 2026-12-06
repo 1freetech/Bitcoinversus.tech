@@ -1,0 +1,71 @@
+{
+  "post_id": 38034,
+  "title": "OSLTC.009: Leading Technical Changes — Risk, Deployment Gates and Rollback Authority",
+  "status": "DRAFT / OPEN QA",
+  "direction": "reverse",
+  "reconciliation": "Both ledgers agree: OSLTC.009 and OSDotNet.008. Existing leadership draft reused; .NET .008 absent in four statuses before creation. No directional advance.",
+  "prior_review": [
+    41415,
+    41413,
+    41324,
+    41322,
+    41155,
+    41154,
+    41085,
+    41092,
+    41039,
+    41027
+  ],
+  "cover": {
+    "media_id": 38060,
+    "notes": "Existing lesson-specific cover 38060, top-level metadata 1200x630 but full-size subentry reports 1024x538; hosted pixels inaccessible, exact watermark/style unverified. Replacement image generated wrong topic and was rejected."
+  },
+  "media": [
+    {
+      "platform": "YouTube",
+      "creator": "Google Cloud",
+      "format": "Cloud Run deployment presentation",
+      "url": "https://www.youtube.com/watch?v=ArDuQDjW-DQ",
+      "date": "Existing draft; exact date not independently verified",
+      "placement": "Before scope and failure boundaries"
+    },
+    {
+      "platform": "Wikimedia Commons",
+      "creator": "Gsmith1of2",
+      "format": "Network operations room photograph",
+      "url": "https://commons.wikimedia.org/wiki/File:NetworkOperations.jpg",
+      "date": "2006-10-15 (original upload)",
+      "license": "Public domain",
+      "placement": "After video"
+    },
+    {
+      "platform": "Reddit",
+      "creator": "r/sre community",
+      "format": "Post-deployment incident discussion",
+      "url": "https://www.reddit.com/r/sre/comments/1u8e9g2/whats_your_postdeploy_rca_checklist_when_error/",
+      "date": "2026-06-17",
+      "placement": "After recovery decisions"
+    }
+  ],
+  "sources": [
+    "https://sre.google/workbook/canarying-releases/",
+    "https://kubernetes.io/docs/tutorials/stateless-application/canary-deployment/"
+  ],
+  "test": "Python 3.13.5: 5/5 illustrative decision cases passed (advance review, missing observation, inadequate samples, rollback review, forward-recovery review). No production deployment executed.",
+  "verification": {
+    "status": "draft",
+    "featured": 38060,
+    "video": true,
+    "social": true,
+    "photo": true,
+    "code_blocks": 1
+  },
+  "limitations": [
+    "Actual video playback, social rendering and responsive visual inspection unverified.",
+    "Hosted cover pixels and exact approved watermark asset matching not independently verified; leadership replacement rejected for wrong subject and old cover dimension metadata inconsistent.",
+    "Ten selected prior publications reviewed; no selected video/social URL repeated. Reddit repeated; comprehensive platform discovery and historical archive parity not established.",
+    "Full v14.0 source document not independently retrieved.",
+    "Actual native deployment and .NET runtime not tested; documented reference models executed."
+  ],
+  "gate": "Retain drafts pending specific editor approval of unresolved mandatory QA limitations; neither directional cursor advanced."
+}
