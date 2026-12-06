@@ -1,0 +1,65 @@
+<!-- wp:paragraph -->
+<p>F2Pool cofounder Chun Wang said on December 4 that the Bitcoin mining pool would be willing to signal support for a carefully reviewed post-quantum proposal: the statement introduces a mining-industry perspective to the developers' recently announced signature research priorities. According to <a href="https://www.theblock.co/news/ecosystems/2026-12-04-f2pool-cofounder-backs-post-quantum-bitcoin-upgrade-developers-target-january-proposals-450176">The Block's reporting</a>, Wang attributed approximately 17% of Bitcoin's blocks over the preceding month to F2Pool. His support is conditional, and no actual activation signal has been established.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:embed {"url":"https://www.youtube.com/watch?v=0VSpj2ksAOw","type":"video","providerNameSlug":"youtube","responsive":true} -->
+<figure class="wp-block-embed is-type-video is-provider-youtube wp-block-embed-youtube"><div class="wp-block-embed__wrapper">
+https://www.youtube.com/watch?v=0VSpj2ksAOw
+</div><figcaption class="wp-element-caption">Blockstream's Adam Back discusses recent cryptographic research and Bitcoin signature proposals; background context, not an F2Pool announcement. <a href="https://www.youtube.com/watch?v=0VSpj2ksAOw">Original source</a>.</figcaption></figure>
+<!-- /wp:embed -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">What a 17% block share means</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>A mining pool coordinates work from participating machines and distributes rewards. Its historical share of confirmed blocks is an observable estimate of its contribution to network production over that interval. A pool does not necessarily own all the hardware contributing work; independent operators can change pools. Consequently, block share cannot be treated as a permanent voting allocation or a guarantee of future support.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":41734,"sizeSlug":"full","linkDestination":"none"} -->
+<figure class="wp-block-image size-full"><img src="https://bitcoinversus.wordpress.com/wp-content/uploads/2026/12/f2pool-reported-block-share-december-2026.png" alt="F2Pool 17 percent, other miners 83 percent." class="wp-image-41734" /><figcaption class="wp-element-caption">SmartChart — Reported F2Pool block share over the preceding month, December 4, 2026; source: <a href="https://www.theblock.co/news/ecosystems/2026-12-04-f2pool-cofounder-backs-post-quantum-bitcoin-upgrade-developers-target-january-proposals-450176">The Block</a>, quoting Wang. The remainder is calculated as 100 minus 17. This is not an activation-support poll.</figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>Wang does not consider the quantum threat imminent, but said a proposal would need rigorous cryptographic and community review. His statement concerns future support for a suitable design rather than approval of a specified activation mechanism. The original <a href="https://x.com/satofishi/status/2128809679438434432">December 4 statement</a> provides the context for this position.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:embed {"url":"https://x.com/satofishi/status/2128809679438434432","type":"rich","providerNameSlug":"twitter","responsive":true} -->
+<figure class="wp-block-embed is-type-rich is-provider-twitter wp-block-embed-twitter"><div class="wp-block-embed__wrapper">
+https://x.com/satofishi/status/2128809679438434432
+</div><figcaption class="wp-element-caption">Chun Wang's conditional statement, December 4; no specific activation threshold was endorsed. <a href="https://x.com/satofishi/status/2128809679438434432">Original source</a>.</figcaption></figure>
+<!-- /wp:embed -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Signaling and consensus are different operations</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Bitcoin's <a href="https://github.com/bitcoin/bips/blob/master/bip-0009.mediawiki">BIP-9 specification</a> describes how a deployment can use block-version bits to coordinate soft-fork activation. A deployment defines its own conditions. Mining pools can communicate readiness by producing signaling blocks, but validating nodes independently enforce the consensus rules they run. A single pool's willingness to signal is not sufficient to establish network-wide consensus or a completed software deployment.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":41737,"sizeSlug":"full","linkDestination":"none"} -->
+<figure class="wp-block-image size-full"><img src="https://bitcoinversus.wordpress.com/wp-content/uploads/2026/12/hut8-medicine-hat-mining-facility-context.jpg" alt="Aerial view of the Hut 8 Medicine Hat mining facility in 2018." class="wp-image-41737" /><figcaption class="wp-element-caption">Historical mining infrastructure in Alberta, not an F2Pool facility. Photograph: <a href="https://commons.wikimedia.org/wiki/File:Hut_8_Medicine_Hat_aerial_2.jpg">Curtis Huisman, via Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>; resized.</figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">The next engineering milestone</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>The December 3 <a href="https://gnusha.org/pi/bitcoindev/c95c51cb-3826-40c8-9945-f6487ccfaeaf@murch.one/">joint developer statement</a> identifies a post-quantum signature scheme, its integration into Bitcoin Script and at least one output type as work targeted for draft proposals by the end of January 2027. Those proposals would still require review, implementation and an adoption process. The contributors did not report a concrete attack on Bitcoin's existing cryptography.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Experimental approaches already show that alternative spending constructions can fit existing consensus constraints, as described in our <a href="https://bitcoinversus.tech/2026/12/05/espresso-pqsb-bitcoin-17-second-quantum-resistance-experiment-december-2026/">Espresso PQSB report</a> and <a href="https://bitcoinversus.tech/2026/12/02/fireblocks-post-quantum-bitcoin-pqb-mara-slipstream-gpu-cost-december-2026/">Fireblocks PQB analysis</a>. These experiments differ from the native signature path discussed in our <a href="https://bitcoinversus.tech/2026/12/05/bitcoin-shrincs-single-key-output-601-byte-witness-december-2026/">SHRINCS coverage</a>. Our earlier <a href="https://bitcoinversus.tech/2026/12/02/bitcoin-mining-pools-6245-percent-november-2026-block-production-concentration/">mining pool concentration analysis</a> illustrates why pool participation matters without establishing that pool operators alone control Bitcoin's consensus.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>The practical test will be whether a specific proposal offers defensible security, manageable verification costs and operational compatibility across nodes, miners, wallets and custodians. Conditional support from a major pool is a useful coordination signal, not evidence that those engineering requirements have already been satisfied.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p><small>Featured cover: original AI-generated editorial concept; its display does not represent a working post-quantum wallet.</small></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:block {"ref":33935} /-->
