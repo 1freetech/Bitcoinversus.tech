@@ -1,0 +1,73 @@
+{
+  "publication": {
+    "id": 41455,
+    "status": "publish",
+    "date": "2026-12-05T21:58:17",
+    "link": "https://bitcoinversus.tech/2026/12/05/nvdriver-rust-linux-nvidia-v100-memory-bandwidth-clock-benchmark-december-2026/",
+    "categories": [
+      5812,
+      34922710
+    ],
+    "featured_media": 41453,
+    "title": "Rust Linux GPU Driver nvdriver 0.2.0 Reports 26.6% V100 Bandwidth Gain With Higher Memory Clocks",
+    "content": "<!-- wp:paragraph --><p>An independent Linux graphics-driver project is testing whether NVIDIA accelerators can operate with a replacement kernel module: <a href=\"https://github.com/QuixiAI/nvdriver/releases\">nvdriver v0.2.0 was released December 1, 2026</a>. The Rust-based implementation targets multiple GPU generations, but its strongest published hardware evidence concerns Tesla V100 compute workloads. It is not yet a complete desktop graphics replacement.</p><!-- /wp:paragraph -->\n\n<!-- wp:paragraph --><p><a href=\"https://www.tomshardware.com/pc-components/gpus/new-open-source-linux-nvidia-gpu-driver-unlocks-hidden-performance-and-features-26-percent-vram-bandwidth-boost-on-tesla-v100-cards-unlocks-sr-iov-vgpu-and-peer-to-peer-pcie-driver-written-in-rust\">Tom’s Hardware reported on December 3</a> that the project seeks to expose capabilities limited by NVIDIA's existing driver and raises the V100 memory clock. This makes the release interesting for engineers investigating software support for older accelerators, but the performance claims require careful interpretation.</p><!-- /wp:paragraph -->\n\n<!-- wp:embed {\"url\":\"https://www.youtube.com/watch?v=Z30YzfQikVY\",\"type\":\"video\",\"providerNameSlug\":\"youtube\",\"responsive\":true} --><figure class=\"wp-block-embed is-type-video is-provider-youtube wp-block-embed-youtube\"><div class=\"wp-block-embed__wrapper\">\nhttps://www.youtube.com/watch?v=Z30YzfQikVY\n</div></figure><!-- /wp:embed -->\n\n<!-- wp:heading --><h2 class=\"wp-block-heading\">The benchmark is also a clock comparison</h2><!-- /wp:heading -->\n\n<!-- wp:paragraph --><p>The project's <a href=\"https://github.com/nvdriver/nvdriver/blob/master/docs/PARITY_AND_UNLOCKS.md\">performance documentation</a> reports three configurations using the same physical Tesla V100-SXM2-32GB inside comparable virtual machines. Against NVIDIA 580.178.04, the experimental driver is tested both at the original 877.5 MHz HBM2 clock and with memory raised to 1107 MHz alongside changed core and interconnect clocks.</p><!-- /wp:paragraph -->\n\n<!-- wp:html --><figure aria-label=\"Heatmap: performance change against NVIDIA 580.178.04 on six Tesla V100 workloads\"><div style=\"background:#080808;color:#e6e6e6;padding:16px\"><strong style=\"font-size:20px\">nvdriver | Relative workload performance</strong><p>SmartChart #26 · Heatmap · NVIDIA driver = 0% change</p><div style=\"display:grid;grid-template-columns:minmax(94px,1.2fr) repeat(2,minmax(75px,1fr));gap:4px;font-size:13px;align-items:stretch\"><div>Workload</div><div style=\"text-align:center\">P0<br>877.5 MHz</div><div style=\"text-align:center\">Default<br>1107 MHz</div><div style=\"padding:9px 0;align-self:center\">STREAM Triad</div><div style=\"padding:12px 4px;background:rgba(57,255,20,0.12684999290219223);text-align:center;font-weight:bold;color:#fff\">+1.2%</div><div style=\"padding:12px 4px;background:rgba(57,255,20,0.6918895716304003);text-align:center;font-weight:bold;color:#fff\">+26.6%</div><div style=\"padding:9px 0;align-self:center\">HBM2 copy</div><div style=\"padding:12px 4px;background:rgba(255,69,69,0.10406995437581135);text-align:center;font-weight:bold;color:#fff\">-0.2%</div><div style=\"padding:12px 4px;background:rgba(57,255,20,0.6406798723119645);text-align:center;font-weight:bold;color:#fff\">+24.3%</div><div style=\"padding:9px 0;align-self:center\">FP16 GEMM</div><div style=\"padding:12px 4px;background:rgba(57,255,20,0.22966185552939566);text-align:center;font-weight:bold;color:#fff\">+5.8%</div><div style=\"padding:12px 4px;background:rgba(57,255,20,0.30768644578655835);text-align:center;font-weight:bold;color:#fff\">+9.3%</div><div style=\"padding:9px 0;align-self:center\">Prompt evaluation</div><div style=\"padding:12px 4px;background:rgba(57,255,20,0.23011305315035976);text-align:center;font-weight:bold;color:#fff\">+5.9%</div><div style=\"padding:12px 4px;background:rgba(57,255,20,0.3929153120674672);text-align:center;font-weight:bold;color:#fff\">+13.2%</div><div style=\"padding:9px 0;align-self:center\">Token generation</div><div style=\"padding:12px 4px;background:rgba(255,69,69,0.33845763571790977);text-align:center;font-weight:bold;color:#fff\">-10.7%</div><div style=\"padding:12px 4px;background:rgba(255,69,69,0.17799533919803273);text-align:center;font-weight:bold;color:#fff\">-3.5%</div><div style=\"padding:9px 0;align-self:center\">FP32 GEMM</div><div style=\"padding:12px 4px;background:rgba(255,69,69,0.18304498269896174);text-align:center;font-weight:bold;color:#fff\">-3.7%</div><div style=\"padding:12px 4px;background:rgba(255,69,69,0.12306805074971151);text-align:center;font-weight:bold;color:#fff\">-1.0%</div></div><p style=\"font-size:13px\"><span style=\"color:#39ff14\">Green = faster</span> · <span style=\"color:#ff4545\">Red = slower</span> · Higher throughput is better. Percentage = (nvdriver / NVIDIA − 1) × 100. Memory clock labels are not proof that other clocks are matched.</p><small>Source: nvdriver PARITY_AND_UNLOCKS, accessed Dec. 5, 2026. Developer-reported benchmarks; not independently reproduced.</small><p style=\"color:#39ff14;font-size:12px\">BitcoinVersus.tech</p></div><figcaption>Original SmartChart #26: normalized performance across two experimental configurations. Each workload uses its own NVIDIA baseline.</figcaption></figure><!-- /wp:html -->\n\n<!-- wp:paragraph --><p>STREAM Triad bandwidth increases from 821.85 to 831.78 GB/s at the matching memory clock, approximately 1.2%. With the elevated-clock configuration it reaches 1,040.75 GB/s, about 26.6% above the proprietary baseline. The distinction matters: the larger result combines software and hardware operating-point changes rather than isolating the software rewrite.</p><!-- /wp:paragraph -->\n\n<!-- wp:paragraph --><p>Prompt processing improves in both experimental configurations, while the small-model token-generation test falls below the original driver in both. Individual inference stages stress different resources; a memory bandwidth gain does not automatically translate into an identical improvement in end-to-end output.</p><!-- /wp:paragraph -->\n\n<!-- wp:heading --><h2 class=\"wp-block-heading\">Kernel support is not the entire graphics stack</h2><!-- /wp:heading -->\n\n<!-- wp:paragraph --><p>The kernel driver manages device access, memory mappings, scheduling and communication with hardware. Applications also depend on userspace libraries and firmware. <a href=\"https://www.neoteo.com/en/nvdriver-020-release-project-reports-tesla-v100-results\">Independent reporting</a> notes that the native desktop-output path remains under development. Broad architecture targets should not be confused with comprehensive physical validation on every GPU.</p><!-- /wp:paragraph -->\n\n<!-- wp:image {\"id\":41454,\"sizeSlug\":\"large\",\"linkDestination\":\"none\"} --><figure class=\"wp-block-image size-large\"><img src=\"https://bitcoinversus.wordpress.com/wp-content/uploads/2026/12/tesla-nvidia-gpu-cluster-chrisdag-2009.jpg?w=1024\" alt=\"Historic NVIDIA Tesla GPU cluster in a rack\" class=\"wp-image-41454\" /><figcaption class=\"wp-element-caption\">Earlier Tesla cluster, photographed in 2009, not the V100 benchmark system. Photo: <a href=\"https://commons.wikimedia.org/wiki/File:Tesla_NVIDIA_GPU_cluster_(3707257190).jpg\">ChrisDag / Wikimedia Commons</a>, <a href=\"https://creativecommons.org/licenses/by/2.0/\">CC BY 2.0</a>; resized for display.</figcaption></figure><!-- /wp:image -->\n\n<!-- wp:heading --><h2 class=\"wp-block-heading\">What operators should measure next</h2><!-- /wp:heading -->\n\n<!-- wp:paragraph --><p>A meaningful comparison needs controlled clock settings, power readings, temperature, sustained workload stability and reproducible test scripts. This is especially important for local inference, where <a href=\"https://bitcoinversus.tech/2026/12/05/alibaba-qwen4-35b-a3b-open-weights-3-billion-active-december-2026/\">model memory requirements</a> and <a href=\"https://bitcoinversus.tech/2026/12/05/intel-arc-pro-b65-super-32gb-275ghz-260w-ai-inference-december-2026/\">GPU operating-point changes</a> affect throughput differently. <a href=\"https://bitcoinversus.tech/2026/12/05/orange-pi-5-pro-cpu-npu-llama-cpp-38-percent-energy-per-token-december-2026/\">Energy-per-token measurements</a> can help distinguish faster execution from better efficiency.</p><!-- /wp:paragraph -->\n\n<!-- wp:embed {\"url\":\"https://www.reddit.com/r/pop_os/comments/1y9iqq4/has_anyone_used_this_new_open_source_nvidia/\",\"type\":\"rich\",\"providerNameSlug\":\"reddit\",\"responsive\":true} --><figure class=\"wp-block-embed is-type-rich is-provider-reddit wp-block-embed-reddit\"><div class=\"wp-block-embed__wrapper\">\nhttps://www.reddit.com/r/pop_os/comments/1y9iqq4/has_anyone_used_this_new_open_source_nvidia/\n</div></figure><!-- /wp:embed -->\n\n<!-- wp:paragraph --><p>The release is a promising experimental option, not a recommendation to replace production drivers. Operators should test on isolated equipment with a recovery path. In multi-GPU environments, <a href=\"https://bitcoinversus.tech/2026/12/05/temporank-gpu-placement-optical-circuit-switching-december-2026/\">communication topology</a> and driver compatibility can be as consequential as a single-device benchmark. Until independent tests establish broader reliability, the strongest conclusion is that the project has reported interesting results on specific hardware under specific conditions.</p><!-- /wp:paragraph -->"
+  },
+  "editorial": {
+    "version": "14.0",
+    "rotation": 10,
+    "next_category": 11,
+    "independent_rotations": "unchanged",
+    "qa": {
+      "http": 200,
+      "visibility": "public",
+      "post": 41455,
+      "status": "publish",
+      "cover": 41453,
+      "video": true,
+      "social": true,
+      "photo": true,
+      "chart": true,
+      "missingAlt": {
+        "total": 0,
+        "items": []
+      },
+      "og": [
+        {
+          "name": "og:image",
+          "content": "https://i0.wp.com/bitcoinversus.tech/wp-content/uploads/2026/12/nvdriver-linux-rust-gpu-photorealistic-watermarked.png?fit=1200%2C630&ssl=1"
+        },
+        {
+          "name": "og:image:width",
+          "content": "1200"
+        },
+        {
+          "name": "og:image:height",
+          "content": "630"
+        },
+        {
+          "name": "og:image:alt",
+          "content": "Illustrated GPU test bench and Linux terminal with BitcoinVersus.tech watermark; not actual benchmark evidence"
+        }
+      ]
+    },
+    "chart_selection": {
+      "catalog_review": "40 base + 40 extension + 20 additional formats screened; #26 heatmap for normalized six workload by two configuration matrix",
+      "rendering": "HTML/CSS"
+    },
+    "limitations": [
+      "Interactive playback and mobile visual layout not independently tested",
+      "Historical photo is an earlier Tesla cluster, not the V100 benchmark system",
+      "Developer-reported benchmark not independently reproduced",
+      "Next category recorded in archive; other cursors unchanged"
+    ],
+    "assets": {
+      "cover": 41453,
+      "photo": 41454
+    },
+    "sources": [
+      "https://github.com/QuixiAI/nvdriver/releases",
+      "https://github.com/nvdriver/nvdriver/blob/master/docs/PARITY_AND_UNLOCKS.md",
+      "https://www.neoteo.com/en/nvdriver-020-release-project-reports-tesla-v100-results"
+    ]
+  }
+}
