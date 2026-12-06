@@ -1,0 +1,206 @@
+{
+  "date": "2026-12-05",
+  "scope": "14 published PDF research rotation articles; no publication or rotation changes authorized",
+  "status": "PARTIAL REPAIR VERIFIED; OPEN FUNCTIONAL AND COVER QA",
+  "initialAudit": {
+    "posts": [
+      38201,
+      38218,
+      40436,
+      40506,
+      40523,
+      40869,
+      40924,
+      40967,
+      41145,
+      41157,
+      41192,
+      41215,
+      41241,
+      41268
+    ],
+    "publicHttp200": 14,
+    "missingImageAltAttributes": 0,
+    "emptyLinks": 0,
+    "legacyPdfObjects": [
+      38201,
+      38218,
+      40436,
+      40506,
+      40523,
+      40869
+    ],
+    "emptyLegacyObjects": [
+      40506,
+      40523
+    ],
+    "existingGoogleViewers": [
+      40924,
+      40967,
+      41145,
+      41157,
+      41192,
+      41215,
+      41241,
+      41268
+    ]
+  },
+  "repairs": {
+    "viewerChangedByThisAudit": [
+      38201,
+      38218,
+      40436,
+      40523
+    ],
+    "concurrentCorrectionsObserved": [
+      40506,
+      40869
+    ],
+    "concurrencyNote": "40506 was already corrected when reread before writing; 40869 update rejected due to concurrent content change and reread confirmed the corrected viewer. No overwriting of concurrent edits.",
+    "viewersFinal": 14,
+    "viewerDimensions": "100% width x 720px",
+    "directPdfFallbacks": 14,
+    "photos": [
+      {
+        "post": 38218,
+        "media": 41373,
+        "source": "https://commons.wikimedia.org/wiki/File:Argo_Blockchain_Mirabel_Facility.jpg",
+        "license": "CC BY-SA 4.0"
+      },
+      {
+        "post": 40436,
+        "media": 41375,
+        "source": "https://commons.wikimedia.org/wiki/File:Tour_Europlaza.jpg",
+        "license": "CC BY-SA 2.0"
+      },
+      {
+        "post": 40506,
+        "media": 41348,
+        "source": "https://commons.wikimedia.org/wiki/File:Canaan_AvalonMiner_A10_Bitcoin_Mining_Machines.jpg",
+        "license": "CC BY-SA 4.0"
+      },
+      {
+        "post": 40523,
+        "media": 41352,
+        "source": "https://commons.wikimedia.org/wiki/File:Semiconductor_Wafer_of_Microelectronics.jpg",
+        "license": "CC BY-SA 4.0"
+      },
+      {
+        "post": 40869,
+        "media": 41354,
+        "source": "https://commons.wikimedia.org/wiki/File:Fujitsu_ScanSnap_fi-5100C_duplex_scanner_open.jpeg",
+        "license": "CC BY-SA 3.0"
+      }
+    ],
+    "photoVerification": "Source metadata and source image pixels inspected. Uploaded media IDs and rendered markup checked. Hosted image pixels unavailable to independent fetch.",
+    "newChart": {
+      "post": 38218,
+      "media": 41377,
+      "figures": [
+        48.8,
+        -66.6,
+        -17.8
+      ],
+      "units": "USD millions annually",
+      "source": "Existing article's rounded modeled inputs, Alhur et al. Section 4.5, https://doi.org/10.3390/fintech5040105",
+      "renderer": "QuickChart, not native SmartChart",
+      "verification": "Upload and rendered markup verified; source values repeated in caption. Hosted chart pixels not verified."
+    },
+    "video": {
+      "post": 40436,
+      "url": "https://www.youtube.com/watch?v=_ewjcLIWu5o",
+      "source": "AEFR and University of Orléans, 2025-04-15, MiCA stablecoin panel featuring EBA expert",
+      "verification": "Metadata checked, YouTube iframe verified, playback untested."
+    },
+    "coverAltMetadataUpdated": [
+      38199,
+      38214
+    ]
+  },
+  "finalArchive": {
+    "directory": "archive/qa-repairs/2026-12-05/",
+    "files": [
+      {
+        "post": 38201,
+        "commit": "cbd7092c32369ea6353f3c02e3e5e5955837372d"
+      },
+      {
+        "post": 38218,
+        "commit": "fd9d0b0c61c8b050635b044c1011b8514e3cb382"
+      },
+      {
+        "post": 40436,
+        "commit": "f811b3363549513901e6be021ff77c681e845407"
+      },
+      {
+        "post": 40506,
+        "commit": "25d33722b33d2927f7f082051dcfe702dbaa6176"
+      },
+      {
+        "post": 40523,
+        "commit": "e94a78bebd230e6a7a8d2a01d220bc8d5d649561"
+      },
+      {
+        "post": 40869,
+        "commit": "03682769c8b33acbf43e87cfeb089a45267ca342"
+      }
+    ],
+    "verification": "All six final repair archive source files exactly match WordPress edit-context readback; each repaired post HTTP 200 and viewer/fallback verified. Seven unchanged articles match original archives; #40924 matches prior PDF-viewer repair archive. Original archives retained."
+  },
+  "remaining": {
+    "missingCoverPosts": [
+      40869,
+      40924,
+      40967,
+      41145,
+      41157,
+      41192,
+      41215,
+      41241,
+      41268
+    ],
+    "coverSizeMismatch": [
+      {
+        "post": 40506,
+        "media": 40508,
+        "width": 1376,
+        "height": 768
+      },
+      {
+        "post": 40523,
+        "media": 40525,
+        "width": 1376,
+        "height": 768
+      }
+    ],
+    "correctCoverMetadataDimensions": [
+      38199,
+      38214,
+      40435
+    ],
+    "exactApprovedWatermarkUnverifiedForAll": 14,
+    "watermarkAsset": 34354,
+    "coverBlocker": "WordPress AI generation quota still exhausted; exact approved watermark URL inaccessible via web and container DNS. No substitute or false cover completion.",
+    "missingSeparatePhoto": [
+      38201
+    ],
+    "missingSeparateSocialEmbed": [
+      38218,
+      40436,
+      40506,
+      40523
+    ],
+    "socialNote": "No sufficiently relevant verified originating post established for remaining gaps; existing embeds retained, not fabricated or represented as played. Full source retrieval for #41268 previously incomplete.",
+    "functionalVerification": "No interactive browser available; Google viewer endpoint and hosted image fetch inaccessible. Actual PDF loading/scrolling/zoom, mobile and desktop rendering, video playback, social widget and hosted chart/photo legibility not certified. HTTP 200 alone is not visual verification.",
+    "other": "Full link-functionality and research re-verification of all fourteen not completed."
+  },
+  "rotation": {
+    "beforeBlob": "d8f56d2c0e19a81d1907649b351630e1506879fc",
+    "afterBlob": "d8f56d2c0e19a81d1907649b351630e1506879fc",
+    "unchanged": true,
+    "lastVerifiedPublication": 41268,
+    "nextSlot": 15,
+    "nextCategory": "Renewable Energy",
+    "otherCursors": "No rotation ledger was modified in this audit."
+  }
+}
