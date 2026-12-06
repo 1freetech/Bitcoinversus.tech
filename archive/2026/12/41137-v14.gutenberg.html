@@ -6,7 +6,7 @@ https://www.youtube.com/watch?v=zT9Ftmw0-uc
 
 
 
-<!-- wp:paragraph --><p>OSCSS.007 examines how to make interface movement optional without removing useful feedback. A status control may lift when a pointer enters it, but that animation is unnecessary to operate the control. The browser can expose the user's motion preference to CSS, allowing the developer to make movement opt-in. The earlier <a href="https://bitcoinversus.tech/2026/11/30/oscss-006-css-container-queries-named-containers-responsive-components/">container-query lesson</a> examined available space; this lesson examines a different environmental input: a user accessibility preference.</p><!-- /wp:paragraph -->
+<!-- wp:paragraph --><p>OSCSS.008 examines how to make interface movement optional without removing useful feedback. A status control may lift when a pointer enters it, but that animation is unnecessary to operate the control. The browser can expose the user's motion preference to CSS, allowing the developer to make movement opt-in. The earlier <a href="https://bitcoinversus.tech/2026/11/30/oscss-006-css-container-queries-named-containers-responsive-components/">container-query lesson</a> examined available space; this lesson examines a different environmental input: a user accessibility preference.</p><!-- /wp:paragraph -->
 
 <!-- wp:heading --><h2 class="wp-block-heading">Objectives and prerequisites</h2><!-- /wp:heading -->
 
@@ -20,23 +20,9 @@ https://www.youtube.com/watch?v=zT9Ftmw0-uc
 
 <!-- wp:heading --><h2 class="wp-block-heading">Laboratory: a motion-aware status button</h2><!-- /wp:heading -->
 
-<!-- wp:paragraph --><p>Save this complete sample as motion.html. The button is a visual exercise rather than a production status command. There are no external scripts, network requests or destructive operations.</p><!-- /wp:paragraph -->
+<!-- wp:paragraph --><p>Save this complete sample as motion.html. The button is a visual exercise rather than a production status command. There are no external scripts, network requests or destructive operations. Use the following HTML and CSS:</p><!-- /wp:paragraph -->
 
-<!-- wp:code --><pre class="wp-block-code"><code>&lt;!doctype html&gt;&lt;html lang="en"&gt;
-&lt;meta charset="utf-8"&gt;
-&lt;meta name="viewport" content="width=device-width,initial-scale=1"&gt;
-&lt;title&gt;Motion lab&lt;/title&gt;
-&lt;style&gt;
-button { padding: 1rem; transition: none; }
-button:focus-visible { outline: 3px solid #175abc; outline-offset: 3px; }
-button:hover { background: #dceaff; }
-@media (prefers-reduced-motion: no-preference) {
-  button { transition: transform 200ms ease; }
-  button:hover { transform: translateY(-3px); }
-}
-&lt;/style&gt;
-&lt;button&gt;Inspect status&lt;/button&gt;
-&lt;/html&gt;</code></pre><!-- /wp:code -->
+<!-- wp:paragraph --><p>&lt;!doctype html&gt;&lt;html lang="en"&gt;<br>&lt;meta charset="utf-8"&gt;<br>&lt;meta name="viewport" content="width=device-width,initial-scale=1"&gt;<br>&lt;title&gt;Motion lab&lt;/title&gt;<br>&lt;style&gt;<br>button { padding: 1rem; transition: none; }<br>button:focus-visible { outline: 3px solid #175abc; outline-offset: 3px; }<br>button:hover { background: #dceaff; }<br>@media (prefers-reduced-motion: no-preference) {<br>&nbsp;&nbsp;button { transition: transform 200ms ease; }<br>&nbsp;&nbsp;button:hover { transform: translateY(-3px); }<br>}<br>&lt;/style&gt;<br>&lt;button&gt;Inspect status&lt;/button&gt;<br>&lt;/html&gt;</p><!-- /wp:paragraph -->
 
 <!-- wp:paragraph --><p>The base rule keeps the button stationary. Its hover background provides feedback in either preference mode. The optional query moves the control upward by three CSS pixels in 200 milliseconds. The focus-visible rule remains outside the query so keyboard users retain a visible focus indicator. The control's label and accessible role do not depend on the animation.</p><!-- /wp:paragraph -->
 
