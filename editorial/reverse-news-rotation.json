@@ -2,6 +2,7 @@
   "series": "reverse-news",
   "direction": "descending",
   "sequence": [
+    29,
     28,
     27,
     26,
@@ -54,7 +55,7 @@
     "number": 13,
     "name": "Robotics & Automation"
   },
-  "note": "Independent from primary-news and other series; after #1 restart #28.",
+  "note": "Independent from primary-news and other series; after #1 restart #29. Existing reverse-ledger inclusion rules are unchanged except addition of #29.",
   "history": [
     {
       "category_number": 28,
@@ -634,6 +635,16 @@
       "featured_media": 41399,
       "status": "Published; WordPress and exact archive readback verified; interactive playback and hosted visual QA open",
       "cursor_disposition": "Late completion of earlier requested #20; do not rewind existing #18 cursor."
+    }
+  ],
+  "category_scope": {
+    "29": "Quantum processors and hardware (superconducting, trapped-ion, neutral-atom, photonic and spin platforms), logical and physical qubits, error correction, fault tolerance, algorithms, control electronics, cryogenics, quantum networks, communications, sensing, and post-quantum cryptography. Distinguish experimental measurements, theoretical estimates and vendor roadmaps; deduplicate Bitcoin-specific quantum security and cybersecurity coverage."
+  },
+  "sequence_revisions": [
+    {
+      "date": "2026-12-06",
+      "editor_instruction": "Add quantum to rotation",
+      "change": "Prepend #29 to descending sequence; all previous entries and cursor retained."
     }
   ]
 }
