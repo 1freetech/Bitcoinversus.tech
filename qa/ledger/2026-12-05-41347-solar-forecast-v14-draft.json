@@ -1,0 +1,94 @@
+{
+  "wordpress_post_id": 41347,
+  "status": "DRAFT / BLOCKED",
+  "rotation": "PDF research #15 Renewable Energy",
+  "title": "Solar Forecasting Study Finds Bayesian Regularization Outperforms Stronger-Fitting Neural Network on Test Data",
+  "source": {
+    "title": "Performance Evaluation of Machine Learning Methods for Forecasting the Daily Energy Yield of a Solar Power Plant Based on Meteorological Parameters",
+    "author": "Mehmet Bulut",
+    "submitted": "2026-12-02",
+    "version": "v1",
+    "pdf": "https://arxiv.org/pdf/2612.03398",
+    "abstract": "https://arxiv.org/abs/2612.03398",
+    "pages": 12,
+    "license": "CC BY-NC-SA 4.0; external source only",
+    "verification": "Primary submission metadata, original PDF text and page screenshots 5 and 10 inspected; Table 2 SCG training/test/all 0.81254/0.71779/0.81612; BR 0.82486/0.8126/0.82548; LM 0.85724/0.6701/0.85352. 180 daily records, six months, one site; first five months internally split; final month reserved for evaluation; reported regression scores not asserted to be exclusive final-month correlations. R is correlation, not percentage accuracy."
+  },
+  "word_count_approx": 480,
+  "prior_media_review": [
+    40523,
+    40869,
+    40924,
+    40967,
+    41145,
+    41157,
+    41192,
+    41215,
+    41241,
+    41268
+  ],
+  "deduplication": "WordPress search by arXiv ID across published/draft/pending/future and GitHub ID search yielded no matches before creation.",
+  "media": [
+    {
+      "type": "slopegraph",
+      "id": 41355,
+      "creator": "BitcoinVersus.tech",
+      "data": {
+        "BR": [
+          0.82486,
+          0.8126
+        ],
+        "SCG": [
+          0.81254,
+          0.71779
+        ],
+        "LM": [
+          0.85724,
+          0.6701
+        ]
+      },
+      "placement": "lead",
+      "verification": "100 SmartChart format contracts reviewed; QuickChart renderer, not native SmartChart; 1200x630 upload and markup verified; hosted pixels unverified."
+    },
+    {
+      "type": "technical workshop",
+      "creator": "Forecasting & Meteorology Workshop",
+      "url": "https://www.youtube.com/watch?v=JGkW1sH_WVs",
+      "placement": "after benchmark",
+      "verification": "Indexed title and topic checked, saved iframe verified, playback untested."
+    },
+    {
+      "type": "authentic photograph",
+      "id": 41359,
+      "creator": "Flyttblock",
+      "date": "2024-10-28",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Solar_panel_array_on_mountain_slopes_in_Turkey.jpg",
+      "placement": "operational context",
+      "verification": "Original resized source pixels viewed, attribution and license checked; hosted markup verified, hosted pixels unverified."
+    },
+    {
+      "type": "PDF",
+      "url": "https://arxiv.org/pdf/2612.03398",
+      "placement": "research section",
+      "verification": "Versioned URL unavailable via web; unversioned original retrieved; 100% × 720px Google iframe and direct fallback confirmed; actual loading/scrolling untested."
+    },
+    {
+      "type": "community discussion",
+      "platform": "Reddit",
+      "url": "https://www.reddit.com/r/solar/comments/1wdgc2w/pv_forecast_for_your_own_roof_built_with_the/",
+      "date": "2026-09-11",
+      "placement": "limitations",
+      "verification": "Original indexed post content checked; blockquote verified; native widget untested."
+    }
+  ],
+  "diversity": "Lead chart rather than photo; slopegraph rather than four-series noise line chart; workshop instead of animation; Reddit consecutive platform repeat due to verified relevant residential forecasting discussion, not a validation of research; full ten-platform search not completed.",
+  "internal_links": 4,
+  "cover_media": 0,
+  "limitations": [
+    "WordPress AI image quota exhausted; missing oil painting featured cover and approved watermark.",
+    "Actual PDF viewer loading and scrolling, touch navigation, hosted image pixels, multimedia playback and responsive visual QA unverified.",
+    "Full canonical v14 file not independently retrieved; known requirements and v13.3 protocol applied. Complete internal link functionality unverified."
+  ],
+  "gate": "Do not publish without complete QA or article-specific exception; no cursor advance."
+}
