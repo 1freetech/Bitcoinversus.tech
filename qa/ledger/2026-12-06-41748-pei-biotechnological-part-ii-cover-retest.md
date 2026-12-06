@@ -1,0 +1,7 @@
+# PEI Part II — cover correction and retest
+WordPress draft 41748. Independent PEI workflow, no rotation changes. Not a published archive.
+- Generated original photorealistic concept via alternative image generator. Cropped away generated wordmark, resized to 1200×630, composited recovered original Nov 21 Library banner (637179 bytes, matches WordPress approved asset 34354 metadata size) at bottom left once. Local resized watermark patch pixel comparison passed; final local image visually inspected. Exact original WordPress-hosted watermark bytes not independently downloaded for hash comparison.
+- Uploaded final file as WordPress media 41752, metadata 1200×630; featured assignment confirmed via draft readback. Original intermediate media 41750 not assigned.
+- Restored approved synced editorial footer 33935 (QR included); added responsive 16:9 classes to existing user-selected YouTube embed, same video ID. Readback confirmed cover, canonical GodLaw 41745, equation and definitions 40411/40410, photo 41747, YouTube and Reddit embed blocks, four internal links, footer.
+- YouTube watch-page title retrieved; oEmbed and embed page inaccessible; actual playback not verified. Reddit URL inaccessible to retest. Signed-out WordPress draft preview returned HTTP 404; screenshot link readiness does not verify article pixels. Desktop/mobile functional checks and full social audit remain open.
+- Publication gated per user instruction requiring complete QA first. No publish, no published archive, no cursor advance.
