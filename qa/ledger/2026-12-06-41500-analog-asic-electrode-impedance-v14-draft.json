@@ -1,0 +1,116 @@
+{
+  "wordpress_post_id": 41500,
+  "title": "Open-Source Analog ASIC Targets Electrode Contact Monitoring at an Estimated 2 mW",
+  "status": "DRAFT / BLOCKED",
+  "rotation": "PDF research #16 — Electrical Engineering",
+  "word_count_approx": 589,
+  "source": {
+    "title": "An Open-Source CMOS ASIC for I/Q Based Electrode-Skin Impedance Mismatch Extraction",
+    "authors": [
+      "Imasha Nethmal",
+      "Lohan Atapattu",
+      "Erandee Jayathilaka",
+      "Sajitha Madugalle",
+      "Avishka Herath",
+      "Kithmin Wickremasinghe",
+      "Simon L. Kappel",
+      "Nilan Udayanga",
+      "Chamira U. S. Edussooriya"
+    ],
+    "affiliations": [
+      "University of Moratuwa",
+      "University of British Columbia",
+      "Aarhus University",
+      "Cirtec Medical Corporation"
+    ],
+    "submitted": "2026-12-03",
+    "version": "v1",
+    "url": "https://arxiv.org/abs/2612.05793",
+    "pdf": "https://arxiv.org/pdf/2612.05793",
+    "pages": 5,
+    "license": "arXiv nonexclusive distribution; IEEE copyright notice; external original PDF only",
+    "verification": "Original record and PDF text checked; screenshots pp. 1,3,4 inspected. PDF and Table I confirm amplifier 500 µW, whereas HTML abstract displays 500 mW. Complete SKY130 signal path estimated 2 mW at 1.8 V. 100 dB DC gain, 2.3 MHz unity-gain bandwidth, 91 dB CMRR at 1 kHz. Schematic Monte Carlo maximum multiplier errors process variation 2.73% to 0.80%, mismatch 3.40% to 0.81% after per-run fitting; reductions 70.7% and 76.2%. Simulation not silicon or clinical validation; separate fabrication submissions."
+  },
+  "deduplication": "WordPress electrode-skin impedance search across publish/draft/pending/future and GitHub arXiv ID search: no matching results.",
+  "prior_media_review": [
+    40869,
+    40924,
+    40967,
+    41145,
+    41157,
+    41192,
+    41215,
+    41241,
+    41268,
+    41387
+  ],
+  "prior_media_scope": "Ten preceding published articles inspected through actual stored source, dates, URLs and block sequence; creator metadata not fully reconstructed.",
+  "media": [
+    {
+      "type": "two-series slopegraph",
+      "platform": "WordPress",
+      "creator": "BitcoinVersus.tech",
+      "media_id": 41502,
+      "placement": "Lead multimedia after introduction",
+      "data": {
+        "process": [
+          2.73,
+          0.8
+        ],
+        "mismatch": [
+          3.4,
+          0.81
+        ]
+      },
+      "units": "Maximum multiplication error (%)",
+      "verification": "All 100 SmartChart formats and data contracts reviewed. QuickChart renderer, not native SmartChart. 1200×630 upload and image block confirmed. SmartChart credit in caption; hosted pixels unverified."
+    },
+    {
+      "type": "independent technical tutorial",
+      "platform": "YouTube",
+      "creator": "Psychogenic Technologies",
+      "date": "2024-05-27",
+      "url": "https://www.youtube.com/watch?v=Eu_crbcBdNM",
+      "placement": "Open-source design section",
+      "verification": "Indexed title, creator, date and detailed video description retrieved; direct playback unavailable; iframe confirmed."
+    },
+    {
+      "type": "research PDF",
+      "platform": "arXiv / Google viewer",
+      "creator": "Nethmal et al.",
+      "date": "2026-12-03",
+      "url": "https://arxiv.org/pdf/2612.05793",
+      "placement": "Original research section",
+      "verification": "Paper and screenshots inspected; rendered 100%-width, 720px iframe and original PDF fallback checked; actual loading, scrolling and touch unverified."
+    },
+    {
+      "type": "contextual photograph",
+      "platform": "Wikimedia Commons / WordPress",
+      "creator": "Personaamigable",
+      "date": "2021-12-03",
+      "url": "https://commons.wikimedia.org/wiki/File:Circuitos_integrados_de_distintos_tama%C3%B1os.jpg",
+      "license": "CC BY-SA 4.0",
+      "media_id": 41504,
+      "placement": "After PDF",
+      "verification": "Source image preview and license inspected, resized and attributed; actual hosted pixels unverified."
+    },
+    {
+      "type": "individual organization announcement",
+      "platform": "Bluesky",
+      "creator": "Tiny Tapeout",
+      "date": "2026-06-16",
+      "url": "https://bsky.app/profile/tinytapeout.com/post/3mofq4prftk2f",
+      "placement": "After photograph",
+      "verification": "Original individual post retrieved; related analog Sky130 project not same paper. Rendered blockquote confirmed; widget unverified."
+    }
+  ],
+  "diversity": "Chart lead instead of video, slopegraph rather than grouped bars, independent practical tutorial rather than academic seminar. Bluesky repeats preceding platform because the directly retrievable Tiny Tapeout announcement is closely related; alternative indexed Reddit post could not be fetched. X search did not yield suitable result. No exact URL reuse in ten reviewed. Full search across ten platforms not completed.",
+  "internal_links": 4,
+  "cover_media": 0,
+  "limitations": [
+    "WordPress image generation quota exhausted; photorealistic cover and approved watermark missing.",
+    "Actual PDF scrolling, loading, touch/zoom, multimedia playback, hosted image pixels and responsive visual testing unverified.",
+    "Full canonical v14 file not independently retrieved; known requirements and retrieved v13.3 protocol applied; complete link-functionality testing incomplete."
+  ],
+  "gate": "Await completed QA or article-specific explicit editor exception. All rotation cursors unchanged."
+}
