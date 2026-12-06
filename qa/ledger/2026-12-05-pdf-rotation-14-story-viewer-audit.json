@@ -1,0 +1,37 @@
+{
+  "date": "2026-12-05",
+  "scope": [
+    38201,
+    38218,
+    40436,
+    40506,
+    40523,
+    40869,
+    40924,
+    40967,
+    41145,
+    41157,
+    41192,
+    41215,
+    41241,
+    41268
+  ],
+  "findings": "Six legacy native file blocks identified; two lacked document URL. Four legacy posts (38201,38218,40436,40523) already had Google viewer on second read; concurrent update attribution unknown. Two changed in this run.",
+  "repairs": [
+    {
+      "id": 40506,
+      "commit": "d313ea0bf70e4527b3beafa2e3625a527067c1d0"
+    },
+    {
+      "id": 40869,
+      "commit": "6d8c53258118a2214c2c4a44f3c0663dd3dc5713"
+    }
+  ],
+  "verification": "All fourteen returned published status and 100% × 720px Google viewer iframe in rendered HTML after inspection/repair. Direct PDF fallback retained for the two changed posts. Missing covers on slots 6–14; existing five cover pixels/watermark not checked. Actual PDF loading, mobile scroll, image pixels, multimedia playback and responsive QA remain unverified. Audit was structural, not visual; no cursor changes.",
+  "cursor": {
+    "last_verified_publication": 41268,
+    "next_slot": 15,
+    "next_category": "Renewable Energy",
+    "status": "Slot 14 published, public server response and exact archives verified under explicit editor QA exception; slot 15 next."
+  }
+}
