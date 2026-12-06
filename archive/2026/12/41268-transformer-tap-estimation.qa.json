@@ -1,0 +1,145 @@
+{
+  "wordpress_post_id": 41268,
+  "title": "Transformer Tap Estimation Reaches 99% Accuracy in Under Eight Minutes on a Modeled 30-Transformer Network",
+  "status": "PUBLISHED WITH OPEN DEFECTS",
+  "rotation": "PDF research #14 — Energy & Power",
+  "word_count_approx": 538,
+  "source": {
+    "title": "Scalable Transformer Tap Estimation for Realistic MV/LV Distribution Networks",
+    "authors": [
+      "Senne Stieners",
+      "Mohamed Numair",
+      "Marta Vanin"
+    ],
+    "affiliations": [
+      "KU Leuven",
+      "EnergyVille"
+    ],
+    "submitted": "2026-12-03",
+    "version": "v1",
+    "url": "https://arxiv.org/abs/2612.06052",
+    "pdf": "https://arxiv.org/pdf/2612.06052v1",
+    "pages": 20,
+    "license": "arXiv nonexclusive distribution license; external viewer, no redistribution",
+    "verification": "Submission metadata and PDF text checked, screenshots of pages 13, 15 and 17 inspected. Table 5 30-transformer results, 10 Monte Carlo runs: continuous SVA 99.0%, 466.68s; discrete 99.0%, 6075.64s; warm-start discrete 99.3%, 7155.65s; brute force and greedy hit 3-hour limit. Table 3 50 runs per condition: highest noise TC1 91.2%, TC2 91.6%, TC3 88.7%, TC4 28.4%. Synthetic measurements, no field-trial assertion. Figure 7 illustrated voltage violations."
+  },
+  "deduplication": "WordPress transformer tap estimation across publish/draft/pending/future and GitHub arXiv ID search; no duplicate.",
+  "prior_media_review": [
+    40506,
+    40523,
+    40869,
+    40924,
+    40967,
+    41145,
+    41157,
+    41192,
+    41215,
+    41241
+  ],
+  "prior_media_scope": "Ten preceding PDF entries inspected via saved content, media URLs, dates and block ordering; historical creator metadata incomplete.",
+  "media": [
+    {
+      "type": "contextual photograph",
+      "platform": "Wikimedia Commons / WordPress",
+      "creator": "Bidgee",
+      "date": "2008-05-31",
+      "url": "https://commons.wikimedia.org/wiki/File:Pole_mounted_Transformer.jpg",
+      "license": "CC BY 3.0",
+      "media_id": 41270,
+      "placement": "Lead",
+      "verification": "Source photo pixels and license inspected, upload and rendered image markup verified; hosted pixels not independently inspected."
+    },
+    {
+      "type": "technical 3D animation",
+      "platform": "YouTube",
+      "creator": "saVRee",
+      "date": "2018-07-01",
+      "url": "https://www.youtube.com/watch?v=_FLMta5QcUQ",
+      "placement": "Transformer tap background",
+      "verification": "Indexed creator, title, date and description checked; rendered iframe verified, playback not tested."
+    },
+    {
+      "type": "four-series noise-accuracy chart",
+      "platform": "WordPress",
+      "creator": "BitcoinVersus.tech",
+      "media_id": 41269,
+      "placement": "Measurement availability section",
+      "data": {
+        "noise": [
+          0.0033,
+          0.0067,
+          0.01,
+          0.0133,
+          0.0167
+        ],
+        "TC1": [
+          99.5,
+          98.5,
+          99.6,
+          98.7,
+          91.2
+        ],
+        "TC2": [
+          99.2,
+          99.1,
+          98.9,
+          95.3,
+          91.6
+        ],
+        "TC3": [
+          97.4,
+          97.4,
+          96.5,
+          94,
+          88.7
+        ],
+        "TC4": [
+          97.4,
+          95.8,
+          67.7,
+          37.4,
+          28.4
+        ]
+      },
+      "verification": "All 100 chart formats reviewed; QuickChart renderer, not native SmartChart. 1200×630 upload metadata and image markup verified; actual hosted pixels unverified."
+    },
+    {
+      "type": "research PDF",
+      "platform": "arXiv / Google viewer",
+      "creator": "Stieners et al.",
+      "date": "2026-12-03",
+      "url": "https://arxiv.org/pdf/2612.06052v1",
+      "placement": "After noise analysis",
+      "verification": "Source retrieved and benchmark screenshots inspected; rendered 100%-wide 720px iframe and direct source fallback checked; actual scrolling/loading/touch not tested."
+    },
+    {
+      "type": "historical engineering community discussion",
+      "platform": "Reddit",
+      "creator": "r/PowerSystemsEE contributor (username unverified)",
+      "date": "2023 (indexed approximate)",
+      "url": "https://www.reddit.com/r/PowerSystemsEE/comments/10yysae",
+      "placement": "Operational implications",
+      "verification": "Indexed post concerns transformer primary voltage and no-load taps; direct retrieval unavailable. WordPress renders Reddit blockquote; widget and full post verification incomplete."
+    }
+  ],
+  "diversity": "Photograph leads instead of prior project demonstration; 3D animation versus project demo, Reddit instead of Bluesky, four-series accuracy/noise chart. No exact URL reuse among ten preceding PDF entries. Full ten-platform search not completed.",
+  "cover_media": 0,
+  "internal_links": 4,
+  "limitations": [
+    "WordPress AI image generation returned site quota exhausted; missing original featured cover and approved watermark.",
+    "Actual PDF viewer loading, scrolling, touch and zoom unverified.",
+    "Hosted chart/photo pixels, video playback, native social rendering and responsive visual QA unverified; direct social post retrieval unavailable.",
+    "Full canonical v14 file not independently retrieved; applied known requirements and retrieved v13.3 protocol. Complete link functionality unverified."
+  ],
+  "gate": "Article-specific authorized QA exception only.",
+  "publication_status": "publish",
+  "url": "https://bitcoinversus.tech/2026/12/05/ku-leuven-energyville-transformer-tap-estimation-grid-december-2026/",
+  "date_gmt": "2026-12-06T01:06:31",
+  "featured_media": 0,
+  "archive_path": "archive/2026/12/41268-transformer-tap-estimation.gutenberg.html",
+  "archive_commit": "7a072c5d4b53479d15781bfbb3f17cb8ab0f4a7f",
+  "archive_blob_sha": "c70998eb6eba9811d54887f2e2320a50e9e73d6a",
+  "archive_verified": true,
+  "editor_authorization": "Explicit user authorization to publish draft #41268 including missing featured cover and disclosed outstanding QA; advance only PDF research rotation #14.",
+  "publication_verification": "Separate WordPress edit/view readbacks and signed-out rendered-page server summary HTTP 200, public visibility, matching title and canonical URL, zero missing image alt attributes and empty links. Published rendered HTML contains Google PDF viewer iframe width 100% height 720px with original arXiv URL and fallback, Reddit blockquote, YouTube iframe, photograph and chart. Actual viewer loading/scrolling, video playback, hosted image pixels, full social-source retrieval and responsive browser QA not established."
+}
