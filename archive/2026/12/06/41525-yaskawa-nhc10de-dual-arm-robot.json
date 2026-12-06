@@ -7,7 +7,7 @@
     "categories": [
       13426
     ],
-    "featured_media": 41516,
+    "featured_media": 41883,
     "title": "Yaskawa Launches 15-Axis Dual-Arm AI Robot With 10 kg Payload Per Arm",
     "content": "<!-- wp:paragraph --><p>Yaskawa Electric has begun selling a dual-arm industrial robot designed for tasks traditionally performed with both hands: the <a href=\"https://www.yaskawa.co.jp/newsrelease/product/1850260\">December 1, 2026 announcement</a> introduces the MOTOMAN NEXT-NHC10DE, with 15 controlled axes, a rated payload of 10 kg per arm and a maximum reach of 1,091 mm. The company scheduled its public exhibition at ROBONEXT in Osaka from December 2 through 4.</p><!-- /wp:paragraph -->\n\n<!-- wp:paragraph --><p><a href=\"https://www.robot-digest.com/contents/?id=1796105249-959055\">Robot Digest reported on December 4</a> that the model incorporates GPU hardware for AI processing. It targets packing, assembly and material manipulation in manufacturing environments, where holding a component and operating a tool may require coordinated motion rather than independent pick-and-place cycles.</p><!-- /wp:paragraph -->\n\n<!-- wp:embed {\"url\":\"https://www.youtube.com/watch?v=R6O9O0lT0Wg\",\"type\":\"video\",\"providerNameSlug\":\"youtube\",\"responsive\":true} --><figure class=\"wp-block-embed is-type-video is-provider-youtube wp-block-embed-youtube\"><div class=\"wp-block-embed__wrapper\">\nhttps://www.youtube.com/watch?v=R6O9O0lT0Wg\n</div></figure><!-- /wp:embed -->\n\n<!-- wp:paragraph --><p>The earlier exhibition video shows the NHC10DE model before this week's commercial launch.</p><!-- /wp:paragraph -->\n\n<!-- wp:heading --><h2 class=\"wp-block-heading\">Why two arms require more than twice the planning</h2><!-- /wp:heading -->\n\n<!-- wp:paragraph --><p>Each arm has seven independently controlled axes; a rotating waist provides the fifteenth. Seven-axis arms can offer alternative joint configurations for a desired tool position and orientation. This redundancy can help a planner avoid obstructions or awkward postures, but it also expands the search space.</p><!-- /wp:paragraph -->\n\n<!-- wp:image {\"id\":41567,\"sizeSlug\":\"full\",\"linkDestination\":\"none\"} --><figure class=\"wp-block-image size-full\"><img src=\"https://bitcoinversus.wordpress.com/wp-content/uploads/2026/12/yaskawa-15-axes-smartchart-11-complete-schematic.jpeg\" alt=\"Schematic showing seven controlled axes on each robot arm and one waist axis, plus the corresponding 7–1–7 stacked bar\" class=\"wp-image-41567\" /><figcaption class=\"wp-element-caption\">BitcoinVersus.tech SmartChart #11 — 15 axes of coordinated motion: seven per arm and one waist axis. The schematic is illustrative, not a mechanical drawing; source: Yaskawa, December 1, 2026.</figcaption></figure><!-- /wp:image -->\n\n<!-- wp:paragraph --><p>For an assembly operation, one arm might stabilize a part while the other inserts a fastener. The controller must account for both trajectories, changing object poses, contact forces and the possibility of interference between arms. Adding their rated payloads does not establish that a single 20 kg object can be manipulated safely in every configuration. Tool mass, load distribution, joint limits and acceleration remain relevant.</p><!-- /wp:paragraph -->\n\n<!-- wp:heading --><h2 class=\"wp-block-heading\">Vision and force feedback meet the motion controller</h2><!-- /wp:heading -->\n\n<!-- wp:paragraph --><p>The company specifies a torso-mounted camera, joint torque sensors and an AI execution environment in the YNX1000 controller. These features support adaptation to changing workpieces. The <a href=\"https://knowledge.motoman.com/hc/en-us/articles/38756415821586-MOTOMAN-NEXT-NHC10DE-Instructions-R0\">manufacturer's instruction index</a> provides the relevant installation and load-specification sections for integrators.</p><!-- /wp:paragraph -->\n\n<!-- wp:paragraph --><p>Force feedback is particularly relevant when a rigid position command alone cannot reliably align mating components. Our earlier <a href=\"https://bitcoinversus.tech/2026/10/13/osrec-009-hybrid-motion-force-control/\">hybrid motion-force control lesson</a> explains how controlled contact and motion objectives can coexist. A camera and torque sensors do not, by themselves, establish safe operation next to people. Application-level risk assessment, tool design, speed limits and commissioning remain necessary.</p><!-- /wp:paragraph -->\n\n<!-- wp:image {\"id\":41517,\"sizeSlug\":\"large\",\"linkDestination\":\"none\"} --><figure class=\"wp-block-image size-large\"><img src=\"https://bitcoinversus.wordpress.com/wp-content/uploads/2026/12/motoman-sda5d-2009-hetarllen-mumriken.jpg?w=1024\" alt=\"Yaskawa Motoman SDA5D handling toy bricks in a 2009 exhibition\" class=\"wp-image-41517\" /><figcaption class=\"wp-element-caption\">An earlier dual-arm MOTOMAN SDA5D at a 2009 demonstration, not the NHC10DE. Photograph: <a href=\"https://commons.wikimedia.org/wiki/File:%E5%AE%89%E5%B7%9D%E9%9B%BB%E6%A9%9F_MOTOMAN_2009_(9049001111).jpg\">Hetarllen Mumriken / Wikimedia Commons</a>, <a href=\"https://creativecommons.org/licenses/by-sa/2.0/\">CC BY-SA 2.0</a>; resized for display.</figcaption></figure><!-- /wp:image -->\n\n<!-- wp:heading --><h2 class=\"wp-block-heading\">The significance is software flexibility, not a new arm count</h2><!-- /wp:heading -->\n\n<!-- wp:paragraph --><p>Yaskawa has developed dual-arm robots for decades; its <a href=\"https://www.yaskawa.co.jp/newsrelease/product/5812\">2009 SDA5D announcement</a> illustrates that history. The new model adds contemporary sensing and planning capabilities to an established mechanical architecture. The following community discussion about a different Motoman system illustrates the practical importance of understanding coordinate frames; it is not a review of the NHC10DE.</p><!-- /wp:paragraph -->\n\n<!-- wp:embed {\"url\":\"https://www.reddit.com/r/AskRobotics/comments/1xtuwt8/yaskawa_motoman_world_jogging/\",\"type\":\"rich\",\"providerNameSlug\":\"reddit\",\"responsive\":true} --><figure class=\"wp-block-embed is-type-rich is-provider-reddit wp-block-embed-reddit\"><div class=\"wp-block-embed__wrapper\">\nhttps://www.reddit.com/r/AskRobotics/comments/1xtuwt8/yaskawa_motoman_world_jogging/\n</div></figure><!-- /wp:embed -->\n\n<!-- wp:paragraph --><p>Unlike a mobile humanoid, such as the <a href=\"https://bitcoinversus.tech/2026/11/30/siemens-pia-ibot-2-amberg-relay-material-feeding-november-2026/\">PIA robot trial at Siemens</a>, a stationary dual-arm workcell does not need to manage walking or balance. Its success instead depends on reliable manipulation and integration with production equipment. <a href=\"https://bitcoinversus.tech/2026/10/31/osrtc-016-robot-conveyor-tracking-encoders-sensors-tracking-frames/\">Conveyor tracking</a> and <a href=\"https://bitcoinversus.tech/2026/12/05/yale-wait-robot-ai-failure-prediction-vla-december-2026/\">robot failure detection research</a> illustrate other important parts of that engineering problem.</p><!-- /wp:paragraph -->\n\n<!-- wp:paragraph --><p>The launch establishes commercial availability, but Yaskawa did not publish a fixed selling price, production-cycle benchmarks or a comparative incident rate in the announcement. The next useful evidence will be completed customer installations, repeatable task performance, integration effort and independently documented safety validation.</p><!-- /wp:paragraph -->"
   },
@@ -21,7 +21,7 @@
       "visibility": "public",
       "post": 41525,
       "status": "publish",
-      "cover": 41516,
+      "cover": 41883,
       "video": true,
       "social": true,
       "photo": true,
@@ -33,15 +33,15 @@
       "og": [
         {
           "name": "og:image",
-          "content": "https://i0.wp.com/bitcoinversus.tech/wp-content/uploads/2026/12/yaskawa-dual-arm-robot-oil-painting-watermarked.png?fit=1200%2C630&ssl=1"
+          "content": "https://bitcoinversus.tech/wp-content/uploads/2026/12/cover-41525-1200x630-1.png"
         },
         {
           "name": "og:image:width",
-          "content": "1200"
+          "content": "1024"
         },
         {
           "name": "og:image:height",
-          "content": "630"
+          "content": "538"
         },
         {
           "name": "og:image:alt",
@@ -59,7 +59,7 @@
       "Next category recorded in archive only; no other cursors changed"
     ],
     "assets": {
-      "cover": 41516,
+      "cover": 41883,
       "photo": 41517,
       "smartchart": 41567
     },
@@ -75,6 +75,34 @@
       "old_bar_only_replaced": true,
       "public_http": 200,
       "visual_device_verification": false
+    },
+    "cover_correction": {
+      "previous_attachment": 41516,
+      "attachment": 41883,
+      "width": 1200,
+      "height": 630,
+      "public_http": 200,
+      "og": [
+        {
+          "name": "og:image",
+          "content": "https://bitcoinversus.tech/wp-content/uploads/2026/12/cover-41525-1200x630-1.png"
+        },
+        {
+          "name": "og:image:width",
+          "content": "1024"
+        },
+        {
+          "name": "og:image:height",
+          "content": "538"
+        },
+        {
+          "name": "og:image:alt",
+          "content": "Oil-painted concept of dual-arm assembly robot on blue pedestal with BitcoinVersus.tech watermark"
+        }
+      ],
+      "method": "Original artwork resized and reattached",
+      "visual_recheck": "not available",
+      "rotation_cursors": "unchanged"
     }
   }
 }
