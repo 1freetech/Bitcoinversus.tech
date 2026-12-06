@@ -1,0 +1,39 @@
+<!-- wp:paragraph --><p>Microsoft has moved DirectStorage 1.4 and its Game Asset Conditioning Library (GACL) 1.2 out of preview: the December 1 release introduces additional options for developers to shrink compressed game assets and choose where decompression occurs. The update addresses the relationship between storage, processor workloads and texture streaming rather than promising an automatic frame-rate increase for every PC game.</p><!-- /wp:paragraph -->
+
+<!-- wp:embed {"url":"https://www.youtube.com/watch?v=LvYUmVtOMRU","type":"video","providerNameSlug":"youtube","responsive":true} --><figure class="wp-block-embed is-type-video is-provider-youtube wp-block-embed-youtube"><div class="wp-block-embed__wrapper">
+https://www.youtube.com/watch?v=LvYUmVtOMRU
+</div><figcaption class="wp-element-caption">AMD GPUOpen: GDC 2023 DirectStorage loading and streaming presentation. Historical technical context, not a demonstration of the December 2026 release.</figcaption></figure><!-- /wp:embed -->
+
+
+
+<!-- wp:paragraph --><p>The <a href="https://devblogs.microsoft.com/directx/directstorage-1-4-and-the-game-asset-conditioning-library-1-2-are-now-available/">DirectX developer announcement</a> describes two distinct stages. At build time, developers may preprocess block-compressed textures before applying Zstandard compression. At runtime, DirectStorage reads and decompresses game assets and reverses supported data shuffling so textures can be consumed by rendering hardware.</p><!-- /wp:paragraph -->
+
+<!-- wp:heading --><h2 class="wp-block-heading">Compression is not the same as graphics rendering</h2><!-- /wp:heading -->
+
+<!-- wp:paragraph --><p>Zstandard, or Zstd, joins the existing GDeflate format. The new version can decode Zstd on a compatible GPU or use the CPU instead, and developers can explicitly select CPU decoding when graphics resources are more valuable for rendering. GDeflate remains supported and has lower decode latency according to Microsoft. The appropriate choice depends on the distribution of assets, hardware capabilities and workload. Related developments in <a href="https://bitcoinversus.tech/2026/12/04/directx-shader-model-610-matrix-operations-shipping-games/">DirectX shader model 6.10</a> address the rendering side of the pipeline.</p><!-- /wp:paragraph -->
+
+<!-- wp:paragraph --><p>This matters because <a href="https://bitcoinversus.tech/2026/11/03/how-video-game-memory-works-ram-vram-cache-ssd/">game memory systems</a> move data between persistent storage, working memory and graphics memory. An SSD's sequential read specification alone cannot describe the full texture-streaming pipeline. The storage queue, decompression work and memory transfer can each contribute to the time before a texture becomes available.</p><!-- /wp:paragraph -->
+
+<!-- wp:image {"id":41127,"sizeSlug":"large","linkDestination":"none"} --><figure class="wp-block-image size-large"><img src="https://bitcoinversus.wordpress.com/wp-content/uploads/2026/12/directstorage-context-nvme-ssd.jpg" alt="Samsung 970 EVO Plus M.2 NVMe SSD installed on a motherboard" class="wp-image-41127" /><figcaption class="wp-element-caption">Historical hardware photograph: <a href="https://commons.wikimedia.org/wiki/File:Samsung_NVMe_M.2_970_EVO_Plus_18540.jpg">Michael Wolf, Penig / Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>. Unmodified source; not a DirectStorage benchmark.</figcaption></figure><!-- /wp:image -->
+
+<!-- wp:heading --><h2 class="wp-block-heading">Texture conditioning: three different trade-offs</h2><!-- /wp:heading -->
+
+<!-- wp:paragraph --><p>Microsoft reports that lossless rearrangement can improve compressed texture size by as much as 10% over Zstd alone. Its tunable, lossy block-level entropy reduction can cut compressed size by as much as 50% while retaining a reported PSNR of at least 40 dB. A separate experimental component-level method currently supports BC1. These figures describe potential texture compression results, not an across-the-board reduction in installed game size, graphics memory or download size. Developers need to evaluate visual quality against the needs of individual assets.</p><!-- /wp:paragraph -->
+
+<!-- wp:paragraph --><p>For a purely illustrative example, assume 60 GB of a 100 GB game package consists of eligible compressed textures. Halving those assets would save 30 GB, leaving 70 GB if everything else remained unchanged. Actual savings will vary with content and settings. See <a href="https://bitcoinversus.tech/2026/10/15/top-7-fastest-consumer-ssds-right-now/">our SSD overview</a> for storage context.</p><!-- /wp:paragraph -->
+
+
+
+<!-- wp:heading --><h2 class="wp-block-heading">What developers and players should expect</h2><!-- /wp:heading -->
+
+<!-- wp:paragraph --><p>Games must adopt the new asset pipeline to realize its compression benefits. Simply updating a runtime library will not rebuild existing textures. Our coverage of <a href="https://bitcoinversus.tech/2026/12/05/xbox-fsr-4-1-2-shader-compiler-retail-console-devkits-december-2026/">Xbox shader compilation and developer tools</a> provides further context on game-engine optimization. Some GPU configurations fall back to CPU Zstd decompression. Microsoft also identifies an issue on Radeon RX 9000 hardware with older drivers and recommends AMD Adrenalin 26.11.2 or newer.</p><!-- /wp:paragraph -->
+
+<!-- wp:paragraph --><p>Independent <a href="https://www.tomshardware.com/video-games/pc-gaming/directstorage-1-4-brings-zstd-compression-and-up-to-50-percent-smaller-textures-to-pc-games-developers-must-rebuild-titles-and-some-gpus-still-fall-back-to-cpu-decompression">Tom's Hardware coverage</a> emphasizes that developers need to rebuild assets. Microsoft provides a <a href="https://github.com/microsoft/DirectStorage">DirectStorage sample repository</a> so engineering teams can compare decode throughput and CPU usage on their target systems.</p><!-- /wp:paragraph -->
+
+<!-- wp:embed {"url":"https://www.reddit.com/r/Winsides/comments/1yapgb2/directx_update_directstorage_14_and_the_game/","type":"rich","providerNameSlug":"reddit","responsive":true} --><figure class="wp-block-embed is-type-rich is-provider-reddit wp-block-embed-reddit"><div class="wp-block-embed__wrapper">
+https://www.reddit.com/r/Winsides/comments/1yapgb2/directx_update_directstorage_14_and_the_game/
+</div><figcaption class="wp-element-caption">December 2 community discussion sharing Microsoft's release; contextual social source, not independent benchmark evidence.</figcaption></figure><!-- /wp:embed -->
+
+<!-- wp:paragraph --><p>The key takeaway is that asset packaging is an engineering decision, not just a storage specification. Smaller packages and efficient streaming are worthwhile goals, but a game-specific measurement of load time, frame pacing, CPU usage, GPU contention and visual quality is necessary before claiming a performance improvement.</p><!-- /wp:paragraph -->
+
+<!-- wp:block {"ref":33935} /-->
