@@ -1,0 +1,57 @@
+<!-- wp:paragraph -->
+<p>A December 5, 2026, request for comments on the Bitcoin Development Mailing List proposes a conditional transition away from vulnerable legacy signatures: rather than impose a predetermined final migration deadline, the contributor known as ket L suggests a minimum migration interval followed by miner-triggered activation of previously specified restrictions. The <a href="https://mirror.b10c.me/lists/bitcoindev/fdc76ccc-e3fc-4c94-8601-602c5f95c74bn%40googlegroups.com/T/">mailing-list discussion</a> includes objections about miner authority, the length of the transition and the potential for divergent chains. No activation mechanism has been adopted.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Separating deployment from enforcement</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>The proposal would first introduce post-quantum transaction functionality and dormant restrictions. Holders would then have approximately two to three years to migrate voluntarily, during which miners could not trigger those restrictions. Afterward, the restrictions could remain dormant indefinitely unless the signaling condition were satisfied. A deterministic activation height would follow lock-in, at which upgraded validating nodes would apply the agreed rules.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>The author proposes a window of 1,008 blocks, roughly seven days at Bitcoin's ten-minute target interval, and a threshold of 51%. That corresponds to at least 515 signaling blocks if the percentage is applied literally to a complete window. Signaling would indicate observed block production rather than a precise measurement of hashrate, and individual signals would not change transaction validity.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":42073,"sizeSlug":"full","linkDestination":"none"} -->
+<figure class="wp-block-image size-full"><img src="https://bitcoinversus.tech/wp-content/uploads/2026/12/bitcoin-pq-activation-signaling-thresholds.png" alt="The initial proposal suggests 51 percent signaling; a response suggests 95 percent." class="wp-image-42073" /><figcaption class="wp-element-caption">SmartChart — Alternative thresholds discussed on December 5. Source: <a href="https://mirror.b10c.me/lists/bitcoindev/fdc76ccc-e3fc-4c94-8601-602c5f95c74bn%40googlegroups.com/T/">Bitcoin Development Mailing List</a>. Neither threshold is an activated rule.</figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Why developers disagree about the trigger</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Contributor Ali Sherief questioned exclusive miner control over the trigger and suggested that a five-year migration interval might better accommodate users. Erik Aronesty argued for starting with the historical 95% threshold and cautioned that an alleged emergency without demonstrable cryptographic evidence could become a source of attack or disagreement. These responses represent individual views, not consensus among Bitcoin developers.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:embed {"url":"https://www.youtube.com/watch?v=7BL86RLv3IY","type":"video","providerNameSlug":"youtube","responsive":true} -->
+<figure class="wp-block-embed is-type-video is-provider-youtube wp-block-embed-youtube"><div class="wp-block-embed__wrapper">
+https://www.youtube.com/watch?v=7BL86RLv3IY
+</div><figcaption class="wp-element-caption">Bitcoin Magazine's 2020 discussion of soft-fork activation and BIP9 miner signaling; historical background, not an endorsement of the December 5 proposal. <a href="https://www.youtube.com/watch?v=7BL86RLv3IY">Original source</a>.</figcaption></figure>
+<!-- /wp:embed -->
+
+<!-- wp:paragraph -->
+<p>The <a href="https://bitcoincore.org/en/2016/06/08/version-bits-miners-faq/">Bitcoin Core version-bits FAQ</a> explains how signaling readiness differs from adoption of consensus rules. Under the proposed design, upgraded full nodes would ultimately enforce the restrictions rather than allow individual miners to redefine validity. The unresolved issue is how to establish broad support for that prior agreement and how the network should respond if miners signal before a genuine cryptographic emergency exists.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":42074,"sizeSlug":"full","linkDestination":"none"} -->
+<figure class="wp-block-image size-full"><img src="https://bitcoinversus.tech/wp-content/uploads/2026/12/bitcoin-pq-activation-mining-farm-context.jpg" alt="Historical photograph of a Bitcoin mining farm." class="wp-image-42074" /><figcaption class="wp-element-caption">Mining infrastructure for context, not evidence of post-quantum signaling. Photo: <a href="https://commons.wikimedia.org/wiki/File:Bitcoin_mining_farm.jpg">Marko, Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>; resized.</figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:embed {"url":"https://www.reddit.com/r/BitcoinMarkets/comments/1yblarn/daily_discussion_thursday_december_03_2026/","type":"rich","providerNameSlug":"reddit","responsive":true} -->
+<figure class="wp-block-embed is-type-rich is-provider-reddit wp-block-embed-reddit"><div class="wp-block-embed__wrapper">
+https://www.reddit.com/r/BitcoinMarkets/comments/1yblarn/daily_discussion_thursday_december_03_2026/
+</div><figcaption class="wp-element-caption">December 3 community discussion of the developers' post-quantum priorities; not a response to this specific RFC. <a href="https://www.reddit.com/r/BitcoinMarkets/comments/1yblarn/daily_discussion_thursday_december_03_2026/">Original source</a>.</figcaption></figure>
+<!-- /wp:embed -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">What remains unsettled</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>The discussion complements our coverage of <a href="https://bitcoinversus.tech/2026/12/06/f2pool-conditional-post-quantum-bitcoin-upgrade-december-2026/">F2Pool's conditional support</a>, <a href="https://bitcoinversus.tech/2026/12/06/galaxy-bitcoin-post-quantum-migration-block-space-16-days-december-2026/">migration capacity modeling</a>, <a href="https://bitcoinversus.tech/2026/12/05/bitcoin-developers-post-quantum-signature-proposals-january-2027/">the January draft-proposal target</a> and <a href="https://bitcoinversus.tech/2026/12/06/naest-post-quantum-bitcoin-watch-only-stealth-addresses-december-2026/">wallet-oriented signature research</a>. Those efforts address different parts of a possible transition. A signaling threshold cannot supply a secure signature construction, wallet support or a recovery policy for unmigrated holdings. The proposed migration interval, evidence of cryptographic compromise, activation delay and handling of chain reorganizations remain questions for public review.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:block {"ref":33935} /-->
