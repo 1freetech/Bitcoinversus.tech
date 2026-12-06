@@ -1,0 +1,51 @@
+{
+  "date": "2026-12-06",
+  "authorization": "Explicitly authorize publication of drafts #41501, #41619, #41668 and #41732 with documented outstanding interactive QA exceptions. Publish, verify public accessibility and archive all four. Preserve independent rotation cursors.",
+  "status": "published",
+  "checks": "Each post: WordPress publish status confirmed; signed-out rendered-page HTTP 200, public visibility, canonical matches live URL, OG cover present, zero missing alt attributes, chart/photograph images and YouTube/social embed markup present. Published raw HTML archived and exact readback matched at each commit.",
+  "articles": [
+    {
+      "id": 41501,
+      "cover": 41643,
+      "charts": [
+        41595,
+        41507
+      ],
+      "archive": "402aed29f50339d202675b441566bb26192eefa5",
+      "blob": "ddab022e72dda17719ddf7f6201b814c31e400d7"
+    },
+    {
+      "id": 41619,
+      "cover": 41645,
+      "charts": [
+        41622,
+        41623
+      ],
+      "archive": "305284021607c7bc519980a89dc446c5b0e77c9f",
+      "blob": "7d8bec37523ece3261b8a353c09c7c39783834e0"
+    },
+    {
+      "id": 41668,
+      "cover": 41676,
+      "charts": [
+        41670,
+        41671
+      ],
+      "archive": "46707bf8eea71153212460ed26fa5294a3964d7e",
+      "blob": "8a1bcdfcb78bb162ede8da4ec5c0dbb7b0b1b62d"
+    },
+    {
+      "id": 41732,
+      "cover": 41740,
+      "charts": [
+        41734
+      ],
+      "archive": "1b1f5a01157a6a6492c10d8c328faeb4ff542b30",
+      "blob": "8fc16e85fc8316573a0300ae2822f09aa77c4222"
+    }
+  ],
+  "exceptions": [
+    "Actual chart pixel inspection and reader-visible responsive layout unverified; multimedia playback and interactive social rendering unverified; direct access to certain original social sources unavailable as recorded in draft QA ledgers. Full canonical v14.0 specification not retrieved. Publication explicitly authorized despite outstanding exceptions; no full-QA certification."
+  ],
+  "rotation": "No cursor writes or advances performed; independent rotations preserved."
+}
