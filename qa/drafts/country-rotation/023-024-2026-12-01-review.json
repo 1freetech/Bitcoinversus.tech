@@ -1,8 +1,8 @@
 {
   "policy": "v12.0",
-  "classification": "COUNTRY AREA THROUGH POSITION 026 PUBLISHED; POSITION 026 WITH AUTHORIZED OPEN QA DEFECTS",
-  "cursor": 27,
-  "published": 26,
+  "classification": "COUNTRY AREA THROUGH POSITION 027 PUBLISHED; POSITION 027 WITH AUTHORIZED OPEN QA DEFECTS",
+  "cursor": 28,
+  "published": 27,
   "posts": [
     {
       "position": 23,
@@ -60,6 +60,30 @@
       "qa_path": "archive/2026/12/42117-comoros-solar-infrastructure-area-026.qa.json",
       "public_http_status": 200,
       "classification": "PUBLISHED WITH OPEN DEFECTS"
+    },
+    {
+      "id": 42152,
+      "slug": "mauritius-telecom-h200-b300-rose-belle-ai-infrastructure-december-2026",
+      "status": "publish",
+      "date_gmt": "2026-12-06T23:52:11",
+      "link": "https://bitcoinversus.tech/2026/12/06/mauritius-telecom-h200-b300-rose-belle-ai-infrastructure-december-2026/",
+      "categories": [
+        1212,
+        109347
+      ],
+      "featured_media": 42159,
+      "title": "Mauritius Telecom Says NVIDIA H200 and B300 GPUs Are Operating at Rose Belle Data Centre",
+      "position": 27,
+      "country": "Mauritius",
+      "direction": "ascending",
+      "archive": "archive/country-rotation/027-mauritius-42152.json",
+      "classification": "PUBLISHED WITH OPEN DEFECTS",
+      "editor_exception": "Explicit authorization for disclosed QA exceptions",
+      "public_http_status": 200,
+      "source_archive": "archive/2026/12/42152-mauritius-rose-belle-ai.gutenberg.html",
+      "qa_archive": "archive/2026/12/42152-mauritius-rose-belle-ai.qa.json",
+      "source_blob": "17c2176aa6f59c2ba4aebed47f3471f646813f1e",
+      "archive_commit": "84cf29df469ff53342a9a8c9359ba690abbf3ad3"
     }
   ],
   "checks": {
@@ -106,7 +130,7 @@
     "archive_commit": "14c19bb88407ece765a525a8b9c2e449c090b6e0",
     "limitations": "No verified original social media item for exact award, so none embedded. Original English explainer, not site footage. QR displayed, not scanned."
   },
-  "next_country": "Mauritius",
+  "next_country": "Luxembourg",
   "comoros_026_release": {
     "date": "2026-12-06",
     "status": "publish",
@@ -121,5 +145,16 @@
     "scope": "Country infrastructure area rotation only",
     "next_position": 27,
     "next_country": "Mauritius"
+  },
+  "mauritius_027_release": {
+    "post_id": 42152,
+    "position": 27,
+    "country": "Mauritius",
+    "next_position": 28,
+    "next_country": "Luxembourg",
+    "public_http_status": 200,
+    "source_blob": "17c2176aa6f59c2ba4aebed47f3471f646813f1e",
+    "scope": "Ascending geographic-area rotation only",
+    "editor_exception": "Explicit authorization for disclosed QA exceptions"
   }
 }
