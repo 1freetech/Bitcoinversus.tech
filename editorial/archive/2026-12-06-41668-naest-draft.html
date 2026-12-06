@@ -1,0 +1,69 @@
+<!-- wp:paragraph -->
+<p>Localhost Research introduced NAEST (Nested FAEST) on November 30, 2026: a proposed post-quantum Bitcoin signature construction designed to preserve watch-only address generation and reusable stealth receiving values. The <a href="https://delvingbitcoin.org/t/introducing-naest-watch-only-wallets-and-stealth-addresses-for-post-quantum-bitcoin/3139/1">technical discussion</a> describes two variants based on the AES-centered FAEST signature scheme. Bitcoin Optech included the proposal in its <a href="https://bitcoinops.org/en/newsletters/2026/12/04/">December 4 newsletter</a>. Neither variant is an activated Bitcoin feature or a completed benchmark.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:embed {"url":"https://www.youtube.com/watch?v=3WE_oFt2H5g","type":"video","providerNameSlug":"youtube","responsive":true} -->
+<figure class="wp-block-embed is-type-video is-provider-youtube wp-block-embed-youtube><div class="wp-block-embed__wrapper">
+https://www.youtube.com/watch?v=3WE_oFt2H5g
+</div><figcaption class="wp-element-caption">September 20 tutorial on current watch-only wallets, PSBTs and offline signing; context, not a NAEST demonstration. <a href="https://www.youtube.com/watch?v=3WE_oFt2H5g">Open original source</a>.</figcaption></figure>
+<!-- /wp:embed -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Preserving the separation of viewing and spending</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>A watch-only wallet can monitor funds and derive receiving addresses without holding spending keys. This separation lets a connected device handle routine receiving tasks while an offline signer controls authorization. Conventional public-key derivation relies on elliptic-curve relationships that a replacement signature scheme may not preserve. Localhost's <a href="https://lclhost.org/blog/naest/">research announcement</a> asks whether symmetric cryptographic primitives can preserve some of that functionality without introducing lattice or other structured mathematical assumptions.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>The simpler NAEST design nests two AES computations. A confidential viewing descriptor allows address derivation while the root spending secret remains with the signer. The proposed public verification key remains 32 bytes. A second construction uses three AES computations and permits a reusable receiving value, with an appropriate post-quantum key encapsulation mechanism (KEM) to establish a fresh secret for stealth payments. The Bitcoin encoding and detailed security analysis remain open.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">The signature-size tradeoff</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Ordinary FAEST-128f v3 uses a 5,170-byte signature. The researchers estimate 7,210 bytes for the two-AES design and approximately 8,570 bytes for the three-AES variant. Those are approximately 39% and 66% above the ordinary FAEST baseline, respectively. The estimates use the underlying size formula, not measurements of nested implementations. Stealth payments can also require a separate ciphertext; ML-KEM-768, for example, adds 1,088 bytes per encapsulation, distinct from spending-signature size.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":41670,"sizeSlug":"full","linkDestination":"none"} -->
+<figure class="wp-block-image size-full"><img src="https://bitcoinversus.wordpress.com/wp-content/uploads/2026/12/naest-signature-byte-comparison.png" alt="Signature bytes: 5170, 5777, 7210 estimated and 8570 estimated." class="wp-image-41670" /><figcaption class="wp-element-caption">SmartChart — Base FAEST, SHRINCS stateless and theoretical NAEST signature sizes. Source: <a href="https://delvingbitcoin.org/t/introducing-naest-watch-only-wallets-and-stealth-addresses-for-post-quantum-bitcoin/3139/1">Localhost Research and December 2 developer discussion</a>.</figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Signing speed is not verification speed</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Localhost measured base FAEST-128f signing at 0.3 milliseconds on its machine, compared with 27–122 milliseconds for implementations of the SHRINCS stateless path. Conversely, its measurements found base FAEST verification approximately 1.2–3.27 times slower depending on processor instructions. These measurements cannot be applied to NAEST: the researchers explicitly stated they had not benchmarked the nested circuits. Signature verification is a network-wide cost, whereas signing generally affects the spender alone.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":41671,"sizeSlug":"full","linkDestination":"none"} -->
+<figure class="wp-block-image size-full"><img src="https://bitcoinversus.wordpress.com/wp-content/uploads/2026/12/naest-base-signing-time.png" alt="Base FAEST signing 0.3 milliseconds; SHRINCS stateless 27 to 122 milliseconds." class="wp-image-41671" /><figcaption class="wp-element-caption">SmartChart — Reported base-scheme signing times, logarithmic scale. Source: <a href="https://lclhost.org/blog/naest/">Localhost Research</a>. No measured NAEST result.</figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:image {"id":41672,"sizeSlug":"full","linkDestination":"none"} -->
+<figure class="wp-block-image size-full"><img src="https://bitcoinversus.wordpress.com/wp-content/uploads/2026/12/naest-trezor-hardware-wallet-context.jpg" alt="Existing Trezor hardware wallet." class="wp-image-41672" /><figcaption class="wp-element-caption">Existing hardware wallet, shown for context only. Photo: <a href="https://commons.wikimedia.org/wiki/File:Trezor_-_Hard_Wallet-_Cold_Storage_for_Cryptocurrency.jpg">Sanjev Rajaram, Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:embed {"url":"https://www.reddit.com/r/Bitcoin/comments/1ycnsh0/quantum_starks_changing_consensus_bitcoin_optech/","type":"rich","providerNameSlug":"reddit","responsive":true} -->
+<figure class="wp-block-embed is-type-rich is-provider-reddit wp-block-embed-reddit><div class="wp-block-embed__wrapper">
+https://www.reddit.com/r/Bitcoin/comments/1ycnsh0/quantum_starks_changing_consensus_bitcoin_optech/
+</div><figcaption class="wp-element-caption">December 4 Bitcoin Optech newsletter discussion, including NAEST. <a href="https://www.reddit.com/r/Bitcoin/comments/1ycnsh0/quantum_starks_changing_consensus_bitcoin_optech/">Open original source</a>.</figcaption></figure>
+<!-- /wp:embed -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">A separate research path, not a finished upgrade</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>On December 2, Blockstream researcher Jonas Nick argued that NAEST should be considered separately from SHRINCS, citing the latter's compact stateful path, standardized stateless algorithms and existing security analysis. NAEST's more flexible proof relation needs its own verification costs, security proofs and consensus specification. This differs from the experimental existing-consensus approaches in our <a href="https://bitcoinversus.tech/2026/12/05/espresso-pqsb-bitcoin-17-second-quantum-resistance-experiment-december-2026/">PQSB report</a> and <a href="https://bitcoinversus.tech/2026/12/02/fireblocks-post-quantum-bitcoin-pqb-mara-slipstream-gpu-cost-december-2026/">Fireblocks PQB analysis</a>. Our <a href="https://bitcoinversus.tech/2026/12/05/bitcoin-shrincs-single-key-output-601-byte-witness-december-2026/">SHRINCS coverage</a> and <a href="https://bitcoinversus.tech/2026/12/05/bitcoin-developers-post-quantum-signature-proposals-january-2027/">developer proposal timeline</a> explain the broader native-upgrade work.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p><small>Featured cover: original AI-generated editorial concept; the laptop screen is fictional, not evidence of a functioning NAEST implementation.</small></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:block {"ref":33935} /-->
