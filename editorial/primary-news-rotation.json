@@ -33,26 +33,26 @@
   ],
   "reconciliation_note": "New standalone primary-news ledger created because no existing canonical primary-news cursor file was located. Previous cursor inferred from WordPress #38250 (semiconductors); historical independent-series assignment not confirmed. Other series untouched.",
   "last_confirmed_publication": {
-    "category_number": 14,
-    "category": "Energy & Power",
-    "wordpress_id": 41249,
-    "title": "Williams Signs 2.5 GW Texas Gas Power Agreement for Hyperscaler Project Argo",
-    "url": "https://bitcoinversus.tech/2026/12/05/williams-project-argo-2-5gw-texas-gas-power-december-2026/",
-    "archive": "archive/2026/12/41249-williams-project-argo-2-5gw.gutenberg.html",
-    "archive_commit": "5cf99ae72faafca82893ce35c02e142c274e1d25",
+    "category_number": 13,
+    "category": "Robotics & Automation",
+    "wordpress_id": 41277,
+    "title": "Luxonis Launches OAK 4 Lite With On-Device Neural Stereo and Optional Time-of-Flight Fusion",
+    "url": "https://bitcoinversus.tech/2026/12/05/luxonis-oak-4-lite-neural-stereo-time-of-flight-robot-vision-december-2026/",
+    "archive": "archive/2026/12/41277-luxonis-oak-4-lite.gutenberg.html",
+    "archive_commit": "3cd4ab7815a2e69341f6481cfe2bb970ca004aae",
     "archive_exact_readback": true,
     "status": "Published; editor authorized advancement with open QA",
     "limitations": [
-      "Both original featured covers missing: image generation did not start; WordPress image generator reported exhausted quota",
-      "Both photographs are historical and contextual; video and social embeds are contextual, not independent validation of the announcement",
-      "Interactive playback, signed-out public access, responsive rendering, comprehensive SmartChart and prior multimedia-history review not verified",
-      "Targeted duplicate checks only; internal links present but destination testing incomplete"
+      "Both original featured covers missing: generated generic automation scenes did not match approved styles and lacked watermark; rejected",
+      "Photographs and videos are historical/contextual, not current product demonstrations; Sunrise social original inaccessible directly; indexed link and rendered markup checked",
+      "Interactive playback, signed-out access, responsive rendering, comprehensive SmartChart and prior multimedia-history review not verified",
+      "Targeted duplicate checks only; internal link presence verified but destination testing incomplete"
     ],
-    "qa": "qa/ledger/2026-12-05-41248-41249-news-pair.json"
+    "qa": "qa/ledger/2026-12-05-41274-41277-news-pair.json"
   },
   "next_category": {
-    "number": 13,
-    "name": "Robotics & Automation"
+    "number": 12,
+    "name": "Cybersecurity"
   },
   "history": [
     {
@@ -3533,6 +3533,24 @@
         "Targeted duplicate checks only; internal links present but destination testing incomplete"
       ],
       "qa": "qa/ledger/2026-12-05-41248-41249-news-pair.json"
+    },
+    {
+      "category_number": 13,
+      "category": "Robotics & Automation",
+      "wordpress_id": 41277,
+      "title": "Luxonis Launches OAK 4 Lite With On-Device Neural Stereo and Optional Time-of-Flight Fusion",
+      "url": "https://bitcoinversus.tech/2026/12/05/luxonis-oak-4-lite-neural-stereo-time-of-flight-robot-vision-december-2026/",
+      "archive": "archive/2026/12/41277-luxonis-oak-4-lite.gutenberg.html",
+      "archive_commit": "3cd4ab7815a2e69341f6481cfe2bb970ca004aae",
+      "archive_exact_readback": true,
+      "status": "Published; editor authorized advancement with open QA",
+      "limitations": [
+        "Both original featured covers missing: generated generic automation scenes did not match approved styles and lacked watermark; rejected",
+        "Photographs and videos are historical/contextual, not current product demonstrations; Sunrise social original inaccessible directly; indexed link and rendered markup checked",
+        "Interactive playback, signed-out access, responsive rendering, comprehensive SmartChart and prior multimedia-history review not verified",
+        "Targeted duplicate checks only; internal link presence verified but destination testing incomplete"
+      ],
+      "qa": "qa/ledger/2026-12-05-41274-41277-news-pair.json"
     }
   ],
   "supplemental_publications": [
@@ -5079,5 +5097,5 @@
     "rule": "No company is categorically excluded, including AWS and Amazon. Historical exclusion records remain factual."
   },
   "direction": "descending",
-  "rotation_status": "Cursor #13; QA remains open"
+  "rotation_status": "Cursor #12; QA remains open"
 }
