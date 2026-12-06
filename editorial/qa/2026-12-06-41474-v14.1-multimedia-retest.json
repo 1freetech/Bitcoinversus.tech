@@ -1,0 +1,56 @@
+{
+  "date": "2026-12-06",
+  "post": 41474,
+  "rotation": "primary-news-ascending",
+  "cursor_before": 14,
+  "cursor_after": 14,
+  "status": "QA_BLOCKED_DRAFT",
+  "previous_qa": "editorial/qa/2026-12-06-41474-v14.1-qa-blocked.json",
+  "catalog_review": "Prior completed 100-format review retained; not repeated.",
+  "fixes": {
+    "youtube": {
+      "previous": "qJU3DI660JQ",
+      "replacement": "KiIQxeWk2m0",
+      "source": "Clean Energy Regulator, July 31 2024, Distributing energy to the state: New England Solar",
+      "reason": "Explicitly discusses planned 200 MW two-hour storage and solar expansion.",
+      "verification": "Indexed original source and exact saved block; rendered WordPress HTML contains correct YouTube iframe; actual playback unverified."
+    },
+    "social": {
+      "url": "https://www.reddit.com/r/energy/comments/1tpxrxq/australias_first_eighthour_battery_system_moves/",
+      "reason": "Comparative context for eight-hour Limondale facility, clearly distinguished from New England; chosen instead of inaccessible LinkedIn screenshot.",
+      "verification": "Original individual post retrieved; native Reddit blockquote and widget script verified in rendered draft HTML; actual client-side widget rendering unverified."
+    },
+    "diversity": {
+      "reviewed_archived_posts": [
+        41063,
+        41079,
+        41106,
+        41171,
+        41187,
+        41209,
+        41219,
+        41235,
+        41248,
+        41274
+      ],
+      "result": "Media URLs and captions inspected for all ten; no exact new video or social URL repeated. Reddit repeated in seven earlier posts, but immediately prior article used X. Full prior creator/format and cover pixel diversity verification incomplete."
+    },
+    "footer": "Rendered approved Editor's Note and original QR attachment 24043 present."
+  },
+  "attempts": [
+    "Container direct download of attached cover failed DNS resolution.",
+    "Web retrieval of cover image and original YouTube watch page inaccessible.",
+    "Library image search did not locate an exact copy of the attached cover.",
+    "Direct signed-out WordPress server read returned HTTP 404 for unpublished draft, as expected.",
+    "No interactive playback or actual screenshot pixel inspection capability established."
+  ],
+  "open": [
+    "Cover 41618 attached; original dimensions metadata 1200x630, full-size derivative 1024x538; exact watermark and visual quality unverified.",
+    "Interactive YouTube playback and Reddit widget rendering unverified.",
+    "Actual mobile and desktop preview pixels unverified.",
+    "Full previous-media creator and format audit remains incomplete.",
+    "Public verification, publication archive and cursor advancement not performed."
+  ],
+  "publication": false,
+  "publication_archived": false
+}
