@@ -1,0 +1,65 @@
+<!-- wp:paragraph -->
+<p>Bitcoin developers announced on December 5 that CHECKSIGMUX, a draft proposal for integrating multiple signature schemes into Bitcoin Script, has moved to a <a href="https://github.com/pqc-workgroup/CHECKSIGMUX">dedicated repository</a>: the change follows a discussion about how to accommodate post-quantum signatures without unnecessarily expanding the computational demands of validating transactions. The proposal remains experimental and does not change the rules enforced by Bitcoin nodes today.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Why 520 bytes matters</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Bitcoin Script currently limits individual stack elements to 520 bytes in relevant existing script versions. A stack is a temporary collection of data used during transaction validation. While an ordinary BIP340 Schnorr signature occupies 64 bytes, the <a href="https://groups.google.com/g/bitcoindev/c/HbVboXIFiG8">SHRINCS draft specification</a> identifies a minimum stateful signature of 548 bytes and a stateless fallback of 5,777 bytes. Those signatures exceed the current element limit by 28 and 5,257 bytes, respectively.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":41782,"sizeSlug":"full","linkDestination":"none"} -->
+<figure class="wp-block-image size-full"><img src="https://bitcoinversus.wordpress.com/wp-content/uploads/2026/12/checksigmux-signature-stack-size.png" alt="Schnorr 64 bytes, existing stack limit 520 bytes, SHRINCS stateful minimum 548 bytes, stateless 5777 bytes." class="wp-image-41782" /><figcaption class="wp-element-caption">SmartChart — Signature sizes and the existing stack-element limit. Sources: <a href="https://groups.google.com/g/bitcoindev/c/HbVboXIFiG8">SHRINCS specification</a> and <a href="https://delvingbitcoin.org/t/handling-pq-signatures-on-the-stack/3128">developer discussion</a>. Sizes exclude additional transaction encoding and do not directly determine fees.</figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>The larger fallback signature is roughly eleven times the existing stack-element limit. However, the signature format is only one part of the migration. The <a href="https://github.com/pqc-workgroup/CHECKSIGMUX/blob/main/leaf-version-0xC2.mediawiki">CHECKSIGMUX draft</a> concerns the script-level integration needed to recognize and verify new signatures. Our <a href="https://bitcoinversus.tech/2026/12/05/bitcoin-shrincs-single-key-output-601-byte-witness-december-2026/">earlier SHRINCS coverage</a> examines a separate output and witness design.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:embed {"url":"https://www.youtube.com/watch?v=qe3HF4dFDpU","type":"video","providerNameSlug":"youtube","responsive":true} -->
+<figure><div class="wp-block-embed__wrapper">
+https://www.youtube.com/watch?v=qe3HF4dFDpU
+</div><figcaption class="wp-element-caption">Jonas Nick discusses Blockstream's post-quantum roadmap at DAF New York. Context, not a presentation of the December 5 repository change. <a href="https://www.youtube.com/watch?v=qe3HF4dFDpU">Original source</a>.</figcaption></figure>
+<!-- /wp:embed -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Keeping validation costs bounded</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>The November 27 discussion initially considered multiple approaches: split signatures into smaller elements, restrict operations on large elements, optimize the interpreter, account for operation costs through a generalized budget, or isolate signatures from the ordinary stack. The December 1 and December 4 replies emphasized limiting the scope of an initial risk-mitigation upgrade. On December 5, the contributor known as conduition opened an <a href="https://github.com/SHRINCS/shrincs-bip/issues/110">issue to revise the draft toward opcode restrictions</a> and announced the repository separation later that day.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>The design question is whether large data should be available to general-purpose script operations or handled under narrowly defined restrictions. Large signatures introduce potential resource-management concerns for verifying nodes. A narrowly scoped rule can reduce the immediate review surface, while broader resource accounting may offer greater flexibility for future script versions. Neither path has been adopted merely because developers have discussed it.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":41783,"sizeSlug":"full","linkDestination":"none"} -->
+<figure class="wp-block-image size-full"><img src="https://bitcoinversus.wordpress.com/wp-content/uploads/2026/12/checksigmux-coldcard-context.jpg" alt="Existing Coldcard hardware wallet." class="wp-image-41783" /><figcaption class="wp-element-caption">Existing hardware wallet shown for context; not a CHECKSIGMUX-compatible prototype. Photo: <a href="https://commons.wikimedia.org/wiki/File:Coldcard_Hardware_Cryptocurrency_Wallet_-_Crypto.jpg">Tony Webster, Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>; resized.</figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Separating consensus integration from cryptography</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>The development follows the <a href="https://bitcoinops.org/en/newsletters/2026/12/04/">December 4 Bitcoin Optech newsletter</a> and the December 3 statement prioritizing a native post-quantum signature scheme, its script integration and a new output type. A dedicated integration specification allows participants to review those responsibilities separately. The broader <a href="https://bitcoinversus.tech/2026/12/05/bitcoin-developers-post-quantum-signature-proposals-january-2027/">January proposal timeline</a> remains a target for drafts, not a deployment deadline.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:embed {"url":"https://www.reddit.com/r/Bitcoin/comments/1yc628h/bitcoin_core_developers_joint_statement_on/","type":"rich","providerNameSlug":"reddit","responsive":true} -->
+<figure><div class="wp-block-embed__wrapper">
+https://www.reddit.com/r/Bitcoin/comments/1yc628h/bitcoin_core_developers_joint_statement_on/
+</div><figcaption class="wp-element-caption">December 3 community discussion of the joint statement prioritizing post-quantum Bitcoin work. <a href="https://www.reddit.com/r/Bitcoin/comments/1yc628h/bitcoin_core_developers_joint_statement_on/">Original source</a>.</figcaption></figure>
+<!-- /wp:embed -->
+
+<!-- wp:paragraph -->
+<p>Existing-consensus experiments such as <a href="https://bitcoinversus.tech/2026/12/05/espresso-pqsb-bitcoin-17-second-quantum-resistance-experiment-december-2026/">Espresso PQSB</a> and <a href="https://bitcoinversus.tech/2026/12/02/fireblocks-post-quantum-bitcoin-pqb-mara-slipstream-gpu-cost-december-2026/">Fireblocks PQB</a> demonstrate another approach. Native signature integration instead requires precise consensus semantics, interoperable signing software, resource limits and independent security review before activation. The new repository is a concrete step in specification development, not evidence that Bitcoin has already completed a post-quantum upgrade.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p><small>Featured cover: original AI-generated editorial concept, not a photograph of a working implementation.</small></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:block {"ref":33935} /-->
