@@ -1,0 +1,65 @@
+<!-- wp:paragraph -->
+<p>A Gem Wallet support representative outlined three proposed Bitcoin wallet changes on December 6, 2026: automatically rotate change addresses, offer fresh receiving addresses with reuse warnings, and simplify transferring funds away from previously used addresses. The <a href="https://delvingbitcoin.org/t/after-the-joint-statement-what-wallets-should-tell-everyday-users-about-quantum-exposure-right-now/3197">public developer discussion</a> addresses how wallets can reduce persistent public-key exposure while Bitcoin contributors investigate native post-quantum signatures. The representative said the suggestions would be taken to the team, not that an implementation had shipped.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">How wallet change affects exposure</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Bitcoin wallets spend entire unspent transaction outputs (UTXOs). When a selected output exceeds the payment and transaction fee, the remaining value can return to an address controlled by the sender. If that change goes to the same native SegWit P2WPKH address whose key was revealed during spending, the residual balance remains associated with a public key visible on-chain. Fresh change addresses can reduce that persistent exposure, assuming their keys have not been disclosed elsewhere.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Gem Wallet's <a href="https://docs.gemwallet.com/faq/bitcoin-quantum/">support documentation</a> describes its single-address default. In the developer discussion, the support representative clarified that a change-address feature exists but is disabled by default. The proposed change would alter routine wallet behavior rather than require every user to perform a separate migration transaction after every payment.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:embed {"url":"https://www.youtube.com/watch?v=zYaCkgKjdHI","type":"video","providerNameSlug":"youtube","responsive":true} -->
+<figure class="wp-block-embed is-type-video is-provider-youtube wp-block-embed-youtube"><div class="wp-block-embed__wrapper">
+https://www.youtube.com/watch?v=zYaCkgKjdHI
+</div><figcaption class="wp-element-caption">Background explanation of rotating Bitcoin receive addresses; not a demonstration of the proposed Gem Wallet changes. <a href="https://www.youtube.com/watch?v=zYaCkgKjdHI">Original source</a>.</figcaption></figure>
+<!-- /wp:embed -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">What recent UTXO data suggests</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>A forum participant reported measurements from a Bitcoin node at block 978,760 on December 5. Of 3.35 million BTC held in P2WPKH outputs created during the preceding year, 1.66 million BTC were associated with addresses previously spent from, or approximately 49.6%. The remaining 1.69 million BTC were not classified as reused under that measurement. This is a value-weighted estimate, not a percentage of users or wallets.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":41838,"sizeSlug":"full","linkDestination":"none"} -->
+<figure class="wp-block-image size-full"><img src="https://bitcoinversus.wordpress.com/wp-content/uploads/2026/12/gem-wallet-p2wpkh-address-reuse.png" alt="1.66 million BTC classified as reused and 1.69 million BTC not classified as reused, out of 3.35 million." class="wp-image-41838" /><figcaption class="wp-element-caption">SmartChart — BTC value in recent P2WPKH outputs by observed address-reuse status. Source: <a href="https://delvingbitcoin.org/t/after-the-joint-statement-what-wallets-should-tell-everyday-users-about-quantum-exposure-right-now/3197#post_2">December 5 node snapshot</a>. Classification has historical coverage limitations; no independent replication.</figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>The researcher also estimated 5.36 million BTC across previously spent-from hash addresses overall, noting that incomplete historical records could raise that total. The findings describe the Bitcoin network rather than Gem Wallet customers specifically. Our <a href="https://bitcoinversus.tech/2026/12/05/bitcoin-utxo-public-key-exposure-census-follow-up-727-million-btc-december-2026/">earlier exposure census</a> uses a broader definition and a different snapshot.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Fresh addresses are not a signature upgrade</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>For P2WPKH, a public key is disclosed when an output is spent. Taproot instead commits directly to a public output key. Changing address practices can reduce certain forms of exposure but cannot replace elliptic-curve signatures or eliminate risks during spending. The distinction is also relevant to extended public keys and information disclosed away from the blockchain.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":41839,"sizeSlug":"full","linkDestination":"none"} -->
+<figure class="wp-block-image size-full"><img src="https://bitcoinversus.wordpress.com/wp-content/uploads/2026/12/gem-wallet-trezor-safe7-context.jpg" alt="Trezor Safe 7 hardware wallet." class="wp-image-41839" /><figcaption class="wp-element-caption">Contextual hardware-wallet photograph, not a Gem Wallet product or proof of Bitcoin post-quantum signature support. <a href="https://commons.wikimedia.org/wiki/File:Trezor_Safe_7.jpg">FlippyFlink, Wikimedia Commons</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a>; resized.</figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:embed {"url":"https://www.reddit.com/r/Bitcoin/comments/1ybt2yb/quantum_risk_why_focus_on_address_reuse_when/","type":"rich","providerNameSlug":"reddit","responsive":true} -->
+<figure class="wp-block-embed is-type-rich is-provider-reddit wp-block-embed-reddit"><div class="wp-block-embed__wrapper">
+https://www.reddit.com/r/Bitcoin/comments/1ybt2yb/quantum_risk_why_focus_on_address_reuse_when/
+</div><figcaption class="wp-element-caption">Community question about extended public keys and address reuse; discussion, not technical authority. <a href="https://www.reddit.com/r/Bitcoin/comments/1ybt2yb/quantum_risk_why_focus_on_address_reuse_when/">Original source</a>.</figcaption></figure>
+<!-- /wp:embed -->
+
+<!-- wp:paragraph -->
+<p>The proposed wallet changes complement the <a href="https://bitcoinversus.tech/2026/12/05/bitcoin-developers-post-quantum-signature-proposals-january-2027/">January 2027 draft-proposal target</a>, <a href="https://bitcoinversus.tech/2026/12/06/naest-post-quantum-bitcoin-watch-only-stealth-addresses-december-2026/">NAEST wallet functionality research</a> and <a href="https://bitcoinversus.tech/2026/12/06/galaxy-bitcoin-post-quantum-migration-block-space-16-days-december-2026/">migration-capacity analysis</a>. Those initiatives address different layers of the problem. No concrete attack on Bitcoin signatures was disclosed in the joint developer statement. Wallet providers also warn users against messages soliciting seed phrases or directing them to purported quantum-safe migration addresses.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p><small>Featured cover: original AI-generated editorial concept. The fictional screen is not a live wallet interface or an available post-quantum migration feature.</small></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:block {"ref":33935} /-->
