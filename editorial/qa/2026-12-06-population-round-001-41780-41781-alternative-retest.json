@@ -1,0 +1,39 @@
+{
+  "rotation": "Global Population News Rotation",
+  "round": 1,
+  "date": "2026-12-06",
+  "status": "QA_BLOCKED",
+  "prior_record": "editorial/qa/2026-12-06-population-round-001-41780-41781-media-retest.json",
+  "posts": [
+    {
+      "id": 41780,
+      "status": "draft",
+      "featured_media": 41797,
+      "photo": 41805,
+      "internal_links_http_200": 4,
+      "preview_http_status": 404
+    },
+    {
+      "id": 41781,
+      "status": "draft",
+      "featured_media": 41798,
+      "photo": 41806,
+      "internal_links_http_200": 4,
+      "preview_http_status": 404
+    }
+  ],
+  "alternative_checks": {
+    "signed_out_server_render": "Both previews returned HTTP 404 and page-not-found headings. Earlier screenshot readiness does not prove article capture.",
+    "remote_preview_ability": "No site-specific preview abilities exposed.",
+    "media_metadata": "Both cover originals recorded as 1200x630; both full-size records 1024x538. Direct asset and explicit 1200-width URL retrieval inaccessible; served pixels unverified.",
+    "video": "Direct source and oEmbed requests inaccessible for both videos; playback unverified.",
+    "social": "India Reddit source page retrieved; Vatican source and oEmbed requests inaccessible. In-article rendering unverified.",
+    "internal_links": "All eight link placements returned HTTP 200 and corresponding article titles."
+  },
+  "prior_covers_photos_multimedia_deduplication_smartchart_preserved": true,
+  "publication": false,
+  "final_publication_archives": false,
+  "cursor_before": 1,
+  "cursor_after": 1,
+  "other_rotations_modified": false
+}
