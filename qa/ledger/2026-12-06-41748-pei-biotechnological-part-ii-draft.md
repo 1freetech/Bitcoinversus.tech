@@ -1,0 +1,11 @@
+# PEI: Bitcoin as a Biotechnological System — Part II | draft 41748
+Content Engineer v14.0. Independent PEI follow-up; no cursor changes. Not a published archive.
+
+- WordPress draft: https://bitcoinversus.tech/wp-admin/post.php?post=41748&action=edit
+- Deduplication: targeted title search found Part I (38498), no Part II before creation. Theory distinguishes observable technical measurements from proposed biological proxy; no claim that biology is directly measured.
+- Sources: MIT Softwar repository https://dspace.mit.edu/entities/publication/8ac6037b-efd6-4ecd-a57f-2b75c965c889 ; CoinWarz https://www.coinwarz.com/bitcoin-difficulty (145.09T) and https://www.coinwarz.com/bitcoin-mining-forecast ($43,903 at 08:16 UTC Dec 6); BITMAIN https://shop.bitmain.com/zh/product/detail?pid=000202608201636197889T3Y4SxC0660 (8.9 J/TH selected hardware rating).
+- Calculation: 145.09e12*2^32/600/1e18 = 1038.594675 EH/s; $15,800*(1038.6/264.5)*(21.5/8.9) = $149,874.65; 9.49x, 70.7% below model; gap rounds to $106.0k. Historical observations and initial benchmarks from existing PEI reference, not independently reaudited in entirety.
+- Reviewed all 80 embedded catalog definitions and 20 MORE_SPECS in SmartChart desktop/smartchart.py. Format #1 line chart appropriate for chronological comparison; categorical spacing disclosed. Existing GodLaw layout retained; chart local pixels inspected, uploaded as media 41745. Equation poster 40411 and definitions 40410 reused; genuine historical photo 41747, Marko Ahtisaari CC BY 2.0.
+- User-selected YouTube video ZLj7xn47qOg title verified; playback/oEmbed unavailable. Reddit 1ncolk3 retrieved and embedded as community discussion, not evidence.
+- Readback: draft; no featured media; chart, original graphics, photo, video and social blocks present; four unique internal links; approximately 735 whitespace-separated words including captions; no table.
+- Publication gate remains closed: image generation failed to start, WordPress AI image quota exceeded; no approved 1200x630 watermarked cover. Browser playback, responsive rendering and full social-platform audit not verified. No publish or published archive, no unrelated corrections claimed, all cursors untouched. Keep administrative notes outside reader-facing prose.
