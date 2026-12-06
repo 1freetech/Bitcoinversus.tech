@@ -1,0 +1,71 @@
+<!-- wp:paragraph -->
+<p>Researchers at Intel Foundry have reported a faster way to model electrical interactions inside gate-all-around transistors: a <a href="https://arxiv.org/abs/2612.02726">preprint</a> submitted December 1 and revised December 3, 2026 describes a computational method that accelerated one screening stage by about 257 times in a specified simulated nanoribbon. The result concerns modeling time, not the clock speed or energy efficiency of a fabricated processor.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Why screening becomes expensive</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>As a transistor channel becomes narrow, its surrounding insulating layers and gate influence electrostatic interactions between carriers. A realistic transport model must account for these boundaries rather than treating the semiconductor as an infinite, uniform medium. Screening describes how mobile charge responds to electrical disturbances and changes the effective interaction experienced by other carriers. The problem becomes computationally demanding when many electronic states need to be included.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Earlier BitcoinVersus.tech coverage of <a href="https://bitcoinversus.tech/2026/10/13/ossec-009-gate-all-around-nanosheet-electrostatics/">gate-all-around electrostatics</a> and <a href="https://bitcoinversus.tech/2026/10/12/ossec-008-finfet-electrostatics-multi-gate-control-fin-geometry-dibl-leakage-scaling/">FinFET control</a> explains why the geometry surrounding a channel matters. The new work addresses the numerical cost of incorporating those effects into a transport calculation.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">A smaller mathematical problem</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Krishnendu Ghosh and Borna Obradovic use a spectral representation to avoid repeatedly solving the full transverse electrostatic problem. They calculate a generalized eigenbasis and use a reduced set of spatial modes to approximate screening. In the complete-basis limit, the authors establish equivalence to their reference numerical formulation. In practical calculations, retaining fewer modes trades computational cost against an approximation that needs convergence testing.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:table -->
+<figure class="wp-block-table"><table><thead><tr><th>Benchmark configuration</th><th>Reported result</th></tr></thead><tbody><tr><td>Ribbon cross-section</td><td>16 nm wide × 4 nm high</td></tr><tr><td>Screening setup acceleration</td><td>≈257×</td></tr><tr><td>Relative net mobility difference</td><td>Below 0.05% across completed width comparisons</td></tr></tbody></table><figcaption class="wp-element-caption">Source: Ghosh and Obradovic, arXiv:2612.02726, Figure 8 and surrounding discussion, pp. 22–23. Numerical comparison, not measured silicon.</figcaption></figure>
+<!-- /wp:table -->
+
+<!-- wp:image {"id":40530,"sizeSlug":"full","linkDestination":"none"} -->
+<figure class="wp-block-image size-full"><img src="https://bitcoinversus.wordpress.com/wp-content/uploads/2026/12/intel-gaa-screening-normalized-runtime.png" alt="Reference screening setup 100 percent; eigenbasis setup approximately 0.389 percent of reference." class="wp-image-40530" /><figcaption class="wp-element-caption">Reference: 100%; eigenbasis: approximately 0.389%. Calculated from 257× speedup, arXiv:2612.02726v2, p. 23; specific simulation stage only.</figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>Normalizing the reference screening setup time to 100%, a 257-fold acceleration implies about 0.389% of the original elapsed time, a calculated reduction of 99.61%. The complete simulation includes other work and therefore must not be assigned the same speedup. Both compared production routes used equivalent 32-core reservations; direct comparisons did not extend beyond 16 nm ribbon width.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Read the original research</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p><strong><a href="https://arxiv.org/pdf/2612.02726v2" target="_blank" rel="noopener noreferrer">Read the full PDF ↗</a></strong> — opens separately for full-page scrolling and zoom on mobile.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:shortcode -->
+[googleapps domain="docs" dir="viewer" query="url=https%3A%2F%2Farxiv.org%2Fpdf%2F2612.02726v2&amp;embedded=true" width="100%" height="720" /]
+<!-- /wp:shortcode -->
+
+<!-- wp:paragraph -->
+<p><a href="https://arxiv.org/pdf/2612.02726v2">Open or download the full PDF directly</a> if the embedded reader is unavailable.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">What faster device simulation could enable</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Reducing one costly stage can make broader sensitivity analyses more practical, allowing researchers to examine additional geometries and operating conditions. It does not establish a shorter production tape-out, lower fabrication cost or a new shipping process node. A device model must still be compared with measured electrical characteristics. The distinction also matters when evaluating <a href="https://bitcoinversus.tech/2026/10/15/ossec-010-complementary-fet-cfet-architecture-vertical-nmos-pmos-stacking-monolithic-sequential-parasitics-scaling/">CFET architectures</a> and <a href="https://bitcoinversus.tech/2026/11/08/afm-measures-61-percent-smoother-gate-oxide-mos2-halo-2026/">gate dielectric metrology</a>.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:embed {"url":"https://www.youtube.com/watch?v=DmC5MgUMJpU","type":"video","providerNameSlug":"youtube","responsive":true} -->
+<figure class="wp-block-embed is-type-video is-provider-youtube wp-block-embed-youtube"><div class="wp-block-embed__wrapper">
+https://www.youtube.com/watch?v=DmC5MgUMJpU
+</div><figcaption class="wp-element-caption">IEEE IAS DIU student-branch technical webinar on semiconductor device modeling and Sentaurus TCAD, August 17, 2025. Independent background on simulation workflows, not a presentation of the new paper. <a href="https://www.youtube.com/watch?v=DmC5MgUMJpU">Original source.</a></figcaption></figure>
+<!-- /wp:embed -->
+
+<!-- wp:paragraph -->
+<p>The preprint is a contribution to numerical methods for semiconductor research. Independent reproduction and validation against physical device measurements remain separate steps. For chip engineers, the practical achievement is a less expensive computational representation of screening under the studied conditions, not a 257-fold improvement in the transistor itself.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:block {"ref":33935} /-->
