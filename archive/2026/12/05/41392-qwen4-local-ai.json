@@ -7,7 +7,7 @@
     "categories": [
       12374
     ],
-    "featured_media": 41384,
+    "featured_media": 41895,
     "title": "Alibaba Releases Open-Weight Qwen4-35B-A3B With 3 Billion Active Parameters and Million-Token Context",
     "content": "<!-- wp:paragraph --><p>Alibaba has expanded the open-weight Qwen4 family: the December 4 release of <a href=\"https://huggingface.co/Qwen/Qwen4-35B-A3B\">Qwen4-35B-A3B</a> brings a sparse multimodal reasoning model to developers under Apache 2.0. The release includes downloadable parameters, support for text and visual inputs, and a native context limit of 1,048,576 tokens. Its central engineering proposition is to reduce computation for each generated token without requiring a small model in every other respect.</p><!-- /wp:paragraph -->\n\n<!-- wp:embed {\"url\":\"https://www.youtube.com/watch?v=Q33awtD7yh8\",\"type\":\"video\",\"providerNameSlug\":\"youtube\",\"responsive\":true} --><figure class=\"wp-block-embed is-type-video is-provider-youtube wp-block-embed-youtube\"><div class=\"wp-block-embed__wrapper\">\nhttps://www.youtube.com/watch?v=Q33awtD7yh8\n</div></figure><!-- /wp:embed -->\n\n<!-- wp:heading --><h2 class=\"wp-block-heading\">Three billion active does not mean three billion stored</h2><!-- /wp:heading -->\n\n<!-- wp:paragraph --><p>The model card specifies a 35-billion-parameter language model with roughly three billion activated at a time. An additional 20-billion-parameter n-gram embedding and two-billion-parameter multi-token prediction component bring the listed model size to about 57 billion parameters.</p><!-- /wp:paragraph -->\n\n<!-- wp:paragraph --><p>A mixture-of-experts design selects a subset of learned transformations for each input token. This can lower arithmetic work relative to a dense model with comparable total weights. However, the inactive experts still need to be accessible, so storage and memory requirements do not shrink in the same proportion.</p><!-- /wp:paragraph -->\n\n<!-- wp:paragraph --><p>The architecture combines sparse and linear attention mechanisms. These can reduce the cost of handling lengthy sequences, complementing approaches such as <a href=\"https://bitcoinversus.tech/2026/12/05/linearspec-meta-ai-nyu-long-context-speculative-decoding-171-percent-december-2026/\">speculative decoding research</a>. A million-token advertised context does not imply that every desktop can process that length at acceptable speed or accuracy.</p><!-- /wp:paragraph -->\n\n<!-- wp:heading --><h2 class=\"wp-block-heading\">Independent benchmarks expose the trade-off</h2><!-- /wp:heading -->\n\n<!-- wp:paragraph --><p>On December 4, <a href=\"https://plotly.com/blog/qwen4-35b-a3b-plotly-data-analytics-bench/\">Plotly reported results from its 43-question DataAnalyticsBench</a>. The new model answered 34 correctly, one fewer than Qwen4 Max. The hosted test cost $0.15 versus $2.29 for Max, approximately 93% less, and median response time fell from 40 to 15 seconds.</p><!-- /wp:paragraph -->\n\n<!-- wp:html --><figure aria-label=\"DataAnalyticsBench scores out of 43, hosted cost per full test, median time per question\"><div style=\"background:#151515;color:#e6e6e6;padding:18px;border-radius:4px\"><strong>SmartChart | AI analytics accuracy and cost</strong><p>Correct answers / 43 · cost per full run · median seconds per question</p><div style=\"margin:14px 0\"><div style=\"font-size:14px\">Qwen4-35B-A3B — 34/43 · $0.15 · 15s</div><div style=\"background:#444;height:20px\"><div style=\"background:#39ff14;width:79.07%;height:20px\"></div></div></div><div style=\"margin:14px 0\"><div style=\"font-size:14px\">Qwen4 Max — 35/43 · $2.29 · 40s</div><div style=\"background:#444;height:20px\"><div style=\"background:#e6e6e6;width:81.40%;height:20px\"></div></div></div><div style=\"margin:14px 0\"><div style=\"font-size:14px\">Qwen3.8-27B — 38/43 · $1.71 · 53s</div><div style=\"background:#444;height:20px\"><div style=\"background:#e6e6e6;width:88.37%;height:20px\"></div></div></div><div style=\"margin:14px 0\"><div style=\"font-size:14px\">Hy4 flash — 39/43 · $0.13 · 29s</div><div style=\"background:#444;height:20px\"><div style=\"background:#e6e6e6;width:90.70%;height:20px\"></div></div></div><div style=\"margin:14px 0\"><div style=\"font-size:14px\">GPT-6 Luna — 38/43 · $0.13 · 18s</div><div style=\"background:#444;height:20px\"><div style=\"background:#e6e6e6;width:88.37%;height:20px\"></div></div></div><small>BitcoinVersus.tech · Source: Plotly DataAnalyticsBench, December 4, 2026 · One run per model; 0–43 scale.</small></div><figcaption>Original SmartChart. Bar length represents correct answers only; cost and latency are separately labeled. Hosted benchmark results are not local hardware measurements.</figcaption></figure><!-- /wp:html -->\n\n<!-- wp:paragraph --><p>The results do not establish overall superiority. Tencent's Hy4 flash and OpenAI's GPT-6 Luna scored higher at lower hosted test costs. Plotly also found weaknesses in the new Qwen model's ability to identify subtle patterns and check data quality. Because the results represent individual runs, small score differences should not be treated as definitive rankings.</p><!-- /wp:paragraph -->\n\n<!-- wp:heading --><h2 class=\"wp-block-heading\">Running the model without a remote inference service</h2><!-- /wp:heading -->\n\n<!-- wp:paragraph --><p>The <a href=\"https://huggingface.co/blog/qwen4\">Hugging Face launch guide</a> documents quantized GGUF releases and compatibility with local inference engines as well as server deployments. Plotly estimates roughly 34 GB for a complete four-bit configuration. Actual memory needs include model-specific quantization overhead, runtime allocations and context state.</p><!-- /wp:paragraph -->\n\n<!-- wp:image {\"id\":41386,\"sizeSlug\":\"large\",\"linkDestination\":\"none\"} --><figure class=\"wp-block-image size-large\"><img src=\"https://bitcoinversus.wordpress.com/wp-content/uploads/2026/12/mac-studio-azuresaturn-cc0.jpg?w=1024\" alt=\"Apple Mac Studio with display, keyboard and trackpad\" class=\"wp-image-41386\" /><figcaption class=\"wp-element-caption\">An example of a desktop workstation, not a benchmark test system. Photograph: <a href=\"https://commons.wikimedia.org/wiki/File:Apple_Studio_Display_and_Mac_Studio_with_Peripherals.jpg\">AzureSaturn / Wikimedia Commons</a>, <a href=\"https://creativecommons.org/publicdomain/zero/1.0/\">CC0 1.0</a>.</figcaption></figure><!-- /wp:image -->\n\n<!-- wp:paragraph --><p>The ability to deploy locally is distinct from demonstrated performance per watt. <a href=\"https://bitcoinversus.tech/2026/12/05/orange-pi-5-pro-cpu-npu-llama-cpp-38-percent-energy-per-token-december-2026/\">Recent CPU–NPU scheduling research</a> illustrates why software placement matters. A practical Qwen evaluation should measure sustained throughput, time to first token, total energy per completed task, accuracy and memory pressure on the target device.</p><!-- /wp:paragraph -->\n\n<!-- wp:embed {\"url\":\"https://www.reddit.com/r/osaurus/comments/1ycv348/qwen435ba3b_is_running_in_osaurus_on_day_zero/\",\"type\":\"rich\",\"providerNameSlug\":\"reddit\",\"responsive\":true} --><figure class=\"wp-block-embed is-type-rich is-provider-reddit wp-block-embed-reddit\"><div class=\"wp-block-embed__wrapper\">\nhttps://www.reddit.com/r/osaurus/comments/1ycv348/qwen435ba3b_is_running_in_osaurus_on_day_zero/\n</div></figure><!-- /wp:embed -->\n\n<!-- wp:heading --><h2 class=\"wp-block-heading\">Open weights expand the deployment options</h2><!-- /wp:heading -->\n\n<!-- wp:paragraph --><p>An Apache-licensed checkpoint can support on-premises applications where private data and operational control matter. It does not eliminate the need to test model behavior, validate tool outputs or review third-party inference code. The release joins <a href=\"https://bitcoinversus.tech/2026/12/05/tether-visionpsy2-490m-850m-on-device-vision-language-ai-december-2026/\">other recent on-device multimodal releases</a> and complements the growing <a href=\"https://bitcoinversus.tech/2026/12/05/sipearl-axelera-rhea1-europa-four-accelerator-ai-server-december-2026/\">inference hardware ecosystem</a>.</p><!-- /wp:paragraph -->\n\n<!-- wp:paragraph --><p>The significance is the widening range of viable deployment choices. Smaller active computation, local weight access and long-context support are promising, but engineers must evaluate the entire system, not just the parameter count on the model's nameplate.</p><!-- /wp:paragraph -->"
   },
@@ -22,15 +22,15 @@
       "og": [
         {
           "name": "og:image",
-          "content": "https://i0.wp.com/bitcoinversus.tech/wp-content/uploads/2026/12/qwen4-local-ai-workstation-watermarked.png?fit=1200%2C630&ssl=1"
+          "content": "https://bitcoinversus.tech/wp-content/uploads/2026/12/cover-41392-1200x630-1.png"
         },
         {
           "name": "og:image:width",
-          "content": "1200"
+          "content": "1024"
         },
         {
           "name": "og:image:height",
-          "content": "630"
+          "content": "538"
         },
         {
           "name": "og:image:alt",
@@ -39,7 +39,7 @@
       ],
       "post": 41392,
       "status": "publish",
-      "cover": 41384,
+      "cover": 41895,
       "video": true,
       "social": true,
       "photo": true,
@@ -54,13 +54,41 @@
       "SmartChart created in HTML; full format library review not performed"
     ],
     "assets": {
-      "cover": 41384,
+      "cover": 41895,
       "photo": 41386
     },
     "sources": [
       "https://huggingface.co/Qwen/Qwen4-35B-A3B",
       "https://huggingface.co/blog/qwen4",
       "https://plotly.com/blog/qwen4-35b-a3b-plotly-data-analytics-bench/"
-    ]
+    ],
+    "cover_correction": {
+      "previous_attachment": 41384,
+      "attachment": 41895,
+      "width": 1200,
+      "height": 630,
+      "public_http": 200,
+      "og": [
+        {
+          "name": "og:image",
+          "content": "https://bitcoinversus.tech/wp-content/uploads/2026/12/cover-41392-1200x630-1.png"
+        },
+        {
+          "name": "og:image:width",
+          "content": "1024"
+        },
+        {
+          "name": "og:image:height",
+          "content": "538"
+        },
+        {
+          "name": "og:image:alt",
+          "content": "Photorealistic illustration of a desktop AI workstation with neon-green BitcoinVersus.tech watermark"
+        }
+      ],
+      "method": "Original artwork resized and reattached",
+      "visual_recheck": "not available",
+      "rotation_cursors": "unchanged"
+    }
   }
 }
