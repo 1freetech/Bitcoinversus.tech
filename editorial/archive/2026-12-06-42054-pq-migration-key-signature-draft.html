@@ -1,0 +1,61 @@
+<!-- wp:paragraph -->
+<p>Independent researcher Deepak Ghengat published a survey of quantum-resistant migration designs on December 6, 2026: the <a href="https://zenodo.org/records/24887505">Zenodo preprint</a> examines exposed Bitcoin keys, signature candidates, proposed consensus changes and migration choices. The accompanying <a href="https://delvingbitcoin.org/t/making-bitcoin-and-elliptic-curve-assets-quantum-safe-a-comprehensive-migration-roadmap/3266">developer-forum announcement</a> identifies a combination of key-hiding outputs, hash-based authorization and a transition policy as the author's preferred direction. The work is a preprint, not a peer-reviewed consensus specification or an announcement of an activated upgrade.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Separate the signature from its verification key</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>The announcement illustrates an important measurement distinction. It lists 1,563 bytes for Falcon-512 and 3,732 bytes for ML-DSA-65 as signature candidate sizes. The <a href="https://www.rfc-editor.org/info/rfc9958/">IETF engineering reference RFC 9958</a> instead lists 666 signature bytes and 897 public-key bytes for the Falcon-derived 512 parameter set, totaling 1,563 bytes. For ML-DSA-44 it lists 2,420 signature bytes and 1,312 public-key bytes, totaling 3,732 bytes. ML-DSA-65 has a 3,309-byte signature and a 1,952-byte public key, totaling 5,261 bytes. These published reference quantities avoid conflating parameter sets and the distinct objects transmitted to a verifier.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":42056,"sizeSlug":"full","linkDestination":"none"} -->
+<figure class="wp-block-image size-full"><img src="https://bitcoinversus.tech/wp-content/uploads/2026/12/pq-migration-signature-public-key-size.png" alt="Raw signature and public key sizes for Falcon-512, ML-DSA-44, ML-DSA-65 and SLH-DSA-128s." class="wp-image-42056" /><figcaption class="wp-element-caption">SmartChart — Signature and public-key components according to <a href="https://www.rfc-editor.org/info/rfc9958/">RFC 9958, Tables 3 and 4</a>. Different security categories; no transaction encoding or witness overhead included.</figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>The <a href="https://csrc.nist.gov/pubs/fips/204/final">FIPS 204</a> module-lattice standard and <a href="https://csrc.nist.gov/pubs/fips/205/final">FIPS 205</a> stateless hash-based standard establish different algorithm families. The 128s SLH-DSA variant combines a 32-byte verification key with a 7,856-byte signature. Falcon-derived designs have much smaller signatures, but implementations and standardization status must be distinguished. Signature length alone cannot establish equivalent security, validation speed or implementation complexity.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:embed {"url":"https://www.youtube.com/watch?v=WZJrN5RKhLE","type":"video","providerNameSlug":"youtube","responsive":true} -->
+<figure class="wp-block-embed is-type-video is-provider-youtube wp-block-embed-youtube"><div class="wp-block-embed__wrapper">
+https://www.youtube.com/watch?v=WZJrN5RKhLE
+</div><figcaption class="wp-element-caption">August 2026 discussion of Bitcoin upgrade paths, BIP-360 and BIP-361; background context, not a presentation of the new preprint. <a href="https://www.youtube.com/watch?v=WZJrN5RKhLE">Original source</a>.</figcaption></figure>
+<!-- /wp:embed -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">What Bitcoin nodes would actually process</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Public keys can be supplied in spending data or committed to through an output construction. Consequently, the sum of raw key and signature sizes does not necessarily equal a witness or transaction's serialized size. The eventual format would determine how nodes obtain keys, how much data must be transmitted, how witness weight applies and how validation work is bounded.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":42057,"sizeSlug":"full","linkDestination":"none"} -->
+<figure class="wp-block-image size-full"><img src="https://bitcoinversus.tech/wp-content/uploads/2026/12/pq-migration-nshield-f3-context.jpg" alt="Historical nCipher nShield F3 hardware security module." class="wp-image-42057" /><figcaption class="wp-element-caption">Cryptographic hardware for context, not equipment from the research. Photo: <a href="https://commons.wikimedia.org/wiki/File:NCipher_nShield_F3_Hardware_Security_Module.jpg">Alexander Klink, Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>; resized.</figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Migration remains a separate engineering problem</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Ghengat's abstract favors a compact routine spending path with a stateless fallback, paired with a time-bounded transition. The paper is <a href="https://zenodo.org/records/24887505">available through Zenodo</a>; this analysis uses the public abstract and announcement, since the full PDF could not be independently retrieved. Our reports on <a href="https://bitcoinversus.tech/2026/12/05/bitcoin-shrincs-single-key-output-601-byte-witness-december-2026/">SHRINCS output design</a>, <a href="https://bitcoinversus.tech/2026/12/06/naest-post-quantum-bitcoin-watch-only-stealth-addresses-december-2026/">watch-only wallet research</a>, <a href="https://bitcoinversus.tech/2026/12/06/galaxy-bitcoin-post-quantum-migration-block-space-16-days-december-2026/">migration block-space estimates</a> and <a href="https://bitcoinversus.tech/2026/12/06/quantum-resistant-bitcoin-qsb-pqb-pqsb-technical-comparison-december-2026/">existing-consensus spending experiments</a> address complementary parts of this problem.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:embed {"url":"https://www.reddit.com/r/btc/comments/1yc3jwx/quantum_isnt_just_a_cryptography_problem_for_btc/","type":"rich","providerNameSlug":"reddit","responsive":true} -->
+<figure class="wp-block-embed is-type-rich is-provider-reddit wp-block-embed-reddit"><div class="wp-block-embed__wrapper">
+https://www.reddit.com/r/btc/comments/1yc3jwx/quantum_isnt_just_a_cryptography_problem_for_btc/
+</div><figcaption class="wp-element-caption">December 3 discussion of Bitcoin's migration and block-space constraints; community perspective rather than validation of the preprint. <a href="https://www.reddit.com/r/btc/comments/1yc3jwx/quantum_isnt_just_a_cryptography_problem_for_btc/">Original source</a>.</figcaption></figure>
+<!-- /wp:embed -->
+
+<!-- wp:paragraph -->
+<p>The <a href="https://delvingbitcoin.org/t/joint-statement-on-post-quantum-signature-prioritization/3166">December 3 joint statement</a> targets draft proposals by the end of January 2027. That remains a research and specification milestone. A usable upgrade also requires reviewed verification rules, compatible wallets and carefully evaluated migration policy. A comparison that distinguishes key sizes, signature sizes and complete transaction costs is a necessary starting point for those decisions.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p><small>Featured cover: original AI-generated cinematic anime editorial illustration, not a portrait of the researcher.</small></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:block {"ref":33935} /-->
