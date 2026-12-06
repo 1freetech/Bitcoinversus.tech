@@ -3,7 +3,7 @@
 Content Engineer v14.0 | independent cryptocurrency market development
 
 WordPress 41535: https://bitcoinversus.tech/2026/12/06/china-usdt-yuan-otc-premium-merchant-quotes-december-2026/
-Status: publish; date: 2026-12-06T03:55:09; featured media: 41536.
+Status: publish; date: 2026-12-06T03:55:09; featured media: 41879.
 
 Deduplication: published WordPress content search for USDT OTC premium found no matching article. EBA report rejected as duplicate of #40436. Draft-wide duplicate search not performed. Independent rotation cursors untouched.
 
@@ -84,3 +84,7 @@ https://www.reddit.com/r/SimpleSwap_io/comments/1x0kg6e/usdt_vs_usdc_the_trust_g
 <!-- wp:paragraph --><p>The episode adds a regional liquidity dimension to our recent coverage of <a href="https://bitcoinversus.tech/2026/12/05/tether-overtakes-ethereum-market-cap-december-5-2026/">Tether’s market-cap ranking</a>, <a href="https://bitcoinversus.tech/2026/12/04/eba-eu-stablecoin-market-value-16-of-45-e-money-tokens/">European stablecoin market concentration</a>, <a href="https://bitcoinversus.tech/2026/12/01/tether-usdt-layerzero-zero-usdt0-cross-chain-transport-november-2026/">USDT cross-chain infrastructure</a> and <a href="https://bitcoinversus.tech/2026/12/06/aave-399-million-liquidations-weth-utilization-december-2026/">Aave’s liquidation response</a>. Future observations should distinguish executable transactions from advertisements and compare equivalent order sizes, time windows and currency references. Until such evidence is available, the larger merchant quotations are best understood as reported individual prices rather than a representative national market rate.</p><!-- /wp:paragraph -->
 
 <!-- wp:paragraph --><p><em>BitcoinVersus.tech reports on financial subjects for informational purposes.</em></p><!-- /wp:paragraph -->
+
+
+## Cover correction — 2026-12-06
+The previously recorded cover #41536 has been superseded by current featured media #41879, original artwork resized to 1200 × 630. Public HTTP 200 and current Open Graph image were verified. Earlier QA notes and source artwork are retained as historical records. Independent pixel/watermark reinspection remains outstanding. No rotation cursor changes.
