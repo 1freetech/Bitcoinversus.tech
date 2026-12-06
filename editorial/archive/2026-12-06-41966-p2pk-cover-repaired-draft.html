@@ -1,0 +1,65 @@
+<!-- wp:paragraph -->
+<p>Bitcoin researcher shridlock published a proposal on December 5, 2026, to release early pay-to-public-key (P2PK) outputs through a shared queue rather than impose an indefinite freeze: the <a href="https://delvingbitcoin.org/t/2009-a-5-year-exit-for-the-early-p2pk-coins-instead-of-a-freeze-and-p2pk-spend-stats-2018-2026/3199">discussion draft</a> proposes accumulating 6.5 BTC of release allowance per block. Based on the author's snapshot of approximately 1.71 million BTC in P2PK outputs, that rate would provide enough allowance for the existing balance in roughly five years under continuous utilization. No consensus change has been adopted.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:embed {"url":"https://www.youtube.com/watch?v=_LiCq8V8LPI","type":"video","providerNameSlug":"youtube","responsive":true} -->
+<figure class="wp-block-embed is-type-video is-provider-youtube wp-block-embed-youtube"><div class="wp-block-embed__wrapper">
+https://www.youtube.com/watch?v=_LiCq8V8LPI
+</div><figcaption class="wp-element-caption">Bitcoin 2026 panel discussing post-quantum soft-fork proposals, including the earlier Hourglass approach; historical context. <a href="https://www.youtube.com/watch?v=_LiCq8V8LPI">Original source</a>.</figcaption></figure>
+<!-- /wp:embed -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">The existing stock and competing release rates</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>A P2PK output contains the public key directly in its locking script. This means public-key exposure is inherent in the output format, rather than arising only when a holder spends from a hash-based address. If a cryptographically relevant quantum computer could derive the associated private key, an ordinary signature alone would not distinguish a legitimate holder from another party possessing that key.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>The researcher reports 1,709,518.79 BTC in 44,439 P2PK outputs at block 978,760. The earlier <a href="https://delvingbitcoin.org/t/hourglass-v2-update/2246">Hourglass V2 proposal</a> would permit a net release of at most 1 BTC per block, alongside a one-spend restriction. At an assumed 144 blocks per day, dividing the outstanding balance by annual release capacity gives about 32.5 years at 1 BTC per block and five years at 6.5 BTC per block. These are simplified capacity calculations, not actual waiting-time forecasts.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":41972,"sizeSlug":"full","linkDestination":"none"} -->
+<figure class="wp-block-image size-full"><img src="https://bitcoinversus.wordpress.com/wp-content/uploads/2026/12/p2pk-modeled-release-duration.png" alt="Modeled full-stock release duration: 32.5 years at 1 BTC per block versus five years at 6.5 BTC per block." class="wp-image-41972" /><figcaption class="wp-element-caption">SmartChart — Author-reported balance divided by assumed release capacity. Source: <a href="https://delvingbitcoin.org/t/2009-a-5-year-exit-for-the-early-p2pk-coins-instead-of-a-freeze-and-p2pk-spend-stats-2018-2026/3199">December 5 discussion</a>.</figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Historical spending and recent activity</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>The author reports 52,351 BTC spent from P2PK outputs from 2018 through December 2, 2026. Another 6,500 BTC moved during December 3–5 through block 978,806, comprising 130 rewards of 50 BTC. These measurements come from a public BigQuery dataset and a partial node cross-check, not an independent replication. The short December interval should not be compared with entire years as though their durations were identical.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":41973,"sizeSlug":"full","linkDestination":"none"} -->
+<figure class="wp-block-image size-full"><img src="https://bitcoinversus.wordpress.com/wp-content/uploads/2026/12/p2pk-historical-spending-2018-dec2026.png" alt="Reported P2PK spending by full calendar year and two partial 2026 intervals." class="wp-image-41973" /><figcaption class="wp-element-caption">SmartChart — Reported BTC spent; final two intervals are unequal and not annualized. Source: <a href="https://delvingbitcoin.org/t/2009-a-5-year-exit-for-the-early-p2pk-coins-instead-of-a-freeze-and-p2pk-spend-stats-2018-2026/3199">researcher's data and methodology</a>.</figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:image {"id":41974,"sizeSlug":"full","linkDestination":"none"} -->
+<figure class="wp-block-image size-full"><img src="https://bitcoinversus.wordpress.com/wp-content/uploads/2026/12/icarus-2012-mining-rig-p2pk-context.jpg" alt="Historical Icarus Bitcoin mining rig in March 2012." class="wp-image-41974" /><figcaption class="wp-element-caption">Early mining hardware for historical context, not equipment associated with the measured outputs. Photograph: <a href="https://commons.wikimedia.org/wiki/File:Icarus_Bitcoin_Mining_rig.jpg">Xiangfu, Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; resized.</figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">A queue does not establish ownership after compromise</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Unlike a strict per-block spend cap, the proposed allowance accumulates while outputs wait. An output can become eligible in full once its turn has accumulated sufficient capacity; execution may occur later. The author proposes advance commitments to a fixed destination and deterministic ordering. An owner who commits before a key compromise may benefit from that constraint, but a competing party with the same signing key could win the initial commitment race. The proposal therefore limits release capacity rather than solving the ownership question in every case.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:embed {"url":"https://www.reddit.com/r/Bitcoin/comments/1prxdut/hourglass_proposal_for_quantum_exposed_coins/","type":"rich","providerNameSlug":"reddit","responsive":true} -->
+<figure class="wp-block-embed is-type-rich is-provider-reddit wp-block-embed-reddit"><div class="wp-block-embed__wrapper">
+https://www.reddit.com/r/Bitcoin/comments/1prxdut/hourglass_proposal_for_quantum_exposed_coins/
+</div><figcaption class="wp-element-caption">Historical community discussion of the original Hourglass concept, not endorsement of the December 5 proposal. <a href="https://www.reddit.com/r/Bitcoin/comments/1prxdut/hourglass_proposal_for_quantum_exposed_coins/">Original source</a>.</figcaption></figure>
+<!-- /wp:embed -->
+
+<!-- wp:paragraph -->
+<p>The discussion complements our reporting on <a href="https://bitcoinversus.tech/2026/12/05/bitcoin-utxo-public-key-exposure-census-follow-up-727-million-btc-december-2026/">public-key exposure</a>, <a href="https://bitcoinversus.tech/2026/12/06/galaxy-bitcoin-post-quantum-migration-block-space-16-days-december-2026/">migration capacity</a>, <a href="https://bitcoinversus.tech/2026/12/06/quantum-resistant-bitcoin-qsb-pqb-pqsb-technical-comparison-december-2026/">experimental spending constructions</a> and <a href="https://bitcoinversus.tech/2026/12/05/bitcoin-developers-post-quantum-signature-proposals-january-2027/">native signature research</a>. The proposed queue applies specifically to P2PK outputs and cannot substitute for post-quantum signature integration. Its ordering, resource requirements, incentives and compatibility with other proposals remain open research questions.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p><small>Featured cover: original AI-generated editorial concept, not a photograph of the historical mining equipment.</small></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:block {"ref":33935} /-->
