@@ -1,0 +1,43 @@
+<!-- wp:paragraph -->
+<p>Luxonis announced the OAK 4 Lite family of depth cameras on December 3, integrating edge inference and stereo perception into a compact enclosure designed for robotic applications. The <a href="https://www.luxonis.com/oak-4-lite">manufacturer's specification page</a> lists 32 TOPS sustained and 52 TOPS peak AI computing performance, an Arm CPU, 8 GB of RAM and 128 GB of storage. The company also offers a version integrating a time-of-flight depth sensor. Preorders have opened, but this is not evidence that every version has shipped.</p>
+<!-- /wp:paragraph -->
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Measuring distance with two cameras</h2>
+<!-- /wp:heading -->
+<!-- wp:paragraph -->
+<p>Stereo depth estimation identifies corresponding image features in two views of the same scene. A calibrated camera pair uses the displacement between those features to estimate distance. In a simplified rectified stereo model, depth equals focal length multiplied by camera separation and divided by disparity. Smaller disparities generally represent more distant objects, and uncertainty in matching can translate into increasing depth error at greater distances.</p>
+<!-- /wp:paragraph -->
+<!-- wp:image {"id":41264,"sizeSlug":"large","linkDestination":"none"} -->
+<figure class="wp-block-image size-large"><img src="https://bitcoinversus.wordpress.com/wp-content/uploads/2026/12/luxonis-context-realsense-tracking-2019.jpg" alt="Historical Intel RealSense camera with tracking software" class="wp-image-41264" /><figcaption class="wp-element-caption">Historical RealSense camera and tracking display, March 2019; contextual photograph, not Luxonis OAK 4 Lite. <a href="https://commons.wikimedia.org/wiki/File:Intel_Realsense,_tracking_program_in_the_background.jpg">Syced / Wikimedia Commons</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>.</figcaption></figure>
+<!-- /wp:image -->
+<!-- wp:paragraph -->
+<p>The new camera uses a one-megapixel global-shutter stereo pair with a 75 mm baseline, alongside a 48-megapixel color camera. The optional time-of-flight sensor supplies 804 by 672 depth samples at 30 frames per second. Time-of-flight sensing estimates distance from the travel time or phase behavior of emitted and returned light. Combining the two approaches can help where one measurement method has weak confidence, although reflective surfaces, ambient illumination and calibration errors remain relevant.</p>
+<!-- /wp:paragraph -->
+<!-- wp:embed {"url":"https://www.youtube.com/watch?v=zyOlMOpLPbI","type":"video","providerNameSlug":"youtube","responsive":true} -->
+<figure class="wp-block-embed is-type-video is-provider-youtube wp-block-embed-youtube"><div class="wp-block-embed__wrapper">
+https://www.youtube.com/watch?v=zyOlMOpLPbI
+</div></figure>
+<!-- /wp:embed -->
+<!-- wp:paragraph -->
+<p>The manufacturer's December 2025 OAK 4 platform introduction explains the earlier product architecture; it is not a test of the newly announced Lite models.</p>
+<!-- /wp:paragraph -->
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Processing perception at the sensor</h2>
+<!-- /wp:heading -->
+<!-- wp:paragraph -->
+<p>At the advertised depth resolution and frame rate, a raw depth stream contains approximately 16.2 million samples per second before filtering or compression. If each sample is represented by two bytes, this hypothetical stream would require about 32.4 MB/s before protocol overhead. Processing detections and depth locally could reduce the data transferred to another computer. Actual network load depends on output encoding, additional video streams and application configuration.</p>
+<!-- /wp:paragraph -->
+<!-- wp:embed {"url":"https://www.reddit.com/r/ROS/comments/1ybwnuk/what_would_you_want_from_depthairos_on_a_new_rvc4/","type":"rich","providerNameSlug":"reddit","responsive":true} -->
+<figure class="wp-block-embed is-type-rich is-provider-reddit wp-block-embed-reddit"><div class="wp-block-embed__wrapper">
+https://www.reddit.com/r/ROS/comments/1ybwnuk/what_would_you_want_from_depthairos_on_a_new_rvc4/
+</div></figure>
+<!-- /wp:embed -->
+<!-- wp:paragraph -->
+<p>The December 3 discussion was posted by a Luxonis employee seeking ROS integration feedback. It is relevant manufacturer-community communication rather than independent testing. The <a href="https://discourse.openrobotics.org/t/oak-4-lite-on-device-neural-stereo-and-optional-tof-fusion-and-a-question-about-depthai-ros/60540">corresponding Open Robotics discussion</a> indicates that shipment schedules differ across variants. Robot integrators should evaluate measured depth error, timestamp synchronization, latency, temperature and sustained inference performance. Peak TOPS alone cannot establish control-loop responsiveness or suitability for safety-critical obstacle detection.</p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph -->
+<p>Integrators should also test the complete perception pipeline with moving objects, not merely static calibration targets. A depth map that arrives late can be unsuitable for closed-loop control even when its individual range measurements are accurate.</p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph -->
+<p>Related coverage: <a href="https://bitcoinversus.tech/2026/12/05/elliptic-labs-four-smartphone-launches-virtual-sensors-december-2026/">software-defined sensing</a>; <a href="https://bitcoinversus.tech/2026/12/04/osrtc-020-robot-encoder-feedback-resolution-turn-counts-position-validity/">position feedback</a>; <a href="https://bitcoinversus.tech/2026/12/05/euclyd-first-silicon-8nm-4-1-picojoule-fpmac-december-2026/">edge computation efficiency</a>; <a href="https://bitcoinversus.tech/2026/12/05/htc-vivee-pocket-ai-companion-four-markets-december-2026/">interactive sensing systems</a>. BitcoinVersus.tech.</p>
+<!-- /wp:paragraph -->
