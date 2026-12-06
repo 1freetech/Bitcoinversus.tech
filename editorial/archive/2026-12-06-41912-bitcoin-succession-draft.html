@@ -1,0 +1,65 @@
+<!-- wp:paragraph -->
+<p>Independent researcher Louise Bishop published a preliminary Bitcoin consensus proposal on December 6, 2026: a possible recovery mechanism for heirs and delegates who hold an advance-signed transaction but cannot complete a migration before a hypothetical legacy-signature cutoff. The <a href="https://delvingbitcoin.org/t/post-quantum-succession-for-outputs-that-cannot-migrate-heirs-delegates-and-the-bip-361-cutoff/3261">pre-BIP discussion</a> explores a narrow exception to the restrictions contemplated by BIP-361. It has not been adopted or demonstrated as an active Bitcoin feature.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:embed {"url":"https://www.youtube.com/watch?v=kp0NbQSnMhE","type":"video","providerNameSlug":"youtube","responsive":true} -->
+<figure class="wp-block-embed is-type-video is-provider-youtube wp-block-embed-youtube"><div class="wp-block-embed__wrapper">
+https://www.youtube.com/watch?v=kp0NbQSnMhE
+</div><figcaption class="wp-element-caption">February 2026 tutorial on existing Nunchuk inheritance functionality; background context, not a demonstration of the proposed mechanism. <a href="https://www.youtube.com/watch?v=kp0NbQSnMhE">Original source</a>.</figcaption></figure>
+<!-- /wp:embed -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Why inheritance complicates migration</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>The <a href="https://bitcoin.org/bip/361/">BIP-361 draft</a> contemplates restrictions on creating and spending outputs reliant on legacy signatures once a post-quantum alternative exists. Its current text describes an initial transition at 160,000 blocks after activation, followed by tighter spending requirements two years later. Those are proposed relative intervals, not calendar deadlines or existing consensus rules. A person who becomes incapacitated during such a transition may be unable to prepare a replacement transaction.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Inheritance and delegation create a different problem from ordinary migration: the person expected to recover the funds may not possess the original spending key. A recovery plan prepared years earlier could also depend on signatures that a future network no longer accepts in isolation. The question is whether additional evidence of prior authorization can preserve the intended transfer without letting a newly compromised legacy key override the owner's instructions.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Advance authorization and delayed recovery</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Bishop's draft would establish recovery conditions before the cutoff, including keys representing different participants and a restricted destination. An owner would prepare a transaction in advance. A qualifying participant would subsequently notify the network of the intended recovery using post-quantum authorization. A waiting period would permit cancellation by the owner; the eventual transfer would remain subject to the original spending conditions and the newly specified restrictions.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":41913,"sizeSlug":"full","linkDestination":"none"} -->
+<figure class="wp-block-image size-full"><img src="https://bitcoinversus.wordpress.com/wp-content/uploads/2026/12/bitcoin-post-quantum-succession-flow.png" alt="Conceptual succession flow, with advance enrollment and signing, an announcement, waiting period, possible cancellation and recovery to a fixed destination." class="wp-image-41913" /><figcaption class="wp-element-caption">SmartChart — Conceptual recovery sequence based on the <a href="https://delvingbitcoin.org/t/post-quantum-succession-for-outputs-that-cannot-migrate-heirs-delegates-and-the-bip-361-cutoff/3261">December 6 discussion</a>. No delay duration or activation height has been established.</figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>Unlike a legal inheritance proceeding, the proposed protocol would not determine whether someone has died or become incapacitated. A role would demonstrate possession of appropriate cryptographic credentials. Existing work such as <a href="https://github.com/bitcoin/bips/blob/master/bip-0128.mediawiki">BIP-128</a> addresses interchange of timelock recovery plans; Bishop's proposal asks how an advance authorization could remain usable across a future signature transition.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":41914,"sizeSlug":"full","linkDestination":"none"} -->
+<figure class="wp-block-image size-full"><img src="https://bitcoinversus.wordpress.com/wp-content/uploads/2026/12/bitcoin-succession-coldcard-historical-photo.png" alt="Historical Coinkite Coldcard hardware wallet." class="wp-image-41914" /><figcaption class="wp-element-caption">Contextual hardware photograph, not a prototype supporting the proposed consensus rules. <a href="https://commons.wikimedia.org/wiki/File:Coinkite_Coldcard_Hardware_Wallet_(31093568118).png">Gareth Halfacree, Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>; resized.</figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:embed {"url":"https://www.reddit.com/r/Bitcoin/comments/1ua0w2m/how_are_you_handling_inheritancesuccession_for/","type":"rich","providerNameSlug":"reddit","responsive":true} -->
+<figure class="wp-block-embed is-type-rich is-provider-reddit wp-block-embed-reddit"><div class="wp-block-embed__wrapper">
+https://www.reddit.com/r/Bitcoin/comments/1ua0w2m/how_are_you_handling_inheritancesuccession_for/
+</div><figcaption class="wp-element-caption">June 2026 community discussion of Bitcoin succession; contextual reader perspectives, not evidence that the proposal works. <a href="https://www.reddit.com/r/Bitcoin/comments/1ua0w2m/how_are_you_handling_inheritancesuccession_for/">Original source</a>.</figcaption></figure>
+<!-- /wp:embed -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Unresolved constraints</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>The draft would not rescue coins whose owners never enrolled them or left no suitable transaction. It also depends on an enrollment preceding any cryptographic compromise. Questions remain about chain reorganizations, storage and validation costs, fee constraints, and compatibility with a future BIP-361 specification. Bishop also discloses a UK patent application and describes a licensing grant; the application and its legal scope have not been independently verified.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>The distinction complements our coverage of <a href="https://bitcoinversus.tech/2026/12/06/galaxy-bitcoin-post-quantum-migration-block-space-16-days-december-2026/">migration capacity</a>, <a href="https://bitcoinversus.tech/2026/12/06/naest-post-quantum-bitcoin-watch-only-stealth-addresses-december-2026/">wallet functionality</a>, <a href="https://bitcoinversus.tech/2026/12/06/quantum-resistant-bitcoin-qsb-pqb-pqsb-technical-comparison-december-2026/">experimental spending constructions</a> and <a href="https://bitcoinversus.tech/2026/12/05/bitcoin-developers-post-quantum-signature-proposals-january-2027/">native signature research</a>. Together these address separate layers of transition planning. Succession is ultimately an authorization problem as well as a cryptographic one; the draft is an invitation to review that problem, not a recovery procedure available to Bitcoin holders today.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p><small>Featured cover: original AI-generated photorealistic editorial concept.</small></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:block {"ref":33935} /-->
