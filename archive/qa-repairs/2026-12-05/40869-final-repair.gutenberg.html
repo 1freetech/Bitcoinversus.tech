@@ -1,0 +1,81 @@
+<!-- wp:paragraph -->
+<p>Researchers affiliated with Meta AI and New York University have proposed an alternative to maintaining separate draft-model context caches: their December 2 preprint, <a href="https://arxiv.org/abs/2612.02985">LinearSpec</a>, reports 17.1% faster decoding than DFlash and 8.6% faster than DSpark on a pooled collection of 160 long page-image document tasks using Qwen3.5-4B. Neither percentage is a universal improvement in AI inference.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Why draft tokens need memory</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>A language model ordinarily produces tokens in sequence. Speculative decoding instead asks a drafter to propose several tokens and lets the target model validate the proposal together. Correctly implemented verification preserves the target model’s output behavior; speculative guesses do not become authoritative merely because they were generated quickly. The trade-off is extra work for proposals that the target ultimately rejects.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:embed {"url":"https://www.youtube.com/watch?v=kdo7KMAQcrE","type":"video","providerNameSlug":"youtube","responsive":true} -->
+<figure class="wp-block-embed is-type-video is-provider-youtube wp-block-embed-youtube"><div class="wp-block-embed__wrapper">
+https://www.youtube.com/watch?v=kdo7KMAQcrE
+</div><figcaption class="wp-element-caption">Modal inference engineer Shankha Biswas discusses speculative decoding in a technical talk with a live demonstration. Earlier industry background, not a presentation of the LinearSpec research. <a href="https://www.youtube.com/watch?v=kdo7KMAQcrE">Original source.</a></figcaption></figure>
+<!-- /wp:embed -->
+
+<!-- wp:paragraph -->
+<p>The engineering challenge is familiar from <a href="https://bitcoinversus.tech/2026/12/01/sram-dram-hbm-ai-inference-memory-architecture-kv-cache-december-2026/">AI inference memory architecture</a>: long contexts increase the demand for memory, and additional cache allocations compete with requests already resident on the accelerator. A speculative decoder that needs less duplicated state can potentially leave more memory available for useful work.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Reading the target’s existing state</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Haiyu Wang, Sai Qian Zhang and Steven Li exploit the hybrid architecture of Qwen3.5, combining recurrent Gated DeltaNet state with attention caches. Their four-layer drafter reads the target’s stored context rather than precomputing a separate draft cache. The target model still performs verification. The approach relies on the architecture and the trained drafter, so transferring it to a different model is not a simple configuration change.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Consider a separate illustrative calculation. At the paper’s reported DFlash cache cost of 24 KiB per token, 131,072 context tokens require 3 GiB of draft cache storage, excluding allocator overhead and other model allocations. Avoiding that allocation is not equivalent to removing all GPU memory use. <a href="https://bitcoinversus.tech/2026/11/25/gputaskman-open-source-gpu-task-manager-vram-local-ai-2026/">VRAM measurement</a> must account for weights, activations and the target cache as well.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">The workload determines the benefit</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>The paper’s Table 11 reports Qwen3.5-4B decode-speed gains over DFlash and DSpark across long-text prompt lengths. On short text the gains over those baselines were +0.6% and −7.8%, respectively. On the pooled 128K page-image document set, the corresponding gains were +17.1% and +8.6%. Those comparisons use different workload groups, not an extrapolated performance curve.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":40870,"sizeSlug":"full","linkDestination":"none"} -->
+<figure class="wp-block-image size-full"><img src="https://bitcoinversus.wordpress.com/wp-content/uploads/2026/12/linearspec-context-length-decode-gains.png" alt="LinearSpec decoding speed gains at 8K, 32K and 128K context lengths: 4.2%, 14.7%, 28.7% versus DFlash and 1.1%, 8.9%, 27.1% versus DSpark." class="wp-image-40870" /><figcaption class="wp-element-caption">Selected long-text results, including synthetic retrieval tasks. Table 11, p. 21, arXiv:2612.02985v1. DFlash: +4.2%, +14.7%, +28.7%; DSpark: +1.1%, +8.9%, +27.1%. Not the page-image document benchmark.</figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>Production teams should measure time to first token, output-token latency and throughput at the intended concurrency. As our <a href="https://bitcoinversus.tech/2026/12/03/mlperf-client-2-5-local-ai-agent-benchmark-december-2026/">MLPerf Client analysis</a> emphasizes, an improvement in one rate does not establish an improvement in every user-facing metric.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:embed {"url":"https://www.reddit.com/r/LocalLLaMA/comments/1xdqgps/revolta_012_dflash_speculative_decoding_running/","type":"rich","providerNameSlug":"reddit","responsive":true} -->
+<figure class="wp-block-embed is-type-rich is-provider-reddit wp-block-embed-reddit"><div class="wp-block-embed__wrapper">
+https://www.reddit.com/r/LocalLLaMA/comments/1xdqgps/revolta_012_dflash_speculative_decoding_running/
+</div><figcaption class="wp-element-caption">October 23 community release post from the ReVolta maintainer illustrates how speculative decoding performance can vary by workload and concurrency on a different model and hardware. Self-reported results are not directly comparable with LinearSpec. <a href="https://www.reddit.com/r/LocalLLaMA/comments/1xdqgps/revolta_012_dflash_speculative_decoding_running/">Original source.</a></figcaption></figure>
+<!-- /wp:embed -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Original research</h2>
+<!-- /wp:heading -->
+
+<!-- wp:shortcode -->
+[googleapps domain="docs" dir="viewer" query="url=https%3A%2F%2Fbitcoinversus.wordpress.com%2Fwp-content%2Fuploads%2F2026%2F12%2Flinearspec-arxiv-2612-02985-v1.pdf&amp;embedded=true" width="100%" height="720" /]
+<!-- /wp:shortcode -->
+
+<!-- wp:paragraph -->
+<p><a href="https://bitcoinversus.wordpress.com/wp-content/uploads/2026/12/linearspec-arxiv-2612-02985-v1.pdf">LinearSpec — 40-page PDF</a> — open the PDF directly if the embedded reader is unavailable.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Wang, Zhang and Li, <a href="https://arxiv.org/abs/2612.02985">arXiv:2612.02985v1</a>, December 2, 2026. Unchanged PDF reproduced under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>LinearSpec is a promising systems technique rather than a new general-purpose model or a commercial deployment guarantee. Its value is the possibility of making long-context decoding less costly in memory and time. The remaining question is how the approach behaves across real deployments, including workloads that favor shorter prompts and different models. <a href="https://bitcoinversus.tech/2026/11/30/krafton-raon-1-mini-256k-context-24gb-gpu-november-2026/">Long-context model design</a> and efficient serving are complementary engineering problems.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":41354,"sizeSlug":"full","linkDestination":"none"} -->
+<figure class="wp-block-image size-full"><img src="https://bitcoinversus.wordpress.com/wp-content/uploads/2026/12/zuzu-fujitsu-document-scanner.jpg" alt="Fujitsu ScanSnap document scanner with its duplex mechanism open." class="wp-image-41354" /><figcaption class="wp-element-caption">Zuzu, March 7, 2009, CC BY-SA 3.0. Document digitization hardware shown as context, not equipment used by the LinearSpec researchers; resized. <a href="https://commons.wikimedia.org/wiki/File:Fujitsu_ScanSnap_fi-5100C_duplex_scanner_open.jpeg">Original photograph</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">License</a>.</figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:block {"ref":33935} /-->
