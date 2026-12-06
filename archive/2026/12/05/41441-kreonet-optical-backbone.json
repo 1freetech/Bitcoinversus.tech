@@ -1,0 +1,73 @@
+{
+  "publication": {
+    "id": 41441,
+    "status": "publish",
+    "date": "2026-12-05T21:53:22",
+    "link": "https://bitcoinversus.tech/2026/12/05/south-korea-kreonet-11-1tbps-backbone-1-6tbps-wavelength-december-2026/",
+    "categories": [
+      5812,
+      6
+    ],
+    "featured_media": 41430,
+    "title": "South Korea Expands KREONET Research Backbone 85% to 11.1 Tbps With 1.6 Tbps Optical Link",
+    "content": "<!-- wp:paragraph --><p>South Korea has expanded the capacity of its scientific research network: on December 1, 2026, the Korea Institute of Science and Technology Information (KISTI) announced completion of an upgrade to KREONET, lifting the aggregate domestic backbone from 6 to 11.1 terabits per second. The project completion briefing took place November 30. <a href=\"https://kreonet.net/eng/about/pageView/906\">KREONET’s official history</a> lists the new aggregate capacity alongside 1.6 Tb/s transmission technology.</p><!-- /wp:paragraph -->\n\n<!-- wp:paragraph --><p><a href=\"https://en.sedaily.com/business/2026/12/02/korea-links-gpus-supercomputers-on-16tbps-national-ai\">Seoul Economic Daily reported</a> that the Seoul–Daejeon backbone section, extending more than 200 kilometers, uses 1.6 Tb/s on a single wavelength over existing fiber infrastructure. The upgrade represents an 85% increase in aggregate domestic transmission capacity, not an 11.1 Tb/s connection available to every endpoint.</p><!-- /wp:paragraph -->\n\n<!-- wp:embed {\"url\":\"https://www.youtube.com/watch?v=zUkCeVrcX10\",\"type\":\"video\",\"providerNameSlug\":\"youtube\",\"responsive\":true} --><figure class=\"wp-block-embed is-type-video is-provider-youtube wp-block-embed-youtube\"><div class=\"wp-block-embed__wrapper\">\nhttps://www.youtube.com/watch?v=zUkCeVrcX10\n</div></figure><!-- /wp:embed -->\n\n<!-- wp:paragraph --><p>KISTI’s earlier video introduces the research network and its role in carrying scientific datasets; it is not footage of the December upgrade.</p><!-- /wp:paragraph -->\n\n<!-- wp:heading --><h2 class=\"wp-block-heading\">Moving 100 terabytes in eight minutes</h2><!-- /wp:heading -->\n\n<!-- wp:paragraph --><p>At an ideal line rate of 1.6 Tb/s, transferring 100 decimal terabytes takes 500 seconds, or eight minutes and twenty seconds. A 400 Gb/s link would take four times as long under identical assumptions. Actual application throughput will depend on transport overhead, storage performance, competing traffic, congestion control and endpoint configuration.</p><!-- /wp:paragraph -->\n\n<!-- wp:html --><figure aria-label=\"Calculated ideal transfer time for 100 terabytes at 400, 800 and 1600 gigabits per second\"><div style=\"background:#080808;color:#e6e6e6;padding:20px\"><strong style=\"font-size:20px\">100 TB transfer | Ideal time</strong><p>SmartChart #13 · Horizontal lollipop · lower is faster</p><div style=\"margin:18px 0\"><div>400 Gb/s — <strong>33m 20s</strong></div><div style=\"position:relative;height:22px;margin:0 8px\"><div style=\"position:absolute;top:10px;height:3px;width:100%;background:#ff941f\"></div><div style=\"position:absolute;top:4px;left:100%;transform:translateX(-50%);width:15px;height:15px;border-radius:50%;background:#ff941f\"></div></div></div><div style=\"margin:18px 0\"><div>800 Gb/s — <strong>16m 40s</strong></div><div style=\"position:relative;height:22px;margin:0 8px\"><div style=\"position:absolute;top:10px;height:3px;width:50%;background:#ff941f\"></div><div style=\"position:absolute;top:4px;left:50%;transform:translateX(-50%);width:15px;height:15px;border-radius:50%;background:#ff941f\"></div></div></div><div style=\"margin:18px 0\"><div>1.6 Tb/s — <strong>8m 20s</strong></div><div style=\"position:relative;height:22px;margin:0 8px\"><div style=\"position:absolute;top:10px;height:3px;width:25%;background:#39ff14\"></div><div style=\"position:absolute;top:4px;left:25%;transform:translateX(-50%);width:15px;height:15px;border-radius:50%;background:#39ff14\"></div></div></div><div style=\"display:flex;justify-content:space-between;font-size:12px\"><span>0</span><span>500</span><span>1,000</span><span>1,500</span><span>2,000 s</span></div><p style=\"font-size:13px\">Calculated: 100 × 10¹² bytes × 8 ÷ line rate. No overhead or congestion included. 400 and 800 Gb/s are illustrative comparisons, not measured KREONET transfer results.</p><small style=\"color:#39ff14\">BitcoinVersus.tech</small></div><figcaption>Original SmartChart using decimal units and a zero baseline. The 1.6 Tb/s scenario matches KISTI's reported theoretical transfer time.</figcaption></figure><!-- /wp:html -->\n\n<!-- wp:heading --><h2 class=\"wp-block-heading\">One wavelength is not the entire backbone</h2><!-- /wp:heading -->\n\n<!-- wp:paragraph --><p>Coherent optical transmission uses amplitude and phase information, digital signal processing and error correction to recover data after propagation through fiber. The optical line rate is distinct from client-side Ethernet interface rates, and a wavelength is only one channel in a broader transport system. Multiple links and wavelengths contribute to the aggregate backbone figure.</p><!-- /wp:paragraph -->\n\n<!-- wp:paragraph --><p><a href=\"https://www.ciena.com/about/newsroom/press-releases/kisti-leverages-cienas-optical-and-routing-and-switching-solutions-to-advance-science-and-research-networks\">Ciena’s December 3 announcement</a> identifies WaveLogic 6 Extreme for international network upgrades and a long-haul link on the 820 km domestic NDeX ring connecting Seoul, Daejeon and Busan. It also identifies 400GE and 800GE client interfaces. <a href=\"https://www.dongascience.com/en/news/81158\">DongA Science</a> reports that the dedicated NDeX backbone has 1.8 Tb/s of aggregate capacity. These are separate network metrics, not interchangeable measurements.</p><!-- /wp:paragraph -->\n\n<!-- wp:image {\"id\":41431,\"sizeSlug\":\"large\",\"linkDestination\":\"none\"} --><figure class=\"wp-block-image size-large\"><img src=\"https://bitcoinversus.wordpress.com/wp-content/uploads/2026/12/ams-ix-fiber-patch-panel-fabienne-serriere.jpg?w=1024\" alt=\"Optical fiber patch cords at the Amsterdam Internet Exchange\" class=\"wp-image-41431\" /><figcaption class=\"wp-element-caption\">Optical patch panel at AMS-IX in Amsterdam, photographed in 2008; not KREONET equipment. Photo: <a href=\"https://commons.wikimedia.org/wiki/File:AMS-IX_optical_patch_panel.jpg\">Fabienne Serriere / Wikimedia Commons</a>, <a href=\"https://creativecommons.org/licenses/by-sa/3.0/\">CC BY-SA 3.0</a>; resized for display.</figcaption></figure><!-- /wp:image -->\n\n<!-- wp:heading --><h2 class=\"wp-block-heading\">Why scientific computing needs the transport layer</h2><!-- /wp:heading -->\n\n<!-- wp:paragraph --><p>Research groups increasingly share large simulation outputs, telescope observations and AI datasets across institutions. A faster optical backbone can shorten transfers between facilities, but it does not make geographically distributed GPUs equivalent to accelerators inside a single tightly coupled training cluster. Propagation delay and collective communication patterns still matter, as illustrated by <a href=\"https://bitcoinversus.tech/2026/12/05/temporank-gpu-placement-optical-circuit-switching-december-2026/\">research on GPU placement and optical circuit switching</a>.</p><!-- /wp:paragraph -->\n\n<!-- wp:paragraph --><p>The following separate community discussion covers coherent optical technology; it is background material, not a report on the Korean deployment.</p><!-- /wp:paragraph -->\n\n<!-- wp:embed {\"url\":\"https://www.reddit.com/r/Ciena/comments/1t04zm4/the_role_of_coherent_optics_inside_the_data_center/\",\"type\":\"rich\",\"providerNameSlug\":\"reddit\",\"responsive\":true} --><figure class=\"wp-block-embed is-type-rich is-provider-reddit wp-block-embed-reddit\"><div class=\"wp-block-embed__wrapper\">\nhttps://www.reddit.com/r/Ciena/comments/1t04zm4/the_role_of_coherent_optics_inside_the_data_center/\n</div></figure><!-- /wp:embed -->\n\n<!-- wp:paragraph --><p>The development complements <a href=\"https://bitcoinversus.tech/2026/12/03/cc-communications-ribbon-nevada-data-center-interconnect-wave-dark-fiber/\">data-center interconnect deployments</a> and <a href=\"https://bitcoinversus.tech/2026/12/05/ayar-mediatek-tsmc-coupe-optical-engine-tapeout-200g-wavelength-december-2026/\">optical-engine development</a>, though the technologies address different transmission distances. For operators, the next useful evidence is measured application throughput, availability and sustained utilization, rather than aggregate capacity alone. As <a href=\"https://bitcoinversus.tech/2026/12/05/vietnam-starmason-480-million-90mw-data-center-groundbreaking-december-2026/\">regional data-center expansion</a> continues, optical transport will increasingly determine how effectively geographically separated compute and storage resources can be shared.</p><!-- /wp:paragraph -->"
+  },
+  "editorial": {
+    "version": "14.0",
+    "rotation": 9,
+    "next_category": 10,
+    "independent_rotations": "unchanged",
+    "qa": {
+      "http": 200,
+      "visibility": "public",
+      "post": 41441,
+      "status": "publish",
+      "cover": 41430,
+      "video": true,
+      "social": true,
+      "photo": true,
+      "chart": true,
+      "missingAlt": {
+        "total": 0,
+        "items": []
+      },
+      "og": [
+        {
+          "name": "og:image",
+          "content": "https://i0.wp.com/bitcoinversus.tech/wp-content/uploads/2026/12/kreonet-korea-fiber-oil-painting-watermarked.png?fit=1200%2C630&ssl=1"
+        },
+        {
+          "name": "og:image:width",
+          "content": "1200"
+        },
+        {
+          "name": "og:image:height",
+          "content": "630"
+        },
+        {
+          "name": "og:image:alt",
+          "content": "Oil-painted optical network rack and Seoul skyline, with BitcoinVersus.tech watermark"
+        }
+      ]
+    },
+    "chart_selection": {
+      "catalog_review": "40 base + 40 extension + 20 additional formats screened; #13 lollipop compares three calculated ideal transfer durations on common zero scale",
+      "rendering": "HTML/CSS"
+    },
+    "limitations": [
+      "Interactive playback and actual mobile visual layout not independently verified",
+      "Video is earlier KREONET introduction; social post is contextual coherent optics discussion; photo depicts AMS-IX rather than KREONET",
+      "Next category recorded in archive only; no unrelated cursor changed"
+    ],
+    "assets": {
+      "cover": 41430,
+      "photo": 41431
+    },
+    "sources": [
+      "https://kreonet.net/eng/about/pageView/906",
+      "https://en.sedaily.com/business/2026/12/02/korea-links-gpus-supercomputers-on-16tbps-national-ai",
+      "https://www.ciena.com/about/newsroom/press-releases/kisti-leverages-cienas-optical-and-routing-and-switching-solutions-to-advance-science-and-research-networks",
+      "https://www.dongascience.com/en/news/81158"
+    ]
+  }
+}
