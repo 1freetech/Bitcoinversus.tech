@@ -1,0 +1,85 @@
+<!-- wp:paragraph -->
+<p>Espresso Systems researchers including Yale computer science professor Ben Fisch and New York University professor Benedikt Bünz have demonstrated experimental post-quantum Bitcoin spending on mainnet: their Practical Quantum Safe Bitcoin (PQSB) construction uses existing consensus rules without a soft fork. Following the December 4 announcement, a <a href="https://delvingbitcoin.org/t/practical-quantum-safe-bitcoin/3228">December 5 technical disclosure</a> identifies four distinct mainnet spends and reports their security targets, relay paths and signing costs. Bitcoin network compatibility is not equivalent to proven quantum security.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>The following December 1 video offers broader context on quantum threats to Bitcoin and predates the PQSB announcement.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:embed {"url":"https://www.youtube.com/watch?v=HjROUqO3bbM","type":"video","providerNameSlug":"youtube","responsive":true} -->
+<figure class="wp-block-embed is-type-video is-provider-youtube wp-block-embed-youtube"><div class="wp-block-embed__wrapper">
+https://www.youtube.com/watch?v=HjROUqO3bbM
+</div></figure>
+<!-- /wp:embed -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Four mainnet demonstrations</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>The authors identify three standard SegWit P2WSH spends: <a href="https://mempool.space/tx/aa73b4816285c47069c989753a756c0afe24924a7140fd4456d8c1459e3bc8b7">block 978,456</a> (about 80.2 classical forgery bits, Luxor), <a href="https://mempool.space/tx/fa160ab0659890d7d6945f63fd84448b074f1592d476b4fed931254778cd57b4">block 978,542</a> (88.09 bits, F2Pool), and <a href="https://mempool.space/tx/d3bbe6673309c8ab83bd88efaa1fb1752227e9c2c39e7dfbff68839a0a295840">block 978,653</a> (91.42 bits). The nonstandard legacy spend in <a href="https://mempool.space/tx/ec6e77343c41b96a5bd141687aabf792ef4d2dd151bb6d439701372249b445f2">block 978,560</a> targeted approximately 124 bits and was mined directly by MARA Pool. These are author-reported transaction records with explorer references, not an independent full-node security audit.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":41478,"sizeSlug":"full","linkDestination":"none"} -->
+<figure class="wp-block-image size-full"><img src="https://bitcoinversus.wordpress.com/wp-content/uploads/2026/12/pqsb-mainnet-forgery-targets-smartchart.png" alt="Four reported mainnet spends plotted by block height and classical forgery target: 80.2, 88.09, 124 and 91.42 bits." class="wp-image-41478" /><figcaption class="wp-element-caption">SmartChart 01 — Reported mainnet spends, not quantum security bits. Source: <a href="https://delvingbitcoin.org/t/practical-quantum-safe-bitcoin/3228">authors’ December 5 disclosure</a>.</figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Why the construction matters</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Bitcoin Script cannot directly hash the complete transaction as a message for a general-purpose hash-based signature. PQSB combines hash commitments and a transaction-dependent puzzle, using existing signature-verification machinery to connect a spending transaction with previously committed data. The researchers' approach avoids elliptic-curve operations during the expensive off-chain search, while still using existing Bitcoin Script verification operations.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>For the legacy 124-bit setting, thirty RTX 5090 regtest runs averaged 0.76 seconds of solver work and 2.36 seconds of elapsed time. Five Apple M3 MacBook Pro trials averaged 16.7 seconds in the solver and 17.1 seconds total. These are benchmark results, not confirmation times. A separate 88.09-bit mainnet SegWit spend required 147 seconds of search on an RTX 5090.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":41479,"sizeSlug":"full","linkDestination":"none"} -->
+<figure class="wp-block-image size-full"><img src="https://bitcoinversus.wordpress.com/wp-content/uploads/2026/12/pqsb-security-signing-time-smartchart.png" alt="Projected RTX 5090 search times at seven forgery targets, using a logarithmic seconds axis." class="wp-image-41479" /><figcaption class="wp-element-caption">SmartChart 02 — Projected search costs for selected legacy and newer SegWit multi-position-pin configurations. These are modeled expectations based on measured component rates, not the earlier mainnet layouts or measured elapsed times. Source: <a href="https://delvingbitcoin.org/t/practical-quantum-safe-bitcoin/3228">December 5 technical disclosure</a>.</figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:image {"id":40805,"sizeSlug":"large","linkDestination":"none"} -->
+<figure class="wp-block-image size-large"><img src="https://bitcoinversus.wordpress.com/wp-content/uploads/2026/12/espresso-pqsb-rtx-5090.png?w=1024" alt="Side view of a Palit GeForce RTX 5090 graphics card" class="wp-image-40805" /><figcaption class="wp-element-caption">An RTX 5090 model, illustrative of the GPU class used in the research; not the actual test card. Photo: <a href="https://commons.wikimedia.org/wiki/File:Palit_GeForce_RTX_5090_Gamerock_20250530_HOF3992.png">PantheraLeo1359531</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Original research and community discussion</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>The <a href="https://github.com/EspressoSystems/PQSB">open-source repository</a> includes implementation code, benchmark records and Lean formalizations. The research paper is available below and at its <a href="https://github.com/EspressoSystems/PQSB/blob/main/Paper/introspection-pqsb.pdf">original repository location</a>.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:shortcode -->
+[googleapps domain="docs" dir="viewer" query="url=https%3A%2F%2Fbitcoinversus.wordpress.com%2Fwp-content%2Fuploads%2F2026%2F12%2Fpractical-quantum-safe-bitcoin.pdf&amp;embedded=true" width="100%" height="720" /]
+<!-- /wp:shortcode -->
+
+<!-- wp:paragraph -->
+<p><a href="https://bitcoinversus.wordpress.com/wp-content/uploads/2026/12/practical-quantum-safe-bitcoin.pdf">Open the PDF directly</a> if the embedded viewer does not load. Authors: gets, Ben Fisch and Benedikt Bünz; Espresso Systems.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:embed {"url":"https://www.reddit.com/r/Bitcoin/comments/1yctpkv/the_first_practical_path_to_quantumsafe_bitcoin/","type":"rich","providerNameSlug":"reddit","responsive":true} -->
+<figure class="wp-block-embed is-type-rich is-provider-reddit wp-block-embed-reddit"><div class="wp-block-embed__wrapper">
+https://www.reddit.com/r/Bitcoin/comments/1yctpkv/the_first_practical_path_to_quantumsafe_bitcoin/
+</div></figure>
+<!-- /wp:embed -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Mainnet acceptance is not a security audit</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>The forgery targets are classical estimates for the period during which a spend is unconfirmed. They are not equivalent to standardized post-quantum security levels. The authors acknowledge that concrete quantum attack costs remain an open question. Each lock is single-use, and revealing additional signatures may undermine its security. The repository warns that its code is unaudited and stores secrets in plaintext. Formalized mathematical bounds do not establish the correctness of the complete Bitcoin Script implementation.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>This work extends prior research discussed in our <a href="https://bitcoinversus.tech/2026/12/02/fireblocks-post-quantum-bitcoin-pqb-mara-slipstream-gpu-cost-december-2026/">Fireblocks PQB coverage</a>, <a href="https://bitcoinversus.tech/2026/12/05/bitcoin-developers-post-quantum-signature-proposals-january-2027/">native post-quantum proposal report</a>, <a href="https://bitcoinversus.tech/2026/12/05/bitcoin-utxo-public-key-exposure-census-follow-up-727-million-btc-december-2026/">public-key exposure census</a> and <a href="https://bitcoinversus.tech/2026/12/05/bitcoin-pacts-timestamp-collateral-quantum-vulnerable-coins-december-2026/">timestamp collateral proposal</a>. PQSB shows a possible interim path; it does not automatically protect existing outputs or eliminate the need to evaluate native post-quantum upgrades.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p><small>Featured cover: original AI-generated photorealistic editorial concept, not a photograph of the researchers, their equipment or a running implementation.</small></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:block {"ref":33935} /-->
