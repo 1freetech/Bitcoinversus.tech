@@ -33,26 +33,26 @@
   ],
   "reconciliation_note": "New standalone primary-news ledger created because no existing canonical primary-news cursor file was located. Previous cursor inferred from WordPress #38250 (semiconductors); historical independent-series assignment not confirmed. Other series untouched.",
   "last_confirmed_publication": {
-    "category_number": 15,
-    "category": "Renewable Energy",
-    "wordpress_id": 41236,
-    "title": "Xcel Energy Confirms Commercial Operation of Colorado's 335 MW Arroyo 2 Solar Farm",
-    "url": "https://bitcoinversus.tech/2026/12/05/xcel-energy-arroyo-2-335mw-colorado-solar-december-2026/",
-    "archive": "archive/2026/12/41236-xcel-arroyo-2-solar.gutenberg.html",
-    "archive_commit": "dd3d6b25105dac5f641a818e104adc7662c53c34",
+    "category_number": 14,
+    "category": "Energy & Power",
+    "wordpress_id": 41249,
+    "title": "Williams Signs 2.5 GW Texas Gas Power Agreement for Hyperscaler Project Argo",
+    "url": "https://bitcoinversus.tech/2026/12/05/williams-project-argo-2-5gw-texas-gas-power-december-2026/",
+    "archive": "archive/2026/12/41249-williams-project-argo-2-5gw.gutenberg.html",
+    "archive_commit": "5cf99ae72faafca82893ce35c02e142c274e1d25",
     "archive_exact_readback": true,
     "status": "Published; editor authorized advancement with open QA",
     "limitations": [
-      "Both original featured covers missing: image outputs depicted the previous rotation subjects and did not contain the required watermark; both were rejected",
-      "Separate licensed contextual photographs, historical explanatory videos and community discussion embeds are not direct coverage of the specific release or facility",
-      "Interactive playback, signed-out access, responsive rendering, comprehensive SmartChart and prior multimedia-history review not verified",
+      "Both original featured covers missing: image generation did not start; WordPress image generator reported exhausted quota",
+      "Both photographs are historical and contextual; video and social embeds are contextual, not independent validation of the announcement",
+      "Interactive playback, signed-out public access, responsive rendering, comprehensive SmartChart and prior multimedia-history review not verified",
       "Targeted duplicate checks only; internal links present but destination testing incomplete"
     ],
-    "qa": "qa/ledger/2026-12-05-41235-41236-news-pair.json"
+    "qa": "qa/ledger/2026-12-05-41248-41249-news-pair.json"
   },
   "next_category": {
-    "number": 14,
-    "name": "Energy & Power"
+    "number": 13,
+    "name": "Robotics & Automation"
   },
   "history": [
     {
@@ -3515,6 +3515,24 @@
         "Targeted duplicate checks only; internal links present but destination testing incomplete"
       ],
       "qa": "qa/ledger/2026-12-05-41235-41236-news-pair.json"
+    },
+    {
+      "category_number": 14,
+      "category": "Energy & Power",
+      "wordpress_id": 41249,
+      "title": "Williams Signs 2.5 GW Texas Gas Power Agreement for Hyperscaler Project Argo",
+      "url": "https://bitcoinversus.tech/2026/12/05/williams-project-argo-2-5gw-texas-gas-power-december-2026/",
+      "archive": "archive/2026/12/41249-williams-project-argo-2-5gw.gutenberg.html",
+      "archive_commit": "5cf99ae72faafca82893ce35c02e142c274e1d25",
+      "archive_exact_readback": true,
+      "status": "Published; editor authorized advancement with open QA",
+      "limitations": [
+        "Both original featured covers missing: image generation did not start; WordPress image generator reported exhausted quota",
+        "Both photographs are historical and contextual; video and social embeds are contextual, not independent validation of the announcement",
+        "Interactive playback, signed-out public access, responsive rendering, comprehensive SmartChart and prior multimedia-history review not verified",
+        "Targeted duplicate checks only; internal links present but destination testing incomplete"
+      ],
+      "qa": "qa/ledger/2026-12-05-41248-41249-news-pair.json"
     }
   ],
   "supplemental_publications": [
@@ -5061,5 +5079,5 @@
     "rule": "No company is categorically excluded, including AWS and Amazon. Historical exclusion records remain factual."
   },
   "direction": "descending",
-  "rotation_status": "Cursor #14; QA remains open"
+  "rotation_status": "Cursor #13; QA remains open"
 }
