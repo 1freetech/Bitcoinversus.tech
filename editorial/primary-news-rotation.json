@@ -29,7 +29,8 @@
     "Sports & Technology",
     "Culture & Technology",
     "Evergreen Technical Explainers",
-    "Autonomous Driving"
+    "Autonomous Driving",
+    "Quantum Computing & Technology"
   ],
   "reconciliation_note": "New standalone primary-news ledger created because no existing canonical primary-news cursor file was located. Previous cursor inferred from WordPress #38250 (semiconductors); historical independent-series assignment not confirmed. Other series untouched.",
   "last_confirmed_publication": {
@@ -5131,16 +5132,53 @@
         "Autonomous Driving"
       ],
       "change": "Insert category #0 Bitaxe / At-Home Mining; retain all existing category numbers, current cursor, exclusions, history and other series. Wrap from #28 to #0."
+    },
+    {
+      "date": "2026-12-06",
+      "editor_instruction": "Add quantum to rotation",
+      "previous_sequence": [
+        "Bitaxe / At-Home Mining",
+        "Bitcoin Mining",
+        "Bitcoin",
+        "Cryptocurrency",
+        "ASICs & Mining Hardware",
+        "Semiconductors & Processors",
+        "Artificial Intelligence",
+        "AI Hardware & GPUs",
+        "Data Centers",
+        "Networking & Fiber Optics",
+        "Linux, Windows & Software",
+        "Programming",
+        "Cybersecurity",
+        "Robotics & Automation",
+        "Energy & Power",
+        "Renewable Energy",
+        "Electrical Engineering",
+        "Mechanical & Industrial Engineering",
+        "Consumer Technology",
+        "Apple & Mobile Technology",
+        "Gaming",
+        "Automotive & Electric Vehicles",
+        "Space & Science",
+        "Finance & Markets",
+        "Business & Industry",
+        "Sports & Technology",
+        "Culture & Technology",
+        "Evergreen Technical Explainers",
+        "Autonomous Driving"
+      ],
+      "change": "Append #29 Quantum Computing & Technology; keep #0–#28 unchanged and preserve existing cursor and history."
     }
   ],
   "sequence_numbering": {
     "first": 0,
-    "last": 28,
-    "total": 29,
-    "rule": "Array index is the category number. After #28, continue at #0; then #1 through #28. Preserve the current cycle position."
+    "last": 29,
+    "total": 30,
+    "rule": "Array index is the category number. Forward: #28 → #29 → #0. Descending: #0 → #29 → #28. Preserve current cycle position."
   },
   "category_scope": {
-    "0": "Bitaxe and other small-scale home/solo Bitcoin mining: open-source ASIC hardware, AxeOS/NerdOS and firmware, mining controllers, hashrate and energy efficiency, power and cooling, home-miner builds, solo-pool infrastructure and independently verified block discoveries. Deduplicate against #1 Bitcoin Mining and #4 ASICs & Mining Hardware."
+    "0": "Bitaxe and other small-scale home/solo Bitcoin mining: open-source ASIC hardware, AxeOS/NerdOS and firmware, mining controllers, hashrate and energy efficiency, power and cooling, home-miner builds, solo-pool infrastructure and independently verified block discoveries. Deduplicate against #1 Bitcoin Mining and #4 ASICs & Mining Hardware.",
+    "29": "Quantum processors and hardware (superconducting, trapped-ion, neutral-atom, photonic and spin platforms), logical and physical qubits, error correction, fault tolerance, algorithms, control electronics, cryogenics, quantum networks, communications, sensing, and post-quantum cryptography. Distinguish experimental measurements, theoretical estimates and vendor roadmaps; deduplicate Bitcoin-specific quantum security and cybersecurity coverage."
   },
   "company_coverage_policy": {
     "effective": "2026-12-01",
