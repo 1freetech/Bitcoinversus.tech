@@ -34,26 +34,23 @@
   ],
   "reconciliation_note": "New standalone primary-news ledger created because no existing canonical primary-news cursor file was located. Previous cursor inferred from WordPress #38250 (semiconductors); historical independent-series assignment not confirmed. Other series untouched.",
   "last_confirmed_publication": {
-    "category_number": 11,
-    "category": "Programming",
-    "wordpress_id": 42097,
-    "title": "Zig’s Development Build Now Rejects Conflicting Dependency Versions",
-    "url": "https://bitcoinversus.tech/2026/12/06/zig-build-rejects-conflicting-dependency-versions-december-2026/",
-    "archive": "archive/2026/12/42097-zig-dependency-conflicts.gutenberg.html",
-    "archive_blob": "30363382872493baa1c093ee8667763322f88a6f",
+    "category_number": 9,
+    "category": "Networking & Fiber Optics",
+    "wordpress_id": 42169,
+    "title": "CC Communications Deploys Ribbon Optical Transport for Nevada Data Center Interconnect",
+    "url": "https://bitcoinversus.tech/2026/12/06/cc-communications-ribbon-nevada-data-center-interconnect-december-2026/",
+    "archive": "archive/2026/12/42169-ribbon-nevada-optical-interconnect.gutenberg.html",
+    "qa": "archive/2026/12/42169-ribbon-nevada-optical-interconnect.qa.json",
+    "status": "Published on direct instruction; QA exceptions remain",
     "archive_exact_readback": true,
-    "status": "Published with explicit editor authorization for disclosed QA exceptions",
     "verification": {
-      "wordpress_edit": "publish",
-      "wordpress_view": "publish",
       "signed_out_http": 200,
-      "three_repository_archives": true
-    },
-    "qa": "archive/2026/12/42097-zig-dependency-conflicts.qa.json"
+      "featured_media": 42178
+    }
   },
   "next_category": {
-    "number": 10,
-    "name": "Linux, Windows & Software"
+    "number": 8,
+    "name": "Data Centers"
   },
   "history": [
     {
@@ -3604,6 +3601,36 @@
         "three_repository_archives": true
       },
       "qa": "archive/2026/12/42097-zig-dependency-conflicts.qa.json"
+    },
+    {
+      "category_number": 10,
+      "category": "Linux, Windows & Software",
+      "wordpress_id": 42168,
+      "title": "OpenZFS 2.4.5 Adds Linux 7.3 Support, Resolving a Debian Kernel Module Build Failure",
+      "url": "https://bitcoinversus.tech/2026/12/06/openzfs-2-4-5-linux-7-3-debian-dkms-december-2026/",
+      "archive": "archive/2026/12/42168-openzfs-linux-7-3.gutenberg.html",
+      "qa": "archive/2026/12/42168-openzfs-linux-7-3.qa.json",
+      "status": "Published on direct instruction; QA exceptions remain",
+      "archive_exact_readback": true,
+      "verification": {
+        "signed_out_http": 200,
+        "featured_media": 42173
+      }
+    },
+    {
+      "category_number": 9,
+      "category": "Networking & Fiber Optics",
+      "wordpress_id": 42169,
+      "title": "CC Communications Deploys Ribbon Optical Transport for Nevada Data Center Interconnect",
+      "url": "https://bitcoinversus.tech/2026/12/06/cc-communications-ribbon-nevada-data-center-interconnect-december-2026/",
+      "archive": "archive/2026/12/42169-ribbon-nevada-optical-interconnect.gutenberg.html",
+      "qa": "archive/2026/12/42169-ribbon-nevada-optical-interconnect.qa.json",
+      "status": "Published on direct instruction; QA exceptions remain",
+      "archive_exact_readback": true,
+      "verification": {
+        "signed_out_http": 200,
+        "featured_media": 42178
+      }
     }
   ],
   "supplemental_publications": [
@@ -5187,5 +5214,5 @@
     "rule": "No company is categorically excluded, including AWS and Amazon. Historical exclusion records remain factual."
   },
   "direction": "descending",
-  "rotation_status": "Descending cursor #10; #42097 published and archived with authorized exceptions; #42165 remains draft."
+  "rotation_status": "Descending next #8 following verified publications #42168 and #42169 and exact archive readback; QA exceptions disclosed, not full QA passed."
 }
