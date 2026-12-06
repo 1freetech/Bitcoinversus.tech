@@ -1,0 +1,57 @@
+<!-- wp:paragraph -->
+<p>Galaxy Research's December 4 analysis estimates a potential Bitcoin migration to post-quantum output types: approximately 16 days of entirely dedicated block space could move outputs containing 99.6% of the bitcoin in its snapshot. Moving every unspent transaction output (UTXO) would require roughly 121 days under the same assumption. These are capacity estimates, not a proposed activation schedule or a claim that current wallets can already use a network-wide replacement signature scheme.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:embed {"url":"https://www.youtube.com/watch?v=jFI8tHG60nM","type":"video","providerNameSlug":"youtube","responsive":true} -->
+<figure class="wp-block-embed is-type-video is-provider-youtube wp-block-embed-youtube"><div class="wp-block-embed__wrapper">
+https://www.youtube.com/watch?v=jFI8tHG60nM
+</div><figcaption class="wp-element-caption">Bitcoin Magazine, December 4, 2026: Adam Back discusses Bitcoin's post-quantum plans. Related context rather than the source of Galaxy's calculations. <a href="https://www.youtube.com/watch?v=jFI8tHG60nM">Watch directly</a>.</figcaption></figure>
+<!-- /wp:embed -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">The distribution of existing outputs</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>The <a href="https://onchainbeat.com/news/2026/12/post-quantum-bitcoin-migration-would-fill-121-days-of-blocks/">reported Galaxy snapshot</a> at <a href="https://mempool.space/block/978754">block 978,754</a> counts 159.6 million outputs. Approximately 17.1 million contain at least 0.01 BTC, representing just 10.7% of the output count but 99.6% of the value. UTXOs are individual spendable records; they are not a count of people, wallets or exposed private keys. Our <a href="https://bitcoinversus.tech/2026/12/05/bitcoin-utxo-public-key-exposure-census-follow-up-727-million-btc-december-2026/">public-key exposure census</a> measures a different property.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":41622,"sizeSlug":"full","linkDestination":"none"} -->
+<figure class="wp-block-image size-full"><img src="https://bitcoinversus.wordpress.com/wp-content/uploads/2026/12/galaxy-utxo-count-vs-value.png" alt="Outputs of at least 0.01 BTC represent 10.7% of output count and 99.6% of BTC value." class="wp-image-41622" /><figcaption class="wp-element-caption">SmartChart — Calculated output-count share and reported BTC-value share. Source: <a href="https://x.com/glxyresearch/status/2128875255062020601">Galaxy Research, December 4</a>; <a href="https://onchainbeat.com/news/2026/12/post-quantum-bitcoin-migration-would-fill-121-days-of-blocks/">reported snapshot and methodology</a>.</figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Block-space allocation changes the timeline</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Galaxy assumes consolidation of outputs controlled by the same address into a single 43-virtual-byte destination, using measured input sizes for each existing output type. The model allocates up to one million virtual bytes per block and 144 blocks per day. At one-quarter of capacity, its original chart reports approximately 483 days for every output and 63 days for the threshold group. Independent reproduction would require the complete snapshot and input assumptions.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":41623,"sizeSlug":"full","linkDestination":"none"} -->
+<figure class="wp-block-image size-full"><img src="https://bitcoinversus.wordpress.com/wp-content/uploads/2026/12/galaxy-migration-block-capacity-sensitivity.png" alt="Sensitivity of modeled migration duration to allocated block space, using rounded baselines." class="wp-image-41623" /><figcaption class="wp-element-caption">SmartChart — Illustrative calculation: elapsed days equal full-capacity baseline days divided by the allocated fraction. Rounding the baseline produces 484 and 64 days at 25%, rather than Galaxy's 483 and 63. Not a forecast of actual network usage.</figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>A largest-first strategy has a different implication. The reported model places 57.4% of value in outputs holding at least 100 BTC, requiring 32 minutes of completely dedicated capacity; outputs of at least 10 BTC account for 80.2% and roughly 4.1 hours. This does not imply those holders are able or willing to coordinate a migration. Ordinary payments would also compete for block space.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:embed {"url":"https://x.com/glxyresearch/status/2128875255062020601","type":"rich","providerNameSlug":"twitter","responsive":true} -->
+<figure class="wp-block-embed is-type-rich is-provider-twitter wp-block-embed-twitter"><div class="wp-block-embed__wrapper">
+https://x.com/glxyresearch/status/2128875255062020601
+</div><figcaption class="wp-element-caption">Galaxy Research, December 4: original public migration-capacity analysis. <a href="https://x.com/glxyresearch/status/2128875255062020601">Open the source post</a>.</figcaption></figure>
+<!-- /wp:embed -->
+
+<!-- wp:image {"id":41624,"sizeSlug":"full","linkDestination":"none"} -->
+<figure class="wp-block-image size-full"><img src="https://bitcoinversus.wordpress.com/wp-content/uploads/2026/12/galaxy-migration-hardware-wallet-context.jpg" alt="Ledger Nano S hardware wallet." class="wp-image-41624" /><figcaption class="wp-element-caption">Illustrative existing hardware wallet, not evidence of support for a proposed post-quantum scheme. Photograph: <a href="https://commons.wikimedia.org/wiki/File:Ledger_Nano_S_-_Hard_Wallet_-_Cold_Storage_for_Cryptocurrency_03.jpg">Motokoka, Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; resized.</figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Migration engineering is not simply transaction throughput</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>A destination format must first be specified, reviewed, implemented and adopted. The cost of spending from new outputs is distinct from the cost of creating them. The <a href="https://www.galaxy.com/insights/research/nsa-post-quantum-warning-bitcoin-migration">Galaxy December 4 research note</a> stresses the distinction between cryptographic research and a practical attack. Our coverage of <a href="https://bitcoinversus.tech/2026/12/05/bitcoin-shrincs-single-key-output-601-byte-witness-december-2026/">proposed dedicated post-quantum outputs</a>, <a href="https://bitcoinversus.tech/2026/12/05/bitcoin-developers-post-quantum-signature-proposals-january-2027/">the January proposal target</a> and <a href="https://bitcoinversus.tech/2026/12/05/espresso-pqsb-bitcoin-17-second-quantum-resistance-experiment-december-2026/">experimental PQSB spending</a> illustrates separate layers of this engineering problem. Lost keys, wallet interoperability, security review and ecosystem coordination remain constraints even when a model indicates sufficient transaction capacity.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:block {"ref":33935} /-->
