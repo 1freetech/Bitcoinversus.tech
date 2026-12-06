@@ -1,0 +1,41 @@
+{
+  "date": "2026-12-06",
+  "workflow": "Content Engineer v14.1 FULL",
+  "rotation": "Global Population News Rotation",
+  "round": 1,
+  "cursor_before": 1,
+  "cursor_after": 1,
+  "status": "QA_BLOCKED_DRAFTS",
+  "population_basis": "UN 2026 mid-year projections, 195-country scope",
+  "posts": [
+    {
+      "id": 41780,
+      "country": "Vatican City",
+      "rank": 195,
+      "source": "https://press.vatican.va/content/salastampa/en/bollettino/pubblico/2026/12/02/261202a.html",
+      "video": "https://www.youtube.com/watch?v=ShoMCM8V2jw"
+    },
+    {
+      "id": 41781,
+      "country": "India",
+      "rank": 1,
+      "source": "https://www.datacenterdynamics.com/en/news/microsoft-and-adani-group-partner-on-data-center-in-dholera-india/",
+      "video": "https://www.youtube.com/watch?v=mqxgqlsNYkY"
+    }
+  ],
+  "checks": {
+    "published_and_draft_duplicate_search": "No matching Dholera or Nobel Peace summit articles found in targeted searches; full cross-repository deduplication pending.",
+    "article_text": "Both drafts saved with four internal links each; no tables.",
+    "chart_catalog": "Retrieved and inspected 100 named formats in SmartChart atlas/data-rendered/manifest.json. Stories do not establish suitable measured numerical series; no chart or table forced. Detailed schema and full editorial requirement verification pending.",
+    "master_spec": "Expected v14.1 path returned 404; canonical full text not verified.",
+    "blockers": [
+      "Original watermarked 1200×630 covers not attached",
+      "Authentic credited photography and separate social embeds not attached",
+      "Video playback and responsive rendering not verified",
+      "Complete QA and archive verification pending"
+    ]
+  },
+  "publication": false,
+  "publication_archive": false,
+  "other_rotations_changed": false
+}
