@@ -1,0 +1,61 @@
+<!-- wp:paragraph -->
+<p>Binance announced a new post-quantum security initiative on December 5, 2026: the exchange plans to consolidate cold-wallet holdings into addresses without previously disclosed public keys and has pledged at least $10 million to support industry research, migration tooling and trials. The <a href="https://www.binance.com/en/support/announcement/detail/b22b2ee7892c40daa7033f7c9298955a">official announcement</a> describes preventive measures rather than a response to a demonstrated theft or a completed Bitcoin protocol upgrade.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:embed {"url":"https://www.youtube.com/watch?v=oVBXp3iuzUw","type":"video","providerNameSlug":"youtube","responsive":true} -->
+<figure class="wp-block-embed is-type-video is-provider-youtube wp-block-embed-youtube"><div class="wp-block-embed__wrapper">
+https://www.youtube.com/watch?v=oVBXp3iuzUw
+</div><figcaption class="wp-element-caption">August 17, 2026: Binance chief security officer Jimmy Su discusses quantum-computing risks and preparations. Background context, not a report of completed December migrations. <a href="https://www.youtube.com/watch?v=oVBXp3iuzUw">Original source</a>.</figcaption></figure>
+<!-- /wp:embed -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">What moving cold-wallet funds changes</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Cold storage limits access to signing keys by keeping them isolated from ordinary online systems. Public-key exposure is a separate property. In Bitcoin's hash-based address formats, spending normally reveals the corresponding public key; repeatedly using the same address can leave remaining balances associated with an already visible key. Moving funds to suitably chosen fresh addresses can reduce persistent exposure, but the existing elliptic-curve signatures still authorize transactions.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>The exchange expects internal transfers to be visible on-chain and intends to update its proof of reserves afterward, according to <a href="https://cointelegraph.com/news/binance-announces-post-quantum-upgrade-for-blockchain-security">Cointelegraph's December 5 report</a>. No completion date or new signature algorithm was specified. A reserves update is a transparency milestone, not an independent proof that every cryptographic dependency has been replaced.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":41922,"sizeSlug":"full","linkDestination":"none"} -->
+<figure class="wp-block-image size-full"><img src="https://bitcoinversus.wordpress.com/wp-content/uploads/2026/12/binance-migration-ledger-context.jpg" alt="Historical photograph of a Ledger Nano S hardware wallet." class="wp-image-41922" /><figcaption class="wp-element-caption">Contextual example of hardware cold storage, not Binance custody equipment. Photo: <a href="https://commons.wikimedia.org/wiki/File:Ledger_Nano_S_-_Hard_Wallet_-_Cold_Storage_for_Cryptocurrency_01.jpg">Motokoka, Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; resized.</figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Measuring the exposure that exchanges can address</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>A <a href="https://www.binance.com/en/research/projects/Bitcoins-Resilience-and-the-Post-Quantum-Opportunity">December 4 Binance Research analysis</a> cites Glassnode's November estimate of 7.12 million BTC with publicly visible keys, equivalent to 35.4% of issued supply. Exchange-related address reuse accounts for 11.6 percentage points of issued supply; other address reuse accounts for another 14.2 points, calculated by subtracting the exchange component from the reported 25.8-point reuse total. These are network-wide classifications, not a measurement of Binance's own holdings.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":41921,"sizeSlug":"full","linkDestination":"none"} -->
+<figure class="wp-block-image size-full"><img src="https://bitcoinversus.wordpress.com/wp-content/uploads/2026/12/binance-post-quantum-public-key-exposure.png" alt="Bitcoin supply composition: exchange-related reuse 11.6%, other reuse 14.2%, other exposed keys 9.6%, remainder 64.6%." class="wp-image-41921" /><figcaption class="wp-element-caption">SmartChart — Issued supply composition, derived from Glassnode's November estimate as reported by <a href="https://www.binance.com/en/research/projects/Bitcoins-Resilience-and-the-Post-Quantum-Opportunity">Binance Research, December 4</a>. Other exposure is 35.4 minus 25.8; remainder is 100 minus 35.4. Lack of observed exposure at rest does not establish quantum resistance.</figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Funding development beyond the exchange</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>The proposed funding covers cryptographic research, reusable migration tools and pilot deployments. Binance describes an external-expert-led grant selection process, public disclosure of awards and yearly independent audits. These are announced governance arrangements, not evidence that grants have already been disbursed. The exchange also offers technical assistance to blockchain projects working through interoperability and key migration problems, as <a href="https://crypto.news/binance-post-quantum-plan/">crypto.news reported</a>.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:embed {"url":"https://x.com/binance/status/2129125792139366437","type":"rich","providerNameSlug":"twitter","responsive":true} -->
+<figure class="wp-block-embed is-type-rich is-provider-twitter wp-block-embed-twitter"><div class="wp-block-embed__wrapper">
+https://x.com/binance/status/2129125792139366437
+</div><figcaption class="wp-element-caption">Binance's December 5 announcement on X, corroborated by its official support notice. <a href="https://x.com/binance/status/2129125792139366437">Original source</a>.</figcaption></figure>
+<!-- /wp:embed -->
+
+<!-- wp:paragraph -->
+<p>A custodian's operational changes complement but cannot substitute for a network-level signature upgrade. Our earlier reports on <a href="https://bitcoinversus.tech/2026/12/06/galaxy-bitcoin-post-quantum-migration-block-space-16-days-december-2026/">migration capacity</a>, <a href="https://bitcoinversus.tech/2026/12/06/naest-post-quantum-bitcoin-watch-only-stealth-addresses-december-2026/">wallet functionality</a>, <a href="https://bitcoinversus.tech/2026/12/06/quantum-resistant-bitcoin-qsb-pqb-pqsb-technical-comparison-december-2026/">experimental spending constructions</a> and <a href="https://bitcoinversus.tech/2026/12/05/bitcoin-developers-post-quantum-signature-proposals-january-2027/">native signature proposals</a> illustrate the separate engineering questions. The next observable milestones for Binance are the transfers, updated reserves disclosures and grant awards. Customers do not need to move exchange-held assets for this announced program and should never disclose private keys or recovery phrases to unsolicited migration services.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p><small>Featured cover: original AI-generated photorealistic editorial concept, not a photograph of actual Binance facilities or equipment.</small></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:block {"ref":33935} /-->
