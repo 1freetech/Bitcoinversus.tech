@@ -1,0 +1,8 @@
+# Kaleidos draft #41927 — FULL QA retest
+
+Status: QA BLOCKED — DRAFT. No publication, published archive or rotation writes.
+
+- Reopened Radiant December 4 primary source; explicitly clarified that authorization preceded fuel loading and that 1 MW thermal is a planned interim milestone distinct from commercial electrical output. Saved readback confirmed.
+- Recovered v14.1 image optimization addendum from commit 19ec46b99e364df0e903faefc7f8766850b017c4 (editorial/IMAGE_STORAGE_OPTIMIZATION_V14.1.md). Original 1200×630 canonical watermarked cover preserved as artwork and original media #41918 retained. Locally decoded JPEG 214990 bytes; optimized WebP quality 90, 142944 bytes, 1200×630, decoded and visually inspected, watermark once bottom-left. WordPress upload #41943 returned image/webp and matching dimensions/size; attached and read back. No original image deleted. SmartChart #41924 unchanged. Historical photograph #41920 is existing JPEG; source retrieval failed, so no unverified transcode or replacement attempted. Full master text not retrieved.
+- Signed-out draft preview still HTTP 404. Local network DNS resolution fails. Direct YouTube watch/oEmbed and X source access blocked, and actual published media pixels could not be fetched. No playback, reader-visible social widget, actual desktop/mobile rendering or complete historical creator verification pass claimed. Prior 100-format review retained; no duplicate exact multimedia URLs in prior ten as previously recorded.
+- No authorization to bypass QA for this specific article; keep draft and all independent rotation cursors unchanged. Public archives remain pending.
