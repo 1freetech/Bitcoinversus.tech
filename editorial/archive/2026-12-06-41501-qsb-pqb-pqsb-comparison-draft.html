@@ -1,0 +1,69 @@
+<!-- wp:paragraph -->
+<p>Three experimental Bitcoin transaction designs now illustrate a rapid engineering progression: StarkWare's Quantum-Safe Bitcoin (QSB), Fireblocks' Post-Quantum Bitcoin (PQB), and Espresso Systems' Practical Quantum Safe Bitcoin (PQSB). Espresso's <a href="https://delvingbitcoin.org/t/practical-quantum-safe-bitcoin/3228">December 5 technical disclosure</a> provides a common framework for comparing the constructions without confusing faster signing with stronger cryptographic security. All three exploit existing consensus rules; only Espresso's SegWit variant has demonstrated ordinary public relay among these designs.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:embed {"url":"https://www.youtube.com/watch?v=0lnLMcdgDP8","type":"video","providerNameSlug":"youtube","responsive":true} -->
+<figure class="wp-block-embed is-type-video is-provider-youtube wp-block-embed-youtube"><div class="wp-block-embed__wrapper">
+https://www.youtube.com/watch?v=0lnLMcdgDP8
+</div><figcaption class="wp-element-caption">Bitcoin Asia 2026 presentation on the original QSB mainnet experiment; historical context, not a benchmark of PQB or PQSB.</figcaption></figure>
+<!-- /wp:embed -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">From GPU fleets to a single laptop</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>StarkWare's <a href="https://starkware.co/blog/the-first-quantum-safe-bitcoin-transaction-has-been-mined/">August 26 mainnet announcement</a> followed Avihu Levy's April research. Its first experiment spent an output in <a href="https://mempool.space/block/964199">block 964,199</a>; the <a href="https://starkware.co/blog/quantum-safe-bitcoin-optimization-challenge/">September optimization challenge</a> describes approximately 3,100 GPU-hours of preparation and an estimated $320 compute cost. Subsequent solver improvements reduced the estimate, making that original cost a historical baseline rather than the latest price.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Fireblocks released PQB on December 1. Researcher Oren Yomtov reported approximately eight RTX 4090-hours of preparation at an estimated $3 rental cost, versus an optimized QSB comparison of $59. Its published <a href="https://github.com/fireblocks-labs/pqb">implementation</a> uses a shared set of hash commitments and reuses expensive elliptic-curve calculations across multiple candidate tests. Its reported mainnet spend appears in <a href="https://mempool.space/block/975838">block 975,838</a>, following funding in block 975,813.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Espresso instead shifts its main search loop to integer-distance comparisons. At the legacy 124-bit configuration, thirty RTX 5090 regtest trials averaged 0.76 seconds of solver work and 2.36 seconds total. Five Apple M3 trials averaged 17.1 seconds total. These are laboratory timings; the earlier QSB figure is cumulative fleet time, while PQB's figure is a compute estimate. Different hardware and security targets prevent a controlled speedup claim.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":41506,"sizeSlug":"full","linkDestination":"none"} -->
+<figure class="wp-block-image size-full"><img src="https://bitcoinversus.wordpress.com/wp-content/uploads/2026/12/qsb-pqb-pqsb-gpu-time-comparison.png" alt="Logarithmic comparison of 3100 GPU-hours, 8 GPU-hours and 2.36 seconds elapsed on one GPU." class="wp-image-41506" /><figcaption class="wp-element-caption">SmartChart — Reported GPU preparation metrics on a logarithmic scale. Sources: <a href="https://starkware.co/blog/quantum-safe-bitcoin-optimization-challenge/">StarkWare</a>, <a href="https://github.com/fireblocks-labs/pqb">Fireblocks</a>, <a href="https://delvingbitcoin.org/t/practical-quantum-safe-bitcoin/3228">Espresso</a>. Not equal-security or equal-hardware trials.</figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Script storage and transaction propagation</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>The <a href="https://www.fireblocks.com/blog/post-quantum-bitcoin-pqb-launch">Fireblocks announcement</a> compares 9,923 script bytes for QSB with 4,696 for PQB. Espresso's 124-bit legacy script occupies 9,987 bytes; its newer multi-position-pin SegWit script occupies 2,526 bytes. The latter configuration is distinct from the earlier mainnet SegWit layouts. Script length is not equivalent to transaction virtual size: funding output type, witness discount and other transaction components change the actual fee.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":41507,"sizeSlug":"full","linkDestination":"none"} -->
+<figure class="wp-block-image size-full"><img src="https://bitcoinversus.wordpress.com/wp-content/uploads/2026/12/qsb-pqb-pqsb-script-byte-comparison.png" alt="Horizontal bars comparing QSB 9923 bytes, PQB 4696, PQSB legacy 9987 and PQSB SegWit 2526." class="wp-image-41507" /><figcaption class="wp-element-caption">SmartChart — Script sizes, not transaction fees. Sources: <a href="https://www.fireblocks.com/blog/post-quantum-bitcoin-pqb-launch">Fireblocks</a>, <a href="https://delvingbitcoin.org/t/practical-quantum-safe-bitcoin/3228">Espresso technical disclosure</a>.</figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:image {"id":41508,"sizeSlug":"full","linkDestination":"none"} -->
+<figure class="wp-block-image size-full"><img src="https://bitcoinversus.wordpress.com/wp-content/uploads/2026/12/asus-strix-rtx4090-quantum-comparison.jpg" alt="ASUS ROG Strix RTX 4090 graphics card." class="wp-image-41508" /><figcaption class="wp-element-caption">Illustrative RTX 4090 hardware, not the actual test card. Photograph: <a href="https://commons.wikimedia.org/wiki/File:Asus_Strix_RTX_4090.jpg">Benlisquare, Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>QSB, PQB and PQSB-Legacy require direct submission to a miner willing to accept nonstandard scripts. Espresso's earlier SegWit test spends in blocks <a href="https://mempool.space/block/978456">978,456</a>, <a href="https://mempool.space/block/978542">978,542</a> and <a href="https://mempool.space/block/978653">978,653</a> used ordinary P2WSH relay, according to the authors. Its legacy demonstration appears in block <a href="https://mempool.space/block/978560">978,560</a>. The August community discussion shows how the first experiment was received.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:embed {"url":"https://www.reddit.com/r/Bitcoin/comments/1vzp506/the_first_quantumsafe_bitcoin_transaction/","type":"rich","providerNameSlug":"reddit","responsive":true} -->
+<figure class="wp-block-embed is-type-rich is-provider-reddit wp-block-embed-reddit"><div class="wp-block-embed__wrapper">
+https://www.reddit.com/r/Bitcoin/comments/1vzp506/the_first_quantumsafe_bitcoin_transaction/
+</div><figcaption class="wp-element-caption">Community discussion of StarkWare's August 2026 QSB demonstration.</figcaption></figure>
+<!-- /wp:embed -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Security targets are not interchangeable</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Espresso's comparative disclosure estimates approximately 118 classical forgery bits for the original QSB mainnet demonstration. Fireblocks claims 128-bit classical forgery resistance under its model. Espresso's legacy benchmark targets 124 bits, while its earlier SegWit mainnet demonstrations target approximately 80.2, 88.09 and 91.42 classical bits in flight. Lower targets reduce signing cost at the expense of forgery margin. Quantum query complexity, practical attack resources and confirmation-window assumptions must be evaluated separately. A successful spend establishes consensus compatibility, not proof of resistance to a working quantum adversary.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Our earlier reports on <a href="https://bitcoinversus.tech/2026/12/02/fireblocks-post-quantum-bitcoin-pqb-mara-slipstream-gpu-cost-december-2026/">PQB's cost reduction</a>, <a href="https://bitcoinversus.tech/2026/12/05/espresso-pqsb-bitcoin-17-second-quantum-resistance-experiment-december-2026/">Espresso's four experiments</a>, <a href="https://bitcoinversus.tech/2026/12/05/bitcoin-utxo-public-key-exposure-census-follow-up-727-million-btc-december-2026/">exposed public keys</a> and <a href="https://bitcoinversus.tech/2026/12/05/bitcoin-developers-post-quantum-signature-proposals-january-2027/">native upgrade proposals</a> address complementary questions. These experimental single-use constructions do not automatically protect existing outputs. Independent review, wallet integration, recovery design and a durable protocol migration remain necessary.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:block {"ref":33935} /-->
