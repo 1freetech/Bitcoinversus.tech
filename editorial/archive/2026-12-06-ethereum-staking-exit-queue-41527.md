@@ -3,7 +3,7 @@
 Content Engineer v14.0 | Independent cryptocurrency market development
 
 WordPress 41527: https://bitcoinversus.tech/2026/12/06/ethereum-staking-exit-queue-764184-eth-december-2026/
-Status: publish; publication date: 2026-12-06T03:45:22; GMT: 2026-12-06T08:45:22; featured media: 41529.
+Status: publish; publication date: 2026-12-06T03:45:22; GMT: 2026-12-06T08:45:22; featured media: 41881.
 
 Deduplication: WordPress published searches for Ethereum staking, Ethereum validator, staking exit queue and GitHub search for 764184 returned no matching story; related coverage distinguished. GitHub search performed after publication. Draft-wide and comprehensive visual rotation audit not completed. No independent rotation changed.
 
@@ -88,3 +88,7 @@ https://www.reddit.com/r/ethtrader/comments/1yct1r8/ethereum_staking_is_seeing_i
 <!-- wp:paragraph --><p>This development complements our reporting on <a href="https://bitcoinversus.tech/2026/12/05/fidelity-near-hyperliquid-etf-staking-liquidity-december-2026/">staking ETF liquidity</a>, <a href="https://bitcoinversus.tech/2026/12/05/lido-lend-eth-wsteth-isolated-lending-mainnet-december-2026/">Lido lending infrastructure</a> and <a href="https://bitcoinversus.tech/2026/12/06/aave-399-million-liquidations-weth-utilization-december-2026/">Aave liquidation activity</a>. Completed withdrawals, changes in the active stake and transfers to trading venues are the relevant subsequent measures. Queue imbalance alone cannot identify selling pressure or establish a price forecast.</p><!-- /wp:paragraph -->
 
 <!-- wp:paragraph --><p><em>BitcoinVersus.tech reports on financial subjects for informational purposes.</em></p><!-- /wp:paragraph -->
+
+
+## Cover correction — 2026-12-06
+The previously recorded cover #41529 has been superseded by current featured media #41881, original artwork resized to 1200 × 630. Public HTTP 200 and current Open Graph image were verified. Earlier QA notes and source artwork are retained as historical records. Independent pixel/watermark reinspection remains outstanding. No rotation cursor changes.
