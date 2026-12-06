@@ -1,8 +1,8 @@
 {
   "policy": "v12.0",
-  "classification": "COUNTRY AREA THROUGH POSITION 025 PUBLISHED VERIFIED",
-  "cursor": 26,
-  "published": 25,
+  "classification": "COUNTRY AREA THROUGH POSITION 026 PUBLISHED; POSITION 026 WITH AUTHORIZED OPEN QA DEFECTS",
+  "cursor": 27,
+  "published": 26,
   "posts": [
     {
       "position": 23,
@@ -44,6 +44,22 @@
       "archive": "archive/country-rotation/025-sao-tome-principe-40246.json",
       "archive_commit": "2a499b94b26e85b13dff86ff2df3b0cefeca04d5",
       "qa_path": "qa/ledger/2026-12-03-country-area-025-sao-tome-40246.json"
+    },
+    {
+      "position": 26,
+      "country": "Comoros",
+      "id": 42117,
+      "slug": "comoros-solar-power-19-4-mw-three-plants-2027-december-2026",
+      "title": "Comoros Targets Three New Solar Plants in 2027 After Reported Solar Power Growth",
+      "link": "https://bitcoinversus.tech/2026/12/06/comoros-solar-power-19-4-mw-three-plants-2027-december-2026/",
+      "status": "publish",
+      "date_gmt": "2026-12-06T23:17:08",
+      "featured_media": 42136,
+      "archive": "archive/country-rotation/026-comoros-42117.json",
+      "archive_commit": "04fc3c812f060cb11a8d8bce8da1edf277cd90d5",
+      "qa_path": "archive/2026/12/42117-comoros-solar-infrastructure-area-026.qa.json",
+      "public_http_status": 200,
+      "classification": "PUBLISHED WITH OPEN DEFECTS"
     }
   ],
   "checks": {
@@ -89,5 +105,21 @@
     "qr_visible": 24043,
     "archive_commit": "14c19bb88407ece765a525a8b9c2e449c090b6e0",
     "limitations": "No verified original social media item for exact award, so none embedded. Original English explainer, not site footage. QR displayed, not scanned."
+  },
+  "next_country": "Mauritius",
+  "comoros_026_release": {
+    "date": "2026-12-06",
+    "status": "publish",
+    "post_id": 42117,
+    "verified_source_blob": "49434af94a749325a6e2625712ff8a0157119856",
+    "archive_repositories": [
+      "Bitcoinversus.tech",
+      "TechCert",
+      "OpenCert.tech"
+    ],
+    "editor_exception": "Explicit editor authorization for all disclosed QA exceptions",
+    "scope": "Country infrastructure area rotation only",
+    "next_position": 27,
+    "next_country": "Mauritius"
   }
 }
