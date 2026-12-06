@@ -1,5 +1,17 @@
 # BitcoinVersus.Tech Content Authoring Standards
 
+## Power Efficiency Theory — Foundational Three-Visual Law (December 6, 2026)
+
+**Mandatory, series-specific editorial law; effective immediately.** Every article in the Power Efficiency Theory series starts with the same three canonical foundational visuals, distributed neatly across the top, middle and end of the article in the natural reading flow. The default sequence is:
+
+1. **Top — PEI Key Definitions:** reuse the canonical editor-approved definitions table/graphic (reference WordPress media #41811).
+2. **Middle — Foundational Four-Year Interval Equations:** reuse the canonical editor-approved equation image (reference media #41852), preserving its established expression and design; do not retype, redraw or substitute it.
+3. **End — Four-Year PEI Interval Chart:** reuse the canonical valuation chart (reference media #41834), updated through the latest verified data at publication, preserving the established physical price, relative price, actual price and valuation divergence presentation. Identify the actual observation timestamp and measurement window; do not imply a streaming live chart when it is a timestamped image.
+
+These three are the foundational starting points and normally sufficient for this series. Additional charts are not required merely to illustrate an analogy, comparison, or numerical example; include another visual only when it materially advances the specific article or the editor explicitly requests it. Avoid redundant charts and clustering all three foundational visuals together. Preserve approved covers, relevant multimedia, photographs and other applicable non-chart requirements. Verify the three actual assets are present once each, spaced across the article, legible on desktop and mobile, and consistent with the current canonical PEI framework. This series-specific rule supersedes conflicting generic chart-count or chart-selection instructions for the three foundational assets; review the SmartChart catalog when selecting additional charts. Preserve independent rotation cursors and historical records.
+
+Reference article: [Power Efficiency Theory: The Simplified Analytical Analogy — Part II](https://bitcoinversus.tech/2026/12/06/power-efficiency-theory-the-simplified-analytical-analogy-part-ii/) (WordPress #41790).
+
 **Current multimedia amendment — December 4, 2026 (v13.3):** [Multimedia Diversity & Anti-Monotony Protocol](editorial/MASTER_ROTATION_SYSTEM_V13.3.md). Apply prospectively to every story and educational lesson alongside the existing governing standards. Review the preceding ten publications in the applicable rotation, vary platforms, creators, formats and placement, and preserve all publication gates, rotation cursors and schedules.
 
 **Current concise execution prompt (December 1, 2026):** [Master Engineer v12.1 — Ultra-Condensed](editorial/MASTER_RECURSIVE_LEARNING_CONTENT_ENGINEER_V12.1.md). Apply with compatible detailed v12.0 and rotation policies; preserve all cursors and permissions.
