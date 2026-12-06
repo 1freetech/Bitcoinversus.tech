@@ -1,0 +1,72 @@
+{
+  "post_id": 41447,
+  "title": "OSDotNet.008: Hosted Background Workers — Generic Host, Cancellation and Graceful Shutdown",
+  "status": "DRAFT / OPEN QA",
+  "direction": "forward",
+  "reconciliation": "Both ledgers agree: OSLTC.009 and OSDotNet.008. Existing leadership draft reused; .NET .008 absent in four statuses before creation. No directional advance.",
+  "prior_review": [
+    41415,
+    41413,
+    41324,
+    41322,
+    41155,
+    41154,
+    41085,
+    41092,
+    41039,
+    41027
+  ],
+  "cover": {
+    "media_id": 41436,
+    "notes": "Original locally inspected oil painting with neon-green branding, source #41433; resized attachment #41436, metadata 1200x630. Hosted pixels and exact approved watermark asset unverified."
+  },
+  "media": [
+    {
+      "platform": "YouTube",
+      "creator": "Creator not independently confirmed",
+      "format": "C# worker service tutorial",
+      "url": "https://www.youtube.com/watch?v=5BnYVGI0160",
+      "date": "Search listing approximately 2024",
+      "placement": "First embed after prerequisites"
+    },
+    {
+      "platform": "Wikimedia Commons",
+      "creator": "Frederick Noronha",
+      "format": "Workstation photograph",
+      "url": "https://commons.wikimedia.org/wiki/File:Computer_workstation_while_out_of_use.jpg",
+      "date": "2023-11-22",
+      "license": "CC BY-SA 4.0",
+      "placement": "Before lab"
+    },
+    {
+      "platform": "Reddit",
+      "creator": "r/dotnet community",
+      "format": "BackgroundService vs scheduler discussion",
+      "url": "https://www.reddit.com/r/dotnet/comments/1nxaoo2/do_people_use_backgroundservice_classlibrary_from/",
+      "date": "2025-10-04",
+      "placement": "After shutdown limits"
+    }
+  ],
+  "sources": [
+    "https://learn.microsoft.com/en-us/dotnet/core/extensions/workers",
+    "https://learn.microsoft.com/en-us/dotnet/core/extensions/generic-host",
+    "https://learn.microsoft.com/en-us/dotnet/core/extensions/scoped-service"
+  ],
+  "test": "Python 3.13.5: 3/3 async reference-model assertions passed (start, active before signal, cleanup on signal). No native .NET SDK, so C# compilation and host runtime not executed.",
+  "verification": {
+    "status": "draft",
+    "featured": 41436,
+    "video": true,
+    "social": true,
+    "photo": true,
+    "code_blocks": 2
+  },
+  "limitations": [
+    "Actual video playback, social rendering and responsive visual inspection unverified.",
+    "Hosted cover pixels and exact approved watermark asset matching not independently verified; leadership replacement rejected for wrong subject and old cover dimension metadata inconsistent.",
+    "Ten selected prior publications reviewed; no selected video/social URL repeated. Reddit repeated; comprehensive platform discovery and historical archive parity not established.",
+    "Full v14.0 source document not independently retrieved.",
+    "Actual native deployment and .NET runtime not tested; documented reference models executed."
+  ],
+  "gate": "Retain drafts pending specific editor approval of unresolved mandatory QA limitations; neither directional cursor advanced."
+}
