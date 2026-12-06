@@ -1,0 +1,73 @@
+{
+  "publication": {
+    "id": 41458,
+    "status": "publish",
+    "date": "2026-12-05T22:09:38",
+    "link": "https://bitcoinversus.tech/2026/12/05/laravel-rust-go-beta-php-throughput-cold-build-december-2026/",
+    "categories": [
+      44329
+    ],
+    "featured_media": 41456,
+    "title": "Laravel Launches Rust and Go Betas, Reporting 18× and 13× PHP Throughput in Cloud Benchmark",
+    "content": "<!-- wp:paragraph --><p>Laravel is extending its web development framework beyond PHP: the company released a <a href=\"https://laravel.com/blog/introducing-laravel-for-rust\">Rust beta on December 1, 2026</a> and a <a href=\"https://laravel.com/blog/introducing-laravel-for-go\">Go beta on December 2</a>. Both implementations offer familiar full-stack capabilities, including request routing, authentication, database access, background jobs and testing. They are separate implementations, not a compiler that automatically translates existing PHP applications.</p><!-- /wp:paragraph -->\n\n<!-- wp:paragraph --><p>The new releases target a trade-off familiar to infrastructure engineers: spending more time compiling software may reduce the resources needed to serve requests. Laravel's own <a href=\"https://laravel.com/blog/laravel-rust-benchmark\">seven-framework comparison</a>, updated December 3 to include Go, provides a concrete example of that trade-off.</p><!-- /wp:paragraph -->\n\n<!-- wp:embed {\"url\":\"https://www.youtube.com/watch?v=NJugimV-W3E\",\"type\":\"video\",\"providerNameSlug\":\"youtube\",\"responsive\":true} --><figure class=\"wp-block-embed is-type-video is-provider-youtube wp-block-embed-youtube\"><div class=\"wp-block-embed__wrapper\">\nhttps://www.youtube.com/watch?v=NJugimV-W3E\n</div></figure><!-- /wp:embed -->\n\n<!-- wp:paragraph --><p>The video provides an additional developer-run comparison on different hardware; its results should not be conflated with the cloud benchmark.</p><!-- /wp:paragraph -->\n\n<!-- wp:heading --><h2 class=\"wp-block-heading\">The 18-fold result needs a workload definition</h2><!-- /wp:heading -->\n\n<!-- wp:paragraph --><p>On the vendor's test, Rust reached 1,774 successful requests per second, Go reached 1,294 and PHP reached 97. The test used a small MySQL-backed read-only API, ramping the offered traffic over 20 minutes. Each reported result comes from that framework's highest-throughput complete ten-second window without HTTP failures. This is not a guarantee of the same improvement on write-heavy or production applications.</p><!-- /wp:paragraph -->\n\n<!-- wp:paragraph --><p>The Rust-to-PHP throughput ratio is approximately 18.29; Go-to-PHP is 13.34. The cold cloud builds reveal a countervailing cost: PHP's median was 27 seconds, Go's 64 seconds and Rust's 181 seconds. Those are build-phase durations, not the time needed to complete an entire deployment.</p><!-- /wp:paragraph -->\n\n<!-- wp:html --><figure aria-label=\"Scatter plot: PHP 27 seconds cold build and 97 requests per second; Go 64 seconds and 1294 requests per second; Rust 181 seconds and 1774 requests per second\"><div style=\"background:#080808;color:#e6e6e6;padding:16px;border-radius:4px\"><strong style=\"font-size:20px\">Laravel | Runtime throughput vs. cold build</strong><p style=\"font-size:14px\">SmartChart #24 · Three framework observations · higher throughput and shorter builds are preferable</p><p style=\"font-size:12px;margin:8px 0\">Successful requests/s ↑</p><div style=\"display:flex;gap:8px\"><div style=\"width:43px;flex-shrink:0;height:225px;position:relative;font-size:11px\"><span style=\"position:absolute;right:0;bottom:100%;transform:translateY(50%)\">2,000</span><span style=\"position:absolute;right:0;bottom:75%;transform:translateY(50%)\">1,500</span><span style=\"position:absolute;right:0;bottom:50%;transform:translateY(50%)\">1,000</span><span style=\"position:absolute;right:0;bottom:25%;transform:translateY(50%)\">500</span><span style=\"position:absolute;right:0;bottom:0%;transform:translateY(50%)\">0</span></div><div style=\"height:225px;position:relative;flex:1;border-left:1px solid #888;border-bottom:1px solid #888;margin-right:8px;background:repeating-linear-gradient(to top,transparent 0,transparent calc(25% - 1px),#333 calc(25% - 1px),#333 25%)\"><div style=\"position:absolute;left:12.272727272727273%;bottom:4.8500000000000005%;width:10px;height:10px;border-radius:50%;background:#e6e6e6;transform:translate(-50%,50%)\"></div><span style=\"position:absolute;left:12.272727272727273%;bottom:4.8500000000000005%;transform:translate(6px,-8px);font-size:12px;color:#e6e6e6;font-weight:bold;white-space:nowrap\">PHP</span><div style=\"position:absolute;left:29.09090909090909%;bottom:64.7%;width:10px;height:10px;border-radius:50%;background:#ff941f;transform:translate(-50%,50%)\"></div><span style=\"position:absolute;left:29.09090909090909%;bottom:64.7%;transform:translate(6px,-8px);font-size:12px;color:#ff941f;font-weight:bold;white-space:nowrap\">Go</span><div style=\"position:absolute;left:82.27272727272728%;bottom:88.7%;width:10px;height:10px;border-radius:50%;background:#39ff14;transform:translate(-50%,50%)\"></div><span style=\"position:absolute;left:82.27272727272728%;bottom:88.7%;transform:translate(-100%,-8px);font-size:12px;color:#39ff14;font-weight:bold;white-space:nowrap\">Rust</span></div></div><div style=\"position:relative;height:20px;margin:8px 8px 0 51px;font-size:11px\"><span style=\"position:absolute;left:0%;transform:translateX(-50%)\">0</span><span style=\"position:absolute;left:22.727272727272727%;transform:translateX(-50%)\">50</span><span style=\"position:absolute;left:45.45454545454545%;transform:translateX(-50%)\">100</span><span style=\"position:absolute;left:68.18181818181817%;transform:translateX(-50%)\">150</span><span style=\"position:absolute;left:90.9090909090909%;transform:translateX(-50%)\">200</span></div><p style=\"text-align:center;font-size:12px\">Median cold cloud build (seconds)</p><p style=\"font-size:13px;margin:5px 0\"><span style=\"color:#e6e6e6\">●</span> PHP: 27s build · 97 requests/s</p><p style=\"font-size:13px;margin:5px 0\"><span style=\"color:#ff941f\">●</span> Go: 64s build · 1,294 requests/s</p><p style=\"font-size:13px;margin:5px 0\"><span style=\"color:#39ff14\">●</span> Rust: 181s build · 1,774 requests/s</p><p style=\"font-size:12px\">Source: Laravel Cloud benchmark, updated Dec. 3, 2026. Separate test series: best failure-free 10-second window vs. median of 100 cold builds. No causal relationship inferred.</p><small style=\"color:#39ff14\">BitcoinVersus.tech</small></div><figcaption>Original SmartChart #24: scatter plot shows the deployment-time versus serving-throughput trade-off for the Laravel family.</figcaption></figure><!-- /wp:html -->\n\n<!-- wp:heading --><h2 class=\"wp-block-heading\">At moderate load, CPU use tells another story</h2><!-- /wp:heading -->\n\n<!-- wp:paragraph --><p>At a steady offered load of 50 requests per second, Laravel's published test showed peak CPU figures of 52.4% for PHP, 7.2% for Go and 4.2% for Rust. Response latency was much closer than during overload. This is why an application that already comfortably meets its service-level objectives may have less reason to migrate. A faster benchmark does not establish lower electricity consumption or total hosting costs without measurements across the entire system.</p><!-- /wp:paragraph -->\n\n<!-- wp:image {\"id\":41457,\"sizeSlug\":\"large\",\"linkDestination\":\"none\"} --><figure class=\"wp-block-image size-large\"><img src=\"https://bitcoinversus.wordpress.com/wp-content/uploads/2026/12/laracon-dc-2013-bill-condo.jpg\" alt=\"Historical photograph of a conference speaker at Laracon DC in 2013\" class=\"wp-image-41457\" /><figcaption class=\"wp-element-caption\">Laracon DC, February 2013. Historical photograph from the Laravel community, not the 2026 launch. Photo: <a href=\"https://commons.wikimedia.org/wiki/File:Taylor_Otwell_at_Laracon_DC_2013_-_3.jpg\">Bill Condo / Wikimedia Commons</a>, <a href=\"https://creativecommons.org/licenses/by/2.0/\">CC BY 2.0</a>.</figcaption></figure><!-- /wp:image -->\n\n<!-- wp:heading --><h2 class=\"wp-block-heading\">Independent reproduction and practical migration</h2><!-- /wp:heading -->\n\n<!-- wp:paragraph --><p>A developer reported reproducing Laravel's test on Hetzner on December 2, with Rust delivering roughly 11–13 times Octane/FrankenPHP throughput across three configurations. The <a href=\"https://www.reddit.com/r/laravel/comments/1yb3kn9/i_repeated_laravels_official_rust_vs_php/\">community report</a> also links to its scripts and raw results. It is useful corroboration, but the results are self-reported and were not independently executed by BitcoinVersus.tech.</p><!-- /wp:paragraph -->\n\n<!-- wp:embed {\"url\":\"https://www.reddit.com/r/laravel/comments/1yb3kn9/i_repeated_laravels_official_rust_vs_php/\",\"type\":\"rich\",\"providerNameSlug\":\"reddit\",\"responsive\":true} --><figure class=\"wp-block-embed is-type-rich is-provider-reddit wp-block-embed-reddit\"><div class=\"wp-block-embed__wrapper\">\nhttps://www.reddit.com/r/laravel/comments/1yb3kn9/i_repeated_laravels_official_rust_vs_php/\n</div></figure><!-- /wp:embed -->\n\n<!-- wp:paragraph --><p>Programming language choices influence more than runtime performance. Rust's compile-time checks and Go's concurrency model change development workflows. Existing libraries, authentication behavior, database transactions and observability still require testing. Our coverage of <a href=\"https://bitcoinversus.tech/2026/12/05/nvdriver-rust-linux-nvidia-v100-memory-bandwidth-clock-benchmark-december-2026/\">Rust in Linux kernel development</a> and <a href=\"https://bitcoinversus.tech/2026/12/05/pypy-8-1-1-python-312-native-extension-jit-december-2026/\">Python runtime compatibility</a> illustrates how software changes can have workload-specific effects.</p><!-- /wp:paragraph -->\n\n<!-- wp:paragraph --><p>A reasonable evaluation begins with one representative service, using realistic traffic and measuring resource utilization, tail latency, failure rates and operational complexity. <a href=\"https://bitcoinversus.tech/2026/10/09/osphp-001-php-runtime-cli-php-v-running-scripts-built-in-development-server/\">Understanding the existing PHP runtime</a> and <a href=\"https://bitcoinversus.tech/2026/12/05/oscsharp-009-csharp-interfaces-behavior-contracts-multiple-implementations-testability/\">defining testable behavior contracts</a> can help structure that comparison. The significant development is that Laravel now offers three language ecosystems under a familiar framework philosophy. Production readiness and migration benefits still need to be demonstrated for each workload.</p><!-- /wp:paragraph -->"
+  },
+  "editorial": {
+    "version": "14.0",
+    "rotation": 11,
+    "next_category": 12,
+    "independent_rotations": "unchanged",
+    "qa": {
+      "http": 200,
+      "visibility": "public",
+      "post": 41458,
+      "status": "publish",
+      "cover": 41456,
+      "video": true,
+      "social": true,
+      "photo": true,
+      "chart": true,
+      "missingAlt": {
+        "total": 0,
+        "items": []
+      },
+      "og": [
+        {
+          "name": "og:image",
+          "content": "https://i0.wp.com/bitcoinversus.tech/wp-content/uploads/2026/12/laravel-rust-go-cinematic-anime-watermarked.png?fit=1200%2C630&ssl=1"
+        },
+        {
+          "name": "og:image:width",
+          "content": "1200"
+        },
+        {
+          "name": "og:image:height",
+          "content": "630"
+        },
+        {
+          "name": "og:image:alt",
+          "content": "Anime editorial illustration of a developer workstation and three programming stacks with BitcoinVersus.tech watermark"
+        }
+      ]
+    },
+    "chart_selection": {
+      "catalog_review": "40 base + 40 extension + 20 additional formats screened; #24 scatter for two quantitative metrics (cold-build duration and best-window throughput)",
+      "rendering": "HTML/CSS"
+    },
+    "limitations": [
+      "Interactive playback and mobile visual layout not independently tested",
+      "Historical photo is from Laracon 2013, not the 2026 launch",
+      "Vendor and community benchmarks not independently executed",
+      "Next category recorded in archive only; other cursors unchanged"
+    ],
+    "assets": {
+      "cover": 41456,
+      "photo": 41457
+    },
+    "sources": [
+      "https://laravel.com/blog/introducing-laravel-for-rust",
+      "https://laravel.com/blog/introducing-laravel-for-go",
+      "https://laravel.com/blog/laravel-rust-benchmark",
+      "https://www.reddit.com/r/laravel/comments/1yb3kn9/i_repeated_laravels_official_rust_vs_php/"
+    ]
+  }
+}
