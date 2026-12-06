@@ -1,0 +1,120 @@
+{
+  "wordpress_post_id": 41549,
+  "title": "Porous Triangle Orientation Changes Simulated Vortex-Shedding Onset by 20.5% Versus 0.7%",
+  "status": "PUBLISHED WITH OPEN DEFECTS",
+  "rotation": "PDF research #17 — Mechanical & Industrial Engineering",
+  "word_count_approx": 529,
+  "source": {
+    "title": "Onset of vortex shedding behind porous triangular cylinders: the role of orientation and bleed flow",
+    "author": "Anirudh Kulkarni",
+    "affiliation": "Department of Mechanical Engineering, Pandit Deendayal Energy University",
+    "submitted": "2026-12-03",
+    "version": "v1",
+    "url": "https://arxiv.org/abs/2612.05499",
+    "pdf": "https://arxiv.org/pdf/2612.05499",
+    "pages": 12,
+    "license": "CC BY 4.0; externally hosted original PDF",
+    "verification": "Submission and license records, PDF text, first page and Table 2 screenshot p. 5 inspected. At Da=0.001, orientation-specific shifts from Da=0.000001 for angles 30,45,60,90 degrees: upstream 20.5,30.5,42.7,96.4%; downstream 0.7,22.9,40.8,99.2%. At 30 degrees the maximum downstream shift across reported intermediate permeabilities is 1.1%, but matched Da=0.001 comparison is 0.7%. 120-degree threshold results are censored and excluded from chart. 2D incompressible laminar simulations, not measured vibration or field validation."
+  },
+  "deduplication": "WordPress vortex shedding search across publish/draft/pending/future and GitHub arXiv ID search no matches.",
+  "prior_media_review": [
+    40924,
+    40967,
+    41145,
+    41157,
+    41192,
+    41215,
+    41241,
+    41268,
+    41387,
+    41500
+  ],
+  "prior_media_scope": "Ten preceding published entries inspected via WordPress edit source, dates, URLs and block order; complete historical creator metadata not reconstructed.",
+  "media": [
+    {
+      "type": "contextual genuine photograph",
+      "platform": "Wikimedia Commons / WordPress",
+      "creator": "NASA",
+      "date": "2016-02-04",
+      "url": "https://commons.wikimedia.org/wiki/File:NASA_Ames_SUGAR_wind_tunnel_tests.jpg",
+      "license": "US public domain",
+      "media_id": 41551,
+      "placement": "Lead multimedia after wake introduction",
+      "verification": "Original source preview and license inspected; resized aircraft model wind tunnel photo, not apparatus used by Kulkarni. Upload and rendered markup verified, hosted pixels unverified."
+    },
+    {
+      "type": "physical experimental demonstration",
+      "platform": "YouTube",
+      "creator": "Hubert Chanson, University of Queensland",
+      "date": "2022 (indexed approximate)",
+      "url": "https://www.youtube.com/watch?v=mm-zlrVVPEs",
+      "placement": "After photograph",
+      "verification": "Indexed title, creator and description checked; direct open failed; iframe verified, playback unverified."
+    },
+    {
+      "type": "research PDF",
+      "platform": "arXiv / Google viewer",
+      "creator": "Anirudh Kulkarni",
+      "date": "2026-12-03",
+      "url": "https://arxiv.org/pdf/2612.05499",
+      "placement": "After method",
+      "verification": "Original unversioned PDF text and screenshots inspected; versioned PDF endpoint failed; v1 only at audit. Rendered 100%-width 720px iframe and direct fallback verified; loading/scrolling untested."
+    },
+    {
+      "type": "two-series operating point comparison",
+      "platform": "WordPress",
+      "creator": "BitcoinVersus.tech",
+      "media_id": 41550,
+      "placement": "After PDF",
+      "data": {
+        "angle": [
+          30,
+          45,
+          60,
+          90
+        ],
+        "upstream": [
+          20.5,
+          30.5,
+          42.7,
+          96.4
+        ],
+        "downstream": [
+          0.7,
+          22.9,
+          40.8,
+          99.2
+        ]
+      },
+      "verification": "All 100 SmartChart formats reviewed; external QuickChart renderer, not native SmartChart; 1200×630 upload and markup checked; hosted pixels unverified. SmartChart brand in caption."
+    },
+    {
+      "type": "individual student engineering discussion",
+      "platform": "Reddit",
+      "creator": "Gullible-Designer486",
+      "date": "2026 (exact date not verified)",
+      "url": "https://www.reddit.com/r/CFD/comments/1rq2m2i/cfd_simulation_of_von_k%C3%A1rm%C3%A1n_vortex_street_behind/",
+      "placement": "Practical implications",
+      "verification": "Original post and discussion retrieved, related circular cylinder simulation, not validation of new research; rendered Reddit markup verified, widget unverified."
+    }
+  ],
+  "diversity": "Photograph lead instead of preceding chart, experimental demonstration instead of tutorial, Reddit instead of Bluesky, matched operating-point chart instead of slopegraph. No exact media URL repeats across reviewed ten; complete ten-platform social search not performed.",
+  "internal_links": 4,
+  "cover_media": 0,
+  "limitations": [
+    "WordPress image generation returned site AI quota exhausted; cinematic anime featured cover and approved watermark missing.",
+    "Actual PDF loading, scrolling, touch/zoom, multimedia playback, hosted image pixels and responsive visual testing unverified.",
+    "Full canonical v14 file not independently retrieved; known requirements and retrieved v13.3 protocol applied; complete link-functionality testing incomplete."
+  ],
+  "gate": "Article-specific authorized QA exception only.",
+  "publication_status": "publish",
+  "url": "https://bitcoinversus.tech/2026/12/06/porous-triangle-orientation-vortex-shedding-mechanical-engineering-december-2026/",
+  "date_gmt": "2026-12-06T09:01:18",
+  "featured_media": 0,
+  "archive_path": "archive/2026/12/41549-porous-triangle-vortex-shedding.gutenberg.html",
+  "archive_commit": "3f87154c7af1559041861b94578c958c4fd876ec",
+  "archive_blob_sha": "f896d6191e6c5f0ca331dd3cea2f80c723363144",
+  "archive_verified": true,
+  "editor_authorization": "Explicit user authorization to publish draft #41549 including missing featured cover and disclosed outstanding QA; advance only PDF research rotation #17.",
+  "publication_verification": "WordPress edit/view readbacks and signed-out rendered-page summary HTTP 200, public visibility, matching title and canonical URL, zero missing image alt attributes and empty links. Published rendered HTML contains Google PDF viewer iframe width 100% height 720px with original arXiv URL and fallback, Reddit blockquote, YouTube iframe, photograph and chart. Actual viewer loading/scrolling, video playback, hosted image pixels and responsive browser QA not established."
+}
