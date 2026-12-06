@@ -1,0 +1,69 @@
+<!-- wp:paragraph -->
+<p>DarkincStudio disclosed an unaudited Bitcoin regression-test prototype on December 4, 2026: the project combines Pay-to-Merkle-Root (P2MR), specified in BIP-360, with experimental verification rules for three post-quantum signature schemes. Its <a href="https://mirror.b10c.me/lists/bitcoindev/CAMaSzvrT6NT4Fh8dg%2B0BxJ_M-MTPgqkEkyHcog5S7aRmYJR7qA%40mail.gmail.com/">developer mailing-list disclosure</a> reports transaction sizes and single-core verification times obtained on November 30 using patches against Bitcoin Core v32.1. The implementation is not an approved soft fork, an independently audited product or a mainnet deployment.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Three signatures, different block-space costs</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>The <a href="https://github.com/DarkincStudio/bitcoin-pq-softfork">prototype repository</a> contains the patches and test evidence. It uses the Open Quantum Safe library liboqs 0.16.0 for ML-DSA-44, SLH-DSA-SHA2-128s and Falcon-512 verification. The Falcon implementation is the padded round-three variant, not a final FN-DSA standard implementation. The companion signature rules are separate from BIP-360 itself.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":41819,"sizeSlug":"full","linkDestination":"none"} -->
+<figure class="wp-block-image size-full"><img src="https://bitcoinversus.wordpress.com/wp-content/uploads/2026/12/p2mr-pq-regtest-transaction-size.png" alt="Reported transaction sizes: Taproot 111 vB, Falcon 497 vB, ML-DSA 1039 vB, SLH-DSA 2077 vB." class="wp-image-41819" /><figcaption class="wp-element-caption">SmartChart — One-input, one-output transaction sizes in virtual bytes. Source: <a href="https://mirror.b10c.me/lists/bitcoindev/CAMaSzvrT6NT4Fh8dg%2B0BxJ_M-MTPgqkEkyHcog5S7aRmYJR7qA%40mail.gmail.com/">December 4 disclosure</a>; author-reported regtest data.</figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>The baseline Taproot transaction measured 111 virtual bytes. Falcon-512 measured 497 virtual bytes, ML-DSA-44 measured 1,039, and SLH-DSA-SHA2-128s measured 2,077. That corresponds to approximately 4.48, 9.36 and 18.71 times the baseline, respectively. At an identical fee rate, the larger transactions would pay proportionally more; actual fees depend on transaction composition and prevailing fee rates.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Verification is a distinct resource cost</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>The same test session reported portable-build verification on a single processor core. Schnorr verification took approximately 27–34 microseconds; Falcon-512, 34–37; ML-DSA-44, 67–73; and SLH-DSA-SHA2-128s, 476–514. These ranges describe the reported test environment, not universal performance. The developers have not established equivalent results across ARM, Windows or macOS.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":41820,"sizeSlug":"full","linkDestination":"none"} -->
+<figure class="wp-block-image size-full"><img src="https://bitcoinversus.wordpress.com/wp-content/uploads/2026/12/p2mr-pq-regtest-verification-times.png" alt="Single-core verification ranges in microseconds: Schnorr 27–34, Falcon 34–37, ML-DSA 67–73, SLH-DSA 476–514." class="wp-image-41820" /><figcaption class="wp-element-caption">SmartChart — Reported lower and upper verification-time measurements. Source: <a href="https://mirror.b10c.me/lists/bitcoindev/CAMaSzvrT6NT4Fh8dg%2B0BxJ_M-MTPgqkEkyHcog5S7aRmYJR7qA%40mail.gmail.com/">December 4 disclosure</a>. No independent replication.</figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:embed {"url":"https://www.youtube.com/watch?v=HjROUqO3bbM","type":"video","providerNameSlug":"youtube","responsive":true} -->
+<figure class="wp-block-embed is-type-video is-provider-youtube wp-block-embed-youtube"><div class="wp-block-embed__wrapper">
+https://www.youtube.com/watch?v=HjROUqO3bbM
+</div><figcaption class="wp-element-caption">Contextual December 1 discussion of AI, quantum computing and cryptographic security; not a demonstration of this prototype. <a href="https://www.youtube.com/watch?v=HjROUqO3bbM">Original source</a>.</figcaption></figure>
+<!-- /wp:embed -->
+
+<!-- wp:image {"id":41821,"sizeSlug":"full","linkDestination":"none"} -->
+<figure class="wp-block-image size-full"><img src="https://bitcoinversus.wordpress.com/wp-content/uploads/2026/12/p2mr-raspberry-pi-5-context.jpg" alt="Raspberry Pi 5 single-board computer." class="wp-image-41821" /><figcaption class="wp-element-caption">Contextual photograph of an ARM-based board; the prototype has not been tested on ARM. <a href="https://commons.wikimedia.org/wiki/File:Raspberry_Pi_5_Board.jpg">Simon Waldherr, Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; resized.</figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Consensus integration still requires review</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>The author reports passing 13 BIP-360 construction vectors, with three error-only vectors excluded. The prototype also includes tests of malformed signatures, mixed-signature authorization and reorganizations across activation. Its two proposed deployments remain disabled by default, including on regtest. The author identifies unresolved activation sequencing, external-library auditing, opcode allocation and wallet support as issues requiring discussion.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>This work differs from <a href="https://bitcoinversus.tech/2026/12/05/espresso-pqsb-bitcoin-17-second-quantum-resistance-experiment-december-2026/">Espresso's existing-consensus PQSB experiments</a> and <a href="https://bitcoinversus.tech/2026/12/06/naest-post-quantum-bitcoin-watch-only-stealth-addresses-december-2026/">NAEST's wallet-oriented signature research</a>. It also complements the <a href="https://bitcoinversus.tech/2026/12/06/galaxy-bitcoin-post-quantum-migration-block-space-16-days-december-2026/">migration-capacity analysis</a> and <a href="https://bitcoinversus.tech/2026/12/05/bitcoin-developers-post-quantum-signature-proposals-january-2027/">January draft-proposal target</a>.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:embed {"url":"https://www.reddit.com/r/Bitcoin/comments/1yc628h/bitcoin_core_developers_joint_statement_on/","type":"rich","providerNameSlug":"reddit","responsive":true} -->
+<figure class="wp-block-embed is-type-rich is-provider-reddit wp-block-embed-reddit"><div class="wp-block-embed__wrapper">
+https://www.reddit.com/r/Bitcoin/comments/1yc628h/bitcoin_core_developers_joint_statement_on/
+</div><figcaption class="wp-element-caption">Community discussion of the December 3 joint statement on prioritizing post-quantum signature research; not specific endorsement of this prototype. <a href="https://www.reddit.com/r/Bitcoin/comments/1yc628h/bitcoin_core_developers_joint_statement_on/">Original source</a>.</figcaption></figure>
+<!-- /wp:embed -->
+
+<!-- wp:paragraph -->
+<p>The reported measurements illustrate why algorithm selection involves storage, verification cost and implementation complexity rather than signature length alone. Independent security review and reproducible cross-platform tests remain necessary before any such consensus change could be considered for activation.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p><small>Featured cover: original AI-generated photorealistic editorial concept, not a photograph of the actual test environment.</small></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:block {"ref":33935} /-->
