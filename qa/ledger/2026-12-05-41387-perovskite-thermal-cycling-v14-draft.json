@@ -1,0 +1,109 @@
+{
+  "wordpress_post_id": 41387,
+  "title": "St Andrews Perovskite Solar Cells Cut Heating-Stage Efficiency Loss Coefficient by 83% in Space-Like Tests",
+  "status": "DRAFT / BLOCKED",
+  "rotation": "PDF research #15 — Renewable Energy",
+  "word_count_approx": 524,
+  "source": {
+    "title": "Interface Engineering Enhances Thermal Cycling Stability of Triple-Cation Perovskite Solar Cells under Low-Earth-Orbit Conditions",
+    "authors": [
+      "Sahil Verma",
+      "Lethy Krishnan Jagadamma"
+    ],
+    "affiliation": "University of St Andrews",
+    "submitted": "2026-12-03",
+    "version": "v1",
+    "url": "https://arxiv.org/abs/2612.05596",
+    "pdf": "https://arxiv.org/pdf/2612.05596",
+    "pages": 24,
+    "license": "arXiv nonexclusive distribution license; original externally hosted PDF, no redistribution",
+    "verification": "Submission record, PDF text and screenshots of pp. 1, 9, 13, 14 checked. Page 13: control FW/RV −0.392/−0.369; DMF −0.215/−0.187; ethanol −0.135/−0.062 %/°C. Reverse-scan coefficient magnitude reduction 1−0.062/0.369=83.2%. Page 12: 48h recovery control 83.9/82.0%; ethanol 90.7/87.3%; DMF 87.1/87.1%. Separate accelerated 10-cycle test retains ~65% initial PCE. Laboratory stress −150 to +150°C, AM0-like illumination, vacuum; not flight qualification."
+  },
+  "deduplication": "WordPress search for perovskite thermal cycling across publish/draft/pending/future and GitHub source identifier search; earlier 400-cycle and interface articles distinct; no exact duplicate.",
+  "prior_media_review": [
+    40523,
+    40869,
+    40924,
+    40967,
+    41145,
+    41157,
+    41192,
+    41215,
+    41241,
+    41268
+  ],
+  "prior_media_scope": "Ten preceding live PDF articles examined through saved source, block order, dates and media URLs; full historical creator metadata not reconstructed.",
+  "media": [
+    {
+      "type": "university research seminar",
+      "platform": "YouTube",
+      "creator": "UNSW SPREE / Steve Albrecht",
+      "date": "2026-09-18",
+      "url": "https://www.youtube.com/watch?v=1JPZJTJP1eQ",
+      "placement": "First media, after contact introduction",
+      "verification": "Indexed title and description checked, direct video open failed; rendered draft iframe checked, playback unverified."
+    },
+    {
+      "type": "grouped horizontal comparison",
+      "platform": "WordPress",
+      "creator": "BitcoinVersus.tech",
+      "media_id": 41390,
+      "placement": "After heating coefficient results",
+      "data": {
+        "control": [
+          0.392,
+          0.369
+        ],
+        "DMF": [
+          0.215,
+          0.187
+        ],
+        "ethanol": [
+          0.135,
+          0.062
+        ]
+      },
+      "units": "Magnitude of relative PCE temperature coefficient (%/°C), forward/reverse scan",
+      "verification": "100 SmartChart formats reviewed; external QuickChart rendering, not native SmartChart; upload dimensions 1200×630 and rendered markup checked; actual hosted pixels unverified."
+    },
+    {
+      "type": "research PDF",
+      "platform": "arXiv / Google document viewer",
+      "creator": "Verma and Jagadamma",
+      "date": "2026-12-03",
+      "url": "https://arxiv.org/pdf/2612.05596",
+      "placement": "After experimental results",
+      "verification": "Original unversioned URL retrieved successfully; versioned PDF URL failed; v1 only as of audit. Draft rendered 100%-width 720px iframe and direct original PDF fallback verified; actual loading and scrolling untested."
+    },
+    {
+      "type": "genuine contextual photograph",
+      "platform": "Wikimedia Commons / WordPress",
+      "creator": "NASA",
+      "date": "2021-06-25",
+      "url": "https://commons.wikimedia.org/wiki/File:ISS_new_iROSA_deployed.jpg",
+      "license": "US public domain",
+      "media_id": 41391,
+      "placement": "Space photovoltaic implications",
+      "verification": "Original preview pixels, source metadata and license inspected. NASA ISS065-E-144542, resized. Not study apparatus or perovskite array. Hosted image markup confirmed; actual hosted pixels unverified."
+    },
+    {
+      "type": "individual research journal announcement",
+      "platform": "Bluesky",
+      "creator": "Nature Photonics",
+      "date": "2026-08-11",
+      "url": "https://bsky.app/profile/natphoton.nature.com/post/3mstllxsdvc2w",
+      "placement": "Space photovoltaic implications",
+      "verification": "Individual post and timestamp retrieved. Separate research, not announcement of St Andrews paper. Rendered Bluesky markup verified; widget unverified."
+    }
+  ],
+  "diversity": "Video first, university seminar rather than technical animation; Bluesky rather than Reddit; grouped horizontal coefficient chart rather than multi-series line; separate real NASA photograph, no exact reuse among ten reviewed. Full search across ten social platforms not performed.",
+  "internal_links": 4,
+  "cover_media": 0,
+  "limitations": [
+    "WordPress image generation rejected: site AI image quota exhausted; missing original oil-painting cover and exact approved watermark.",
+    "Actual PDF viewer loading, scrolling, mobile touch, zoom and responsive visual testing not established.",
+    "Hosted image/chart pixels, actual video playback and social widget rendering unverified; direct video retrieval failed.",
+    "Full canonical v14 file not independently retrieved; known requirements and retrieved v13.3 protocol applied. Complete link-functionality testing incomplete."
+  ],
+  "gate": "Await completed QA or explicit draft-specific editor authorization; all cursors preserved."
+}
