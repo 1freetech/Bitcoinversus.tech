@@ -1,0 +1,58 @@
+{
+  "date": "2026-12-05",
+  "status": "DRAFT/BLOCKED",
+  "wordpress_id": 41416,
+  "cursor": {
+    "series": "primary-news",
+    "direction": "descending",
+    "next": 12,
+    "unchanged": true,
+    "last_confirmed": 41277
+  },
+  "chart": {
+    "catalog_manifest_entries": 100,
+    "base_metadata": 40,
+    "extension_metadata": 40,
+    "advanced_schemas": 40,
+    "more_schemas": 20,
+    "selected": 13,
+    "type": "Ranked lollipop",
+    "reason": "Eight independent ranked counts, common zero baseline; Pareto also suitable for cumulative concentration but dual-axis clutter; no time-series or sample-level data for advanced statistical methods.",
+    "data": [
+      594,
+      168,
+      105,
+      87,
+      56,
+      36,
+      6,
+      1
+    ],
+    "sum": 1053,
+    "top4": 954,
+    "table": false,
+    "implementation": "Inline HTML/CSS chart in draft; eight marks verified by raw readback; no pixel inspection or canonical renderer execution."
+  },
+  "sources": [
+    "https://www.vulncheck.com/blog/openemr-under-siege",
+    "https://github.com/openemr/openemr/releases",
+    "https://www.bleepingcomputer.com/news/security/openemr-healthcare-software-bugs-exploited-for-credential-theft/"
+  ],
+  "media": {
+    "photo": 41403,
+    "video": "ZonbweXAoBQ",
+    "social": "1ycrefu",
+    "cover": null
+  },
+  "duplicate_search": "WordPress published/draft/future and GitHub OpenEMR: no matching result",
+  "archive": {
+    "path": "qa/drafts/2026-12-05-41416-openemr-vulncheck.gutenberg.html",
+    "commit": "008cd084c07ea15fa4b204794dc480e6d4cf1116",
+    "exact_readback": true
+  },
+  "limitations": [
+    "Approved watermark 34354 identified but download failed DNS; no original featured cover attached.",
+    "Actual chart pixels, responsive layout, playback, social rendering, footer and comprehensive duplicate/media history not verified.",
+    "No exception authorized; do not publish or advance."
+  ]
+}
