@@ -1,0 +1,77 @@
+<!-- wp:paragraph -->
+<p>A December 3 preprint from KU Leuven and EnergyVille reports 99% transformer tap-position estimation accuracy in an average of 466.68 seconds on a modeled distribution network containing 30 transformers. Two conventional search methods failed to finish within the three-hour test limit at that scale. The <a href="https://arxiv.org/abs/2612.06052">study by Senne Stieners, Mohamed Numair and Marta Vanin</a> uses synthetic measurements on a realistic Australian network rather than a field trial.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":41270,"sizeSlug":"full","linkDestination":"none"} -->
+<figure class="wp-block-image size-full"><img src="https://bitcoinversus.wordpress.com/wp-content/uploads/2026/12/bidgee-australian-pole-mounted-transformer-2008.jpg" alt="Pole-mounted Australian three-phase distribution transformer against a blue sky." class="wp-image-41270" /><figcaption class="wp-element-caption">Contextual Australian distribution transformer, not an identified asset in the simulation. <a href="https://commons.wikimedia.org/wiki/File:Pole_mounted_Transformer.jpg">Bidgee, May 31, 2008</a>, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>.</figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Why a transformer database matters</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Transformer taps determine the effective winding ratio. An inaccurate tap record can bias the voltage calculated for customers downstream. This becomes particularly important as distributed generation and electrification alter the loading of individual phases. The problem complements our <a href="https://bitcoinversus.tech/2026/12/01/germany-23-4-gw-grid-connection-offers-156-gw-demand-december-2026/">coverage of growing grid connection demand</a>: adding capacity and improving knowledge of existing infrastructure are distinct engineering tasks.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:embed {"url":"https://www.youtube.com/watch?v=_FLMta5QcUQ","type":"video","providerNameSlug":"youtube","responsive":true} -->
+<figure class="wp-block-embed is-type-video is-provider-youtube wp-block-embed-youtube"><div class="wp-block-embed__wrapper">
+https://www.youtube.com/watch?v=_FLMta5QcUQ
+</div><figcaption class="wp-element-caption">saVRee, July 1, 2018: 3D animation explaining de-energized transformer tap changers. Equipment background, not a demonstration of the new estimator. <a href="https://www.youtube.com/watch?v=_FLMta5QcUQ">Original source.</a></figcaption></figure>
+<!-- /wp:embed -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Estimating taps and voltages together</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Rather than testing every possible combination of tap settings, the researchers include unknown ratios in the same optimization used to estimate network voltages. A continuous solution can be used to initialize a discrete optimization over permitted tap settings. This changes the computational structure of the task. The method estimates a setting; it does not physically operate a tap changer.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>In Table 5, the 30-transformer comparison reports 99.0% accuracy and 466.68 seconds for the continuous method, 99.0% and 6,075.64 seconds for the discrete variant, and 99.3% and 7,155.65 seconds for the warm-started discrete variant. These are averages over ten simulated runs at the specified voltage-measurement noise level. The fastest option is therefore about 15.3 times faster than the warm-started variant, with a 0.3 percentage-point accuracy difference.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">How measurement availability changes the result</h2>
+<!-- /wp:heading -->
+
+<!-- wp:image {"id":41269,"sizeSlug":"full","linkDestination":"none"} -->
+<figure class="wp-block-image size-full"><img src="https://bitcoinversus.wordpress.com/wp-content/uploads/2026/12/transformer-tap-estimation-noise-accuracy.png" alt="At the highest tested voltage noise, TC1 and TC2 retain 91.2 and 91.6 percent accuracy while TC4 falls to 28.4 percent." class="wp-image-41269" /><figcaption class="wp-element-caption">Source: <a href="https://arxiv.org/pdf/2612.06052v1">Stieners et al., Table 3</a>. Means across 50 simulated runs per condition, using four measurement configurations. Lines connect evaluated noise levels only.</figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>A separate 50-run-per-condition analysis in Table 3 shows that at the highest tested voltage noise, the two configurations with customer-level meters retain 91.2% and 91.6% accuracy. The sparsest configuration falls to 28.4%. Better instrumentation can therefore be as important as the choice of solver.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Read the original research</h2>
+<!-- /wp:heading -->
+
+<!-- wp:shortcode -->
+[googleapps domain="docs" dir="viewer" query="url=https%3A%2F%2Farxiv.org%2Fpdf%2F2612.06052v1&amp;embedded=true" width="100%" height="720" /]
+<!-- /wp:shortcode -->
+
+<!-- wp:paragraph -->
+<p>Stieners, Numair and Vanin, arXiv:2612.06052v1, December 3, 2026, 20 pages. <a href="https://arxiv.org/pdf/2612.06052v1">Open or download the original PDF</a>. External source; not redistributed.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Implications for power-system operators</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>The paper illustrates a simulated daily voltage profile in which incorrect tap assumptions conceal overvoltage on an unmeasured phase. Estimating the taps improves the model’s detection of the illustrated violations. Utility operators should validate estimates against equipment records and independent measurements before acting. Off-load tap changes require appropriately isolated equipment and qualified personnel.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:embed {"url":"https://www.reddit.com/r/PowerSystemsEE/comments/10yysae","type":"rich","providerNameSlug":"reddit","responsive":true} -->
+<figure class="wp-block-embed is-type-rich is-provider-reddit wp-block-embed-reddit"><div class="wp-block-embed__wrapper">
+https://www.reddit.com/r/PowerSystemsEE/comments/10yysae
+</div><figcaption class="wp-element-caption">Power-systems engineering community discussion about transformer primary voltage and no-load taps; historical context, not a validation of the study. <a href="https://www.reddit.com/r/PowerSystemsEE/comments/10yysae">Original source.</a></figcaption></figure>
+<!-- /wp:embed -->
+
+<!-- wp:paragraph -->
+<p>Our <a href="https://bitcoinversus.tech/2026/12/04/hitachi-montreal-hvdc-simulation-centre-26-control-panels/">HVDC controls laboratory report</a>, <a href="https://bitcoinversus.tech/2026/12/05/poweramerica-20-8-million-wide-bandgap-solid-state-transformers-december-2026/">solid-state power conversion coverage</a> and <a href="https://bitcoinversus.tech/2026/12/01/grenada-33kv-transmission-substations-renewable-grid-november-2026/">distribution infrastructure analysis</a> illustrate complementary approaches to grid modernization. Here the potential benefit lies in correcting model parameters before committing resources to a voltage-management intervention. The next test is independent validation on utility field measurements with imperfect equipment records and changing loads.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:block {"ref":33935} /-->
