@@ -34,42 +34,26 @@
   ],
   "reconciliation_note": "New standalone primary-news ledger created because no existing canonical primary-news cursor file was located. Previous cursor inferred from WordPress #38250 (semiconductors); historical independent-series assignment not confirmed. Other series untouched.",
   "last_confirmed_publication": {
-    "category_number": 12,
-    "category": "Cybersecurity",
-    "wordpress_id": 41416,
-    "title": "OpenEMR Security Report Records 1,053 Attacks Against Eight Vulnerabilities",
-    "url": "https://bitcoinversus.tech/2026/12/05/openemr-vulncheck-1053-attack-events-eight-vulnerabilities-december-2026/",
-    "published_site_time": "2026-12-05T21:49:58",
-    "archive": "archive/2026/12/41416-openemr-vulncheck.gutenberg.html",
-    "archive_commit": "3d304192e2437bf231ecfe1ba0331db2187b1821",
+    "category_number": 11,
+    "category": "Programming",
+    "wordpress_id": 42097,
+    "title": "Zig’s Development Build Now Rejects Conflicting Dependency Versions",
+    "url": "https://bitcoinversus.tech/2026/12/06/zig-build-rejects-conflicting-dependency-versions-december-2026/",
+    "archive": "archive/2026/12/42097-zig-dependency-conflicts.gutenberg.html",
+    "archive_blob": "30363382872493baa1c093ee8667763322f88a6f",
     "archive_exact_readback": true,
-    "status": "Published; editor authorized advancement with open QA",
-    "editor_authorization": "Publish WordPress draft #41416 now with the explicitly disclosed outstanding QA limitations, verify publication, archive and advance only the descending primary-news rotation.",
+    "status": "Published with explicit editor authorization for disclosed QA exceptions",
     "verification": {
-      "edit": "publish",
-      "view": "publish",
-      "password_protected": false,
-      "featured_media": 0,
-      "chart_markup": true,
-      "chart_marks": 8,
-      "table_present": false,
-      "photo_markup": true,
-      "youtube_reference": true,
-      "social_reference": true,
-      "archive_exact_readback": true,
-      "independent_public_fetch": "failed; inaccessible via web retrieval"
+      "wordpress_edit": "publish",
+      "wordpress_view": "publish",
+      "signed_out_http": 200,
+      "three_repository_archives": true
     },
-    "limitations": [
-      "No approved featured cover or watermark.",
-      "Actual public chart pixels, desktop/mobile rendering, video playback and social interactive rendering not independently verified.",
-      "Independent signed-out public web retrieval failed; WordPress view and edit confirmed publish.",
-      "Targeted rather than exhaustive duplicate search; canonical renderer and all example pixels not tested."
-    ],
-    "qa": "qa/ledger/2026-12-05-41416-openemr-publication.json"
+    "qa": "archive/2026/12/42097-zig-dependency-conflicts.qa.json"
   },
   "next_category": {
-    "number": 11,
-    "name": "Programming"
+    "number": 10,
+    "name": "Linux, Windows & Software"
   },
   "history": [
     {
@@ -3602,6 +3586,24 @@
         "Targeted rather than exhaustive duplicate search; canonical renderer and all example pixels not tested."
       ],
       "qa": "qa/ledger/2026-12-05-41416-openemr-publication.json"
+    },
+    {
+      "category_number": 11,
+      "category": "Programming",
+      "wordpress_id": 42097,
+      "title": "Zig’s Development Build Now Rejects Conflicting Dependency Versions",
+      "url": "https://bitcoinversus.tech/2026/12/06/zig-build-rejects-conflicting-dependency-versions-december-2026/",
+      "archive": "archive/2026/12/42097-zig-dependency-conflicts.gutenberg.html",
+      "archive_blob": "30363382872493baa1c093ee8667763322f88a6f",
+      "archive_exact_readback": true,
+      "status": "Published with explicit editor authorization for disclosed QA exceptions",
+      "verification": {
+        "wordpress_edit": "publish",
+        "wordpress_view": "publish",
+        "signed_out_http": 200,
+        "three_repository_archives": true
+      },
+      "qa": "archive/2026/12/42097-zig-dependency-conflicts.qa.json"
     }
   ],
   "supplemental_publications": [
@@ -5185,5 +5187,5 @@
     "rule": "No company is categorically excluded, including AWS and Amazon. Historical exclusion records remain factual."
   },
   "direction": "descending",
-  "rotation_status": "Descending cursor #11; authorized publication #41416 with open QA"
+  "rotation_status": "Descending cursor #10; #42097 published and archived with authorized exceptions; #42165 remains draft."
 }
