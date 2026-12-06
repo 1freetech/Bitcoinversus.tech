@@ -1,0 +1,61 @@
+<!-- wp:paragraph -->
+<p>An independent researcher using the name shridlock published a cross-chain Bitcoin exposure estimate on December 6, 2026: at least 129,973 BTC were held by addresses that had not previously spent on Bitcoin but whose corresponding public keys had appeared in Bitcoin Cash transactions. The <a href="https://delvingbitcoin.org/t/a-static-page-that-tells-if-an-addresss-key-is-already-public-and-at-least-129-973-btc-behind-keys-shown-only-on-bitcoin-cash/3255">research disclosure</a> uses a Bitcoin snapshot at block 978,760 and Bitcoin Cash history extending through May 2024. The result is an author-reported estimate, not proof of a successful quantum attack.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:embed {"url":"https://www.youtube.com/watch?v=s9u2TjQ1z-s","type":"video","providerNameSlug":"youtube","responsive":true} -->
+<figure><div class="wp-block-embed__wrapper">
+https://www.youtube.com/watch?v=s9u2TjQ1z-s
+</div><figcaption class="wp-element-caption">December 3 commentary on cryptographic exposure and the quantum debate; not a verification of the December 6 research. <a href="https://www.youtube.com/watch?v=s9u2TjQ1z-s">Original source</a>.</figcaption></figure>
+<!-- /wp:embed -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Public keys can become visible on a different network</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Bitcoin Cash separated from Bitcoin in August 2017. The two networks share their earlier transaction history, and a private key can control corresponding outputs on both networks. The <a href="https://documentation.cash/protocol/blockchain/addresses.html">Bitcoin Cash address documentation</a> explains the relationship between a public key and its address representation. A transaction on one network can therefore disclose a key relevant to an output on another. Counting only Bitcoin transactions can miss that relationship.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>The original disclosure classified 9,062,346 funded hash-based addresses as having an already visible key or script out of 51,965,403 examined. Its three categories include addresses previously spent from on Bitcoin, keys disclosed elsewhere in Bitcoin's history and keys observed through Bitcoin Cash activity.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":41862,"sizeSlug":"full","linkDestination":"none"} -->
+<figure class="wp-block-image size-full"><img src="https://bitcoinversus.wordpress.com/wp-content/uploads/2026/12/btc-bch-cross-chain-exposure-counts.png" alt="Log-scale address counts: 8,920,776 previously spent on Bitcoin; 37,749 keys elsewhere on Bitcoin; 103,821 keys shown only on Bitcoin Cash." class="wp-image-41862" /><figcaption class="wp-element-caption">SmartChart — Original December 6 classification, address counts on a logarithmic axis. Source: <a href="https://delvingbitcoin.org/t/a-static-page-that-tells-if-an-addresss-key-is-already-public-and-at-least-129-973-btc-behind-keys-shown-only-on-bitcoin-cash/3255">research disclosure</a>. Address counts are not BTC balances or counts of independent owners.</figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">What the checker does and does not establish</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>The <a href="https://github.com/shridlock/is-my-key-public">open-source checker</a> uses shortened address fingerprints to look up historical exposure classifications. Its published documentation distinguishes a visible public key, a previously revealed script, a Taproot output key and an address absent from the dataset. The latter result is not a guarantee of security. The list excludes later transactions, most other chains and information disclosed away from the blockchain. The repository records a subsequent four-address revision, so the chart represents the initial publication rather than a continuously updated census.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":41863,"sizeSlug":"full","linkDestination":"none"} -->
+<figure class="wp-block-image size-full"><img src="https://bitcoinversus.wordpress.com/wp-content/uploads/2026/12/bitcoin-cash-wallet-historical-photo.jpg" alt="Historical Bitcoin Cash wallet displayed on a mobile phone." class="wp-image-41863" /><figcaption class="wp-element-caption">Historical Bitcoin Cash wallet photograph, April 14, 2018. <a href="https://commons.wikimedia.org/wiki/File:Bitcoin_Cash_wallet.jpg">Mike, Wikimedia Commons</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a>.</figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>A public-key exposure checker does not need a recovery phrase or private key. Even public addresses can be sensitive when grouped together because they may associate different holdings with one person. The project's documentation acknowledges that its hosting provider can observe requests for portions of the list. Its results should not be treated as personalized custody instructions.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:embed {"url":"https://www.reddit.com/r/btc/comments/1ydcsj7/bitcoin_quantum_worries_and_things_to_remember/","type":"rich","providerNameSlug":"reddit","responsive":true} -->
+<figure><div class="wp-block-embed__wrapper">
+https://www.reddit.com/r/btc/comments/1ydcsj7/bitcoin_quantum_worries_and_things_to_remember/
+</div><figcaption class="wp-element-caption">December 5 Bitcoin Cash community discussion of key exposure and address reuse; reader discussion, not corroboration of the study. <a href="https://www.reddit.com/r/btc/comments/1ydcsj7/bitcoin_quantum_worries_and_things_to_remember/">Original source</a>.</figcaption></figure>
+<!-- /wp:embed -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">A broader migration problem</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>The finding complements our <a href="https://bitcoinversus.tech/2026/12/05/bitcoin-utxo-public-key-exposure-census-follow-up-727-million-btc-december-2026/">Bitcoin-only exposure census</a> and <a href="https://bitcoinversus.tech/2026/12/06/galaxy-bitcoin-post-quantum-migration-block-space-16-days-december-2026/">migration-capacity analysis</a>. It also illustrates why <a href="https://bitcoinversus.tech/2026/12/06/naest-post-quantum-bitcoin-watch-only-stealth-addresses-december-2026/">wallet-oriented signature research</a> matters alongside <a href="https://bitcoinversus.tech/2026/12/06/quantum-resistant-bitcoin-qsb-pqb-pqsb-technical-comparison-december-2026/">experimental quantum-resistant spending constructions</a>. Different exposure estimates use different populations and methods; they should not simply be added together. A future cryptographically relevant quantum computer could change the risk associated with exposed elliptic-curve keys, but the existence of a public key today is not evidence of a compromised private key.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p><small>Featured cover: original AI-generated photorealistic editorial concept, not a real wallet interface or a migration instruction.</small></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:block {"ref":33935} /-->
