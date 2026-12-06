@@ -1,0 +1,34 @@
+{
+  "date": "2026-12-06",
+  "wordpress_id": 40806,
+  "title": "Yale and NYU Cryptographers Demonstrate Four Quantum-Resistant Bitcoin Spends Without a Soft Fork",
+  "url": "https://bitcoinversus.tech/2026/12/05/espresso-pqsb-bitcoin-17-second-quantum-resistance-experiment-december-2026/",
+  "status": "publish",
+  "revision": "Updated existing publication to avoid duplicate; no rotation cursor edits",
+  "featured_media": 40804,
+  "cover_status": "existing licensed cover retained; prior ledger records no watermark; replacement upload returned HTTP 400",
+  "attachments": {
+    "pdf": 41477,
+    "chart_mainnet": 41478,
+    "chart_search": 41479,
+    "photo": 40805
+  },
+  "sources": [
+    "https://delvingbitcoin.org/t/practical-quantum-safe-bitcoin/3228",
+    "https://github.com/EspressoSystems/PQSB",
+    "https://medium.com/@espressosys/the-first-practical-path-to-quantum-safe-bitcoin-1b07632c5bbc"
+  ],
+  "qa": {
+    "catalog": "Reviewed all 100 names in SmartChart atlas/data-rendered/manifest.json; selected scatter #24 for block-height/forgery and log-scaled search-cost tradeoff; no tables.",
+    "word_count_approx": 557,
+    "rendered_markup": "WordPress view returned both responsive chart images, Google PDF viewer iframe, YouTube iframe, Reddit embed and photograph; four transaction links and donation footer retained.",
+    "limitations": [
+      "No independent browser/mobile scrolling, chart pixel inspection, video playback or signed-out access verification.",
+      "PDF binary uploaded; direct web PDF inspection inaccessible; claims rely on authors' technical disclosure and repository.",
+      "Explorer links retrieved but transaction status API unavailable; on-chain confirmation attributed to authors, not independently validated.",
+      "Original X post inaccessible; existing Reddit and YouTube retained; video contextual.",
+      "Watermark replacement failed; existing cover retained.",
+      "Full v14 canonical file not located; targeted historical LieTracker prevention rule read."
+    ]
+  }
+}
