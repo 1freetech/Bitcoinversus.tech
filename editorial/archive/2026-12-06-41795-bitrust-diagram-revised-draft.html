@@ -1,0 +1,65 @@
+<!-- wp:paragraph -->
+<p>The independent Rust full-node project bitcoin-rs announced six initial research priorities on December 5, 2026: its maintainers want developers to test emerging Bitcoin protocol proposals without waiting for their integration into Bitcoin Core. The <a href="https://delvingbitcoin.org/t/bitcoin-rs-an-independent-bitcoin-full-node-written-in-rust/2918/5">announcement on Delving Bitcoin</a> includes post-quantum signatures, migration rules and public-key exposure classification alongside consensus cleanup and test-network development. These are research priorities, not completed upgrades or activated consensus changes.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">An independent environment for protocol experiments</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>The <a href="https://github.com/gosuda/bitcoin-rs">open-source project</a> implements a node daemon and reusable Rust components rather than merely a transaction library. It manages validation state, persistent data, peer communication and the transaction pool. Its documented five-layer architecture separates runtime composition and external interfaces from domain-state management, storage and consensus validation. This separation provides a way to examine the consequences of a protocol change without necessarily redesigning every component at once.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":41827,"sizeSlug":"full","linkDestination":"none"} -->
+<figure class="wp-block-image size-full"><img src="https://bitcoinversus.wordpress.com/wp-content/uploads/2026/12/bitcoin-rs-five-layer-architecture-hires.png" alt="Five architecture layers: runtime, interfaces, domain state, storage boundary and consensus validation." class="wp-image-41827" /><figcaption class="wp-element-caption">SmartChart — Conceptual layer ordering based on the <a href="https://github.com/gosuda/bitcoin-rs">bitcoin-rs architecture description</a>. Arrows indicate layer ordering, not mandatory runtime calls or all permitted dependencies.</figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>The project's documentation describes a native Rust verification engine and an optional Bitcoin Core kernel integration. Its maintainers report interoperability checks against Bitcoin Core 31.1 on regtest for several peer-to-peer protocols, but explicitly disclaim full production or mainnet parity. Independent validation of those results would require reproducing the tests and inspecting the precise software revisions.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:embed {"url":"https://www.youtube.com/watch?v=hq4JjJo-2ec","type":"video","providerNameSlug":"youtube","responsive":true} -->
+<figure><div class="wp-block-embed__wrapper">
+https://www.youtube.com/watch?v=hq4JjJo-2ec
+</div><figcaption class="wp-element-caption">January 2026 Bitcoin Core node setup tutorial, explaining the purpose of full nodes; not a bitcoin-rs demonstration. <a href="https://www.youtube.com/watch?v=hq4JjJo-2ec">Original source</a>.</figcaption></figure>
+<!-- /wp:embed -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Six research priorities</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>The December 5 list includes BIP-360, Pay-to-Merkle-Root; BIP-361, migration and retirement of legacy signatures; BIP-362, public-key exposure classification; BIP-54, consensus cleanup; BIP-95, Testnet5; and SHRINCS together with related signature proposals. The project invites contributions even before proposals receive formal BIP numbers. Our <a href="https://bitcoinversus.tech/2026/12/05/bitcoin-utxo-public-key-exposure-census-follow-up-727-million-btc-december-2026/">public-key exposure census</a> illustrates why identifying potentially vulnerable outputs is distinct from specifying new spending rules.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>A proposed signature algorithm must eventually operate within a complete transaction-validation system. Developers need evidence about malformed-input handling, verification costs, memory requirements, synchronization and agreement between implementations. An isolated regression-testing network allows researchers to evaluate those properties without exposing mainnet participants to unactivated consensus rules.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":41802,"sizeSlug":"full","linkDestination":"none"} -->
+<figure class="wp-block-image size-full"><img src="https://bitcoinversus.wordpress.com/wp-content/uploads/2026/12/bitcoin-rs-raspberry-pi-context.jpg" alt="Raspberry Pi 4 Model B single-board computer." class="wp-image-41802" /><figcaption class="wp-element-caption">Contextual hardware photograph, not a tested bitcoin-rs deployment or benchmark. <a href="https://commons.wikimedia.org/wiki/File:Raspberry_Pi_4_Computer.jpg">Libreravi, Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; resized.</figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Testing is not activation</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>The project specifies that unactivated changes should remain opt-in experiments on regression-test or isolated networks. This distinction matters because alternative full nodes must agree on the rules determining valid blocks. Independent implementations can help expose ambiguities, but an incompatibility in active validation could also split the network. A separate community discussion about an unrelated independent node illustrates the broader interest in implementation diversity.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:embed {"url":"https://www.reddit.com/r/Bitcoin/comments/1woxi6e/ann_bmc_a_bitcoin_node_in_100_aigenerated_x8664/","type":"rich","providerNameSlug":"reddit","responsive":true} -->
+<figure><div class="wp-block-embed__wrapper">
+https://www.reddit.com/r/Bitcoin/comments/1woxi6e/ann_bmc_a_bitcoin_node_in_100_aigenerated_x8664/
+</div><figcaption class="wp-element-caption">Community discussion of a separate assembly-language Bitcoin node; context for implementation diversity, not evidence about bitcoin-rs. <a href="https://www.reddit.com/r/Bitcoin/comments/1woxi6e/ann_bmc_a_bitcoin_node_in_100_aigenerated_x8664/">Original source</a>.</figcaption></figure>
+<!-- /wp:embed -->
+
+<!-- wp:paragraph -->
+<p>The invitation complements the <a href="https://bitcoinversus.tech/2026/12/05/bitcoin-developers-post-quantum-signature-proposals-january-2027/">January 2027 draft-proposal target</a>. Our <a href="https://bitcoinversus.tech/2026/12/06/naest-post-quantum-bitcoin-watch-only-stealth-addresses-december-2026/">NAEST analysis</a> and <a href="https://bitcoinversus.tech/2026/12/06/galaxy-bitcoin-post-quantum-migration-block-space-16-days-december-2026/">migration-capacity report</a> describe complementary design questions. The useful outcome of bitcoin-rs experimentation would be reproducible evidence that researchers can bring back to public protocol review, not an assumption that every proposed change should be activated.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p><small>Featured cover: original AI-generated photorealistic editorial concept, not a photograph of a working bitcoin-rs test rig.</small></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:block {"ref":33935} /-->
