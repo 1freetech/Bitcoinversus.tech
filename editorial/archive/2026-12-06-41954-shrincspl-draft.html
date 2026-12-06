@@ -1,0 +1,61 @@
+<!-- wp:paragraph -->
+<p>Blockstream and Yukon opened a public cryptographic optimization challenge on December 3, 2026: <a href="https://www.yukon.org/shrincspl-us">shrincspl.us</a> invites researchers and AI-assisted teams to reduce the size of stateless hash-based signatures while meeting security and computation requirements. The <a href="https://blog.blockstream.com/shrincspl-us-challenge">launch announcement</a> describes a research competition, not an activated Bitcoin upgrade. Its focus is a difficult engineering trade-off: compact authorization data that does not require excessive work from validating nodes.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:embed {"url":"https://www.youtube.com/watch?v=pPb4O9_oOGk","type":"video","providerNameSlug":"youtube","responsive":true} -->
+<figure class="wp-block-embed is-type-video is-provider-youtube wp-block-embed-youtube"><div class="wp-block-embed__wrapper">
+https://www.youtube.com/watch?v=pPb4O9_oOGk
+</div><figcaption class="wp-element-caption">Bitcoin 2026 panel featuring Jonas Nick, Tadge Dryja and conduition discussing post-quantum signature trade-offs; background context. <a href="https://www.youtube.com/watch?v=pPb4O9_oOGk">Original source</a>.</figcaption></figure>
+<!-- /wp:embed -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Why signature size matters</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Current Bitcoin Schnorr signatures occupy 64 bytes before optional encoding overhead. The standardized SLH-DSA-128s hash-based signature occupies 7,856 bytes. Blockstream's proposed SHRINCS construction offers a compact stateful path starting at 548 bytes and a larger stateless path of 5,777 bytes. The latter is approximately 26.5% smaller than SLH-DSA-128s, but still consumes substantially more space than a current Schnorr signature.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":41956,"sizeSlug":"full","linkDestination":"none"} -->
+<figure class="wp-block-image size-full"><img src="https://bitcoinversus.wordpress.com/wp-content/uploads/2026/12/shrincspl-signature-size-baselines.png" alt="Signature sizes: Schnorr 64 bytes, SHRINCS stateful minimum 548, SHRINCS stateless 5777, SLH-DSA-128s 7856." class="wp-image-41956" /><figcaption class="wp-element-caption">SmartChart — Baselines reported in the <a href="https://blog.blockstream.com/shrincspl-us-challenge">December 3 announcement</a>. Signature bytes are not total transaction virtual bytes.</figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:paragraph -->
+<p>Blockstream estimates about 6.55 transactions per second for its average-transaction model using existing Schnorr signatures, versus about 0.36 using the standardized hash-based alternative at the current block-weight limit. These are modeled throughput figures rather than measured network-wide transaction rates. Transaction composition and witness weighting affect the result.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">A constrained optimization problem</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>The <a href="https://www.yukon.org/shrincspl-us">challenge specification</a> ranks eligible submissions by signature length, breaking ties using program length. Participants submit RISC-V machine code accompanied by machine-checked Lean proofs. The requirements bound computation during key generation, signing and verification. A candidate cannot improve its ranking merely by producing smaller data while ignoring these limits. Yukon publishes qualifying results so that subsequent contributors can build on prior work.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"id":41957,"sizeSlug":"full","linkDestination":"none"} -->
+<figure class="wp-block-image size-full"><img src="https://bitcoinversus.wordpress.com/wp-content/uploads/2026/12/shrincspl-hifive1-riscv-context.jpg" alt="HiFive1 RISC-V development board." class="wp-image-41957" /><figcaption class="wp-element-caption">Example of RISC-V hardware, not a device used for the challenge's measurements. Photo: <a href="https://commons.wikimedia.org/wiki/File:HiFive1.jpg">Bruce Hoult, Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; resized.</figcaption></figure>
+<!-- /wp:image -->
+
+<!-- wp:embed {"url":"https://x.com/blksresearch/status/2128548093675086314","type":"rich","providerNameSlug":"twitter","responsive":true} -->
+<figure class="wp-block-embed is-type-rich is-provider-twitter wp-block-embed-twitter"><div class="wp-block-embed__wrapper">
+https://x.com/blksresearch/status/2128548093675086314
+</div><figcaption class="wp-element-caption">Blockstream Research's December 3 challenge announcement. <a href="https://x.com/blksresearch/status/2128548093675086314">Original source</a>.</figcaption></figure>
+<!-- /wp:embed -->
+
+<!-- wp:paragraph -->
+<p>The competition draws on an earlier public signature-optimization project aimed at Ethereum, but changes the objective to emphasize Bitcoin's storage and validation constraints. Machine checking can establish compliance with the specified formal requirements; it does not independently establish that every security assumption or eventual Bitcoin integration is sound. The public challenge page was accessible, but a live ranked result could not be independently read from its dynamically loaded leaderboard.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">From research results to consensus rules</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>A smaller stateless fallback could improve the operational flexibility of a future signature design, while stateful signing requires careful handling of signing state. The <a href="https://github.com/SHRINCS/shrincs-bip">SHRINCS specification repository</a> remains a proposal. Our earlier articles on <a href="https://bitcoinversus.tech/2026/12/05/bitcoin-shrincs-single-key-output-601-byte-witness-december-2026/">SHRINCS output design</a>, <a href="https://bitcoinversus.tech/2026/12/06/naest-post-quantum-bitcoin-watch-only-stealth-addresses-december-2026/">watch-only wallet research</a>, <a href="https://bitcoinversus.tech/2026/12/06/quantum-resistant-bitcoin-qsb-pqb-pqsb-technical-comparison-december-2026/">existing-consensus spending experiments</a> and <a href="https://bitcoinversus.tech/2026/12/05/bitcoin-developers-post-quantum-signature-proposals-january-2027/">the January proposal target</a> cover complementary engineering questions. Any adoption would still require public specification review, reproducible implementation tests and agreement on consensus integration.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p><small>Featured cover: original AI-generated editorial concept; pictured hardware and screen are not the actual challenge environment.</small></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:block {"ref":33935} /-->
