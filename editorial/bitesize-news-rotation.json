@@ -1,43 +1,58 @@
 {
   "rotation": "Bitesize News",
-  "updated_date": "2026-12-06",
-  "current_category_number": 22,
-  "current_category": "Space & Science",
+  "updated_date": "2026-12-07",
+  "current_category_number": 23,
+  "current_category": "Finance & Markets",
   "next_eligible": {
-    "number": 22,
-    "category": "Space & Science"
+    "number": 23,
+    "category": "Finance & Markets"
   },
   "last_published": {
-    "number": 21,
-    "category": "Automotive & Electric Vehicles",
-    "wordpress_id": 42120,
-    "title": "Nissan Plans Primera Sedan and Arizon Electric SUV for Latin America in 2027",
-    "url": "https://bitcoinversus.tech/2026/12/06/nissan-primera-arizon-electric-vehicles-latin-america-2027/",
+    "number": 22,
+    "category": "Space & Science",
+    "wordpress_id": 42274,
+    "title": "NASA Says 18 Volunteer Teams Tracked Orion During Artemis II",
+    "url": "https://bitcoinversus.tech/2026/12/06/nasa-artemis-ii-volunteer-radio-tracking-results-december-2026/",
     "status": "PUBLISHED WITH OPEN DEFECTS",
-    "published_utc": "2026-12-06T22:35:55Z",
-    "archive_path": "archive/2026/12/42120-nissan-primera-arizon.gutenberg.html",
-    "archive_commit": "21f85a50eda629f71bd2c56f3eee14383e5dbd08",
-    "archive_blob": "36bf00898ddeef2be52864f2faa633ecab5b2845",
+    "published_utc": "2026-12-07T01:08:05Z",
+    "archive_path": "archive/2026/12/42274-artemis-ii-volunteer-tracking.gutenberg.html",
+    "archive_blob": "be5fc15c8d61717bd74530e35ea0a0e78cf201a3",
+    "archive_commit": "366b2fb5ccb29f9ef2c9af1f14652156008930d8",
     "archive_commits": {
-      "1freetech/Bitcoinversus.tech": "21f85a50eda629f71bd2c56f3eee14383e5dbd08",
-      "1freetech/techcert": "9767df89739b5782c83c5803870108815bd8116c",
-      "1freetech/opencert.tech": "9def73d553938476ee6c73179a9d92ff9ef871bb"
+      "1freetech/Bitcoinversus.tech": "366b2fb5ccb29f9ef2c9af1f14652156008930d8",
+      "1freetech/techcert": "ac9198eba57b6e1fa5ad92b432d0ab1c8ae44abe",
+      "1freetech/opencert.tech": "9fa17f7841265d072788cc56af1119348b05cbe4"
     },
+    "qa_path": "qa/ledger/2026-12-06-42274-artemis-ii-volunteer-tracking.json",
+    "qa_commit": "366b2fb5ccb29f9ef2c9af1f14652156008930d8",
+    "qa_blob": "8d3f65d58f7c6ccb6adb296e352e7ceef310f668",
     "public_http_status": 200,
-    "featured_media": 42125,
-    "photo_media": 42122,
-    "social_media": 42126,
-    "qa_path": "qa/ledger/2026-12-06-42120-nissan-latin-america-bitesize.json",
-    "qa_commit": "21f85a50eda629f71bd2c56f3eee14383e5dbd08",
+    "featured_media": 42292,
+    "photo_media": 42279,
+    "chart_media": 42277,
     "limitations": [
-      "Native YouTube player repeatedly showed zero elapsed time and zero decoded frames under the independent tests. Direct watch link is present. The editor explicitly authorized publication with this check still open."
+      "YouTube playback stayed at 0:00 in both live viewports.",
+      "No verified official Facebook profile; header and footer each contain the four verified brand links only."
     ],
     "lead_embed_rotation": {
-      "start": 3,
-      "used": 3,
-      "style": "originating social post excerpt",
-      "next": 4,
-      "skipped": []
+      "start": 4,
+      "used": 1,
+      "style": "Credited NASA mission photograph",
+      "next": 2,
+      "skipped": [
+        {
+          "style": 4,
+          "reason": "No topical original PDF needed for the new agency tally and technical explanation."
+        },
+        {
+          "style": 5,
+          "reason": "Source tracking files are provided by link, not as a suitable lead interactive element."
+        },
+        {
+          "style": 6,
+          "reason": "The credited mission photo is more informative than a redundant in-house video."
+        }
+      ]
     }
   },
   "previous_evidence": {
@@ -453,6 +468,54 @@
         "style": "originating social post excerpt",
         "next": 4,
         "skipped": []
+      }
+    },
+    {
+      "number": 22,
+      "category": "Space & Science",
+      "wordpress_id": 42274,
+      "title": "NASA Says 18 Volunteer Teams Tracked Orion During Artemis II",
+      "url": "https://bitcoinversus.tech/2026/12/06/nasa-artemis-ii-volunteer-radio-tracking-results-december-2026/",
+      "status": "PUBLISHED WITH OPEN DEFECTS",
+      "published_utc": "2026-12-07T01:08:05Z",
+      "archive_path": "archive/2026/12/42274-artemis-ii-volunteer-tracking.gutenberg.html",
+      "archive_blob": "be5fc15c8d61717bd74530e35ea0a0e78cf201a3",
+      "archive_commit": "366b2fb5ccb29f9ef2c9af1f14652156008930d8",
+      "archive_commits": {
+        "1freetech/Bitcoinversus.tech": "366b2fb5ccb29f9ef2c9af1f14652156008930d8",
+        "1freetech/techcert": "ac9198eba57b6e1fa5ad92b432d0ab1c8ae44abe",
+        "1freetech/opencert.tech": "9fa17f7841265d072788cc56af1119348b05cbe4"
+      },
+      "qa_path": "qa/ledger/2026-12-06-42274-artemis-ii-volunteer-tracking.json",
+      "qa_commit": "366b2fb5ccb29f9ef2c9af1f14652156008930d8",
+      "qa_blob": "8d3f65d58f7c6ccb6adb296e352e7ceef310f668",
+      "public_http_status": 200,
+      "featured_media": 42292,
+      "photo_media": 42279,
+      "chart_media": 42277,
+      "limitations": [
+        "YouTube playback stayed at 0:00 in both live viewports.",
+        "No verified official Facebook profile; header and footer each contain the four verified brand links only."
+      ],
+      "lead_embed_rotation": {
+        "start": 4,
+        "used": 1,
+        "style": "Credited NASA mission photograph",
+        "next": 2,
+        "skipped": [
+          {
+            "style": 4,
+            "reason": "No topical original PDF needed for the new agency tally and technical explanation."
+          },
+          {
+            "style": 5,
+            "reason": "Source tracking files are provided by link, not as a suitable lead interactive element."
+          },
+          {
+            "style": 6,
+            "reason": "The credited mission photo is more informative than a redundant in-house video."
+          }
+        ]
       }
     }
   ]
