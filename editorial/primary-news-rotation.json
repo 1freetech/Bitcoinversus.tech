@@ -34,43 +34,36 @@
   ],
   "reconciliation_note": "New standalone primary-news ledger created because no existing canonical primary-news cursor file was located. Previous cursor inferred from WordPress #38250 (semiconductors); historical independent-series assignment not confirmed. Other series untouched.",
   "last_confirmed_publication": {
-    "category_number": 4,
-    "category": "ASICs & Mining Hardware",
-    "wordpress_id": 43052,
-    "title": "Updated Bitaxe Power Guide Highlights Why 5 V and 12 V ASIC Supplies Are Not Interchangeable",
-    "url": "https://bitcoinversus.tech/2026/12/07/bitaxe-nerdqaxe-5v-12v-power-supply-connector-december-2026/",
-    "archive": "archive/2026/12/07/43052-bitaxe-power-supply-guide.gutenberg.html",
-    "qa": "archive/2026/12/07/43052-bitaxe-power-supply-guide.qa.json",
-    "status": "Published with explicitly authorized QA exceptions",
+    "category_number": 0,
+    "category": "Bitaxe / At-Home Mining",
+    "wordpress_id": 43235,
+    "title": "Updated AxeOS Guide Explains Bitaxe Firmware Rollback and Separate NerdOS Update Files",
+    "url": "https://bitcoinversus.tech/2026/12/07/bitaxe-axeos-firmware-rollback-ota-slots-nerdos-december-2026/",
+    "archive": "archive/2026/12/07/descending-3-through-0-publication-recovery.json",
+    "qa": "archive/2026/12/07/descending-3-through-0-publication-recovery.json",
+    "archive_record_id": 43235,
+    "status": "Published status independently read back; exact three-repository batch archive verified; editor explicitly directed cursor advancement; full QA not complete",
     "archive_exact_readback": true,
     "verification": {
       "wordpress_status": "publish",
       "password_protected": false,
-      "featured_media": 43167,
+      "featured_media": 43274,
       "three_repository_archives_verified": true,
-      "archive_blob": "6fb608860a54f0ca2ddddc99aa1f709310e5f27c"
-    },
-    "editor_qa_acceptance": {
-      "date": "2026-12-07",
-      "instruction": "Explicitly authorize publication of drafts #43050, #43051 and #43052 using their licensed JPEG photographic covers and all disclosed QA exceptions. Publish all three now, verify, archive and advance the descending rotation to #3 Cryptocurrency.",
-      "qa": "archive/2026/12/07/43052-bitaxe-power-supply-guide.qa.json",
-      "exact_article_archive": "archive/2026/12/07/43052-bitaxe-power-supply-guide.gutenberg.html",
-      "verification": {
-        "wordpress_status": "publish",
-        "password_protected": false,
-        "featured_media": 43167,
-        "three_repository_archives_verified": true,
-        "archive_blob": "6fb608860a54f0ca2ddddc99aa1f709310e5f27c"
-      },
-      "cover_note": "Newer WebP cover already assigned at initial readback; retained; hosted watermark pixels unverified."
+      "archive_blob": "a77fdbc7340c48641b40fc5be26cfe65424c55eb",
+      "archive_format": "combined JSON including exact saved Gutenberg content"
     },
     "exceptions": [
-      "Hosted image/watermark, independent responsive inspection, signed-out access, actual playback/language, social destination verification and body image optimization not fully verified"
-    ]
+      "Three licensed contextual fallback covers stored as JPEG despite requested WebP; canonical watermark not applied; contextual cover repeats body image",
+      "BitFuFu cover and chart WebP metadata verified but hosted pixels and watermark not independently inspected",
+      "Independent signed-out HTTP, responsive visual QA, playback and language, social interaction, official destination ownership and body photo optimization unverified",
+      "Fallback photo permission given; remaining mandatory QA exceptions not separately waived in this user turn. Do not claim full QA."
+    ],
+    "editor_instruction": "Complete all four drafts #43233, #43234, #43107 and #43235 using alternative cover methods, including licensed photographs if necessary. Complete QA, publish, verify, archive and advance descending rotation to #29.",
+    "qa_acceptance": "Licensed photograph fallback authorized; no separate waiver of other mandatory checks inferred."
   },
   "next_category": {
-    "number": 3,
-    "name": "Cryptocurrency"
+    "number": 29,
+    "name": "Quantum Computing & Technology"
   },
   "history": [
     {
@@ -4173,6 +4166,118 @@
       "exceptions": [
         "Hosted image/watermark, independent responsive inspection, signed-out access, actual playback/language, social destination verification and body image optimization not fully verified"
       ]
+    },
+    {
+      "category_number": 3,
+      "category": "Cryptocurrency",
+      "wordpress_id": 43233,
+      "title": "BNB Smart Chain Schedules Jenner Upgrade With Reserved Payment Capacity and Native Asset Controls",
+      "url": "https://bitcoinversus.tech/2026/12/07/bnb-smart-chain-jenner-payment-lane-cas20-december-2026/",
+      "archive": "archive/2026/12/07/descending-3-through-0-publication-recovery.json",
+      "qa": "archive/2026/12/07/descending-3-through-0-publication-recovery.json",
+      "archive_record_id": 43233,
+      "status": "Published status independently read back; exact three-repository batch archive verified; editor explicitly directed cursor advancement; full QA not complete",
+      "archive_exact_readback": true,
+      "verification": {
+        "wordpress_status": "publish",
+        "password_protected": false,
+        "featured_media": 43269,
+        "three_repository_archives_verified": true,
+        "archive_blob": "a77fdbc7340c48641b40fc5be26cfe65424c55eb",
+        "archive_format": "combined JSON including exact saved Gutenberg content"
+      },
+      "exceptions": [
+        "Three licensed contextual fallback covers stored as JPEG despite requested WebP; canonical watermark not applied; contextual cover repeats body image",
+        "BitFuFu cover and chart WebP metadata verified but hosted pixels and watermark not independently inspected",
+        "Independent signed-out HTTP, responsive visual QA, playback and language, social interaction, official destination ownership and body photo optimization unverified",
+        "Fallback photo permission given; remaining mandatory QA exceptions not separately waived in this user turn. Do not claim full QA."
+      ],
+      "editor_instruction": "Complete all four drafts #43233, #43234, #43107 and #43235 using alternative cover methods, including licensed photographs if necessary. Complete QA, publish, verify, archive and advance descending rotation to #29.",
+      "qa_acceptance": "Licensed photograph fallback authorized; no separate waiver of other mandatory checks inferred."
+    },
+    {
+      "category_number": 2,
+      "category": "Bitcoin",
+      "wordpress_id": 43234,
+      "title": "BTCPay Server Merges Lightning Payout Reconciliation Fix to Prevent Duplicate Payments",
+      "url": "https://bitcoinversus.tech/2026/12/07/btcpay-lightning-payout-reconciliation-fix-december-2026/",
+      "archive": "archive/2026/12/07/descending-3-through-0-publication-recovery.json",
+      "qa": "archive/2026/12/07/descending-3-through-0-publication-recovery.json",
+      "archive_record_id": 43234,
+      "status": "Published status independently read back; exact three-repository batch archive verified; editor explicitly directed cursor advancement; full QA not complete",
+      "archive_exact_readback": true,
+      "verification": {
+        "wordpress_status": "publish",
+        "password_protected": false,
+        "featured_media": 43271,
+        "three_repository_archives_verified": true,
+        "archive_blob": "a77fdbc7340c48641b40fc5be26cfe65424c55eb",
+        "archive_format": "combined JSON including exact saved Gutenberg content"
+      },
+      "exceptions": [
+        "Three licensed contextual fallback covers stored as JPEG despite requested WebP; canonical watermark not applied; contextual cover repeats body image",
+        "BitFuFu cover and chart WebP metadata verified but hosted pixels and watermark not independently inspected",
+        "Independent signed-out HTTP, responsive visual QA, playback and language, social interaction, official destination ownership and body photo optimization unverified",
+        "Fallback photo permission given; remaining mandatory QA exceptions not separately waived in this user turn. Do not claim full QA."
+      ],
+      "editor_instruction": "Complete all four drafts #43233, #43234, #43107 and #43235 using alternative cover methods, including licensed photographs if necessary. Complete QA, publish, verify, archive and advance descending rotation to #29.",
+      "qa_acceptance": "Licensed photograph fallback authorized; no separate waiver of other mandatory checks inferred."
+    },
+    {
+      "category_number": 1,
+      "category": "Bitcoin Mining",
+      "wordpress_id": 43107,
+      "title": "BitFuFu’s Fleet Efficiency Slips to 16.6 J/TH as November Bitcoin Output Rises",
+      "url": "https://bitcoinversus.tech/2026/12/07/bitfufu-november-2026-fleet-efficiency-16-6-jth/",
+      "archive": "archive/2026/12/07/descending-3-through-0-publication-recovery.json",
+      "qa": "archive/2026/12/07/descending-3-through-0-publication-recovery.json",
+      "archive_record_id": 43107,
+      "status": "Published status independently read back; exact three-repository batch archive verified; editor explicitly directed cursor advancement; full QA not complete",
+      "archive_exact_readback": true,
+      "verification": {
+        "wordpress_status": "publish",
+        "password_protected": false,
+        "featured_media": 43125,
+        "three_repository_archives_verified": true,
+        "archive_blob": "a77fdbc7340c48641b40fc5be26cfe65424c55eb",
+        "archive_format": "combined JSON including exact saved Gutenberg content"
+      },
+      "exceptions": [
+        "Three licensed contextual fallback covers stored as JPEG despite requested WebP; canonical watermark not applied; contextual cover repeats body image",
+        "BitFuFu cover and chart WebP metadata verified but hosted pixels and watermark not independently inspected",
+        "Independent signed-out HTTP, responsive visual QA, playback and language, social interaction, official destination ownership and body photo optimization unverified",
+        "Fallback photo permission given; remaining mandatory QA exceptions not separately waived in this user turn. Do not claim full QA."
+      ],
+      "editor_instruction": "Complete all four drafts #43233, #43234, #43107 and #43235 using alternative cover methods, including licensed photographs if necessary. Complete QA, publish, verify, archive and advance descending rotation to #29.",
+      "qa_acceptance": "Licensed photograph fallback authorized; no separate waiver of other mandatory checks inferred."
+    },
+    {
+      "category_number": 0,
+      "category": "Bitaxe / At-Home Mining",
+      "wordpress_id": 43235,
+      "title": "Updated AxeOS Guide Explains Bitaxe Firmware Rollback and Separate NerdOS Update Files",
+      "url": "https://bitcoinversus.tech/2026/12/07/bitaxe-axeos-firmware-rollback-ota-slots-nerdos-december-2026/",
+      "archive": "archive/2026/12/07/descending-3-through-0-publication-recovery.json",
+      "qa": "archive/2026/12/07/descending-3-through-0-publication-recovery.json",
+      "archive_record_id": 43235,
+      "status": "Published status independently read back; exact three-repository batch archive verified; editor explicitly directed cursor advancement; full QA not complete",
+      "archive_exact_readback": true,
+      "verification": {
+        "wordpress_status": "publish",
+        "password_protected": false,
+        "featured_media": 43274,
+        "three_repository_archives_verified": true,
+        "archive_blob": "a77fdbc7340c48641b40fc5be26cfe65424c55eb",
+        "archive_format": "combined JSON including exact saved Gutenberg content"
+      },
+      "exceptions": [
+        "Three licensed contextual fallback covers stored as JPEG despite requested WebP; canonical watermark not applied; contextual cover repeats body image",
+        "BitFuFu cover and chart WebP metadata verified but hosted pixels and watermark not independently inspected",
+        "Independent signed-out HTTP, responsive visual QA, playback and language, social interaction, official destination ownership and body photo optimization unverified",
+        "Fallback photo permission given; remaining mandatory QA exceptions not separately waived in this user turn. Do not claim full QA."
+      ],
+      "editor_instruction": "Complete all four drafts #43233, #43234, #43107 and #43235 using alternative cover methods, including licensed photographs if necessary. Complete QA, publish, verify, archive and advance descending rotation to #29.",
+      "qa_acceptance": "Licensed photograph fallback authorized; no separate waiver of other mandatory checks inferred."
     }
   ],
   "supplemental_publications": [
@@ -5998,5 +6103,5 @@
     "rule": "No company is categorically excluded, including AWS and Amazon. Historical exclusion records remain factual."
   },
   "direction": "descending",
-  "rotation_status": "Descending next #3 Cryptocurrency after verified publications and three-repository archival of #43050, #43051 and #43052; editor accepted disclosed QA exceptions."
+  "rotation_status": "Descending cursor reconciled to #29 on explicit editor direction following verified WordPress publication and exact three-repository archival; outstanding QA exceptions preserved, not marked passed."
 }
