@@ -509,7 +509,7 @@
       "Independent responsive rendering and multimedia playback unverified; Facebook profile verification, cover authenticity and contextual image compliance outstanding; Quantinuum vendor image reuse permissions unverified."
     ]
   },
-  "rotation_status": "Advanced with explicitly authorized QA exceptions after exact article archive readback.",
+  "rotation_status": "Current category published and archived; advancement held for remaining QA exceptions.",
   "supplemental_publications": [
     {
       "category_number": 6,
@@ -571,6 +571,27 @@
         "signed_out_http": "unverified"
       },
       "rotation_note": "Supplemental publication. Preserve existing cursor and last confirmed rotation publication."
+    }
+  ],
+  "pending_publications": [
+    {
+      "category_number": 23,
+      "category": "Finance & Markets",
+      "wordpress_id": 42620,
+      "title": "CME Schedules Treasury and Repo Clearing for December 7 Ahead of SEC Mandate",
+      "url": "https://bitcoinversus.tech/2026/12/07/cme-securities-clearing-treasury-repo-december-7-2026/",
+      "archive": "archive/2026/12/42620-cme-securities-clearing.gutenberg.html",
+      "qa": "archive/2026/12/42620-cme-securities-clearing.qa.json",
+      "archive_blob": "d9a0eb0d6c973551b7fdcd6e50aa7fef1fce2c16",
+      "archive_exact_readback": true,
+      "status": "Published and archived after alternative QA; remaining QA exceptions documented",
+      "verification": {
+        "wordpress_view": "publish",
+        "three_repository_archives": true,
+        "featured_media": 42633,
+        "public_screenshot_service": "ready; public site",
+        "signed_out_http": "unverified"
+      }
     }
   ]
 }
