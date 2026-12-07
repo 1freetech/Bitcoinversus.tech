@@ -1,29 +1,31 @@
 {
   "rotation": "Bitcoin Mining v14.0 — dedicated 18-category rotation",
-  "date": "2026-12-05",
+  "date": "2026-12-07",
   "ascending": {
     "last_published": {
-      "category": 5,
-      "name": "Mining Pools & Solo Mining",
-      "post": 41327
+      "category": 6,
+      "name": "Hashrate & Network Difficulty",
+      "post": 42908,
+      "url": "https://bitcoinversus.tech/2026/12/07/bitcoin-difficulty-projected-5-6-percent-cut-december-2026/"
     },
     "next": {
-      "category": 6,
-      "name": "Hashrate & Network Difficulty"
+      "category": 7,
+      "name": "Power Efficiency & J/TH"
     }
   },
   "descending": {
     "last_published": {
-      "category": 12,
-      "name": "Networking & Automation",
-      "post": 41328
+      "category": 11,
+      "name": "Cooling & Thermal Management",
+      "post": 42909,
+      "url": "https://bitcoinversus.tech/2026/12/07/bitcoin-mining-s21-xp-hyd-dry-cooler-sizing-december-2026/"
     },
     "next": {
-      "category": 11,
-      "name": "Cooling & Thermal Management"
+      "category": 10,
+      "name": "Electrical Infrastructure"
     }
   },
-  "advance_basis": "Posts 41327 and 41328 public WordPress view verified; all three corresponding archives reread and matched for each story.",
+  "advance_basis": "Editor explicitly authorized publication with disclosed QA exceptions and cursor advance. Both posts verified in WordPress edit/view and signed-out server HTTP 200; all six publication archives exactly read back across the three canonical repositories.",
   "qa_open": [
     "Actual multimedia playback not independently tested.",
     "Mobile and desktop screenshot service returned public captures but screenshot pixels could not be inspected.",
@@ -38,10 +40,42 @@
     "41178: actual multimedia playback, final resize watermark pixels, screenshot pixel inspection and full cover diversity audit not verified.",
     "41179: correct requested cover 41199 restored after concurrent cover edit; playback, resized cover pixels, screenshot pixels and full diversity audit remain unverified.",
     "41327: actual playback, final resized cover and SmartChart pixels, screenshot inspection and full diversity audit unverified.",
-    "41328: oil-painted cover extracted from lower-right region of generated composite; final crop and watermark pixels, playback and screenshot inspection not independently verified."
+    "41328: oil-painted cover extracted from lower-right region of generated composite; final crop and watermark pixels, playback and screenshot inspection not independently verified.",
+    "42908 and 42909: corrected original neon-green-on-black bottom-left cover assets retained; local cover/chart pixels inspected; actual playback, native social rendering, hosted pixels and independent responsive browser inspection remain unverified. Explicit editor exception."
   ],
   "preserve_other_rotations": true,
-  "archive": "editorial/archive/2026-12-05-bitcoin-mining-dual-rotation-40959-40960.md",
-  "ascending_archive": "editorial/archive/2026-12-05-bitcoin-mining-ascending-05-41327.md",
-  "descending_archive": "editorial/archive/2026-12-05-bitcoin-mining-descending-12-41328.md"
+  "archive": "archive/2026/12/07/42908-bitcoin-difficulty-projected-5-6-percent-cut-december-2026.json",
+  "ascending_archive": "archive/2026/12/07/42908-bitcoin-difficulty-projected-5-6-percent-cut-december-2026.json",
+  "descending_archive": "archive/2026/12/07/42909-bitcoin-mining-s21-xp-hyd-dry-cooler-sizing-december-2026.json",
+  "history": [
+    {
+      "date": "2026-12-05",
+      "ascending": {
+        "last_published": {
+          "category": 5,
+          "name": "Mining Pools & Solo Mining",
+          "post": 41327
+        },
+        "next": {
+          "category": 6,
+          "name": "Hashrate & Network Difficulty"
+        }
+      },
+      "descending": {
+        "last_published": {
+          "category": 12,
+          "name": "Networking & Automation",
+          "post": 41328
+        },
+        "next": {
+          "category": 11,
+          "name": "Cooling & Thermal Management"
+        }
+      },
+      "advance_basis": "Posts 41327 and 41328 public WordPress view verified; all three corresponding archives reread and matched for each story.",
+      "archive": "editorial/archive/2026-12-05-bitcoin-mining-dual-rotation-40959-40960.md",
+      "ascending_archive": "editorial/archive/2026-12-05-bitcoin-mining-ascending-05-41327.md",
+      "descending_archive": "editorial/archive/2026-12-05-bitcoin-mining-descending-12-41328.md"
+    }
+  ]
 }
