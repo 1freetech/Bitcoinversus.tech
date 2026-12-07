@@ -1,0 +1,55 @@
+{
+  "wordpress_id": 42740,
+  "status": "publish",
+  "category": "Supplemental Culture & Technology",
+  "url": "https://bitcoinversus.tech/2026/12/07/art-basel-zero-10-interactive-robotics-early-computer-art-december-2026/",
+  "featured_media": 42776,
+  "authorization": "Publish Art Basel draft #42740 with the disclosed QA exceptions, verify publication and archive across all three repositories. Preserve the current rotation cursor.",
+  "verification": {
+    "wordpress_edit": "publish",
+    "wordpress_view": "publish",
+    "password_protected": false,
+    "rendered_youtube_iframe": true,
+    "rendered_photo_markup": true,
+    "rendered_social_embed_markup": true,
+    "archive_exact_readback": true,
+    "archive_blob": "4856f8b4511b6ea724d7750bba6f8992b3e7dfc7",
+    "archives": [
+      {
+        "repository": "1freetech/Bitcoinversus.tech",
+        "path": "archive/2026/12/07/42740-art-basel-zero-10-interactive-robotics-early-computer-art.gutenberg.html",
+        "commit": "0dabda4ff54a7499a854d7dd1b579069f61f52e6",
+        "exact": true
+      },
+      {
+        "repository": "1freetech/techcert",
+        "path": "archive/2026/12/07/42740-art-basel-zero-10-interactive-robotics-early-computer-art.gutenberg.html",
+        "commit": "0cd67bd9dc2c42622ea9fca8f6c1d6fddfe77a67",
+        "exact": true
+      },
+      {
+        "repository": "1freetech/opencert.tech",
+        "path": "archive/2026/12/07/42740-art-basel-zero-10-interactive-robotics-early-computer-art.gutenberg.html",
+        "commit": "9d8b22c09aab392bd7efe3f8744c258a46e7c2ef",
+        "exact": true
+      }
+    ]
+  },
+  "rotation": {
+    "before": 25,
+    "after": {
+      "number": 25,
+      "name": "Sports & Technology"
+    },
+    "ledger_sha_before": "21746ebd1f7626212b5e43b1cca6c87351c14048",
+    "ledger_sha_after": "21746ebd1f7626212b5e43b1cca6c87351c14048",
+    "changed_by_this_run": false
+  },
+  "exceptions": [
+    "Independent signed-out page access, mobile/desktop visual inspection, hosted cover pixels and actual multimedia playback not verified.",
+    "Official Facebook profile and full social functionality remain unverified.",
+    "New full SmartChart review not repeated; no chart/table inserted.",
+    "Cover is conceptual photorealistic illustration, not documentary photography; contextual photograph is JPEG."
+  ],
+  "prior_qa": "qa/ledger/2026-12-07-42574-42740-cover-attachment.md"
+}
