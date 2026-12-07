@@ -34,42 +34,34 @@
   ],
   "reconciliation_note": "New standalone primary-news ledger created because no existing canonical primary-news cursor file was located. Previous cursor inferred from WordPress #38250 (semiconductors); historical independent-series assignment not confirmed. Other series untouched.",
   "last_confirmed_publication": {
-    "category_number": 0,
-    "category": "Bitaxe / At-Home Mining",
-    "wordpress_id": 43235,
-    "title": "Updated AxeOS Guide Explains Bitaxe Firmware Rollback and Separate NerdOS Update Files",
-    "url": "https://bitcoinversus.tech/2026/12/07/bitaxe-axeos-firmware-rollback-ota-slots-nerdos-december-2026/",
-    "archive": "archive/2026/12/07/descending-3-through-0-publication-recovery.json",
-    "qa": "archive/2026/12/07/descending-3-through-0-publication-recovery.json",
-    "archive_record_id": 43235,
-    "status": "Published status independently read back; exact three-repository batch archive verified; editor explicitly directed cursor advancement; full QA not complete",
+    "category_number": 29,
+    "category": "Quantum Computing & Technology",
+    "wordpress_id": 43300,
+    "title": "MIT and Northeastern Quantum Decoder Cuts Simulated Logical Error Rates by More Than 100-Fold",
+    "url": "https://bitcoinversus.tech/2026/12/07/mit-northeastern-sogrand-quantum-tanner-decoding-december-2026/",
+    "archive": "archive/2026/12/07/43300-quantum-primary-public-reverification.json",
+    "qa": "archive/2026/12/07/43300-quantum-primary-public-reverification.json",
+    "archive_blob": "945b8b1b37e797a7644df6399529dc2c6c794be8",
     "archive_exact_readback": true,
+    "status": "Published with prior editor-authorized exceptions; independently reverified public HTTP 200 and three-repository archives",
     "verification": {
       "wordpress_status": "publish",
-      "password_protected": false,
-      "featured_media": 43274,
-      "three_repository_archives_verified": true,
-      "archive_blob": "a77fdbc7340c48641b40fc5be26cfe65424c55eb",
-      "archive_format": "combined JSON including exact saved Gutenberg content"
+      "signed_out_http": 200,
+      "featured_media": 43371,
+      "three_repository_archives_verified": true
     },
     "exceptions": [
-      "Three licensed contextual fallback covers stored as JPEG despite requested WebP; canonical watermark not applied; contextual cover repeats body image",
-      "BitFuFu cover and chart WebP metadata verified but hosted pixels and watermark not independently inspected",
-      "Independent signed-out HTTP, responsive visual QA, playback and language, social interaction, official destination ownership and body photo optimization unverified",
-      "Fallback photo permission given; remaining mandatory QA exceptions not separately waived in this user turn. Do not claim full QA."
+      "Actual multimedia playback and English audio",
+      "Native social interaction",
+      "Hosted image and exact watermark pixels",
+      "Documentary photograph WebP conversion",
+      "Responsive visual inspection"
     ],
-    "editor_instruction": "Complete all four drafts #43233, #43234, #43107 and #43235 using alternative cover methods, including licensed photographs if necessary. Complete QA, publish, verify, archive and advance descending rotation to #29.",
-    "qa_acceptance": "Licensed photograph fallback authorized; no separate waiver of other mandatory checks inferred.",
-    "editor_qa_acceptance": {
-      "date": "2026-12-07",
-      "instruction": "Use licensed photographic fallback covers for the three missing covers, explicitly accept the disclosed remaining QA exceptions, publish all four drafts, verify, archive and advance descending rotation to #29."
-    },
-    "batch_archive": "archive/2026/12/07/descending-3-through-0-published-batch.json",
-    "batch_qa": "archive/2026/12/07/descending-3-through-0-published-batch.qa.json"
+    "authorization_record": "qa/ledger/2026-12-07-43300-40683-43301-43302-43303-publication.md"
   },
   "next_category": {
-    "number": 29,
-    "name": "Quantum Computing & Technology"
+    "number": 28,
+    "name": "Autonomous Driving"
   },
   "history": [
     {
@@ -4308,6 +4300,32 @@
       },
       "batch_archive": "archive/2026/12/07/descending-3-through-0-published-batch.json",
       "batch_qa": "archive/2026/12/07/descending-3-through-0-published-batch.qa.json"
+    },
+    {
+      "category_number": 29,
+      "category": "Quantum Computing & Technology",
+      "wordpress_id": 43300,
+      "title": "MIT and Northeastern Quantum Decoder Cuts Simulated Logical Error Rates by More Than 100-Fold",
+      "url": "https://bitcoinversus.tech/2026/12/07/mit-northeastern-sogrand-quantum-tanner-decoding-december-2026/",
+      "archive": "archive/2026/12/07/43300-quantum-primary-public-reverification.json",
+      "qa": "archive/2026/12/07/43300-quantum-primary-public-reverification.json",
+      "archive_blob": "945b8b1b37e797a7644df6399529dc2c6c794be8",
+      "archive_exact_readback": true,
+      "status": "Published with prior editor-authorized exceptions; independently reverified public HTTP 200 and three-repository archives",
+      "verification": {
+        "wordpress_status": "publish",
+        "signed_out_http": 200,
+        "featured_media": 43371,
+        "three_repository_archives_verified": true
+      },
+      "exceptions": [
+        "Actual multimedia playback and English audio",
+        "Native social interaction",
+        "Hosted image and exact watermark pixels",
+        "Documentary photograph WebP conversion",
+        "Responsive visual inspection"
+      ],
+      "authorization_record": "qa/ledger/2026-12-07-43300-40683-43301-43302-43303-publication.md"
     }
   ],
   "supplemental_publications": [
