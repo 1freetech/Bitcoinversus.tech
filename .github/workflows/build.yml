@@ -22,3 +22,25 @@ jobs:
         run: npm install
       - name: Build and verify Astro site
         run: npm run build:verify
+
+  article-link-report:
+    name: Report newly added article links
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Test article link reporting
+        run: node --test scripts/report-article-links.test.mjs
+      - name: Check newly added BitcoinVersus article URLs
+        env:
+          LINK_BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+          LINK_HEAD: ${{ github.sha }}
+        run: node scripts/report-article-links.mjs "$LINK_BASE" "$LINK_HEAD"
