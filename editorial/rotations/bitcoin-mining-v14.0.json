@@ -42,7 +42,8 @@
     "41327: actual playback, final resized cover and SmartChart pixels, screenshot inspection and full diversity audit unverified.",
     "41328: oil-painted cover extracted from lower-right region of generated composite; final crop and watermark pixels, playback and screenshot inspection not independently verified.",
     "42908 and 42909: corrected original neon-green-on-black bottom-left cover assets retained; local cover/chart pixels inspected; actual playback, native social rendering, hosted pixels and independent responsive browser inspection remain unverified. Explicit editor exception.",
-    "43401/43402: actual playback, native social interaction, hosted pixels, exact original watermark byte matching, screenshot pixel review, full diversity review and photo optimization remain unverified; 43402 cover reused Library conceptual art. Reconciliation explicitly authorized."
+    "43401/43402: actual playback, native social interaction, hosted pixels, exact original watermark byte matching, screenshot pixel review, full diversity review and photo optimization remain unverified; 43402 cover reused Library conceptual art. Reconciliation explicitly authorized.",
+    "43401/43109: explicit editor acceptance of previously disclosed exceptions; both independently HTTP 200 and exact current combined archive verified in all three repositories. 43109 supplemental; no repeated cursor advancement. Concurrent #43402 covers development previously addressed by #40362; duplicate concern recorded, existing publication preserved."
   ],
   "preserve_other_rotations": true,
   "archive": "archive/2026/12/07/43401-bitcoin-mining-efficiency-8-9-jth-fixed-power-capacity-december-2026.json",
@@ -111,5 +112,27 @@
       "ascending_archive": "archive/2026/12/07/42908-bitcoin-difficulty-projected-5-6-percent-cut-december-2026.json",
       "descending_archive": "archive/2026/12/07/42909-bitcoin-mining-s21-xp-hyd-dry-cooler-sizing-december-2026.json"
     }
-  ]
+  ],
+  "supplemental_publications": [
+    {
+      "post": 43109,
+      "category": 10,
+      "name": "Electrical Infrastructure",
+      "url": "https://bitcoinversus.tech/2026/12/07/caiso-flexible-interim-load-interconnection-bitcoin-mining-december-2026/",
+      "status": "Published, public HTTP 200, authorized open QA exceptions",
+      "archive": "archive/2026/12/07/43401-43109-mining-published-reconciliation.json",
+      "archive_blob": "d1a8c40dc0dcf142617b0cd442bb44345d96f48e",
+      "cursor_advance": false
+    }
+  ],
+  "latest_publication_reconciliation": {
+    "archive": "archive/2026/12/07/43401-43109-mining-published-reconciliation.json",
+    "blob": "d1a8c40dc0dcf142617b0cd442bb44345d96f48e",
+    "authorized_posts": [
+      43401,
+      43109
+    ],
+    "cursor_action": "Retained already advanced #8 ascending and #9 descending positions",
+    "current_cover_43401": 43418
+  }
 }
