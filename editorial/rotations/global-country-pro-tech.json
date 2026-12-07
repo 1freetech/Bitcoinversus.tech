@@ -10,10 +10,10 @@
       "published": "2026-12-05T05:34:39Z"
     },
     "Z-A": {
-      "last": "Italy",
-      "post": 39955,
-      "next": "Israel",
-      "published": "2026-12-07T00:44:03Z",
+      "last": "Israel",
+      "post": 42348,
+      "next": "Ireland",
+      "published": "2026-12-07T02:35:24Z",
       "updated": true
     }
   },
@@ -58,6 +58,38 @@
         "YouTube playback unverified; player stayed at 0:00 on desktop and mobile."
       ],
       "editor_authorization": "Sentinel_15ce562f6eec8191a43e67bc2b9fb4dc"
+    },
+    {
+      "direction": "Z-A",
+      "country": "Israel",
+      "next": "Ireland",
+      "id": 42348,
+      "title": "Israel’s Altair and Rohde & Schwarz Verify Initial 5G eRedCap Conformance Tests",
+      "url": "https://bitcoinversus.tech/2026/12/06/israel-altair-rohde-schwarz-5g-eredcap-conformance-december-2026/",
+      "date_gmt": "2026-12-07T02:35:24Z",
+      "status": "PUBLISHED WITH OPEN DEFECTS",
+      "archive": "editorial/archives/global-country-pro-tech/42348-israel-altair-eredcap-conformance.gutenberg.html",
+      "archive_readback": true,
+      "qa": "qa/ledger/2026-12-06-42348-israel-altair-country-pro-tech.json",
+      "cover": 42355,
+      "remaining_defects": [
+        "Native YouTube player shows the correct source but no elapsed seconds or decoded frames in signed-out desktop and mobile tests; direct watch fallback present.",
+        "Official Facebook profile identity unverified; Facebook icon omitted, four verified brand icons present in header and footer."
+      ],
+      "archive_blob": "6d409c6f875115cf18ae04349d24df3fd7e312c3",
+      "archive_commits": {
+        "1freetech/Bitcoinversus.tech": "f22b3829d12de3587ba5b284b1aa5f7eb4e5c5ed",
+        "1freetech/techcert": "3f56c394e83e6056093359557333f81021d0f6cd",
+        "1freetech/opencert.tech": "695045092882284aaf985db81e166e900a6e35c4"
+      },
+      "qa_archive_commits": {
+        "1freetech/Bitcoinversus.tech": "835dafb25080753e6c0035bb037595fcbc401eff",
+        "1freetech/techcert": "4ebd9bca622d129b9819904890a0a258c069de5a",
+        "1freetech/opencert.tech": "8ad75bf922414a60bec12155a20a2eac7c05055c"
+      },
+      "qa_blob": "bb9d521bc7cb52dd47150fa5bb8c549b06dbdbc5",
+      "public_http_status": 200,
+      "editor_authorization": "Sentinel_cdc342708db48191bbc12e5a811130fe"
     }
   ]
 }
