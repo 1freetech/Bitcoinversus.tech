@@ -34,37 +34,30 @@
   ],
   "reconciliation_note": "New standalone primary-news ledger created because no existing canonical primary-news cursor file was located. Previous cursor inferred from WordPress #38250 (semiconductors); historical independent-series assignment not confirmed. Other series untouched.",
   "last_confirmed_publication": {
-    "category_number": 20,
-    "category": "Gaming",
-    "wordpress_id": 42873,
-    "title": "Backbone Neo Brings PlayStation Link Wireless Audio to Mobile Gaming Controllers",
-    "url": "https://bitcoinversus.tech/2026/12/07/backbone-neo-playstation-link-wireless-audio-december-2026/",
-    "archive": "archive/2026/12/07/42873-backbone-neo-playstation-link.md",
-    "status": "Published on user instruction; QA exceptions remain",
+    "category_number": 9,
+    "category": "Networking & Fiber Optics",
+    "wordpress_id": 43004,
+    "title": "Zayo Introduces Dedicated Managed Optical Fiber Networks for AI and Cloud Infrastructure",
+    "url": "https://bitcoinversus.tech/2026/12/07/zayo-flexible-managed-optical-fiber-network-ai-cloud-december-2026/",
+    "archive": "archive/2026/12/07/43004-zayo-mofn.gutenberg.html",
+    "qa": "archive/2026/12/07/43004-zayo-mofn.qa.json",
+    "status": "Published on explicit user authorization with disclosed QA exceptions",
     "archive_exact_readback": true,
     "verification": {
       "wordpress_status": "publish",
       "password_protected": false,
-      "featured_media": 42931,
+      "featured_media": 43007,
       "three_repository_archives_verified": true,
-      "archive_blob": "56dc3170b4bd62c925d9b518dd67f5037c0d27c3"
+      "archive_blob": "28bec2364fd154cb163c687e0728f654c103da67"
     },
     "exceptions": [
-      "Facebook official profile unresolved; four icons per header/footer; independent signed-out page access, responsive rendering and actual multimedia playback unverified"
-    ],
-    "editor_qa_acceptance": {
-      "date": "2026-12-07",
-      "instruction": "Accept the disclosed QA exceptions for published story #42873 and advance the verified descending rotation to #9",
-      "qa": "archive/2026/12/07/42873-backbone-neo.qa.json",
-      "article_exact_readback": true,
-      "verified_article_blob": "94b1ca62597cc72192e7551bfd7842d1f10a98e3",
-      "verified_qa_blob": "1abed74c41a9d0dd86c6fdd7455e6a409843ca39",
-      "featured_media": 42931
-    }
+      "Independent responsive visual inspection, hosted cover pixels, video language and actual multimedia playback unverified",
+      "Official Facebook profile URL unverified; contextual photograph JPEG; signed-out HTTP not tested"
+    ]
   },
   "next_category": {
-    "number": 9,
-    "name": "Networking & Fiber Optics"
+    "number": 8,
+    "name": "Data Centers"
   },
   "history": [
     {
@@ -4000,6 +3993,28 @@
         "verified_qa_blob": "1abed74c41a9d0dd86c6fdd7455e6a409843ca39",
         "featured_media": 42931
       }
+    },
+    {
+      "category_number": 9,
+      "category": "Networking & Fiber Optics",
+      "wordpress_id": 43004,
+      "title": "Zayo Introduces Dedicated Managed Optical Fiber Networks for AI and Cloud Infrastructure",
+      "url": "https://bitcoinversus.tech/2026/12/07/zayo-flexible-managed-optical-fiber-network-ai-cloud-december-2026/",
+      "archive": "archive/2026/12/07/43004-zayo-mofn.gutenberg.html",
+      "qa": "archive/2026/12/07/43004-zayo-mofn.qa.json",
+      "status": "Published on explicit user authorization with disclosed QA exceptions",
+      "archive_exact_readback": true,
+      "verification": {
+        "wordpress_status": "publish",
+        "password_protected": false,
+        "featured_media": 43007,
+        "three_repository_archives_verified": true,
+        "archive_blob": "28bec2364fd154cb163c687e0728f654c103da67"
+      },
+      "exceptions": [
+        "Independent responsive visual inspection, hosted cover pixels, video language and actual multimedia playback unverified",
+        "Official Facebook profile URL unverified; contextual photograph JPEG; signed-out HTTP not tested"
+      ]
     }
   ],
   "supplemental_publications": [
@@ -5784,5 +5799,5 @@
     "rule": "No company is categorically excluded, including AWS and Amazon. Historical exclusion records remain factual."
   },
   "direction": "descending",
-  "rotation_status": "Descending next #9 by explicit editor-directed jump; #19 through #10 skipped for this pass, not counted as publications."
+  "rotation_status": "descending next #8 after verified WordPress publication and three-repository archival; QA exceptions explicitly accepted."
 }
