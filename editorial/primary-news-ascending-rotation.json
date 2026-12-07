@@ -30,11 +30,12 @@
     "Sports & Technology",
     "Culture & Technology",
     "Evergreen Technical Explainers",
-    "Autonomous Driving"
+    "Autonomous Driving",
+    "Quantum Computing & Technology"
   ],
   "next_category": {
-    "number": 26,
-    "name": "Culture & Technology"
+    "number": 2,
+    "name": "Bitcoin"
   },
   "history": [
     {
@@ -541,7 +542,7 @@
       ]
     }
   ],
-  "rule": "Advance independently after verified publication; wrap #28 to #0. Do not modify descending cursor.",
+  "rule": "Advance independently after verified publication and required archival; ascending #0 → #29 → #0. Do not modify descending cursor.",
   "qa_open": [
     "Cover dimensions and watermark compliance",
     "Actual video playback",
@@ -569,7 +570,7 @@
       "Independent responsive rendering, actual multimedia playback, Facebook verification, documentary photo WebP conversion and historical artwork uniqueness unverified."
     ]
   },
-  "rotation_status": "Advanced on editor authorization after exact archive readback.",
+  "rotation_status": "Editor-directed restart at ascending #2 Bitcoin; awaiting verified publication; historical completion retained.",
   "supplemental_publications": [
     {
       "category_number": 6,
@@ -652,6 +653,29 @@
         "public_screenshot_service": "ready; public site",
         "signed_out_http": "unverified"
       }
+    }
+  ],
+  "authorized_restarts": [
+    {
+      "date": "2026-12-07",
+      "editor_instruction": "Start at #2 then count up",
+      "from_category": {
+        "number": 26,
+        "name": "Culture & Technology"
+      },
+      "to_category": {
+        "number": 2,
+        "name": "Bitcoin"
+      },
+      "previous_confirmed_wordpress_id": 42808,
+      "direction": "ascending",
+      "reason": "Explicit editor-directed restart; no intervening category claimed completed; preserve all historical and pending records and independent descending cursor."
+    }
+  ],
+  "sequence_revisions": [
+    {
+      "date": "2026-12-07",
+      "reason": "Reconcile ascending registry to user-provided v14.3 FULL 30-category canonical sequence; append #29 only, preserving #0–#28."
     }
   ]
 }
