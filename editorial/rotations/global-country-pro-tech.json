@@ -10,9 +10,11 @@
       "published": "2026-12-05T05:34:39Z"
     },
     "Z-A": {
-      "next": "Italy",
-      "selected_draft": 39955,
-      "updated": false
+      "last": "Italy",
+      "post": 39955,
+      "next": "Israel",
+      "published": "2026-12-07T00:44:03Z",
+      "updated": true
     }
   },
   "history": [
@@ -31,6 +33,31 @@
       "archive_readback": true,
       "qa": "qa/ledger/2026-12-05-39954-lithuania-litai-pro-tech.json",
       "cover": 40676
+    },
+    {
+      "direction": "Z-A",
+      "country": "Italy",
+      "next": "Israel",
+      "id": 39955,
+      "title": "Lombardy Council Votes to Tighten Cooling and Renewable Power Rules for Data Centers",
+      "url": "https://bitcoinversus.tech/2026/12/06/italy-lombardy-data-center-cooling-renewable-energy-rules-december-2026/",
+      "date_gmt": "2026-12-07T00:44:03Z",
+      "status": "PUBLISHED WITH OPEN DEFECTS",
+      "archive": "editorial/archives/global-country-pro-tech/39955-lombardy-data-center-rules.gutenberg.html",
+      "archive_blob": "165a5c398ffa646887133453eae4dbabf73cec82",
+      "archive_commits": {
+        "1freetech/Bitcoinversus.tech": "13095de0d146fd26b57c29950f08b2f528432d91",
+        "1freetech/techcert": "9a7e2e600927d7837da76f2618e5e874806f0b34",
+        "1freetech/opencert.tech": "73c6943e3cb71ca1fb827eeefad843f382cb09b1"
+      },
+      "archive_readback": true,
+      "qa": "qa/ledger/2026-12-06-39955-lombardy-data-center-rules.json",
+      "qa_blob": "3ae08c6e69bf5752cb3ddf6d7f613262bdcb7453",
+      "cover": 42206,
+      "remaining_defects": [
+        "YouTube playback unverified; player stayed at 0:00 on desktop and mobile."
+      ],
+      "editor_authorization": "Sentinel_15ce562f6eec8191a43e67bc2b9fb4dc"
     }
   ]
 }
