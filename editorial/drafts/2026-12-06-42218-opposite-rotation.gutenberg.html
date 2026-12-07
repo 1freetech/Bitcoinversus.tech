@@ -1,0 +1,49 @@
+<!-- wp:paragraph -->
+<p>The Allen Institute for AI (Ai2) released Molmo 3 on December 3, 2026: two open vision-language models designed to estimate depth, identify surface orientation and match points across camera views. The <a href="https://allenai.org/blog/molmo3">research announcement</a> provides 4-billion- and 8-billion-parameter models together with training data and code. In the institute’s evaluations, Molmo 3 8B scored 83.0 on Depth-Eval, compared with 62.0 for Gemini 4 Argon.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Understanding the geometry of an image</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>A vision-language model typically associates visual features with text. Describing a chair is different from estimating the distance between its legs or identifying which surface a robotic gripper can approach. Molmo 3 combines those kinds of geometric tasks with visual grounding, the process of connecting language to locations or regions in an image.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Ai2 extends its attention-based pointing architecture with a segmentation mechanism that can produce masks for objects. A point can indicate a selected position, whereas a mask represents a region of pixels. The model can also use depth maps as input and estimate whether a referenced object is present before returning a grounding result. These mechanisms support research beyond image captioning.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:embed {"url":"https://twitter.com/allen_ai/status/2128523607835807865","type":"rich","providerNameSlug":"twitter","responsive":true} -->
+<figure class="wp-block-embed is-type-rich is-provider-twitter wp-block-embed-twitter"><div class="wp-block-embed__wrapper">
+https://twitter.com/allen_ai/status/2128523607835807865
+</div><figcaption class="wp-element-caption">Original announcement: <a href="https://twitter.com/allen_ai/status/2128523607835807865">view the source</a>.</figcaption></figure>
+<!-- /wp:embed -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Measuring depth and cross-view correspondence</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Depth-Eval averages results across 17 datasets. Its metric measures whether an estimated depth falls within a factor of 1.25 of the reference depth. Ai2’s reported 83.0 score exceeds Gemini 4 Argon’s 62.0 by 21 percentage points. The scores describe performance on the specified benchmark, not accuracy across every possible image or application.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>On 2D MVP-Eval, which evaluates point location and visibility across views, Molmo 3 8B scored 83.0 against 68.2 for GPT-6 Astra and 63.7 for Gemini 4 Argon. On the separate CrossPoint correspondence task, Gemini 4 Argon led with 92.2% against Molmo 3 8B’s 90.1%. The results demonstrate why distinct tasks require distinct evaluation metrics rather than a single universal ranking. <a href="https://automater.ai/news/ai2-molmo-3-depth-multi-view-pointing/">Automater’s December 3 report</a> also discusses the cross-view benchmark.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Implications for robotic perception</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>In a vision-language-action policy comparison, Ai2 reports 28.7% success for its 4B backbone on RoboTwin 2.0 Hard, against 16.3% for Qwen3.5-4B. Those are benchmark outcomes, not a demonstration of reliable autonomous operation. Physical systems must also address calibration, control latency, grasp planning, sensor uncertainty and safety.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Related research includes <a href="https://bitcoinversus.tech/2026/11/07/ai2-toyblocks-85336-simulated-robot-training-demonstrations-2026/">Ai2’s ToyBlocks training demonstrations</a>, <a href="https://bitcoinversus.tech/2026/11/08/nvidia-vflash-robot-planning-latency-80-percent-jetson-thor-2026/">NVIDIA’s VFlash planning research</a>, and <a href="https://bitcoinversus.tech/2026/11/01/dream-labs-dream-1-robot-ai-world-action-model-3-dollars-hour-2026/">Dream-1’s robot control architecture</a>. Work such as <a href="https://bitcoinversus.tech/2026/10/05/robotics-roboharm-gpt-6-astra-unsafe-robot-tasks-97-percent/">RoboHarm</a> illustrates the importance of evaluating safety independently of perception performance.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Developers can explore the <a href="https://allenai.org/molmo">Molmo project</a> and inspect its <a href="https://github.com/allenai/molmo3">source code</a>. The release’s central contribution is an openly inspectable approach to integrating spatial understanding into a general vision-language model; independent reproduction will help establish how consistently its reported advantages transfer to new environments.</p>
+<!-- /wp:paragraph -->
