@@ -21,8 +21,8 @@
       "url": "https://bitcoinversus.tech/2026/12/07/hashflops-five-bitcoin-miners-cash-operating-cost-62224-q3-2026/"
     },
     "next": {
-      "category": 7,
-      "name": "Power Efficiency & J/TH"
+      "category": 6,
+      "name": "Hashrate & Network Difficulty"
     }
   },
   "advance_basis": "Editor explicitly accepted disclosed QA exceptions for 43542 and 43543. Both published and independently verified via WordPress edit/view and public HTTP 200; all six archive copies exactly read back.",
@@ -261,6 +261,19 @@
         "smartchart_catalog_review": "All 100 format definitions reviewed; horizontal category comparisons appropriate for the reported selected observations. Current chart attachment metadata verified; hosted pixels not inspected.",
         "status": "Both concurrently published and independently publicly verified; remaining mandatory QA unresolved; no separate editor waiver established for this pair. Do not duplicate; reconcile current posts before any further cursor advance."
       }
+    },
+    {
+      "date": "2026-12-07",
+      "action": "Editor removed category 7 from active dedicated Bitcoin Mining rotation",
+      "before": {
+        "ascending_next": 10,
+        "descending_next": 7
+      },
+      "after": {
+        "ascending_next": 10,
+        "descending_next": 6
+      },
+      "historical_publications_preserved": true
     }
   ],
   "supplemental_publications": [
@@ -303,5 +316,15 @@
     "three_repository_archives_verified": true,
     "smartchart_catalog_review": "All 100 format definitions reviewed; horizontal category comparisons appropriate for the reported selected observations. Current chart attachment metadata verified; hosted pixels not inspected.",
     "status": "Both concurrently published and independently publicly verified; remaining mandatory QA unresolved; no separate editor waiver established for this pair. Do not duplicate; reconcile current posts before any further cursor advance."
-  }
+  },
+  "excluded_categories": [
+    {
+      "category": 7,
+      "name": "Power Efficiency & J/TH",
+      "effective": "2026-12-07",
+      "status": "excluded from automated editorial rotation in both directions",
+      "reason": "Editor-directed removal; no independently authored novel Power Efficiency Theory articles in this rotation."
+    }
+  ],
+  "category_policy": "Retain historical category identifiers and published archives; skip category 7 in both directions (ascending 6→8; descending 8→6). Do not substitute autonomous novel theory coverage. Independent editorial rotations and user-directed research remain unchanged."
 }
