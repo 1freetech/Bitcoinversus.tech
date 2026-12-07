@@ -34,23 +34,23 @@
   ],
   "reconciliation_note": "New standalone primary-news ledger created because no existing canonical primary-news cursor file was located. Previous cursor inferred from WordPress #38250 (semiconductors); historical independent-series assignment not confirmed. Other series untouched.",
   "last_confirmed_publication": {
-    "category_number": 3,
-    "category": "Cryptocurrency",
-    "wordpress_id": 42309,
-    "title": "Bittensor Confirms Three Post-Quantum Wallet Signature Schemes Are Live on Mainnet",
-    "url": "https://bitcoinversus.tech/2026/12/06/bittensor-post-quantum-wallets-three-signature-schemes-december-2026/",
-    "archive": "archive/2026/12/42309-bittensor-post-quantum-wallets.gutenberg.html",
-    "qa": "archive/2026/12/42309-bittensor-post-quantum-wallets.qa.json",
+    "category_number": 2,
+    "category": "Bitcoin",
+    "wordpress_id": 42320,
+    "title": "Bitcoin Developer Discussion Explores Post-Quantum Recovery for Casascius Physical Coins",
+    "url": "https://bitcoinversus.tech/2026/12/06/bitcoin-casascius-physical-coins-post-quantum-recovery-proposal-december-2026/",
+    "archive": "archive/2026/12/42320-casascius-post-quantum-recovery.gutenberg.html",
+    "qa": "archive/2026/12/42320-casascius-post-quantum-recovery.qa.json",
     "status": "Published on direct instruction with disclosed QA exceptions",
     "archive_exact_readback": true,
     "verification": {
       "signed_out_http": 200,
-      "featured_media": 42310
+      "featured_media": 42326
     }
   },
   "next_category": {
-    "number": 2,
-    "name": "Bitcoin"
+    "number": 1,
+    "name": "Bitcoin Mining"
   },
   "history": [
     {
@@ -3725,6 +3725,21 @@
         "signed_out_http": 200,
         "featured_media": 42310
       }
+    },
+    {
+      "category_number": 2,
+      "category": "Bitcoin",
+      "wordpress_id": 42320,
+      "title": "Bitcoin Developer Discussion Explores Post-Quantum Recovery for Casascius Physical Coins",
+      "url": "https://bitcoinversus.tech/2026/12/06/bitcoin-casascius-physical-coins-post-quantum-recovery-proposal-december-2026/",
+      "archive": "archive/2026/12/42320-casascius-post-quantum-recovery.gutenberg.html",
+      "qa": "archive/2026/12/42320-casascius-post-quantum-recovery.qa.json",
+      "status": "Published on direct instruction with disclosed QA exceptions",
+      "archive_exact_readback": true,
+      "verification": {
+        "signed_out_http": 200,
+        "featured_media": 42326
+      }
     }
   ],
   "supplemental_publications": [
@@ -5339,5 +5354,5 @@
     "rule": "No company is categorically excluded, including AWS and Amazon. Historical exclusion records remain factual."
   },
   "direction": "descending",
-  "rotation_status": "Descending next #2 after verified publication and archival; QA exceptions disclosed."
+  "rotation_status": "descending next #1 after verified publication and archival; QA exceptions disclosed."
 }
