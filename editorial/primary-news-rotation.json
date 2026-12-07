@@ -4565,6 +4565,24 @@
       ],
       "qa": "qa/ledger/2026-12-05-41106-41108-news-pair.json",
       "rotation_note": "Preserve already advanced cursor"
+    },
+    {
+      "category_number": 10,
+      "category": "Linux, Windows & Software",
+      "wordpress_id": 42165,
+      "title": "OpenZFS 2.4.5 Adds Linux 7.3 Compatibility and Fixes Storage Reliability Issues",
+      "url": "https://bitcoinversus.tech/2026/12/06/openzfs-2-4-5-linux-7-3-storage-fixes-december-2026/",
+      "archive": "archive/2026/12/42165-openzfs-245.gutenberg.html",
+      "archive_blob": "037a3ab238ab11b68dcb6f78bb1e23247ee42203",
+      "qa": "archive/2026/12/42165-openzfs-245.qa.json",
+      "status": "Published with explicit editor authorization for disclosed QA exceptions",
+      "verification": {
+        "signed_out_http": 200,
+        "featured_media": 42174,
+        "three_repository_archives": true,
+        "archive_exact_readback": true
+      },
+      "rotation_note": "Concurrent publication #42168 covers the same release and already completed category #10; #42169 completed #9. Preserve current cursor and flag overlapping coverage for editorial reconciliation; do not advance twice."
     }
   ],
   "authorized_skips": [
