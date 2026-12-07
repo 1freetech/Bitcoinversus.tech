@@ -34,23 +34,27 @@
   ],
   "reconciliation_note": "New standalone primary-news ledger created because no existing canonical primary-news cursor file was located. Previous cursor inferred from WordPress #38250 (semiconductors); historical independent-series assignment not confirmed. Other series untouched.",
   "last_confirmed_publication": {
-    "category_number": 0,
-    "category": "Bitaxe & At-Home Mining",
-    "wordpress_id": 42390,
-    "title": "Bitaxe Support Bulletin Explains False AxeOS Version-Mismatch Warning After Unified Firmware Updates",
-    "url": "https://bitcoinversus.tech/2026/12/06/bitaxe-axeos-unified-firmware-version-mismatch-browser-cache-december-2026/",
-    "archive": "archive/2026/12/42390-bitaxe-axeos-unified-firmware-mismatch.gutenberg.html",
-    "qa": "archive/2026/12/42390-bitaxe-axeos-unified-firmware-mismatch.qa.json",
-    "status": "Published on direct instruction with disclosed QA exceptions",
+    "category_number": 29,
+    "category": "Quantum Computing & Technology",
+    "wordpress_id": 42404,
+    "title": "Quantinuum Demonstrates Real-Time GPU Decoding During Fault-Tolerant Quantum Computation",
+    "url": "https://bitcoinversus.tech/2026/12/06/quantinuum-helios-real-time-gpu-decoding-quantum-kirigami-december-2026/",
+    "archive": "archive/2026/12/42404-quantinuum-helios-real-time-gpu-decoding.gutenberg.html",
+    "archive_blob": "cf5b5c86967de2e1b5463a2134100d8d23cae922",
     "archive_exact_readback": true,
+    "status": "Published; explicit user authorization to advance with disclosed QA exceptions",
     "verification": {
-      "signed_out_http": 200,
-      "featured_media": 42393
-    }
+      "wordpress_view": "publish",
+      "three_repository_archives": true,
+      "featured_media": 42448
+    },
+    "exceptions": [
+      "Independent responsive rendering and multimedia playback unverified; Facebook profile verification, cover authenticity and contextual image compliance outstanding; Quantinuum vendor image reuse permissions unverified."
+    ]
   },
   "next_category": {
-    "number": 29,
-    "name": "Quantum Computing & Technology"
+    "number": 28,
+    "name": "Autonomous Driving"
   },
   "history": [
     {
@@ -3770,6 +3774,25 @@
         "signed_out_http": 200,
         "featured_media": 42393
       }
+    },
+    {
+      "category_number": 29,
+      "category": "Quantum Computing & Technology",
+      "wordpress_id": 42404,
+      "title": "Quantinuum Demonstrates Real-Time GPU Decoding During Fault-Tolerant Quantum Computation",
+      "url": "https://bitcoinversus.tech/2026/12/06/quantinuum-helios-real-time-gpu-decoding-quantum-kirigami-december-2026/",
+      "archive": "archive/2026/12/42404-quantinuum-helios-real-time-gpu-decoding.gutenberg.html",
+      "archive_blob": "cf5b5c86967de2e1b5463a2134100d8d23cae922",
+      "archive_exact_readback": true,
+      "status": "Published; explicit user authorization to advance with disclosed QA exceptions",
+      "verification": {
+        "wordpress_view": "publish",
+        "three_repository_archives": true,
+        "featured_media": 42448
+      },
+      "exceptions": [
+        "Independent responsive rendering and multimedia playback unverified; Facebook profile verification, cover authenticity and contextual image compliance outstanding; Quantinuum vendor image reuse permissions unverified."
+      ]
     }
   ],
   "supplemental_publications": [
@@ -5405,5 +5428,5 @@
     "rule": "No company is categorically excluded, including AWS and Amazon. Historical exclusion records remain factual."
   },
   "direction": "descending",
-  "rotation_status": "descending next #29 after verified publication and archival; QA exceptions disclosed."
+  "rotation_status": "Advanced with explicitly authorized QA exceptions after exact article archive readback."
 }
