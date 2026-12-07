@@ -34,30 +34,30 @@
   ],
   "reconciliation_note": "New standalone primary-news ledger created because no existing canonical primary-news cursor file was located. Previous cursor inferred from WordPress #38250 (semiconductors); historical independent-series assignment not confirmed. Other series untouched.",
   "last_confirmed_publication": {
-    "category_number": 22,
-    "category": "Space & Science",
-    "wordpress_id": 42820,
-    "title": "NASA Sets December 8 Briefing With Italy on Long-Term Lunar Infrastructure Plans",
-    "url": "https://bitcoinversus.tech/2026/12/07/nasa-italy-moon-base-infrastructure-briefing-december-2026/",
-    "archive": "archive/2026/12/07/42820-nasa-italy-lunar-infrastructure.md",
-    "status": "Published on user instruction; remaining QA exceptions documented",
+    "category_number": 21,
+    "category": "Automotive & Electric Vehicles",
+    "wordpress_id": 42871,
+    "title": "onsemi and Toyota Industries Collaborate on Electric Compressors for EV Thermal Management",
+    "url": "https://bitcoinversus.tech/2026/12/07/onsemi-toyota-industries-electric-compressors-ev-thermal-management-november-2026/",
+    "archive": "archive/2026/12/07/42871-onsemi-toyota-compressor.gutenberg.html",
+    "qa": "archive/2026/12/07/42871-onsemi-toyota-compressor.qa.json",
+    "status": "Published on explicit user authorization with disclosed QA exceptions",
     "archive_exact_readback": true,
     "verification": {
       "wordpress_status": "publish",
       "password_protected": false,
-      "featured_media": 42852,
+      "featured_media": 42874,
       "three_repository_archives_verified": true,
-      "archive_blob": "f345cb00001976c68f29f54b6d78459a74e2cc9e"
+      "archive_blob": "ba02d149ff948bc456df0980553776a91b812f97"
     },
     "exceptions": [
-      "Facebook profile URL unverified; four social icons per row",
-      "Independent signed-out accessibility, hosted cover pixels, responsive rendering and multimedia playback unverified"
-    ],
-    "rotation_note": "Finance #23 previously completed by #42826; supplemental #42819 already recorded by concurrent run and preserved."
+      "Independent responsive visual inspection, hosted image pixels, video language and multimedia playback unverified",
+      "Official Facebook URL unverified; body photograph JPEG; signed-out HTTP not tested"
+    ]
   },
   "next_category": {
-    "number": 21,
-    "name": "Automotive & Electric Vehicles"
+    "number": 20,
+    "name": "Gaming"
   },
   "history": [
     {
@@ -3942,6 +3942,28 @@
         "Independent signed-out accessibility, hosted cover pixels, responsive rendering and multimedia playback unverified"
       ],
       "rotation_note": "Finance #23 previously completed by #42826; supplemental #42819 already recorded by concurrent run and preserved."
+    },
+    {
+      "category_number": 21,
+      "category": "Automotive & Electric Vehicles",
+      "wordpress_id": 42871,
+      "title": "onsemi and Toyota Industries Collaborate on Electric Compressors for EV Thermal Management",
+      "url": "https://bitcoinversus.tech/2026/12/07/onsemi-toyota-industries-electric-compressors-ev-thermal-management-november-2026/",
+      "archive": "archive/2026/12/07/42871-onsemi-toyota-compressor.gutenberg.html",
+      "qa": "archive/2026/12/07/42871-onsemi-toyota-compressor.qa.json",
+      "status": "Published on explicit user authorization with disclosed QA exceptions",
+      "archive_exact_readback": true,
+      "verification": {
+        "wordpress_status": "publish",
+        "password_protected": false,
+        "featured_media": 42874,
+        "three_repository_archives_verified": true,
+        "archive_blob": "ba02d149ff948bc456df0980553776a91b812f97"
+      },
+      "exceptions": [
+        "Independent responsive visual inspection, hosted image pixels, video language and multimedia playback unverified",
+        "Official Facebook URL unverified; body photograph JPEG; signed-out HTTP not tested"
+      ]
     }
   ],
   "supplemental_publications": [
@@ -5618,5 +5640,5 @@
     "rule": "No company is categorically excluded, including AWS and Amazon. Historical exclusion records remain factual."
   },
   "direction": "descending",
-  "rotation_status": "descending next #22 after verified WordPress publication and three-repository archival; QA exceptions explicitly accepted."
+  "rotation_status": "descending next #20 after verified WordPress publication and three-repository archival; QA exceptions explicitly accepted."
 }
