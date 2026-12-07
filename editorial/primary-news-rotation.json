@@ -34,23 +34,27 @@
   ],
   "reconciliation_note": "New standalone primary-news ledger created because no existing canonical primary-news cursor file was located. Previous cursor inferred from WordPress #38250 (semiconductors); historical independent-series assignment not confirmed. Other series untouched.",
   "last_confirmed_publication": {
-    "category_number": 5,
-    "category": "Semiconductors & Processors",
-    "wordpress_id": 42217,
-    "title": "Fujifilm Samples Photosensitive Polyimide Film With 7 µm Vias for Advanced Chip Packaging",
-    "url": "https://bitcoinversus.tech/2026/12/06/fujifilm-zemates-polyimide-film-7-micrometer-vias-december-2026/",
-    "archive": "archive/2026/12/42217-fujifilm-zemates-polyimide.gutenberg.html",
-    "qa": "archive/2026/12/42217-fujifilm-zemates-polyimide.qa.json",
-    "status": "Published on direct instruction; QA exceptions remain",
+    "category_number": 4,
+    "category": "ASICs & Mining Hardware",
+    "wordpress_id": 42230,
+    "title": "K1Pool Releases ASIC Firmware 1.37 With Encrypted Stratum V2 and Mining Pause Controls",
+    "url": "https://bitcoinversus.tech/2026/12/06/k1pool-gminer-asic-firmware-137-stratum-v2-mining-pause-december-2026/",
+    "archive": "archive/2026/12/42230-k1pool-firmware-137.gutenberg.html",
+    "archive_blob": "23c3abb94fb9d3c7bcc52b3afda8a3892e70438c",
+    "qa": "archive/2026/12/42230-k1pool-firmware-137.qa.json",
+    "status": "Published on explicit user instruction with QA exceptions; WordPress edit/view and three exact archives verified; independent signed-out retrieval unavailable",
     "archive_exact_readback": true,
     "verification": {
-      "signed_out_http": 200,
-      "featured_media": 42222
+      "wordpress_edit": "publish",
+      "wordpress_view": "publish",
+      "three_repository_archives": true,
+      "featured_media": 42290,
+      "signed_out_http": "unverified"
     }
   },
   "next_category": {
-    "number": 4,
-    "name": "ASICs & Mining Hardware"
+    "number": 3,
+    "name": "Cryptocurrency"
   },
   "history": [
     {
@@ -3691,6 +3695,25 @@
         "signed_out_http": 200,
         "featured_media": 42222
       }
+    },
+    {
+      "category_number": 4,
+      "category": "ASICs & Mining Hardware",
+      "wordpress_id": 42230,
+      "title": "K1Pool Releases ASIC Firmware 1.37 With Encrypted Stratum V2 and Mining Pause Controls",
+      "url": "https://bitcoinversus.tech/2026/12/06/k1pool-gminer-asic-firmware-137-stratum-v2-mining-pause-december-2026/",
+      "archive": "archive/2026/12/42230-k1pool-firmware-137.gutenberg.html",
+      "archive_blob": "23c3abb94fb9d3c7bcc52b3afda8a3892e70438c",
+      "qa": "archive/2026/12/42230-k1pool-firmware-137.qa.json",
+      "status": "Published on explicit user instruction with QA exceptions; WordPress edit/view and three exact archives verified; independent signed-out retrieval unavailable",
+      "archive_exact_readback": true,
+      "verification": {
+        "wordpress_edit": "publish",
+        "wordpress_view": "publish",
+        "three_repository_archives": true,
+        "featured_media": 42290,
+        "signed_out_http": "unverified"
+      }
     }
   ],
   "supplemental_publications": [
@@ -5292,5 +5315,5 @@
     "rule": "No company is categorically excluded, including AWS and Amazon. Historical exclusion records remain factual."
   },
   "direction": "descending",
-  "rotation_status": "Descending next #4 after verified publications #42216 and #42217 and exact archive readback; QA exceptions disclosed, not full QA passed."
+  "rotation_status": "Descending next #3 after user-authorized publication #42230 and exact three-repository article and QA readback; signed-out access and interactive QA remain unverified."
 }
