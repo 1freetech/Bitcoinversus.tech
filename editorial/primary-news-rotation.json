@@ -34,28 +34,43 @@
   ],
   "reconciliation_note": "New standalone primary-news ledger created because no existing canonical primary-news cursor file was located. Previous cursor inferred from WordPress #38250 (semiconductors); historical independent-series assignment not confirmed. Other series untouched.",
   "last_confirmed_publication": {
-    "category_number": 5,
-    "category": "Semiconductors & Processors",
-    "wordpress_id": 43051,
-    "title": "Fujifilm Plans ¥18 Billion Photoresist Evaluation Upgrade at Shizuoka for 2028",
-    "url": "https://bitcoinversus.tech/2026/12/07/fujifilm-18-billion-yen-photoresist-evaluation-shizuoka-december-2026/",
-    "archive": "archive/2026/12/07/43051-fujifilm-photoresist-evaluation.md",
-    "status": "Published on direct editor instruction following QA disclosure",
+    "category_number": 4,
+    "category": "ASICs & Mining Hardware",
+    "wordpress_id": 43052,
+    "title": "Updated Bitaxe Power Guide Highlights Why 5 V and 12 V ASIC Supplies Are Not Interchangeable",
+    "url": "https://bitcoinversus.tech/2026/12/07/bitaxe-nerdqaxe-5v-12v-power-supply-connector-december-2026/",
+    "archive": "archive/2026/12/07/43052-bitaxe-power-supply-guide.gutenberg.html",
+    "qa": "archive/2026/12/07/43052-bitaxe-power-supply-guide.qa.json",
+    "status": "Published with explicitly authorized QA exceptions",
     "archive_exact_readback": true,
     "verification": {
       "wordpress_status": "publish",
       "password_protected": false,
-      "featured_media": 43165,
+      "featured_media": 43167,
       "three_repository_archives_verified": true,
-      "archive_blob": "36ad15259dc4c51ee2021ff5662962e9458db41c"
+      "archive_blob": "6fb608860a54f0ca2ddddc99aa1f709310e5f27c"
+    },
+    "editor_qa_acceptance": {
+      "date": "2026-12-07",
+      "instruction": "Explicitly authorize publication of drafts #43050, #43051 and #43052 using their licensed JPEG photographic covers and all disclosed QA exceptions. Publish all three now, verify, archive and advance the descending rotation to #3 Cryptocurrency.",
+      "qa": "archive/2026/12/07/43052-bitaxe-power-supply-guide.qa.json",
+      "exact_article_archive": "archive/2026/12/07/43052-bitaxe-power-supply-guide.gutenberg.html",
+      "verification": {
+        "wordpress_status": "publish",
+        "password_protected": false,
+        "featured_media": 43167,
+        "three_repository_archives_verified": true,
+        "archive_blob": "6fb608860a54f0ca2ddddc99aa1f709310e5f27c"
+      },
+      "cover_note": "Newer WebP cover already assigned at initial readback; retained; hosted watermark pixels unverified."
     },
     "exceptions": [
-      "Independent signed-out access, hosted watermark inspection, responsive visual QA, actual multimedia playback, complete social destination verification and full SmartChart visual review remain unverified"
+      "Hosted image/watermark, independent responsive inspection, signed-out access, actual playback/language, social destination verification and body image optimization not fully verified"
     ]
   },
   "next_category": {
-    "number": 4,
-    "name": "ASICs & Mining Hardware"
+    "number": 3,
+    "name": "Cryptocurrency"
   },
   "history": [
     {
@@ -4074,7 +4089,21 @@
       },
       "exceptions": [
         "Independent signed-out access, hosted watermark inspection, responsive visual QA, actual multimedia playback, complete social destination verification and full SmartChart visual review remain unverified"
-      ]
+      ],
+      "editor_qa_acceptance": {
+        "date": "2026-12-07",
+        "instruction": "Explicitly authorize publication of drafts #43050, #43051 and #43052 using their licensed JPEG photographic covers and all disclosed QA exceptions. Publish all three now, verify, archive and advance the descending rotation to #3 Cryptocurrency.",
+        "qa": "archive/2026/12/07/43050-google-commitment-tuning.qa.json",
+        "exact_article_archive": "archive/2026/12/07/43050-google-commitment-tuning.gutenberg.html",
+        "verification": {
+          "wordpress_status": "publish",
+          "password_protected": false,
+          "featured_media": 43163,
+          "three_repository_archives_verified": true,
+          "archive_blob": "e9bf3aa51f6c748fcda8446ffd5a3adc15fdbe0c"
+        },
+        "cover_note": "Newer WebP cover already assigned at initial readback; retained; hosted watermark pixels unverified."
+      }
     },
     {
       "category_number": 5,
@@ -4094,6 +4123,55 @@
       },
       "exceptions": [
         "Independent signed-out access, hosted watermark inspection, responsive visual QA, actual multimedia playback, complete social destination verification and full SmartChart visual review remain unverified"
+      ],
+      "editor_qa_acceptance": {
+        "date": "2026-12-07",
+        "instruction": "Explicitly authorize publication of drafts #43050, #43051 and #43052 using their licensed JPEG photographic covers and all disclosed QA exceptions. Publish all three now, verify, archive and advance the descending rotation to #3 Cryptocurrency.",
+        "qa": "archive/2026/12/07/43051-fujifilm-photoresist-evaluation.qa.json",
+        "exact_article_archive": "archive/2026/12/07/43051-fujifilm-photoresist-evaluation.gutenberg.html",
+        "verification": {
+          "wordpress_status": "publish",
+          "password_protected": false,
+          "featured_media": 43165,
+          "three_repository_archives_verified": true,
+          "archive_blob": "1edad27e2b8385ab8c2a2a231a8246e7624eb91b"
+        },
+        "cover_note": "Newer WebP cover already assigned at initial readback; retained; hosted watermark pixels unverified."
+      }
+    },
+    {
+      "category_number": 4,
+      "category": "ASICs & Mining Hardware",
+      "wordpress_id": 43052,
+      "title": "Updated Bitaxe Power Guide Highlights Why 5 V and 12 V ASIC Supplies Are Not Interchangeable",
+      "url": "https://bitcoinversus.tech/2026/12/07/bitaxe-nerdqaxe-5v-12v-power-supply-connector-december-2026/",
+      "archive": "archive/2026/12/07/43052-bitaxe-power-supply-guide.gutenberg.html",
+      "qa": "archive/2026/12/07/43052-bitaxe-power-supply-guide.qa.json",
+      "status": "Published with explicitly authorized QA exceptions",
+      "archive_exact_readback": true,
+      "verification": {
+        "wordpress_status": "publish",
+        "password_protected": false,
+        "featured_media": 43167,
+        "three_repository_archives_verified": true,
+        "archive_blob": "6fb608860a54f0ca2ddddc99aa1f709310e5f27c"
+      },
+      "editor_qa_acceptance": {
+        "date": "2026-12-07",
+        "instruction": "Explicitly authorize publication of drafts #43050, #43051 and #43052 using their licensed JPEG photographic covers and all disclosed QA exceptions. Publish all three now, verify, archive and advance the descending rotation to #3 Cryptocurrency.",
+        "qa": "archive/2026/12/07/43052-bitaxe-power-supply-guide.qa.json",
+        "exact_article_archive": "archive/2026/12/07/43052-bitaxe-power-supply-guide.gutenberg.html",
+        "verification": {
+          "wordpress_status": "publish",
+          "password_protected": false,
+          "featured_media": 43167,
+          "three_repository_archives_verified": true,
+          "archive_blob": "6fb608860a54f0ca2ddddc99aa1f709310e5f27c"
+        },
+        "cover_note": "Newer WebP cover already assigned at initial readback; retained; hosted watermark pixels unverified."
+      },
+      "exceptions": [
+        "Hosted image/watermark, independent responsive inspection, signed-out access, actual playback/language, social destination verification and body image optimization not fully verified"
       ]
     }
   ],
@@ -5920,5 +5998,5 @@
     "rule": "No company is categorically excluded, including AWS and Amazon. Historical exclusion records remain factual."
   },
   "direction": "descending",
-  "rotation_status": "Descending next #6 after verified publication and exact three-repository archival of #43027; disclosed QA exceptions explicitly authorized."
+  "rotation_status": "Descending next #3 Cryptocurrency after verified publications and three-repository archival of #43050, #43051 and #43052; editor accepted disclosed QA exceptions."
 }
