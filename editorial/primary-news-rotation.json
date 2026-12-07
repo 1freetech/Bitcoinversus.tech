@@ -34,29 +34,30 @@
   ],
   "reconciliation_note": "New standalone primary-news ledger created because no existing canonical primary-news cursor file was located. Previous cursor inferred from WordPress #38250 (semiconductors); historical independent-series assignment not confirmed. Other series untouched.",
   "last_confirmed_publication": {
-    "category_number": 24,
-    "category": "Business & Industry",
-    "wordpress_id": 42778,
-    "title": "TiMOTION Opens Vietnam Actuator Factory, Targets More Than 20% Group Capacity Expansion",
-    "url": "https://bitcoinversus.tech/2026/12/07/timotion-vietnam-actuator-factory-capacity-expansion-december-2026/",
-    "archive": "archive/2026/12/07/42778-timotion-vietnam-actuator-factory.md",
-    "status": "Published following user instruction; QA exceptions remain",
+    "category_number": 23,
+    "category": "Finance & Markets",
+    "wordpress_id": 42826,
+    "title": "UK Regulators Set 18-Point Tokenisation Roadmap and Target Mid-2028 Settlement Framework",
+    "url": "https://bitcoinversus.tech/2026/12/07/uk-fca-bank-england-18-point-tokenisation-roadmap-mid-2028-settlement-december-2026/",
+    "archive": "archive/2026/12/07/42826-uk-tokenisation-roadmap.gutenberg.html",
+    "qa": "archive/2026/12/07/42826-uk-tokenisation-roadmap.qa.json",
+    "status": "Published on explicit user authorization with disclosed QA exceptions",
     "archive_exact_readback": true,
     "verification": {
       "wordpress_status": "publish",
       "password_protected": false,
-      "featured_media": 42803,
+      "featured_media": 42828,
       "three_repository_archives_verified": true,
-      "archive_blob": "f5ca8da974ef4cad7a7c3ba1365d94c8e2b65cc5"
+      "archive_blob": "00da2cd0bb618e0fe87ab0fd6c89792a73cddd97"
     },
     "exceptions": [
-      "Facebook URL unverified; four icons per header and footer; native social embed, responsive rendering and actual playback not verified",
-      "WordPress cover PNG rather than WebP"
+      "Independent responsive visual inspection, hosted cover pixels and actual multimedia playback unverified",
+      "Official Facebook profile URL unverified; body photograph JPEG; signed-out HTTP unverified"
     ]
   },
   "next_category": {
-    "number": 23,
-    "name": "Finance & Markets"
+    "number": 22,
+    "name": "Space & Science"
   },
   "history": [
     {
@@ -3897,6 +3898,28 @@
         "Facebook URL unverified; four icons per header and footer; native social embed, responsive rendering and actual playback not verified",
         "WordPress cover PNG rather than WebP"
       ]
+    },
+    {
+      "category_number": 23,
+      "category": "Finance & Markets",
+      "wordpress_id": 42826,
+      "title": "UK Regulators Set 18-Point Tokenisation Roadmap and Target Mid-2028 Settlement Framework",
+      "url": "https://bitcoinversus.tech/2026/12/07/uk-fca-bank-england-18-point-tokenisation-roadmap-mid-2028-settlement-december-2026/",
+      "archive": "archive/2026/12/07/42826-uk-tokenisation-roadmap.gutenberg.html",
+      "qa": "archive/2026/12/07/42826-uk-tokenisation-roadmap.qa.json",
+      "status": "Published on explicit user authorization with disclosed QA exceptions",
+      "archive_exact_readback": true,
+      "verification": {
+        "wordpress_status": "publish",
+        "password_protected": false,
+        "featured_media": 42828,
+        "three_repository_archives_verified": true,
+        "archive_blob": "00da2cd0bb618e0fe87ab0fd6c89792a73cddd97"
+      },
+      "exceptions": [
+        "Independent responsive visual inspection, hosted cover pixels and actual multimedia playback unverified",
+        "Official Facebook profile URL unverified; body photograph JPEG; signed-out HTTP unverified"
+      ]
     }
   ],
   "supplemental_publications": [
@@ -5552,5 +5575,5 @@
     "rule": "No company is categorically excluded, including AWS and Amazon. Historical exclusion records remain factual."
   },
   "direction": "descending",
-  "rotation_status": "descending next #27 after verified publication and six exact archives; QA exceptions explicitly authorized and disclosed."
+  "rotation_status": "descending next #22 after verified WordPress publication and three-repository archival; QA exceptions explicitly accepted."
 }
