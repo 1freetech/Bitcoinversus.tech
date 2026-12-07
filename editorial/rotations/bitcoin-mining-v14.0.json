@@ -21,8 +21,8 @@
       "url": "https://bitcoinversus.tech/2026/12/07/hashflops-five-bitcoin-miners-cash-operating-cost-62224-q3-2026/"
     },
     "next": {
-      "category": 6,
-      "name": "Hashrate & Network Difficulty"
+      "category": 7,
+      "name": "Power Efficiency & J/TH"
     }
   },
   "advance_basis": "Editor explicitly accepted disclosed QA exceptions for 43542 and 43543. Both published and independently verified via WordPress edit/view and public HTTP 200; all six archive copies exactly read back.",
@@ -274,6 +274,41 @@
         "descending_next": 6
       },
       "historical_publications_preserved": true
+    },
+    {
+      "date": "2026-12-07",
+      "action": "Editor clarified exclusion applies to Power Efficiency Theory itself, not empirical Bitcoin mining price/energy/efficiency reporting; restored category 7",
+      "before": {
+        "ascending": {
+          "category": 10,
+          "name": "Electrical Infrastructure"
+        },
+        "descending": {
+          "category": 6,
+          "name": "Hashrate & Network Difficulty"
+        },
+        "excluded": [
+          {
+            "category": 7,
+            "name": "Power Efficiency & J/TH",
+            "effective": "2026-12-07",
+            "status": "excluded from automated editorial rotation in both directions",
+            "reason": "Editor-directed removal; no independently authored novel Power Efficiency Theory articles in this rotation."
+          }
+        ],
+        "policy": "Retain historical category identifiers and published archives; skip category 7 in both directions (ascending 6→8; descending 8→6). Do not substitute autonomous novel theory coverage. Independent editorial rotations and user-directed research remain unchanged."
+      },
+      "after": {
+        "ascending": {
+          "category": 10,
+          "name": "Electrical Infrastructure"
+        },
+        "descending": {
+          "category": 7,
+          "name": "Power Efficiency & J/TH"
+        }
+      },
+      "historical_publications_preserved": true
     }
   ],
   "supplemental_publications": [
@@ -317,14 +352,14 @@
     "smartchart_catalog_review": "All 100 format definitions reviewed; horizontal category comparisons appropriate for the reported selected observations. Current chart attachment metadata verified; hosted pixels not inspected.",
     "status": "Both concurrently published and independently publicly verified; remaining mandatory QA unresolved; no separate editor waiver established for this pair. Do not duplicate; reconcile current posts before any further cursor advance."
   },
-  "excluded_categories": [
+  "excluded_categories": [],
+  "category_policy": "Category 7 (Power Efficiency & J/TH) remains active in both directions for empirical Bitcoin mining hardware efficiency, energy consumption, power costs, ASIC pricing, hashprice, economics and measured technical developments. Exclude Power Efficiency Theory itself from autonomous publication rotations; do not originate theoretical claims, alter equations or present mining measurements as proof of the theory. Retain category identifiers, all unrelated cursors and publication histories.",
+  "excluded_editorial_topics": [
     {
-      "category": 7,
-      "name": "Power Efficiency & J/TH",
+      "topic": "Power Efficiency Theory",
+      "status": "excluded from autonomous publication rotations",
       "effective": "2026-12-07",
-      "status": "excluded from automated editorial rotation in both directions",
-      "reason": "Editor-directed removal; no independently authored novel Power Efficiency Theory articles in this rotation."
+      "scope": "The theoretical concept, original thesis, novel valuation framework, extensions and interpretations; explicit editor-directed work only. Established scheduled research and PEI reporting unchanged."
     }
-  ],
-  "category_policy": "Retain historical category identifiers and published archives; skip category 7 in both directions (ascending 6→8; descending 8→6). Do not substitute autonomous novel theory coverage. Independent editorial rotations and user-directed research remain unchanged."
+  ]
 }
