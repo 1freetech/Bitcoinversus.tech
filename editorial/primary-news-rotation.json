@@ -51,11 +51,20 @@
     },
     "exceptions": [
       "Facebook official profile unresolved; four icons per header/footer; independent signed-out page access, responsive rendering and actual multimedia playback unverified"
-    ]
+    ],
+    "editor_qa_acceptance": {
+      "date": "2026-12-07",
+      "instruction": "Accept the disclosed QA exceptions for published story #42873 and advance the verified descending rotation to #9",
+      "qa": "archive/2026/12/07/42873-backbone-neo.qa.json",
+      "article_exact_readback": true,
+      "verified_article_blob": "94b1ca62597cc72192e7551bfd7842d1f10a98e3",
+      "verified_qa_blob": "1abed74c41a9d0dd86c6fdd7455e6a409843ca39",
+      "featured_media": 42931
+    }
   },
   "next_category": {
-    "number": 19,
-    "name": "Apple & Mobile Technology"
+    "number": 9,
+    "name": "Networking & Fiber Optics"
   },
   "history": [
     {
@@ -3981,7 +3990,16 @@
       },
       "exceptions": [
         "Facebook official profile unresolved; four icons per header/footer; independent signed-out page access, responsive rendering and actual multimedia playback unverified"
-      ]
+      ],
+      "editor_qa_acceptance": {
+        "date": "2026-12-07",
+        "instruction": "Accept the disclosed QA exceptions for published story #42873 and advance the verified descending rotation to #9",
+        "qa": "archive/2026/12/07/42873-backbone-neo.qa.json",
+        "article_exact_readback": true,
+        "verified_article_blob": "94b1ca62597cc72192e7551bfd7842d1f10a98e3",
+        "verified_qa_blob": "1abed74c41a9d0dd86c6fdd7455e6a409843ca39",
+        "featured_media": 42931
+      }
     }
   ],
   "supplemental_publications": [
@@ -5351,6 +5369,67 @@
       "status": "editor-directed jump; intervening categories not claimed published; retain prior history",
       "direction": "descending",
       "continuation_category": 19
+    },
+    {
+      "date": "2026-12-07",
+      "editor_instruction": "Accept the disclosed QA exceptions for published story #42873 and advance the verified descending rotation to #9",
+      "direction": "descending",
+      "from_category": 19,
+      "to_category": 9,
+      "after_wordpress_id": 42873,
+      "skipped_categories": [
+        {
+          "number": 19,
+          "name": "Apple & Mobile Technology",
+          "status": "editor-directed skip; no publication claimed for this rotation pass"
+        },
+        {
+          "number": 18,
+          "name": "Consumer Technology",
+          "status": "editor-directed skip; no publication claimed for this rotation pass"
+        },
+        {
+          "number": 17,
+          "name": "Mechanical & Industrial Engineering",
+          "status": "editor-directed skip; no publication claimed for this rotation pass"
+        },
+        {
+          "number": 16,
+          "name": "Electrical Engineering",
+          "status": "editor-directed skip; no publication claimed for this rotation pass"
+        },
+        {
+          "number": 15,
+          "name": "Renewable Energy",
+          "status": "editor-directed skip; no publication claimed for this rotation pass"
+        },
+        {
+          "number": 14,
+          "name": "Energy & Power",
+          "status": "editor-directed skip; no publication claimed for this rotation pass"
+        },
+        {
+          "number": 13,
+          "name": "Robotics & Automation",
+          "status": "editor-directed skip; no publication claimed for this rotation pass"
+        },
+        {
+          "number": 12,
+          "name": "Cybersecurity",
+          "status": "editor-directed skip; no publication claimed for this rotation pass"
+        },
+        {
+          "number": 11,
+          "name": "Programming",
+          "status": "editor-directed skip; no publication claimed for this rotation pass"
+        },
+        {
+          "number": 10,
+          "name": "Linux, Windows & Software",
+          "status": "editor-directed skip; no publication claimed for this rotation pass"
+        }
+      ],
+      "status": "authorized jump; preserve histories and independent rotations"
     }
   ],
   "editorial_exclusions": [],
@@ -5679,5 +5758,5 @@
     "rule": "No company is categorically excluded, including AWS and Amazon. Historical exclusion records remain factual."
   },
   "direction": "descending",
-  "rotation_status": "descending next #20 after verified WordPress publication and three-repository archival; QA exceptions explicitly accepted."
+  "rotation_status": "Descending next #9 by explicit editor-directed jump; #19 through #10 skipped for this pass, not counted as publications."
 }
