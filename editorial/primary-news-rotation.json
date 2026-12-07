@@ -34,28 +34,30 @@
   ],
   "reconciliation_note": "New standalone primary-news ledger created because no existing canonical primary-news cursor file was located. Previous cursor inferred from WordPress #38250 (semiconductors); historical independent-series assignment not confirmed. Other series untouched.",
   "last_confirmed_publication": {
-    "category_number": 8,
-    "category": "Data Centers",
-    "wordpress_id": 43014,
-    "title": "U.S. Energy Department Launches Forum to Address Data Center Power and Grid Integration",
-    "url": "https://bitcoinversus.tech/2026/12/07/us-doe-digital-infrastructure-innovation-forum-data-center-grid-december-2026/",
-    "archive": "archive/2026/12/07/43014-doe-data-center-grid-forum.md",
-    "status": "Published with explicitly authorized QA exceptions",
+    "category_number": 7,
+    "category": "AI Hardware & GPUs",
+    "wordpress_id": 43027,
+    "title": "ASUS ProArt GR1X Tests Reveal RTX Spark Desktop’s Graphics Gains and CPU Limits",
+    "url": "https://bitcoinversus.tech/2026/12/07/asus-proart-gr1x-rtx-spark-desktop-review-140w-december-2026/",
+    "archive": "archive/2026/12/07/43027-asus-proart-gr1x-rtx-spark.gutenberg.html",
+    "qa": "archive/2026/12/07/43027-asus-proart-gr1x-rtx-spark.qa.json",
+    "status": "Published; editor explicitly accepted disclosed QA exceptions",
     "archive_exact_readback": true,
     "verification": {
       "wordpress_status": "publish",
       "password_protected": false,
-      "featured_media": 43046,
+      "featured_media": 43095,
       "three_repository_archives_verified": true,
-      "archive_blob": "576a0b7fa7827fc015afb7481eb49685bd5d7825"
+      "archive_blob": "fb9ee9ac5636ea229db4c1c93bc4812aefdfebee"
     },
     "exceptions": [
-      "Independent hosted cover pixel and watermark inspection, official social destination verification, actual multimedia playback and language, responsive visual QA, contextual photograph optimization remain open"
+      "Independent signed-out access, hosted cover pixels, responsive appearance and actual multimedia playback/social interactivity unverified.",
+      "Official social destination ownership/function and exhaustive historical media and link verification incomplete; body photograph JPEG; cover conceptual illustration."
     ]
   },
   "next_category": {
-    "number": 7,
-    "name": "AI Hardware & GPUs"
+    "number": 6,
+    "name": "Artificial Intelligence"
   },
   "history": [
     {
@@ -4033,6 +4035,28 @@
       "exceptions": [
         "Independent hosted cover pixel and watermark inspection, official social destination verification, actual multimedia playback and language, responsive visual QA, contextual photograph optimization remain open"
       ]
+    },
+    {
+      "category_number": 7,
+      "category": "AI Hardware & GPUs",
+      "wordpress_id": 43027,
+      "title": "ASUS ProArt GR1X Tests Reveal RTX Spark Desktop’s Graphics Gains and CPU Limits",
+      "url": "https://bitcoinversus.tech/2026/12/07/asus-proart-gr1x-rtx-spark-desktop-review-140w-december-2026/",
+      "archive": "archive/2026/12/07/43027-asus-proart-gr1x-rtx-spark.gutenberg.html",
+      "qa": "archive/2026/12/07/43027-asus-proart-gr1x-rtx-spark.qa.json",
+      "status": "Published; editor explicitly accepted disclosed QA exceptions",
+      "archive_exact_readback": true,
+      "verification": {
+        "wordpress_status": "publish",
+        "password_protected": false,
+        "featured_media": 43095,
+        "three_repository_archives_verified": true,
+        "archive_blob": "fb9ee9ac5636ea229db4c1c93bc4812aefdfebee"
+      },
+      "exceptions": [
+        "Independent signed-out access, hosted cover pixels, responsive appearance and actual multimedia playback/social interactivity unverified.",
+        "Official social destination ownership/function and exhaustive historical media and link verification incomplete; body photograph JPEG; cover conceptual illustration."
+      ]
     }
   ],
   "supplemental_publications": [
@@ -5838,5 +5862,5 @@
     "rule": "No company is categorically excluded, including AWS and Amazon. Historical exclusion records remain factual."
   },
   "direction": "descending",
-  "rotation_status": "descending next #8 after verified WordPress publication and three-repository archival; QA exceptions explicitly accepted."
+  "rotation_status": "Descending next #6 after verified publication and exact three-repository archival of #43027; disclosed QA exceptions explicitly authorized."
 }
