@@ -34,23 +34,23 @@
   ],
   "reconciliation_note": "New standalone primary-news ledger created because no existing canonical primary-news cursor file was located. Previous cursor inferred from WordPress #38250 (semiconductors); historical independent-series assignment not confirmed. Other series untouched.",
   "last_confirmed_publication": {
-    "category_number": 1,
-    "category": "Bitcoin Mining",
-    "wordpress_id": 42360,
-    "title": "Bitcoin Mining Revenue Falls 26.3% to $885.7 Million in November as Fees Account for 0.7%",
-    "url": "https://bitcoinversus.tech/2026/12/06/bitcoin-mining-revenue-885-7-million-november-2026-fee-share/",
-    "archive": "archive/2026/12/42360-november-mining-revenue.gutenberg.html",
-    "qa": "archive/2026/12/42360-november-mining-revenue.qa.json",
+    "category_number": 0,
+    "category": "Bitaxe & At-Home Mining",
+    "wordpress_id": 42390,
+    "title": "Bitaxe Support Bulletin Explains False AxeOS Version-Mismatch Warning After Unified Firmware Updates",
+    "url": "https://bitcoinversus.tech/2026/12/06/bitaxe-axeos-unified-firmware-version-mismatch-browser-cache-december-2026/",
+    "archive": "archive/2026/12/42390-bitaxe-axeos-unified-firmware-mismatch.gutenberg.html",
+    "qa": "archive/2026/12/42390-bitaxe-axeos-unified-firmware-mismatch.qa.json",
     "status": "Published on direct instruction with disclosed QA exceptions",
     "archive_exact_readback": true,
     "verification": {
       "signed_out_http": 200,
-      "featured_media": 42362
+      "featured_media": 42393
     }
   },
   "next_category": {
-    "number": 0,
-    "name": "Bitaxe & At-Home Mining"
+    "number": 29,
+    "name": "Quantum Computing & Technology"
   },
   "history": [
     {
@@ -3755,6 +3755,21 @@
         "signed_out_http": 200,
         "featured_media": 42362
       }
+    },
+    {
+      "category_number": 0,
+      "category": "Bitaxe & At-Home Mining",
+      "wordpress_id": 42390,
+      "title": "Bitaxe Support Bulletin Explains False AxeOS Version-Mismatch Warning After Unified Firmware Updates",
+      "url": "https://bitcoinversus.tech/2026/12/06/bitaxe-axeos-unified-firmware-version-mismatch-browser-cache-december-2026/",
+      "archive": "archive/2026/12/42390-bitaxe-axeos-unified-firmware-mismatch.gutenberg.html",
+      "qa": "archive/2026/12/42390-bitaxe-axeos-unified-firmware-mismatch.qa.json",
+      "status": "Published on direct instruction with disclosed QA exceptions",
+      "archive_exact_readback": true,
+      "verification": {
+        "signed_out_http": 200,
+        "featured_media": 42393
+      }
     }
   ],
   "supplemental_publications": [
@@ -5390,5 +5405,5 @@
     "rule": "No company is categorically excluded, including AWS and Amazon. Historical exclusion records remain factual."
   },
   "direction": "descending",
-  "rotation_status": "descending next #0 after verified publication and archival; QA exceptions disclosed."
+  "rotation_status": "descending next #29 after verified publication and archival; QA exceptions disclosed."
 }
