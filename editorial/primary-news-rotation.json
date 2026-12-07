@@ -34,23 +34,23 @@
   ],
   "reconciliation_note": "New standalone primary-news ledger created because no existing canonical primary-news cursor file was located. Previous cursor inferred from WordPress #38250 (semiconductors); historical independent-series assignment not confirmed. Other series untouched.",
   "last_confirmed_publication": {
-    "category_number": 7,
-    "category": "AI Hardware & GPUs",
-    "wordpress_id": 42192,
-    "title": "AMD and Liqid Report 89,000 Tokens per Second Across 20 MI350P GPUs",
-    "url": "https://bitcoinversus.tech/2026/12/06/amd-liqid-mi350p-20-gpu-89000-tokens-per-second-december-2026/",
-    "archive": "archive/2026/12/42192-amd-liqid-mi350p-throughput.gutenberg.html",
-    "qa": "archive/2026/12/42192-amd-liqid-mi350p-throughput.qa.json",
+    "category_number": 5,
+    "category": "Semiconductors & Processors",
+    "wordpress_id": 42217,
+    "title": "Fujifilm Samples Photosensitive Polyimide Film With 7 µm Vias for Advanced Chip Packaging",
+    "url": "https://bitcoinversus.tech/2026/12/06/fujifilm-zemates-polyimide-film-7-micrometer-vias-december-2026/",
+    "archive": "archive/2026/12/42217-fujifilm-zemates-polyimide.gutenberg.html",
+    "qa": "archive/2026/12/42217-fujifilm-zemates-polyimide.qa.json",
     "status": "Published on direct instruction; QA exceptions remain",
     "archive_exact_readback": true,
     "verification": {
       "signed_out_http": 200,
-      "featured_media": 42196
+      "featured_media": 42222
     }
   },
   "next_category": {
-    "number": 6,
-    "name": "Artificial Intelligence"
+    "number": 4,
+    "name": "ASICs & Mining Hardware"
   },
   "history": [
     {
@@ -3661,6 +3661,36 @@
         "signed_out_http": 200,
         "featured_media": 42196
       }
+    },
+    {
+      "category_number": 6,
+      "category": "Artificial Intelligence",
+      "wordpress_id": 42216,
+      "title": "Ai2 Releases Molmo 3 With 3D Vision and 74.7% Surface-Orientation Accuracy on Normal-Eval",
+      "url": "https://bitcoinversus.tech/2026/12/06/ai2-molmo-3-normal-eval-3d-vision-december-2026/",
+      "archive": "archive/2026/12/42216-molmo-3-normal-eval.gutenberg.html",
+      "qa": "archive/2026/12/42216-molmo-3-normal-eval.qa.json",
+      "status": "Published on direct instruction; QA exceptions remain",
+      "archive_exact_readback": true,
+      "verification": {
+        "signed_out_http": 200,
+        "featured_media": 42221
+      }
+    },
+    {
+      "category_number": 5,
+      "category": "Semiconductors & Processors",
+      "wordpress_id": 42217,
+      "title": "Fujifilm Samples Photosensitive Polyimide Film With 7 µm Vias for Advanced Chip Packaging",
+      "url": "https://bitcoinversus.tech/2026/12/06/fujifilm-zemates-polyimide-film-7-micrometer-vias-december-2026/",
+      "archive": "archive/2026/12/42217-fujifilm-zemates-polyimide.gutenberg.html",
+      "qa": "archive/2026/12/42217-fujifilm-zemates-polyimide.qa.json",
+      "status": "Published on direct instruction; QA exceptions remain",
+      "archive_exact_readback": true,
+      "verification": {
+        "signed_out_http": 200,
+        "featured_media": 42222
+      }
     }
   ],
   "supplemental_publications": [
@@ -5262,5 +5292,5 @@
     "rule": "No company is categorically excluded, including AWS and Amazon. Historical exclusion records remain factual."
   },
   "direction": "descending",
-  "rotation_status": "Descending next #6; #42191 and #42192 publication and all three archive copies verified. Open QA exceptions retained; full compliance not claimed. Concurrent LG draft #42189 is a duplicate candidate, not eligible for separate publication."
+  "rotation_status": "Descending next #4 after verified publications #42216 and #42217 and exact archive readback; QA exceptions disclosed, not full QA passed."
 }
