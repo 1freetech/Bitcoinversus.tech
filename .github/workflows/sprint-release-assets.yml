@@ -1,0 +1,31 @@
+name: Sprint release asset QA
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/sprint-release-assets.yml'
+      - 'scripts/render-sprint-release-charts.py'
+      - 'editorial/archives/2026-12-10-25-story-sprint/qa-chart-*-UNBRANDED.svg'
+permissions:
+  contents: read
+jobs:
+  render-review-assets:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install image tooling
+        run: python -m pip install Pillow cairosvg
+      - name: Render and validate review assets
+        run: python scripts/render-sprint-release-charts.py
+      - name: Retain review artifacts and verification report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sprint-release-asset-qa
+          path: build/sprint-release-qa/
+          if-no-files-found: error
