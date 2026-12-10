@@ -1,0 +1,127 @@
+name: Five story 47958–47962 image review (nonpublishing)
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/bv-47958-47962-image-review.yml'
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    strategy:
+      fail-fast: false
+      matrix:
+        post: [47958, 47959, 47960, 47961, 47962]
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install Pillow
+      - name: Produce review assets only
+        env:
+          POST: ${{ matrix.post }}
+        run: |
+          python - <<'PY'
+          import base64, hashlib, io, json, os, pathlib, urllib.request, urllib.parse
+          from PIL import Image, ImageOps, ImageDraw, ImageFont
+          post=int(os.environ["POST"])
+          pairs={
+            47958:("Wafer prober.jpg","Micromanipulator Semiautomatic Probe Station.jpg"),
+            47959:("Silicon wafer researcher.jpg","Semiconductor Wafer of Microelectronics.jpg"),
+            47960:("EIB Group headquarters in Luxembourg.jpg","European Investment Bank Headquarter Building.jpg"),
+            47961:("Innovation Africa - Solar powered clean water.jpg","Stand-alone PV plant.jpg"),
+            47962:("Parker Solar Probe Launch (NHQ201808120015).jpg","Parker Solar Probe Gets Its Revolutionary Heat Shield.jpg")}
+          out=pathlib.Path("review");out.mkdir(exist_ok=True)
+          def get(url):
+              req=urllib.request.Request(url,headers={"User-Agent":"BitcoinVersus.tech editorial image QA/1.0 (https://bitcoinversus.tech/)"})
+              with urllib.request.urlopen(req,timeout=25) as r:
+                  data=r.read(30000000)
+              return data
+          watermark=get("https://bitcoinversus.tech/wp-content/uploads/2026/11/bitcoinversus-neon-green-black-watermark.png")
+          assert hashlib.sha256(watermark).hexdigest()=="2bcd079133f8132731679e12769a855759e117be268fb8e6153f7ee888827248"
+          mark=Image.open(io.BytesIO(watermark)).convert("RGB")
+          assert mark.size==(2172,724)
+          def source(file):
+              name=file.replace(" ","_")
+              hash=hashlib.md5(name.encode()).hexdigest()
+              url="https://upload.wikimedia.org/wikipedia/commons/"+hash[0]+"/"+hash[:2]+"/"+urllib.parse.quote(name)
+              data=get(url)
+              im=ImageOps.exif_transpose(Image.open(io.BytesIO(data))).convert("RGB")
+              return im,hashlib.sha256(data).hexdigest(),url
+          def emit(im,kind,metadata):
+              path=out/f"{post}-{kind}.webp"
+              # Preserve the underlying photo aspect ratio; add the mark only once, on the lower black strip.
+              im.save(path,"WEBP",quality=86 if kind!="chart" else 95,method=6,lossless=(kind=="chart"))
+              b=path.read_bytes()
+              assert Image.open(io.BytesIO(b)).format=="WEBP"
+              print("BV_META "+json.dumps({"post":post,"kind":kind,"size":im.size,"bytes":len(b),"sha256":hashlib.sha256(b).hexdigest(),**metadata}),flush=True)
+              enc=base64.b64encode(b).decode()
+              for i in range(0,len(enc),3000):
+                  print("BV_B64 "+kind+" "+str(i//3000)+" "+enc[i:i+3000],flush=True)
+              print("BV_END "+kind,flush=True)
+          for idx,kind in enumerate(("cover","photo")):
+              file=pairs[post][idx]
+              original,sha,url=source(file)
+              if kind=="cover":
+                  canvas=Image.new("RGB",(1200,630),"black")
+                  fitted=ImageOps.contain(original,(1200,550),Image.Resampling.LANCZOS)
+                  canvas.paste(fitted,((1200-fitted.width)//2,(550-fitted.height)//2))
+                  canvas.paste(mark.resize((180,60),Image.Resampling.LANCZOS),(16,554))
+              else:
+                  fitted=ImageOps.contain(original,(1600,1400),Image.Resampling.LANCZOS)
+                  canvas=Image.new("RGB",(max(400,fitted.width),fitted.height+80),"black")
+                  canvas.paste(fitted,((canvas.width-fitted.width)//2,0))
+                  canvas.paste(mark.resize((180,60),Image.Resampling.LANCZOS),(16,canvas.height-70))
+              emit(canvas,kind,{"source":url,"source_sha256":sha,"file":file,"watermark_count_applied":1})
+          if post in (47960,47961,47962):
+              im=Image.new("RGB",(1200,630),"#090e13"); d=ImageDraw.Draw(im)
+              font="/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
+              bold="/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
+              def txt(x,y,t,n=26,c="#e5e7eb",b=False):
+                  d.text((x,y),t,font=ImageFont.truetype(bold if b else font,n),fill=c)
+              green="#39ff14";muted="#a5b4c4"
+              if post==47960:
+                  txt(55,48,"EIB Group financing approvals",44,b=True)
+                  txt(55,113,"December 10, 2026 | EUR billions",28,muted)
+                  txt(55,185,"Total approved: €12.5bn",35,b=True)
+                  d.rounded_rectangle((60,268,1140,352),radius=10,fill="#344656")
+                  d.rectangle((60,268,406,352),fill=green)
+                  txt(60,374,"TechEU €4.0bn (32%)",28,green,True)
+                  txt(625,374,"Other €8.5bn (68%)",28,muted,True)
+                  txt(55,465,"Approval does not equal disbursement.",28)
+              elif post==47961:
+                  txt(55,48,"Rural microgrid direct award range",41,b=True)
+                  txt(55,110,"DOE C-MAP selections | USD",28,muted)
+                  d.line((110,320,1090,320),fill="#64748b",width=4)
+                  for k in (0,200,400,600):
+                      x=110+k*980/600
+                      d.line((x,310,x,332),fill=muted,width=3)
+                      txt(int(x)-20,345,f"{k}k",23,muted)
+                  lo=110+200*980/600;hi=110+575*980/600
+                  d.line((lo,320,hi,320),fill=green,width=12)
+                  for x,v in ((lo,"$200k"),(hi,"$575k")):
+                      d.ellipse((x-12,308,x+12,332),fill=green)
+                      txt(int(x)-52,252,v,30,green,True)
+                  txt(55,465,"Endpoints, not a distribution of ten awards.",27)
+              else:
+                  txt(55,45,"Parker Solar Probe: encounter 30",42,b=True)
+                  txt(55,110,"December 2026 – January 2027",28,muted)
+                  events=[("Dec 1","Solar approach"),("Dec 5","Healthy beacon"),("Dec 7","Engineering data"),("Jan 4–26","Science downlink (planned)")]
+                  for i,(day,label) in enumerate(events):
+                      y=185+i*77
+                      d.ellipse((60,y+10,79,y+29),fill=green if i<3 else "#d9b44a")
+                      txt(110,y,day,30,green if i<3 else "#d9b44a",True)
+                      txt(350,y,label,30)
+                  txt(55,505,"NASA status report: December 9, 2026.",24,muted)
+              im.paste(mark.resize((180,60),Image.Resampling.LANCZOS),(16,554))
+              emit(im,"chart",{"watermark_count_applied":1,"data":"source-reported figures and explicitly labelled schedule"})
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: bv-${{ matrix.post }}-review
+          path: review/
+          if-no-files-found: error
