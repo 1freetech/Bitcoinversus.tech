@@ -20,7 +20,7 @@ An application-specific integrated circuit, or ASIC, is a chip designed to perfo
 
 ## Security has a different purpose
 
-Post-quantum cryptography refers to cryptographic algorithms designed to resist attacks using both conventional computers and anticipated quantum computers. It does not mean a drone requires a quantum processor. These algorithms can be implemented on conventional computing hardware.
+[Post-quantum cryptography](https://bitcoinversus.tech/2026/12/09/hugging-face-post-quantum-ssh-host-key-rotation-three-endpoints-december-2026/) refers to cryptographic algorithms designed to resist attacks using both conventional computers and anticipated quantum computers. It does not mean a drone requires a quantum processor. These algorithms can be implemented on conventional computing hardware.
 
 Security mechanisms may protect the authenticity of software, communications or other data. Authentication establishes that a message or device comes from an expected source. Encryption protects the confidentiality of information. The two functions have different requirements, and neither alone proves that an entire device is secure.
 
@@ -36,6 +36,6 @@ ZenaTech's initiative illustrates how embedded computing and cryptographic migra
 
 ## Related technical reading
 
-[RegScript post-quantum signatures](https://bitcoinversus.tech/2026/12/10/bitcoin-regscript-flexible-post-quantum-script-interpreter-december-2026/) · [Hugging Face’s post-quantum SSH key rotation](https://bitcoinversus.tech/2026/12/09/hugging-face-post-quantum-ssh-host-key-rotation-three-endpoints-december-2026/) · [Stripe’s post-quantum key exchange plan](https://bitcoinversus.tech/2026/12/08/stripe-post-quantum-key-exchange-dashboard-api-december-2026/) · [KAIST’s drone structural battery](https://bitcoinversus.tech/2026/11/19/kaist-lithium-sulfur-curved-drone-leg-structural-battery-1000-bends-2026/).
+[RegScript post-quantum signatures](https://bitcoinversus.tech/2026/12/10/bitcoin-regscript-flexible-post-quantum-script-interpreter-december-2026/) · [Stripe’s post-quantum key exchange plan](https://bitcoinversus.tech/2026/12/08/stripe-post-quantum-key-exchange-dashboard-api-december-2026/) · [KAIST’s drone structural battery](https://bitcoinversus.tech/2026/11/19/kaist-lithium-sulfur-curved-drone-leg-structural-battery-1000-bends-2026/).
 
 *Source: [Primary release or research update](https://www.globenewswire.com/de/news-release/2026/12/09/3418066/0/en/zenatech-nasdaq-zena-announces-development-of-proprietary-ai-chips-with-post-quantum-cybersecurity-for-autonomous-ai-drones-targeting-nsa-cnsa-2-0-standards.html).*
