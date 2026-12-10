@@ -32,4 +32,4 @@ Security maintenance is a continuing process. Restricting extensions, maintainin
 
 Mozilla's separate advisories for its browser release tracks also demonstrate why administrators should identify the exact installed product. A version number appropriate for one channel may not correspond to another. The December 8 release gives Firefox ESR operators a concrete maintenance milestone, while endpoint reporting and application testing determine whether the protection has reached production users.
 
-Source: [Primary release or research update](https://www.mozilla.org/en-US/security/advisories/mfsa2026-138/).
+*Source: [Primary release or research update](https://www.mozilla.org/en-US/security/advisories/mfsa2026-138/).*
