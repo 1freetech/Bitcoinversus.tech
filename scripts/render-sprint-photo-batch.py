@@ -23,15 +23,14 @@ def clean(x):
 def meta(i,k):
     return clean(i.get("extmetadata",{}).get(k,{}).get("value",""))
 def api(q):
-    args={"action":"query","format":"json","formatversion":"2","generator":"search",
-          "gsrnamespace":"6","gsrlimit":"15","gsrsearch":q+" filetype:bitmap",
+    args={"action":"query","format":"json","formatversion":"2","titles":"File:"+q,
           "prop":"imageinfo","iiprop":"url|mime|size|extmetadata","iiurlwidth":"1280"}
     return json.loads(get(API+"?"+urllib.parse.urlencode(args),5000000)).get("query",{}).get("pages",[])
 def license_ok(i):
     name=meta(i,"LicenseShortName"); url=meta(i,"LicenseUrl")
-    # Avoid ShareAlike/ND/NC ambiguity; retain exact file attribution for CC BY.
-    if name in ("Public domain","CC0","CC0 1.0"): return True
-    return bool(re.fullmatch(r"CC BY (?:2\.0|2\.5|3\.0|4\.0)",name) and url.startswith("https://creativecommons.org/licenses/by/"))
+    # Review assets only; any ShareAlike adaptation must preserve the license and attribution.
+    if name in ("Public domain","PDM","CC0","CC0 1.0"): return True
+    return bool(re.fullmatch(r"CC BY(?:-SA)? (?:2\.0|2\.5|3\.0|4\.0)",name) and re.match(r"https?://creativecommons\.org/licenses/by(?:-sa)?/",url))
 def choose(query,used):
     pages=api(query)
     excluded=re.compile(r"\b(?:logo|diagram|illustration|screenshot|rendering|rendered|mockup|ai.generated|map|chart|icon|poster|drawing|flag|painting|collage|simulation|schematic)\b",re.I)
@@ -73,7 +72,10 @@ def run():
             for kind in ("cover","photo"):
                 item={"story":row["number"],"kind":kind,"query":row[kind+"_query"],"context_caption":row["caption"]}
                 try:
-                    image,provenance=choose(item["query"],used);used.add(provenance["file_title"])
+                    exact=row.get(kind+"_file")
+                    if not exact: raise ValueError("No exact verified source selected; no generic fallback")
+                    item["exact_file"]=exact
+                    image,provenance=choose(exact,used);used.add(provenance["file_title"])
                     # Preserve geometry, no synthetic reconstruction; contain on black.
                     size=(1200,630) if kind=="cover" else (1200,800)
                     im=ImageOps.contain(image,size,Image.Resampling.LANCZOS)
@@ -90,7 +92,7 @@ def run():
                     item.update(provenance,filename=filename,dimensions=list(size),overlays_applied=1,
                                 bytes=target.stat().st_size,status="review_rendered",
                                 modifications="Fit on black background, one site watermark, WebP compression",
-                                approval="Human visual review, exact relevance, pre-existing branding, attribution and rights review required")
+                                approval="Human visual review, exact relevance, pre-existing branding, attribution and rights review required; ShareAlike assets must retain corresponding adaptation license and trademark separation")
                 except Exception as e:
                     item.update(status="blocked",error=str(e))
                 report["assets"].append(item)
