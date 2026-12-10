@@ -8,7 +8,7 @@ OUT=ROOT/"build/sprint-final-photo-review";OUT.mkdir(parents=True,exist_ok=True)
 targets=[
 (1,["Chandra X-ray Observatory inside the Space Shuttle payload bay.jpg"],"NASA archival image of Chandra in Columbia's payload bay on July 17, 1999; not a photograph of black holes."),
 (4,["CD-CX10RFW quadrotor board 3.jpg","MATEKSys F405-WSE FC.jpg"],"Historical quadrotor electronics/flight controller, not ZenaTech's announced AI chip."),
-(12,["Mellanox CX311A 1 2024-02-29.jpeg"],"Historical Mellanox network adapter; not an 800 Gbps AI adapter or a market-revenue measurement."),
+(12,["Emulex OCe14102-NX 10gbe nic.jpg","Qle3442-cu 10gbe nic.jpg"],"Historical dual-port 10 Gigabit Ethernet adapter with SFP+ connectors, not an 800 Gbps AI adapter or a market-revenue measurement."),
 (17,["Transformer at substation.jpg","Substation CCVT.jpg"],"Conventional substation electrical transformer; not Enphase's solid-state transformer.")
 ]
 raw=mod.get(mod.MARK,4000000)
