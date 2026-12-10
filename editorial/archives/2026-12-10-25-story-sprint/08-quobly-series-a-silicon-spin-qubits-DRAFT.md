@@ -34,4 +34,8 @@ Access alone, however, is not a measure of advantage over classical computing. M
 
 The latest financing is best understood as capital intended to support that development process. The important technical evidence will come from actual device specifications, independently reproducible experiments and progress toward error-corrected computation. The amount raised is an indicator of resources available to the company, not the purchase price or capability of a future quantum computer.
 
+## Related technical reading
+
+[EeroQ’s quantum chip tapeout](https://bitcoinversus.tech/2026/12/10/eeroq-maple-lake-quantum-chip-tapeout-sandia-december-2026/) · [Equal1’s silicon quantum processor](https://bitcoinversus.tech/2026/11/30/equal1-unityq-silicon-quantum-processor-eic-investment-november-2026/) · [Quantum Motion’s qubit readout superinductor](https://bitcoinversus.tech/2026/11/28/quantum-motion-superinductor-silicon-spin-qubit-readout-2026/) · [Purdue’s quantum photonic switch research](https://bitcoinversus.tech/2026/11/23/purdue-single-photon-switch-ai-decoherence-quantum-photonic-chip-2026/).
+
 *Source: [Primary announcement](https://www.quobly.io/press-releases/quobly-expands-series-a-to-e140-million-152-million-to-accelerate-commercialization-of-its-silicon-based-quantum-computer/).*
