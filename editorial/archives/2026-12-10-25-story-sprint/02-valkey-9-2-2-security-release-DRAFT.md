@@ -28,4 +28,8 @@ After upgrading, operators can verify the running version, monitor error rates a
 
 The December release does not establish that every installation was compromised. It establishes that maintainers identified defects and distributed corrections. The practical distinction is between exposure and evidence of an incident. Updating supported versions, maintaining restricted network access and validating recovery procedures are complementary measures for protecting infrastructure that many other systems depend upon.
 
+## Related technical reading
+
+[Safe database queries](https://bitcoinversus.tech/2026/12/08/osphp-011-pdo-prepared-statements-bound-values/) · [Database transaction and rollback principles](https://bitcoinversus.tech/2026/12/07/ossql-011-sql-transactions-savepoints-rollback-commit/) · [Database integrity at commit](https://bitcoinversus.tech/2026/12/08/ossql-013-deferred-foreign-keys-referential-integrity-commit/) · [Security Onion network monitoring](https://bitcoinversus.tech/2026/12/10/security-onion-350-zeek-opencanary-networkminer-december-2026/).
+
 *Source: [Primary release or research update](https://github.com/valkey-io/valkey/releases/tag/9.2.2).*
