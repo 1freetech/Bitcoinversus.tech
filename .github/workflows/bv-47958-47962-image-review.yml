@@ -14,7 +14,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        post: [47958, 47959, 47960, 47961, 47962]
+        post: [47958, 47961]
     steps:
       - uses: actions/setup-python@v5
         with:
@@ -29,10 +29,10 @@ jobs:
           from PIL import Image, ImageOps, ImageDraw, ImageFont
           post=int(os.environ["POST"])
           pairs={
-            47958:("Wafer prober.jpg","Micromanipulator Semiautomatic Probe Station.jpg"),
+            47958:("Experiment Performed at the ERCs Space Optics Laboratory - GPN-2002-000216.jpg","Micromanipulator Semiautomatic Probe Station.jpg"),
             47959:("Silicon wafer researcher.jpg","Semiconductor Wafer of Microelectronics.jpg"),
             47960:("EIB Group headquarters in Luxembourg.jpg","European Investment Bank Headquarter Building.jpg"),
-            47961:("Innovation Africa - Solar powered clean water.jpg","Stand-alone PV plant.jpg"),
+            47961:("Wind turbine in Toksook Bay, Alaska.jpg","Stand-alone PV plant.jpg"),
             47962:("Parker Solar Probe Launch (NHQ201808120015).jpg","Parker Solar Probe Gets Its Revolutionary Heat Shield.jpg")}
           out=pathlib.Path("review");out.mkdir(exist_ok=True)
           def get(url):
