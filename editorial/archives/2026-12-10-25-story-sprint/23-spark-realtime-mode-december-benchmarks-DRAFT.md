@@ -36,4 +36,8 @@ The authors also note that stateful Real-Time Mode queries still use synchronous
 
 The December benchmark provides evidence for a particular improvement, not universal superiority for either engine. An appropriate evaluation should consider resource use, failure recovery, supported operations, sustained throughput and the actual latency distribution under representative conditions.
 
+## Related technical reading
+
+[SQL transaction and recovery principles](https://bitcoinversus.tech/2026/12/07/ossql-011-sql-transactions-savepoints-rollback-commit/) · [Python multiprocessing logging](https://bitcoinversus.tech/2026/10/12/ospython-038-multiprocessing-logging/) · [EtherCAT real-time frame processing](https://bitcoinversus.tech/2026/10/14/osetc-036-ethercat-basics-frame-processing-topology-distributed-clocks-working-counters-troubleshooting/) · [Bandwidth-delay product and throughput](https://bitcoinversus.tech/2026/11/29/bandwidth-delay-product-tcp-window-100gbps-rtt-network-throughput-explained/).
+
 *Source: [Primary announcement or technical report](https://www.databricks.com/blog/spark-now-best-engine-batch-and-real-time-processing), 2026-12-09.*
