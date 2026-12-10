@@ -28,4 +28,4 @@ After upgrading, operators can verify the running version, monitor error rates a
 
 The December release does not establish that every installation was compromised. It establishes that maintainers identified defects and distributed corrections. The practical distinction is between exposure and evidence of an incident. Updating supported versions, maintaining restricted network access and validating recovery procedures are complementary measures for protecting infrastructure that many other systems depend upon.
 
-Source: [Primary release or research update](https://github.com/valkey-io/valkey/releases/tag/9.2.2).
+*Source: [Primary release or research update](https://github.com/valkey-io/valkey/releases/tag/9.2.2).*
