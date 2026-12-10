@@ -6,7 +6,7 @@ status: draft
 seo_description: "The December 8 agreement connects US-made silicon-carbon battery material with Amprius cell production."
 ---
 
-Group14 Technologies and Amprius Technologies announced a multi-year battery-material supply agreement on December 8. Under the arrangement, Amprius will use Group14's domestically manufactured SCC55 silicon-carbon composite in its lithium-ion cell architecture. The companies position the agreement as a way to support domestic sourcing requirements for demanding battery applications.
+Group14 Technologies and Amprius Technologies announced a multi-year battery-material supply agreement on December 8. Under the arrangement, Amprius will use Group14's domestically manufactured SCC55 [silicon-carbon composite](https://bitcoinversus.tech/2026/11/19/sila-panasonic-billion-dollar-silicon-carbon-anode-moses-lake-2026/) in its lithium-ion cell architecture. The companies position the agreement as a way to support domestic sourcing requirements for demanding battery applications.
 
 The announcement is a supply-chain development. It does not disclose a shipment volume, contract value or a new independently measured cell-performance result.
 
@@ -38,6 +38,6 @@ The Group14–Amprius arrangement links material production with a downstream ce
 
 ## Related technical reading
 
-[Solidion silicon nanowire anodes](https://bitcoinversus.tech/2026/12/08/solidion-silane-free-silicon-nanowire-anode-patent-december-2026/) · [Volt Carbon lithium-metal cycling](https://bitcoinversus.tech/2026/12/08/volt-carbon-lithium-metal-2000-cycles-anode-free-december-2026/) · [Sila’s silicon-carbon material deal](https://bitcoinversus.tech/2026/11/19/sila-panasonic-billion-dollar-silicon-carbon-anode-moses-lake-2026/) · [KAIST electrolyte-additive research](https://bitcoinversus.tech/2026/11/18/kaist-libob-succinonitrile-tpab-battery-electrolyte-68-7-percent-2026/).
+[Solidion silicon nanowire anodes](https://bitcoinversus.tech/2026/12/08/solidion-silane-free-silicon-nanowire-anode-patent-december-2026/) · [Volt Carbon lithium-metal cycling](https://bitcoinversus.tech/2026/12/08/volt-carbon-lithium-metal-2000-cycles-anode-free-december-2026/) · [KAIST electrolyte-additive research](https://bitcoinversus.tech/2026/11/18/kaist-libob-succinonitrile-tpab-battery-electrolyte-68-7-percent-2026/).
 
 *Source: [Primary announcement](https://group14.technology/resources/press-releases/group14-and-amprius-scale-u-s-battery-supply-chain-to-power-next-gen-defense-and-drone-applications/), 2026-12-08.*
