@@ -34,4 +34,8 @@ A deployment engineer should validate link establishment, sustained traffic, err
 
 The December product announcement expands the available design choices for dense computing infrastructure. Its practical value will depend on measured reliability, total energy consumption and installation performance across actual deployments, rather than maximum distance alone.
 
+## Related technical reading
+
+[OIF’s 224G copper interface specifications](https://bitcoinversus.tech/2026/11/29/oif-cei-6-0-224g-pam4-medium-long-reach-november-2026/) · [Credo’s optical cable approach](https://bitcoinversus.tech/2026/10/13/credo-1-6t-zeroflap-light-cable-ai-links/) · [800G optical engine tapeouts](https://bitcoinversus.tech/2026/12/05/ayar-mediatek-tsmc-coupe-optical-engine-tapeout-200g-wavelength-december-2026/) · [Bandwidth and latency explained](https://bitcoinversus.tech/2026/11/29/bandwidth-delay-product-tcp-window-100gbps-rtt-network-throughput-explained/).
+
 *Source: [Primary announcement or technical report](https://www.marvell.com/company/newsroom/marvell-introduces-industry-leading-active-electrical-cable-product-line.html), 2026-12-08.*
