@@ -1,6 +1,6 @@
 {
   "date": "2026-12-10",
-  "scope": "Source-grounded individual candidates; no playback or spoken-language certification until tested. Contextual dates retained; never confuse prior demonstrations with current news. No live embeds inserted.",
+  "scope": "25 individual videos and 25 individual social post candidates, distinct URLs, contextual dates and claims kept separate; LinkedIn and Reddit diversification; no playback, English speech or live publication certification yet.",
   "stories": [
     {
       "number": 1,
@@ -46,7 +46,8 @@
         "url": "https://www.linkedin.com/posts/madelyn-olson-valkey_broadcoms-announcement-todayhttpslnkdin-activity-7500269178898010112-SnwZ",
         "caption": "Valkey contributor Madelyn Olson discusses security maintenance and coordinated fixes; earlier context.",
         "placement": "Adjacent to the relevant technical section, distinct from video and photograph",
-        "status": "Individual source post identified; native rendering unverified"
+        "status": "Individual source post identified; native rendering unverified",
+        "provider": "linkedin"
       }
     },
     {
@@ -70,7 +71,13 @@
         "placement": "After Why the controls matter",
         "status": "English description and speaker details verified; playback unverified"
       },
-      "social": null
+      "social": {
+        "provider": "linkedin",
+        "url": "https://www.linkedin.com/posts/doeindianenergy_community-microgrid-information-exchange-activity-7512972815248191488-TmVm",
+        "caption": "DOE Office of Indian Energy's earlier C-MAP procurement and commissioning webinar announcement.",
+        "placement": "Distinct relevant narrative section",
+        "status": "Individual public post identified; native rendering pending"
+      }
     },
     {
       "number": 4,
@@ -80,6 +87,13 @@
         "caption": "ZenaTech's April 2026 overview of civilian drone services and autonomous flight; predates the proprietary chip development announcement.",
         "placement": "In a distinct relevant technical narrative section",
         "status": "Individual source identified; actual spoken English, embed and playback still require independent verification"
+      },
+      "social": {
+        "provider": "linkedin",
+        "url": "https://www.linkedin.com/posts/zenadrone_zenadrone-zenadrone1000-dronetechnology-activity-7414666094520627202-88G_",
+        "caption": "ZenaDrone's earlier overview of its aircraft and civilian industrial applications; not the new chip.",
+        "placement": "Distinct relevant narrative section",
+        "status": "Individual public post identified; native rendering pending"
       }
     },
     {
@@ -90,6 +104,13 @@
         "caption": "Earlier Firefox community discussion of process isolation; claims are user opinions, not a security advisory.",
         "placement": "Adjacent to the relevant narrative in a distinct section",
         "status": "Public individual post found; native rendering not yet verified"
+      },
+      "video": {
+        "url": "https://www.youtube.com/watch?v=2Ds_RIACLbk",
+        "source": "https://chromium.googlesource.com/chromium/src.git/%2Bshow/HEAD/docs/process_model_and_site_isolation.md",
+        "caption": "Chrome Security EDU on process models and site isolation, comparative architecture context, not Firefox-specific patch details.",
+        "placement": "Distinct relevant technical section",
+        "status": "Individual source identified; actual spoken English and playback not yet verified"
       }
     },
     {
@@ -104,6 +125,13 @@
         "caption": "Michigan PFAS Action Response Team's PFAS 101 webinar; background on groundwater contamination and analytical testing.",
         "placement": "In a distinct relevant technical narrative section",
         "status": "Individual source identified; actual spoken English, embed and playback still require independent verification"
+      },
+      "social": {
+        "provider": "linkedin",
+        "url": "https://www.linkedin.com/posts/waterresearch_water-research-science-activity-7318333659323736065-jXwR",
+        "caption": "Water Research Foundation's earlier total-fluorine screening work; a different method from the USGS electrochemical sensor.",
+        "placement": "Distinct relevant narrative section",
+        "status": "Individual public post identified; native rendering pending"
       }
     },
     {
@@ -113,6 +141,13 @@
         "caption": "Contextual coverage of the F1 robotic hand unveiled at GITEX; performance claims remain manufacturer claims.",
         "placement": "After How tendon transmission works",
         "status": "individual video found; spoken English and playback not certified"
+      },
+      "social": {
+        "provider": "linkedin",
+        "url": "https://www.linkedin.com/posts/jonathanstephens_robotics-humanoid-activity-7481038678757126144-mqrR",
+        "caption": "A contextual discussion of a competing 1X tendon-driven robot hand; not independent validation of F1 performance.",
+        "placement": "Distinct relevant narrative section",
+        "status": "Individual public post identified; native rendering pending"
       }
     },
     {
@@ -121,7 +156,8 @@
         "url": "https://www.linkedin.com/posts/quobly_today-quobly-announces-a-115-million-activity-7467802256046911489-C9e_",
         "caption": "Quobly's previous €115 million financing announcement, before the expansion to €140 million.",
         "placement": "Adjacent to the relevant technical section, distinct from video and photograph",
-        "status": "Individual source post identified; native rendering unverified"
+        "status": "Individual source post identified; native rendering unverified",
+        "provider": "linkedin"
       },
       "video": {
         "url": "https://www.youtube.com/watch?v=tAFQQ7m4RKI",
@@ -139,6 +175,13 @@
         "caption": "TIER IV's earlier semi-trailer pilot with Yamato Transport, separate from the Suzuyo program.",
         "placement": "Adjacent to the relevant narrative in a distinct section",
         "status": "Public individual post found; native rendering not yet verified"
+      },
+      "video": {
+        "url": "https://www.youtube.com/watch?v=HorirfS-Euc",
+        "source": "https://www.youtube.com/watch?v=HorirfS-Euc",
+        "caption": "TIER IV engineer Simon Thompson explains Autoware's modular research platform at IEEE IV 2025, not footage of the upcoming Suzuyo trials.",
+        "placement": "Distinct relevant technical section",
+        "status": "Individual source identified; actual spoken English and playback not yet verified"
       }
     },
     {
@@ -154,7 +197,8 @@
         "url": "https://www.linkedin.com/posts/electra-aero_clearing-the-el9-for-takeoff-with-fly-by-wire-activity-7434265306023337984-hCZf",
         "caption": "Electra discusses EL9 fly-by-wire and power reserves; earlier manufacturer claims, not certification.",
         "placement": "Adjacent to the relevant technical section, distinct from video and photograph",
-        "status": "Individual source post identified; native rendering unverified"
+        "status": "Individual source post identified; native rendering unverified",
+        "provider": "linkedin"
       }
     },
     {
@@ -181,6 +225,13 @@
         "caption": "IP Infusion and Edgecore's technical webinar on 800G Ethernet fabrics and AI networking; not the December market report.",
         "placement": "In a distinct relevant technical narrative section",
         "status": "Individual source identified; actual spoken English, embed and playback still require independent verification"
+      },
+      "social": {
+        "provider": "linkedin",
+        "url": "https://www.linkedin.com/posts/delloro-group_datacenterswitch-aicluster-aibackendnetworks-activity-7467545597680472064-5v_s",
+        "caption": "Dell'Oro's earlier Ethernet AI scale-out switch-market discussion, distinct from adapter revenue.",
+        "placement": "Distinct relevant narrative section",
+        "status": "Individual public post identified; native rendering pending"
       }
     },
     {
@@ -191,6 +242,13 @@
         "caption": "NVIDIA's 2023 RTX Video Super Resolution demonstration, illustrating a different implementation of AI video enhancement, not VeriSilicon IP.",
         "placement": "In a distinct relevant technical narrative section",
         "status": "Individual source identified; actual spoken English, embed and playback still require independent verification"
+      },
+      "social": {
+        "provider": "reddit",
+        "url": "https://www.reddit.com/r/upscaling/comments/1xh9zab/ive_tested_11_video_upscaling_models/",
+        "caption": "Community observations on different video enhancement tools; explicitly anecdotal, not a controlled benchmark.",
+        "placement": "Distinct relevant narrative section",
+        "status": "Individual public post identified; native rendering pending"
       }
     },
     {
@@ -199,7 +257,8 @@
         "url": "https://www.linkedin.com/posts/group14-technologies_supplychainsecurity-energyindependence-activity-7429952036961599489-vuAy",
         "caption": "Group14's earlier manufacturing and regional supply-chain discussion.",
         "placement": "Adjacent to the relevant technical section, distinct from video and photograph",
-        "status": "Individual source post identified; native rendering unverified"
+        "status": "Individual source post identified; native rendering unverified",
+        "provider": "linkedin"
       },
       "video": {
         "url": "https://www.youtube.com/watch?v=D_WFXtz44pY",
@@ -217,6 +276,13 @@
         "caption": "Australian residential solar and battery installation discussion, including integration of an EV charger; not a Galicia installation.",
         "placement": "In a distinct relevant technical narrative section",
         "status": "Individual source identified; actual spoken English, embed and playback still require independent verification"
+      },
+      "social": {
+        "provider": "reddit",
+        "url": "https://www.reddit.com/r/solarenergy/comments/1xp8lja/how_to_get_solar_and_ev_charger_or_battery_to/",
+        "caption": "Community discussion of coordinating residential solar, batteries and vehicle charging, not advice about the Galicia project.",
+        "placement": "Distinct relevant narrative section",
+        "status": "Individual public post identified; native rendering pending"
       }
     },
     {
@@ -227,6 +293,13 @@
         "caption": "Waveguide optics and total internal reflection explainer; not a demonstration of Cellid's CES products.",
         "placement": "In a distinct relevant technical narrative section",
         "status": "Individual source identified; actual spoken English, embed and playback still require independent verification"
+      },
+      "social": {
+        "provider": "reddit",
+        "url": "https://www.reddit.com/r/augmentedreality/comments/1ukul1h/investigating_seethrough_astigmatism_in_ar/",
+        "caption": "Community optical comparison of waveguide and birdbath systems; not validated Cellid data.",
+        "placement": "Distinct relevant narrative section",
+        "status": "Individual public post identified; native rendering pending"
       }
     },
     {
@@ -241,7 +314,25 @@
         "url": "https://www.linkedin.com/posts/enphase-energy_the-data-center-industry-is-converging-on-activity-7503437583302004738-hWB6",
         "caption": "Enphase's earlier discussion of 800 VDC architecture.",
         "placement": "After the opening discussion",
-        "status": "individual publisher post, rendering unverified"
+        "status": "individual publisher post, rendering unverified",
+        "provider": "linkedin"
+      }
+    },
+    {
+      "number": 18,
+      "video": {
+        "url": "https://www.youtube.com/watch?v=_rdBMP1vXD4",
+        "source": "https://confpad.io/conferences/bitcoin-nairobi-2026-open-source-edition/mining-illustrated-feat-mujina-open-source-firmware",
+        "caption": "Ryan Kuester's bitcoin++ Nairobi 2026 workshop on the mining data path and ASIC operation, not PowerCompute's facility.",
+        "placement": "Distinct relevant technical section",
+        "status": "Individual source identified; actual spoken English and playback not yet verified"
+      },
+      "social": {
+        "provider": "reddit",
+        "url": "https://www.reddit.com/r/BitcoinMining/comments/1y5k49p/breakeven_power_rate_for_common_sha256_machines/",
+        "caption": "Community discussion of ASIC electricity costs under dated assumptions; not verified PowerCompute profitability.",
+        "placement": "Distinct relevant narrative section",
+        "status": "Individual public post identified; native rendering pending"
       }
     },
     {
@@ -252,6 +343,30 @@
         "caption": "Wireless Infrastructure Association's September 2026 satellite direct-to-device webinar with named industry analysts.",
         "placement": "In a distinct relevant technical narrative section",
         "status": "Individual source identified; actual spoken English, embed and playback still require independent verification"
+      },
+      "social": {
+        "provider": "linkedin",
+        "url": "https://www.linkedin.com/posts/viasat_wsbw-viasat-equatys-activity-7505316560060862464-5rPv",
+        "caption": "Viasat's earlier Equatys co-founder agreement and shared infrastructure rationale, distinct from the December contract.",
+        "placement": "Distinct relevant narrative section",
+        "status": "Individual public post identified; native rendering pending"
+      }
+    },
+    {
+      "number": 20,
+      "video": {
+        "url": "https://www.youtube.com/watch?v=RHqcIi1GsZk",
+        "source": "https://www.youtube.com/watch?v=RHqcIi1GsZk",
+        "caption": "DTC Official GH's 2025 interview with Leti Arts CEO Eyram Tawia on Ghana's game development industry, not the December bootcamp.",
+        "placement": "Distinct relevant technical section",
+        "status": "Individual source identified; actual spoken English and playback not yet verified"
+      },
+      "social": {
+        "provider": "reddit",
+        "url": "https://www.reddit.com/r/ghana/comments/1fkfsdv/game_development_in_ghana/",
+        "caption": "Historical 2024 community discussion about finding game-development peers in Ghana; not a survey or evidence of December bootcamp outcomes.",
+        "placement": "Distinct relevant narrative section",
+        "status": "Individual public post identified; native rendering pending"
       }
     },
     {
@@ -283,7 +398,8 @@
         "url": "https://www.linkedin.com/posts/marvell_introducing-the-golden-cable-initiative-activity-7434281637015711744-UWvH",
         "caption": "Marvell's earlier Golden Cable Initiative announcement.",
         "placement": "After the introduction",
-        "status": "individual publisher post, native rendering pending"
+        "status": "individual publisher post, native rendering pending",
+        "provider": "linkedin"
       }
     },
     {
@@ -292,7 +408,8 @@
         "url": "https://www.linkedin.com/posts/databricks_real-time-mode-for-apache-spark-structured-activity-7440427131773464576-9Gyb",
         "caption": "Databricks' earlier general-availability announcement for Real-Time Mode, not the December benchmark.",
         "placement": "After Processing events as they arrive",
-        "status": "individual public publisher post identified; native embed and live rendering pending"
+        "status": "individual public publisher post identified; native embed and live rendering pending",
+        "provider": "linkedin"
       },
       "video": {
         "url": "https://www.youtube.com/watch?v=U0CPBj4Hbw0",
@@ -310,6 +427,13 @@
         "caption": "Argonne Science 101: how batteries work; background on electrochemical cell operation.",
         "placement": "In a distinct relevant technical narrative section",
         "status": "Individual source identified; actual spoken English, embed and playback still require independent verification"
+      },
+      "social": {
+        "provider": "linkedin",
+        "url": "https://www.linkedin.com/posts/argonne-national-laboratory_national-battery-day-2026-activity-7429940272714825728-gnWN",
+        "caption": "Argonne's earlier National Battery Day overview including manganese-rich cathodes.",
+        "placement": "Distinct relevant narrative section",
+        "status": "Individual public post identified; native rendering pending"
       }
     },
     {
@@ -320,6 +444,13 @@
         "caption": "FDNY public-service announcement about e-bike lithium-ion battery safety; predates the NYSERDA solicitation.",
         "placement": "In a distinct relevant technical narrative section",
         "status": "Individual source identified; actual spoken English, embed and playback still require independent verification"
+      },
+      "social": {
+        "provider": "reddit",
+        "url": "https://www.reddit.com/r/ebikes/comments/1p5stg3/i_want_to_buy_an_ebike_but_i_am_concern_about/",
+        "caption": "Community questions about checking battery safety certifications; not authoritative safety guidance.",
+        "placement": "Distinct relevant narrative section",
+        "status": "Individual public post identified; native rendering pending"
       }
     }
   ]
