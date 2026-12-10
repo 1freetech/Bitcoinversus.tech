@@ -116,23 +116,98 @@
     },
     {
       "number": 7,
-      "state": "not started"
+      "title": "Hyperhands Debuts 37-Degree-of-Freedom Robotic Hand With Replaceable Tendons",
+      "category_id": 13,
+      "state": "text draft committed; full QA incomplete",
+      "path": "editorial/archives/2026-12-10-25-story-sprint/07-hyperhands-f1-tendon-driven-robot-hand-DRAFT.md",
+      "commit": "a28b6f067473f40aa2590241557cefedfeb80768",
+      "words": 472,
+      "source": "https://www.prnewswire.com/news-releases/hyperhands-debuts-world-first-pin-free-tendon-driven-f1-dexterous-hand-at-gitex-global-2026-bringing-commercial-orders-and-global-ambitions-to-dubai-302962120.html",
+      "missing": [
+        "four verified internal links",
+        "canonical WebP cover and separate photo",
+        "social and English video embeds; playback",
+        "SmartChart catalog review",
+        "mobile rendering",
+        "WordPress and cross-repository duplicate check",
+        "publication and three-repository archival"
+      ]
     },
     {
       "number": 8,
-      "state": "not started"
+      "title": "Quobly Expands Series A to €140 Million as Silicon Quantum Computer Roadmap Advances",
+      "category_id": 31,
+      "state": "text draft committed; full QA incomplete",
+      "path": "editorial/archives/2026-12-10-25-story-sprint/08-quobly-series-a-silicon-spin-qubits-DRAFT.md",
+      "commit": "fb40939dc0f96bc8b4141aa1493b6cd70a37763d",
+      "words": 469,
+      "source": "https://www.quobly.io/press-releases/quobly-expands-series-a-to-e140-million-152-million-to-accelerate-commercialization-of-its-silicon-based-quantum-computer/",
+      "missing": [
+        "four verified internal links",
+        "canonical WebP cover and separate photo",
+        "social and English video embeds; playback",
+        "SmartChart catalog review",
+        "mobile rendering",
+        "WordPress and cross-repository duplicate check",
+        "publication and three-repository archival"
+      ]
     },
     {
       "number": 9,
-      "state": "not started"
+      "title": "TIER IV Joins Japanese Port-to-Inland Autonomous Freight Infrastructure Project",
+      "category_id": 28,
+      "state": "text draft committed; full QA incomplete",
+      "path": "editorial/archives/2026-12-10-25-story-sprint/09-tier-iv-suzuyo-autonomous-freight-DRAFT.md",
+      "commit": "406e3068c7998bbfbb20f26584521eb0039fd1e9",
+      "words": 500,
+      "source": "https://tier4.co.jp/en/updates/press-release/20261209-tieriv-to-develop-autonomous-transport-infrastructure",
+      "missing": [
+        "four verified internal links",
+        "canonical WebP cover and separate photo",
+        "social and English video embeds; playback",
+        "SmartChart catalog review",
+        "mobile rendering",
+        "WordPress and cross-repository duplicate check",
+        "publication and three-repository archival"
+      ]
     },
     {
       "number": 10,
-      "state": "not started"
+      "title": "Electra Selects BOLD Batteries for Hybrid-Electric EL9 Aircraft",
+      "category_id": 17,
+      "state": "text draft committed; full QA incomplete",
+      "path": "editorial/archives/2026-12-10-25-story-sprint/10-electra-bold-el9-hybrid-aircraft-batteries-DRAFT.md",
+      "commit": "54c63d1a37bd32c754a181fea9b1bfab0ecd57f9",
+      "words": 470,
+      "source": "https://www.prnewswire.com/news-releases/electra-selects-bold-to-supply-advanced-batteries-for-its-hybrid-electric-el9-ultra-short-aircraft-302962250.html",
+      "missing": [
+        "four verified internal links",
+        "canonical WebP cover and separate photo",
+        "social and English video embeds; playback",
+        "SmartChart catalog review",
+        "mobile rendering",
+        "WordPress and cross-repository duplicate check",
+        "publication and three-repository archival"
+      ]
     },
     {
       "number": 11,
-      "state": "not started"
+      "title": "Google Announces 2027 Summer of Code With Open-Source Mentoring at Its Core",
+      "category_id": 11,
+      "state": "text draft committed; full QA incomplete",
+      "path": "editorial/archives/2026-12-10-25-story-sprint/11-google-summer-of-code-2027-DRAFT.md",
+      "commit": "8c3b9aeafc6a2d3dc4584805ced1d363f7f7d1e1",
+      "words": 492,
+      "source": "https://opensource.googleblog.com/2026/12/collaborate-code-create-gsoc-2027-is-here.html",
+      "missing": [
+        "four verified internal links",
+        "canonical WebP cover and separate photo",
+        "social and English video embeds; playback",
+        "SmartChart catalog review",
+        "mobile rendering",
+        "WordPress and cross-repository duplicate check",
+        "publication and three-repository archival"
+      ]
     },
     {
       "number": 12,
@@ -196,6 +271,8 @@
     "netlify_build_gate_commit": "4ee11a3d9686741f6284b56c09823e60b07bd7d6",
     "netlify_project": "No matching connected project found",
     "ci": "not yet verified",
-    "snapshot": "published WordPress posts only; drafts excluded; refresh and full archive preservation must be verified before cutover"
+    "snapshot": "published WordPress posts only; drafts excluded; refresh and full archive preservation must be verified before cutover",
+    "editorial_gate": "No draft enters production snapshot until source, internal-link, multimedia, watermark, mobile and publication gates are verified. Existing draft markdown files are not Astro publication routes.",
+    "next_action": "Complete per-story open gates, publish through authorized WordPress workflow, refresh published snapshot with preservation of prior archive, run npm run build:verify, verify preview, then coordinate production cutover."
   }
 }
