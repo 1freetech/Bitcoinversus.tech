@@ -36,4 +36,8 @@ Those details help distinguish a limited technical trial from a scalable transpo
 
 TIER IV's announcement is a step toward investigating how autonomous systems can fit into an existing freight network. The outcome will depend on operational evidence from the demonstration and the ability of participating organizations to support safe, reliable cargo movements. The most informative milestone will be a documented service pattern that can be repeated, not simply a single vehicle completing a route.
 
+## Related technical reading
+
+[T2’s Level 4 development platform](https://bitcoinversus.tech/2026/12/03/t2-plusai-hyperfoundry-superdrive-level-4-autonomous-trucks-japan-december-2026/) · [T2’s supervised Japanese road trials](https://bitcoinversus.tech/2026/11/30/japan-t2-autonomous-trucks-transgate-600-meter-public-road-trials-november-2026/) · [Autonomous semi-truck deployment outlook](https://bitcoinversus.tech/2026/11/28/autonomous-semi-trucks-driverless-freight-2026-2030-2045-outlook/) · [Samsara’s driverless mileage reporting](https://bitcoinversus.tech/2026/12/07/samsara-driverless-truck-mileage-electronic-logging-autonomous-fleet-december-2026/).
+
 *Source: [Primary announcement](https://tier4.co.jp/en/updates/press-release/20261209-tieriv-to-develop-autonomous-transport-infrastructure).*
