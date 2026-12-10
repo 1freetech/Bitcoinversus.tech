@@ -36,4 +36,8 @@ Testing should report sample variation and measurement uncertainty, not just a b
 
 The X-44 demonstrates how industrial design, materials science and fluid mechanics intersect in sports. Its practical advantages will be clearer once repeatable measurements establish how its speed, bounce, durability and flight compare with established alternatives.
 
+## Related technical reading
+
+[Sports science motion capture](https://bitcoinversus.tech/2026/12/07/polyu-sports-science-markerless-motion-capture-ai-december-2026/) · [Helmet engineering and injury rates](https://bitcoinversus.tech/2026/10/05/sports-nfl-top-performing-helmets-30-percent-lower-concussion-rates-custom-fit/).
+
 *Source: [Company announcement](https://markets.chroniclejournal.com/chroniclejournal/article/bizwire-2026-12-8-franklin-sports-raises-the-bar-in-pickleball-with-new-x-44-ball-developed-with-world-no-1-anna-leigh-waters), 2026-12-08.*
