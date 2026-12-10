@@ -1,6 +1,6 @@
 {
   "standard": "v14.7 FULL cumulative",
-  "status": "25/25 linked drafts; SmartChart selection staged; RELEASE BLOCKED by unresolved visual, multimedia, build and publication gates",
+  "status": "25/25 linked and contextual drafts; 7 charts and 1 cover review rendered; existing Astro build passes; live release not certified",
   "target": 25,
   "selection": "Fresh primary-source releases selected across technology beats; targeted main-repository keyword deduplication; uniform random rotation and exhaustive cross-repository/WordPress screening not certified. No rotation cursor advancement.",
   "slots": [
@@ -36,6 +36,14 @@
         "format": "none",
         "reason": "One separation estimate; no comparable series. A scientific image or lens diagram is preferable.",
         "state": "no quantitative chart selected or date resolution insufficient"
+      },
+      "visual_recovery": {
+        "cover": "1200×630 WebP review asset rendered from archival NASA photograph",
+        "separate_observation": "1200×1040 WebP review asset from Chandra X-ray data",
+        "overlays_each": 1,
+        "manual_qa": "pending",
+        "video_candidate": "official Chandra tour; playback unverified",
+        "social": "not located"
       }
     },
     {
@@ -109,7 +117,7 @@
       "smartchart": {
         "format": "dumbbell",
         "reason": "Award bounds USD 200,000–575,000, not individual awards or distribution.",
-        "state": "dataset staged; render and verification pending",
+        "state": "SVG review preview committed; lossless WebP review rendered in successful isolated CI, exact original mark retrieved and applied once; manual inspection, article embedding and final archival pending",
         "dataset": {
           "chart": "dumbbell",
           "unit": "USD",
@@ -121,7 +129,13 @@
             }
           ],
           "note": "Stated award bounds, not distribution"
-        }
+        },
+        "preview_path": "editorial/archives/2026-12-10-25-story-sprint/qa-chart-03-UNBRANDED.svg"
+      },
+      "visual_recovery": {
+        "cover_and_photo_candidates": "identified and visually inspected; rights pending",
+        "video_candidate": "NLR technical webinar; playback unverified",
+        "social": "not located"
       }
     },
     {
@@ -306,7 +320,7 @@
       "smartchart": {
         "format": "waterfall",
         "reason": "Funding €115m prior implied by €140m total minus €25m addition; do not mix funding with physical/logical qubits.",
-        "state": "dataset staged; render and verification pending",
+        "state": "SVG review preview committed; lossless WebP review rendered in successful isolated CI, exact original mark retrieved and applied once; manual inspection, article embedding and final archival pending",
         "dataset": {
           "chart": "waterfall",
           "unit": "EUR million",
@@ -325,7 +339,8 @@
             }
           ],
           "note": "Prior = 140−25; total is cumulative, not an additional contribution"
-        }
+        },
+        "preview_path": "editorial/archives/2026-12-10-25-story-sprint/qa-chart-08-UNBRANDED.svg"
       }
     },
     {
@@ -588,7 +603,7 @@
       "smartchart": {
         "format": "dumbbell",
         "reason": "340–520 initial installation projection, not actual; separate 6,000-home program target.",
-        "state": "dataset staged; render and verification pending",
+        "state": "SVG review preview committed; lossless WebP review rendered in successful isolated CI, exact original mark retrieved and applied once; manual inspection, article embedding and final archival pending",
         "dataset": {
           "chart": "dumbbell",
           "unit": "installations",
@@ -600,7 +615,8 @@
             }
           ],
           "note": "Forecast range, not realized count"
-        }
+        },
+        "preview_path": "editorial/archives/2026-12-10-25-story-sprint/qa-chart-15-UNBRANDED.svg"
       }
     },
     {
@@ -669,12 +685,13 @@
         "seo": true,
         "draft": true,
         "links": 4,
-        "table": false
+        "table": false,
+        "contextual_body_links": 4
       },
       "smartchart": {
         "format": "bars",
         "reason": "Ideal aggregate current at 1 MW, 54 V vs 800 V; label model, not test.",
-        "state": "dataset staged; render and verification pending",
+        "state": "SVG review preview committed; lossless WebP review rendered in successful isolated CI, exact original mark retrieved and applied once; manual inspection, article embedding and final archival pending",
         "dataset": {
           "chart": "bars",
           "unit": "A",
@@ -689,7 +706,8 @@
             }
           ],
           "note": "Ideal P/V at fixed 1 MW, not laboratory measured power"
-        }
+        },
+        "preview_path": "editorial/archives/2026-12-10-25-story-sprint/qa-chart-17-UNBRANDED.svg"
       },
       "link_qa": "Original in-body links independently confirmed by WordPress get-by-slug as published, unprotected and matching saved URLs; new related links, where present, confirmed by published search. Public HTTP still unavailable."
     },
@@ -721,12 +739,13 @@
         "seo": true,
         "draft": true,
         "links": 4,
-        "table": false
+        "table": false,
+        "contextual_body_links": 4
       },
       "smartchart": {
         "format": "groupedBars",
         "reason": "Production Oct 2026 9 BTC; Nov 2026 9.6 BTC; Nov 2025 6.9 BTC. Daily rates separately if charted.",
-        "state": "dataset staged; render and verification pending",
+        "state": "SVG review preview committed; lossless WebP review rendered in successful isolated CI, exact original mark retrieved and applied once; manual inspection, article embedding and final archival pending",
         "dataset": {
           "chart": "bars",
           "unit": "BTC",
@@ -745,7 +764,8 @@
             }
           ],
           "note": "Reported rounded monthly totals; different month lengths"
-        }
+        },
+        "preview_path": "editorial/archives/2026-12-10-25-story-sprint/qa-chart-18-UNBRANDED.svg"
       },
       "link_qa": "Original in-body links independently confirmed by WordPress get-by-slug as published, unprotected and matching saved URLs; new related links, where present, confirmed by published search. Public HTTP still unavailable."
     },
@@ -777,7 +797,8 @@
         "seo": true,
         "draft": true,
         "links": 4,
-        "table": false
+        "table": false,
+        "contextual_body_links": 4
       },
       "smartchart": {
         "format": "none",
@@ -814,7 +835,8 @@
         "seo": true,
         "draft": true,
         "links": 4,
-        "table": false
+        "table": false,
+        "contextual_body_links": 4
       },
       "smartchart": {
         "format": "none",
@@ -852,7 +874,8 @@
         "seo": true,
         "draft": true,
         "links": 4,
-        "table": false
+        "table": false,
+        "contextual_body_links": 2
       },
       "previous_commit": "f70dcfec18d45d7bf28b2832ea7dd217104aca51",
       "link_qa": "Original in-body links independently confirmed by WordPress get-by-slug as published, unprotected and matching saved URLs; new related links, where present, confirmed by published search. Public HTTP still unavailable.",
@@ -897,7 +920,7 @@
       "smartchart": {
         "format": "groupedBars",
         "reason": "Two cable speeds × optional extension configuration; vendor reach in metres.",
-        "state": "dataset staged; render and verification pending",
+        "state": "SVG review preview committed; lossless WebP review rendered in successful isolated CI, exact original mark retrieved and applied once; manual inspection, article embedding and final archival pending",
         "dataset": {
           "chart": "groupedBars",
           "unit": "m",
@@ -914,7 +937,8 @@
             }
           ],
           "note": "Manufacturer-stated reach limits, optional extension"
-        }
+        },
+        "preview_path": "editorial/archives/2026-12-10-25-story-sprint/qa-chart-22-UNBRANDED.svg"
       }
     },
     {
@@ -952,7 +976,7 @@
       "smartchart": {
         "format": "dumbbell",
         "reason": "849 vs 61.3 ms P99 same stateless end-to-end benchmark; other comparison uses different boundary.",
-        "state": "dataset staged; render and verification pending",
+        "state": "SVG review preview committed; lossless WebP review rendered in successful isolated CI, exact original mark retrieved and applied once; manual inspection, article embedding and final archival pending",
         "dataset": {
           "chart": "dumbbell",
           "unit": "ms",
@@ -967,7 +991,8 @@
             }
           ],
           "note": "Vendor stateless Kafka 100,000 events/s test; end-to-end P99, do not combine with pipeline-only comparison"
-        }
+        },
+        "preview_path": "editorial/archives/2026-12-10-25-story-sprint/qa-chart-23-UNBRANDED.svg"
       }
     },
     {
@@ -1052,13 +1077,27 @@
     "netlify_build_gate_commit": "4ee11a3d9686741f6284b56c09823e60b07bd7d6",
     "netlify_project": "List returned two projects (techcert and flourishing-bonbon-bdaa32), neither confirmed as this repository; no deployment changed.",
     "ci": {
-      "status": "pending",
-      "run_id": 48583184347,
-      "run_number": 7710,
-      "commit": "226fea361fb7185ee810387690f0e3da380691cc",
-      "url": "https://github.com/1freetech/Bitcoinversus.tech/actions/runs/48583184347",
-      "jobs": "none returned",
-      "local_build": "Git clone blocked by DNS"
+      "status": "success for tested commits",
+      "run_7710": {
+        "id": 48583184347,
+        "commit": "226fea361fb7185ee810387690f0e3da380691cc",
+        "result": "success",
+        "html_pages": 24,
+        "article_pages": 11,
+        "category_pages": 10,
+        "new_link_urls_checked": 0
+      },
+      "run_7723": {
+        "id": 48587819810,
+        "commit": "1f14254efafe698b38160106733325ac5b5dba4e",
+        "result": "success"
+      },
+      "run_7749": {
+        "id": 48588558970,
+        "commit": "1f0dba173c4f678f00c28bfc94b00bee2e479a40",
+        "result": "success"
+      },
+      "scope": "Existing Astro production snapshot only; 25 draft routes not included; latest manifest commit not yet built"
     },
     "snapshot": "published WordPress posts only; drafts excluded; refresh and full archive preservation must be verified before cutover",
     "editorial_gate": "Drafts remain outside Astro production routes until source, link, visual, multimedia, responsive and publication gates verified.",
@@ -1079,13 +1118,13 @@
       "fully_certified": 0
     },
     "blockers": [
-      "Independent HTTP/canonical link verification (public fetch blocked)",
-      "25 approved 1200x630 WebP covers and genuine photos; original approved watermark bytes unavailable",
-      "Social and English-language video embeds, rights and playback",
-      "SmartChart rendering and responsive visual QA",
+      "Public HTTP/canonical verification of 100 internal link placements (build #7710 tested zero newly added URLs)",
+      "24 more cover review images and final visual approval on all 25; authentic photo rights and provenance",
+      "Social and English-language video embeds, actual playback and distributed responsive rendering",
+      "Seven chart assets require visual inspection, native embedding and final archive; no native SmartChart engine execution certified",
       "Exhaustive duplication and rotation certification",
-      "WordPress publication and three-repository archival",
-      "Snapshot refresh, Astro build/preview and production cutover"
+      "WordPress publication and three-repository archive",
+      "Production snapshot refresh and 25 story routes not yet tested; Netlify project not confirmed"
     ],
     "link_checkpoint": {
       "stories_with_four_links": 25,
@@ -1094,32 +1133,49 @@
       "all_placements_published_wordpress_records_confirmed": 100,
       "original_18_direct_slug_readback": "published, unprotected, exact URL",
       "public_http": "two sampled public pages inaccessible via web fetch; no independent HTTP pass",
-      "status": "link count and WordPress record gates passed"
+      "status": "link count and WordPress record gates passed",
+      "contextual_body_link_pass": 25,
+      "contextual_repairs": 20
     },
     "smartchart_review": {
       "reviewed_formats": 100,
       "story_selections": 25,
       "datasets_staged": 7,
-      "rendered": 0,
+      "rendered": 7,
       "artifact": "editorial/archives/2026-12-10-25-story-sprint/smartchart-release-review.json",
-      "commit": "049be137e9245af51452ede6a407cbed3bf091bc"
+      "commit": "049be137e9245af51452ede6a407cbed3bf091bc",
+      "render_status": "WebP review images generated and decoded; manual visual QA pending; custom SVG chart rendering, not native SmartChart engine execution"
     },
     "canonical_watermark": {
       "id": 34354,
       "format": "image/png",
       "width": 2172,
       "height": 724,
-      "public_bytes": "inaccessible"
+      "public_bytes": "Recovered in GitHub runner from exact approved URL; PNG 2172×724 decoded; one overlay each; manual visual check pending"
     },
     "release_readiness": {
       "drafts": 25,
       "link_count_pass": 25,
+      "contextual_body_link_pass": 25,
       "full_qa_pass": 0,
+      "covers_rendered_review": 1,
       "covers_verified": 0,
       "media_playback_verified": 0,
       "chart_datasets": 7,
-      "charts_rendered": 0,
+      "charts_rendered_review": 7,
+      "charts_final_qa": 0,
       "live_published": 0
+    },
+    "asset_qa": {
+      "workflow": "https://github.com/1freetech/Bitcoinversus.tech/actions/runs/48588559124",
+      "artifact_id": 16424417995,
+      "expires": "2027-03-10",
+      "files": 11,
+      "webp_charts": 7,
+      "webp_cover_review": 1,
+      "webp_observation_review": 1,
+      "manual_qa": false,
+      "media_checkpoint": "editorial/archives/2026-12-10-25-story-sprint/media-recovery-checkpoint.json"
     }
   }
 }
