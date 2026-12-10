@@ -26,7 +26,7 @@ Micromobility includes small transportation devices such as electric bicycles an
 
 Compatibility is a basic consideration. Charging equipment must be appropriate for the battery's electrical characteristics and safety requirements. Monitoring alone cannot substitute for suitable equipment and protective design.
 
-Battery swapping systems introduce additional requirements because packs may circulate between multiple users and charging locations. Operators need reliable identification of pack condition, maintenance records and procedures for removing suspect equipment from service.
+[Battery swapping](https://bitcoinversus.tech/2026/11/29/hyundai-mercury-ioniq-m-catl-battery-swapping-guangzhou-november-2026/) systems introduce additional requirements because packs may circulate between multiple users and charging locations. Operators need reliable identification of pack condition, maintenance records and procedures for removing suspect equipment from service.
 
 Thermal runaway is a process in which heat-producing reactions accelerate and generate further heat. Its prevention and mitigation require attention to cell design, protective systems, installation conditions and appropriate emergency procedures.
 
@@ -40,6 +40,6 @@ The solicitation provides a mechanism for collecting stronger evidence about the
 
 ## Related technical reading
 
-[Three-minute EV battery diagnostics](https://bitcoinversus.tech/2026/12/09/assurant-aviloo-three-minute-ev-battery-diagnostics-december-2026/) · [UNSW cell health measurements](https://bitcoinversus.tech/2026/11/15/unsw-three-minute-battery-health-pulse-test-second-life-2026/) · [Hyundai’s planned battery swapping](https://bitcoinversus.tech/2026/11/29/hyundai-mercury-ioniq-m-catl-battery-swapping-guangzhou-november-2026/) · [Audi bidirectional charging](https://bitcoinversus.tech/2026/11/29/audi-a2-e-tron-84kwh-bidirectional-charging-home-energy-november-2026/).
+[Three-minute EV battery diagnostics](https://bitcoinversus.tech/2026/12/09/assurant-aviloo-three-minute-ev-battery-diagnostics-december-2026/) · [UNSW cell health measurements](https://bitcoinversus.tech/2026/11/15/unsw-three-minute-battery-health-pulse-test-second-life-2026/) · [Audi bidirectional charging](https://bitcoinversus.tech/2026/11/29/audi-a2-e-tron-84kwh-bidirectional-charging-home-energy-november-2026/).
 
 *Source: [Primary announcement or technical report](https://www.nyserda.ny.gov/About/Newsroom/2026-Announcements/2026-12-09-NYSERDA-Announces-3-Mill-Avail-For-Electric-Mobility-Battery-Safety-Sol), 2026-12-09.*
