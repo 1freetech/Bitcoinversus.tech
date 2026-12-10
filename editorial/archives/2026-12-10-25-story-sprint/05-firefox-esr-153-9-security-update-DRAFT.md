@@ -16,7 +16,7 @@ A web browser handles content from potentially untrusted websites. It parses doc
 
 A sandbox is a restricted execution environment designed to limit what a process can access. Site isolation separates content from different websites into distinct process or security contexts where applicable. These techniques help reduce the consequences of a vulnerability by limiting the privileges available to compromised code.
 
-Mozilla's advisory includes defects involving sandbox integrity and site separation, alongside several memory-management problems. This illustrates why browser security involves layers rather than one protective feature. A failure in one layer does not automatically imply a complete compromise, but it can weaken a defense that other components depend upon.
+Mozilla's advisory includes defects involving sandbox integrity and site separation, alongside several memory-management problems. This illustrates why [browser security](https://bitcoinversus.tech/2026/11/29/telegram-iphone-ios-security-update-webkit-warning-november-2026/) involves layers rather than one protective feature. A failure in one layer does not automatically imply a complete compromise, but it can weaken a defense that other components depend upon.
 
 ## Managing the update
 
@@ -34,6 +34,6 @@ Mozilla's separate advisories for its browser release tracks also demonstrate wh
 
 ## Related technical reading
 
-[Apple’s browser security fixes](https://bitcoinversus.tech/2026/11/29/telegram-iphone-ios-security-update-webkit-warning-november-2026/) · [Node.js security maintenance](https://bitcoinversus.tech/2026/12/10/nodejs-december-9-2026-security-releases-22-24-26/) · [Raspberry Pi OS browser packaging changes](https://bitcoinversus.tech/2026/12/01/raspberry-pi-os-daily-images-optional-browsers-security-november-2026/) · [Security Onion monitoring tools](https://bitcoinversus.tech/2026/12/10/security-onion-350-zeek-opencanary-networkminer-december-2026/).
+[Node.js security maintenance](https://bitcoinversus.tech/2026/12/10/nodejs-december-9-2026-security-releases-22-24-26/) · [Raspberry Pi OS browser packaging changes](https://bitcoinversus.tech/2026/12/01/raspberry-pi-os-daily-images-optional-browsers-security-november-2026/) · [Security Onion monitoring tools](https://bitcoinversus.tech/2026/12/10/security-onion-350-zeek-opencanary-networkminer-december-2026/).
 
 *Source: [Primary release or research update](https://www.mozilla.org/en-US/security/advisories/mfsa2026-138/).*
