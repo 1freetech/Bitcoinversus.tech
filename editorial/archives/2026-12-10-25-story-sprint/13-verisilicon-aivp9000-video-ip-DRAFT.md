@@ -18,7 +18,7 @@ Traditional filters often rely on mathematical rules about neighboring pixels. A
 
 This distinction matters for applications where visual fidelity is critical. A cleaner image is not automatically a more accurate record of the original scene. Enhancement can remove subtle features or produce plausible-looking details that were not resolved by the camera.
 
-## What super-resolution actually does
+## What [super-resolution](https://bitcoinversus.tech/2026/12/01/no-mans-sky-ps5-qssr-upscaling-hello-games-november-2026/) actually does
 
 Super-resolution is a technique for producing an image with more pixels than its input. Conventional interpolation estimates new pixel values using existing neighbors. A learned system can also estimate likely textures and edges based on patterns acquired during training.
 
@@ -36,6 +36,6 @@ VeriSilicon also includes adaptive dynamic-range enhancement in its announced de
 
 ## Related technical reading
 
-[No Man’s Sky’s AI upscaling](https://bitcoinversus.tech/2026/12/01/no-mans-sky-ps5-qssr-upscaling-hello-games-november-2026/) · [Arm neural super-sampling](https://bitcoinversus.tech/2026/11/30/arm-mali-g2-ultra-nx-neural-super-sampling-infinity-nikki-3-november-2026/) · [Gemini Omni video generation](https://bitcoinversus.tech/2026/11/09/google-gemini-omni-1-2-flash-15-second-video-price-cut-2026/) · [Sony’s QSSR technology](https://bitcoinversus.tech/2026/10/02/gaming-sony-brings-qssr-ai-upscaling-to-the-standard-ps5/).
+[Arm neural super-sampling](https://bitcoinversus.tech/2026/11/30/arm-mali-g2-ultra-nx-neural-super-sampling-infinity-nikki-3-november-2026/) · [Gemini Omni video generation](https://bitcoinversus.tech/2026/11/09/google-gemini-omni-1-2-flash-15-second-video-price-cut-2026/) · [Sony’s QSSR technology](https://bitcoinversus.tech/2026/10/02/gaming-sony-brings-qssr-ai-upscaling-to-the-standard-ps5/).
 
 *Source: [Primary announcement](https://aapnews.aap.com.au/aapreleases/cision20261207AE12368), 2026-12-08.*
