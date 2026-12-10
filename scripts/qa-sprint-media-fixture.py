@@ -54,11 +54,12 @@ def insert_sections(body,blocks):
     # Insert adjacent to relevant sections. Never stack blocks at end of an article.
     parts=re.split(r"(?=<h2(?:\s|>))",body)
     if len(parts)<3:raise ValueError("Insufficient narrative sections")
-    # Use distinct narrative positions, with contextual media plan where available.
+    # Never put a media block in the related reading or source footer.
+    eligible=[i for i,x in enumerate(parts) if not re.match(r"<h2[^>]*>Related technical reading",x,re.I)]
     used=set()
     for preferred,kind,block in blocks:
-        candidates=[preferred]+[x for x in range(len(parts)) if x!=preferred]
-        valid=[x for x in candidates if 0<=x<len(parts) and x not in used]
+        candidates=[preferred]+[x for x in eligible if x!=preferred]
+        valid=[x for x in candidates if x in eligible and x not in used]
         if not valid:raise ValueError("No distinct section for review asset")
         x=valid[0];used.add(x);parts[x]+=block+"\n"
     return "".join(parts),sorted(used)
@@ -80,10 +81,10 @@ for row in rows:
         u,z=asset("story-01-xray-REVIEW.webp")
         blocks.append((2,"observation",figure(u,z,"False-color Chandra X-ray observation of MG B2016+112. NASA/CXC/SAO/D. Schwartz et al.; processing NASA/CXC/SAO/N. Wolk. Scientific image, not an optical photograph.","observation","Chandra X-ray observation")))
         kinds.append("observation")
-    elif n not in (4,12,17) and (n,"photo") in photo_assets:
-        a=photo_assets[(n,"photo")];u,z=asset(a["filename"])
-        blocks.append((2,"photo",figure(u,z,credit(a),"photo",a["context_caption"])))
-        kinds.append("photo")
+    a=credit_data[(n,"photo")]
+    u,z=asset(a["filename"])
+    blocks.append((2,"photo",figure(u,z,credit(a),"photo",a["caption"])))
+    kinds.append("photo")
     if n in chart_data:
         s=chart_data[n]
         u,z=asset(f"qa-chart-{n:02}-REVIEW.webp")
@@ -107,6 +108,10 @@ for row in rows:
         if match:
             frame=f'<figure data-review-kind="social" style="margin:1rem 0;max-width:100%"><iframe title="Contextual LinkedIn post" src="https://www.linkedin.com/embed/feed/update/urn:li:activity:{match.group(1)}" loading="lazy" style="width:100%;height:500px;border:0"></iframe><figcaption><em>{esc(social.get("caption",""))} {safe_link(url,"Original post")}</em></figcaption></figure>'
             blocks.append((3,"social",frame));kinds.append("social")
+        elif social.get("provider")=="reddit" and re.fullmatch(r"https://www\.reddit\.com/r/[^/]+/comments/[A-Za-z0-9]+/[^/]+/",url):
+            frame=f'<figure data-review-kind="social" style="margin:1rem 0;max-width:100%"><blockquote class="reddit-embed-bq" data-embed-height="240"><a href="{esc(url,quote=True)}">View original Reddit discussion</a></blockquote><script async src="https://embed.reddit.com/widgets.js" charset="UTF-8"></script><figcaption><em>{esc(social.get("caption",""))} {safe_link(url,"Original post")}</em></figcaption></figure>'
+            blocks.append((3,"social",frame));kinds.append("social")
+    assert all(k in kinds for k in ("photo","video","social")), (n,kinds)
     body,sections=insert_sections(p["content"]["rendered"],blocks) if blocks else (p["content"]["rendered"],[])
     p["content"]["rendered"]='<p class="review-cover-credit"><em>'+cover_caption+"</em></p>\n"+body
     report.append({"number":n,"route":p["link"].removeprefix("https://bitcoinversus.tech"),"cover":cover,"media_kinds":kinds,"sections":sections})
