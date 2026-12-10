@@ -10,7 +10,7 @@ Marvell introduced a branded active electrical cable product line on December 8,
 
 The launch moves beyond earlier development of high-speed signal-processing components toward complete cable assemblies. That distinction matters to infrastructure operators, who must qualify the entire connection rather than simply select a semiconductor capable of transmitting at a particular speed.
 
-## Why copper has a distance limit
+## Why [copper](https://bitcoinversus.tech/2026/11/29/oif-cei-6-0-224g-pam4-medium-long-reach-november-2026/) has a distance limit
 
 A direct attach cable connects equipment through copper conductors. A passive cable contains no active signal-conditioning electronics in the data path. It is relatively simple, but electrical losses and distortion increase with distance and signaling frequency.
 
@@ -36,6 +36,6 @@ The December product announcement expands the available design choices for dense
 
 ## Related technical reading
 
-[OIF’s 224G copper interface specifications](https://bitcoinversus.tech/2026/11/29/oif-cei-6-0-224g-pam4-medium-long-reach-november-2026/) · [Credo’s optical cable approach](https://bitcoinversus.tech/2026/10/13/credo-1-6t-zeroflap-light-cable-ai-links/) · [800G optical engine tapeouts](https://bitcoinversus.tech/2026/12/05/ayar-mediatek-tsmc-coupe-optical-engine-tapeout-200g-wavelength-december-2026/) · [Bandwidth and latency explained](https://bitcoinversus.tech/2026/11/29/bandwidth-delay-product-tcp-window-100gbps-rtt-network-throughput-explained/).
+[Credo’s optical cable approach](https://bitcoinversus.tech/2026/10/13/credo-1-6t-zeroflap-light-cable-ai-links/) · [800G optical engine tapeouts](https://bitcoinversus.tech/2026/12/05/ayar-mediatek-tsmc-coupe-optical-engine-tapeout-200g-wavelength-december-2026/) · [Bandwidth and latency explained](https://bitcoinversus.tech/2026/11/29/bandwidth-delay-product-tcp-window-100gbps-rtt-network-throughput-explained/).
 
 *Source: [Primary announcement or technical report](https://www.marvell.com/company/newsroom/marvell-introduces-industry-leading-active-electrical-cable-product-line.html), 2026-12-08.*
