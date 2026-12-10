@@ -36,4 +36,8 @@ Cellid says it will exhibit reference designs that manufacturers can adapt, incl
 
 The planned CES demonstrations should help buyers assess optical performance and mechanical integration. Independent measurements of brightness, transmission, field of view, weight and sustained power consumption would provide stronger evidence of everyday usability than exhibition claims alone.
 
+## Related technical reading
+
+[Snap Specs display geometry](https://bitcoinversus.tech/2026/12/07/snap-specs-ar-glasses-shipping-51-degree-display-december-2026/) · [KAIST thin polarization optics](https://bitcoinversus.tech/2026/11/26/kaist-cualo2-smart-glasses-polarization-optics-120-times-thinner-2026/) · [Silicon photonics explained](https://bitcoinversus.tech/2026/12/04/richard-soref-silicon-photonics-semiconductor-electronics/) · [Silicon photonics manufacturing research](https://bitcoinversus.tech/2026/12/10/globalfoundries-300-million-chips-silicon-photonics-rd-award-december-2026/).
+
 *Source: [Primary announcement](https://www.prnewswire.com/news-releases/cellid-to-showcase-latest-ar-waveguide-technology-and-next-generation-ar-glasses-at-ces-2027-302958376.html), 2026-12-08.*
