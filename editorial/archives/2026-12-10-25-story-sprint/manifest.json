@@ -762,7 +762,7 @@
       "category_id": 21,
       "state": "text draft committed; full QA incomplete",
       "path": "editorial/archives/2026-12-10-25-story-sprint/25-nyserda-electric-mobility-battery-safety-funding-DRAFT.md",
-      "commit": "6314cf86057d04b40b5fb02df3935220afe246d5",
+      "commit": "58dbb8863d4420bea85580da64f701283dd05ba8",
       "words": 481,
       "source": "https://www.nyserda.ny.gov/About/Newsroom/2026-Announcements/2026-12-09-NYSERDA-Announces-3-Mill-Avail-For-Electric-Mobility-Battery-Safety-Sol",
       "source_date": "2026-12-09",
@@ -777,14 +777,16 @@
       ],
       "text_audit": {
         "readback": true,
-        "blob": "c9ce2b5c6ce4e90ecd8149674b0968a0bb12e8ee",
+        "blob": "c345bca172f8746fdf8bdd8c33f53af644e20760",
         "words": 463,
         "source_italic": true,
         "seo": true,
         "draft": true,
-        "links": 0,
+        "links": 4,
         "table": false
-      }
+      },
+      "previous_commit": "6314cf86057d04b40b5fb02df3935220afe246d5",
+      "link_qa": "4 links grounded in published WordPress search records; external HTTP and canonical response not verified"
     }
   ],
   "launch": {
@@ -817,6 +819,14 @@
       "Exhaustive duplication and rotation certification",
       "WordPress publication and three-repository archive",
       "Snapshot refresh and production build/preview/cutover; no matching Netlify project previously found"
-    ]
+    ],
+    "link_checkpoint": {
+      "stories_with_four_links": 25,
+      "internal_link_placements": 100,
+      "new_placements": 82,
+      "new_placements_published_records_confirmed": 82,
+      "external_http": "not yet verified",
+      "status": "all count gates met"
+    }
   }
 }
