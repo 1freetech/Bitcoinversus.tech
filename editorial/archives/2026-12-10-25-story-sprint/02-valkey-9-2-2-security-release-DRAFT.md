@@ -8,7 +8,7 @@ seo_description: "Valkey's December 9 security release addresses memory-safety a
 
 Valkey published version 9.2.2 on December 9, marking the release as a security-priority update. The open-source in-memory data store also published fixes for several older release branches. For operators responsible for application caches, session storage and real-time data processing, the update is a reminder that database security extends beyond the confidentiality of stored records.
 
-An in-memory database keeps much of its working data in random-access memory, or RAM, rather than reading every value from disk. This allows applications to retrieve frequently requested information quickly, but the database remains a networked service with its own code, authentication settings and resource limits. A flaw in that service can affect multiple applications simultaneously.
+An [in-memory database](https://bitcoinversus.tech/2026/12/07/ossql-011-sql-transactions-savepoints-rollback-commit/) keeps much of its working data in random-access memory, or RAM, rather than reading every value from disk. This allows applications to retrieve frequently requested information quickly, but the database remains a networked service with its own code, authentication settings and resource limits. A flaw in that service can affect multiple applications simultaneously.
 
 ## Memory safety and service reliability
 
@@ -30,6 +30,6 @@ The December release does not establish that every installation was compromised.
 
 ## Related technical reading
 
-[Safe database queries](https://bitcoinversus.tech/2026/12/08/osphp-011-pdo-prepared-statements-bound-values/) · [Database transaction and rollback principles](https://bitcoinversus.tech/2026/12/07/ossql-011-sql-transactions-savepoints-rollback-commit/) · [Database integrity at commit](https://bitcoinversus.tech/2026/12/08/ossql-013-deferred-foreign-keys-referential-integrity-commit/) · [Security Onion network monitoring](https://bitcoinversus.tech/2026/12/10/security-onion-350-zeek-opencanary-networkminer-december-2026/).
+[Safe database queries](https://bitcoinversus.tech/2026/12/08/osphp-011-pdo-prepared-statements-bound-values/) · [Database integrity at commit](https://bitcoinversus.tech/2026/12/08/ossql-013-deferred-foreign-keys-referential-integrity-commit/) · [Security Onion network monitoring](https://bitcoinversus.tech/2026/12/10/security-onion-350-zeek-opencanary-networkminer-december-2026/).
 
 *Source: [Primary release or research update](https://github.com/valkey-io/valkey/releases/tag/9.2.2).*
