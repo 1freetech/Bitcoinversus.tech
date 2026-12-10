@@ -36,6 +36,12 @@ jobs:
           run-id: 48644061999
           name: sprint-release-asset-qa
           path: build/sprint-media-input/charts
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          run-id: 48656802138
+          name: sprint-final-photo-review
+          path: build/sprint-media-input/final-photos
       - run: python -m pip install Pillow PyYAML Markdown playwright
       - run: python -m playwright install --with-deps chromium
       - run: npm install
