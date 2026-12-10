@@ -20,6 +20,7 @@ by_id={p["id"]:p for p in data["posts"]}
 photo_assets={(a["story"],a["kind"]):a for a in record["assets"] if a["status"]=="review_rendered"}
 chart_data={s["number"]:s for s in charts["selections"] if s.get("dataset")}
 media_data={s["number"]:s for s in media["stories"]}
+credit_data={(a["story"],a["kind"]):a for a in json.loads((D/"publication-photo-attribution.json").read_text())["entries"]}
 esc=html.escape
 
 def asset(filename):
@@ -39,8 +40,9 @@ def safe_link(url,label):
     return f'<a href="{esc(url,quote=True)}">{esc(str(label))}</a>'
 
 def credit(a):
-    title=a.get("file_title","").removeprefix("File:")
-    return f'{esc(a.get("context_caption","Contextual archival photograph."))} {esc(title)} — {esc(a.get("creator",""))}; {safe_link(a.get("license_url"),a.get("license","source terms"))}; {safe_link(a.get("file_page"),"source")}. Resized and watermarked.'
+    a=credit_data.get((a["story"],a["kind"]),a)
+    title=a.get("title",a.get("file_title","")).removeprefix("File:")
+    return f'{esc(a.get("caption",a.get("context_caption","Contextual archival photograph.")))} {esc(title)} — {esc(a.get("creator",""))}; {safe_link(a.get("license_url"),a.get("license","source terms"))}; {safe_link(a.get("source_url",a.get("file_page")),"source")}. {esc(a.get("modifications","Resized and watermarked."))} {esc(a.get("adaptation_terms",""))}'
 
 def figure(src,size,caption,kind,alt,srcset=None):
     pic=f'<img src="{esc(src,quote=True)}" width="{size[0]}" height="{size[1]}" alt="{esc(alt,quote=True)}" loading="lazy" decoding="async" style="max-width:100%;height:auto;display:block"/>'
@@ -93,17 +95,17 @@ for row in rows:
     candidate=media_data.get(n,{}).get("video",{})
     video_url=candidate.get("url","")
     match=re.fullmatch(r"https://www\.youtube\.com/watch\?v=([A-Za-z0-9_-]{11})",video_url)
-    if match and n in (1,3,7,11):
+    if match:
         src="https://www.youtube-nocookie.com/embed/"+match.group(1)
         cap=esc(candidate.get("caption","Contextual video."))
         frame=f'<figure data-review-kind="video" style="margin:1rem 0;max-width:100%"><iframe src="{src}" title="Contextual video" loading="lazy" style="width:100%;aspect-ratio:16/9;border:0" allowfullscreen></iframe><figcaption><em>{cap} {safe_link(video_url,"Original video")}</em></figcaption></figure>'
         blocks.append((0,"video",frame));kinds.append("video")
-    if n==23:
+    if media_data.get(n,{}).get("social"):
         social=media_data.get(n,{}).get("social",{})
         url=social.get("url","")
         match=re.search(r"-activity-(\d+)-",url)
         if match:
-            frame=f'<figure data-review-kind="social" style="margin:1rem 0;max-width:100%"><iframe title="Databricks LinkedIn post" src="https://www.linkedin.com/embed/feed/update/urn:li:activity:{match.group(1)}" loading="lazy" style="width:100%;height:500px;border:0"></iframe><figcaption><em>{esc(social.get("caption",""))} {safe_link(url,"Original post")}</em></figcaption></figure>'
+            frame=f'<figure data-review-kind="social" style="margin:1rem 0;max-width:100%"><iframe title="Contextual LinkedIn post" src="https://www.linkedin.com/embed/feed/update/urn:li:activity:{match.group(1)}" loading="lazy" style="width:100%;height:500px;border:0"></iframe><figcaption><em>{esc(social.get("caption",""))} {safe_link(url,"Original post")}</em></figcaption></figure>'
             blocks.append((3,"social",frame));kinds.append("social")
     body,sections=insert_sections(p["content"]["rendered"],blocks) if blocks else (p["content"]["rendered"],[])
     p["content"]["rendered"]='<p class="review-cover-credit"><em>'+cover_caption+"</em></p>\n"+body
