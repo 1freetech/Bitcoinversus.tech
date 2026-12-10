@@ -1,6 +1,6 @@
 {
   "standard": "v14.7 FULL cumulative",
-  "status": "DRAFT SPRINT — text production complete if all 25 read back; publication gates open",
+  "status": "25/25 TEXT DRAFTS VERIFIED — PUBLICATION GATES OPEN",
   "target": 25,
   "selection": "Fresh primary-source releases selected across technology beats; targeted main-repository keyword deduplication; uniform random rotation and exhaustive cross-repository/WordPress screening not certified. No rotation cursor advancement.",
   "slots": [
@@ -551,7 +551,17 @@
         "desktop/mobile rendering",
         "exhaustive WordPress and cross-repository duplicate screening",
         "publication and three-repository archival"
-      ]
+      ],
+      "text_audit": {
+        "readback": true,
+        "blob": "04246b9a521f9c607c314b9b2c0ea6044bbc6a5b",
+        "words": 429,
+        "source_italic": true,
+        "seo": true,
+        "draft": true,
+        "links": 4,
+        "table": false
+      }
     },
     {
       "number": 20,
@@ -572,7 +582,17 @@
         "desktop/mobile rendering",
         "exhaustive WordPress and cross-repository duplicate screening",
         "publication and three-repository archival"
-      ]
+      ],
+      "text_audit": {
+        "readback": true,
+        "blob": "3269cb23c534fb41642f92a3ff65a2c9a6ff15d4",
+        "words": 441,
+        "source_italic": true,
+        "seo": true,
+        "draft": true,
+        "links": 4,
+        "table": false
+      }
     },
     {
       "number": 21,
@@ -594,7 +614,17 @@
         "desktop/mobile rendering",
         "exhaustive WordPress and cross-repository duplicate screening",
         "publication and three-repository archival"
-      ]
+      ],
+      "text_audit": {
+        "readback": true,
+        "blob": "674934658cc156b8eb7d23e45f723b4fd519fef9",
+        "words": 463,
+        "source_italic": true,
+        "seo": true,
+        "draft": true,
+        "links": 2,
+        "table": false
+      }
     },
     {
       "number": 22,
@@ -614,7 +644,17 @@
         "responsive rendering",
         "exhaustive duplicate screening",
         "publication and three-repository archival"
-      ]
+      ],
+      "text_audit": {
+        "readback": true,
+        "blob": "6079c7f03bce1bea8eb93f405ecd7bfbe7d3bf47",
+        "words": 461,
+        "source_italic": true,
+        "seo": true,
+        "draft": true,
+        "links": 0,
+        "table": false
+      }
     },
     {
       "number": 23,
@@ -634,7 +674,17 @@
         "responsive rendering",
         "exhaustive duplicate screening",
         "publication and three-repository archival"
-      ]
+      ],
+      "text_audit": {
+        "readback": true,
+        "blob": "06048bb8e1a6961334ec21acbb18716eb9fd2601",
+        "words": 462,
+        "source_italic": true,
+        "seo": true,
+        "draft": true,
+        "links": 0,
+        "table": false
+      }
     },
     {
       "number": 24,
@@ -654,7 +704,17 @@
         "responsive rendering",
         "exhaustive duplicate screening",
         "publication and three-repository archival"
-      ]
+      ],
+      "text_audit": {
+        "readback": true,
+        "blob": "54aabed29fabc79f440986d638d5fdebda941eed",
+        "words": 493,
+        "source_italic": true,
+        "seo": true,
+        "draft": true,
+        "links": 0,
+        "table": false
+      }
     },
     {
       "number": 25,
@@ -674,22 +734,49 @@
         "responsive rendering",
         "exhaustive duplicate screening",
         "publication and three-repository archival"
-      ]
+      ],
+      "text_audit": {
+        "readback": true,
+        "blob": "c9ce2b5c6ce4e90ecd8149674b0968a0bb12e8ee",
+        "words": 463,
+        "source_italic": true,
+        "seo": true,
+        "draft": true,
+        "links": 0,
+        "table": false
+      }
     }
   ],
   "launch": {
     "production_domain": "unchanged",
     "netlify_build_gate_commit": "4ee11a3d9686741f6284b56c09823e60b07bd7d6",
     "netlify_project": "No matching connected project found",
-    "ci": "not yet verified",
+    "ci": "Not independently verified; earlier workflow queries returned no runs.",
     "snapshot": "published WordPress posts only; drafts excluded; refresh and full archive preservation must be verified before cutover",
     "editorial_gate": "Drafts remain outside Astro production routes until source, link, visual, multimedia, responsive and publication gates verified.",
     "next_action": "Complete per-story open gates, publish through authorized WordPress workflow, refresh published snapshot with preservation of prior archive, run npm run build:verify, verify preview, then coordinate production cutover.",
     "latest_checkpoint": {
       "date": "2026-12-10",
-      "batch": "22–25",
+      "batch": "22–25; all-draft audit",
       "drafts_committed": 25,
+      "readback_verified": 25,
+      "word_count_compliant": 25,
+      "total_body_words": 11459,
+      "seo_present": 25,
+      "italic_sources": 25,
+      "draft_status": 25,
+      "internal_links": 18,
+      "four_link_count": 4,
+      "table_free": 25,
       "fully_certified": 0
-    }
+    },
+    "blockers": [
+      "Internal link count and independent HTTP verification",
+      "Canonical WebP covers, genuine photos, social and English-language video embeds",
+      "Full SmartChart and visual/mobile QA",
+      "Exhaustive duplication and rotation certification",
+      "WordPress publication and three-repository archive",
+      "Snapshot refresh and production build/preview/cutover; no matching Netlify project previously found"
+    ]
   }
 }
