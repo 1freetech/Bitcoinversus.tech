@@ -38,4 +38,8 @@ A laboratory finding about degradation mechanisms can help researchers decide wh
 
 The study's contribution is a correction to how researchers interpret a promising material system. By using more representative cell configurations, the team has identified a different engineering problem to solve. That may ultimately improve battery design, but the next evidence must come from demonstrated approaches to maintaining available lithium through extended operation.
 
+## Related technical reading
+
+[Cobalt supply-chain developments](https://bitcoinversus.tech/2026/12/01/dr-congo-cobalt-export-suspension-battery-supply-chain-november-2026/) · [Lithium recovery research](https://bitcoinversus.tech/2026/11/23/surrey-relife-microbial-lithium-recovery-90-percent-ev-battery-pilot-2026/) · [KAIST battery electrolyte studies](https://bitcoinversus.tech/2026/11/18/kaist-libob-succinonitrile-tpab-battery-electrolyte-68-7-percent-2026/) · [UNSW cell health measurements](https://bitcoinversus.tech/2026/11/15/unsw-three-minute-battery-health-pulse-test-second-life-2026/).
+
 *Source: [Primary announcement or technical report](https://www.anl.gov/article/battery-study-reveals-new-path-to-longerlasting-cobaltfree-energy-storage), 2026-12-08.*
