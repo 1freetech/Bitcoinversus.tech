@@ -25,7 +25,29 @@
         "placement": "After Using gravity as part of the instrument",
         "status": "official source links to YouTube; target fetch inaccessible, playback unverified"
       },
-      "social": null
+      "social": {
+        "provider": "reddit",
+        "url": "https://www.reddit.com/r/spaceporn/comments/1yh22mx/nasas_chandra_captured_the_closest_confirmed_pair/",
+        "caption": "Community questions about why two black holes produce three observed sources; comments are not independent scientific evidence.",
+        "placement": "Adjacent to the relevant narrative in a distinct section",
+        "status": "Public individual post found; native rendering not yet verified"
+      }
+    },
+    {
+      "number": 2,
+      "video": {
+        "url": "https://www.youtube.com/watch?v=RLR4g07hIew",
+        "caption": "MQ Summit 2025: an introduction to messaging in Valkey; historical technical context, not the December patch.",
+        "source": "https://confpad.io/conferences/mq-summit-2025/an-introduction-to-messaging-in-valkey",
+        "placement": "After In-memory infrastructure discussion",
+        "status": "individual conference recording identified; playback and speech verification pending"
+      },
+      "social": {
+        "url": "https://www.linkedin.com/posts/madelyn-olson-valkey_broadcoms-announcement-todayhttpslnkdin-activity-7500269178898010112-SnwZ",
+        "caption": "Valkey contributor Madelyn Olson discusses security maintenance and coordinated fixes; earlier context.",
+        "placement": "Adjacent to the relevant technical section, distinct from video and photograph",
+        "status": "Individual source post identified; native rendering unverified"
+      }
     },
     {
       "number": 3,
@@ -51,11 +73,38 @@
       "social": null
     },
     {
+      "number": 4,
+      "video": {
+        "url": "https://www.youtube.com/watch?v=hdkkky3UVsk",
+        "source": "https://www.youtube.com/watch?v=hdkkky3UVsk",
+        "caption": "ZenaTech's April 2026 overview of civilian drone services and autonomous flight; predates the proprietary chip development announcement.",
+        "placement": "In a distinct relevant technical narrative section",
+        "status": "Individual source identified; actual spoken English, embed and playback still require independent verification"
+      }
+    },
+    {
+      "number": 5,
+      "social": {
+        "provider": "reddit",
+        "url": "https://www.reddit.com/r/firefox/comments/1qkqfcx/firefox_sandbox_isolation_hits_level_9_the_gap/",
+        "caption": "Earlier Firefox community discussion of process isolation; claims are user opinions, not a security advisory.",
+        "placement": "Adjacent to the relevant narrative in a distinct section",
+        "status": "Public individual post found; native rendering not yet verified"
+      }
+    },
+    {
       "number": 6,
       "video_source_page": "https://www.usgs.gov/media/videos/usgs-laboratory-analysis-and-polyfluoroalkyl-substances-pfas",
       "caption": "USGS's PFAS laboratory overview, predating the sensor study.",
       "placement": "After How molecular recognition becomes an electrical signal",
-      "status": "official video page identified; YouTube individual URL, spoken language and playback not independently certified"
+      "status": "official video page identified; YouTube individual URL, spoken language and playback not independently certified",
+      "video": {
+        "url": "https://www.youtube.com/watch?v=qkeQwETVYjE",
+        "source": "https://www.michigan.gov/pfasresponse/engagement/resources",
+        "caption": "Michigan PFAS Action Response Team's PFAS 101 webinar; background on groundwater contamination and analytical testing.",
+        "placement": "In a distinct relevant technical narrative section",
+        "status": "Individual source identified; actual spoken English, embed and playback still require independent verification"
+      }
     },
     {
       "number": 7,
@@ -67,37 +116,29 @@
       }
     },
     {
-      "number": 11,
-      "video": {
-        "url": "https://www.youtube.com/watch?v=Wxjxwx7mqaI",
-        "caption": "Introductory overview of Google Summer of Code; predates the 2027 announcement.",
-        "placement": "After Learning inside an existing codebase",
-        "status": "individual video found; speaker language and playback pending"
-      }
-    },
-    {
-      "number": 23,
+      "number": 8,
       "social": {
-        "url": "https://www.linkedin.com/posts/databricks_real-time-mode-for-apache-spark-structured-activity-7440427131773464576-9Gyb",
-        "caption": "Databricks' earlier general-availability announcement for Real-Time Mode, not the December benchmark.",
-        "placement": "After Processing events as they arrive",
-        "status": "individual public publisher post identified; native embed and live rendering pending"
-      }
-    },
-    {
-      "number": 2,
-      "video": {
-        "url": "https://www.youtube.com/watch?v=RLR4g07hIew",
-        "caption": "MQ Summit 2025: an introduction to messaging in Valkey; historical technical context, not the December patch.",
-        "source": "https://confpad.io/conferences/mq-summit-2025/an-introduction-to-messaging-in-valkey",
-        "placement": "After In-memory infrastructure discussion",
-        "status": "individual conference recording identified; playback and speech verification pending"
-      },
-      "social": {
-        "url": "https://www.linkedin.com/posts/madelyn-olson-valkey_broadcoms-announcement-todayhttpslnkdin-activity-7500269178898010112-SnwZ",
-        "caption": "Valkey contributor Madelyn Olson discusses security maintenance and coordinated fixes; earlier context.",
+        "url": "https://www.linkedin.com/posts/quobly_today-quobly-announces-a-115-million-activity-7467802256046911489-C9e_",
+        "caption": "Quobly's previous €115 million financing announcement, before the expansion to €140 million.",
         "placement": "Adjacent to the relevant technical section, distinct from video and photograph",
         "status": "Individual source post identified; native rendering unverified"
+      },
+      "video": {
+        "url": "https://www.youtube.com/watch?v=tAFQQ7m4RKI",
+        "source": "https://www.youtube.com/watch?v=tAFQQ7m4RKI",
+        "caption": "From First Principles discussion of silicon spin qubits, quantum-dot hardware and scaling; a researcher perspective, not a Quobly benchmark.",
+        "placement": "In a distinct relevant technical narrative section",
+        "status": "Individual source identified; actual spoken English, embed and playback still require independent verification"
+      }
+    },
+    {
+      "number": 9,
+      "social": {
+        "provider": "linkedin",
+        "url": "https://www.linkedin.com/posts/tier-iv-inc_tieriv-autonomousdriving-truck-activity-7436584309454671872-oap3",
+        "caption": "TIER IV's earlier semi-trailer pilot with Yamato Transport, separate from the Suzuyo program.",
+        "placement": "Adjacent to the relevant narrative in a distinct section",
+        "status": "Public individual post found; native rendering not yet verified"
       }
     },
     {
@@ -117,6 +158,78 @@
       }
     },
     {
+      "number": 11,
+      "video": {
+        "url": "https://www.youtube.com/watch?v=Wxjxwx7mqaI",
+        "caption": "Introductory overview of Google Summer of Code; predates the 2027 announcement.",
+        "placement": "After Learning inside an existing codebase",
+        "status": "individual video found; speaker language and playback pending"
+      },
+      "social": {
+        "provider": "reddit",
+        "url": "https://www.reddit.com/r/gsoc_2027/comments/1y9361n/how_should_a_beginner_prepare_for_google_summer/",
+        "caption": "Community discussion about preparation for GSoC 2027; official eligibility and deadlines come from Google.",
+        "placement": "Adjacent to the relevant narrative in a distinct section",
+        "status": "Public individual post found; native rendering not yet verified"
+      }
+    },
+    {
+      "number": 12,
+      "video": {
+        "url": "https://www.youtube.com/watch?v=iljR1wrobLg",
+        "source": "https://www.youtube.com/watch?v=iljR1wrobLg",
+        "caption": "IP Infusion and Edgecore's technical webinar on 800G Ethernet fabrics and AI networking; not the December market report.",
+        "placement": "In a distinct relevant technical narrative section",
+        "status": "Individual source identified; actual spoken English, embed and playback still require independent verification"
+      }
+    },
+    {
+      "number": 13,
+      "video": {
+        "url": "https://www.youtube.com/watch?v=XA-tQpQqD7U",
+        "source": "https://arstechnica.com/gadgets/2023/03/nvidias-new-ai-upscaling-tech-makes-low-res-videos-look-sharper-in-chrome-edge/",
+        "caption": "NVIDIA's 2023 RTX Video Super Resolution demonstration, illustrating a different implementation of AI video enhancement, not VeriSilicon IP.",
+        "placement": "In a distinct relevant technical narrative section",
+        "status": "Individual source identified; actual spoken English, embed and playback still require independent verification"
+      }
+    },
+    {
+      "number": 14,
+      "social": {
+        "url": "https://www.linkedin.com/posts/group14-technologies_supplychainsecurity-energyindependence-activity-7429952036961599489-vuAy",
+        "caption": "Group14's earlier manufacturing and regional supply-chain discussion.",
+        "placement": "Adjacent to the relevant technical section, distinct from video and photograph",
+        "status": "Individual source post identified; native rendering unverified"
+      },
+      "video": {
+        "url": "https://www.youtube.com/watch?v=D_WFXtz44pY",
+        "source": "https://www.youtube.com/watch?v=D_WFXtz44pY",
+        "caption": "Discussion of silicon-carbon anode energy density, swelling and Group14's composite structure; not independent validation of the December contract.",
+        "placement": "In a distinct relevant technical narrative section",
+        "status": "Individual source identified; actual spoken English, embed and playback still require independent verification"
+      }
+    },
+    {
+      "number": 15,
+      "video": {
+        "url": "https://www.youtube.com/watch?v=T7fA__yLW2w",
+        "source": "https://www.youtube.com/watch?v=T7fA__yLW2w",
+        "caption": "Australian residential solar and battery installation discussion, including integration of an EV charger; not a Galicia installation.",
+        "placement": "In a distinct relevant technical narrative section",
+        "status": "Individual source identified; actual spoken English, embed and playback still require independent verification"
+      }
+    },
+    {
+      "number": 16,
+      "video": {
+        "url": "https://www.youtube.com/watch?v=EXhwOyxIcnE",
+        "source": "https://www.youtube.com/watch?v=EXhwOyxIcnE",
+        "caption": "Waveguide optics and total internal reflection explainer; not a demonstration of Cellid's CES products.",
+        "placement": "In a distinct relevant technical narrative section",
+        "status": "Individual source identified; actual spoken English, embed and playback still require independent verification"
+      }
+    },
+    {
       "number": 17,
       "video": {
         "url": "https://www.youtube.com/watch?v=7oa1PwAwqDg",
@@ -129,6 +242,33 @@
         "caption": "Enphase's earlier discussion of 800 VDC architecture.",
         "placement": "After the opening discussion",
         "status": "individual publisher post, rendering unverified"
+      }
+    },
+    {
+      "number": 19,
+      "video": {
+        "url": "https://www.youtube.com/watch?v=MwT6Py9lvYE",
+        "source": "https://wia.org/webinar-replay-satellite-direct-to-device/",
+        "caption": "Wireless Infrastructure Association's September 2026 satellite direct-to-device webinar with named industry analysts.",
+        "placement": "In a distinct relevant technical narrative section",
+        "status": "Individual source identified; actual spoken English, embed and playback still require independent verification"
+      }
+    },
+    {
+      "number": 21,
+      "video": {
+        "url": "https://www.youtube.com/watch?v=uPHvwvuKpa8",
+        "source": "https://www.youtube.com/watch?v=uPHvwvuKpa8",
+        "caption": "KewCast discussion of Franklin X-44 and LT Pro-48 comparative ball testing; independent discussion predating the December launch, not universal certification.",
+        "placement": "In a distinct relevant technical narrative section",
+        "status": "Individual source identified; actual spoken English, embed and playback still require independent verification"
+      },
+      "social": {
+        "provider": "reddit",
+        "url": "https://www.reddit.com/r/Pickleball/comments/1yab6xu/anybody_else_having_microcracks_showing_up_on/",
+        "caption": "Anecdotal community discussion about ball durability; not representative test data.",
+        "placement": "Adjacent to the relevant narrative in a distinct section",
+        "status": "Public individual post found; native rendering not yet verified"
       }
     },
     {
@@ -147,21 +287,39 @@
       }
     },
     {
-      "number": 8,
+      "number": 23,
       "social": {
-        "url": "https://www.linkedin.com/posts/quobly_today-quobly-announces-a-115-million-activity-7467802256046911489-C9e_",
-        "caption": "Quobly's previous €115 million financing announcement, before the expansion to €140 million.",
-        "placement": "Adjacent to the relevant technical section, distinct from video and photograph",
-        "status": "Individual source post identified; native rendering unverified"
+        "url": "https://www.linkedin.com/posts/databricks_real-time-mode-for-apache-spark-structured-activity-7440427131773464576-9Gyb",
+        "caption": "Databricks' earlier general-availability announcement for Real-Time Mode, not the December benchmark.",
+        "placement": "After Processing events as they arrive",
+        "status": "individual public publisher post identified; native embed and live rendering pending"
+      },
+      "video": {
+        "url": "https://www.youtube.com/watch?v=U0CPBj4Hbw0",
+        "source": "https://www.youtube.com/watch?v=U0CPBj4Hbw0",
+        "caption": "Databricks engineers discuss Spark 4.1 real-time mode; older technical context, not the December 4.3 benchmark.",
+        "placement": "In a distinct relevant technical narrative section",
+        "status": "Individual source identified; actual spoken English, embed and playback still require independent verification"
       }
     },
     {
-      "number": 14,
-      "social": {
-        "url": "https://www.linkedin.com/posts/group14-technologies_supplychainsecurity-energyindependence-activity-7429952036961599489-vuAy",
-        "caption": "Group14's earlier manufacturing and regional supply-chain discussion.",
-        "placement": "Adjacent to the relevant technical section, distinct from video and photograph",
-        "status": "Individual source post identified; native rendering unverified"
+      "number": 24,
+      "video": {
+        "url": "https://www.youtube.com/watch?v=nLUtQAXmVfs",
+        "source": "https://www.anl.gov/science-101/batteries",
+        "caption": "Argonne Science 101: how batteries work; background on electrochemical cell operation.",
+        "placement": "In a distinct relevant technical narrative section",
+        "status": "Individual source identified; actual spoken English, embed and playback still require independent verification"
+      }
+    },
+    {
+      "number": 25,
+      "video": {
+        "url": "https://www.youtube.com/watch?v=GwCwko3gscM",
+        "source": "https://www.fdnyfoundation.org/fdny-releases-new-psa-for-100th-national-fire-prevention-week/",
+        "caption": "FDNY public-service announcement about e-bike lithium-ion battery safety; predates the NYSERDA solicitation.",
+        "placement": "In a distinct relevant technical narrative section",
+        "status": "Individual source identified; actual spoken English, embed and playback still require independent verification"
       }
     }
   ]
