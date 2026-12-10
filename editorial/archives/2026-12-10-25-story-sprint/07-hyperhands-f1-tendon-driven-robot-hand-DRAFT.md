@@ -32,4 +32,8 @@ Industrial deployment places demands on component life, spare-part availability 
 
 The F1 is therefore interesting not merely because of its movement count, but because its design explicitly addresses a mechanical wear component. The next evidence to watch is repeatable performance under load, endurance testing and independent measurements of maintenance time. Those results would help establish whether the design offers operational advantages beyond the trade-show demonstration.
 
+## Related technical reading
+
+[Mimic Robotics video-action models](https://bitcoinversus.tech/2026/12/10/black-forest-labs-mimic-robotics-acquisition-video-action-models-december-2026/) · [Mech-Mind vision for sheet-metal picking](https://bitcoinversus.tech/2026/12/10/mech-mind-robonext-3d-vision-sheet-metal-connector-inspection-december-2026/) · [Mecka’s physical AI data platform](https://bitcoinversus.tech/2026/12/09/mecka-126-million-series-c-1-4-billion-physical-ai-december-2026/) · [Asylon’s aircraft-inspection robotics](https://bitcoinversus.tech/2026/12/08/asylon-agility-digit-aircraft-inspection-robots-december-2026/).
+
 *Source: [Primary announcement](https://www.prnewswire.com/news-releases/hyperhands-debuts-world-first-pin-free-tendon-driven-f1-dexterous-hand-at-gitex-global-2026-bringing-commercial-orders-and-global-ambitions-to-dubai-302962120.html).*
