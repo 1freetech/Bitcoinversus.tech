@@ -1,0 +1,64 @@
+name: Sprint photo and route QA (nonpublishing)
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/sprint-photo-route-qa.yml'
+      - 'scripts/render-sprint-photo-batch.py'
+      - 'scripts/qa-sprint-routes.py'
+      - 'editorial/archives/2026-12-10-25-story-sprint/photo-candidate-batches.json'
+permissions:
+  contents: read
+jobs:
+  photo-review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        batch: [1, 2, 3, 4]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install Pillow
+      - name: Render candidate photos with canonical watermark
+        run: python scripts/render-sprint-photo-batch.py --batch ${{ matrix.batch }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sprint-photo-review-batch-${{ matrix.batch }}
+          path: build/sprint-photo-batch-${{ matrix.batch }}/
+          if-no-files-found: error
+  draft-route-review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: python -m pip install PyYAML Markdown
+      - run: npm install
+      - name: Prepare test-only snapshot (never committed)
+        run: python scripts/qa-sprint-routes.py prepare
+      - name: Compile all 25 draft routes with existing routes
+        run: npm run build:verify
+      - name: Verify all 25 draft route HTML and article links
+        run: python scripts/qa-sprint-routes.py verify
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sprint-25-route-qa-report
+          path: build/sprint-route-qa/
+          if-no-files-found: warn
