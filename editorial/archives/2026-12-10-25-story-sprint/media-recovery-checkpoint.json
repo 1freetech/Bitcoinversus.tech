@@ -1,6 +1,6 @@
 {
   "date": "2026-12-10",
-  "scope": "candidate media, not published; playback and final visual approval outstanding",
+  "scope": "Source media candidates only; no live/native playback certification. Position next to named narrative section; photo, chart and social/video must be distributed, not clustered. Captions italic. No unverified embed inserted.",
   "stories": [
     {
       "number": 1,
@@ -49,6 +49,40 @@
         "status": "English description and speaker details verified; playback unverified"
       },
       "social": null
+    },
+    {
+      "number": 6,
+      "video_source_page": "https://www.usgs.gov/media/videos/usgs-laboratory-analysis-and-polyfluoroalkyl-substances-pfas",
+      "caption": "USGS's PFAS laboratory overview, predating the sensor study.",
+      "placement": "After How molecular recognition becomes an electrical signal",
+      "status": "official video page identified; YouTube individual URL, spoken language and playback not independently certified"
+    },
+    {
+      "number": 7,
+      "video": {
+        "url": "https://www.youtube.com/watch?v=qgQNdjdHXDU",
+        "caption": "Contextual coverage of the F1 robotic hand unveiled at GITEX; performance claims remain manufacturer claims.",
+        "placement": "After How tendon transmission works",
+        "status": "individual video found; spoken English and playback not certified"
+      }
+    },
+    {
+      "number": 11,
+      "video": {
+        "url": "https://www.youtube.com/watch?v=Wxjxwx7mqaI",
+        "caption": "Introductory overview of Google Summer of Code; predates the 2027 announcement.",
+        "placement": "After Learning inside an existing codebase",
+        "status": "individual video found; speaker language and playback pending"
+      }
+    },
+    {
+      "number": 23,
+      "social": {
+        "url": "https://www.linkedin.com/posts/databricks_real-time-mode-for-apache-spark-structured-activity-7440427131773464576-9Gyb",
+        "caption": "Databricks' earlier general-availability announcement for Real-Time Mode, not the December benchmark.",
+        "placement": "After Processing events as they arrive",
+        "status": "individual public publisher post identified; native embed and live rendering pending"
+      }
     }
   ]
 }
