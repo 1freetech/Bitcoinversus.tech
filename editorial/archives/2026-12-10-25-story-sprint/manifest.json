@@ -1,6 +1,6 @@
 {
   "standard": "v14.7 FULL cumulative",
-  "status": "All 25 isolated media-equipped routes pass desktop/mobile QA and all 100 internal link placements pass public canonical QA. Publication gates remain open.",
+  "status": "25 draft slots; all media candidates collected; isolated layout and link QA passed; release BLOCKED by duplicate slot, external playback, final rights/editorial gates and unconfirmed deployment target",
   "target": 25,
   "selection": "Fresh primary-source releases selected across technology beats; targeted main-repository keyword deduplication; uniform random rotation and exhaustive cross-repository/WordPress screening not certified. No rotation cursor advancement.",
   "slots": [
@@ -10,13 +10,10 @@
       "path": "editorial/archives/2026-12-10-25-story-sprint/01-chandra-gravitational-lensing-black-hole-pair-DRAFT.md",
       "commit": "8f2953179cf15d9c6858ea0a72f7b774d3325711",
       "missing": [
-        "exhaustive duplicate checks including WordPress draft inventory",
-        "four verified internal links",
-        "canonical WebP cover and photo",
-        "social and English video embeds and playback",
-        "SmartChart catalog review",
-        "mobile rendering",
-        "publication and three-repository archive"
+        "final publication image rights and attribution placement",
+        "actual English video playback and native social rendering",
+        "final editorial and cross-repository duplicate/rotation certification",
+        "publication and three-repository archival"
       ],
       "text_audit": {
         "readback": true,
@@ -32,7 +29,7 @@
       },
       "title": "Chandra Resolves Two Growing Black Holes in the Early Universe With Help From a Gravitational Lens",
       "previous_commit": "1d0f54436e9c55a8b3e2ab58a8bdff33d10d5040",
-      "link_qa": "4 links grounded in published WordPress search records; external HTTP and canonical response not verified",
+      "link_qa": "Four internal placements verified public HTTP and canonical via run 48656449378",
       "smartchart": {
         "format": "none",
         "reason": "One separation estimate; no comparable series. A scientific image or lens diagram is preferable.",
@@ -47,9 +44,9 @@
         "social": "not located"
       },
       "production_route_test": {
-        "state": "passed_isolated_fixture",
-        "run": 48638540390,
-        "report_artifact": 16451626984,
+        "state": "passed_isolated_media_fixture",
+        "run": 48659998069,
+        "report_artifact": 16461922610,
         "public_live": false
       },
       "media_candidate_record": {
@@ -75,12 +72,20 @@
           "placement": "After Using gravity as part of the instrument",
           "status": "official source links to YouTube; target fetch inaccessible, playback unverified"
         },
-        "social": null
+        "social": {
+          "provider": "reddit",
+          "url": "https://www.reddit.com/r/spaceporn/comments/1yh22mx/nasas_chandra_captured_the_closest_confirmed_pair/",
+          "caption": "Community questions about why two black holes produce three observed sources; comments are not independent scientific evidence.",
+          "placement": "Adjacent to the relevant narrative in a distinct section",
+          "status": "Public individual post found; native rendering not yet verified"
+        }
       },
       "photo_attribution": [
         {
           "kind": "cover",
           "status": "attribution_text_prepared",
+          "filename": "story-01-cover-REVIEW.webp",
+          "artifact_id": 16454034647,
           "caption": "Chandra following deployment on July 23, 1999; not an image of the black holes.",
           "creator": "NASA / STS-93 Cady Coleman",
           "license": "NASA image-use policy",
@@ -89,6 +94,8 @@
         {
           "kind": "observation",
           "status": "attribution_text_prepared",
+          "filename": "story-01-xray-REVIEW.webp",
+          "artifact_id": 16454034647,
           "caption": "False-color Chandra observation of MG B2016+112; scientific image, not optical photography.",
           "creator": "NASA/CXC/SAO/D. Schwartz et al.; processing NASA/CXC/SAO/N. Wolk",
           "license": "Chandra image-use policy",
@@ -96,9 +103,33 @@
         },
         {
           "kind": "photo",
-          "status": "missing"
+          "status": "attribution_text_prepared",
+          "filename": "story-01-photo-FINAL-REVIEW.webp",
+          "artifact_id": 16461581034,
+          "caption": "NASA archival photograph of Chandra inside Space Shuttle Columbia before STS-93 launch in July 1999; not an image of black holes.",
+          "creator": "NASA",
+          "license": "Public domain",
+          "source": "https://commons.wikimedia.org/wiki/File:Chandra_X-ray_Observatory_inside_the_Space_Shuttle_payload_bay.jpg"
         }
-      ]
+      ],
+      "external_media_qa": {
+        "run": 48660117180,
+        "watch_http": 200,
+        "watch_playback": false,
+        "embed_playback": false,
+        "spoken_english": "unverified",
+        "youtube_oembed_http": 200,
+        "social_provider": "reddit",
+        "social_http": 403,
+        "social_oembed_http": 200,
+        "native_render_verified": false
+      },
+      "photo_recovery": {
+        "state": "authentic_separate_photo_review_candidate_rendered_and_inspected_not_publication_approved"
+      },
+      "duplicate": {
+        "state": "targeted published WordPress search no obvious same-event result; not exhaustive"
+      }
     },
     {
       "number": 2,
@@ -110,12 +141,9 @@
       "words": 463,
       "source": "https://github.com/valkey-io/valkey/releases/tag/9.2.2",
       "missing": [
-        "four verified internal links",
-        "canonical WebP cover and separate photo",
-        "social and English video embeds; playback",
-        "SmartChart catalog review",
-        "mobile rendering",
-        "WordPress and cross-repository duplicate check",
+        "final publication image rights and attribution placement",
+        "actual English video playback and native social rendering",
+        "final editorial and cross-repository duplicate/rotation certification",
         "publication and three-repository archival"
       ],
       "text_audit": {
@@ -131,7 +159,7 @@
         "public_link_canonical_check": "all saved links passed public HTTP/canonical probe in workflow 48656449378"
       },
       "previous_commit": "61cbc264026f67cbac6c82b8c473528c14bdc782",
-      "link_qa": "4 links grounded in published WordPress search records; external HTTP and canonical response not verified",
+      "link_qa": "Four internal placements verified public HTTP and canonical via run 48656449378",
       "smartchart": {
         "format": "none",
         "reason": "Security fixes are qualitative; do not chart counts as severity.",
@@ -142,13 +170,13 @@
         "contextual": true
       },
       "production_route_test": {
-        "state": "passed_isolated_fixture",
-        "run": 48638540390,
-        "report_artifact": 16451626984,
+        "state": "passed_isolated_media_fixture",
+        "run": 48659998069,
+        "report_artifact": 16461922610,
         "public_live": false
       },
       "photo_recovery": {
-        "state": "no_approved_separate_photo"
+        "state": "authentic_separate_photo_review_candidate_rendered_and_inspected_not_publication_approved"
       },
       "visual_recovery": {
         "cover_review": {
@@ -186,44 +214,62 @@
           "url": "https://www.linkedin.com/posts/madelyn-olson-valkey_broadcoms-announcement-todayhttpslnkdin-activity-7500269178898010112-SnwZ",
           "caption": "Valkey contributor Madelyn Olson discusses security maintenance and coordinated fixes; earlier context.",
           "placement": "Adjacent to the relevant technical section, distinct from video and photograph",
-          "status": "Individual source post identified; native rendering unverified"
+          "status": "Individual source post identified; native rendering unverified",
+          "provider": "linkedin"
         }
       },
       "photo_attribution": [
         {
           "kind": "cover",
-          "status": "hold",
-          "caption": "Contextual infrastructure photography; not a Valkey installation.",
-          "creator": "No machine-readable author provided. Wilweterings assumed (based on copyright claims).",
-          "license": "Public domain",
+          "status": "attribution_text_prepared",
+          "filename": "story-02-cover-REVIEW.webp",
+          "artifact_id": 16456076285,
+          "caption": "Archival 2005 server rack photograph, not a Valkey installation.",
+          "creator": "Wil Weterings (attribution per Commons uploader and file history; machine-readable author field absent)",
+          "license": "Public domain — copyright-holder dedication",
           "source": "https://commons.wikimedia.org/wiki/File:Datacenter.jpg"
         },
         {
           "kind": "photo",
           "status": "attribution_text_prepared",
+          "filename": "story-02-photo-REVIEW.webp",
+          "artifact_id": 16456076285,
           "caption": "Contextual infrastructure photography; not a Valkey installation.",
           "creator": "Tony Webster",
           "license": "CC BY 2.0",
           "source": "https://commons.wikimedia.org/wiki/File:Server_Rack_(54126210834).jpg"
         }
-      ]
+      ],
+      "external_media_qa": {
+        "run": 48660117180,
+        "watch_http": 200,
+        "watch_playback": false,
+        "embed_playback": false,
+        "spoken_english": "unverified",
+        "youtube_oembed_http": 200,
+        "social_provider": "linkedin",
+        "social_http": 200,
+        "social_oembed_http": null,
+        "native_render_verified": false
+      },
+      "duplicate": {
+        "state": "targeted published WordPress search no obvious same-event result; not exhaustive"
+      }
     },
     {
       "number": 3,
       "title": "DOE Selects Ten Rural Microgrid Projects to Strengthen Local Electricity Reliability",
       "category_id": 14,
-      "state": "text draft committed; full QA incomplete",
+      "state": "BLOCKED_DUPLICATE_EXISTING_PUBLISHED_STORY",
       "path": "editorial/archives/2026-12-10-25-story-sprint/03-doe-rural-microgrid-projects-DRAFT.md",
       "commit": "4a3e3834c385cf4d84a735b30d67b8b272ec6f22",
       "words": 461,
       "source": "https://www.energy.gov/oe/articles/doe-office-electricity-announces-support-rural-microgrid-projects-lower-energy-costs",
       "missing": [
-        "four verified internal links",
-        "canonical WebP cover and separate photo",
-        "social and English video embeds; playback",
-        "SmartChart catalog review",
-        "mobile rendering",
-        "WordPress and cross-repository duplicate check",
+        "replace or reconcile duplicate slot",
+        "final publication image rights and attribution placement",
+        "actual English video playback and native social rendering",
+        "final editorial and cross-repository duplicate/rotation certification",
         "publication and three-repository archival"
       ],
       "text_audit": {
@@ -239,7 +285,7 @@
         "public_link_canonical_check": "all saved links passed public HTTP/canonical probe in workflow 48656449378"
       },
       "previous_commit": "bef429c23280f4fdda3f618f582ea50fde6be8c8",
-      "link_qa": "4 links grounded in published WordPress search records; external HTTP and canonical response not verified",
+      "link_qa": "Four internal placements verified public HTTP and canonical via run 48656449378",
       "smartchart": {
         "format": "dumbbell",
         "reason": "Award bounds USD 200,000–575,000, not individual awards or distribution.",
@@ -297,13 +343,13 @@
         "contextual": true
       },
       "production_route_test": {
-        "state": "passed_isolated_fixture",
-        "run": 48638540390,
-        "report_artifact": 16451626984,
+        "state": "passed_isolated_media_fixture",
+        "run": 48659998069,
+        "report_artifact": 16461922610,
         "public_live": false
       },
       "photo_recovery": {
-        "state": "no_approved_separate_photo"
+        "state": "authentic_separate_photo_review_candidate_rendered_and_inspected_not_publication_approved"
       },
       "media_candidate_record": {
         "number": 3,
@@ -326,12 +372,20 @@
           "placement": "After Why the controls matter",
           "status": "English description and speaker details verified; playback unverified"
         },
-        "social": null
+        "social": {
+          "provider": "linkedin",
+          "url": "https://www.linkedin.com/posts/doeindianenergy_community-microgrid-information-exchange-activity-7512972815248191488-TmVm",
+          "caption": "DOE Office of Indian Energy's earlier C-MAP procurement and commissioning webinar announcement.",
+          "placement": "Distinct relevant narrative section",
+          "status": "Individual public post identified; native rendering pending"
+        }
       },
       "photo_attribution": [
         {
           "kind": "cover",
           "status": "attribution_text_prepared",
+          "filename": "story-03-cover-REVIEW.webp",
+          "artifact_id": 16456076285,
           "caption": "Contextual renewable energy infrastructure; not evidence of the newly selected projects.",
           "creator": "Javiermunozc",
           "license": "CC BY-SA 4.0",
@@ -340,12 +394,32 @@
         {
           "kind": "photo",
           "status": "attribution_text_prepared",
+          "filename": "story-03-photo-REVIEW.webp",
+          "artifact_id": 16456076285,
           "caption": "Contextual renewable energy infrastructure; not evidence of the newly selected projects.",
           "creator": "Marta Victoria",
           "license": "CC BY-SA 4.0",
           "source": "https://commons.wikimedia.org/wiki/File:Rooftop_solar_photovoltaic_installation.jpg"
         }
-      ]
+      ],
+      "external_media_qa": {
+        "run": 48660117180,
+        "watch_http": 200,
+        "watch_playback": false,
+        "embed_playback": false,
+        "spoken_english": "unverified",
+        "youtube_oembed_http": 200,
+        "social_provider": "linkedin",
+        "social_http": 200,
+        "social_oembed_http": null,
+        "native_render_verified": false
+      },
+      "duplicate": {
+        "wordpress_id": 47961,
+        "title": "DOE Selects Ten Rural Microgrid Projects Across Six States",
+        "url": "https://bitcoinversus.tech/2026/12/10/doe-cmap-ten-rural-microgrid-projects-six-states-december-2026/",
+        "action": "preserve draft and review assets; do not publish duplicate; reconcile existing coverage or replace slot"
+      }
     },
     {
       "number": 4,
@@ -357,12 +431,9 @@
       "words": 451,
       "source": "https://www.globenewswire.com/de/news-release/2026/12/09/3418066/0/en/zenatech-nasdaq-zena-announces-development-of-proprietary-ai-chips-with-post-quantum-cybersecurity-for-autonomous-ai-drones-targeting-nsa-cnsa-2-0-standards.html",
       "missing": [
-        "four verified internal links",
-        "canonical WebP cover and separate photo",
-        "social and English video embeds; playback",
-        "SmartChart catalog review",
-        "mobile rendering",
-        "WordPress and cross-repository duplicate check",
+        "final publication image rights and attribution placement",
+        "actual English video playback and native social rendering",
+        "final editorial and cross-repository duplicate/rotation certification",
         "publication and three-repository archival"
       ],
       "text_audit": {
@@ -378,7 +449,7 @@
         "public_link_canonical_check": "all saved links passed public HTTP/canonical probe in workflow 48656449378"
       },
       "previous_commit": "3ffa8265a7208373a6a9ff7e408dbce3cf87df17",
-      "link_qa": "4 links grounded in published WordPress search records; external HTTP and canonical response not verified",
+      "link_qa": "Four internal placements verified public HTTP and canonical via run 48656449378",
       "smartchart": {
         "format": "none",
         "reason": "No measured chip power or flight data.",
@@ -393,13 +464,13 @@
         "contextual": true
       },
       "production_route_test": {
-        "state": "passed_isolated_fixture",
-        "run": 48638540390,
-        "report_artifact": 16451626984,
+        "state": "passed_isolated_media_fixture",
+        "run": 48659998069,
+        "report_artifact": 16461922610,
         "public_live": false
       },
       "photo_recovery": {
-        "state": "no_approved_separate_photo"
+        "state": "authentic_separate_photo_review_candidate_rendered_and_inspected_not_publication_approved"
       },
       "visual_recovery": {
         "cover_review": {
@@ -428,6 +499,8 @@
         {
           "kind": "cover",
           "status": "attribution_text_prepared",
+          "filename": "story-04-cover-REVIEW.webp",
+          "artifact_id": 16456076285,
           "caption": "Contextual drone and electronics photography; not ZenaTech hardware.",
           "creator": "Project Kei",
           "license": "CC BY-SA 4.0",
@@ -435,13 +508,47 @@
         },
         {
           "kind": "photo",
-          "status": "hold",
-          "caption": "Historical graphics circuit board showing DRAM and TTL logic; not a drone flight controller or the announced ZenaTech chip.",
-          "creator": "tony_duell",
+          "status": "attribution_text_prepared",
+          "filename": "story-04-photo-FINAL-REVIEW.webp",
+          "artifact_id": 16461581034,
+          "caption": "Historical quadrotor electronics/flight controller, not ZenaTech's announced AI chip.",
+          "creator": "Andres Rueda",
           "license": "CC BY 2.0",
-          "source": "https://commons.wikimedia.org/wiki/File:Graphics_PCB.jpg"
+          "source": "https://commons.wikimedia.org/wiki/File:CD-CX10RFW_quadrotor_board_3.jpg"
         }
-      ]
+      ],
+      "media_candidate_record": {
+        "number": 4,
+        "video": {
+          "url": "https://www.youtube.com/watch?v=hdkkky3UVsk",
+          "source": "https://www.youtube.com/watch?v=hdkkky3UVsk",
+          "caption": "ZenaTech's April 2026 overview of civilian drone services and autonomous flight; predates the proprietary chip development announcement.",
+          "placement": "In a distinct relevant technical narrative section",
+          "status": "Individual source identified; actual spoken English, embed and playback still require independent verification"
+        },
+        "social": {
+          "provider": "linkedin",
+          "url": "https://www.linkedin.com/posts/zenadrone_zenadrone-zenadrone1000-dronetechnology-activity-7414666094520627202-88G_",
+          "caption": "ZenaDrone's earlier overview of its aircraft and civilian industrial applications; not the new chip.",
+          "placement": "Distinct relevant narrative section",
+          "status": "Individual public post identified; native rendering pending"
+        }
+      },
+      "external_media_qa": {
+        "run": 48660117180,
+        "watch_http": 200,
+        "watch_playback": false,
+        "embed_playback": false,
+        "spoken_english": "unverified",
+        "youtube_oembed_http": 200,
+        "social_provider": "linkedin",
+        "social_http": 200,
+        "social_oembed_http": null,
+        "native_render_verified": false
+      },
+      "duplicate": {
+        "state": "targeted published WordPress search no obvious same-event result; not exhaustive"
+      }
     },
     {
       "number": 5,
@@ -453,12 +560,9 @@
       "words": 470,
       "source": "https://www.mozilla.org/en-US/security/advisories/mfsa2026-138/",
       "missing": [
-        "four verified internal links",
-        "canonical WebP cover and separate photo",
-        "social and English video embeds; playback",
-        "SmartChart catalog review",
-        "mobile rendering",
-        "WordPress and cross-repository duplicate check",
+        "final publication image rights and attribution placement",
+        "actual English video playback and native social rendering",
+        "final editorial and cross-repository duplicate/rotation certification",
         "publication and three-repository archival"
       ],
       "text_audit": {
@@ -474,7 +578,7 @@
         "public_link_canonical_check": "all saved links passed public HTTP/canonical probe in workflow 48656449378"
       },
       "previous_commit": "d549ab676898cdca822ad7973ce10f6726dadb64",
-      "link_qa": "4 links grounded in published WordPress search records; external HTTP and canonical response not verified",
+      "link_qa": "Four internal placements verified public HTTP and canonical via run 48656449378",
       "smartchart": {
         "format": "none",
         "reason": "Advisory scope is qualitative, not measured risk.",
@@ -485,13 +589,13 @@
         "contextual": true
       },
       "production_route_test": {
-        "state": "passed_isolated_fixture",
-        "run": 48638540390,
-        "report_artifact": 16451626984,
+        "state": "passed_isolated_media_fixture",
+        "run": 48659998069,
+        "report_artifact": 16461922610,
         "public_live": false
       },
       "photo_recovery": {
-        "state": "no_approved_separate_photo"
+        "state": "authentic_separate_photo_review_candidate_rendered_and_inspected_not_publication_approved"
       },
       "visual_recovery": {
         "cover_review": {
@@ -520,6 +624,8 @@
         {
           "kind": "cover",
           "status": "attribution_text_prepared",
+          "filename": "story-05-cover-REVIEW.webp",
+          "artifact_id": 16456076285,
           "caption": "Contextual computing photography; not a screenshot of the affected browser.",
           "creator": "Sa'Adat-E-Zubaire",
           "license": "CC0",
@@ -528,12 +634,46 @@
         {
           "kind": "photo",
           "status": "attribution_text_prepared",
+          "filename": "story-05-photo-REVIEW.webp",
+          "artifact_id": 16456076285,
           "caption": "Contextual computing photography; not a screenshot of the affected browser.",
           "creator": "Raysonho @ Open Grid Scheduler / Grid Engine",
           "license": "CC0",
           "source": "https://commons.wikimedia.org/wiki/File:ThinkpadKeyboard.jpg"
         }
-      ]
+      ],
+      "media_candidate_record": {
+        "number": 5,
+        "social": {
+          "provider": "reddit",
+          "url": "https://www.reddit.com/r/firefox/comments/1qkqfcx/firefox_sandbox_isolation_hits_level_9_the_gap/",
+          "caption": "Earlier Firefox community discussion of process isolation; claims are user opinions, not a security advisory.",
+          "placement": "Adjacent to the relevant narrative in a distinct section",
+          "status": "Public individual post found; native rendering not yet verified"
+        },
+        "video": {
+          "url": "https://www.youtube.com/watch?v=2Ds_RIACLbk",
+          "source": "https://chromium.googlesource.com/chromium/src.git/%2Bshow/HEAD/docs/process_model_and_site_isolation.md",
+          "caption": "Chrome Security EDU on process models and site isolation, comparative architecture context, not Firefox-specific patch details.",
+          "placement": "Distinct relevant technical section",
+          "status": "Individual source identified; actual spoken English and playback not yet verified"
+        }
+      },
+      "external_media_qa": {
+        "run": 48660117180,
+        "watch_http": 200,
+        "watch_playback": false,
+        "embed_playback": false,
+        "spoken_english": "unverified",
+        "youtube_oembed_http": 200,
+        "social_provider": "reddit",
+        "social_http": 403,
+        "social_oembed_http": 200,
+        "native_render_verified": false
+      },
+      "duplicate": {
+        "state": "targeted published WordPress search no obvious same-event result; not exhaustive"
+      }
     },
     {
       "number": 6,
@@ -545,12 +685,9 @@
       "words": 480,
       "source": "https://www.usgs.gov/mission-areas/water-resources/news/new-research-advances-pfas-sensor-technology-water-monitoring",
       "missing": [
-        "four verified internal links",
-        "canonical WebP cover and separate photo",
-        "social and English video embeds; playback",
-        "SmartChart catalog review",
-        "mobile rendering",
-        "WordPress and cross-repository duplicate check",
+        "final publication image rights and attribution placement",
+        "actual English video playback and native social rendering",
+        "final editorial and cross-repository duplicate/rotation certification",
         "publication and three-repository archival"
       ],
       "text_audit": {
@@ -566,7 +703,7 @@
         "public_link_canonical_check": "all saved links passed public HTTP/canonical probe in workflow 48656449378"
       },
       "previous_commit": "10ca0449845dff1b03dda716fcde62f8228835fd",
-      "link_qa": "4 links grounded in published WordPress search records; external HTTP and canonical response not verified",
+      "link_qa": "Four internal placements verified public HTTP and canonical via run 48656449378",
       "smartchart": {
         "format": "none",
         "reason": "No numerical repeatability series in draft; avoid invented calibration curve.",
@@ -581,13 +718,13 @@
         "contextual": true
       },
       "production_route_test": {
-        "state": "passed_isolated_fixture",
-        "run": 48638540390,
-        "report_artifact": 16451626984,
+        "state": "passed_isolated_media_fixture",
+        "run": 48659998069,
+        "report_artifact": 16461922610,
         "public_live": false
       },
       "photo_recovery": {
-        "state": "no_approved_separate_photo"
+        "state": "authentic_separate_photo_review_candidate_rendered_and_inspected_not_publication_approved"
       },
       "visual_recovery": {
         "cover_review": {
@@ -617,12 +754,28 @@
         "video_source_page": "https://www.usgs.gov/media/videos/usgs-laboratory-analysis-and-polyfluoroalkyl-substances-pfas",
         "caption": "USGS's PFAS laboratory overview, predating the sensor study.",
         "placement": "After How molecular recognition becomes an electrical signal",
-        "status": "official video page identified; YouTube individual URL, spoken language and playback not independently certified"
+        "status": "official video page identified; YouTube individual URL, spoken language and playback not independently certified",
+        "video": {
+          "url": "https://www.youtube.com/watch?v=qkeQwETVYjE",
+          "source": "https://www.michigan.gov/pfasresponse/engagement/resources",
+          "caption": "Michigan PFAS Action Response Team's PFAS 101 webinar; background on groundwater contamination and analytical testing.",
+          "placement": "In a distinct relevant technical narrative section",
+          "status": "Individual source identified; actual spoken English, embed and playback still require independent verification"
+        },
+        "social": {
+          "provider": "linkedin",
+          "url": "https://www.linkedin.com/posts/waterresearch_water-research-science-activity-7318333659323736065-jXwR",
+          "caption": "Water Research Foundation's earlier total-fluorine screening work; a different method from the USGS electrochemical sensor.",
+          "placement": "Distinct relevant narrative section",
+          "status": "Individual public post identified; native rendering pending"
+        }
       },
       "photo_attribution": [
         {
           "kind": "cover",
           "status": "attribution_text_prepared",
+          "filename": "story-06-cover-REVIEW.webp",
+          "artifact_id": 16456076285,
           "caption": "USGS water sampling during the 2010 Deepwater Horizon response; archival context, not the 2026 PFAS study.",
           "creator": "U.S. Geological Survey from Reston, VA, USA",
           "license": "Public domain",
@@ -631,12 +784,29 @@
         {
           "kind": "photo",
           "status": "attribution_text_prepared",
+          "filename": "story-06-photo-REVIEW.webp",
+          "artifact_id": 16456076285,
           "caption": "Contextual water and analytical research equipment; not the specific USGS sensor.",
           "creator": "CORE Education",
           "license": "CC BY 4.0",
           "source": "https://commons.wikimedia.org/wiki/File:Water_samples_from_a_treatment_plant.jpg"
         }
-      ]
+      ],
+      "external_media_qa": {
+        "run": 48660117180,
+        "watch_http": 200,
+        "watch_playback": false,
+        "embed_playback": false,
+        "spoken_english": "unverified",
+        "youtube_oembed_http": 200,
+        "social_provider": "linkedin",
+        "social_http": 200,
+        "social_oembed_http": null,
+        "native_render_verified": false
+      },
+      "duplicate": {
+        "state": "targeted published WordPress search no obvious same-event result; not exhaustive"
+      }
     },
     {
       "number": 7,
@@ -648,12 +818,9 @@
       "words": 472,
       "source": "https://www.prnewswire.com/news-releases/hyperhands-debuts-world-first-pin-free-tendon-driven-f1-dexterous-hand-at-gitex-global-2026-bringing-commercial-orders-and-global-ambitions-to-dubai-302962120.html",
       "missing": [
-        "four verified internal links",
-        "canonical WebP cover and separate photo",
-        "social and English video embeds; playback",
-        "SmartChart catalog review",
-        "mobile rendering",
-        "WordPress and cross-repository duplicate check",
+        "final publication image rights and attribution placement",
+        "actual English video playback and native social rendering",
+        "final editorial and cross-repository duplicate/rotation certification",
         "publication and three-repository archival"
       ],
       "text_audit": {
@@ -669,7 +836,7 @@
         "public_link_canonical_check": "all saved links passed public HTTP/canonical probe in workflow 48656449378"
       },
       "previous_commit": "fb3c806d904a9777fe7bac0a08e6020e057399f9",
-      "link_qa": "4 links grounded in published WordPress search records; external HTTP and canonical response not verified",
+      "link_qa": "Four internal placements verified public HTTP and canonical via run 48656449378",
       "smartchart": {
         "format": "none",
         "reason": "37 degrees of freedom and three-minute replacement are different units; no benchmark series.",
@@ -680,13 +847,13 @@
         "contextual": true
       },
       "production_route_test": {
-        "state": "passed_isolated_fixture",
-        "run": 48638540390,
-        "report_artifact": 16451626984,
+        "state": "passed_isolated_media_fixture",
+        "run": 48659998069,
+        "report_artifact": 16461922610,
         "public_live": false
       },
       "photo_recovery": {
-        "state": "no_approved_separate_photo"
+        "state": "authentic_separate_photo_review_candidate_rendered_and_inspected_not_publication_approved"
       },
       "visual_recovery": {
         "cover_review": {
@@ -718,12 +885,21 @@
           "caption": "Contextual coverage of the F1 robotic hand unveiled at GITEX; performance claims remain manufacturer claims.",
           "placement": "After How tendon transmission works",
           "status": "individual video found; spoken English and playback not certified"
+        },
+        "social": {
+          "provider": "linkedin",
+          "url": "https://www.linkedin.com/posts/jonathanstephens_robotics-humanoid-activity-7481038678757126144-mqrR",
+          "caption": "A contextual discussion of a competing 1X tendon-driven robot hand; not independent validation of F1 performance.",
+          "placement": "Distinct relevant narrative section",
+          "status": "Individual public post identified; native rendering pending"
         }
       },
       "photo_attribution": [
         {
           "kind": "cover",
           "status": "attribution_text_prepared",
+          "filename": "story-07-cover-REVIEW.webp",
+          "artifact_id": 16456076285,
           "caption": "Contextual robotic manipulation hardware; not the F1 model.",
           "creator": "NASA",
           "license": "Public domain",
@@ -732,12 +908,29 @@
         {
           "kind": "photo",
           "status": "attribution_text_prepared",
+          "filename": "story-07-photo-REVIEW.webp",
+          "artifact_id": 16456076285,
           "caption": "Contextual robotic manipulation hardware; not the F1 model.",
           "creator": "Robert Markowitz",
           "license": "Public domain",
           "source": "https://commons.wikimedia.org/wiki/File:Robonaut_and_astronaut_hand_shake.jpg"
         }
-      ]
+      ],
+      "external_media_qa": {
+        "run": 48660117180,
+        "watch_http": 200,
+        "watch_playback": false,
+        "embed_playback": false,
+        "spoken_english": "unverified",
+        "youtube_oembed_http": 200,
+        "social_provider": "linkedin",
+        "social_http": 200,
+        "social_oembed_http": null,
+        "native_render_verified": false
+      },
+      "duplicate": {
+        "state": "targeted published WordPress search no obvious same-event result; not exhaustive"
+      }
     },
     {
       "number": 8,
@@ -749,12 +942,9 @@
       "words": 469,
       "source": "https://www.quobly.io/press-releases/quobly-expands-series-a-to-e140-million-152-million-to-accelerate-commercialization-of-its-silicon-based-quantum-computer/",
       "missing": [
-        "four verified internal links",
-        "canonical WebP cover and separate photo",
-        "social and English video embeds; playback",
-        "SmartChart catalog review",
-        "mobile rendering",
-        "WordPress and cross-repository duplicate check",
+        "final publication image rights and attribution placement",
+        "actual English video playback and native social rendering",
+        "final editorial and cross-repository duplicate/rotation certification",
         "publication and three-repository archival"
       ],
       "text_audit": {
@@ -770,7 +960,7 @@
         "public_link_canonical_check": "all saved links passed public HTTP/canonical probe in workflow 48656449378"
       },
       "previous_commit": "8eb86e8f2d6c8d7097a885a386bbd4c4f2e2b20c",
-      "link_qa": "4 links grounded in published WordPress search records; external HTTP and canonical response not verified",
+      "link_qa": "Four internal placements verified public HTTP and canonical via run 48656449378",
       "smartchart": {
         "format": "waterfall",
         "reason": "Funding €115m prior implied by €140m total minus €25m addition; do not mix funding with physical/logical qubits.",
@@ -808,13 +998,13 @@
         "contextual": true
       },
       "production_route_test": {
-        "state": "passed_isolated_fixture",
-        "run": 48638540390,
-        "report_artifact": 16451626984,
+        "state": "passed_isolated_media_fixture",
+        "run": 48659998069,
+        "report_artifact": 16461922610,
         "public_live": false
       },
       "photo_recovery": {
-        "state": "no_approved_separate_photo"
+        "state": "authentic_separate_photo_review_candidate_rendered_and_inspected_not_publication_approved"
       },
       "visual_recovery": {
         "cover_review": {
@@ -845,13 +1035,23 @@
           "url": "https://www.linkedin.com/posts/quobly_today-quobly-announces-a-115-million-activity-7467802256046911489-C9e_",
           "caption": "Quobly's previous €115 million financing announcement, before the expansion to €140 million.",
           "placement": "Adjacent to the relevant technical section, distinct from video and photograph",
-          "status": "Individual source post identified; native rendering unverified"
+          "status": "Individual source post identified; native rendering unverified",
+          "provider": "linkedin"
+        },
+        "video": {
+          "url": "https://www.youtube.com/watch?v=tAFQQ7m4RKI",
+          "source": "https://www.youtube.com/watch?v=tAFQQ7m4RKI",
+          "caption": "From First Principles discussion of silicon spin qubits, quantum-dot hardware and scaling; a researcher perspective, not a Quobly benchmark.",
+          "placement": "In a distinct relevant technical narrative section",
+          "status": "Individual source identified; actual spoken English, embed and playback still require independent verification"
         }
       },
       "photo_attribution": [
         {
           "kind": "cover",
           "status": "attribution_text_prepared",
+          "filename": "story-08-cover-REVIEW.webp",
+          "artifact_id": 16456815026,
           "caption": "Contextual quantum and semiconductor equipment; not a Quobly processor.",
           "creator": "UCL Mathematical & Physical Sciences from London, UK",
           "license": "CC BY 2.0",
@@ -860,12 +1060,29 @@
         {
           "kind": "photo",
           "status": "attribution_text_prepared",
+          "filename": "story-08-photo-REVIEW.webp",
+          "artifact_id": 16456815026,
           "caption": "Dr. James R. Gaines with an early dilution refrigerator at Ohio State in 1968; historical context, not Quobly equipment.",
           "creator": "Wolfgang$318",
           "license": "CC BY-SA 4.0",
           "source": "https://commons.wikimedia.org/wiki/File:Dr_Gaines_with_Dilution_Refrigerator.jpg"
         }
-      ]
+      ],
+      "external_media_qa": {
+        "run": 48660117180,
+        "watch_http": 200,
+        "watch_playback": false,
+        "embed_playback": false,
+        "spoken_english": "unverified",
+        "youtube_oembed_http": 200,
+        "social_provider": "linkedin",
+        "social_http": 200,
+        "social_oembed_http": null,
+        "native_render_verified": false
+      },
+      "duplicate": {
+        "state": "targeted published WordPress search no obvious same-event result; not exhaustive"
+      }
     },
     {
       "number": 9,
@@ -877,12 +1094,9 @@
       "words": 500,
       "source": "https://tier4.co.jp/en/updates/press-release/20261209-tieriv-to-develop-autonomous-transport-infrastructure",
       "missing": [
-        "four verified internal links",
-        "canonical WebP cover and separate photo",
-        "social and English video embeds; playback",
-        "SmartChart catalog review",
-        "mobile rendering",
-        "WordPress and cross-repository duplicate check",
+        "final publication image rights and attribution placement",
+        "actual English video playback and native social rendering",
+        "final editorial and cross-repository duplicate/rotation certification",
         "publication and three-repository archival"
       ],
       "text_audit": {
@@ -898,7 +1112,7 @@
         "public_link_canonical_check": "all saved links passed public HTTP/canonical probe in workflow 48656449378"
       },
       "previous_commit": "20b7a73980d51228a6516c6dff45b6119679b4f3",
-      "link_qa": "4 links grounded in published WordPress search records; external HTTP and canonical response not verified",
+      "link_qa": "Four internal placements verified public HTTP and canonical via run 48656449378",
       "smartchart": {
         "format": "none",
         "reason": "No measured freight runs or intervention rates.",
@@ -913,13 +1127,13 @@
         "contextual": true
       },
       "production_route_test": {
-        "state": "passed_isolated_fixture",
-        "run": 48638540390,
-        "report_artifact": 16451626984,
+        "state": "passed_isolated_media_fixture",
+        "run": 48659998069,
+        "report_artifact": 16461922610,
         "public_live": false
       },
       "photo_recovery": {
-        "state": "no_approved_separate_photo"
+        "state": "authentic_separate_photo_review_candidate_rendered_and_inspected_not_publication_approved"
       },
       "visual_recovery": {
         "cover_review": {
@@ -947,21 +1161,57 @@
       "photo_attribution": [
         {
           "kind": "cover",
-          "status": "hold",
-          "caption": "Contextual freight infrastructure; not TIER IV's demonstration.",
-          "creator": "Unknown author Unknown author",
-          "license": "Public domain",
+          "status": "attribution_text_prepared",
+          "filename": "story-09-cover-REVIEW.webp",
+          "artifact_id": 16456815026,
+          "caption": "Archival U.S. container truck photograph, not a TIER IV or Suzuyo vehicle or demonstration.",
+          "creator": "U.S. Federal Motor Carrier Safety Administration (individual photographer unidentified)",
+          "license": "Public domain in the United States (U.S. federal government work); Public Domain Mark 1.0",
           "source": "https://commons.wikimedia.org/wiki/File:Transport_truck_and_container.jpg"
         },
         {
           "kind": "photo",
           "status": "attribution_text_prepared",
+          "filename": "story-09-photo-REVIEW.webp",
+          "artifact_id": 16456815026,
           "caption": "Port of Miami container terminal, not the Japanese autonomous freight corridor.",
           "creator": "James R. Tourtellotte",
           "license": "Public domain",
           "source": "https://commons.wikimedia.org/wiki/File:Aerial_photograph_of_the_Port_of_Miami_Container_Port.jpg"
         }
-      ]
+      ],
+      "media_candidate_record": {
+        "number": 9,
+        "social": {
+          "provider": "linkedin",
+          "url": "https://www.linkedin.com/posts/tier-iv-inc_tieriv-autonomousdriving-truck-activity-7436584309454671872-oap3",
+          "caption": "TIER IV's earlier semi-trailer pilot with Yamato Transport, separate from the Suzuyo program.",
+          "placement": "Adjacent to the relevant narrative in a distinct section",
+          "status": "Public individual post found; native rendering not yet verified"
+        },
+        "video": {
+          "url": "https://www.youtube.com/watch?v=HorirfS-Euc",
+          "source": "https://www.youtube.com/watch?v=HorirfS-Euc",
+          "caption": "TIER IV engineer Simon Thompson explains Autoware's modular research platform at IEEE IV 2025, not footage of the upcoming Suzuyo trials.",
+          "placement": "Distinct relevant technical section",
+          "status": "Individual source identified; actual spoken English and playback not yet verified"
+        }
+      },
+      "external_media_qa": {
+        "run": 48660117180,
+        "watch_http": 200,
+        "watch_playback": false,
+        "embed_playback": false,
+        "spoken_english": "unverified",
+        "youtube_oembed_http": 200,
+        "social_provider": "linkedin",
+        "social_http": 200,
+        "social_oembed_http": null,
+        "native_render_verified": false
+      },
+      "duplicate": {
+        "state": "targeted published WordPress search no obvious same-event result; not exhaustive"
+      }
     },
     {
       "number": 10,
@@ -973,12 +1223,9 @@
       "words": 470,
       "source": "https://www.prnewswire.com/news-releases/electra-selects-bold-to-supply-advanced-batteries-for-its-hybrid-electric-el9-ultra-short-aircraft-302962250.html",
       "missing": [
-        "four verified internal links",
-        "canonical WebP cover and separate photo",
-        "social and English video embeds; playback",
-        "SmartChart catalog review",
-        "mobile rendering",
-        "WordPress and cross-repository duplicate check",
+        "final publication image rights and attribution placement",
+        "actual English video playback and native social rendering",
+        "final editorial and cross-repository duplicate/rotation certification",
         "publication and three-repository archival"
       ],
       "text_audit": {
@@ -994,7 +1241,7 @@
         "public_link_canonical_check": "all saved links passed public HTTP/canonical probe in workflow 48656449378"
       },
       "previous_commit": "e04c515b17b0a9ab159a3c22c2301fb21ced94a5",
-      "link_qa": "4 links grounded in published WordPress search records; external HTTP and canonical response not verified",
+      "link_qa": "Four internal placements verified public HTTP and canonical via run 48656449378",
       "smartchart": {
         "format": "none",
         "reason": "No battery energy or power rating in draft.",
@@ -1005,13 +1252,13 @@
         "contextual": true
       },
       "production_route_test": {
-        "state": "passed_isolated_fixture",
-        "run": 48638540390,
-        "report_artifact": 16451626984,
+        "state": "passed_isolated_media_fixture",
+        "run": 48659998069,
+        "report_artifact": 16461922610,
         "public_live": false
       },
       "photo_recovery": {
-        "state": "no_approved_separate_photo"
+        "state": "authentic_separate_photo_review_candidate_rendered_and_inspected_not_publication_approved"
       },
       "visual_recovery": {
         "cover_review": {
@@ -1049,13 +1296,16 @@
           "url": "https://www.linkedin.com/posts/electra-aero_clearing-the-el9-for-takeoff-with-fly-by-wire-activity-7434265306023337984-hCZf",
           "caption": "Electra discusses EL9 fly-by-wire and power reserves; earlier manufacturer claims, not certification.",
           "placement": "Adjacent to the relevant technical section, distinct from video and photograph",
-          "status": "Individual source post identified; native rendering unverified"
+          "status": "Individual source post identified; native rendering unverified",
+          "provider": "linkedin"
         }
       },
       "photo_attribution": [
         {
           "kind": "cover",
           "status": "attribution_text_prepared",
+          "filename": "story-10-cover-REVIEW.webp",
+          "artifact_id": 16456815026,
           "caption": "NASA X-57 electric aircraft ground testing, not Electra's EL9.",
           "creator": "NASA Armstrong Flight Research Center / NASA/Lauren Hughes",
           "license": "Public domain",
@@ -1064,12 +1314,29 @@
         {
           "kind": "photo",
           "status": "attribution_text_prepared",
+          "filename": "story-10-photo-REVIEW.webp",
+          "artifact_id": 16456815026,
           "caption": "NASA X-57 battery-powered motor testing, not Electra's EL9.",
           "creator": "NASA Armstrong Flight Research Center / NASA/Lauren Hughes",
           "license": "Public domain",
           "source": "https://commons.wikimedia.org/wiki/File:X-57_Motor_Spin_Test_on_Aircraft_Battery_(AFRC2022-0131-10).jpg"
         }
-      ]
+      ],
+      "external_media_qa": {
+        "run": 48660117180,
+        "watch_http": 200,
+        "watch_playback": false,
+        "embed_playback": false,
+        "spoken_english": "unverified",
+        "youtube_oembed_http": 200,
+        "social_provider": "linkedin",
+        "social_http": 200,
+        "social_oembed_http": null,
+        "native_render_verified": false
+      },
+      "duplicate": {
+        "state": "targeted published WordPress search no obvious same-event result; not exhaustive"
+      }
     },
     {
       "number": 11,
@@ -1081,12 +1348,9 @@
       "words": 492,
       "source": "https://opensource.googleblog.com/2026/12/collaborate-code-create-gsoc-2027-is-here.html",
       "missing": [
-        "four verified internal links",
-        "canonical WebP cover and separate photo",
-        "social and English video embeds; playback",
-        "SmartChart catalog review",
-        "mobile rendering",
-        "WordPress and cross-repository duplicate check",
+        "final publication image rights and attribution placement",
+        "actual English video playback and native social rendering",
+        "final editorial and cross-repository duplicate/rotation certification",
         "publication and three-repository archival"
       ],
       "text_audit": {
@@ -1102,7 +1366,7 @@
         "public_link_canonical_check": "all saved links passed public HTTP/canonical probe in workflow 48656449378"
       },
       "previous_commit": "c52920ddd9d1d581d3315326f6729858b1168e3c",
-      "link_qa": "4 links grounded in published WordPress search records; external HTTP and canonical response not verified",
+      "link_qa": "Four internal placements verified public HTTP and canonical via run 48656449378",
       "smartchart": {
         "format": "gantt",
         "reason": "Application period Jan 18–Feb 2 2027; other phases described only approximately, avoid false date precision. Prefer text until official schedule is retrieved.",
@@ -1113,13 +1377,13 @@
         "contextual": true
       },
       "production_route_test": {
-        "state": "passed_isolated_fixture",
-        "run": 48638540390,
-        "report_artifact": 16451626984,
+        "state": "passed_isolated_media_fixture",
+        "run": 48659998069,
+        "report_artifact": 16461922610,
         "public_live": false
       },
       "photo_recovery": {
-        "state": "no_approved_separate_photo"
+        "state": "authentic_separate_photo_review_candidate_rendered_and_inspected_not_publication_approved"
       },
       "visual_recovery": {
         "cover_review": {
@@ -1151,12 +1415,21 @@
           "caption": "Introductory overview of Google Summer of Code; predates the 2027 announcement.",
           "placement": "After Learning inside an existing codebase",
           "status": "individual video found; speaker language and playback pending"
+        },
+        "social": {
+          "provider": "reddit",
+          "url": "https://www.reddit.com/r/gsoc_2027/comments/1y9361n/how_should_a_beginner_prepare_for_google_summer/",
+          "caption": "Community discussion about preparation for GSoC 2027; official eligibility and deadlines come from Google.",
+          "placement": "Adjacent to the relevant narrative in a distinct section",
+          "status": "Public individual post found; native rendering not yet verified"
         }
       },
       "photo_attribution": [
         {
           "kind": "cover",
           "status": "attribution_text_prepared",
+          "filename": "story-11-cover-REVIEW.webp",
+          "artifact_id": 16456815026,
           "caption": "Contextual programming workspace; not a Google event.",
           "creator": "Negative Space",
           "license": "CC0",
@@ -1165,12 +1438,29 @@
         {
           "kind": "photo",
           "status": "attribution_text_prepared",
+          "filename": "story-11-photo-REVIEW.webp",
+          "artifact_id": 16456815026,
           "caption": "Contextual programming workspace; not a Google event.",
           "creator": "Free-Photos from Pixabay",
           "license": "CC0",
           "source": "https://commons.wikimedia.org/wiki/File:ComputerProgrammer.jpg"
         }
-      ]
+      ],
+      "external_media_qa": {
+        "run": 48660117180,
+        "watch_http": 200,
+        "watch_playback": false,
+        "embed_playback": false,
+        "spoken_english": "unverified",
+        "youtube_oembed_http": 200,
+        "social_provider": "reddit",
+        "social_http": 403,
+        "social_oembed_http": 200,
+        "native_render_verified": false
+      },
+      "duplicate": {
+        "state": "targeted published WordPress search no obvious same-event result; not exhaustive"
+      }
     },
     {
       "number": 12,
@@ -1183,12 +1473,9 @@
       "source": "https://www.delloro.com/newsroom/ethernet-adapter-and-smart-nic-market-revenue-3q-2026/",
       "source_date": "2026-12-09",
       "missing": [
-        "four verified internal links",
-        "canonical single-watermark 1200x630 WebP cover and separate genuine photo",
-        "coherent social and English video embeds; playback",
-        "SmartChart catalog review and appropriate visual",
-        "desktop/mobile rendering",
-        "WordPress and cross-repository duplicate screening",
+        "final publication image rights and attribution placement",
+        "actual English video playback and native social rendering",
+        "final editorial and cross-repository duplicate/rotation certification",
         "publication and three-repository archival"
       ],
       "text_audit": {
@@ -1204,7 +1491,7 @@
         "public_link_canonical_check": "all saved links passed public HTTP/canonical probe in workflow 48656449378"
       },
       "previous_commit": "36ea2f832fac6cf956f60917389dc61be754a14f",
-      "link_qa": "4 links grounded in published WordPress search records; external HTTP and canonical response not verified",
+      "link_qa": "Four internal placements verified public HTTP and canonical via run 48656449378",
       "smartchart": {
         "format": "none",
         "reason": "Revenue exceeds $6bn; previous value only approximately described, no invented quarter estimate.",
@@ -1215,13 +1502,13 @@
         "contextual": true
       },
       "production_route_test": {
-        "state": "passed_isolated_fixture",
-        "run": 48638540390,
-        "report_artifact": 16451626984,
+        "state": "passed_isolated_media_fixture",
+        "run": 48659998069,
+        "report_artifact": 16461922610,
         "public_live": false
       },
       "photo_recovery": {
-        "state": "no_approved_separate_photo"
+        "state": "authentic_separate_photo_review_candidate_rendered_and_inspected_not_publication_approved"
       },
       "visual_recovery": {
         "cover_review": {
@@ -1250,6 +1537,8 @@
         {
           "kind": "cover",
           "status": "attribution_text_prepared",
+          "filename": "story-12-cover-REVIEW.webp",
+          "artifact_id": 16456815026,
           "caption": "Contextual networking equipment; not a measurement of market revenue.",
           "creator": "Gideonwills44",
           "license": "CC BY-SA 4.0",
@@ -1257,13 +1546,47 @@
         },
         {
           "kind": "photo",
-          "status": "hold",
-          "caption": "Legacy copper Ethernet switch and RJ45 cabling, illustrating conventional network connectivity rather than 800 Gbps AI adapters.",
-          "creator": "Raysonho @ Open Grid Scheduler / Grid Engine",
-          "license": "CC0",
-          "source": "https://commons.wikimedia.org/wiki/File:EthernetSwitch.jpg"
+          "status": "attribution_text_prepared",
+          "filename": "story-12-photo-FINAL-REVIEW.webp",
+          "artifact_id": 16461581034,
+          "caption": "Historical dual-port 10 Gigabit Ethernet adapter with SFP+ connectors, not an 800 Gbps AI adapter or a market-revenue measurement.",
+          "creator": "Dmitry Nosachev",
+          "license": "CC BY-SA 4.0",
+          "source": "https://commons.wikimedia.org/wiki/File:Emulex_OCe14102-NX_10gbe_nic.jpg"
         }
-      ]
+      ],
+      "media_candidate_record": {
+        "number": 12,
+        "video": {
+          "url": "https://www.youtube.com/watch?v=iljR1wrobLg",
+          "source": "https://www.youtube.com/watch?v=iljR1wrobLg",
+          "caption": "IP Infusion and Edgecore's technical webinar on 800G Ethernet fabrics and AI networking; not the December market report.",
+          "placement": "In a distinct relevant technical narrative section",
+          "status": "Individual source identified; actual spoken English, embed and playback still require independent verification"
+        },
+        "social": {
+          "provider": "linkedin",
+          "url": "https://www.linkedin.com/posts/delloro-group_datacenterswitch-aicluster-aibackendnetworks-activity-7467545597680472064-5v_s",
+          "caption": "Dell'Oro's earlier Ethernet AI scale-out switch-market discussion, distinct from adapter revenue.",
+          "placement": "Distinct relevant narrative section",
+          "status": "Individual public post identified; native rendering pending"
+        }
+      },
+      "external_media_qa": {
+        "run": 48660117180,
+        "watch_http": 200,
+        "watch_playback": false,
+        "embed_playback": false,
+        "spoken_english": "unverified",
+        "youtube_oembed_http": 200,
+        "social_provider": "linkedin",
+        "social_http": 200,
+        "social_oembed_http": null,
+        "native_render_verified": false
+      },
+      "duplicate": {
+        "state": "targeted published WordPress search no obvious same-event result; not exhaustive"
+      }
     },
     {
       "number": 13,
@@ -1276,12 +1599,9 @@
       "source": "https://aapnews.aap.com.au/aapreleases/cision20261207AE12368",
       "source_date": "2026-12-08",
       "missing": [
-        "four verified internal links",
-        "canonical single-watermark 1200x630 WebP cover and separate genuine photo",
-        "coherent social and English video embeds; playback",
-        "SmartChart catalog review and appropriate visual",
-        "desktop/mobile rendering",
-        "WordPress and cross-repository duplicate screening",
+        "final publication image rights and attribution placement",
+        "actual English video playback and native social rendering",
+        "final editorial and cross-repository duplicate/rotation certification",
         "publication and three-repository archival"
       ],
       "text_audit": {
@@ -1297,7 +1617,7 @@
         "public_link_canonical_check": "all saved links passed public HTTP/canonical probe in workflow 48656449378"
       },
       "previous_commit": "08a3669bd3ea84fc9daa194ea70631aa2691e984",
-      "link_qa": "4 links grounded in published WordPress search records; external HTTP and canonical response not verified",
+      "link_qa": "Four internal placements verified public HTTP and canonical via run 48656449378",
       "smartchart": {
         "format": "none",
         "reason": "8K/60 fps is target spec, no comparable measured latency.",
@@ -1308,13 +1628,13 @@
         "contextual": true
       },
       "production_route_test": {
-        "state": "passed_isolated_fixture",
-        "run": 48638540390,
-        "report_artifact": 16451626984,
+        "state": "passed_isolated_media_fixture",
+        "run": 48659998069,
+        "report_artifact": 16461922610,
         "public_live": false
       },
       "photo_recovery": {
-        "state": "no_approved_separate_photo"
+        "state": "authentic_separate_photo_review_candidate_rendered_and_inspected_not_publication_approved"
       },
       "visual_recovery": {
         "cover_review": {
@@ -1343,6 +1663,8 @@
         {
           "kind": "cover",
           "status": "attribution_text_prepared",
+          "filename": "story-13-cover-REVIEW.webp",
+          "artifact_id": 16456815026,
           "caption": "Contextual video processing equipment; not VeriSilicon IP.",
           "creator": "Knelstrom",
           "license": "CC0",
@@ -1351,12 +1673,46 @@
         {
           "kind": "photo",
           "status": "attribution_text_prepared",
+          "filename": "story-13-photo-REVIEW.webp",
+          "artifact_id": 16456815026,
           "caption": "Contextual video processing equipment; not VeriSilicon IP.",
           "creator": "Nick Stathas",
           "license": "CC BY-SA 4.0",
           "source": "https://commons.wikimedia.org/wiki/File:A_Complex_Graphics_Card.jpg"
         }
-      ]
+      ],
+      "media_candidate_record": {
+        "number": 13,
+        "video": {
+          "url": "https://www.youtube.com/watch?v=XA-tQpQqD7U",
+          "source": "https://arstechnica.com/gadgets/2023/03/nvidias-new-ai-upscaling-tech-makes-low-res-videos-look-sharper-in-chrome-edge/",
+          "caption": "NVIDIA's 2023 RTX Video Super Resolution demonstration, illustrating a different implementation of AI video enhancement, not VeriSilicon IP.",
+          "placement": "In a distinct relevant technical narrative section",
+          "status": "Individual source identified; actual spoken English, embed and playback still require independent verification"
+        },
+        "social": {
+          "provider": "reddit",
+          "url": "https://www.reddit.com/r/upscaling/comments/1xh9zab/ive_tested_11_video_upscaling_models/",
+          "caption": "Community observations on different video enhancement tools; explicitly anecdotal, not a controlled benchmark.",
+          "placement": "Distinct relevant narrative section",
+          "status": "Individual public post identified; native rendering pending"
+        }
+      },
+      "external_media_qa": {
+        "run": 48660117180,
+        "watch_http": 200,
+        "watch_playback": false,
+        "embed_playback": false,
+        "spoken_english": "unverified",
+        "youtube_oembed_http": 200,
+        "social_provider": "reddit",
+        "social_http": 403,
+        "social_oembed_http": 200,
+        "native_render_verified": false
+      },
+      "duplicate": {
+        "state": "targeted published WordPress search no obvious same-event result; not exhaustive"
+      }
     },
     {
       "number": 14,
@@ -1369,12 +1725,9 @@
       "source": "https://group14.technology/resources/press-releases/group14-and-amprius-scale-u-s-battery-supply-chain-to-power-next-gen-defense-and-drone-applications/",
       "source_date": "2026-12-08",
       "missing": [
-        "four verified internal links",
-        "canonical single-watermark 1200x630 WebP cover and separate genuine photo",
-        "coherent social and English video embeds; playback",
-        "SmartChart catalog review and appropriate visual",
-        "desktop/mobile rendering",
-        "WordPress and cross-repository duplicate screening",
+        "final publication image rights and attribution placement",
+        "actual English video playback and native social rendering",
+        "final editorial and cross-repository duplicate/rotation certification",
         "publication and three-repository archival"
       ],
       "text_audit": {
@@ -1390,7 +1743,7 @@
         "public_link_canonical_check": "all saved links passed public HTTP/canonical probe in workflow 48656449378"
       },
       "previous_commit": "6d84c61771d9b7af68c17d0aa75eba044cbe0440",
-      "link_qa": "4 links grounded in published WordPress search records; external HTTP and canonical response not verified",
+      "link_qa": "Four internal placements verified public HTTP and canonical via run 48656449378",
       "smartchart": {
         "format": "none",
         "reason": "No measured new cell results or disclosed contract amount.",
@@ -1401,14 +1754,13 @@
         "contextual": true
       },
       "production_route_test": {
-        "state": "passed_isolated_fixture",
-        "run": 48638540390,
-        "report_artifact": 16451626984,
+        "state": "passed_isolated_media_fixture",
+        "run": 48659998069,
+        "report_artifact": 16461922610,
         "public_live": false
       },
       "photo_recovery": {
-        "state": "rejected_first_pass",
-        "reason": "Unrelated Hydra moon image"
+        "state": "authentic_separate_photo_review_candidate_rendered_and_inspected_not_publication_approved"
       },
       "visual_recovery": {
         "cover_review": {
@@ -1439,13 +1791,23 @@
           "url": "https://www.linkedin.com/posts/group14-technologies_supplychainsecurity-energyindependence-activity-7429952036961599489-vuAy",
           "caption": "Group14's earlier manufacturing and regional supply-chain discussion.",
           "placement": "Adjacent to the relevant technical section, distinct from video and photograph",
-          "status": "Individual source post identified; native rendering unverified"
+          "status": "Individual source post identified; native rendering unverified",
+          "provider": "linkedin"
+        },
+        "video": {
+          "url": "https://www.youtube.com/watch?v=D_WFXtz44pY",
+          "source": "https://www.youtube.com/watch?v=D_WFXtz44pY",
+          "caption": "Discussion of silicon-carbon anode energy density, swelling and Group14's composite structure; not independent validation of the December contract.",
+          "placement": "In a distinct relevant technical narrative section",
+          "status": "Individual source identified; actual spoken English, embed and playback still require independent verification"
         }
       },
       "photo_attribution": [
         {
           "kind": "cover",
           "status": "attribution_text_prepared",
+          "filename": "story-14-cover-REVIEW.webp",
+          "artifact_id": 16456650398,
           "caption": "Contextual battery research; not Group14 or Amprius production.",
           "creator": "Idaho National Laboratory",
           "license": "CC BY 2.0",
@@ -1454,12 +1816,29 @@
         {
           "kind": "photo",
           "status": "attribution_text_prepared",
+          "filename": "story-14-photo-REVIEW.webp",
+          "artifact_id": 16456650398,
           "caption": "Contextual battery research; not Group14 or Amprius production.",
           "creator": "Harisjhon",
           "license": "CC0",
           "source": "https://commons.wikimedia.org/wiki/File:Lithium_ion_battery.jpg"
         }
-      ]
+      ],
+      "external_media_qa": {
+        "run": 48660117180,
+        "watch_http": 200,
+        "watch_playback": false,
+        "embed_playback": false,
+        "spoken_english": "unverified",
+        "youtube_oembed_http": 200,
+        "social_provider": "linkedin",
+        "social_http": 200,
+        "social_oembed_http": null,
+        "native_render_verified": false
+      },
+      "duplicate": {
+        "state": "targeted published WordPress search no obvious same-event result; not exhaustive"
+      }
     },
     {
       "number": 15,
@@ -1472,12 +1851,9 @@
       "source": "https://www.globenewswire.com/news-release/2026/12/09/3418577/0/en/solutions30-continues-to-deploy-its-diversification-into-energy-in-spain.html",
       "source_date": "2026-12-09",
       "missing": [
-        "four verified internal links",
-        "canonical single-watermark 1200x630 WebP cover and separate genuine photo",
-        "coherent social and English video embeds; playback",
-        "SmartChart catalog review and appropriate visual",
-        "desktop/mobile rendering",
-        "WordPress and cross-repository duplicate screening",
+        "final publication image rights and attribution placement",
+        "actual English video playback and native social rendering",
+        "final editorial and cross-repository duplicate/rotation certification",
         "publication and three-repository archival"
       ],
       "text_audit": {
@@ -1493,7 +1869,7 @@
         "public_link_canonical_check": "all saved links passed public HTTP/canonical probe in workflow 48656449378"
       },
       "previous_commit": "29802bd746381eeb21216c432057b015d829b0eb",
-      "link_qa": "4 links grounded in published WordPress search records; external HTTP and canonical response not verified",
+      "link_qa": "Four internal placements verified public HTTP and canonical via run 48656449378",
       "smartchart": {
         "format": "dumbbell",
         "reason": "340–520 initial installation projection, not actual; separate 6,000-home program target.",
@@ -1528,13 +1904,13 @@
         "contextual": true
       },
       "production_route_test": {
-        "state": "passed_isolated_fixture",
-        "run": 48638540390,
-        "report_artifact": 16451626984,
+        "state": "passed_isolated_media_fixture",
+        "run": 48659998069,
+        "report_artifact": 16461922610,
         "public_live": false
       },
       "photo_recovery": {
-        "state": "no_approved_separate_photo"
+        "state": "authentic_separate_photo_review_candidate_rendered_and_inspected_not_publication_approved"
       },
       "visual_recovery": {
         "cover_review": {
@@ -1563,6 +1939,8 @@
         {
           "kind": "cover",
           "status": "attribution_text_prepared",
+          "filename": "story-15-cover-REVIEW.webp",
+          "artifact_id": 16456650398,
           "caption": "Contextual installations; not completed Retorna Galicia projects.",
           "creator": "Fernando Tomás from Zaragoza, Spain",
           "license": "CC BY 2.0",
@@ -1571,12 +1949,46 @@
         {
           "kind": "photo",
           "status": "attribution_text_prepared",
+          "filename": "story-15-photo-REVIEW.webp",
+          "artifact_id": 16456650398,
           "caption": "Contextual installations; not completed Retorna Galicia projects.",
           "creator": "Ellen Whisk",
           "license": "CC BY-SA 4.0",
           "source": "https://commons.wikimedia.org/wiki/File:Rooftop-solar-Polaron-solar.jpg"
         }
-      ]
+      ],
+      "media_candidate_record": {
+        "number": 15,
+        "video": {
+          "url": "https://www.youtube.com/watch?v=T7fA__yLW2w",
+          "source": "https://www.youtube.com/watch?v=T7fA__yLW2w",
+          "caption": "Australian residential solar and battery installation discussion, including integration of an EV charger; not a Galicia installation.",
+          "placement": "In a distinct relevant technical narrative section",
+          "status": "Individual source identified; actual spoken English, embed and playback still require independent verification"
+        },
+        "social": {
+          "provider": "reddit",
+          "url": "https://www.reddit.com/r/solarenergy/comments/1xp8lja/how_to_get_solar_and_ev_charger_or_battery_to/",
+          "caption": "Community discussion of coordinating residential solar, batteries and vehicle charging, not advice about the Galicia project.",
+          "placement": "Distinct relevant narrative section",
+          "status": "Individual public post identified; native rendering pending"
+        }
+      },
+      "external_media_qa": {
+        "run": 48660117180,
+        "watch_http": 200,
+        "watch_playback": false,
+        "embed_playback": false,
+        "spoken_english": "unverified",
+        "youtube_oembed_http": 200,
+        "social_provider": "reddit",
+        "social_http": 403,
+        "social_oembed_http": 200,
+        "native_render_verified": false
+      },
+      "duplicate": {
+        "state": "targeted published WordPress search no obvious same-event result; not exhaustive"
+      }
     },
     {
       "number": 16,
@@ -1589,12 +2001,9 @@
       "source": "https://www.prnewswire.com/news-releases/cellid-to-showcase-latest-ar-waveguide-technology-and-next-generation-ar-glasses-at-ces-2027-302958376.html",
       "source_date": "2026-12-08",
       "missing": [
-        "four verified internal links",
-        "canonical single-watermark 1200x630 WebP cover and separate genuine photo",
-        "coherent social and English video embeds; playback",
-        "SmartChart catalog review and appropriate visual",
-        "desktop/mobile rendering",
-        "WordPress and cross-repository duplicate screening",
+        "final publication image rights and attribution placement",
+        "actual English video playback and native social rendering",
+        "final editorial and cross-repository duplicate/rotation certification",
         "publication and three-repository archival"
       ],
       "text_audit": {
@@ -1610,7 +2019,7 @@
         "public_link_canonical_check": "all saved links passed public HTTP/canonical probe in workflow 48656449378"
       },
       "previous_commit": "36120b92ef7a7473fb3863b4d2a0af8eda413fd7",
-      "link_qa": "4 new links grounded in published WordPress search records; external HTTP and canonical response not verified",
+      "link_qa": "Four internal placements verified public HTTP and canonical via run 48656449378",
       "smartchart": {
         "format": "none",
         "reason": "No quantitative comparable waveguide measurements.",
@@ -1621,13 +2030,13 @@
         "contextual": true
       },
       "production_route_test": {
-        "state": "passed_isolated_fixture",
-        "run": 48638540390,
-        "report_artifact": 16451626984,
+        "state": "passed_isolated_media_fixture",
+        "run": 48659998069,
+        "report_artifact": 16461922610,
         "public_live": false
       },
       "photo_recovery": {
-        "state": "no_approved_separate_photo"
+        "state": "authentic_separate_photo_review_candidate_rendered_and_inspected_not_publication_approved"
       },
       "visual_recovery": {
         "cover_review": {
@@ -1656,6 +2065,8 @@
         {
           "kind": "cover",
           "status": "attribution_text_prepared",
+          "filename": "story-16-cover-REVIEW.webp",
+          "artifact_id": 16456650398,
           "caption": "Contextual optical hardware; not Cellid's demonstration.",
           "creator": "Maxibu",
           "license": "CC BY-SA 4.0",
@@ -1664,12 +2075,46 @@
         {
           "kind": "photo",
           "status": "attribution_text_prepared",
+          "filename": "story-16-photo-REVIEW.webp",
+          "artifact_id": 16456650398,
           "caption": "Contextual optical hardware; not Cellid's demonstration.",
           "creator": "KickStarter",
           "license": "CC BY-SA 4.0",
           "source": "https://commons.wikimedia.org/wiki/File:Augmented_Reality_Glasses.jpg"
         }
-      ]
+      ],
+      "media_candidate_record": {
+        "number": 16,
+        "video": {
+          "url": "https://www.youtube.com/watch?v=EXhwOyxIcnE",
+          "source": "https://www.youtube.com/watch?v=EXhwOyxIcnE",
+          "caption": "Waveguide optics and total internal reflection explainer; not a demonstration of Cellid's CES products.",
+          "placement": "In a distinct relevant technical narrative section",
+          "status": "Individual source identified; actual spoken English, embed and playback still require independent verification"
+        },
+        "social": {
+          "provider": "reddit",
+          "url": "https://www.reddit.com/r/augmentedreality/comments/1ukul1h/investigating_seethrough_astigmatism_in_ar/",
+          "caption": "Community optical comparison of waveguide and birdbath systems; not validated Cellid data.",
+          "placement": "Distinct relevant narrative section",
+          "status": "Individual public post identified; native rendering pending"
+        }
+      },
+      "external_media_qa": {
+        "run": 48660117180,
+        "watch_http": 200,
+        "watch_playback": false,
+        "embed_playback": false,
+        "spoken_english": "unverified",
+        "youtube_oembed_http": 200,
+        "social_provider": "reddit",
+        "social_http": 403,
+        "social_oembed_http": 200,
+        "native_render_verified": false
+      },
+      "duplicate": {
+        "state": "targeted published WordPress search no obvious same-event result; not exhaustive"
+      }
     },
     {
       "number": 17,
@@ -1683,12 +2128,9 @@
       "source_date": "2026-12-10",
       "internal_link_count": 4,
       "missing": [
-        "live HTTP and canonical verification of internal links",
-        "canonical single-watermark WebP cover and separate genuine photo",
-        "distributed social and English video embeds; playback",
-        "SmartChart catalog review",
-        "desktop/mobile rendering",
-        "exhaustive WordPress and cross-repository duplicate screening",
+        "final publication image rights and attribution placement",
+        "actual English video playback and native social rendering",
+        "final editorial and cross-repository duplicate/rotation certification",
         "publication and three-repository archival"
       ],
       "text_audit": {
@@ -1731,20 +2173,19 @@
           "embedded_live": false
         }
       },
-      "link_qa": "Original in-body links independently confirmed by WordPress get-by-slug as published, unprotected and matching saved URLs; new related links, where present, confirmed by published search. Public HTTP still unavailable.",
+      "link_qa": "Four internal placements verified public HTTP and canonical via run 48656449378",
       "cover_recovery": {
         "state": "blocked_no_acceptable_cover",
         "contextual": true
       },
       "production_route_test": {
-        "state": "passed_isolated_fixture",
-        "run": 48638540390,
-        "report_artifact": 16451626984,
+        "state": "passed_isolated_media_fixture",
+        "run": 48659998069,
+        "report_artifact": 16461922610,
         "public_live": false
       },
       "photo_recovery": {
-        "state": "rejected_first_pass",
-        "reason": "Unrelated serial transceiver"
+        "state": "authentic_separate_photo_review_candidate_rendered_and_inspected_not_publication_approved"
       },
       "visual_recovery": {
         "cover_review": {
@@ -1777,13 +2218,16 @@
           "url": "https://www.linkedin.com/posts/enphase-energy_the-data-center-industry-is-converging-on-activity-7503437583302004738-hWB6",
           "caption": "Enphase's earlier discussion of 800 VDC architecture.",
           "placement": "After the opening discussion",
-          "status": "individual publisher post, rendering unverified"
+          "status": "individual publisher post, rendering unverified",
+          "provider": "linkedin"
         }
       },
       "photo_attribution": [
         {
           "kind": "cover",
           "status": "attribution_text_prepared",
+          "filename": "story-17-cover-REVIEW.webp",
+          "artifact_id": 16456650398,
           "caption": "Conventional substation transformer test, not Enphase solid-state transformer.",
           "creator": "Ptrump16",
           "license": "CC BY-SA 4.0",
@@ -1791,9 +2235,30 @@
         },
         {
           "kind": "photo",
-          "status": "missing"
+          "status": "attribution_text_prepared",
+          "filename": "story-17-photo-FINAL-REVIEW.webp",
+          "artifact_id": 16461581034,
+          "caption": "Conventional substation electrical transformer; not Enphase's solid-state transformer.",
+          "creator": "Wikideas1",
+          "license": "CC0",
+          "source": "https://commons.wikimedia.org/wiki/File:Transformer_at_substation.jpg"
         }
-      ]
+      ],
+      "external_media_qa": {
+        "run": 48660117180,
+        "watch_http": 200,
+        "watch_playback": false,
+        "embed_playback": false,
+        "spoken_english": "unverified",
+        "youtube_oembed_http": 200,
+        "social_provider": "linkedin",
+        "social_http": 200,
+        "social_oembed_http": null,
+        "native_render_verified": false
+      },
+      "duplicate": {
+        "state": "targeted published WordPress search no obvious same-event result; not exhaustive"
+      }
     },
     {
       "number": 18,
@@ -1807,12 +2272,9 @@
       "source_date": "2026-12-10",
       "internal_link_count": 4,
       "missing": [
-        "live HTTP and canonical verification of internal links",
-        "canonical single-watermark WebP cover and separate genuine photo",
-        "distributed social and English video embeds; playback",
-        "SmartChart catalog review",
-        "desktop/mobile rendering",
-        "exhaustive WordPress and cross-repository duplicate screening",
+        "final publication image rights and attribution placement",
+        "actual English video playback and native social rendering",
+        "final editorial and cross-repository duplicate/rotation certification",
         "publication and three-repository archival"
       ],
       "text_audit": {
@@ -1859,7 +2321,7 @@
           "embedded_live": false
         }
       },
-      "link_qa": "Original in-body links independently confirmed by WordPress get-by-slug as published, unprotected and matching saved URLs; new related links, where present, confirmed by published search. Public HTTP still unavailable.",
+      "link_qa": "Four internal placements verified public HTTP and canonical via run 48656449378",
       "cover_recovery": {
         "state": "review_candidate_rendered_not_approved",
         "batch": 3,
@@ -1869,13 +2331,13 @@
         "contextual": true
       },
       "production_route_test": {
-        "state": "passed_isolated_fixture",
-        "run": 48638540390,
-        "report_artifact": 16451626984,
+        "state": "passed_isolated_media_fixture",
+        "run": 48659998069,
+        "report_artifact": 16461922610,
         "public_live": false
       },
       "photo_recovery": {
-        "state": "no_approved_separate_photo"
+        "state": "authentic_separate_photo_review_candidate_rendered_and_inspected_not_publication_approved"
       },
       "visual_recovery": {
         "cover_review": {
@@ -1904,6 +2366,8 @@
         {
           "kind": "cover",
           "status": "attribution_text_prepared",
+          "filename": "story-18-cover-REVIEW.webp",
+          "artifact_id": 16456650398,
           "caption": "Contextual mining hardware; not PowerCompute's facility.",
           "creator": "Marko Ahtisaari",
           "license": "CC BY 2.0",
@@ -1912,12 +2376,46 @@
         {
           "kind": "photo",
           "status": "attribution_text_prepared",
+          "filename": "story-18-photo-REVIEW.webp",
+          "artifact_id": 16456650398,
           "caption": "Historical Antminer S9 ASIC miner, not a PowerCompute S21++ or its Mississippi installation.",
           "creator": "Steve Rainwater from Irving, US",
           "license": "CC BY-SA 2.0",
           "source": "https://commons.wikimedia.org/wiki/File:Antminer_ASIC_Miner.jpeg"
         }
-      ]
+      ],
+      "media_candidate_record": {
+        "number": 18,
+        "video": {
+          "url": "https://www.youtube.com/watch?v=_rdBMP1vXD4",
+          "source": "https://confpad.io/conferences/bitcoin-nairobi-2026-open-source-edition/mining-illustrated-feat-mujina-open-source-firmware",
+          "caption": "Ryan Kuester's bitcoin++ Nairobi 2026 workshop on the mining data path and ASIC operation, not PowerCompute's facility.",
+          "placement": "Distinct relevant technical section",
+          "status": "Individual source identified; actual spoken English and playback not yet verified"
+        },
+        "social": {
+          "provider": "reddit",
+          "url": "https://www.reddit.com/r/BitcoinMining/comments/1y5k49p/breakeven_power_rate_for_common_sha256_machines/",
+          "caption": "Community discussion of ASIC electricity costs under dated assumptions; not verified PowerCompute profitability.",
+          "placement": "Distinct relevant narrative section",
+          "status": "Individual public post identified; native rendering pending"
+        }
+      },
+      "external_media_qa": {
+        "run": 48660117180,
+        "watch_http": 200,
+        "watch_playback": false,
+        "embed_playback": false,
+        "spoken_english": "unverified",
+        "youtube_oembed_http": 200,
+        "social_provider": "reddit",
+        "social_http": 403,
+        "social_oembed_http": 200,
+        "native_render_verified": false
+      },
+      "duplicate": {
+        "state": "targeted published WordPress search no obvious same-event result; not exhaustive"
+      }
     },
     {
       "number": 19,
@@ -1931,12 +2429,9 @@
       "source_date": "2026-12-09",
       "internal_link_count": 4,
       "missing": [
-        "live HTTP and canonical verification of internal links",
-        "canonical single-watermark WebP cover and separate genuine photo",
-        "distributed social and English video embeds; playback",
-        "SmartChart catalog review",
-        "desktop/mobile rendering",
-        "exhaustive WordPress and cross-repository duplicate screening",
+        "final publication image rights and attribution placement",
+        "actual English video playback and native social rendering",
+        "final editorial and cross-repository duplicate/rotation certification",
         "publication and three-repository archival"
       ],
       "text_audit": {
@@ -1956,20 +2451,19 @@
         "reason": "Contract ceiling and satellite count are unlike quantities; no per-satellite cost.",
         "state": "no quantitative chart selected or date resolution insufficient"
       },
-      "link_qa": "Original in-body links independently confirmed by WordPress get-by-slug as published, unprotected and matching saved URLs; new related links, where present, confirmed by published search. Public HTTP still unavailable.",
+      "link_qa": "Four internal placements verified public HTTP and canonical via run 48656449378",
       "cover_recovery": {
         "state": "blocked_no_acceptable_cover",
         "contextual": true
       },
       "production_route_test": {
-        "state": "passed_isolated_fixture",
-        "run": 48638540390,
-        "report_artifact": 16451626984,
+        "state": "passed_isolated_media_fixture",
+        "run": 48659998069,
+        "report_artifact": 16461922610,
         "public_live": false
       },
       "photo_recovery": {
-        "state": "rejected_first_pass",
-        "reason": "Amateur antenna rather than project equipment"
+        "state": "authentic_separate_photo_review_candidate_rendered_and_inspected_not_publication_approved"
       },
       "visual_recovery": {
         "cover_review": {
@@ -1998,6 +2492,8 @@
         {
           "kind": "cover",
           "status": "attribution_text_prepared",
+          "filename": "story-19-cover-REVIEW.webp",
+          "artifact_id": 16456650398,
           "caption": "Contextual space communications equipment; not an Equatys satellite.",
           "creator": "NASA",
           "license": "Public domain",
@@ -2006,12 +2502,46 @@
         {
           "kind": "photo",
           "status": "attribution_text_prepared",
+          "filename": "story-19-photo-REVIEW.webp",
+          "artifact_id": 16456650398,
           "caption": "Contextual space communications equipment; not an Equatys satellite.",
           "creator": "Satopsnz",
           "license": "CC BY-SA 4.0",
           "source": "https://commons.wikimedia.org/wiki/File:Antennas_at_Awarua_Satellite_Ground_Station.jpg"
         }
-      ]
+      ],
+      "media_candidate_record": {
+        "number": 19,
+        "video": {
+          "url": "https://www.youtube.com/watch?v=MwT6Py9lvYE",
+          "source": "https://wia.org/webinar-replay-satellite-direct-to-device/",
+          "caption": "Wireless Infrastructure Association's September 2026 satellite direct-to-device webinar with named industry analysts.",
+          "placement": "In a distinct relevant technical narrative section",
+          "status": "Individual source identified; actual spoken English, embed and playback still require independent verification"
+        },
+        "social": {
+          "provider": "linkedin",
+          "url": "https://www.linkedin.com/posts/viasat_wsbw-viasat-equatys-activity-7505316560060862464-5rPv",
+          "caption": "Viasat's earlier Equatys co-founder agreement and shared infrastructure rationale, distinct from the December contract.",
+          "placement": "Distinct relevant narrative section",
+          "status": "Individual public post identified; native rendering pending"
+        }
+      },
+      "external_media_qa": {
+        "run": 48660117180,
+        "watch_http": 200,
+        "watch_playback": false,
+        "embed_playback": false,
+        "spoken_english": "unverified",
+        "youtube_oembed_http": 401,
+        "social_provider": "linkedin",
+        "social_http": 200,
+        "social_oembed_http": null,
+        "native_render_verified": false
+      },
+      "duplicate": {
+        "state": "targeted published WordPress search no obvious same-event result; not exhaustive"
+      }
     },
     {
       "number": 20,
@@ -2025,12 +2555,9 @@
       "source_date": "2026-12-09",
       "internal_link_count": 4,
       "missing": [
-        "live HTTP and canonical verification of internal links",
-        "canonical single-watermark WebP cover and separate genuine photo",
-        "distributed social and English video embeds; playback",
-        "SmartChart catalog review",
-        "desktop/mobile rendering",
-        "exhaustive WordPress and cross-repository duplicate screening",
+        "final publication image rights and attribution placement",
+        "actual English video playback and native social rendering",
+        "final editorial and cross-repository duplicate/rotation certification",
         "publication and three-repository archival"
       ],
       "text_audit": {
@@ -2050,19 +2577,19 @@
         "reason": "Participant count alone is not a performance distribution.",
         "state": "no quantitative chart selected or date resolution insufficient"
       },
-      "link_qa": "Original in-body links independently confirmed by WordPress get-by-slug as published, unprotected and matching saved URLs; new related links, where present, confirmed by published search. Public HTTP still unavailable.",
+      "link_qa": "Four internal placements verified public HTTP and canonical via run 48656449378",
       "cover_recovery": {
         "state": "blocked_no_acceptable_cover",
         "contextual": true
       },
       "production_route_test": {
-        "state": "passed_isolated_fixture",
-        "run": 48638540390,
-        "report_artifact": 16451626984,
+        "state": "passed_isolated_media_fixture",
+        "run": 48659998069,
+        "report_artifact": 16461922610,
         "public_live": false
       },
       "photo_recovery": {
-        "state": "no_approved_separate_photo"
+        "state": "authentic_separate_photo_review_candidate_rendered_and_inspected_not_publication_approved"
       },
       "visual_recovery": {
         "cover_review": {
@@ -2091,6 +2618,8 @@
         {
           "kind": "cover",
           "status": "attribution_text_prepared",
+          "filename": "story-20-cover-REVIEW.webp",
+          "artifact_id": 16455207400,
           "caption": "Contextual learning infrastructure; not MTN DigiFest participants.",
           "creator": "NanaGyabeng gh",
           "license": "CC BY-SA 4.0",
@@ -2099,12 +2628,46 @@
         {
           "kind": "photo",
           "status": "attribution_text_prepared",
+          "filename": "story-20-photo-REVIEW.webp",
+          "artifact_id": 16455207400,
           "caption": "Contextual learning infrastructure; not MTN DigiFest participants.",
           "creator": "Kiruthikapalani",
           "license": "CC BY-SA 4.0",
           "source": "https://commons.wikimedia.org/wiki/File:Computer_Laboratory.jpg"
         }
-      ]
+      ],
+      "media_candidate_record": {
+        "number": 20,
+        "video": {
+          "url": "https://www.youtube.com/watch?v=RHqcIi1GsZk",
+          "source": "https://www.youtube.com/watch?v=RHqcIi1GsZk",
+          "caption": "DTC Official GH's 2025 interview with Leti Arts CEO Eyram Tawia on Ghana's game development industry, not the December bootcamp.",
+          "placement": "Distinct relevant technical section",
+          "status": "Individual source identified; actual spoken English and playback not yet verified"
+        },
+        "social": {
+          "provider": "reddit",
+          "url": "https://www.reddit.com/r/ghana/comments/1fkfsdv/game_development_in_ghana/",
+          "caption": "Historical 2024 community discussion about finding game-development peers in Ghana; not a survey or evidence of December bootcamp outcomes.",
+          "placement": "Distinct relevant narrative section",
+          "status": "Individual public post identified; native rendering pending"
+        }
+      },
+      "external_media_qa": {
+        "run": 48660117180,
+        "watch_http": 200,
+        "watch_playback": false,
+        "embed_playback": false,
+        "spoken_english": "unverified",
+        "youtube_oembed_http": 200,
+        "social_provider": "reddit",
+        "social_http": 403,
+        "social_oembed_http": 200,
+        "native_render_verified": false
+      },
+      "duplicate": {
+        "state": "targeted published WordPress search no obvious same-event result; not exhaustive"
+      }
     },
     {
       "number": 21,
@@ -2118,13 +2681,9 @@
       "source_date": "2026-12-08",
       "internal_link_count": 2,
       "missing": [
-        "additional internal links to reach four",
-        "live HTTP and canonical verification of internal links",
-        "canonical single-watermark WebP cover and separate genuine photo",
-        "distributed social and English video embeds; playback",
-        "SmartChart catalog review",
-        "desktop/mobile rendering",
-        "exhaustive WordPress and cross-repository duplicate screening",
+        "final publication image rights and attribution placement",
+        "actual English video playback and native social rendering",
+        "final editorial and cross-repository duplicate/rotation certification",
         "publication and three-repository archival"
       ],
       "text_audit": {
@@ -2140,7 +2699,7 @@
         "public_link_canonical_check": "all saved links passed public HTTP/canonical probe in workflow 48656449378"
       },
       "previous_commit": "f70dcfec18d45d7bf28b2832ea7dd217104aca51",
-      "link_qa": "Original in-body links independently confirmed by WordPress get-by-slug as published, unprotected and matching saved URLs; new related links, where present, confirmed by published search. Public HTTP still unavailable.",
+      "link_qa": "Four internal placements verified public HTTP and canonical via run 48656449378",
       "smartchart": {
         "format": "none",
         "reason": "44 holes, 26 g, 74 mm are unlike units; no independent flight measurements.",
@@ -2155,13 +2714,13 @@
         "contextual": true
       },
       "production_route_test": {
-        "state": "passed_isolated_fixture",
-        "run": 48638540390,
-        "report_artifact": 16451626984,
+        "state": "passed_isolated_media_fixture",
+        "run": 48659998069,
+        "report_artifact": 16461922610,
         "public_live": false
       },
       "photo_recovery": {
-        "state": "no_approved_separate_photo"
+        "state": "authentic_separate_photo_review_candidate_rendered_and_inspected_not_publication_approved"
       },
       "visual_recovery": {
         "cover_review": {
@@ -2190,6 +2749,8 @@
         {
           "kind": "cover",
           "status": "attribution_text_prepared",
+          "filename": "story-21-cover-REVIEW.webp",
+          "artifact_id": 16455207400,
           "caption": "Contextual equipment; not Franklin's X-44.",
           "creator": "Stephen James Hall",
           "license": "CC0",
@@ -2198,12 +2759,46 @@
         {
           "kind": "photo",
           "status": "attribution_text_prepared",
+          "filename": "story-21-photo-REVIEW.webp",
+          "artifact_id": 16455207400,
           "caption": "Contextual equipment; not Franklin's X-44.",
           "creator": "E is for Ian",
           "license": "CC BY-SA 4.0",
           "source": "https://commons.wikimedia.org/wiki/File:Pickleball_ball.jpg"
         }
-      ]
+      ],
+      "media_candidate_record": {
+        "number": 21,
+        "video": {
+          "url": "https://www.youtube.com/watch?v=uPHvwvuKpa8",
+          "source": "https://www.youtube.com/watch?v=uPHvwvuKpa8",
+          "caption": "KewCast discussion of Franklin X-44 and LT Pro-48 comparative ball testing; independent discussion predating the December launch, not universal certification.",
+          "placement": "In a distinct relevant technical narrative section",
+          "status": "Individual source identified; actual spoken English, embed and playback still require independent verification"
+        },
+        "social": {
+          "provider": "reddit",
+          "url": "https://www.reddit.com/r/Pickleball/comments/1yab6xu/anybody_else_having_microcracks_showing_up_on/",
+          "caption": "Anecdotal community discussion about ball durability; not representative test data.",
+          "placement": "Adjacent to the relevant narrative in a distinct section",
+          "status": "Public individual post found; native rendering not yet verified"
+        }
+      },
+      "external_media_qa": {
+        "run": 48660117180,
+        "watch_http": 200,
+        "watch_playback": false,
+        "embed_playback": false,
+        "spoken_english": "unverified",
+        "youtube_oembed_http": 200,
+        "social_provider": "reddit",
+        "social_http": 403,
+        "social_oembed_http": 200,
+        "native_render_verified": false
+      },
+      "duplicate": {
+        "state": "targeted published WordPress search no obvious same-event result; not exhaustive"
+      }
     },
     {
       "number": 22,
@@ -2216,12 +2811,9 @@
       "source": "https://www.marvell.com/company/newsroom/marvell-introduces-industry-leading-active-electrical-cable-product-line.html",
       "source_date": "2026-12-08",
       "missing": [
-        "four verified internal links",
-        "canonical WebP cover and genuine photo",
-        "social and English video embeds and playback",
-        "SmartChart review",
-        "responsive rendering",
-        "exhaustive duplicate screening",
+        "final publication image rights and attribution placement",
+        "actual English video playback and native social rendering",
+        "final editorial and cross-repository duplicate/rotation certification",
         "publication and three-repository archival"
       ],
       "text_audit": {
@@ -2237,7 +2829,7 @@
         "public_link_canonical_check": "all saved links passed public HTTP/canonical probe in workflow 48656449378"
       },
       "previous_commit": "928ecfe79dde8519350700389bca1ce3f32994e1",
-      "link_qa": "4 new links grounded in published WordPress search records; external HTTP and canonical response not verified",
+      "link_qa": "Four internal placements verified public HTTP and canonical via run 48656449378",
       "smartchart": {
         "format": "groupedBars",
         "reason": "Two cable speeds × optional extension configuration; vendor reach in metres.",
@@ -2273,13 +2865,13 @@
         "contextual": true
       },
       "production_route_test": {
-        "state": "passed_isolated_fixture",
-        "run": 48638540390,
-        "report_artifact": 16451626984,
+        "state": "passed_isolated_media_fixture",
+        "run": 48659998069,
+        "report_artifact": 16461922610,
         "public_live": false
       },
       "photo_recovery": {
-        "state": "no_approved_separate_photo"
+        "state": "authentic_separate_photo_review_candidate_rendered_and_inspected_not_publication_approved"
       },
       "visual_recovery": {
         "cover_review": {
@@ -2316,13 +2908,16 @@
           "url": "https://www.linkedin.com/posts/marvell_introducing-the-golden-cable-initiative-activity-7434281637015711744-UWvH",
           "caption": "Marvell's earlier Golden Cable Initiative announcement.",
           "placement": "After the introduction",
-          "status": "individual publisher post, native rendering pending"
+          "status": "individual publisher post, native rendering pending",
+          "provider": "linkedin"
         }
       },
       "photo_attribution": [
         {
           "kind": "cover",
           "status": "attribution_text_prepared",
+          "filename": "story-22-cover-REVIEW.webp",
+          "artifact_id": 16455207400,
           "caption": "40 Gbps passive QSFP+ twinax assembly, not Marvell's 800G or 1.6T active electrical cable.",
           "creator": "Dmitry Nosachev",
           "license": "CC BY-SA 4.0",
@@ -2331,12 +2926,29 @@
         {
           "kind": "photo",
           "status": "attribution_text_prepared",
+          "filename": "story-22-photo-REVIEW.webp",
+          "artifact_id": 16455207400,
           "caption": "Disassembled 40 Gbps optical QSFP transceiver, not Marvell's copper active cable.",
           "creator": "Dragon Sully",
           "license": "CC0",
           "source": "https://commons.wikimedia.org/wiki/File:Disassembled_QSFP_transciever.jpg"
         }
-      ]
+      ],
+      "external_media_qa": {
+        "run": 48660117180,
+        "watch_http": 200,
+        "watch_playback": false,
+        "embed_playback": false,
+        "spoken_english": "unverified",
+        "youtube_oembed_http": 200,
+        "social_provider": "linkedin",
+        "social_http": 200,
+        "social_oembed_http": null,
+        "native_render_verified": false
+      },
+      "duplicate": {
+        "state": "targeted published WordPress search no obvious same-event result; not exhaustive"
+      }
     },
     {
       "number": 23,
@@ -2349,12 +2961,9 @@
       "source": "https://www.databricks.com/blog/spark-now-best-engine-batch-and-real-time-processing",
       "source_date": "2026-12-09",
       "missing": [
-        "four verified internal links",
-        "canonical WebP cover and genuine photo",
-        "social and English video embeds and playback",
-        "SmartChart review",
-        "responsive rendering",
-        "exhaustive duplicate screening",
+        "final publication image rights and attribution placement",
+        "actual English video playback and native social rendering",
+        "final editorial and cross-repository duplicate/rotation certification",
         "publication and three-repository archival"
       ],
       "text_audit": {
@@ -2370,7 +2979,7 @@
         "public_link_canonical_check": "all saved links passed public HTTP/canonical probe in workflow 48656449378"
       },
       "previous_commit": "854b0751c1b53ec10e39955f871af2b45d75026a",
-      "link_qa": "4 new links grounded in published WordPress search records; external HTTP and canonical response not verified",
+      "link_qa": "Four internal placements verified public HTTP and canonical via run 48656449378",
       "smartchart": {
         "format": "dumbbell",
         "reason": "849 vs 61.3 ms P99 same stateless end-to-end benchmark; other comparison uses different boundary.",
@@ -2405,13 +3014,13 @@
         "rejected_first_pass": "Unsuitable archive rack photograph, provenance/context concern"
       },
       "production_route_test": {
-        "state": "passed_isolated_fixture",
-        "run": 48638540390,
-        "report_artifact": 16451626984,
+        "state": "passed_isolated_media_fixture",
+        "run": 48659998069,
+        "report_artifact": 16461922610,
         "public_live": false
       },
       "photo_recovery": {
-        "state": "no_approved_separate_photo"
+        "state": "authentic_separate_photo_review_candidate_rendered_and_inspected_not_publication_approved"
       },
       "visual_recovery": {
         "cover_review": {
@@ -2442,13 +3051,23 @@
           "url": "https://www.linkedin.com/posts/databricks_real-time-mode-for-apache-spark-structured-activity-7440427131773464576-9Gyb",
           "caption": "Databricks' earlier general-availability announcement for Real-Time Mode, not the December benchmark.",
           "placement": "After Processing events as they arrive",
-          "status": "individual public publisher post identified; native embed and live rendering pending"
+          "status": "individual public publisher post identified; native embed and live rendering pending",
+          "provider": "linkedin"
+        },
+        "video": {
+          "url": "https://www.youtube.com/watch?v=U0CPBj4Hbw0",
+          "source": "https://www.youtube.com/watch?v=U0CPBj4Hbw0",
+          "caption": "Databricks engineers discuss Spark 4.1 real-time mode; older technical context, not the December 4.3 benchmark.",
+          "placement": "In a distinct relevant technical narrative section",
+          "status": "Individual source identified; actual spoken English, embed and playback still require independent verification"
         }
       },
       "photo_attribution": [
         {
           "kind": "cover",
           "status": "attribution_text_prepared",
+          "filename": "story-23-cover-REVIEW.webp",
+          "artifact_id": 16455207400,
           "caption": "Contextual compute infrastructure; not the Spark benchmark environment.",
           "creator": "BalticServers.com",
           "license": "CC BY-SA 3.0",
@@ -2457,12 +3076,29 @@
         {
           "kind": "photo",
           "status": "attribution_text_prepared",
+          "filename": "story-23-photo-REVIEW.webp",
+          "artifact_id": 16455207400,
           "caption": "Contextual compute infrastructure; not the Spark benchmark environment.",
           "creator": "Abigor",
           "license": "CC BY-SA 3.0",
           "source": "https://commons.wikimedia.org/wiki/File:Servers_in_a_Rack.jpg"
         }
-      ]
+      ],
+      "external_media_qa": {
+        "run": 48660117180,
+        "watch_http": 200,
+        "watch_playback": false,
+        "embed_playback": false,
+        "spoken_english": "unverified",
+        "youtube_oembed_http": 200,
+        "social_provider": "linkedin",
+        "social_http": 200,
+        "social_oembed_http": null,
+        "native_render_verified": false
+      },
+      "duplicate": {
+        "state": "targeted published WordPress search no obvious same-event result; not exhaustive"
+      }
     },
     {
       "number": 24,
@@ -2475,12 +3111,9 @@
       "source": "https://www.anl.gov/article/battery-study-reveals-new-path-to-longerlasting-cobaltfree-energy-storage",
       "source_date": "2026-12-08",
       "missing": [
-        "four verified internal links",
-        "canonical WebP cover and genuine photo",
-        "social and English video embeds and playback",
-        "SmartChart review",
-        "responsive rendering",
-        "exhaustive duplicate screening",
+        "final publication image rights and attribution placement",
+        "actual English video playback and native social rendering",
+        "final editorial and cross-repository duplicate/rotation certification",
         "publication and three-repository archival"
       ],
       "text_audit": {
@@ -2496,7 +3129,7 @@
         "public_link_canonical_check": "all saved links passed public HTTP/canonical probe in workflow 48656449378"
       },
       "previous_commit": "cb8bcf1a3b8fc42325fc024b1f890290c19bff55",
-      "link_qa": "4 new links grounded in published WordPress search records; external HTTP and canonical response not verified",
+      "link_qa": "Four internal placements verified public HTTP and canonical via run 48656449378",
       "smartchart": {
         "format": "none",
         "reason": "No numerical capacity retention series; do not invent.",
@@ -2507,14 +3140,13 @@
         "contextual": true
       },
       "production_route_test": {
-        "state": "passed_isolated_fixture",
-        "run": 48638540390,
-        "report_artifact": 16451626984,
+        "state": "passed_isolated_media_fixture",
+        "run": 48659998069,
+        "report_artifact": 16461922610,
         "public_live": false
       },
       "photo_recovery": {
-        "state": "rejected_first_pass",
-        "reason": "Unrelated solar site"
+        "state": "authentic_separate_photo_review_candidate_rendered_and_inspected_not_publication_approved"
       },
       "visual_recovery": {
         "cover_review": {
@@ -2543,6 +3175,8 @@
         {
           "kind": "cover",
           "status": "attribution_text_prepared",
+          "filename": "story-24-cover-REVIEW.webp",
+          "artifact_id": 16455207400,
           "caption": "Archival ORNL battery research photograph, not the December 2026 study.",
           "creator": "Oak Ridge National Laboratory",
           "license": "CC BY 2.0",
@@ -2551,12 +3185,46 @@
         {
           "kind": "photo",
           "status": "attribution_text_prepared",
+          "filename": "story-24-photo-REVIEW.webp",
+          "artifact_id": 16455207400,
           "caption": "Archival ORNL battery research photograph, not the December 2026 study.",
           "creator": "Oak Ridge National Laboratory",
           "license": "CC BY 2.0",
           "source": "https://commons.wikimedia.org/wiki/File:Prototype_battery_testing_(5113771331).jpg"
         }
-      ]
+      ],
+      "media_candidate_record": {
+        "number": 24,
+        "video": {
+          "url": "https://www.youtube.com/watch?v=nLUtQAXmVfs",
+          "source": "https://www.anl.gov/science-101/batteries",
+          "caption": "Argonne Science 101: how batteries work; background on electrochemical cell operation.",
+          "placement": "In a distinct relevant technical narrative section",
+          "status": "Individual source identified; actual spoken English, embed and playback still require independent verification"
+        },
+        "social": {
+          "provider": "linkedin",
+          "url": "https://www.linkedin.com/posts/argonne-national-laboratory_national-battery-day-2026-activity-7429940272714825728-gnWN",
+          "caption": "Argonne's earlier National Battery Day overview including manganese-rich cathodes.",
+          "placement": "Distinct relevant narrative section",
+          "status": "Individual public post identified; native rendering pending"
+        }
+      },
+      "external_media_qa": {
+        "run": 48660117180,
+        "watch_http": 200,
+        "watch_playback": false,
+        "embed_playback": false,
+        "spoken_english": "unverified",
+        "youtube_oembed_http": 200,
+        "social_provider": "linkedin",
+        "social_http": 200,
+        "social_oembed_http": null,
+        "native_render_verified": false
+      },
+      "duplicate": {
+        "state": "targeted published WordPress search no obvious same-event result; not exhaustive"
+      }
     },
     {
       "number": 25,
@@ -2569,12 +3237,9 @@
       "source": "https://www.nyserda.ny.gov/About/Newsroom/2026-Announcements/2026-12-09-NYSERDA-Announces-3-Mill-Avail-For-Electric-Mobility-Battery-Safety-Sol",
       "source_date": "2026-12-09",
       "missing": [
-        "four verified internal links",
-        "canonical WebP cover and genuine photo",
-        "social and English video embeds and playback",
-        "SmartChart review",
-        "responsive rendering",
-        "exhaustive duplicate screening",
+        "final publication image rights and attribution placement",
+        "actual English video playback and native social rendering",
+        "final editorial and cross-repository duplicate/rotation certification",
         "publication and three-repository archival"
       ],
       "text_audit": {
@@ -2590,7 +3255,7 @@
         "public_link_canonical_check": "all saved links passed public HTTP/canonical probe in workflow 48656449378"
       },
       "previous_commit": "58dbb8863d4420bea85580da64f701283dd05ba8",
-      "link_qa": "4 links grounded in published WordPress search records; external HTTP and canonical response not verified",
+      "link_qa": "Four internal placements verified public HTTP and canonical via run 48656449378",
       "smartchart": {
         "format": "none",
         "reason": "Single $3m solicitation amount; no project allocations.",
@@ -2602,13 +3267,13 @@
         "rejected_first_pass": "Older hybrid vehicle interior; insufficient relevance to battery safety funding"
       },
       "production_route_test": {
-        "state": "passed_isolated_fixture",
-        "run": 48638540390,
-        "report_artifact": 16451626984,
+        "state": "passed_isolated_media_fixture",
+        "run": 48659998069,
+        "report_artifact": 16461922610,
         "public_live": false
       },
       "photo_recovery": {
-        "state": "no_approved_separate_photo"
+        "state": "authentic_separate_photo_review_candidate_rendered_and_inspected_not_publication_approved"
       },
       "visual_recovery": {
         "cover_review": {
@@ -2637,6 +3302,8 @@
         {
           "kind": "cover",
           "status": "attribution_text_prepared",
+          "filename": "story-25-cover-REVIEW.webp",
+          "artifact_id": 16455207400,
           "caption": "Electric-bike charging station in Accra, Ghana; not a NYSERDA-funded project.",
           "creator": "Esthee2010",
           "license": "CC BY-SA 4.0",
@@ -2645,12 +3312,46 @@
         {
           "kind": "photo",
           "status": "attribution_text_prepared",
+          "filename": "story-25-photo-REVIEW.webp",
+          "artifact_id": 16455207400,
           "caption": "EnergyBus public e-bike charger along the Danube Cycle Path, not a NYSERDA-funded project.",
           "creator": "Paul Sladen",
           "license": "CC0",
           "source": "https://commons.wikimedia.org/wiki/File:Energybus-e-bike-public-charger-upper-danube.jpg"
         }
-      ]
+      ],
+      "media_candidate_record": {
+        "number": 25,
+        "video": {
+          "url": "https://www.youtube.com/watch?v=GwCwko3gscM",
+          "source": "https://www.fdnyfoundation.org/fdny-releases-new-psa-for-100th-national-fire-prevention-week/",
+          "caption": "FDNY public-service announcement about e-bike lithium-ion battery safety; predates the NYSERDA solicitation.",
+          "placement": "In a distinct relevant technical narrative section",
+          "status": "Individual source identified; actual spoken English, embed and playback still require independent verification"
+        },
+        "social": {
+          "provider": "reddit",
+          "url": "https://www.reddit.com/r/ebikes/comments/1p5stg3/i_want_to_buy_an_ebike_but_i_am_concern_about/",
+          "caption": "Community questions about checking battery safety certifications; not authoritative safety guidance.",
+          "placement": "Distinct relevant narrative section",
+          "status": "Individual public post identified; native rendering pending"
+        }
+      },
+      "external_media_qa": {
+        "run": 48660117180,
+        "watch_http": 200,
+        "watch_playback": false,
+        "embed_playback": false,
+        "spoken_english": "unverified",
+        "youtube_oembed_http": 200,
+        "social_provider": "reddit",
+        "social_http": 403,
+        "social_oembed_http": 200,
+        "native_render_verified": false
+      },
+      "duplicate": {
+        "state": "targeted published WordPress search no obvious same-event result; not exhaustive"
+      }
     }
   ],
   "launch": {
@@ -2680,10 +3381,10 @@
       },
       "scope": "Existing Astro production snapshot only; 25 draft routes not included; latest manifest commit not yet built",
       "latest_normal_build": {
-        "run": 7786,
-        "id": 48656593668,
+        "run": 7803,
+        "id": 48659998067,
         "conclusion": "success",
-        "commit": "16393b68210341489548fe1615e65bbc31ea08c7",
+        "commit": "5d10ea4b2f715ea76defbf09584bd900e0ad0b63",
         "scope": "existing production snapshot only"
       },
       "subsequent_build_7774": {
@@ -2694,7 +3395,7 @@
     },
     "snapshot": "published WordPress posts only; drafts excluded; refresh and full archive preservation must be verified before cutover",
     "editorial_gate": "Drafts remain outside Astro production routes until source, link, visual, multimedia, responsive and publication gates verified.",
-    "next_action": "Complete per-story open gates, publish through authorized WordPress workflow, refresh published snapshot with preservation of prior archive, run npm run build:verify, verify preview, then coordinate production cutover.",
+    "next_action": "Exclude duplicate #03 from new publication; resolve actual playback/native social and publication rights, verify exact final content; publish only individually certified stories through authorized WordPress workflow, refresh snapshot and verify confirmed production target before cutover.",
     "latest_checkpoint": {
       "date": "2026-12-10",
       "batch": "22–25; all-draft audit",
@@ -2711,12 +3412,12 @@
       "fully_certified": 0
     },
     "blockers": [
-      "Final rights/attribution approval; cover author uncertainties #02 and #09; three new replacement photos need visual QA, #12 NIC replacement retry pending",
-      "17 additional individual YouTube candidates and 18 additional social posts still needed, with platform diversity; actual playback and spoken English verification for all videos",
-      "Expanded media-equipped fixture retest in progress; existing fixture passed 50/50",
-      "Exhaustive duplicate screening and rotation certification",
-      "Actual WordPress publication, three-repository archive and production snapshot refresh",
-      "Netlify deployment project still unconfirmed"
+      "Story #03 duplicates published WordPress #47961; hold, reconcile or replace before new publication",
+      "Actual spoken-English video and playback verification: all 25 ordinary watch pages require bot sign-in and all 25 standard embeds Error 153; story #19 oEmbed HTTP 401",
+      "Final native social rendering: 15 LinkedIn pages reachable, 10 Reddit oEmbed responses valid but browser HTTP 403",
+      "Final publication rights, attribution placement, editorial duplicate and rotation certification",
+      "WordPress publication, three-repository archival and production snapshot refresh",
+      "Netlify deployment project unconfirmed"
     ],
     "link_checkpoint": {
       "stories_with_four_links": 25,
@@ -2756,9 +3457,9 @@
       "full_qa_pass": 0,
       "covers_rendered_review_unique": 25,
       "covers_verified_for_publication": 0,
-      "authentic_separate_photo_candidates": 23,
+      "authentic_separate_photo_candidates": 25,
       "scientific_observation_candidates": 1,
-      "photo_candidates_on_hold": 2,
+      "photo_candidates_on_hold": 0,
       "media_playback_verified": 0,
       "chart_datasets": 7,
       "charts_rendered_review": 7,
@@ -2771,10 +3472,14 @@
       "public_unique_links_pass": 91,
       "media_fixture_browser_checks_pass": 50,
       "media_fixture_browser_checks_total": 50,
-      "new_photo_replacements_rendered": 3,
-      "video_candidates": 8,
-      "social_candidates": 7,
-      "social_source_body_verified": 7
+      "new_photo_replacements_rendered": 4,
+      "video_candidates": 25,
+      "social_candidates": 25,
+      "social_source_body_verified": 15,
+      "attribution_records_prepared": 51,
+      "social_oembed_verified": 10,
+      "duplicate_slots": 1,
+      "remaining_new_story_candidates": 24
     },
     "asset_qa": {
       "workflow": "https://github.com/1freetech/Bitcoinversus.tech/actions/runs/48588559124",
@@ -2803,7 +3508,14 @@
       "media_fixture_artifact": 16456567094,
       "expanded_fixture": {
         "run": 48656714415,
-        "state": "in progress; eight video and seven social candidates and expanded attribution text; no pass claimed"
+        "state": "passed 50/50",
+        "artifact": 16460473290
+      },
+      "complete_media_fixture": {
+        "run": 48659998069,
+        "artifact": 16461922610,
+        "state": "passed 50/50",
+        "scope": "25 covers, 25 separate photos, 25 video candidates, 25 social candidates, seven charts, remote requests blocked; final two attribution metadata corrections subsequent to tested commit"
       }
     },
     "photo_qa": {
@@ -2848,11 +3560,11 @@
       "visual_review": "Four batch contact sheets inspected, targeted replacements inspected; contextual photographs only, not event-specific; no final publication approval.",
       "attribution": {
         "record": "editorial/archives/2026-12-10-25-story-sprint/publication-photo-attribution.json",
-        "commit": "ba06836b6f5cc05f107613524ce887d819a06e5d",
+        "commit": "4f65332b3d4a99deaea3fafe4f2018a199c78dc0",
         "entries": 51,
-        "attribution_text_prepared": 45,
-        "held": 4,
-        "missing": 2,
+        "attribution_text_prepared": 51,
+        "held": 0,
+        "missing": 0,
         "final_rights": "not certified"
       },
       "targeted_recovery": {
@@ -2869,19 +3581,46 @@
         "exact_lossless_overlay_match": true,
         "visual_inspection": "not yet performed on these replacement pixels",
         "retry_run": 48656802138,
-        "retry_state": "in progress"
+        "retry_state": "in progress",
+        "final_retry": {
+          "run": 48656802138,
+          "artifact": 16461581034,
+          "rendered": [
+            1,
+            4,
+            12,
+            17
+          ],
+          "exact_lossless_overlay_match": true,
+          "visual_inspection": "contact sheet visually inspected; all four relevant contextual photos"
+        }
       }
     },
     "external_media": {
-      "run": 48656449378,
-      "artifact": 16460246385,
-      "video_candidates": 8,
-      "playback_verified": 0,
-      "video_failure": "ordinary embed play control timed out on all eight; no language verification",
-      "social_candidates": 7,
-      "social_http_200_matching_post_body": 7,
-      "social_final_native_render_verified": 0,
-      "scope": "external probes, not published article embeds"
+      "run": 48660117180,
+      "video_candidates": 25,
+      "watch_http_200": 25,
+      "youtube_oembed_200": 24,
+      "youtube_oembed_exception_story": 19,
+      "watch_playback_verified": 0,
+      "embed_playback_verified": 0,
+      "watch_bot_sign_in": 25,
+      "embed_error_153": 25,
+      "spoken_english_certified": 0,
+      "social_candidates": 25,
+      "linkedin_http_200": 15,
+      "reddit_oembed_http_200": 10,
+      "reddit_browser_403": 10,
+      "native_social_render_verified": 0,
+      "scope": "supported ordinary watch, standard embed and public metadata probes; no bypass attempted"
+    },
+    "dedup": {
+      "published_wordpress_targeted_queries": 25,
+      "confirmed_same_event_duplicates": 1,
+      "duplicate_slot": 3,
+      "existing_wordpress_id": 47961,
+      "remaining_candidates": 24,
+      "exhaustive_cross_repository_and_rotation_certification": false
     }
   }
 }
