@@ -1,6 +1,6 @@
 {
   "standard": "v14.7 FULL cumulative",
-  "status": "25/25 draft covers rendered for review; 23 authentic separate photo candidates; all seven mobile charts inspected; release blocked pending final rights, embeds, route and production QA",
+  "status": "All 25 isolated media-equipped routes pass desktop/mobile QA and all 100 internal link placements pass public canonical QA. Publication gates remain open.",
   "target": 25,
   "selection": "Fresh primary-source releases selected across technology beats; targeted main-repository keyword deduplication; uniform random rotation and exhaustive cross-repository/WordPress screening not certified. No rotation cursor advancement.",
   "slots": [
@@ -27,7 +27,8 @@
         "draft": true,
         "links": 4,
         "table": false,
-        "contextual_body_links": 1
+        "contextual_body_links": 1,
+        "public_link_canonical_check": "all saved links passed public HTTP/canonical probe in workflow 48656449378"
       },
       "title": "Chandra Resolves Two Growing Black Holes in the Early Universe With Help From a Gravitational Lens",
       "previous_commit": "1d0f54436e9c55a8b3e2ab58a8bdff33d10d5040",
@@ -75,7 +76,29 @@
           "status": "official source links to YouTube; target fetch inaccessible, playback unverified"
         },
         "social": null
-      }
+      },
+      "photo_attribution": [
+        {
+          "kind": "cover",
+          "status": "attribution_text_prepared",
+          "caption": "Chandra following deployment on July 23, 1999; not an image of the black holes.",
+          "creator": "NASA / STS-93 Cady Coleman",
+          "license": "NASA image-use policy",
+          "source": "https://www.chandra.harvard.edu/graphics/resources/illustrations/deploy/deploy1-300.jpg"
+        },
+        {
+          "kind": "observation",
+          "status": "attribution_text_prepared",
+          "caption": "False-color Chandra observation of MG B2016+112; scientific image, not optical photography.",
+          "creator": "NASA/CXC/SAO/D. Schwartz et al.; processing NASA/CXC/SAO/N. Wolk",
+          "license": "Chandra image-use policy",
+          "source": "https://chandra.si.edu/photo/2026/doubleagn/doubleagn_xray.jpg"
+        },
+        {
+          "kind": "photo",
+          "status": "missing"
+        }
+      ]
     },
     {
       "number": 2,
@@ -104,7 +127,8 @@
         "draft": true,
         "links": 4,
         "table": false,
-        "contextual_body_links": 1
+        "contextual_body_links": 1,
+        "public_link_canonical_check": "all saved links passed public HTTP/canonical probe in workflow 48656449378"
       },
       "previous_commit": "61cbc264026f67cbac6c82b8c473528c14bdc782",
       "link_qa": "4 links grounded in published WordPress search records; external HTTP and canonical response not verified",
@@ -148,7 +172,41 @@
           "final_status": "REVIEW ONLY: apply precise photo-specific credit and license; adaptation/ShareAlike conditions, pre-existing branding, contextual relevance and publication rights must be certified before use."
         },
         "publication_approved": false
-      }
+      },
+      "media_candidate_record": {
+        "number": 2,
+        "video": {
+          "url": "https://www.youtube.com/watch?v=RLR4g07hIew",
+          "caption": "MQ Summit 2025: an introduction to messaging in Valkey; historical technical context, not the December patch.",
+          "source": "https://confpad.io/conferences/mq-summit-2025/an-introduction-to-messaging-in-valkey",
+          "placement": "After In-memory infrastructure discussion",
+          "status": "individual conference recording identified; playback and speech verification pending"
+        },
+        "social": {
+          "url": "https://www.linkedin.com/posts/madelyn-olson-valkey_broadcoms-announcement-todayhttpslnkdin-activity-7500269178898010112-SnwZ",
+          "caption": "Valkey contributor Madelyn Olson discusses security maintenance and coordinated fixes; earlier context.",
+          "placement": "Adjacent to the relevant technical section, distinct from video and photograph",
+          "status": "Individual source post identified; native rendering unverified"
+        }
+      },
+      "photo_attribution": [
+        {
+          "kind": "cover",
+          "status": "hold",
+          "caption": "Contextual infrastructure photography; not a Valkey installation.",
+          "creator": "No machine-readable author provided. Wilweterings assumed (based on copyright claims).",
+          "license": "Public domain",
+          "source": "https://commons.wikimedia.org/wiki/File:Datacenter.jpg"
+        },
+        {
+          "kind": "photo",
+          "status": "attribution_text_prepared",
+          "caption": "Contextual infrastructure photography; not a Valkey installation.",
+          "creator": "Tony Webster",
+          "license": "CC BY 2.0",
+          "source": "https://commons.wikimedia.org/wiki/File:Server_Rack_(54126210834).jpg"
+        }
+      ]
     },
     {
       "number": 3,
@@ -177,7 +235,8 @@
         "draft": true,
         "links": 4,
         "table": false,
-        "contextual_body_links": 1
+        "contextual_body_links": 1,
+        "public_link_canonical_check": "all saved links passed public HTTP/canonical probe in workflow 48656449378"
       },
       "previous_commit": "bef429c23280f4fdda3f618f582ea50fde6be8c8",
       "link_qa": "4 links grounded in published WordPress search records; external HTTP and canonical response not verified",
@@ -268,7 +327,25 @@
           "status": "English description and speaker details verified; playback unverified"
         },
         "social": null
-      }
+      },
+      "photo_attribution": [
+        {
+          "kind": "cover",
+          "status": "attribution_text_prepared",
+          "caption": "Contextual renewable energy infrastructure; not evidence of the newly selected projects.",
+          "creator": "Javiermunozc",
+          "license": "CC BY-SA 4.0",
+          "source": "https://commons.wikimedia.org/wiki/File:Stand-alone_PV_plant.jpg"
+        },
+        {
+          "kind": "photo",
+          "status": "attribution_text_prepared",
+          "caption": "Contextual renewable energy infrastructure; not evidence of the newly selected projects.",
+          "creator": "Marta Victoria",
+          "license": "CC BY-SA 4.0",
+          "source": "https://commons.wikimedia.org/wiki/File:Rooftop_solar_photovoltaic_installation.jpg"
+        }
+      ]
     },
     {
       "number": 4,
@@ -297,7 +374,8 @@
         "draft": true,
         "links": 4,
         "table": false,
-        "contextual_body_links": 1
+        "contextual_body_links": 1,
+        "public_link_canonical_check": "all saved links passed public HTTP/canonical probe in workflow 48656449378"
       },
       "previous_commit": "3ffa8265a7208373a6a9ff7e408dbce3cf87df17",
       "link_qa": "4 links grounded in published WordPress search records; external HTTP and canonical response not verified",
@@ -345,7 +423,25 @@
           "final_status": "HOLD: legacy PCB or RJ45 equipment may not illustrate announced hardware; use only explicitly labeled historical contrast or replace."
         },
         "publication_approved": false
-      }
+      },
+      "photo_attribution": [
+        {
+          "kind": "cover",
+          "status": "attribution_text_prepared",
+          "caption": "Contextual drone and electronics photography; not ZenaTech hardware.",
+          "creator": "Project Kei",
+          "license": "CC BY-SA 4.0",
+          "source": "https://commons.wikimedia.org/wiki/File:Quadcopter_Drone_in_flight.jpg"
+        },
+        {
+          "kind": "photo",
+          "status": "hold",
+          "caption": "Historical graphics circuit board showing DRAM and TTL logic; not a drone flight controller or the announced ZenaTech chip.",
+          "creator": "tony_duell",
+          "license": "CC BY 2.0",
+          "source": "https://commons.wikimedia.org/wiki/File:Graphics_PCB.jpg"
+        }
+      ]
     },
     {
       "number": 5,
@@ -374,7 +470,8 @@
         "draft": true,
         "links": 4,
         "table": false,
-        "contextual_body_links": 1
+        "contextual_body_links": 1,
+        "public_link_canonical_check": "all saved links passed public HTTP/canonical probe in workflow 48656449378"
       },
       "previous_commit": "d549ab676898cdca822ad7973ce10f6726dadb64",
       "link_qa": "4 links grounded in published WordPress search records; external HTTP and canonical response not verified",
@@ -418,7 +515,25 @@
           "final_status": "REVIEW ONLY: apply precise photo-specific credit and license; adaptation/ShareAlike conditions, pre-existing branding, contextual relevance and publication rights must be certified before use."
         },
         "publication_approved": false
-      }
+      },
+      "photo_attribution": [
+        {
+          "kind": "cover",
+          "status": "attribution_text_prepared",
+          "caption": "Contextual computing photography; not a screenshot of the affected browser.",
+          "creator": "Sa'Adat-E-Zubaire",
+          "license": "CC0",
+          "source": "https://commons.wikimedia.org/wiki/File:Keyboard_of_a_laptop.jpg"
+        },
+        {
+          "kind": "photo",
+          "status": "attribution_text_prepared",
+          "caption": "Contextual computing photography; not a screenshot of the affected browser.",
+          "creator": "Raysonho @ Open Grid Scheduler / Grid Engine",
+          "license": "CC0",
+          "source": "https://commons.wikimedia.org/wiki/File:ThinkpadKeyboard.jpg"
+        }
+      ]
     },
     {
       "number": 6,
@@ -447,7 +562,8 @@
         "draft": true,
         "links": 4,
         "table": false,
-        "contextual_body_links": 1
+        "contextual_body_links": 1,
+        "public_link_canonical_check": "all saved links passed public HTTP/canonical probe in workflow 48656449378"
       },
       "previous_commit": "10ca0449845dff1b03dda716fcde62f8228835fd",
       "link_qa": "4 links grounded in published WordPress search records; external HTTP and canonical response not verified",
@@ -502,7 +618,25 @@
         "caption": "USGS's PFAS laboratory overview, predating the sensor study.",
         "placement": "After How molecular recognition becomes an electrical signal",
         "status": "official video page identified; YouTube individual URL, spoken language and playback not independently certified"
-      }
+      },
+      "photo_attribution": [
+        {
+          "kind": "cover",
+          "status": "attribution_text_prepared",
+          "caption": "USGS water sampling during the 2010 Deepwater Horizon response; archival context, not the 2026 PFAS study.",
+          "creator": "U.S. Geological Survey from Reston, VA, USA",
+          "license": "Public domain",
+          "source": "https://commons.wikimedia.org/wiki/File:Water_Sampling_(4688602298).jpg"
+        },
+        {
+          "kind": "photo",
+          "status": "attribution_text_prepared",
+          "caption": "Contextual water and analytical research equipment; not the specific USGS sensor.",
+          "creator": "CORE Education",
+          "license": "CC BY 4.0",
+          "source": "https://commons.wikimedia.org/wiki/File:Water_samples_from_a_treatment_plant.jpg"
+        }
+      ]
     },
     {
       "number": 7,
@@ -531,7 +665,8 @@
         "draft": true,
         "links": 4,
         "table": false,
-        "contextual_body_links": 1
+        "contextual_body_links": 1,
+        "public_link_canonical_check": "all saved links passed public HTTP/canonical probe in workflow 48656449378"
       },
       "previous_commit": "fb3c806d904a9777fe7bac0a08e6020e057399f9",
       "link_qa": "4 links grounded in published WordPress search records; external HTTP and canonical response not verified",
@@ -584,7 +719,25 @@
           "placement": "After How tendon transmission works",
           "status": "individual video found; spoken English and playback not certified"
         }
-      }
+      },
+      "photo_attribution": [
+        {
+          "kind": "cover",
+          "status": "attribution_text_prepared",
+          "caption": "Contextual robotic manipulation hardware; not the F1 model.",
+          "creator": "NASA",
+          "license": "Public domain",
+          "source": "https://commons.wikimedia.org/wiki/File:ISS_34_-_Robonaut.jpg"
+        },
+        {
+          "kind": "photo",
+          "status": "attribution_text_prepared",
+          "caption": "Contextual robotic manipulation hardware; not the F1 model.",
+          "creator": "Robert Markowitz",
+          "license": "Public domain",
+          "source": "https://commons.wikimedia.org/wiki/File:Robonaut_and_astronaut_hand_shake.jpg"
+        }
+      ]
     },
     {
       "number": 8,
@@ -613,7 +766,8 @@
         "draft": true,
         "links": 4,
         "table": false,
-        "contextual_body_links": 1
+        "contextual_body_links": 1,
+        "public_link_canonical_check": "all saved links passed public HTTP/canonical probe in workflow 48656449378"
       },
       "previous_commit": "8eb86e8f2d6c8d7097a885a386bbd4c4f2e2b20c",
       "link_qa": "4 links grounded in published WordPress search records; external HTTP and canonical response not verified",
@@ -684,7 +838,34 @@
           "final_status": "REVIEW ONLY: apply precise photo-specific credit and license; adaptation/ShareAlike conditions, pre-existing branding, contextual relevance and publication rights must be certified before use."
         },
         "publication_approved": false
-      }
+      },
+      "media_candidate_record": {
+        "number": 8,
+        "social": {
+          "url": "https://www.linkedin.com/posts/quobly_today-quobly-announces-a-115-million-activity-7467802256046911489-C9e_",
+          "caption": "Quobly's previous €115 million financing announcement, before the expansion to €140 million.",
+          "placement": "Adjacent to the relevant technical section, distinct from video and photograph",
+          "status": "Individual source post identified; native rendering unverified"
+        }
+      },
+      "photo_attribution": [
+        {
+          "kind": "cover",
+          "status": "attribution_text_prepared",
+          "caption": "Contextual quantum and semiconductor equipment; not a Quobly processor.",
+          "creator": "UCL Mathematical & Physical Sciences from London, UK",
+          "license": "CC BY 2.0",
+          "source": "https://commons.wikimedia.org/wiki/File:Dilution_Refrigerator_(39016294284).jpg"
+        },
+        {
+          "kind": "photo",
+          "status": "attribution_text_prepared",
+          "caption": "Dr. James R. Gaines with an early dilution refrigerator at Ohio State in 1968; historical context, not Quobly equipment.",
+          "creator": "Wolfgang$318",
+          "license": "CC BY-SA 4.0",
+          "source": "https://commons.wikimedia.org/wiki/File:Dr_Gaines_with_Dilution_Refrigerator.jpg"
+        }
+      ]
     },
     {
       "number": 9,
@@ -713,7 +894,8 @@
         "draft": true,
         "links": 4,
         "table": false,
-        "contextual_body_links": 1
+        "contextual_body_links": 1,
+        "public_link_canonical_check": "all saved links passed public HTTP/canonical probe in workflow 48656449378"
       },
       "previous_commit": "20b7a73980d51228a6516c6dff45b6119679b4f3",
       "link_qa": "4 links grounded in published WordPress search records; external HTTP and canonical response not verified",
@@ -761,7 +943,25 @@
           "final_status": "REVIEW ONLY: apply precise photo-specific credit and license; adaptation/ShareAlike conditions, pre-existing branding, contextual relevance and publication rights must be certified before use."
         },
         "publication_approved": false
-      }
+      },
+      "photo_attribution": [
+        {
+          "kind": "cover",
+          "status": "hold",
+          "caption": "Contextual freight infrastructure; not TIER IV's demonstration.",
+          "creator": "Unknown author Unknown author",
+          "license": "Public domain",
+          "source": "https://commons.wikimedia.org/wiki/File:Transport_truck_and_container.jpg"
+        },
+        {
+          "kind": "photo",
+          "status": "attribution_text_prepared",
+          "caption": "Port of Miami container terminal, not the Japanese autonomous freight corridor.",
+          "creator": "James R. Tourtellotte",
+          "license": "Public domain",
+          "source": "https://commons.wikimedia.org/wiki/File:Aerial_photograph_of_the_Port_of_Miami_Container_Port.jpg"
+        }
+      ]
     },
     {
       "number": 10,
@@ -790,7 +990,8 @@
         "draft": true,
         "links": 4,
         "table": false,
-        "contextual_body_links": 1
+        "contextual_body_links": 1,
+        "public_link_canonical_check": "all saved links passed public HTTP/canonical probe in workflow 48656449378"
       },
       "previous_commit": "e04c515b17b0a9ab159a3c22c2301fb21ced94a5",
       "link_qa": "4 links grounded in published WordPress search records; external HTTP and canonical response not verified",
@@ -834,7 +1035,41 @@
           "final_status": "REVIEW ONLY: apply precise photo-specific credit and license; adaptation/ShareAlike conditions, pre-existing branding, contextual relevance and publication rights must be certified before use."
         },
         "publication_approved": false
-      }
+      },
+      "media_candidate_record": {
+        "number": 10,
+        "video": {
+          "url": "https://www.youtube.com/watch?v=Xvdjg3z3nT8",
+          "caption": "FAA overview of Electra's hybrid-electric flight demonstrations, not a completed EL9 battery integration.",
+          "source": "FAA channel, August 18 2026",
+          "placement": "After the propulsion discussion",
+          "status": "official individual video; spoken language and playback pending"
+        },
+        "social": {
+          "url": "https://www.linkedin.com/posts/electra-aero_clearing-the-el9-for-takeoff-with-fly-by-wire-activity-7434265306023337984-hCZf",
+          "caption": "Electra discusses EL9 fly-by-wire and power reserves; earlier manufacturer claims, not certification.",
+          "placement": "Adjacent to the relevant technical section, distinct from video and photograph",
+          "status": "Individual source post identified; native rendering unverified"
+        }
+      },
+      "photo_attribution": [
+        {
+          "kind": "cover",
+          "status": "attribution_text_prepared",
+          "caption": "NASA X-57 electric aircraft ground testing, not Electra's EL9.",
+          "creator": "NASA Armstrong Flight Research Center / NASA/Lauren Hughes",
+          "license": "Public domain",
+          "source": "https://commons.wikimedia.org/wiki/File:X-57_High_Voltage_Testing_Continues_(AFRC2021-0047-19).jpg"
+        },
+        {
+          "kind": "photo",
+          "status": "attribution_text_prepared",
+          "caption": "NASA X-57 battery-powered motor testing, not Electra's EL9.",
+          "creator": "NASA Armstrong Flight Research Center / NASA/Lauren Hughes",
+          "license": "Public domain",
+          "source": "https://commons.wikimedia.org/wiki/File:X-57_Motor_Spin_Test_on_Aircraft_Battery_(AFRC2022-0131-10).jpg"
+        }
+      ]
     },
     {
       "number": 11,
@@ -863,7 +1098,8 @@
         "draft": true,
         "links": 4,
         "table": false,
-        "contextual_body_links": 1
+        "contextual_body_links": 1,
+        "public_link_canonical_check": "all saved links passed public HTTP/canonical probe in workflow 48656449378"
       },
       "previous_commit": "c52920ddd9d1d581d3315326f6729858b1168e3c",
       "link_qa": "4 links grounded in published WordPress search records; external HTTP and canonical response not verified",
@@ -916,7 +1152,25 @@
           "placement": "After Learning inside an existing codebase",
           "status": "individual video found; speaker language and playback pending"
         }
-      }
+      },
+      "photo_attribution": [
+        {
+          "kind": "cover",
+          "status": "attribution_text_prepared",
+          "caption": "Contextual programming workspace; not a Google event.",
+          "creator": "Negative Space",
+          "license": "CC0",
+          "source": "https://commons.wikimedia.org/wiki/File:Laptop_Programmcode.jpg"
+        },
+        {
+          "kind": "photo",
+          "status": "attribution_text_prepared",
+          "caption": "Contextual programming workspace; not a Google event.",
+          "creator": "Free-Photos from Pixabay",
+          "license": "CC0",
+          "source": "https://commons.wikimedia.org/wiki/File:ComputerProgrammer.jpg"
+        }
+      ]
     },
     {
       "number": 12,
@@ -946,7 +1200,8 @@
         "draft": true,
         "links": 4,
         "table": false,
-        "contextual_body_links": 1
+        "contextual_body_links": 1,
+        "public_link_canonical_check": "all saved links passed public HTTP/canonical probe in workflow 48656449378"
       },
       "previous_commit": "36ea2f832fac6cf956f60917389dc61be754a14f",
       "link_qa": "4 links grounded in published WordPress search records; external HTTP and canonical response not verified",
@@ -990,7 +1245,25 @@
           "final_status": "HOLD: legacy PCB or RJ45 equipment may not illustrate announced hardware; use only explicitly labeled historical contrast or replace."
         },
         "publication_approved": false
-      }
+      },
+      "photo_attribution": [
+        {
+          "kind": "cover",
+          "status": "attribution_text_prepared",
+          "caption": "Contextual networking equipment; not a measurement of market revenue.",
+          "creator": "Gideonwills44",
+          "license": "CC BY-SA 4.0",
+          "source": "https://commons.wikimedia.org/wiki/File:Data_Center.jpg"
+        },
+        {
+          "kind": "photo",
+          "status": "hold",
+          "caption": "Legacy copper Ethernet switch and RJ45 cabling, illustrating conventional network connectivity rather than 800 Gbps AI adapters.",
+          "creator": "Raysonho @ Open Grid Scheduler / Grid Engine",
+          "license": "CC0",
+          "source": "https://commons.wikimedia.org/wiki/File:EthernetSwitch.jpg"
+        }
+      ]
     },
     {
       "number": 13,
@@ -1020,7 +1293,8 @@
         "draft": true,
         "links": 4,
         "table": false,
-        "contextual_body_links": 1
+        "contextual_body_links": 1,
+        "public_link_canonical_check": "all saved links passed public HTTP/canonical probe in workflow 48656449378"
       },
       "previous_commit": "08a3669bd3ea84fc9daa194ea70631aa2691e984",
       "link_qa": "4 links grounded in published WordPress search records; external HTTP and canonical response not verified",
@@ -1064,7 +1338,25 @@
           "final_status": "REVIEW ONLY: apply precise photo-specific credit and license; adaptation/ShareAlike conditions, pre-existing branding, contextual relevance and publication rights must be certified before use."
         },
         "publication_approved": false
-      }
+      },
+      "photo_attribution": [
+        {
+          "kind": "cover",
+          "status": "attribution_text_prepared",
+          "caption": "Contextual video processing equipment; not VeriSilicon IP.",
+          "creator": "Knelstrom",
+          "license": "CC0",
+          "source": "https://commons.wikimedia.org/wiki/File:Broadcast_camera.jpg"
+        },
+        {
+          "kind": "photo",
+          "status": "attribution_text_prepared",
+          "caption": "Contextual video processing equipment; not VeriSilicon IP.",
+          "creator": "Nick Stathas",
+          "license": "CC BY-SA 4.0",
+          "source": "https://commons.wikimedia.org/wiki/File:A_Complex_Graphics_Card.jpg"
+        }
+      ]
     },
     {
       "number": 14,
@@ -1094,7 +1386,8 @@
         "draft": true,
         "links": 4,
         "table": false,
-        "contextual_body_links": 1
+        "contextual_body_links": 1,
+        "public_link_canonical_check": "all saved links passed public HTTP/canonical probe in workflow 48656449378"
       },
       "previous_commit": "6d84c61771d9b7af68c17d0aa75eba044cbe0440",
       "link_qa": "4 links grounded in published WordPress search records; external HTTP and canonical response not verified",
@@ -1139,7 +1432,34 @@
           "final_status": "REVIEW ONLY: apply precise photo-specific credit and license; adaptation/ShareAlike conditions, pre-existing branding, contextual relevance and publication rights must be certified before use."
         },
         "publication_approved": false
-      }
+      },
+      "media_candidate_record": {
+        "number": 14,
+        "social": {
+          "url": "https://www.linkedin.com/posts/group14-technologies_supplychainsecurity-energyindependence-activity-7429952036961599489-vuAy",
+          "caption": "Group14's earlier manufacturing and regional supply-chain discussion.",
+          "placement": "Adjacent to the relevant technical section, distinct from video and photograph",
+          "status": "Individual source post identified; native rendering unverified"
+        }
+      },
+      "photo_attribution": [
+        {
+          "kind": "cover",
+          "status": "attribution_text_prepared",
+          "caption": "Contextual battery research; not Group14 or Amprius production.",
+          "creator": "Idaho National Laboratory",
+          "license": "CC BY 2.0",
+          "source": "https://commons.wikimedia.org/wiki/File:INL_battery_testing_lab_(9192409117).jpg"
+        },
+        {
+          "kind": "photo",
+          "status": "attribution_text_prepared",
+          "caption": "Contextual battery research; not Group14 or Amprius production.",
+          "creator": "Harisjhon",
+          "license": "CC0",
+          "source": "https://commons.wikimedia.org/wiki/File:Lithium_ion_battery.jpg"
+        }
+      ]
     },
     {
       "number": 15,
@@ -1169,7 +1489,8 @@
         "draft": true,
         "links": 4,
         "table": false,
-        "contextual_body_links": 1
+        "contextual_body_links": 1,
+        "public_link_canonical_check": "all saved links passed public HTTP/canonical probe in workflow 48656449378"
       },
       "previous_commit": "29802bd746381eeb21216c432057b015d829b0eb",
       "link_qa": "4 links grounded in published WordPress search records; external HTTP and canonical response not verified",
@@ -1237,7 +1558,25 @@
           "final_status": "REVIEW ONLY: apply precise photo-specific credit and license; adaptation/ShareAlike conditions, pre-existing branding, contextual relevance and publication rights must be certified before use."
         },
         "publication_approved": false
-      }
+      },
+      "photo_attribution": [
+        {
+          "kind": "cover",
+          "status": "attribution_text_prepared",
+          "caption": "Contextual installations; not completed Retorna Galicia projects.",
+          "creator": "Fernando Tomás from Zaragoza, Spain",
+          "license": "CC BY 2.0",
+          "source": "https://commons.wikimedia.org/wiki/File:Solar_Panels.jpg"
+        },
+        {
+          "kind": "photo",
+          "status": "attribution_text_prepared",
+          "caption": "Contextual installations; not completed Retorna Galicia projects.",
+          "creator": "Ellen Whisk",
+          "license": "CC BY-SA 4.0",
+          "source": "https://commons.wikimedia.org/wiki/File:Rooftop-solar-Polaron-solar.jpg"
+        }
+      ]
     },
     {
       "number": 16,
@@ -1267,7 +1606,8 @@
         "draft": true,
         "links": 4,
         "table": false,
-        "contextual_body_links": 1
+        "contextual_body_links": 1,
+        "public_link_canonical_check": "all saved links passed public HTTP/canonical probe in workflow 48656449378"
       },
       "previous_commit": "36120b92ef7a7473fb3863b4d2a0af8eda413fd7",
       "link_qa": "4 new links grounded in published WordPress search records; external HTTP and canonical response not verified",
@@ -1311,7 +1651,25 @@
           "final_status": "REVIEW ONLY: apply precise photo-specific credit and license; adaptation/ShareAlike conditions, pre-existing branding, contextual relevance and publication rights must be certified before use."
         },
         "publication_approved": false
-      }
+      },
+      "photo_attribution": [
+        {
+          "kind": "cover",
+          "status": "attribution_text_prepared",
+          "caption": "Contextual optical hardware; not Cellid's demonstration.",
+          "creator": "Maxibu",
+          "license": "CC BY-SA 4.0",
+          "source": "https://commons.wikimedia.org/wiki/File:Wearing_AR_Glasses.jpg"
+        },
+        {
+          "kind": "photo",
+          "status": "attribution_text_prepared",
+          "caption": "Contextual optical hardware; not Cellid's demonstration.",
+          "creator": "KickStarter",
+          "license": "CC BY-SA 4.0",
+          "source": "https://commons.wikimedia.org/wiki/File:Augmented_Reality_Glasses.jpg"
+        }
+      ]
     },
     {
       "number": 17,
@@ -1342,7 +1700,8 @@
         "draft": true,
         "links": 4,
         "table": false,
-        "contextual_body_links": 4
+        "contextual_body_links": 4,
+        "public_link_canonical_check": "all saved links passed public HTTP/canonical probe in workflow 48656449378"
       },
       "smartchart": {
         "format": "bars",
@@ -1405,7 +1764,36 @@
           "final_status": "missing"
         },
         "publication_approved": false
-      }
+      },
+      "media_candidate_record": {
+        "number": 17,
+        "video": {
+          "url": "https://www.youtube.com/watch?v=7oa1PwAwqDg",
+          "caption": "Enphase's earlier Texas IQ SST power-module production overview; not footage of the December 34.5 kV test.",
+          "placement": "After converter module architecture",
+          "status": "official individual video, September 8 2026; playback and speech pending"
+        },
+        "social": {
+          "url": "https://www.linkedin.com/posts/enphase-energy_the-data-center-industry-is-converging-on-activity-7503437583302004738-hWB6",
+          "caption": "Enphase's earlier discussion of 800 VDC architecture.",
+          "placement": "After the opening discussion",
+          "status": "individual publisher post, rendering unverified"
+        }
+      },
+      "photo_attribution": [
+        {
+          "kind": "cover",
+          "status": "attribution_text_prepared",
+          "caption": "Conventional substation transformer test, not Enphase solid-state transformer.",
+          "creator": "Ptrump16",
+          "license": "CC BY-SA 4.0",
+          "source": "https://commons.wikimedia.org/wiki/File:Substation_transfomer.jpg"
+        },
+        {
+          "kind": "photo",
+          "status": "missing"
+        }
+      ]
     },
     {
       "number": 18,
@@ -1436,7 +1824,8 @@
         "draft": true,
         "links": 4,
         "table": false,
-        "contextual_body_links": 4
+        "contextual_body_links": 4,
+        "public_link_canonical_check": "all saved links passed public HTTP/canonical probe in workflow 48656449378"
       },
       "smartchart": {
         "format": "groupedBars",
@@ -1510,7 +1899,25 @@
           "final_status": "REVIEW ONLY: apply precise photo-specific credit and license; adaptation/ShareAlike conditions, pre-existing branding, contextual relevance and publication rights must be certified before use."
         },
         "publication_approved": false
-      }
+      },
+      "photo_attribution": [
+        {
+          "kind": "cover",
+          "status": "attribution_text_prepared",
+          "caption": "Contextual mining hardware; not PowerCompute's facility.",
+          "creator": "Marko Ahtisaari",
+          "license": "CC BY 2.0",
+          "source": "https://commons.wikimedia.org/wiki/File:Bitcoin_mining_farm.jpg"
+        },
+        {
+          "kind": "photo",
+          "status": "attribution_text_prepared",
+          "caption": "Historical Antminer S9 ASIC miner, not a PowerCompute S21++ or its Mississippi installation.",
+          "creator": "Steve Rainwater from Irving, US",
+          "license": "CC BY-SA 2.0",
+          "source": "https://commons.wikimedia.org/wiki/File:Antminer_ASIC_Miner.jpeg"
+        }
+      ]
     },
     {
       "number": 19,
@@ -1541,7 +1948,8 @@
         "draft": true,
         "links": 4,
         "table": false,
-        "contextual_body_links": 4
+        "contextual_body_links": 4,
+        "public_link_canonical_check": "all saved links passed public HTTP/canonical probe in workflow 48656449378"
       },
       "smartchart": {
         "format": "none",
@@ -1585,7 +1993,25 @@
           "final_status": "REVIEW ONLY: apply precise photo-specific credit and license; adaptation/ShareAlike conditions, pre-existing branding, contextual relevance and publication rights must be certified before use."
         },
         "publication_approved": false
-      }
+      },
+      "photo_attribution": [
+        {
+          "kind": "cover",
+          "status": "attribution_text_prepared",
+          "caption": "Contextual space communications equipment; not an Equatys satellite.",
+          "creator": "NASA",
+          "license": "Public domain",
+          "source": "https://commons.wikimedia.org/wiki/File:SGANT_Ku-band_antennas_on_ISS_(ISS050-E-000940).jpg"
+        },
+        {
+          "kind": "photo",
+          "status": "attribution_text_prepared",
+          "caption": "Contextual space communications equipment; not an Equatys satellite.",
+          "creator": "Satopsnz",
+          "license": "CC BY-SA 4.0",
+          "source": "https://commons.wikimedia.org/wiki/File:Antennas_at_Awarua_Satellite_Ground_Station.jpg"
+        }
+      ]
     },
     {
       "number": 20,
@@ -1616,7 +2042,8 @@
         "draft": true,
         "links": 4,
         "table": false,
-        "contextual_body_links": 4
+        "contextual_body_links": 4,
+        "public_link_canonical_check": "all saved links passed public HTTP/canonical probe in workflow 48656449378"
       },
       "smartchart": {
         "format": "none",
@@ -1659,7 +2086,25 @@
           "final_status": "REVIEW ONLY: apply precise photo-specific credit and license; adaptation/ShareAlike conditions, pre-existing branding, contextual relevance and publication rights must be certified before use."
         },
         "publication_approved": false
-      }
+      },
+      "photo_attribution": [
+        {
+          "kind": "cover",
+          "status": "attribution_text_prepared",
+          "caption": "Contextual learning infrastructure; not MTN DigiFest participants.",
+          "creator": "NanaGyabeng gh",
+          "license": "CC BY-SA 4.0",
+          "source": "https://commons.wikimedia.org/wiki/File:Code_Train_GTUC_Boot_camp.jpg"
+        },
+        {
+          "kind": "photo",
+          "status": "attribution_text_prepared",
+          "caption": "Contextual learning infrastructure; not MTN DigiFest participants.",
+          "creator": "Kiruthikapalani",
+          "license": "CC BY-SA 4.0",
+          "source": "https://commons.wikimedia.org/wiki/File:Computer_Laboratory.jpg"
+        }
+      ]
     },
     {
       "number": 21,
@@ -1691,7 +2136,8 @@
         "draft": true,
         "links": 4,
         "table": false,
-        "contextual_body_links": 2
+        "contextual_body_links": 2,
+        "public_link_canonical_check": "all saved links passed public HTTP/canonical probe in workflow 48656449378"
       },
       "previous_commit": "f70dcfec18d45d7bf28b2832ea7dd217104aca51",
       "link_qa": "Original in-body links independently confirmed by WordPress get-by-slug as published, unprotected and matching saved URLs; new related links, where present, confirmed by published search. Public HTTP still unavailable.",
@@ -1739,7 +2185,25 @@
           "final_status": "REVIEW ONLY: apply precise photo-specific credit and license; adaptation/ShareAlike conditions, pre-existing branding, contextual relevance and publication rights must be certified before use."
         },
         "publication_approved": false
-      }
+      },
+      "photo_attribution": [
+        {
+          "kind": "cover",
+          "status": "attribution_text_prepared",
+          "caption": "Contextual equipment; not Franklin's X-44.",
+          "creator": "Stephen James Hall",
+          "license": "CC0",
+          "source": "https://commons.wikimedia.org/wiki/File:Pickleballs.jpg"
+        },
+        {
+          "kind": "photo",
+          "status": "attribution_text_prepared",
+          "caption": "Contextual equipment; not Franklin's X-44.",
+          "creator": "E is for Ian",
+          "license": "CC BY-SA 4.0",
+          "source": "https://commons.wikimedia.org/wiki/File:Pickleball_ball.jpg"
+        }
+      ]
     },
     {
       "number": 22,
@@ -1769,7 +2233,8 @@
         "draft": true,
         "links": 4,
         "table": false,
-        "contextual_body_links": 1
+        "contextual_body_links": 1,
+        "public_link_canonical_check": "all saved links passed public HTTP/canonical probe in workflow 48656449378"
       },
       "previous_commit": "928ecfe79dde8519350700389bca1ce3f32994e1",
       "link_qa": "4 new links grounded in published WordPress search records; external HTTP and canonical response not verified",
@@ -1838,7 +2303,40 @@
           "final_status": "REVIEW ONLY: apply precise photo-specific credit and license; adaptation/ShareAlike conditions, pre-existing branding, contextual relevance and publication rights must be certified before use."
         },
         "publication_approved": false
-      }
+      },
+      "media_candidate_record": {
+        "number": 22,
+        "video": {
+          "url": "https://www.youtube.com/watch?v=xbmi37NCJoA",
+          "caption": "Marvell's DesignCon 2026 AEC demonstration, predating the December product line.",
+          "placement": "After link qualification",
+          "status": "official individual technical demo with named presenter; playback and spoken language pending"
+        },
+        "social": {
+          "url": "https://www.linkedin.com/posts/marvell_introducing-the-golden-cable-initiative-activity-7434281637015711744-UWvH",
+          "caption": "Marvell's earlier Golden Cable Initiative announcement.",
+          "placement": "After the introduction",
+          "status": "individual publisher post, native rendering pending"
+        }
+      },
+      "photo_attribution": [
+        {
+          "kind": "cover",
+          "status": "attribution_text_prepared",
+          "caption": "40 Gbps passive QSFP+ twinax assembly, not Marvell's 800G or 1.6T active electrical cable.",
+          "creator": "Dmitry Nosachev",
+          "license": "CC BY-SA 4.0",
+          "source": "https://commons.wikimedia.org/wiki/File:40Gb_QSFP%2B_copper_twinax_cable.jpg"
+        },
+        {
+          "kind": "photo",
+          "status": "attribution_text_prepared",
+          "caption": "Disassembled 40 Gbps optical QSFP transceiver, not Marvell's copper active cable.",
+          "creator": "Dragon Sully",
+          "license": "CC0",
+          "source": "https://commons.wikimedia.org/wiki/File:Disassembled_QSFP_transciever.jpg"
+        }
+      ]
     },
     {
       "number": 23,
@@ -1868,7 +2366,8 @@
         "draft": true,
         "links": 4,
         "table": false,
-        "contextual_body_links": 1
+        "contextual_body_links": 1,
+        "public_link_canonical_check": "all saved links passed public HTTP/canonical probe in workflow 48656449378"
       },
       "previous_commit": "854b0751c1b53ec10e39955f871af2b45d75026a",
       "link_qa": "4 new links grounded in published WordPress search records; external HTTP and canonical response not verified",
@@ -1945,7 +2444,25 @@
           "placement": "After Processing events as they arrive",
           "status": "individual public publisher post identified; native embed and live rendering pending"
         }
-      }
+      },
+      "photo_attribution": [
+        {
+          "kind": "cover",
+          "status": "attribution_text_prepared",
+          "caption": "Contextual compute infrastructure; not the Spark benchmark environment.",
+          "creator": "BalticServers.com",
+          "license": "CC BY-SA 3.0",
+          "source": "https://commons.wikimedia.org/wiki/File:BalticServers_data_center.jpg"
+        },
+        {
+          "kind": "photo",
+          "status": "attribution_text_prepared",
+          "caption": "Contextual compute infrastructure; not the Spark benchmark environment.",
+          "creator": "Abigor",
+          "license": "CC BY-SA 3.0",
+          "source": "https://commons.wikimedia.org/wiki/File:Servers_in_a_Rack.jpg"
+        }
+      ]
     },
     {
       "number": 24,
@@ -1975,7 +2492,8 @@
         "draft": true,
         "links": 4,
         "table": false,
-        "contextual_body_links": 1
+        "contextual_body_links": 1,
+        "public_link_canonical_check": "all saved links passed public HTTP/canonical probe in workflow 48656449378"
       },
       "previous_commit": "cb8bcf1a3b8fc42325fc024b1f890290c19bff55",
       "link_qa": "4 new links grounded in published WordPress search records; external HTTP and canonical response not verified",
@@ -2020,7 +2538,25 @@
           "final_status": "REVIEW ONLY: apply precise photo-specific credit and license; adaptation/ShareAlike conditions, pre-existing branding, contextual relevance and publication rights must be certified before use."
         },
         "publication_approved": false
-      }
+      },
+      "photo_attribution": [
+        {
+          "kind": "cover",
+          "status": "attribution_text_prepared",
+          "caption": "Archival ORNL battery research photograph, not the December 2026 study.",
+          "creator": "Oak Ridge National Laboratory",
+          "license": "CC BY 2.0",
+          "source": "https://commons.wikimedia.org/wiki/File:Lithium-ion_batteries_(32206461334).jpg"
+        },
+        {
+          "kind": "photo",
+          "status": "attribution_text_prepared",
+          "caption": "Archival ORNL battery research photograph, not the December 2026 study.",
+          "creator": "Oak Ridge National Laboratory",
+          "license": "CC BY 2.0",
+          "source": "https://commons.wikimedia.org/wiki/File:Prototype_battery_testing_(5113771331).jpg"
+        }
+      ]
     },
     {
       "number": 25,
@@ -2050,7 +2586,8 @@
         "draft": true,
         "links": 4,
         "table": false,
-        "contextual_body_links": 1
+        "contextual_body_links": 1,
+        "public_link_canonical_check": "all saved links passed public HTTP/canonical probe in workflow 48656449378"
       },
       "previous_commit": "58dbb8863d4420bea85580da64f701283dd05ba8",
       "link_qa": "4 links grounded in published WordPress search records; external HTTP and canonical response not verified",
@@ -2095,7 +2632,25 @@
           "final_status": "REVIEW ONLY: apply precise photo-specific credit and license; adaptation/ShareAlike conditions, pre-existing branding, contextual relevance and publication rights must be certified before use."
         },
         "publication_approved": false
-      }
+      },
+      "photo_attribution": [
+        {
+          "kind": "cover",
+          "status": "attribution_text_prepared",
+          "caption": "Electric-bike charging station in Accra, Ghana; not a NYSERDA-funded project.",
+          "creator": "Esthee2010",
+          "license": "CC BY-SA 4.0",
+          "source": "https://commons.wikimedia.org/wiki/File:Electric_bike_Charging_station.jpg"
+        },
+        {
+          "kind": "photo",
+          "status": "attribution_text_prepared",
+          "caption": "EnergyBus public e-bike charger along the Danube Cycle Path, not a NYSERDA-funded project.",
+          "creator": "Paul Sladen",
+          "license": "CC0",
+          "source": "https://commons.wikimedia.org/wiki/File:Energybus-e-bike-public-charger-upper-danube.jpg"
+        }
+      ]
     }
   ],
   "launch": {
@@ -2125,11 +2680,11 @@
       },
       "scope": "Existing Astro production snapshot only; 25 draft routes not included; latest manifest commit not yet built",
       "latest_normal_build": {
-        "run": 7767,
-        "id": 48644465332,
+        "run": 7786,
+        "id": 48656593668,
         "conclusion": "success",
-        "commit": "6bcf43e12d3f6b788ab67cbf110e93a87659c926",
-        "scope": "existing published snapshot only"
+        "commit": "16393b68210341489548fe1615e65bbc31ea08c7",
+        "scope": "existing production snapshot only"
       },
       "subsequent_build_7774": {
         "id": 48645480837,
@@ -2156,13 +2711,12 @@
       "fully_certified": 0
     },
     "blockers": [
-      "Final cover attribution, licensing/ShareAlike and contextual caption approval; all 25 candidates rendered, none final approved",
-      "Separate authentic photographs for #01 and #17; technically weak #04/#12 body-photo candidates need replacement or explicit historical contrast",
-      "Individual relevant social and English video embeds across all stories; spoken language, native rendering and actual playback unverified",
-      "Media-equipped fixture workflow initiated, result not yet confirmed; no live article verification",
-      "Independent public HTTP/canonical internal link validation",
-      "Exhaustive duplication/rotation certification; WordPress publication and three-repository archival",
-      "Actual production snapshot refresh and confirmed Netlify deployment project"
+      "Final rights/attribution approval; cover author uncertainties #02 and #09; three new replacement photos need visual QA, #12 NIC replacement retry pending",
+      "17 additional individual YouTube candidates and 18 additional social posts still needed, with platform diversity; actual playback and spoken English verification for all videos",
+      "Expanded media-equipped fixture retest in progress; existing fixture passed 50/50",
+      "Exhaustive duplicate screening and rotation certification",
+      "Actual WordPress publication, three-repository archive and production snapshot refresh",
+      "Netlify deployment project still unconfirmed"
     ],
     "link_checkpoint": {
       "stories_with_four_links": 25,
@@ -2170,7 +2724,7 @@
       "new_placements": 82,
       "all_placements_published_wordpress_records_confirmed": 100,
       "original_18_direct_slug_readback": "published, unprotected, exact URL",
-      "public_http": "two sampled public pages inaccessible via web fetch; no independent HTTP pass",
+      "public_http": "PASS: 91 unique URLs / 100 placements returned HTTP 200, final URLs and canonical tags match; verified run 48656449378, artifact 16460246385",
       "status": "link count and WordPress record gates passed",
       "contextual_body_link_pass": 25,
       "contextual_repairs": 20
@@ -2212,7 +2766,15 @@
       "charts_mobile_visual_inspected": 7,
       "charts_final_qa": 0,
       "isolated_draft_routes_pass": 25,
-      "live_published": 0
+      "live_published": 0,
+      "public_link_placements_pass": 100,
+      "public_unique_links_pass": 91,
+      "media_fixture_browser_checks_pass": 50,
+      "media_fixture_browser_checks_total": 50,
+      "new_photo_replacements_rendered": 3,
+      "video_candidates": 8,
+      "social_candidates": 7,
+      "social_source_body_verified": 7
     },
     "asset_qa": {
       "workflow": "https://github.com/1freetech/Bitcoinversus.tech/actions/runs/48588559124",
@@ -2235,9 +2797,14 @@
       "latest_text_fixture_run": 48644466688,
       "latest_text_fixture_artifact": 16455390655,
       "media_fixture_workflow_commit": "12b39473c6bb3cdb2ef11be99c505a58d615af30",
-      "media_fixture_state": "in progress at final observation; no pass claimed",
+      "media_fixture_state": "PASSED: 50/50 checks, 25 stories at 360px and 1440px; 25 covers, 21 photos, one scientific observation, seven charts, four video candidates and one social candidate; external requests intentionally blocked",
       "media_fixture_run": 48645480699,
-      "media_fixture_url": "https://github.com/1freetech/Bitcoinversus.tech/actions/runs/48645480699"
+      "media_fixture_url": "https://github.com/1freetech/Bitcoinversus.tech/actions/runs/48645480699",
+      "media_fixture_artifact": 16456567094,
+      "expanded_fixture": {
+        "run": 48656714415,
+        "state": "in progress; eight video and seven social candidates and expanded attribution text; no pass claimed"
+      }
     },
     "photo_qa": {
       "first_run": 48638540390,
@@ -2278,7 +2845,43 @@
       "all_targeted_jobs": "success",
       "all_25_cover_candidates_rendered": true,
       "source_attribution_record": "editorial/archives/2026-12-10-25-story-sprint/photo-retest-final-checkpoint.json",
-      "visual_review": "Four batch contact sheets inspected, targeted replacements inspected; contextual photographs only, not event-specific; no final publication approval."
+      "visual_review": "Four batch contact sheets inspected, targeted replacements inspected; contextual photographs only, not event-specific; no final publication approval.",
+      "attribution": {
+        "record": "editorial/archives/2026-12-10-25-story-sprint/publication-photo-attribution.json",
+        "commit": "ba06836b6f5cc05f107613524ce887d819a06e5d",
+        "entries": 51,
+        "attribution_text_prepared": 45,
+        "held": 4,
+        "missing": 2,
+        "final_rights": "not certified"
+      },
+      "targeted_recovery": {
+        "run": 48656593839,
+        "artifact": 16459967006,
+        "rendered": [
+          1,
+          4,
+          17
+        ],
+        "failed": [
+          12
+        ],
+        "exact_lossless_overlay_match": true,
+        "visual_inspection": "not yet performed on these replacement pixels",
+        "retry_run": 48656802138,
+        "retry_state": "in progress"
+      }
+    },
+    "external_media": {
+      "run": 48656449378,
+      "artifact": 16460246385,
+      "video_candidates": 8,
+      "playback_verified": 0,
+      "video_failure": "ordinary embed play control timed out on all eight; no language verification",
+      "social_candidates": 7,
+      "social_http_200_matching_post_body": 7,
+      "social_final_native_render_verified": 0,
+      "scope": "external probes, not published article embeds"
     }
   }
 }
