@@ -32,4 +32,8 @@ The value of the selected projects will depend on results measured after impleme
 
 The department's technical assistance could help communities develop comparable engineering evidence rather than simply purchasing equipment. Lower electricity costs remain a program objective, not an independently measured result of these selections. Demonstrated reliability and transparent lifecycle costs will determine whether the projects provide models that other communities can adapt.
 
+## Related technical reading
+
+[Viejas microgrid flow battery](https://bitcoinversus.tech/2026/10/04/energy-invinity-viejas-flow-battery-1-gwh-delivered/) · [Microgrid electricity-market simulation](https://bitcoinversus.tech/2026/11/29/blockchain-peer-to-peer-microgrid-electricity-market-56-percent-simulation-2026/) · [Alaska’s geothermal microgrid plans](https://bitcoinversus.tech/2026/11/28/alaska-pilgrim-hot-springs-75kw-geothermal-microgrid-2027/) · [Siemens integrated microgrid switchboard](https://bitcoinversus.tech/2026/10/31/siemens-microgrid-integrated-switchboard-us-2026/).
+
 *Source: [Primary release or research update](https://www.energy.gov/oe/articles/doe-office-electricity-announces-support-rural-microgrid-projects-lower-energy-costs).*
