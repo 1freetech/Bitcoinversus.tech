@@ -18,7 +18,7 @@ A half-cell experiment commonly pairs a material under investigation with lithiu
 
 The choice changes the chemical environment and the quantity of lithium available to participate in reactions. Consequently, a process observed in a half cell may not dominate performance in a complete device.
 
-Manganese-rich positive-electrode materials are of interest partly because they can reduce dependence on cobalt. However, replacing an expensive material does not automatically reduce the overall cost of a battery. Manufacturing yield, usable energy, safety and lifetime all contribute to that calculation.
+Manganese-rich positive-electrode materials are of interest partly because they can reduce dependence on [cobalt](https://bitcoinversus.tech/2026/12/01/dr-congo-cobalt-export-suspension-battery-supply-chain-november-2026/). However, replacing an expensive material does not automatically reduce the overall cost of a battery. Manufacturing yield, usable energy, safety and lifetime all contribute to that calculation.
 
 ## Watching chemical reactions over time
 
@@ -40,6 +40,6 @@ The study's contribution is a correction to how researchers interpret a promisin
 
 ## Related technical reading
 
-[Cobalt supply-chain developments](https://bitcoinversus.tech/2026/12/01/dr-congo-cobalt-export-suspension-battery-supply-chain-november-2026/) · [Lithium recovery research](https://bitcoinversus.tech/2026/11/23/surrey-relife-microbial-lithium-recovery-90-percent-ev-battery-pilot-2026/) · [KAIST battery electrolyte studies](https://bitcoinversus.tech/2026/11/18/kaist-libob-succinonitrile-tpab-battery-electrolyte-68-7-percent-2026/) · [UNSW cell health measurements](https://bitcoinversus.tech/2026/11/15/unsw-three-minute-battery-health-pulse-test-second-life-2026/).
+[Lithium recovery research](https://bitcoinversus.tech/2026/11/23/surrey-relife-microbial-lithium-recovery-90-percent-ev-battery-pilot-2026/) · [KAIST battery electrolyte studies](https://bitcoinversus.tech/2026/11/18/kaist-libob-succinonitrile-tpab-battery-electrolyte-68-7-percent-2026/) · [UNSW cell health measurements](https://bitcoinversus.tech/2026/11/15/unsw-three-minute-battery-health-pulse-test-second-life-2026/).
 
 *Source: [Primary announcement or technical report](https://www.anl.gov/article/battery-study-reveals-new-path-to-longerlasting-cobaltfree-energy-storage), 2026-12-08.*
