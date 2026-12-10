@@ -38,22 +38,27 @@ def choose(query,used):
         title=p.get("title",""); ii=p.get("imageinfo",[])
         if not ii: continue
         i=ii[0]; description=meta(i,"ImageDescription")
-        if title in used or excluded.search(title) or excluded.search(description[:250]): continue
-        if i.get("mime")!="image/jpeg" or i.get("width",0)<800 or i.get("height",0)<450: continue
-        if not license_ok(i) or not meta(i,"Artist") or meta(i,"Restrictions").strip(): continue
-        url=i.get("thumburl") or i.get("url")
-        if not url: continue
-        try:
-            raw=get(url)
-            with Image.open(io.BytesIO(raw)) as im:
-                if im.format!="JPEG": continue
-                image=ImageOps.exif_transpose(im).convert("RGB")
-            return image,{"file_title":title,"file_page":i.get("descriptionurl"),"image_url":url,
+        reason=None
+        if title in used: reason="already used in this batch"
+        elif excluded.search(title) or excluded.search(description[:250]): reason="excluded nonphotographic terms"
+        elif i.get("mime")!="image/jpeg" or i.get("width",0)<800 or i.get("height",0)<450: reason="format or size"
+        elif not license_ok(i): reason="license not on approved list"
+        elif not meta(i,"Artist"): reason="missing creator"
+        elif meta(i,"Restrictions").strip().lower() not in ("", "none", "no", "false"): reason="rights restrictions present"
+        if reason:
+            print("Candidate rejected",title,reason,flush=True); continue
+        for url in dict.fromkeys(x for x in (i.get("thumburl"), i.get("url")) if x):
+            try:
+                raw=get(url)
+                with Image.open(io.BytesIO(raw)) as im:
+                    if im.format!="JPEG": raise ValueError("Downloaded file is not JPEG")
+                    image=ImageOps.exif_transpose(im).convert("RGB")
+                return image,{"file_title":title,"file_page":i.get("descriptionurl"),"image_url":url,
                  "original_url":i.get("url"),"creator":meta(i,"Artist"),"license":meta(i,"LicenseShortName"),
                  "license_url":meta(i,"LicenseUrl"),"credit":meta(i,"Credit"),"description":description[:1200],
                  "sha256_source":hashlib.sha256(raw).hexdigest()}
-        except Exception as e:
-            print("Candidate download skipped",title,str(e),flush=True)
+            except Exception as e:
+                print("Candidate download skipped",title,str(e),flush=True)
     raise ValueError("No candidate passed preliminary license, format and metadata filters")
 def run():
     ap=argparse.ArgumentParser();ap.add_argument("--batch",type=int,required=True,choices=range(1,5));args=ap.parse_args()
@@ -72,10 +77,20 @@ def run():
             for kind in ("cover","photo"):
                 item={"story":row["number"],"kind":kind,"query":row[kind+"_query"],"context_caption":row["caption"]}
                 try:
-                    exact=row.get(kind+"_file")
-                    if not exact: raise ValueError("No exact verified source selected; no generic fallback")
-                    item["exact_file"]=exact
-                    image,provenance=choose(exact,used);used.add(provenance["file_title"])
+                    exacts=row.get(kind+"_files") or [row.get(kind+"_file")]
+                    failures=[]
+                    for exact in filter(None,exacts):
+                        try:
+                            image,provenance=choose(exact,used)
+                            item["exact_file"]=exact
+                            break
+                        except Exception as exc:
+                            failures.append({"file":exact,"error":str(exc)})
+                    else:
+                        item["attempts"]=failures
+                        raise ValueError("All exact named candidates blocked; no generic fallback")
+                    item["attempts"]=failures
+                    used.add(provenance["file_title"])
                     # Preserve geometry, no synthetic reconstruction; contain on black.
                     size=(1200,630) if kind=="cover" else (1200,800)
                     im=ImageOps.contain(image,size,Image.Resampling.LANCZOS)
