@@ -2130,6 +2130,11 @@
         "conclusion": "success",
         "commit": "6bcf43e12d3f6b788ab67cbf110e93a87659c926",
         "scope": "existing published snapshot only"
+      },
+      "subsequent_build_7774": {
+        "id": 48645480837,
+        "conclusion": "cancelled",
+        "commit": "12b39473c6bb3cdb2ef11be99c505a58d615af30"
       }
     },
     "snapshot": "published WordPress posts only; drafts excluded; refresh and full archive preservation must be verified before cutover",
@@ -2230,7 +2235,9 @@
       "latest_text_fixture_run": 48644466688,
       "latest_text_fixture_artifact": 16455390655,
       "media_fixture_workflow_commit": "12b39473c6bb3cdb2ef11be99c505a58d615af30",
-      "media_fixture_state": "committed; workflow result not yet confirmed"
+      "media_fixture_state": "in progress at final observation; no pass claimed",
+      "media_fixture_run": 48645480699,
+      "media_fixture_url": "https://github.com/1freetech/Bitcoinversus.tech/actions/runs/48645480699"
     },
     "photo_qa": {
       "first_run": 48638540390,
