@@ -12,7 +12,7 @@ The funding supports a roadmap based on silicon quantum processors. It does not 
 
 ## Encoding information in silicon
 
-A qubit is a quantum system used to encode information in two distinguishable states and their superpositions. Silicon spin-qubit architectures can encode those states using the spin properties of confined charge carriers. External electrical or magnetic controls manipulate the system, while measurement converts its state into classical information.
+A qubit is a quantum system used to encode information in two distinguishable states and their superpositions. [Silicon spin-qubit architectures](https://bitcoinversus.tech/2026/11/28/quantum-motion-superinductor-silicon-spin-qubit-readout-2026/) can encode those states using the spin properties of confined charge carriers. External electrical or magnetic controls manipulate the system, while measurement converts its state into classical information.
 
 A semiconductor process capable of manufacturing conventional electronics does not automatically deliver useful quantum devices. Quantum operations depend on uniformity, environmental isolation and the ability to control interactions without introducing excessive errors.
 
@@ -36,6 +36,6 @@ The latest financing is best understood as capital intended to support that deve
 
 ## Related technical reading
 
-[EeroQ’s quantum chip tapeout](https://bitcoinversus.tech/2026/12/10/eeroq-maple-lake-quantum-chip-tapeout-sandia-december-2026/) · [Equal1’s silicon quantum processor](https://bitcoinversus.tech/2026/11/30/equal1-unityq-silicon-quantum-processor-eic-investment-november-2026/) · [Quantum Motion’s qubit readout superinductor](https://bitcoinversus.tech/2026/11/28/quantum-motion-superinductor-silicon-spin-qubit-readout-2026/) · [Purdue’s quantum photonic switch research](https://bitcoinversus.tech/2026/11/23/purdue-single-photon-switch-ai-decoherence-quantum-photonic-chip-2026/).
+[EeroQ’s quantum chip tapeout](https://bitcoinversus.tech/2026/12/10/eeroq-maple-lake-quantum-chip-tapeout-sandia-december-2026/) · [Equal1’s silicon quantum processor](https://bitcoinversus.tech/2026/11/30/equal1-unityq-silicon-quantum-processor-eic-investment-november-2026/) · [Purdue’s quantum photonic switch research](https://bitcoinversus.tech/2026/11/23/purdue-single-photon-switch-ai-decoherence-quantum-photonic-chip-2026/).
 
 *Source: [Primary announcement](https://www.quobly.io/press-releases/quobly-expands-series-a-to-e140-million-152-million-to-accelerate-commercialization-of-its-silicon-based-quantum-computer/).*
