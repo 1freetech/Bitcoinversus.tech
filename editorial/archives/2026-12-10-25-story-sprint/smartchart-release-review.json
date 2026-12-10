@@ -1,0 +1,260 @@
+{
+  "date": "2026-12-10",
+  "standard": "v14.7 FULL",
+  "catalog": {
+    "reviewed_formats": 100,
+    "source_1": "https://github.com/1freetech/SmartChart/blob/main/desktop/smartchart.py",
+    "source_2": "https://github.com/1freetech/SmartChart/blob/main/docs/more-chart-inputs.md",
+    "scope": "80 names/bestFor and 20 advanced input contracts reviewed; not renderer execution"
+  },
+  "selections": [
+    {
+      "number": 1,
+      "format": "none",
+      "reason": "One separation estimate; no comparable series. A scientific image or lens diagram is preferable."
+    },
+    {
+      "number": 2,
+      "format": "none",
+      "reason": "Security fixes are qualitative; do not chart counts as severity."
+    },
+    {
+      "number": 3,
+      "format": "dumbbell",
+      "reason": "Award bounds USD 200,000–575,000, not individual awards or distribution.",
+      "dataset": {
+        "chart": "dumbbell",
+        "unit": "USD",
+        "data": [
+          {
+            "category": "Award range",
+            "lower": 200000,
+            "upper": 575000
+          }
+        ],
+        "note": "Stated award bounds, not distribution"
+      },
+      "source": "https://www.energy.gov/oe/articles/doe-office-electricity-announces-support-rural-microgrid-projects-lower-energy-costs"
+    },
+    {
+      "number": 4,
+      "format": "none",
+      "reason": "No measured chip power or flight data."
+    },
+    {
+      "number": 5,
+      "format": "none",
+      "reason": "Advisory scope is qualitative, not measured risk."
+    },
+    {
+      "number": 6,
+      "format": "none",
+      "reason": "No numerical repeatability series in draft; avoid invented calibration curve."
+    },
+    {
+      "number": 7,
+      "format": "none",
+      "reason": "37 degrees of freedom and three-minute replacement are different units; no benchmark series."
+    },
+    {
+      "number": 8,
+      "format": "waterfall",
+      "reason": "Funding €115m prior implied by €140m total minus €25m addition; do not mix funding with physical/logical qubits.",
+      "dataset": {
+        "chart": "waterfall",
+        "unit": "EUR million",
+        "data": [
+          {
+            "label": "Prior financing (derived)",
+            "value": 115
+          },
+          {
+            "label": "Additional capital",
+            "value": 25
+          },
+          {
+            "label": "Total financing",
+            "value": 140
+          }
+        ],
+        "note": "Prior = 140−25; total is cumulative, not an additional contribution"
+      },
+      "source": "https://www.quobly.io/press-releases/quobly-expands-series-a-to-e140-million-152-million-to-accelerate-commercialization-of-its-silicon-based-quantum-computer/"
+    },
+    {
+      "number": 9,
+      "format": "none",
+      "reason": "No measured freight runs or intervention rates."
+    },
+    {
+      "number": 10,
+      "format": "none",
+      "reason": "No battery energy or power rating in draft."
+    },
+    {
+      "number": 11,
+      "format": "gantt",
+      "reason": "Application period Jan 18–Feb 2 2027; other phases described only approximately, avoid false date precision. Prefer text until official schedule is retrieved."
+    },
+    {
+      "number": 12,
+      "format": "none",
+      "reason": "Revenue exceeds $6bn; previous value only approximately described, no invented quarter estimate."
+    },
+    {
+      "number": 13,
+      "format": "none",
+      "reason": "8K/60 fps is target spec, no comparable measured latency."
+    },
+    {
+      "number": 14,
+      "format": "none",
+      "reason": "No measured new cell results or disclosed contract amount."
+    },
+    {
+      "number": 15,
+      "format": "dumbbell",
+      "reason": "340–520 initial installation projection, not actual; separate 6,000-home program target.",
+      "dataset": {
+        "chart": "dumbbell",
+        "unit": "installations",
+        "data": [
+          {
+            "category": "Initial phase estimate",
+            "lower": 340,
+            "upper": 520
+          }
+        ],
+        "note": "Forecast range, not realized count"
+      },
+      "source": "https://www.globenewswire.com/news-release/2026/12/09/3418577/0/en/solutions30-continues-to-deploy-its-diversification-into-energy-in-spain.html"
+    },
+    {
+      "number": 16,
+      "format": "none",
+      "reason": "No quantitative comparable waveguide measurements."
+    },
+    {
+      "number": 17,
+      "format": "bars",
+      "reason": "Ideal aggregate current at 1 MW, 54 V vs 800 V; label model, not test.",
+      "dataset": {
+        "chart": "bars",
+        "unit": "A",
+        "data": [
+          {
+            "voltage": "54 V",
+            "current": 18518.51851851852
+          },
+          {
+            "voltage": "800 V",
+            "current": 1250
+          }
+        ],
+        "note": "Ideal P/V at fixed 1 MW, not laboratory measured power"
+      },
+      "source": "https://www.globenewswire.com/news-release/2026/12/10/3419032/20176/en/enphase-energy-demonstrates-iq-solid-state-transformer-technology-converting-34-5-kv-ac-to-800-vdc-for-ai-data-centers.html"
+    },
+    {
+      "number": 18,
+      "format": "groupedBars",
+      "reason": "Production Oct 2026 9 BTC; Nov 2026 9.6 BTC; Nov 2025 6.9 BTC. Daily rates separately if charted.",
+      "dataset": {
+        "chart": "bars",
+        "unit": "BTC",
+        "data": [
+          {
+            "period": "Nov 2025",
+            "production": 6.9
+          },
+          {
+            "period": "Oct 2026",
+            "production": 9
+          },
+          {
+            "period": "Nov 2026",
+            "production": 9.6
+          }
+        ],
+        "note": "Reported rounded monthly totals; different month lengths"
+      },
+      "source": "https://www.globenewswire.com/news-release/2026/12/10/3419089/0/en/powercompute-nasdaq-pwcm-mines-9-6-bitcoin-in-november-up-39-1-year-over-year-average-daily-production-up-10-2-from-october.html"
+    },
+    {
+      "number": 19,
+      "format": "none",
+      "reason": "Contract ceiling and satellite count are unlike quantities; no per-satellite cost."
+    },
+    {
+      "number": 20,
+      "format": "none",
+      "reason": "Participant count alone is not a performance distribution."
+    },
+    {
+      "number": 21,
+      "format": "none",
+      "reason": "44 holes, 26 g, 74 mm are unlike units; no independent flight measurements."
+    },
+    {
+      "number": 22,
+      "format": "groupedBars",
+      "reason": "Two cable speeds × optional extension configuration; vendor reach in metres.",
+      "dataset": {
+        "chart": "groupedBars",
+        "unit": "m",
+        "data": [
+          {
+            "rate": "800 Gbps",
+            "standard": 9,
+            "extended": 12
+          },
+          {
+            "rate": "1.6 Tbps",
+            "standard": 6,
+            "extended": 9
+          }
+        ],
+        "note": "Manufacturer-stated reach limits, optional extension"
+      },
+      "source": "https://www.marvell.com/company/newsroom/marvell-introduces-industry-leading-active-electrical-cable-product-line.html"
+    },
+    {
+      "number": 23,
+      "format": "dumbbell",
+      "reason": "849 vs 61.3 ms P99 same stateless end-to-end benchmark; other comparison uses different boundary.",
+      "dataset": {
+        "chart": "dumbbell",
+        "unit": "ms",
+        "data": [
+          {
+            "configuration": "Without asynchronous progress tracking",
+            "p99": 849
+          },
+          {
+            "configuration": "With asynchronous progress tracking",
+            "p99": 61.3
+          }
+        ],
+        "note": "Vendor stateless Kafka 100,000 events/s test; end-to-end P99, do not combine with pipeline-only comparison"
+      },
+      "source": "https://www.databricks.com/blog/spark-now-best-engine-batch-and-real-time-processing"
+    },
+    {
+      "number": 24,
+      "format": "none",
+      "reason": "No numerical capacity retention series; do not invent."
+    },
+    {
+      "number": 25,
+      "format": "none",
+      "reason": "Single $3m solicitation amount; no project allocations."
+    }
+  ],
+  "rendered": 0,
+  "canonical_watermark": {
+    "media_id": 34354,
+    "url": "https://bitcoinversus.tech/wp-content/uploads/2026/11/bitcoinversus-neon-green-black-watermark.png",
+    "verified_metadata": "2172×724 PNG",
+    "pixel_access": "public fetch unavailable; do not recreate mark"
+  }
+}
