@@ -34,4 +34,8 @@ Market revenue can increase because of more shipments, more expensive products o
 
 For infrastructure planners, the important lesson is to measure the communication requirements of actual workloads before selecting interfaces. Useful indicators include link utilization, congestion, error rates and time spent waiting for distributed operations. The growth in adapter spending demonstrates the commercial importance of networking, but effective infrastructure still depends on matching that hardware to the computing task.
 
+## Related technical reading
+
+[Ayar Labs’ optical engine tapeout](https://bitcoinversus.tech/2026/12/05/ayar-mediatek-tsmc-coupe-optical-engine-tapeout-200g-wavelength-december-2026/) · [Bandwidth-delay product explained](https://bitcoinversus.tech/2026/11/29/bandwidth-delay-product-tcp-window-100gbps-rtt-network-throughput-explained/) · [Highest-bandwidth Ethernet switch chips](https://bitcoinversus.tech/2026/10/31/top-7-highest-bandwidth-ethernet-switch-chips-2026/) · [KT’s 800 Gbps AI data center links](https://bitcoinversus.tech/2026/10/15/kt-800gbps-ai-data-center-links/).
+
 *Source: [Primary announcement](https://www.delloro.com/newsroom/ethernet-adapter-and-smart-nic-market-revenue-3q-2026/), 2026-12-09.*
