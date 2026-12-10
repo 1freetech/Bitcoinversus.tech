@@ -12,7 +12,7 @@ The research concerns a potential screening technology rather than a new certifi
 
 ## How molecular recognition becomes an electrical signal
 
-An electrochemical sensor translates a chemical interaction into an electrical measurement. A molecularly imprinted polymer is a material engineered with recognition sites that preferentially interact with a target molecule. The recognition mechanism can influence the electrical response measured at an electrode.
+An [electrochemical sensor](https://bitcoinversus.tech/2026/12/06/open-source-analog-asic-electrode-skin-impedance-2mw-december-2026/) translates a chemical interaction into an electrical measurement. A molecularly imprinted polymer is a material engineered with recognition sites that preferentially interact with a target molecule. The recognition mechanism can influence the electrical response measured at an electrode.
 
 The investigated system uses an electron mediator, a chemical species that helps transfer electrons during measurement. The resulting signal is influenced by the interaction between the target compound, the sensing material and the mediator. This means the electrical signal cannot always be interpreted as a simple direct measurement of contaminant concentration.
 
@@ -36,6 +36,6 @@ The USGS update highlights a practical principle for sensor engineering: improve
 
 ## Related technical reading
 
-[Water-quality monitoring in cooling systems](https://bitcoinversus.tech/2026/10/09/osdcec-008-data-center-water-systems-cooling-loops-towers-water-quality-blowdown-wue/) · [Analog electrode-contact monitoring](https://bitcoinversus.tech/2026/12/06/open-source-analog-asic-electrode-skin-impedance-2mw-december-2026/) · [Kelvin sensing and parasitic measurement errors](https://bitcoinversus.tech/2026/12/10/ospcb-017-kelvin-current-sensing-shunt-layout-error/) · [Calibration of Hydrosat’s cameras](https://bitcoinversus.tech/2026/11/22/nasa-hydrosat-osiris-eight-cameras-glamr-calibration-2026/).
+[Water-quality monitoring in cooling systems](https://bitcoinversus.tech/2026/10/09/osdcec-008-data-center-water-systems-cooling-loops-towers-water-quality-blowdown-wue/) · [Kelvin sensing and parasitic measurement errors](https://bitcoinversus.tech/2026/12/10/ospcb-017-kelvin-current-sensing-shunt-layout-error/) · [Calibration of Hydrosat’s cameras](https://bitcoinversus.tech/2026/11/22/nasa-hydrosat-osiris-eight-cameras-glamr-calibration-2026/).
 
 *Source: [Primary release or research update](https://www.usgs.gov/mission-areas/water-resources/news/new-research-advances-pfas-sensor-technology-water-monitoring).*
