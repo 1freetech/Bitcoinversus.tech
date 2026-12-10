@@ -1,0 +1,61 @@
+name: Sprint media-equipped route QA (nonpublishing)
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/sprint-media-route-qa.yml'
+      - 'scripts/qa-sprint-media-fixture.py'
+      - 'scripts/qa-sprint-media-browser.py'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  media-route-review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          run-id: 48644466688
+          pattern: sprint-photo-review-batch-*
+          path: build/sprint-media-input/photos
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          run-id: 48644061999
+          name: sprint-release-asset-qa
+          path: build/sprint-media-input/charts
+      - run: python -m pip install Pillow PyYAML Markdown playwright
+      - run: python -m playwright install --with-deps chromium
+      - run: npm install
+      - name: Prepare isolated fixture
+        run: |
+          python scripts/qa-sprint-routes.py prepare
+          python scripts/qa-sprint-media-fixture.py
+      - name: Build and verify fixture
+        run: |
+          npm run build:verify
+          python scripts/qa-sprint-routes.py verify
+      - name: Inspect local article routes in Chromium
+        run: |
+          python -m http.server 4173 --bind 127.0.0.1 --directory dist > /tmp/sprint-http.log 2>&1 &
+          trap 'kill $!' EXIT
+          for i in $(seq 1 30); do curl -fs http://127.0.0.1:4173/ >/dev/null && break; sleep 1; done
+          python scripts/qa-sprint-media-browser.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sprint-media-route-review
+          path: build/sprint-media-qa/
+          if-no-files-found: warn
