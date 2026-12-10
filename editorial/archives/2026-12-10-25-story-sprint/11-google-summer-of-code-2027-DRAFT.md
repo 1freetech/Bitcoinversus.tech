@@ -36,4 +36,8 @@ Google's announcement reports that the program has involved more than 23,000 new
 
 The practical preparation for prospective contributors is to explore existing projects, read their contribution guidelines, build and test the software locally, and communicate with the relevant community. Those activities can establish a stronger foundation for a proposal than beginning with a large code submission before understanding the project's needs.
 
+## Related technical reading
+
+[Git and GitHub version control](https://bitcoinversus.tech/2026/10/08/what-is-git-github-version-control-commits-branches/) · [DeepSeek’s open-source programming stack](https://bitcoinversus.tech/2026/09/30/deepseek-and-huawei-open-source-an-ascend-ai-programming-stack/) · [Crown Engine’s open-source programming tools](https://bitcoinversus.tech/2026/09/29/gaming-crown-engine-0-65-expands-open-source-game-programming-tools/) · [Machine-checked Lean formalizations](https://bitcoinversus.tech/2026/12/08/google-deepmind-formal-papers-lean-4-paperlib-december-2026/).
+
 *Source: [Primary announcement](https://opensource.googleblog.com/2026/12/collaborate-code-create-gsoc-2027-is-here.html).*
