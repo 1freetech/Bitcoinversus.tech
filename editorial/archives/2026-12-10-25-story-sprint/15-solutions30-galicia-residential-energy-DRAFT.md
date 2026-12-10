@@ -8,7 +8,7 @@ seo_description: "Solutions30's new framework supports a renovation program targ
 
 Solutions30 announced a framework agreement with Retorna Galicia Capital on December 9 to provide residential energy equipment for a rural housing renovation initiative in northwestern Spain. The renovation program targets as many as 6,000 homes by 2033. Solutions30 expects installations to begin around the middle of 2027, with an initial phase of approximately 340 to 520 installations.
 
-The announced framework combines solar generation, battery storage and electric vehicle charging. The 6,000-home objective is a program target rather than a count of completed installations.
+The announced framework combines solar generation, [battery storage](https://bitcoinversus.tech/2026/11/20/sunrun-5-gwh-home-batteries-75-percent-storage-q3-2026/) and electric vehicle charging. The 6,000-home objective is a program target rather than a count of completed installations.
 
 ## Three devices, one electrical system
 
@@ -38,6 +38,6 @@ The agreement establishes an implementation framework for combining several dist
 
 ## Related technical reading
 
-[Audi bidirectional home charging](https://bitcoinversus.tech/2026/11/29/audi-a2-e-tron-84kwh-bidirectional-charging-home-energy-november-2026/) · [Sunrun home battery adoption](https://bitcoinversus.tech/2026/11/20/sunrun-5-gwh-home-batteries-75-percent-storage-q3-2026/) · [Ontario virtual power plant](https://bitcoinversus.tech/2026/12/06/ontario-hydro-one-virtual-power-plant-grandbridge-gridshare-20mw-december-2026/) · [Colombian solar cost modeling](https://bitcoinversus.tech/2026/11/29/colombia-la-tebaida-solar-energy-equity-487-cop-kwh-november-2026/).
+[Audi bidirectional home charging](https://bitcoinversus.tech/2026/11/29/audi-a2-e-tron-84kwh-bidirectional-charging-home-energy-november-2026/) · [Ontario virtual power plant](https://bitcoinversus.tech/2026/12/06/ontario-hydro-one-virtual-power-plant-grandbridge-gridshare-20mw-december-2026/) · [Colombian solar cost modeling](https://bitcoinversus.tech/2026/11/29/colombia-la-tebaida-solar-energy-equity-487-cop-kwh-november-2026/).
 
 *Source: [Primary announcement](https://www.globenewswire.com/news-release/2026/12/09/3418577/0/en/solutions30-continues-to-deploy-its-diversification-into-energy-in-spain.html), 2026-12-09.*
