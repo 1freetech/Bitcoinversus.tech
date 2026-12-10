@@ -34,4 +34,8 @@ Hardware designers must account for the cost of moving image data, intermediate 
 
 VeriSilicon also includes adaptive dynamic-range enhancement in its announced design. The practical evaluation of the IP should examine sustained processing speed, energy use, memory bandwidth, visual artifacts and the quality of output across different input sources. Until integrated devices are independently tested, the specifications remain vendor-reported design capabilities, not established results for every possible application.
 
+## Related technical reading
+
+[No Man’s Sky’s AI upscaling](https://bitcoinversus.tech/2026/12/01/no-mans-sky-ps5-qssr-upscaling-hello-games-november-2026/) · [Arm neural super-sampling](https://bitcoinversus.tech/2026/11/30/arm-mali-g2-ultra-nx-neural-super-sampling-infinity-nikki-3-november-2026/) · [Gemini Omni video generation](https://bitcoinversus.tech/2026/11/09/google-gemini-omni-1-2-flash-15-second-video-price-cut-2026/) · [Sony’s QSSR technology](https://bitcoinversus.tech/2026/10/02/gaming-sony-brings-qssr-ai-upscaling-to-the-standard-ps5/).
+
 *Source: [Primary announcement](https://aapnews.aap.com.au/aapreleases/cision20261207AE12368), 2026-12-08.*
