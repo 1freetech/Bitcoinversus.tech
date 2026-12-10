@@ -38,4 +38,8 @@ Testing must use appropriate safety facilities and qualified personnel. A demons
 
 The solicitation provides a mechanism for collecting stronger evidence about these technologies. Its eventual impact will depend on the selected projects, their validated performance and whether operators can integrate the solutions into ordinary transportation and maintenance workflows.
 
+## Related technical reading
+
+[Three-minute EV battery diagnostics](https://bitcoinversus.tech/2026/12/09/assurant-aviloo-three-minute-ev-battery-diagnostics-december-2026/) · [UNSW cell health measurements](https://bitcoinversus.tech/2026/11/15/unsw-three-minute-battery-health-pulse-test-second-life-2026/) · [Hyundai’s planned battery swapping](https://bitcoinversus.tech/2026/11/29/hyundai-mercury-ioniq-m-catl-battery-swapping-guangzhou-november-2026/) · [Audi bidirectional charging](https://bitcoinversus.tech/2026/11/29/audi-a2-e-tron-84kwh-bidirectional-charging-home-energy-november-2026/).
+
 *Source: [Primary announcement or technical report](https://www.nyserda.ny.gov/About/Newsroom/2026-Announcements/2026-12-09-NYSERDA-Announces-3-Mill-Avail-For-Electric-Mobility-Battery-Safety-Sol), 2026-12-09.*
