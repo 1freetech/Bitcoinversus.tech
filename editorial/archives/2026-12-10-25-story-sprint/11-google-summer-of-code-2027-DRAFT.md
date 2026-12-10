@@ -14,7 +14,7 @@ The program is designed for people who are new to open-source development. Its e
 
 A codebase is the collection of source files and related resources that make up a software project. Working inside a mature codebase introduces requirements that may not appear in introductory programming exercises: architectural conventions, compatibility obligations, build systems, automated tests and review procedures.
 
-Version control records changes to files over time. Git, a commonly used distributed version-control system, lets contributors work on changes while preserving a history of earlier revisions. A proposed change can then be reviewed before it becomes part of the shared project.
+[Version control](https://bitcoinversus.tech/2026/10/08/what-is-git-github-version-control-commits-branches/) records changes to files over time. Git, a commonly used distributed version-control system, lets contributors work on changes while preserving a history of earlier revisions. A proposed change can then be reviewed before it becomes part of the shared project.
 
 That review process is especially important when software is used by people or organizations that the contributor has never met. A patch that fixes one problem may introduce another if it changes an existing interface or assumes a particular operating environment.
 
@@ -38,6 +38,6 @@ The practical preparation for prospective contributors is to explore existing pr
 
 ## Related technical reading
 
-[Git and GitHub version control](https://bitcoinversus.tech/2026/10/08/what-is-git-github-version-control-commits-branches/) · [DeepSeek’s open-source programming stack](https://bitcoinversus.tech/2026/09/30/deepseek-and-huawei-open-source-an-ascend-ai-programming-stack/) · [Crown Engine’s open-source programming tools](https://bitcoinversus.tech/2026/09/29/gaming-crown-engine-0-65-expands-open-source-game-programming-tools/) · [Machine-checked Lean formalizations](https://bitcoinversus.tech/2026/12/08/google-deepmind-formal-papers-lean-4-paperlib-december-2026/).
+[DeepSeek’s open-source programming stack](https://bitcoinversus.tech/2026/09/30/deepseek-and-huawei-open-source-an-ascend-ai-programming-stack/) · [Crown Engine’s open-source programming tools](https://bitcoinversus.tech/2026/09/29/gaming-crown-engine-0-65-expands-open-source-game-programming-tools/) · [Machine-checked Lean formalizations](https://bitcoinversus.tech/2026/12/08/google-deepmind-formal-papers-lean-4-paperlib-december-2026/).
 
 *Source: [Primary announcement](https://opensource.googleblog.com/2026/12/collaborate-code-create-gsoc-2027-is-here.html).*
