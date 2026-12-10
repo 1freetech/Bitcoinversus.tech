@@ -1,6 +1,6 @@
 {
   "standard": "v14.7 FULL",
-  "scope": "Exact named source photo recovery after first-pass generic search failed visual QA; contextual, not event-specific; no unspecified automatic fallback. Share-alike candidates must retain creator/source and license on adapted image and exclude trademark from license; publication only after separate rights and visual review.",
+  "scope": "Third recovery pass: exact named photographs only, ordered alternatives sourced from Commons file records, retained older exact sources as fallback; no broad search substitution; metadata, license, actual pixel and attribution review gates remain.",
   "candidates": [
     {
       "number": 2,
@@ -8,7 +8,16 @@
       "photo_query": "computer server motherboard",
       "caption": "Contextual infrastructure photography; not a Valkey installation.",
       "cover_file": "Datacenter Server Racks (22370909788).jpg",
-      "photo_file": "Custom Designed Server Boards.jpg"
+      "photo_file": "Custom Designed Server Boards.jpg",
+      "cover_files": [
+        "Datacenter.jpg",
+        "CSIRO ScienceImage 2042 A row of computer servers in a server rack.jpg",
+        "Datacenter Server Racks (22370909788).jpg"
+      ],
+      "photo_files": [
+        "Server Rack (54126210834).jpg",
+        "Custom Designed Server Boards.jpg"
+      ]
     },
     {
       "number": 3,
@@ -16,7 +25,15 @@
       "photo_query": "electric microgrid solar battery",
       "caption": "Contextual renewable energy infrastructure; not evidence of the newly selected projects.",
       "cover_file": "Stand-alone PV plant.jpg",
-      "photo_file": "Photovoltaic Panels Reap Solar Energy on Farms (20240809-USDA-RD-DCK-0329).jpg"
+      "photo_file": "Photovoltaic Panels Reap Solar Energy on Farms (20240809-USDA-RD-DCK-0329).jpg",
+      "cover_files": [
+        "Stand-alone PV plant.jpg"
+      ],
+      "photo_files": [
+        "Rooftop solar photovoltaic installation.jpg",
+        "Solar Panels on Rooftop.jpg",
+        "Photovoltaic Panels Reap Solar Energy on Farms (20240809-USDA-RD-DCK-0329).jpg"
+      ]
     },
     {
       "number": 4,
@@ -24,7 +41,15 @@
       "photo_query": "printed circuit board microprocessor",
       "caption": "Contextual drone and electronics photography; not ZenaTech hardware.",
       "cover_file": "Remote controlled flying machine with four helicopter blades.jpg",
-      "photo_file": "Facebook Data Center Server Board.jpg"
+      "photo_file": "Facebook Data Center Server Board.jpg",
+      "cover_files": [
+        "Quadcopter Drone in flight.jpg",
+        "Remote controlled flying machine with four helicopter blades.jpg"
+      ],
+      "photo_files": [
+        "Graphics PCB.jpg",
+        "Facebook Data Center Server Board.jpg"
+      ]
     },
     {
       "number": 5,
@@ -32,7 +57,17 @@
       "photo_query": "computer workstation",
       "caption": "Contextual computing photography; not a screenshot of the affected browser.",
       "cover_file": "Backlit Laptop Keyboard.jpg",
-      "photo_file": "ThinkpadKeyboard.jpg"
+      "photo_file": "ThinkpadKeyboard.jpg",
+      "cover_files": [
+        "Keyboard of a laptop.jpg",
+        "Keyboard laptop.jpg",
+        "Laptop keyboard.jpg",
+        "Backlit Laptop Keyboard.jpg"
+      ],
+      "photo_files": [
+        "Laptop PC.jpg",
+        "ThinkpadKeyboard.jpg"
+      ]
     },
     {
       "number": 6,
@@ -40,7 +75,15 @@
       "photo_query": "electrochemical laboratory equipment",
       "caption": "Contextual water and analytical research equipment; not the specific USGS sensor.",
       "cover_file": "Water Sampling (4688602298).jpg",
-      "photo_file": "Water Samples.jpg"
+      "photo_file": "Water Samples.jpg",
+      "cover_files": [
+        "WQ sampling station USGS 2004.jpg",
+        "Watersampling.JPG",
+        "Water Sampling (4688602298).jpg"
+      ],
+      "photo_files": [
+        "Water Samples.jpg"
+      ]
     },
     {
       "number": 7,
@@ -48,7 +91,17 @@
       "photo_query": "industrial robot arm",
       "caption": "Contextual robotic manipulation hardware; not the F1 model.",
       "cover_file": "Robot arm picks up cylindrical objects in a factory setting.jpg",
-      "photo_file": "Robot arm works on a small component in a lab setting.jpg"
+      "photo_file": "Robot arm works on a small component in a lab setting.jpg",
+      "cover_files": [
+        "ISS 34 - Robonaut.jpg",
+        "Robonaut.jpg",
+        "Robot arm picks up cylindrical objects in a factory setting.jpg"
+      ],
+      "photo_files": [
+        "Robonaut and astronaut hand shake.jpg",
+        "Robonaut's hand.jpg",
+        "Robot arm works on a small component in a lab setting.jpg"
+      ]
     },
     {
       "number": 8,
@@ -56,7 +109,14 @@
       "photo_query": "silicon wafer cleanroom",
       "caption": "Contextual quantum and semiconductor equipment; not a Quobly processor.",
       "cover_file": "Dilution Refrigerator (39016294284).jpg",
-      "photo_file": null
+      "photo_file": null,
+      "cover_files": [
+        "Dilution Refrigerator (39016294284).jpg",
+        "Helium dilution refrigerator.jpg"
+      ],
+      "photo_files": [
+        "Dr Gaines with Dilution Refrigerator.jpg"
+      ]
     },
     {
       "number": 9,
@@ -64,7 +124,15 @@
       "photo_query": "container terminal truck",
       "caption": "Contextual freight infrastructure; not TIER IV's demonstration.",
       "cover_file": "Container trucks on an American highway.jpg",
-      "photo_file": null
+      "photo_file": null,
+      "cover_files": [
+        "Transport truck and container.jpg",
+        "Container trucks leaving the Port of Miami through downtown.jpg",
+        "Container trucks on an American highway.jpg"
+      ],
+      "photo_files": [
+        "Aerial photograph of the Port of Miami Container Port.jpg"
+      ]
     },
     {
       "number": 10,
@@ -72,7 +140,16 @@
       "photo_query": "aircraft propeller electric motor",
       "caption": "Contextual aircraft technology; not the EL9.",
       "cover_file": "X-57 High Voltage Testing Begins (AFRC2021-0040-018).jpg",
-      "photo_file": "X-57 Battery Packs Installed in Aircraft (AFRC2022-0131-04).jpg"
+      "photo_file": "X-57 Battery Packs Installed in Aircraft (AFRC2022-0131-04).jpg",
+      "cover_files": [
+        "X-57 High Voltage Testing Continues (AFRC2021-0047-19).jpg",
+        "Crew Prepares X-57 for Telemetry Testing (AFRC2020-0038-08).jpg",
+        "X-57 High Voltage Testing Begins (AFRC2021-0040-018).jpg"
+      ],
+      "photo_files": [
+        "X-57 Battery Packs Installed in Aircraft (AFRC2022-0131-04).jpg",
+        "X-57 Motor Spin Test on Aircraft Battery (AFRC2022-0131-10).jpg"
+      ]
     },
     {
       "number": 11,
@@ -80,7 +157,14 @@
       "photo_query": "computer laboratory workstations",
       "caption": "Contextual programming workspace; not a Google event.",
       "cover_file": "Laptop Programmcode.jpg",
-      "photo_file": "ComputerProgrammer.jpg"
+      "photo_file": "ComputerProgrammer.jpg",
+      "cover_files": [
+        "RustCodeOnScreen.jpg",
+        "Laptop Programmcode.jpg"
+      ],
+      "photo_files": [
+        "ComputerProgrammer.jpg"
+      ]
     },
     {
       "number": 12,
@@ -88,7 +172,15 @@
       "photo_query": "network switch ethernet cables",
       "caption": "Contextual networking equipment; not a measurement of market revenue.",
       "cover_file": "Network switches arranged in a server rack with visible LED lights indicating connection status and power levels.jpg",
-      "photo_file": "EthernetSwitch.jpg"
+      "photo_file": "EthernetSwitch.jpg",
+      "cover_files": [
+        "Datacenter Server Racks (22370909788).jpg",
+        "Data Center.jpg",
+        "Network switches arranged in a server rack with visible LED lights indicating connection status and power levels.jpg"
+      ],
+      "photo_files": [
+        "EthernetSwitch.jpg"
+      ]
     },
     {
       "number": 13,
@@ -96,7 +188,15 @@
       "photo_query": "computer graphics card",
       "caption": "Contextual video processing equipment; not VeriSilicon IP.",
       "cover_file": null,
-      "photo_file": null
+      "photo_file": null,
+      "cover_files": [
+        "Broadcast camera.jpg",
+        "Professional camera.jpg"
+      ],
+      "photo_files": [
+        "A Complex Graphics Card.jpg",
+        "Graphic card.jpg"
+      ]
     },
     {
       "number": 14,
@@ -104,7 +204,14 @@
       "photo_query": "battery electrode research",
       "caption": "Contextual battery research; not Group14 or Amprius production.",
       "cover_file": "INL battery testing lab (9192409117).jpg",
-      "photo_file": null
+      "photo_file": null,
+      "cover_files": [
+        "INL battery testing lab (9192409117).jpg",
+        "Prototype battery testing (5113771331).jpg"
+      ],
+      "photo_files": [
+        "Lithium ion battery.jpg"
+      ]
     },
     {
       "number": 15,
@@ -112,7 +219,15 @@
       "photo_query": "electric vehicle charging station Spain",
       "caption": "Contextual installations; not completed Retorna Galicia projects.",
       "cover_file": "Solar Panels.jpg",
-      "photo_file": "Photovoltaic roof.jpg"
+      "photo_file": "Photovoltaic roof.jpg",
+      "cover_files": [
+        "Solar Panels.jpg",
+        "Rooftop Solar Panels.jpg"
+      ],
+      "photo_files": [
+        "Solar Panels on Rooftop.jpg",
+        "Photovoltaic roof.jpg"
+      ]
     },
     {
       "number": 16,
@@ -120,7 +235,15 @@
       "photo_query": "optical lens laboratory",
       "caption": "Contextual optical hardware; not Cellid's demonstration.",
       "cover_file": "HoloLens 2.jpeg",
-      "photo_file": "EarlyGlassesPrototype.jpg"
+      "photo_file": "EarlyGlassesPrototype.jpg",
+      "cover_files": [
+        "HoloLens 2.jpeg",
+        "Wearing AR Glasses.jpg"
+      ],
+      "photo_files": [
+        "Augmented Reality Glasses.jpg",
+        "EarlyGlassesPrototype.jpg"
+      ]
     },
     {
       "number": 17,
@@ -128,7 +251,16 @@
       "photo_query": "power electronics converter",
       "caption": "Contextual power equipment; not Enphase's test apparatus.",
       "cover_file": "Transformer at substation.jpg",
-      "photo_file": "Electricity Sub-Station AC Transformer.jpg"
+      "photo_file": "Electricity Sub-Station AC Transformer.jpg",
+      "cover_files": [
+        "Power Transformer.jpg",
+        "Substation Power Transformer 1.jpg",
+        "Transformer at substation.jpg"
+      ],
+      "photo_files": [
+        "Substation transfomer.jpg",
+        "Electricity Sub-Station AC Transformer.jpg"
+      ]
     },
     {
       "number": 18,
@@ -136,7 +268,15 @@
       "photo_query": "bitcoin mining equipment",
       "caption": "Contextual mining hardware; not PowerCompute's facility.",
       "cover_file": "Pack top - Antminer BM1387B - John McMaster.jpg",
-      "photo_file": "Antminer ASIC Miner.jpeg"
+      "photo_file": "Antminer ASIC Miner.jpeg",
+      "cover_files": [
+        "Bitcoin mining farm.jpg",
+        "Mining rig-a61ELON.jpg",
+        "Pack top - Antminer BM1387B - John McMaster.jpg"
+      ],
+      "photo_files": [
+        "Antminer ASIC Miner.jpeg"
+      ]
     },
     {
       "number": 19,
@@ -144,7 +284,14 @@
       "photo_query": "satellite ground station antenna",
       "caption": "Contextual space communications equipment; not an Equatys satellite.",
       "cover_file": "PIA23214.jpg",
-      "photo_file": "SGANT Ku-band antennas on ISS (ISS050-E-000940).jpg"
+      "photo_file": "SGANT Ku-band antennas on ISS (ISS050-E-000940).jpg",
+      "cover_files": [
+        "SGANT Ku-band antennas on ISS (ISS050-E-000940).jpg",
+        "PIA23214.jpg"
+      ],
+      "photo_files": [
+        "SGANT Ku-band antennas on ISS (ISS050-E-000940).jpg"
+      ]
     },
     {
       "number": 20,
@@ -152,7 +299,15 @@
       "photo_query": "computer laboratory Ghana",
       "caption": "Contextual learning infrastructure; not MTN DigiFest participants.",
       "cover_file": "Code Train GTUC Boot camp.jpg",
-      "photo_file": "Technical trainings in Ghana.jpg"
+      "photo_file": "Technical trainings in Ghana.jpg",
+      "cover_files": [
+        "Code Train GTUC Boot camp.jpg",
+        "Students using a computer laptop.jpg"
+      ],
+      "photo_files": [
+        "Technical trainings in Ghana.jpg",
+        "Computer Laboratory.jpg"
+      ]
     },
     {
       "number": 21,
@@ -160,7 +315,16 @@
       "photo_query": "pickleball court equipment",
       "caption": "Contextual equipment; not Franklin's X-44.",
       "cover_file": "Pickleball Paddle 2025.jpg",
-      "photo_file": null
+      "photo_file": null,
+      "cover_files": [
+        "Pickleball balls and paddles.jpg",
+        "Pickleballs.jpg",
+        "Pickleball Paddle 2025.jpg"
+      ],
+      "photo_files": [
+        "Pickleball ball.jpg",
+        "Pickleballs on Court.jpg"
+      ]
     },
     {
       "number": 22,
@@ -168,7 +332,14 @@
       "photo_query": "QSFP cable transceiver",
       "caption": "Contextual high-speed networking hardware; not Marvell's specific assemblies.",
       "cover_file": "EthernetSwitch2.jpg",
-      "photo_file": "Network cables and switch.jpg"
+      "photo_file": "Network cables and switch.jpg",
+      "cover_files": [
+        "EthernetSwitch2.jpg",
+        "Ethernet Switch.jpg"
+      ],
+      "photo_files": [
+        "Network cables and switch.jpg"
+      ]
     },
     {
       "number": 23,
@@ -176,7 +347,16 @@
       "photo_query": "data center network equipment",
       "caption": "Contextual compute infrastructure; not the Spark benchmark environment.",
       "cover_file": "Data Center (22370911658).jpg",
-      "photo_file": "Energy Efficient Processors.jpg"
+      "photo_file": "Energy Efficient Processors.jpg",
+      "cover_files": [
+        "BalticServers data center.jpg",
+        "Rack with varoius servers.jpg",
+        "Data Center (22370911658).jpg"
+      ],
+      "photo_files": [
+        "Servers in a Rack.jpg",
+        "Energy Efficient Processors.jpg"
+      ]
     },
     {
       "number": 24,
@@ -184,7 +364,13 @@
       "photo_query": "battery research laboratory",
       "caption": "Contextual battery research; not the study's cells.",
       "cover_file": "Lithium-ion coin cell batteries in laboratory testing fixture.jpg",
-      "photo_file": null
+      "photo_file": null,
+      "cover_files": [
+        "Lithium-ion coin cell batteries in laboratory testing fixture.jpg"
+      ],
+      "photo_files": [
+        "Prototype battery testing (5113771331).jpg"
+      ]
     },
     {
       "number": 25,
@@ -192,7 +378,17 @@
       "photo_query": "electric vehicle charging station",
       "caption": "Contextual mobility equipment; not funded NYSERDA projects.",
       "cover_file": "Electric car charging station.jpg",
-      "photo_file": "EV Charging Station Detail.jpg"
+      "photo_file": "EV Charging Station Detail.jpg",
+      "cover_files": [
+        "Electric bike Charging station.jpg",
+        "E-bike charging station1.jpg",
+        "Electric car charging station.jpg"
+      ],
+      "photo_files": [
+        "Energybus-e-bike-public-charger-upper-danube.jpg",
+        "E-bike charging station2.jpg",
+        "EV Charging Station Detail.jpg"
+      ]
     }
   ]
 }
