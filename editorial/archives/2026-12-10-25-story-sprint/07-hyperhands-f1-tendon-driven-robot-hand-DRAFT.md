@@ -6,7 +6,7 @@ status: draft
 seo_description: "Hyperhands introduced its F1 robotic hand at GITEX on December 9, emphasizing flexible joints and tendon maintenance."
 ---
 
-Hyperhands introduced its F1 robotic hand at GITEX Global in Dubai on December 9. The company describes a mechanism with 37 degrees of freedom and flexible joints that dispense with conventional joint pins. The announcement puts a particular emphasis on serviceability, an important consideration when moving robotic manipulation from laboratory demonstrations into repetitive industrial use.
+Hyperhands introduced its F1 robotic hand at GITEX Global in Dubai on December 9. The company describes a mechanism with 37 degrees of freedom and flexible joints that dispense with conventional joint pins. The announcement puts a particular emphasis on serviceability, an important consideration when moving [robotic manipulation](https://bitcoinversus.tech/2026/12/10/black-forest-labs-mimic-robotics-acquisition-video-action-models-december-2026/) from laboratory demonstrations into repetitive industrial use.
 
 A degree of freedom is an independent coordinate used to describe movement. A higher count can allow a mechanism to assume more configurations, but it does not necessarily mean that every coordinate has a dedicated motor or can be controlled independently. The distinction between mechanical mobility and controllable motion matters when comparing robotic hands.
 
@@ -34,6 +34,6 @@ The F1 is therefore interesting not merely because of its movement count, but be
 
 ## Related technical reading
 
-[Mimic Robotics video-action models](https://bitcoinversus.tech/2026/12/10/black-forest-labs-mimic-robotics-acquisition-video-action-models-december-2026/) · [Mech-Mind vision for sheet-metal picking](https://bitcoinversus.tech/2026/12/10/mech-mind-robonext-3d-vision-sheet-metal-connector-inspection-december-2026/) · [Mecka’s physical AI data platform](https://bitcoinversus.tech/2026/12/09/mecka-126-million-series-c-1-4-billion-physical-ai-december-2026/) · [Asylon’s aircraft-inspection robotics](https://bitcoinversus.tech/2026/12/08/asylon-agility-digit-aircraft-inspection-robots-december-2026/).
+[Mech-Mind vision for sheet-metal picking](https://bitcoinversus.tech/2026/12/10/mech-mind-robonext-3d-vision-sheet-metal-connector-inspection-december-2026/) · [Mecka’s physical AI data platform](https://bitcoinversus.tech/2026/12/09/mecka-126-million-series-c-1-4-billion-physical-ai-december-2026/) · [Asylon’s aircraft-inspection robotics](https://bitcoinversus.tech/2026/12/08/asylon-agility-digit-aircraft-inspection-robots-december-2026/).
 
 *Source: [Primary announcement](https://www.prnewswire.com/news-releases/hyperhands-debuts-world-first-pin-free-tendon-driven-f1-dexterous-hand-at-gitex-global-2026-bringing-commercial-orders-and-global-ambitions-to-dubai-302962120.html).*
