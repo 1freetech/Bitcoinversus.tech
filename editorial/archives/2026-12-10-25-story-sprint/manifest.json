@@ -1,6 +1,6 @@
 {
   "standard": "v14.7 FULL cumulative",
-  "status": "25/25 isolated routes pass; canonical watermark and seven chart images inspected; photo sourcing partially recovered; full release blocked",
+  "status": "25/25 draft covers rendered for review; 23 authentic separate photo candidates; all seven mobile charts inspected; release blocked pending final rights, embeds, route and production QA",
   "target": 25,
   "selection": "Fresh primary-source releases selected across technology beats; targeted main-repository keyword deduplication; uniform random rotation and exhaustive cross-repository/WordPress screening not certified. No rotation cursor advancement.",
   "slots": [
@@ -50,6 +50,31 @@
         "run": 48638540390,
         "report_artifact": 16451626984,
         "public_live": false
+      },
+      "media_candidate_record": {
+        "number": 1,
+        "cover": {
+          "source": "https://www.chandra.harvard.edu/graphics/resources/illustrations/deploy/deploy1-300.jpg",
+          "credit": "NASA / STS-93 Cady Coleman, July 23, 1999",
+          "caption": "Archival NASA photograph of Chandra following deployment, not a photograph of the black holes.",
+          "policy": "https://chandra.si.edu/photo/image_use.html",
+          "status": "source image visually inspected; WebP review rendering requested via GitHub CI"
+        },
+        "in_story_image": {
+          "source": "https://chandra.si.edu/photo/2026/doubleagn/doubleagn_xray.jpg",
+          "credit": "NASA/CXC/SAO/D. Schwartz et al.; processing NASA/CXC/SAO/N. Wolk",
+          "caption": "False-color X-ray observation of MG B2016+112; three detected sources represent two black holes because of lensing.",
+          "placement": "After Why two instruments matter",
+          "status": "source image visually inspected; scientific observation not conventional optical photograph; review rendering requested"
+        },
+        "video": {
+          "url": "https://www.youtube.com/watch?v=5G0GbT0FVPU",
+          "source": "https://chandra.si.edu/photo/2026/doubleagn/animations.html",
+          "caption": "Chandra's English-script 2:29 tour of the discovery, NASA/CXC/A. Hobart.",
+          "placement": "After Using gravity as part of the instrument",
+          "status": "official source links to YouTube; target fetch inaccessible, playback unverified"
+        },
+        "social": null
       }
     },
     {
@@ -100,6 +125,29 @@
       },
       "photo_recovery": {
         "state": "no_approved_separate_photo"
+      },
+      "visual_recovery": {
+        "cover_review": {
+          "status": "review_rendered",
+          "artifact": 16456076285,
+          "file": "story-02-cover-REVIEW.webp",
+          "source": "https://commons.wikimedia.org/wiki/File:Datacenter.jpg",
+          "creator": "No machine-readable author provided.  Wilweterings  assumed (based on copyright claims).",
+          "license": "Public domain",
+          "context_caption": "Contextual infrastructure photography; not a Valkey installation.",
+          "visual_status": "Same exact candidate previously reviewed; use prior contact sheets for appearance."
+        },
+        "photo_review": {
+          "status": "review_rendered",
+          "artifact": 16456076285,
+          "file": "story-02-photo-REVIEW.webp",
+          "source": "https://commons.wikimedia.org/wiki/File:Server_Rack_(54126210834).jpg",
+          "creator": "Tony Webster",
+          "license": "CC BY 2.0",
+          "context_caption": "Contextual infrastructure photography; not a Valkey installation.",
+          "final_status": "REVIEW ONLY: apply precise photo-specific credit and license; adaptation/ShareAlike conditions, pre-existing branding, contextual relevance and publication rights must be certified before use."
+        },
+        "publication_approved": false
       }
     },
     {
@@ -149,12 +197,37 @@
           ],
           "note": "Stated award bounds, not distribution"
         },
-        "preview_path": "editorial/archives/2026-12-10-25-story-sprint/qa-chart-03-UNBRANDED.svg"
+        "preview_path": "editorial/archives/2026-12-10-25-story-sprint/qa-chart-03-UNBRANDED.svg",
+        "mobile_review": {
+          "rendered": true,
+          "artifact_id": 16454034647,
+          "visual_inspected_360px": true,
+          "exact_watermark_crop": true,
+          "embedded_live": false
+        }
       },
       "visual_recovery": {
-        "cover_and_photo_candidates": "identified and visually inspected; rights pending",
-        "video_candidate": "NLR technical webinar; playback unverified",
-        "social": "not located"
+        "cover_review": {
+          "status": "review_rendered",
+          "artifact": 16456076285,
+          "file": "story-03-cover-REVIEW.webp",
+          "source": "https://commons.wikimedia.org/wiki/File:Stand-alone_PV_plant.jpg",
+          "creator": "Javiermunozc",
+          "license": "CC BY-SA 4.0",
+          "context_caption": "Contextual renewable energy infrastructure; not evidence of the newly selected projects.",
+          "visual_status": "Same exact candidate previously reviewed; use prior contact sheets for appearance."
+        },
+        "photo_review": {
+          "status": "review_rendered",
+          "artifact": 16456076285,
+          "file": "story-03-photo-REVIEW.webp",
+          "source": "https://commons.wikimedia.org/wiki/File:Rooftop_solar_photovoltaic_installation.jpg",
+          "creator": "Marta Victoria",
+          "license": "CC BY-SA 4.0",
+          "context_caption": "Contextual renewable energy infrastructure; not evidence of the newly selected projects.",
+          "final_status": "REVIEW ONLY: apply precise photo-specific credit and license; adaptation/ShareAlike conditions, pre-existing branding, contextual relevance and publication rights must be certified before use."
+        },
+        "publication_approved": false
       },
       "cover_recovery": {
         "state": "review_candidate_rendered_not_approved",
@@ -172,6 +245,29 @@
       },
       "photo_recovery": {
         "state": "no_approved_separate_photo"
+      },
+      "media_candidate_record": {
+        "number": 3,
+        "cover_candidate": {
+          "source": "https://www.nlr.gov/images/libraries/news/program/2026/20261208-community-microgrid-assistance-partnership-selects-10-communities-for-millions-in-funding-to-advance-affordable-reliable-energy-090673.webp",
+          "credit": "Joe DelNero / National Laboratory of the Rockies",
+          "caption": "Elim, Alaska, a first-cohort 2025 C-MAP community, not evidence of a completed second-cohort project.",
+          "status": "source photograph inspected; image gallery reuse rights not yet established, no composition"
+        },
+        "photo_candidate": {
+          "source": "https://www.nlr.gov/images/libraries/news/program/2024/202411-cmap-module-mounting-hughes-village.jpg?Status=Master",
+          "credit": "U.S. DOE",
+          "caption": "Technicians installing solar PV in Hughes, Alaska, archival photograph.",
+          "status": "source photograph inspected; recognizable-person and rights review pending"
+        },
+        "video": {
+          "url": "https://www.youtube.com/watch?v=BVykt11N6UI",
+          "source": "National Laboratory of the Rockies C-MAP technical webinar, September 2, 2026",
+          "caption": "Microgrid integration planning; webinar predates the December awards.",
+          "placement": "After Why the controls matter",
+          "status": "English description and speaker details verified; playback unverified"
+        },
+        "social": null
       }
     },
     {
@@ -226,6 +322,29 @@
       },
       "photo_recovery": {
         "state": "no_approved_separate_photo"
+      },
+      "visual_recovery": {
+        "cover_review": {
+          "status": "review_rendered",
+          "artifact": 16456076285,
+          "file": "story-04-cover-REVIEW.webp",
+          "source": "https://commons.wikimedia.org/wiki/File:Quadcopter_Drone_in_flight.jpg",
+          "creator": "Project Kei",
+          "license": "CC BY-SA 4.0",
+          "context_caption": "Contextual drone and electronics photography; not ZenaTech hardware.",
+          "visual_status": "Same exact candidate previously reviewed; use prior contact sheets for appearance."
+        },
+        "photo_review": {
+          "status": "review_rendered",
+          "artifact": 16456076285,
+          "file": "story-04-photo-REVIEW.webp",
+          "source": "https://commons.wikimedia.org/wiki/File:Graphics_PCB.jpg",
+          "creator": "tony_duell",
+          "license": "CC BY 2.0",
+          "context_caption": "Contextual drone and electronics photography; not ZenaTech hardware.",
+          "final_status": "HOLD: legacy PCB or RJ45 equipment may not illustrate announced hardware; use only explicitly labeled historical contrast or replace."
+        },
+        "publication_approved": false
       }
     },
     {
@@ -276,6 +395,29 @@
       },
       "photo_recovery": {
         "state": "no_approved_separate_photo"
+      },
+      "visual_recovery": {
+        "cover_review": {
+          "status": "review_rendered",
+          "artifact": 16456076285,
+          "file": "story-05-cover-REVIEW.webp",
+          "source": "https://commons.wikimedia.org/wiki/File:Keyboard_of_a_laptop.jpg",
+          "creator": "Sa'Adat-E-Zubaire",
+          "license": "CC0",
+          "context_caption": "Contextual computing photography; not a screenshot of the affected browser.",
+          "visual_status": "Same exact candidate previously reviewed; use prior contact sheets for appearance."
+        },
+        "photo_review": {
+          "status": "review_rendered",
+          "artifact": 16456076285,
+          "file": "story-05-photo-REVIEW.webp",
+          "source": "https://commons.wikimedia.org/wiki/File:ThinkpadKeyboard.jpg",
+          "creator": "Raysonho @ Open Grid Scheduler / Grid Engine",
+          "license": "CC0",
+          "context_caption": "Contextual computing photography; not a screenshot of the affected browser.",
+          "final_status": "REVIEW ONLY: apply precise photo-specific credit and license; adaptation/ShareAlike conditions, pre-existing branding, contextual relevance and publication rights must be certified before use."
+        },
+        "publication_approved": false
       }
     },
     {
@@ -330,6 +472,36 @@
       },
       "photo_recovery": {
         "state": "no_approved_separate_photo"
+      },
+      "visual_recovery": {
+        "cover_review": {
+          "status": "review_rendered",
+          "artifact": 16456076285,
+          "file": "story-06-cover-REVIEW.webp",
+          "source": "https://commons.wikimedia.org/wiki/File:Water_Sampling_(4688602298).jpg",
+          "creator": "U.S. Geological Survey  from Reston, VA, USA",
+          "license": "Public domain",
+          "context_caption": "Contextual water and analytical research equipment; not the specific USGS sensor.",
+          "visual_status": "Targeted replacement contact sheet inspected for available changed assets; other variants retained from previous reviewed run."
+        },
+        "photo_review": {
+          "status": "review_rendered",
+          "artifact": 16456076285,
+          "file": "story-06-photo-REVIEW.webp",
+          "source": "https://commons.wikimedia.org/wiki/File:Water_samples_from_a_treatment_plant.jpg",
+          "creator": "CORE Education",
+          "license": "CC BY 4.0",
+          "context_caption": "Contextual water and analytical research equipment; not the specific USGS sensor.",
+          "final_status": "REVIEW ONLY: apply precise photo-specific credit and license; adaptation/ShareAlike conditions, pre-existing branding, contextual relevance and publication rights must be certified before use."
+        },
+        "publication_approved": false
+      },
+      "media_candidate_record": {
+        "number": 6,
+        "video_source_page": "https://www.usgs.gov/media/videos/usgs-laboratory-analysis-and-polyfluoroalkyl-substances-pfas",
+        "caption": "USGS's PFAS laboratory overview, predating the sensor study.",
+        "placement": "After How molecular recognition becomes an electrical signal",
+        "status": "official video page identified; YouTube individual URL, spoken language and playback not independently certified"
       }
     },
     {
@@ -380,6 +552,38 @@
       },
       "photo_recovery": {
         "state": "no_approved_separate_photo"
+      },
+      "visual_recovery": {
+        "cover_review": {
+          "status": "review_rendered",
+          "artifact": 16456076285,
+          "file": "story-07-cover-REVIEW.webp",
+          "source": "https://commons.wikimedia.org/wiki/File:ISS_34_-_Robonaut.jpg",
+          "creator": "NASA",
+          "license": "Public domain",
+          "context_caption": "Contextual robotic manipulation hardware; not the F1 model.",
+          "visual_status": "Same exact candidate previously reviewed; use prior contact sheets for appearance."
+        },
+        "photo_review": {
+          "status": "review_rendered",
+          "artifact": 16456076285,
+          "file": "story-07-photo-REVIEW.webp",
+          "source": "https://commons.wikimedia.org/wiki/File:Robonaut_and_astronaut_hand_shake.jpg",
+          "creator": "Robert Markowitz",
+          "license": "Public domain",
+          "context_caption": "Contextual robotic manipulation hardware; not the F1 model.",
+          "final_status": "REVIEW ONLY: apply precise photo-specific credit and license; adaptation/ShareAlike conditions, pre-existing branding, contextual relevance and publication rights must be certified before use."
+        },
+        "publication_approved": false
+      },
+      "media_candidate_record": {
+        "number": 7,
+        "video": {
+          "url": "https://www.youtube.com/watch?v=qgQNdjdHXDU",
+          "caption": "Contextual coverage of the F1 robotic hand unveiled at GITEX; performance claims remain manufacturer claims.",
+          "placement": "After How tendon transmission works",
+          "status": "individual video found; spoken English and playback not certified"
+        }
       }
     },
     {
@@ -436,7 +640,14 @@
           ],
           "note": "Prior = 140−25; total is cumulative, not an additional contribution"
         },
-        "preview_path": "editorial/archives/2026-12-10-25-story-sprint/qa-chart-08-UNBRANDED.svg"
+        "preview_path": "editorial/archives/2026-12-10-25-story-sprint/qa-chart-08-UNBRANDED.svg",
+        "mobile_review": {
+          "rendered": true,
+          "artifact_id": 16454034647,
+          "visual_inspected_360px": true,
+          "exact_watermark_crop": true,
+          "embedded_live": false
+        }
       },
       "cover_recovery": {
         "state": "blocked_no_acceptable_cover",
@@ -450,6 +661,29 @@
       },
       "photo_recovery": {
         "state": "no_approved_separate_photo"
+      },
+      "visual_recovery": {
+        "cover_review": {
+          "status": "review_rendered",
+          "artifact": 16456815026,
+          "file": "story-08-cover-REVIEW.webp",
+          "source": "https://commons.wikimedia.org/wiki/File:Dilution_Refrigerator_(39016294284).jpg",
+          "creator": "UCL Mathematical & Physical Sciences  from London, UK",
+          "license": "CC BY 2.0",
+          "context_caption": "Contextual quantum and semiconductor equipment; not a Quobly processor.",
+          "visual_status": "Same exact candidate previously reviewed; use prior contact sheets for appearance."
+        },
+        "photo_review": {
+          "status": "review_rendered",
+          "artifact": 16456815026,
+          "file": "story-08-photo-REVIEW.webp",
+          "source": "https://commons.wikimedia.org/wiki/File:Dr_Gaines_with_Dilution_Refrigerator.jpg",
+          "creator": "Wolfgang$318",
+          "license": "CC BY-SA 4.0",
+          "context_caption": "Contextual quantum and semiconductor equipment; not a Quobly processor.",
+          "final_status": "REVIEW ONLY: apply precise photo-specific credit and license; adaptation/ShareAlike conditions, pre-existing branding, contextual relevance and publication rights must be certified before use."
+        },
+        "publication_approved": false
       }
     },
     {
@@ -504,6 +738,29 @@
       },
       "photo_recovery": {
         "state": "no_approved_separate_photo"
+      },
+      "visual_recovery": {
+        "cover_review": {
+          "status": "review_rendered",
+          "artifact": 16456815026,
+          "file": "story-09-cover-REVIEW.webp",
+          "source": "https://commons.wikimedia.org/wiki/File:Transport_truck_and_container.jpg",
+          "creator": "Unknown author Unknown author",
+          "license": "Public domain",
+          "context_caption": "Contextual freight infrastructure; not TIER IV's demonstration.",
+          "visual_status": "Same exact candidate previously reviewed; use prior contact sheets for appearance."
+        },
+        "photo_review": {
+          "status": "review_rendered",
+          "artifact": 16456815026,
+          "file": "story-09-photo-REVIEW.webp",
+          "source": "https://commons.wikimedia.org/wiki/File:Aerial_photograph_of_the_Port_of_Miami_Container_Port.jpg",
+          "creator": "James R. Tourtellotte",
+          "license": "Public domain",
+          "context_caption": "Contextual freight infrastructure; not TIER IV's demonstration.",
+          "final_status": "REVIEW ONLY: apply precise photo-specific credit and license; adaptation/ShareAlike conditions, pre-existing branding, contextual relevance and publication rights must be certified before use."
+        },
+        "publication_approved": false
       }
     },
     {
@@ -554,6 +811,29 @@
       },
       "photo_recovery": {
         "state": "no_approved_separate_photo"
+      },
+      "visual_recovery": {
+        "cover_review": {
+          "status": "review_rendered",
+          "artifact": 16456815026,
+          "file": "story-10-cover-REVIEW.webp",
+          "source": "https://commons.wikimedia.org/wiki/File:X-57_High_Voltage_Testing_Continues_(AFRC2021-0047-19).jpg",
+          "creator": "NASA Armstrong Flight Research Center / NASA/Lauren Hughes",
+          "license": "Public domain",
+          "context_caption": "Contextual aircraft technology; not the EL9.",
+          "visual_status": "Same exact candidate previously reviewed; use prior contact sheets for appearance."
+        },
+        "photo_review": {
+          "status": "review_rendered",
+          "artifact": 16456815026,
+          "file": "story-10-photo-REVIEW.webp",
+          "source": "https://commons.wikimedia.org/wiki/File:X-57_Motor_Spin_Test_on_Aircraft_Battery_(AFRC2022-0131-10).jpg",
+          "creator": "NASA Armstrong Flight Research Center / NASA/Lauren Hughes",
+          "license": "Public domain",
+          "context_caption": "Contextual aircraft technology; not the EL9.",
+          "final_status": "REVIEW ONLY: apply precise photo-specific credit and license; adaptation/ShareAlike conditions, pre-existing branding, contextual relevance and publication rights must be certified before use."
+        },
+        "publication_approved": false
       }
     },
     {
@@ -604,6 +884,38 @@
       },
       "photo_recovery": {
         "state": "no_approved_separate_photo"
+      },
+      "visual_recovery": {
+        "cover_review": {
+          "status": "review_rendered",
+          "artifact": 16456815026,
+          "file": "story-11-cover-REVIEW.webp",
+          "source": "https://commons.wikimedia.org/wiki/File:Laptop_Programmcode.jpg",
+          "creator": "Negative Space",
+          "license": "CC0",
+          "context_caption": "Contextual programming workspace; not a Google event.",
+          "visual_status": "Same exact candidate previously reviewed; use prior contact sheets for appearance."
+        },
+        "photo_review": {
+          "status": "review_rendered",
+          "artifact": 16456815026,
+          "file": "story-11-photo-REVIEW.webp",
+          "source": "https://commons.wikimedia.org/wiki/File:ComputerProgrammer.jpg",
+          "creator": "Free-Photos from Pixabay",
+          "license": "CC0",
+          "context_caption": "Contextual programming workspace; not a Google event.",
+          "final_status": "REVIEW ONLY: apply precise photo-specific credit and license; adaptation/ShareAlike conditions, pre-existing branding, contextual relevance and publication rights must be certified before use."
+        },
+        "publication_approved": false
+      },
+      "media_candidate_record": {
+        "number": 11,
+        "video": {
+          "url": "https://www.youtube.com/watch?v=Wxjxwx7mqaI",
+          "caption": "Introductory overview of Google Summer of Code; predates the 2027 announcement.",
+          "placement": "After Learning inside an existing codebase",
+          "status": "individual video found; speaker language and playback pending"
+        }
       }
     },
     {
@@ -655,6 +967,29 @@
       },
       "photo_recovery": {
         "state": "no_approved_separate_photo"
+      },
+      "visual_recovery": {
+        "cover_review": {
+          "status": "review_rendered",
+          "artifact": 16456815026,
+          "file": "story-12-cover-REVIEW.webp",
+          "source": "https://commons.wikimedia.org/wiki/File:Data_Center.jpg",
+          "creator": "Gideonwills44",
+          "license": "CC BY-SA 4.0",
+          "context_caption": "Contextual networking equipment; not a measurement of market revenue.",
+          "visual_status": "Same exact candidate previously reviewed; use prior contact sheets for appearance."
+        },
+        "photo_review": {
+          "status": "review_rendered",
+          "artifact": 16456815026,
+          "file": "story-12-photo-REVIEW.webp",
+          "source": "https://commons.wikimedia.org/wiki/File:EthernetSwitch.jpg",
+          "creator": "Raysonho @ Open Grid Scheduler / Grid Engine",
+          "license": "CC0",
+          "context_caption": "Contextual networking equipment; not a measurement of market revenue.",
+          "final_status": "HOLD: legacy PCB or RJ45 equipment may not illustrate announced hardware; use only explicitly labeled historical contrast or replace."
+        },
+        "publication_approved": false
       }
     },
     {
@@ -706,6 +1041,29 @@
       },
       "photo_recovery": {
         "state": "no_approved_separate_photo"
+      },
+      "visual_recovery": {
+        "cover_review": {
+          "status": "review_rendered",
+          "artifact": 16456815026,
+          "file": "story-13-cover-REVIEW.webp",
+          "source": "https://commons.wikimedia.org/wiki/File:Broadcast_camera.jpg",
+          "creator": "Knelstrom",
+          "license": "CC0",
+          "context_caption": "Contextual video processing equipment; not VeriSilicon IP.",
+          "visual_status": "Same exact candidate previously reviewed; use prior contact sheets for appearance."
+        },
+        "photo_review": {
+          "status": "review_rendered",
+          "artifact": 16456815026,
+          "file": "story-13-photo-REVIEW.webp",
+          "source": "https://commons.wikimedia.org/wiki/File:A_Complex_Graphics_Card.jpg",
+          "creator": "Nick Stathas",
+          "license": "CC BY-SA 4.0",
+          "context_caption": "Contextual video processing equipment; not VeriSilicon IP.",
+          "final_status": "REVIEW ONLY: apply precise photo-specific credit and license; adaptation/ShareAlike conditions, pre-existing branding, contextual relevance and publication rights must be certified before use."
+        },
+        "publication_approved": false
       }
     },
     {
@@ -758,6 +1116,29 @@
       "photo_recovery": {
         "state": "rejected_first_pass",
         "reason": "Unrelated Hydra moon image"
+      },
+      "visual_recovery": {
+        "cover_review": {
+          "status": "review_rendered",
+          "artifact": 16456650398,
+          "file": "story-14-cover-REVIEW.webp",
+          "source": "https://commons.wikimedia.org/wiki/File:INL_battery_testing_lab_(9192409117).jpg",
+          "creator": "Idaho National Laboratory",
+          "license": "CC BY 2.0",
+          "context_caption": "Contextual battery research; not Group14 or Amprius production.",
+          "visual_status": "Same exact candidate previously reviewed; use prior contact sheets for appearance."
+        },
+        "photo_review": {
+          "status": "review_rendered",
+          "artifact": 16456650398,
+          "file": "story-14-photo-REVIEW.webp",
+          "source": "https://commons.wikimedia.org/wiki/File:Lithium_ion_battery.jpg",
+          "creator": "Harisjhon",
+          "license": "CC0",
+          "context_caption": "Contextual battery research; not Group14 or Amprius production.",
+          "final_status": "REVIEW ONLY: apply precise photo-specific credit and license; adaptation/ShareAlike conditions, pre-existing branding, contextual relevance and publication rights must be certified before use."
+        },
+        "publication_approved": false
       }
     },
     {
@@ -808,7 +1189,14 @@
           ],
           "note": "Forecast range, not realized count"
         },
-        "preview_path": "editorial/archives/2026-12-10-25-story-sprint/qa-chart-15-UNBRANDED.svg"
+        "preview_path": "editorial/archives/2026-12-10-25-story-sprint/qa-chart-15-UNBRANDED.svg",
+        "mobile_review": {
+          "rendered": true,
+          "artifact_id": 16454034647,
+          "visual_inspected_360px": true,
+          "exact_watermark_crop": true,
+          "embedded_live": false
+        }
       },
       "cover_recovery": {
         "state": "review_candidate_rendered_not_approved",
@@ -826,6 +1214,29 @@
       },
       "photo_recovery": {
         "state": "no_approved_separate_photo"
+      },
+      "visual_recovery": {
+        "cover_review": {
+          "status": "review_rendered",
+          "artifact": 16456650398,
+          "file": "story-15-cover-REVIEW.webp",
+          "source": "https://commons.wikimedia.org/wiki/File:Solar_Panels.jpg",
+          "creator": "Fernando Tomás  from Zaragoza, Spain",
+          "license": "CC BY 2.0",
+          "context_caption": "Contextual installations; not completed Retorna Galicia projects.",
+          "visual_status": "Targeted replacement contact sheet inspected for available changed assets; other variants retained from previous reviewed run."
+        },
+        "photo_review": {
+          "status": "review_rendered",
+          "artifact": 16456650398,
+          "file": "story-15-photo-REVIEW.webp",
+          "source": "https://commons.wikimedia.org/wiki/File:Rooftop-solar-Polaron-solar.jpg",
+          "creator": "Ellen Whisk",
+          "license": "CC BY-SA 4.0",
+          "context_caption": "Contextual installations; not completed Retorna Galicia projects.",
+          "final_status": "REVIEW ONLY: apply precise photo-specific credit and license; adaptation/ShareAlike conditions, pre-existing branding, contextual relevance and publication rights must be certified before use."
+        },
+        "publication_approved": false
       }
     },
     {
@@ -877,6 +1288,29 @@
       },
       "photo_recovery": {
         "state": "no_approved_separate_photo"
+      },
+      "visual_recovery": {
+        "cover_review": {
+          "status": "review_rendered",
+          "artifact": 16456650398,
+          "file": "story-16-cover-REVIEW.webp",
+          "source": "https://commons.wikimedia.org/wiki/File:Wearing_AR_Glasses.jpg",
+          "creator": "Maxibu",
+          "license": "CC BY-SA 4.0",
+          "context_caption": "Contextual optical hardware; not Cellid's demonstration.",
+          "visual_status": "Same exact candidate previously reviewed; use prior contact sheets for appearance."
+        },
+        "photo_review": {
+          "status": "review_rendered",
+          "artifact": 16456650398,
+          "file": "story-16-photo-REVIEW.webp",
+          "source": "https://commons.wikimedia.org/wiki/File:Augmented_Reality_Glasses.jpg",
+          "creator": "KickStarter",
+          "license": "CC BY-SA 4.0",
+          "context_caption": "Contextual optical hardware; not Cellid's demonstration.",
+          "final_status": "REVIEW ONLY: apply precise photo-specific credit and license; adaptation/ShareAlike conditions, pre-existing branding, contextual relevance and publication rights must be certified before use."
+        },
+        "publication_approved": false
       }
     },
     {
@@ -929,7 +1363,14 @@
           ],
           "note": "Ideal P/V at fixed 1 MW, not laboratory measured power"
         },
-        "preview_path": "editorial/archives/2026-12-10-25-story-sprint/qa-chart-17-UNBRANDED.svg"
+        "preview_path": "editorial/archives/2026-12-10-25-story-sprint/qa-chart-17-UNBRANDED.svg",
+        "mobile_review": {
+          "rendered": true,
+          "artifact_id": 16454034647,
+          "visual_inspected_360px": true,
+          "exact_watermark_crop": true,
+          "embedded_live": false
+        }
       },
       "link_qa": "Original in-body links independently confirmed by WordPress get-by-slug as published, unprotected and matching saved URLs; new related links, where present, confirmed by published search. Public HTTP still unavailable.",
       "cover_recovery": {
@@ -945,6 +1386,25 @@
       "photo_recovery": {
         "state": "rejected_first_pass",
         "reason": "Unrelated serial transceiver"
+      },
+      "visual_recovery": {
+        "cover_review": {
+          "status": "review_rendered",
+          "artifact": 16456650398,
+          "file": "story-17-cover-REVIEW.webp",
+          "source": "https://commons.wikimedia.org/wiki/File:Substation_transfomer.jpg",
+          "creator": "Ptrump16",
+          "license": "CC BY-SA 4.0",
+          "context_caption": "Conventional substation transformer test, not Enphase solid-state transformer.",
+          "visual_status": "Targeted replacement contact sheet inspected for available changed assets; other variants retained from previous reviewed run."
+        },
+        "photo_review": {
+          "status": "blocked",
+          "artifact": 16456650398,
+          "context_caption": "Contextual power equipment; not Enphase's test apparatus.",
+          "final_status": "missing"
+        },
+        "publication_approved": false
       }
     },
     {
@@ -1001,7 +1461,14 @@
           ],
           "note": "Reported rounded monthly totals; different month lengths"
         },
-        "preview_path": "editorial/archives/2026-12-10-25-story-sprint/qa-chart-18-UNBRANDED.svg"
+        "preview_path": "editorial/archives/2026-12-10-25-story-sprint/qa-chart-18-UNBRANDED.svg",
+        "mobile_review": {
+          "rendered": true,
+          "artifact_id": 16454034647,
+          "visual_inspected_360px": true,
+          "exact_watermark_crop": true,
+          "embedded_live": false
+        }
       },
       "link_qa": "Original in-body links independently confirmed by WordPress get-by-slug as published, unprotected and matching saved URLs; new related links, where present, confirmed by published search. Public HTTP still unavailable.",
       "cover_recovery": {
@@ -1020,6 +1487,29 @@
       },
       "photo_recovery": {
         "state": "no_approved_separate_photo"
+      },
+      "visual_recovery": {
+        "cover_review": {
+          "status": "review_rendered",
+          "artifact": 16456650398,
+          "file": "story-18-cover-REVIEW.webp",
+          "source": "https://commons.wikimedia.org/wiki/File:Bitcoin_mining_farm.jpg",
+          "creator": "Marko Ahtisaari",
+          "license": "CC BY 2.0",
+          "context_caption": "Contextual mining hardware; not PowerCompute's facility.",
+          "visual_status": "Same exact candidate previously reviewed; use prior contact sheets for appearance."
+        },
+        "photo_review": {
+          "status": "review_rendered",
+          "artifact": 16456650398,
+          "file": "story-18-photo-REVIEW.webp",
+          "source": "https://commons.wikimedia.org/wiki/File:Antminer_ASIC_Miner.jpeg",
+          "creator": "Steve Rainwater  from Irving, US",
+          "license": "CC BY-SA 2.0",
+          "context_caption": "Contextual mining hardware; not PowerCompute's facility.",
+          "final_status": "REVIEW ONLY: apply precise photo-specific credit and license; adaptation/ShareAlike conditions, pre-existing branding, contextual relevance and publication rights must be certified before use."
+        },
+        "publication_approved": false
       }
     },
     {
@@ -1072,6 +1562,29 @@
       "photo_recovery": {
         "state": "rejected_first_pass",
         "reason": "Amateur antenna rather than project equipment"
+      },
+      "visual_recovery": {
+        "cover_review": {
+          "status": "review_rendered",
+          "artifact": 16456650398,
+          "file": "story-19-cover-REVIEW.webp",
+          "source": "https://commons.wikimedia.org/wiki/File:SGANT_Ku-band_antennas_on_ISS_(ISS050-E-000940).jpg",
+          "creator": "NASA",
+          "license": "Public domain",
+          "context_caption": "Contextual space communications equipment; not an Equatys satellite.",
+          "visual_status": "Targeted replacement contact sheet inspected for available changed assets; other variants retained from previous reviewed run."
+        },
+        "photo_review": {
+          "status": "review_rendered",
+          "artifact": 16456650398,
+          "file": "story-19-photo-REVIEW.webp",
+          "source": "https://commons.wikimedia.org/wiki/File:Antennas_at_Awarua_Satellite_Ground_Station.jpg",
+          "creator": "Satopsnz",
+          "license": "CC BY-SA 4.0",
+          "context_caption": "Contextual space communications equipment; not an Equatys satellite.",
+          "final_status": "REVIEW ONLY: apply precise photo-specific credit and license; adaptation/ShareAlike conditions, pre-existing branding, contextual relevance and publication rights must be certified before use."
+        },
+        "publication_approved": false
       }
     },
     {
@@ -1123,6 +1636,29 @@
       },
       "photo_recovery": {
         "state": "no_approved_separate_photo"
+      },
+      "visual_recovery": {
+        "cover_review": {
+          "status": "review_rendered",
+          "artifact": 16455207400,
+          "file": "story-20-cover-REVIEW.webp",
+          "source": "https://commons.wikimedia.org/wiki/File:Code_Train_GTUC_Boot_camp.jpg",
+          "creator": "NanaGyabeng gh",
+          "license": "CC BY-SA 4.0",
+          "context_caption": "Contextual learning infrastructure; not MTN DigiFest participants.",
+          "visual_status": "Same exact candidate previously reviewed; use prior contact sheets for appearance."
+        },
+        "photo_review": {
+          "status": "review_rendered",
+          "artifact": 16455207400,
+          "file": "story-20-photo-REVIEW.webp",
+          "source": "https://commons.wikimedia.org/wiki/File:Computer_Laboratory.jpg",
+          "creator": "Kiruthikapalani",
+          "license": "CC BY-SA 4.0",
+          "context_caption": "Contextual learning infrastructure; not MTN DigiFest participants.",
+          "final_status": "REVIEW ONLY: apply precise photo-specific credit and license; adaptation/ShareAlike conditions, pre-existing branding, contextual relevance and publication rights must be certified before use."
+        },
+        "publication_approved": false
       }
     },
     {
@@ -1180,6 +1716,29 @@
       },
       "photo_recovery": {
         "state": "no_approved_separate_photo"
+      },
+      "visual_recovery": {
+        "cover_review": {
+          "status": "review_rendered",
+          "artifact": 16455207400,
+          "file": "story-21-cover-REVIEW.webp",
+          "source": "https://commons.wikimedia.org/wiki/File:Pickleballs.jpg",
+          "creator": "Stephen James Hall",
+          "license": "CC0",
+          "context_caption": "Contextual equipment; not Franklin's X-44.",
+          "visual_status": "Same exact candidate previously reviewed; use prior contact sheets for appearance."
+        },
+        "photo_review": {
+          "status": "review_rendered",
+          "artifact": 16455207400,
+          "file": "story-21-photo-REVIEW.webp",
+          "source": "https://commons.wikimedia.org/wiki/File:Pickleball_ball.jpg",
+          "creator": "E is for Ian",
+          "license": "CC BY-SA 4.0",
+          "context_caption": "Contextual equipment; not Franklin's X-44.",
+          "final_status": "REVIEW ONLY: apply precise photo-specific credit and license; adaptation/ShareAlike conditions, pre-existing branding, contextual relevance and publication rights must be certified before use."
+        },
+        "publication_approved": false
       }
     },
     {
@@ -1235,7 +1794,14 @@
           ],
           "note": "Manufacturer-stated reach limits, optional extension"
         },
-        "preview_path": "editorial/archives/2026-12-10-25-story-sprint/qa-chart-22-UNBRANDED.svg"
+        "preview_path": "editorial/archives/2026-12-10-25-story-sprint/qa-chart-22-UNBRANDED.svg",
+        "mobile_review": {
+          "rendered": true,
+          "artifact_id": 16454034647,
+          "visual_inspected_360px": true,
+          "exact_watermark_crop": true,
+          "embedded_live": false
+        }
       },
       "cover_recovery": {
         "state": "blocked_no_acceptable_cover",
@@ -1249,6 +1815,29 @@
       },
       "photo_recovery": {
         "state": "no_approved_separate_photo"
+      },
+      "visual_recovery": {
+        "cover_review": {
+          "status": "review_rendered",
+          "artifact": 16455207400,
+          "file": "story-22-cover-REVIEW.webp",
+          "source": "https://commons.wikimedia.org/wiki/File:40Gb_QSFP%2B_copper_twinax_cable.jpg",
+          "creator": "Dmitry Nosachev",
+          "license": "CC BY-SA 4.0",
+          "context_caption": "Archival 40 Gbps passive copper twinax or disassembled optical transceiver illustrates form factor, not the Marvell 800G/1.6T active cable.",
+          "visual_status": "Targeted replacement contact sheet inspected for available changed assets; other variants retained from previous reviewed run."
+        },
+        "photo_review": {
+          "status": "review_rendered",
+          "artifact": 16455207400,
+          "file": "story-22-photo-REVIEW.webp",
+          "source": "https://commons.wikimedia.org/wiki/File:Disassembled_QSFP_transciever.jpg",
+          "creator": "Dragon Sully",
+          "license": "CC0",
+          "context_caption": "Archival 40 Gbps passive copper twinax or disassembled optical transceiver illustrates form factor, not the Marvell 800G/1.6T active cable.",
+          "final_status": "REVIEW ONLY: apply precise photo-specific credit and license; adaptation/ShareAlike conditions, pre-existing branding, contextual relevance and publication rights must be certified before use."
+        },
+        "publication_approved": false
       }
     },
     {
@@ -1302,7 +1891,14 @@
           ],
           "note": "Vendor stateless Kafka 100,000 events/s test; end-to-end P99, do not combine with pipeline-only comparison"
         },
-        "preview_path": "editorial/archives/2026-12-10-25-story-sprint/qa-chart-23-UNBRANDED.svg"
+        "preview_path": "editorial/archives/2026-12-10-25-story-sprint/qa-chart-23-UNBRANDED.svg",
+        "mobile_review": {
+          "rendered": true,
+          "artifact_id": 16454034647,
+          "visual_inspected_360px": true,
+          "exact_watermark_crop": true,
+          "embedded_live": false
+        }
       },
       "cover_recovery": {
         "state": "blocked_no_acceptable_cover",
@@ -1317,6 +1913,38 @@
       },
       "photo_recovery": {
         "state": "no_approved_separate_photo"
+      },
+      "visual_recovery": {
+        "cover_review": {
+          "status": "review_rendered",
+          "artifact": 16455207400,
+          "file": "story-23-cover-REVIEW.webp",
+          "source": "https://commons.wikimedia.org/wiki/File:BalticServers_data_center.jpg",
+          "creator": "BalticServers.com",
+          "license": "CC BY-SA 3.0",
+          "context_caption": "Contextual compute infrastructure; not the Spark benchmark environment.",
+          "visual_status": "Same exact candidate previously reviewed; use prior contact sheets for appearance."
+        },
+        "photo_review": {
+          "status": "review_rendered",
+          "artifact": 16455207400,
+          "file": "story-23-photo-REVIEW.webp",
+          "source": "https://commons.wikimedia.org/wiki/File:Servers_in_a_Rack.jpg",
+          "creator": "Abigor",
+          "license": "CC BY-SA 3.0",
+          "context_caption": "Contextual compute infrastructure; not the Spark benchmark environment.",
+          "final_status": "REVIEW ONLY: apply precise photo-specific credit and license; adaptation/ShareAlike conditions, pre-existing branding, contextual relevance and publication rights must be certified before use."
+        },
+        "publication_approved": false
+      },
+      "media_candidate_record": {
+        "number": 23,
+        "social": {
+          "url": "https://www.linkedin.com/posts/databricks_real-time-mode-for-apache-spark-structured-activity-7440427131773464576-9Gyb",
+          "caption": "Databricks' earlier general-availability announcement for Real-Time Mode, not the December benchmark.",
+          "placement": "After Processing events as they arrive",
+          "status": "individual public publisher post identified; native embed and live rendering pending"
+        }
       }
     },
     {
@@ -1369,6 +1997,29 @@
       "photo_recovery": {
         "state": "rejected_first_pass",
         "reason": "Unrelated solar site"
+      },
+      "visual_recovery": {
+        "cover_review": {
+          "status": "review_rendered",
+          "artifact": 16455207400,
+          "file": "story-24-cover-REVIEW.webp",
+          "source": "https://commons.wikimedia.org/wiki/File:Lithium-ion_batteries_(32206461334).jpg",
+          "creator": "Oak Ridge National Laboratory",
+          "license": "CC BY 2.0",
+          "context_caption": "Archival ORNL battery research photograph, not the December 2026 study.",
+          "visual_status": "Targeted replacement contact sheet inspected for available changed assets; other variants retained from previous reviewed run."
+        },
+        "photo_review": {
+          "status": "review_rendered",
+          "artifact": 16455207400,
+          "file": "story-24-photo-REVIEW.webp",
+          "source": "https://commons.wikimedia.org/wiki/File:Prototype_battery_testing_(5113771331).jpg",
+          "creator": "Oak Ridge National Laboratory",
+          "license": "CC BY 2.0",
+          "context_caption": "Archival ORNL battery research photograph, not the December 2026 study.",
+          "final_status": "REVIEW ONLY: apply precise photo-specific credit and license; adaptation/ShareAlike conditions, pre-existing branding, contextual relevance and publication rights must be certified before use."
+        },
+        "publication_approved": false
       }
     },
     {
@@ -1421,6 +2072,29 @@
       },
       "photo_recovery": {
         "state": "no_approved_separate_photo"
+      },
+      "visual_recovery": {
+        "cover_review": {
+          "status": "review_rendered",
+          "artifact": 16455207400,
+          "file": "story-25-cover-REVIEW.webp",
+          "source": "https://commons.wikimedia.org/wiki/File:Electric_bike_Charging_station.jpg",
+          "creator": "Esthee2010",
+          "license": "CC BY-SA 4.0",
+          "context_caption": "Contextual mobility equipment; not funded NYSERDA projects.",
+          "visual_status": "Same exact candidate previously reviewed; use prior contact sheets for appearance."
+        },
+        "photo_review": {
+          "status": "review_rendered",
+          "artifact": 16455207400,
+          "file": "story-25-photo-REVIEW.webp",
+          "source": "https://commons.wikimedia.org/wiki/File:Energybus-e-bike-public-charger-upper-danube.jpg",
+          "creator": "Paul Sladen",
+          "license": "CC0",
+          "context_caption": "Contextual mobility equipment; not funded NYSERDA projects.",
+          "final_status": "REVIEW ONLY: apply precise photo-specific credit and license; adaptation/ShareAlike conditions, pre-existing branding, contextual relevance and publication rights must be certified before use."
+        },
+        "publication_approved": false
       }
     }
   ],
@@ -1451,11 +2125,11 @@
       },
       "scope": "Existing Astro production snapshot only; 25 draft routes not included; latest manifest commit not yet built",
       "latest_normal_build": {
-        "run": 7758,
-        "id": 48638540132,
+        "run": 7767,
+        "id": 48644465332,
         "conclusion": "success",
-        "commit": "10feebb6c513f6bca2f094a88e4889c5ab6f1749",
-        "scope": "Existing published snapshot only"
+        "commit": "6bcf43e12d3f6b788ab67cbf110e93a87659c926",
+        "scope": "existing published snapshot only"
       }
     },
     "snapshot": "published WordPress posts only; drafts excluded; refresh and full archive preservation must be verified before cutover",
@@ -1477,13 +2151,13 @@
       "fully_certified": 0
     },
     "blockers": [
-      "Public HTTP/canonical verification of internal links",
-      "17 additional stories have no acceptable cover candidate; 7 additional contextual candidates and Chandra remain pending final rights/composition QA",
-      "Separate authentic photographs and distributed social/English video embeds; actual playback unverified",
-      "Seven charts require mobile label/caption improvement, embedding and final responsive QA",
-      "Exhaustive duplication and rotation certification",
-      "WordPress publication, three-repository archival and actual production snapshot refresh",
-      "Production Netlify project not confirmed; isolated fixture is not deployment output"
+      "Final cover attribution, licensing/ShareAlike and contextual caption approval; all 25 candidates rendered, none final approved",
+      "Separate authentic photographs for #01 and #17; technically weak #04/#12 body-photo candidates need replacement or explicit historical contrast",
+      "Individual relevant social and English video embeds across all stories; spoken language, native rendering and actual playback unverified",
+      "Media-equipped fixture workflow initiated, result not yet confirmed; no live article verification",
+      "Independent public HTTP/canonical internal link validation",
+      "Exhaustive duplication/rotation certification; WordPress publication and three-repository archival",
+      "Actual production snapshot refresh and confirmed Netlify deployment project"
     ],
     "link_checkpoint": {
       "stories_with_four_links": 25,
@@ -1504,7 +2178,10 @@
       "artifact": "editorial/archives/2026-12-10-25-story-sprint/smartchart-release-review.json",
       "commit": "049be137e9245af51452ede6a407cbed3bf091bc",
       "render_status": "WebP review images generated and decoded; manual visual QA pending; custom SVG chart rendering, not native SmartChart engine execution",
-      "visual_qa": "All seven actual WebP files inspected and overlay pixels verified; mobile-width labels and source captions need enlargement. No final responsive article rendering certification."
+      "visual_qa": "All seven actual WebP files inspected and overlay pixels verified; mobile-width labels and source captions need enlargement. No final responsive article rendering certification.",
+      "mobile_review_variants": 7,
+      "mobile_visual_qa": "All seven 360px previews inspected; labels and source notes legible; exact lossless overlay crop confirmed; real article layout test initiated",
+      "mobile_artifact_id": 16454034647
     },
     "canonical_watermark": {
       "id": 34354,
@@ -1518,17 +2195,19 @@
       "link_count_pass": 25,
       "contextual_body_link_pass": 25,
       "full_qa_pass": 0,
-      "covers_rendered_review": 1,
-      "covers_verified": 0,
+      "covers_rendered_review_unique": 25,
+      "covers_verified_for_publication": 0,
+      "authentic_separate_photo_candidates": 23,
+      "scientific_observation_candidates": 1,
+      "photo_candidates_on_hold": 2,
       "media_playback_verified": 0,
       "chart_datasets": 7,
       "charts_rendered_review": 7,
+      "charts_mobile_rendered": 7,
+      "charts_mobile_visual_inspected": 7,
       "charts_final_qa": 0,
-      "live_published": 0,
       "isolated_draft_routes_pass": 25,
-      "covers_rendered_review_unique": 10,
-      "covers_retained_review_candidates_including_chandra": 8,
-      "charts_visual_inspected": 7
+      "live_published": 0
     },
     "asset_qa": {
       "workflow": "https://github.com/1freetech/Bitcoinversus.tech/actions/runs/48588559124",
@@ -1547,7 +2226,11 @@
       "artifact_id": 16451626984,
       "repeat_workflow": 48639330258,
       "repeat_route_job": "success",
-      "scope": "Ephemeral snapshot containing existing 11 articles plus 25 draft fixtures; no production snapshot change; links present in HTML, not external HTTP verification"
+      "scope": "Ephemeral snapshot containing existing 11 articles plus 25 draft fixtures; no production snapshot change; links present in HTML, not external HTTP verification",
+      "latest_text_fixture_run": 48644466688,
+      "latest_text_fixture_artifact": 16455390655,
+      "media_fixture_workflow_commit": "12b39473c6bb3cdb2ef11be99c505a58d615af30",
+      "media_fixture_state": "committed; workflow result not yet confirmed"
     },
     "photo_qa": {
       "first_run": 48638540390,
@@ -1569,7 +2252,26 @@
       "rejected_unique_covers": 2,
       "approved_additional_covers": 0,
       "approved_separate_photos": 0,
-      "notes": "All 4 batches per run completed; output reports and actual image contact sheets inspected. Jobs passing is not asset certification. Most candidates failed preliminary license, format or metadata checks; some first-pass results were unrelated. Seven retained contextual candidates need final relevance, attribution, composition and rights approval. Exact source fallback intentionally does not use unverified generic results."
+      "notes": "All 4 batches per run completed; output reports and actual image contact sheets inspected. Jobs passing is not asset certification. Most candidates failed preliminary license, format or metadata checks; some first-pass results were unrelated. Seven retained contextual candidates need final relevance, attribution, composition and rights approval. Exact source fallback intentionally does not use unverified generic results.",
+      "recovery_run": 48643820442,
+      "targeted_retest_run": 48644466688,
+      "retest_assets": {
+        "covers": 24,
+        "photos": 23,
+        "cover_candidates_including_chandra": 25,
+        "missing_authentic_photo": [
+          1,
+          17
+        ],
+        "hold_photos": [
+          4,
+          12
+        ]
+      },
+      "all_targeted_jobs": "success",
+      "all_25_cover_candidates_rendered": true,
+      "source_attribution_record": "editorial/archives/2026-12-10-25-story-sprint/photo-retest-final-checkpoint.json",
+      "visual_review": "Four batch contact sheets inspected, targeted replacements inspected; contextual photographs only, not event-specific; no final publication approval."
     }
   }
 }
