@@ -1,6 +1,6 @@
 {
   "standard": "v14.7 FULL cumulative",
-  "status": "DRAFT SPRINT — not ready for publication",
+  "status": "DRAFT SPRINT — text production complete if all 25 read back; publication gates open",
   "target": 25,
   "selection": "Fresh primary-source releases selected across technology beats; targeted main-repository keyword deduplication; uniform random rotation and exhaustive cross-repository/WordPress screening not certified. No rotation cursor advancement.",
   "slots": [
@@ -417,19 +417,83 @@
     },
     {
       "number": 22,
-      "state": "not started"
+      "title": "Marvell Samples Active Electrical Cables With Up to 12-Meter Reach at 800 Gbps",
+      "category_id": 9,
+      "state": "text draft committed; full QA incomplete",
+      "path": "editorial/archives/2026-12-10-25-story-sprint/22-marvell-active-electrical-cable-product-line-DRAFT.md",
+      "commit": "fc2b770428ccc4ddd236f6d993f0c6541585d63e",
+      "words": 478,
+      "source": "https://www.marvell.com/company/newsroom/marvell-introduces-industry-leading-active-electrical-cable-product-line.html",
+      "source_date": "2026-12-08",
+      "missing": [
+        "four verified internal links",
+        "canonical WebP cover and genuine photo",
+        "social and English video embeds and playback",
+        "SmartChart review",
+        "responsive rendering",
+        "exhaustive duplicate screening",
+        "publication and three-repository archival"
+      ]
     },
     {
       "number": 23,
-      "state": "not started"
+      "title": "December Spark Benchmarks Show Why Checkpointing Matters for Streaming Latency",
+      "category_id": 10,
+      "state": "text draft committed; full QA incomplete",
+      "path": "editorial/archives/2026-12-10-25-story-sprint/23-spark-realtime-mode-december-benchmarks-DRAFT.md",
+      "commit": "b4d0bf4711016147efff491cc234922622dacd1d",
+      "words": 477,
+      "source": "https://www.databricks.com/blog/spark-now-best-engine-batch-and-real-time-processing",
+      "source_date": "2026-12-09",
+      "missing": [
+        "four verified internal links",
+        "canonical WebP cover and genuine photo",
+        "social and English video embeds and playback",
+        "SmartChart review",
+        "responsive rendering",
+        "exhaustive duplicate screening",
+        "publication and three-repository archival"
+      ]
     },
     {
       "number": 24,
-      "state": "not started"
+      "title": "National Laboratory Study Redirects Cobalt-Free Battery Research Toward Lithium Preservation",
+      "category_id": 22,
+      "state": "text draft committed; full QA incomplete",
+      "path": "editorial/archives/2026-12-10-25-story-sprint/24-argonne-manganese-full-cell-battery-study-DRAFT.md",
+      "commit": "31ab3ba1fd6b5d87510b7df91ee044c129863684",
+      "words": 511,
+      "source": "https://www.anl.gov/article/battery-study-reveals-new-path-to-longerlasting-cobaltfree-energy-storage",
+      "source_date": "2026-12-08",
+      "missing": [
+        "four verified internal links",
+        "canonical WebP cover and genuine photo",
+        "social and English video embeds and playback",
+        "SmartChart review",
+        "responsive rendering",
+        "exhaustive duplicate screening",
+        "publication and three-repository archival"
+      ]
     },
     {
       "number": 25,
-      "state": "not started"
+      "title": "New York Opens $3 Million Funding Program for Electric Mobility Battery Safety",
+      "category_id": 21,
+      "state": "text draft committed; full QA incomplete",
+      "path": "editorial/archives/2026-12-10-25-story-sprint/25-nyserda-electric-mobility-battery-safety-funding-DRAFT.md",
+      "commit": "6314cf86057d04b40b5fb02df3935220afe246d5",
+      "words": 481,
+      "source": "https://www.nyserda.ny.gov/About/Newsroom/2026-Announcements/2026-12-09-NYSERDA-Announces-3-Mill-Avail-For-Electric-Mobility-Battery-Safety-Sol",
+      "source_date": "2026-12-09",
+      "missing": [
+        "four verified internal links",
+        "canonical WebP cover and genuine photo",
+        "social and English video embeds and playback",
+        "SmartChart review",
+        "responsive rendering",
+        "exhaustive duplicate screening",
+        "publication and three-repository archival"
+      ]
     }
   ],
   "launch": {
@@ -442,11 +506,9 @@
     "next_action": "Complete per-story open gates, publish through authorized WordPress workflow, refresh published snapshot with preservation of prior archive, run npm run build:verify, verify preview, then coordinate production cutover.",
     "latest_checkpoint": {
       "date": "2026-12-10",
-      "batch": "17–21",
-      "drafts_committed": 21,
-      "fully_certified": 0,
-      "internal_links": "18 links inserted in new batch; search-index grounded; live HTTP not verified",
-      "targeted_dedup": "Enphase earlier 13.8 kV and PowerCompute earlier equipment purchase are distinct from new 34.5 kV test and November production; other three targeted searches returned no results"
+      "batch": "22–25",
+      "drafts_committed": 25,
+      "fully_certified": 0
     }
   }
 }
