@@ -34,4 +34,4 @@ Security claims require evidence about the implemented algorithms, independent e
 
 ZenaTech's initiative illustrates how embedded computing and cryptographic migration can intersect. Its commercial and engineering significance will depend on demonstrated silicon, flight integration and validated security properties, rather than the development announcement alone.
 
-Source: [Primary release or research update](https://www.globenewswire.com/de/news-release/2026/12/09/3418066/0/en/zenatech-nasdaq-zena-announces-development-of-proprietary-ai-chips-with-post-quantum-cybersecurity-for-autonomous-ai-drones-targeting-nsa-cnsa-2-0-standards.html).
+*Source: [Primary release or research update](https://www.globenewswire.com/de/news-release/2026/12/09/3418066/0/en/zenatech-nasdaq-zena-announces-development-of-proprietary-ai-chips-with-post-quantum-cybersecurity-for-autonomous-ai-drones-targeting-nsa-cnsa-2-0-standards.html).*
