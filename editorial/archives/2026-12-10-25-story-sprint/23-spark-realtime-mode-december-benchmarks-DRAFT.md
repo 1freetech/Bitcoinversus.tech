@@ -20,7 +20,7 @@ Stateful processing retains information across events. For instance, a service t
 
 ## Recovery can interrupt processing
 
-A checkpoint records information that helps a system recover after a failure. Depending on the application, this can include the position reached in an input stream and information accumulated during computation.
+A [checkpoint](https://bitcoinversus.tech/2026/12/07/ossql-011-sql-transactions-savepoints-rollback-commit/) records information that helps a system recover after a failure. Depending on the application, this can include the position reached in an input stream and information accumulated during computation.
 
 Synchronous checkpoint operations require processing to wait for the relevant save operation. Asynchronous operations allow some work to continue while recovery information is being persisted. Implementing that separation requires careful coordination so that a failure does not leave the system with an inconsistent understanding of what has already been processed.
 
@@ -38,6 +38,6 @@ The December benchmark provides evidence for a particular improvement, not unive
 
 ## Related technical reading
 
-[SQL transaction and recovery principles](https://bitcoinversus.tech/2026/12/07/ossql-011-sql-transactions-savepoints-rollback-commit/) · [Python multiprocessing logging](https://bitcoinversus.tech/2026/10/12/ospython-038-multiprocessing-logging/) · [EtherCAT real-time frame processing](https://bitcoinversus.tech/2026/10/14/osetc-036-ethercat-basics-frame-processing-topology-distributed-clocks-working-counters-troubleshooting/) · [Bandwidth-delay product and throughput](https://bitcoinversus.tech/2026/11/29/bandwidth-delay-product-tcp-window-100gbps-rtt-network-throughput-explained/).
+[Python multiprocessing logging](https://bitcoinversus.tech/2026/10/12/ospython-038-multiprocessing-logging/) · [EtherCAT real-time frame processing](https://bitcoinversus.tech/2026/10/14/osetc-036-ethercat-basics-frame-processing-topology-distributed-clocks-working-counters-troubleshooting/) · [Bandwidth-delay product and throughput](https://bitcoinversus.tech/2026/11/29/bandwidth-delay-product-tcp-window-100gbps-rtt-network-throughput-explained/).
 
 *Source: [Primary announcement or technical report](https://www.databricks.com/blog/spark-now-best-engine-batch-and-real-time-processing), 2026-12-09.*
