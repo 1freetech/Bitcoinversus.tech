@@ -32,4 +32,8 @@ Security maintenance is a continuing process. Restricting extensions, maintainin
 
 Mozilla's separate advisories for its browser release tracks also demonstrate why administrators should identify the exact installed product. A version number appropriate for one channel may not correspond to another. The December 8 release gives Firefox ESR operators a concrete maintenance milestone, while endpoint reporting and application testing determine whether the protection has reached production users.
 
+## Related technical reading
+
+[Apple’s browser security fixes](https://bitcoinversus.tech/2026/11/29/telegram-iphone-ios-security-update-webkit-warning-november-2026/) · [Node.js security maintenance](https://bitcoinversus.tech/2026/12/10/nodejs-december-9-2026-security-releases-22-24-26/) · [Raspberry Pi OS browser packaging changes](https://bitcoinversus.tech/2026/12/01/raspberry-pi-os-daily-images-optional-browsers-security-november-2026/) · [Security Onion monitoring tools](https://bitcoinversus.tech/2026/12/10/security-onion-350-zeek-opencanary-networkminer-december-2026/).
+
 *Source: [Primary release or research update](https://www.mozilla.org/en-US/security/advisories/mfsa2026-138/).*
