@@ -34,4 +34,4 @@ Sensitivity describes the response to a change in concentration, while specifici
 
 The USGS update highlights a practical principle for sensor engineering: improvements in the electrical readout alone are insufficient if the chemistry at the sensing interface is not understood. More reliable screening will require both chemical control and sound instrumentation.
 
-Source: [Primary release or research update](https://www.usgs.gov/mission-areas/water-resources/news/new-research-advances-pfas-sensor-technology-water-monitoring).
+*Source: [Primary release or research update](https://www.usgs.gov/mission-areas/water-resources/news/new-research-advances-pfas-sensor-technology-water-monitoring).*
