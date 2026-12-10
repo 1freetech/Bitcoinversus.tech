@@ -36,4 +36,8 @@ Homeowners can evaluate energy performance by comparing electricity imported fro
 
 The agreement establishes an implementation framework for combining several distributed energy technologies within a housing program. Progress should be measured through completed installations and documented energy performance, rather than assuming that the ultimate renovation target has already been achieved.
 
+## Related technical reading
+
+[Audi bidirectional home charging](https://bitcoinversus.tech/2026/11/29/audi-a2-e-tron-84kwh-bidirectional-charging-home-energy-november-2026/) · [Sunrun home battery adoption](https://bitcoinversus.tech/2026/11/20/sunrun-5-gwh-home-batteries-75-percent-storage-q3-2026/) · [Ontario virtual power plant](https://bitcoinversus.tech/2026/12/06/ontario-hydro-one-virtual-power-plant-grandbridge-gridshare-20mw-december-2026/) · [Colombian solar cost modeling](https://bitcoinversus.tech/2026/11/29/colombia-la-tebaida-solar-energy-equity-487-cop-kwh-november-2026/).
+
 *Source: [Primary announcement](https://www.globenewswire.com/news-release/2026/12/09/3418577/0/en/solutions30-continues-to-deploy-its-diversification-into-energy-in-spain.html), 2026-12-09.*
