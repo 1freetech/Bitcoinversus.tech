@@ -6,7 +6,7 @@ status: draft
 seo_description: "Cellid will demonstrate lightweight augmented-reality optics and reference eyewear designs in January, highlighting optical manufacturing tradeoffs."
 ---
 
-Cellid announced on December 8 that it intends to demonstrate plastic and glass optical waveguides alongside augmented-reality eyewear designs at CES 2027. The January exhibition will provide an opportunity for prospective customers to examine optical components and reference products intended for lightweight glasses.
+Cellid announced on December 8 that it intends to demonstrate plastic and glass [optical waveguide](https://bitcoinversus.tech/2026/11/26/kaist-cualo2-smart-glasses-polarization-optics-120-times-thinner-2026/)s alongside augmented-reality eyewear designs at CES 2027. The January exhibition will provide an opportunity for prospective customers to examine optical components and reference products intended for lightweight glasses.
 
 Augmented reality, or AR, presents digital information in a user's view of the physical environment. Making that experience practical in ordinary eyewear requires more than developing a miniature display. The optical system must deliver useful light to the eye without making the surrounding world difficult to see.
 
@@ -38,6 +38,6 @@ The planned CES demonstrations should help buyers assess optical performance and
 
 ## Related technical reading
 
-[Snap Specs display geometry](https://bitcoinversus.tech/2026/12/07/snap-specs-ar-glasses-shipping-51-degree-display-december-2026/) · [KAIST thin polarization optics](https://bitcoinversus.tech/2026/11/26/kaist-cualo2-smart-glasses-polarization-optics-120-times-thinner-2026/) · [Silicon photonics explained](https://bitcoinversus.tech/2026/12/04/richard-soref-silicon-photonics-semiconductor-electronics/) · [Silicon photonics manufacturing research](https://bitcoinversus.tech/2026/12/10/globalfoundries-300-million-chips-silicon-photonics-rd-award-december-2026/).
+[Snap Specs display geometry](https://bitcoinversus.tech/2026/12/07/snap-specs-ar-glasses-shipping-51-degree-display-december-2026/) · [Silicon photonics explained](https://bitcoinversus.tech/2026/12/04/richard-soref-silicon-photonics-semiconductor-electronics/) · [Silicon photonics manufacturing research](https://bitcoinversus.tech/2026/12/10/globalfoundries-300-million-chips-silicon-photonics-rd-award-december-2026/).
 
 *Source: [Primary announcement](https://www.prnewswire.com/news-releases/cellid-to-showcase-latest-ar-waveguide-technology-and-next-generation-ar-glasses-at-ces-2027-302958376.html), 2026-12-08.*
