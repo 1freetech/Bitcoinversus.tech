@@ -1,6 +1,6 @@
 {
   "date": "2026-12-10",
-  "scope": "Source media candidates only; no live/native playback certification. Position next to named narrative section; photo, chart and social/video must be distributed, not clustered. Captions italic. No unverified embed inserted.",
+  "scope": "Source-grounded individual candidates; no playback or spoken-language certification until tested. Contextual dates retained; never confuse prior demonstrations with current news. No live embeds inserted.",
   "stories": [
     {
       "number": 1,
@@ -82,6 +82,56 @@
         "caption": "Databricks' earlier general-availability announcement for Real-Time Mode, not the December benchmark.",
         "placement": "After Processing events as they arrive",
         "status": "individual public publisher post identified; native embed and live rendering pending"
+      }
+    },
+    {
+      "number": 2,
+      "video": {
+        "url": "https://www.youtube.com/watch?v=RLR4g07hIew",
+        "caption": "MQ Summit 2025: an introduction to messaging in Valkey; historical technical context, not the December patch.",
+        "source": "https://confpad.io/conferences/mq-summit-2025/an-introduction-to-messaging-in-valkey",
+        "placement": "After In-memory infrastructure discussion",
+        "status": "individual conference recording identified; playback and speech verification pending"
+      }
+    },
+    {
+      "number": 10,
+      "video": {
+        "url": "https://www.youtube.com/watch?v=Xvdjg3z3nT8",
+        "caption": "FAA overview of Electra's hybrid-electric flight demonstrations, not a completed EL9 battery integration.",
+        "source": "FAA channel, August 18 2026",
+        "placement": "After the propulsion discussion",
+        "status": "official individual video; spoken language and playback pending"
+      }
+    },
+    {
+      "number": 17,
+      "video": {
+        "url": "https://www.youtube.com/watch?v=7oa1PwAwqDg",
+        "caption": "Enphase's earlier Texas IQ SST power-module production overview; not footage of the December 34.5 kV test.",
+        "placement": "After converter module architecture",
+        "status": "official individual video, September 8 2026; playback and speech pending"
+      },
+      "social": {
+        "url": "https://www.linkedin.com/posts/enphase-energy_the-data-center-industry-is-converging-on-activity-7503437583302004738-hWB6",
+        "caption": "Enphase's earlier discussion of 800 VDC architecture.",
+        "placement": "After the opening discussion",
+        "status": "individual publisher post, rendering unverified"
+      }
+    },
+    {
+      "number": 22,
+      "video": {
+        "url": "https://www.youtube.com/watch?v=xbmi37NCJoA",
+        "caption": "Marvell's DesignCon 2026 AEC demonstration, predating the December product line.",
+        "placement": "After link qualification",
+        "status": "official individual technical demo with named presenter; playback and spoken language pending"
+      },
+      "social": {
+        "url": "https://www.linkedin.com/posts/marvell_introducing-the-golden-cable-initiative-activity-7434281637015711744-UWvH",
+        "caption": "Marvell's earlier Golden Cable Initiative announcement.",
+        "placement": "After the introduction",
+        "status": "individual publisher post, native rendering pending"
       }
     }
   ]
