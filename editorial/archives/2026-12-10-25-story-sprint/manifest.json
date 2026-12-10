@@ -30,7 +30,12 @@
       },
       "title": "Chandra Resolves Two Growing Black Holes in the Early Universe With Help From a Gravitational Lens",
       "previous_commit": "cdf86b63ec4866a1cbfc39c670736dbc731dcc0a",
-      "link_qa": "4 links grounded in published WordPress search records; external HTTP and canonical response not verified"
+      "link_qa": "4 links grounded in published WordPress search records; external HTTP and canonical response not verified",
+      "smartchart": {
+        "format": "none",
+        "reason": "One separation estimate; no comparable series. A scientific image or lens diagram is preferable.",
+        "state": "no quantitative chart selected or date resolution insufficient"
+      }
     },
     {
       "number": 2,
@@ -61,7 +66,12 @@
         "table": false
       },
       "previous_commit": "093fa9d24c8716090de4e0afac3ee13d877f19d7",
-      "link_qa": "4 links grounded in published WordPress search records; external HTTP and canonical response not verified"
+      "link_qa": "4 links grounded in published WordPress search records; external HTTP and canonical response not verified",
+      "smartchart": {
+        "format": "none",
+        "reason": "Security fixes are qualitative; do not chart counts as severity.",
+        "state": "no quantitative chart selected or date resolution insufficient"
+      }
     },
     {
       "number": 3,
@@ -92,7 +102,24 @@
         "table": false
       },
       "previous_commit": "21b1ac7802d6c1cbf88b97c4514325afe8ba9a65",
-      "link_qa": "4 links grounded in published WordPress search records; external HTTP and canonical response not verified"
+      "link_qa": "4 links grounded in published WordPress search records; external HTTP and canonical response not verified",
+      "smartchart": {
+        "format": "dumbbell",
+        "reason": "Award bounds USD 200,000–575,000, not individual awards or distribution.",
+        "state": "dataset staged; render and verification pending",
+        "dataset": {
+          "chart": "dumbbell",
+          "unit": "USD",
+          "data": [
+            {
+              "category": "Award range",
+              "lower": 200000,
+              "upper": 575000
+            }
+          ],
+          "note": "Stated award bounds, not distribution"
+        }
+      }
     },
     {
       "number": 4,
@@ -123,7 +150,12 @@
         "table": false
       },
       "previous_commit": "5410913d758befb3a5c78da98b38dcbbb1c09706",
-      "link_qa": "4 links grounded in published WordPress search records; external HTTP and canonical response not verified"
+      "link_qa": "4 links grounded in published WordPress search records; external HTTP and canonical response not verified",
+      "smartchart": {
+        "format": "none",
+        "reason": "No measured chip power or flight data.",
+        "state": "no quantitative chart selected or date resolution insufficient"
+      }
     },
     {
       "number": 5,
@@ -154,7 +186,12 @@
         "table": false
       },
       "previous_commit": "c570aefde7133c23c8638a60a66f8d9d8f414cdf",
-      "link_qa": "4 links grounded in published WordPress search records; external HTTP and canonical response not verified"
+      "link_qa": "4 links grounded in published WordPress search records; external HTTP and canonical response not verified",
+      "smartchart": {
+        "format": "none",
+        "reason": "Advisory scope is qualitative, not measured risk.",
+        "state": "no quantitative chart selected or date resolution insufficient"
+      }
     },
     {
       "number": 6,
@@ -185,7 +222,12 @@
         "table": false
       },
       "previous_commit": "9072ea68a23db475e418e25a6a936b52c45d4eed",
-      "link_qa": "4 links grounded in published WordPress search records; external HTTP and canonical response not verified"
+      "link_qa": "4 links grounded in published WordPress search records; external HTTP and canonical response not verified",
+      "smartchart": {
+        "format": "none",
+        "reason": "No numerical repeatability series in draft; avoid invented calibration curve.",
+        "state": "no quantitative chart selected or date resolution insufficient"
+      }
     },
     {
       "number": 7,
@@ -216,7 +258,12 @@
         "table": false
       },
       "previous_commit": "a28b6f067473f40aa2590241557cefedfeb80768",
-      "link_qa": "4 links grounded in published WordPress search records; external HTTP and canonical response not verified"
+      "link_qa": "4 links grounded in published WordPress search records; external HTTP and canonical response not verified",
+      "smartchart": {
+        "format": "none",
+        "reason": "37 degrees of freedom and three-minute replacement are different units; no benchmark series.",
+        "state": "no quantitative chart selected or date resolution insufficient"
+      }
     },
     {
       "number": 8,
@@ -247,7 +294,31 @@
         "table": false
       },
       "previous_commit": "fb40939dc0f96bc8b4141aa1493b6cd70a37763d",
-      "link_qa": "4 links grounded in published WordPress search records; external HTTP and canonical response not verified"
+      "link_qa": "4 links grounded in published WordPress search records; external HTTP and canonical response not verified",
+      "smartchart": {
+        "format": "waterfall",
+        "reason": "Funding €115m prior implied by €140m total minus €25m addition; do not mix funding with physical/logical qubits.",
+        "state": "dataset staged; render and verification pending",
+        "dataset": {
+          "chart": "waterfall",
+          "unit": "EUR million",
+          "data": [
+            {
+              "label": "Prior financing (derived)",
+              "value": 115
+            },
+            {
+              "label": "Additional capital",
+              "value": 25
+            },
+            {
+              "label": "Total financing",
+              "value": 140
+            }
+          ],
+          "note": "Prior = 140−25; total is cumulative, not an additional contribution"
+        }
+      }
     },
     {
       "number": 9,
@@ -278,7 +349,12 @@
         "table": false
       },
       "previous_commit": "406e3068c7998bbfbb20f26584521eb0039fd1e9",
-      "link_qa": "4 links grounded in published WordPress search records; external HTTP and canonical response not verified"
+      "link_qa": "4 links grounded in published WordPress search records; external HTTP and canonical response not verified",
+      "smartchart": {
+        "format": "none",
+        "reason": "No measured freight runs or intervention rates.",
+        "state": "no quantitative chart selected or date resolution insufficient"
+      }
     },
     {
       "number": 10,
@@ -309,7 +385,12 @@
         "table": false
       },
       "previous_commit": "54c63d1a37bd32c754a181fea9b1bfab0ecd57f9",
-      "link_qa": "4 links grounded in published WordPress search records; external HTTP and canonical response not verified"
+      "link_qa": "4 links grounded in published WordPress search records; external HTTP and canonical response not verified",
+      "smartchart": {
+        "format": "none",
+        "reason": "No battery energy or power rating in draft.",
+        "state": "no quantitative chart selected or date resolution insufficient"
+      }
     },
     {
       "number": 11,
@@ -340,7 +421,12 @@
         "table": false
       },
       "previous_commit": "8c3b9aeafc6a2d3dc4584805ced1d363f7f7d1e1",
-      "link_qa": "4 links grounded in published WordPress search records; external HTTP and canonical response not verified"
+      "link_qa": "4 links grounded in published WordPress search records; external HTTP and canonical response not verified",
+      "smartchart": {
+        "format": "gantt",
+        "reason": "Application period Jan 18–Feb 2 2027; other phases described only approximately, avoid false date precision. Prefer text until official schedule is retrieved.",
+        "state": "no quantitative chart selected or date resolution insufficient"
+      }
     },
     {
       "number": 12,
@@ -372,7 +458,12 @@
         "table": false
       },
       "previous_commit": "b403b8d42796cd13e845f808869eae7e9e291755",
-      "link_qa": "4 links grounded in published WordPress search records; external HTTP and canonical response not verified"
+      "link_qa": "4 links grounded in published WordPress search records; external HTTP and canonical response not verified",
+      "smartchart": {
+        "format": "none",
+        "reason": "Revenue exceeds $6bn; previous value only approximately described, no invented quarter estimate.",
+        "state": "no quantitative chart selected or date resolution insufficient"
+      }
     },
     {
       "number": 13,
@@ -404,7 +495,12 @@
         "table": false
       },
       "previous_commit": "4927164ff4cc536a70804d9dfca6c19f95440c40",
-      "link_qa": "4 links grounded in published WordPress search records; external HTTP and canonical response not verified"
+      "link_qa": "4 links grounded in published WordPress search records; external HTTP and canonical response not verified",
+      "smartchart": {
+        "format": "none",
+        "reason": "8K/60 fps is target spec, no comparable measured latency.",
+        "state": "no quantitative chart selected or date resolution insufficient"
+      }
     },
     {
       "number": 14,
@@ -436,7 +532,12 @@
         "table": false
       },
       "previous_commit": "88e1b53cedf12dc2d7ef27f7489f3fcd1e71de61",
-      "link_qa": "4 links grounded in published WordPress search records; external HTTP and canonical response not verified"
+      "link_qa": "4 links grounded in published WordPress search records; external HTTP and canonical response not verified",
+      "smartchart": {
+        "format": "none",
+        "reason": "No measured new cell results or disclosed contract amount.",
+        "state": "no quantitative chart selected or date resolution insufficient"
+      }
     },
     {
       "number": 15,
@@ -468,7 +569,24 @@
         "table": false
       },
       "previous_commit": "be5937bdf65cc5373be02b82a853847de55be3b6",
-      "link_qa": "4 links grounded in published WordPress search records; external HTTP and canonical response not verified"
+      "link_qa": "4 links grounded in published WordPress search records; external HTTP and canonical response not verified",
+      "smartchart": {
+        "format": "dumbbell",
+        "reason": "340–520 initial installation projection, not actual; separate 6,000-home program target.",
+        "state": "dataset staged; render and verification pending",
+        "dataset": {
+          "chart": "dumbbell",
+          "unit": "installations",
+          "data": [
+            {
+              "category": "Initial phase estimate",
+              "lower": 340,
+              "upper": 520
+            }
+          ],
+          "note": "Forecast range, not realized count"
+        }
+      }
     },
     {
       "number": 16,
@@ -500,7 +618,12 @@
         "table": false
       },
       "previous_commit": "bb62300d2c8534234bf5745e68b1d1ee2f30a9af",
-      "link_qa": "4 new links grounded in published WordPress search records; external HTTP and canonical response not verified"
+      "link_qa": "4 new links grounded in published WordPress search records; external HTTP and canonical response not verified",
+      "smartchart": {
+        "format": "none",
+        "reason": "No quantitative comparable waveguide measurements.",
+        "state": "no quantitative chart selected or date resolution insufficient"
+      }
     },
     {
       "number": 17,
@@ -531,6 +654,26 @@
         "draft": true,
         "links": 4,
         "table": false
+      },
+      "smartchart": {
+        "format": "bars",
+        "reason": "Ideal aggregate current at 1 MW, 54 V vs 800 V; label model, not test.",
+        "state": "dataset staged; render and verification pending",
+        "dataset": {
+          "chart": "bars",
+          "unit": "A",
+          "data": [
+            {
+              "voltage": "54 V",
+              "current": 18518.51851851852
+            },
+            {
+              "voltage": "800 V",
+              "current": 1250
+            }
+          ],
+          "note": "Ideal P/V at fixed 1 MW, not laboratory measured power"
+        }
       }
     },
     {
@@ -562,6 +705,30 @@
         "draft": true,
         "links": 4,
         "table": false
+      },
+      "smartchart": {
+        "format": "groupedBars",
+        "reason": "Production Oct 2026 9 BTC; Nov 2026 9.6 BTC; Nov 2025 6.9 BTC. Daily rates separately if charted.",
+        "state": "dataset staged; render and verification pending",
+        "dataset": {
+          "chart": "bars",
+          "unit": "BTC",
+          "data": [
+            {
+              "period": "Nov 2025",
+              "production": 6.9
+            },
+            {
+              "period": "Oct 2026",
+              "production": 9
+            },
+            {
+              "period": "Nov 2026",
+              "production": 9.6
+            }
+          ],
+          "note": "Reported rounded monthly totals; different month lengths"
+        }
       }
     },
     {
@@ -593,6 +760,11 @@
         "draft": true,
         "links": 4,
         "table": false
+      },
+      "smartchart": {
+        "format": "none",
+        "reason": "Contract ceiling and satellite count are unlike quantities; no per-satellite cost.",
+        "state": "no quantitative chart selected or date resolution insufficient"
       }
     },
     {
@@ -624,6 +796,11 @@
         "draft": true,
         "links": 4,
         "table": false
+      },
+      "smartchart": {
+        "format": "none",
+        "reason": "Participant count alone is not a performance distribution.",
+        "state": "no quantitative chart selected or date resolution insufficient"
       }
     },
     {
@@ -658,7 +835,12 @@
         "table": false
       },
       "previous_commit": "f70dcfec18d45d7bf28b2832ea7dd217104aca51",
-      "link_qa": "2 new links grounded in published WordPress search records; external HTTP and canonical response not verified"
+      "link_qa": "2 new links grounded in published WordPress search records; external HTTP and canonical response not verified",
+      "smartchart": {
+        "format": "none",
+        "reason": "44 holes, 26 g, 74 mm are unlike units; no independent flight measurements.",
+        "state": "no quantitative chart selected or date resolution insufficient"
+      }
     },
     {
       "number": 22,
@@ -690,7 +872,29 @@
         "table": false
       },
       "previous_commit": "fc2b770428ccc4ddd236f6d993f0c6541585d63e",
-      "link_qa": "4 new links grounded in published WordPress search records; external HTTP and canonical response not verified"
+      "link_qa": "4 new links grounded in published WordPress search records; external HTTP and canonical response not verified",
+      "smartchart": {
+        "format": "groupedBars",
+        "reason": "Two cable speeds × optional extension configuration; vendor reach in metres.",
+        "state": "dataset staged; render and verification pending",
+        "dataset": {
+          "chart": "groupedBars",
+          "unit": "m",
+          "data": [
+            {
+              "rate": "800 Gbps",
+              "standard": 9,
+              "extended": 12
+            },
+            {
+              "rate": "1.6 Tbps",
+              "standard": 6,
+              "extended": 9
+            }
+          ],
+          "note": "Manufacturer-stated reach limits, optional extension"
+        }
+      }
     },
     {
       "number": 23,
@@ -722,7 +926,27 @@
         "table": false
       },
       "previous_commit": "b4d0bf4711016147efff491cc234922622dacd1d",
-      "link_qa": "4 new links grounded in published WordPress search records; external HTTP and canonical response not verified"
+      "link_qa": "4 new links grounded in published WordPress search records; external HTTP and canonical response not verified",
+      "smartchart": {
+        "format": "dumbbell",
+        "reason": "849 vs 61.3 ms P99 same stateless end-to-end benchmark; other comparison uses different boundary.",
+        "state": "dataset staged; render and verification pending",
+        "dataset": {
+          "chart": "dumbbell",
+          "unit": "ms",
+          "data": [
+            {
+              "configuration": "Without asynchronous progress tracking",
+              "p99": 849
+            },
+            {
+              "configuration": "With asynchronous progress tracking",
+              "p99": 61.3
+            }
+          ],
+          "note": "Vendor stateless Kafka 100,000 events/s test; end-to-end P99, do not combine with pipeline-only comparison"
+        }
+      }
     },
     {
       "number": 24,
@@ -754,7 +978,12 @@
         "table": false
       },
       "previous_commit": "31ab3ba1fd6b5d87510b7df91ee044c129863684",
-      "link_qa": "4 new links grounded in published WordPress search records; external HTTP and canonical response not verified"
+      "link_qa": "4 new links grounded in published WordPress search records; external HTTP and canonical response not verified",
+      "smartchart": {
+        "format": "none",
+        "reason": "No numerical capacity retention series; do not invent.",
+        "state": "no quantitative chart selected or date resolution insufficient"
+      }
     },
     {
       "number": 25,
@@ -786,14 +1015,19 @@
         "table": false
       },
       "previous_commit": "6314cf86057d04b40b5fb02df3935220afe246d5",
-      "link_qa": "4 links grounded in published WordPress search records; external HTTP and canonical response not verified"
+      "link_qa": "4 links grounded in published WordPress search records; external HTTP and canonical response not verified",
+      "smartchart": {
+        "format": "none",
+        "reason": "Single $3m solicitation amount; no project allocations.",
+        "state": "no quantitative chart selected or date resolution insufficient"
+      }
     }
   ],
   "launch": {
     "production_domain": "unchanged",
     "netlify_build_gate_commit": "4ee11a3d9686741f6284b56c09823e60b07bd7d6",
-    "netlify_project": "No matching connected project found",
-    "ci": "Not independently verified; earlier workflow queries returned no runs.",
+    "netlify_project": "List returned two projects (techcert and flourishing-bonbon-bdaa32), neither confirmed as this repository; no deployment changed.",
+    "ci": "Local GitHub clone blocked by DNS; Node 22.16.0/npm 10.9.2 present. GitHub Actions previously returned no runs.",
     "snapshot": "published WordPress posts only; drafts excluded; refresh and full archive preservation must be verified before cutover",
     "editorial_gate": "Drafts remain outside Astro production routes until source, link, visual, multimedia, responsive and publication gates verified.",
     "next_action": "Complete per-story open gates, publish through authorized WordPress workflow, refresh published snapshot with preservation of prior archive, run npm run build:verify, verify preview, then coordinate production cutover.",
@@ -813,12 +1047,13 @@
       "fully_certified": 0
     },
     "blockers": [
-      "Internal link count and independent HTTP verification",
-      "Canonical WebP covers, genuine photos, social and English-language video embeds",
-      "Full SmartChart and visual/mobile QA",
+      "Independent HTTP/canonical link verification (public fetch blocked)",
+      "25 approved 1200x630 WebP covers and genuine photos; original approved watermark bytes unavailable",
+      "Social and English-language video embeds, rights and playback",
+      "SmartChart rendering and responsive visual QA",
       "Exhaustive duplication and rotation certification",
-      "WordPress publication and three-repository archive",
-      "Snapshot refresh and production build/preview/cutover; no matching Netlify project previously found"
+      "WordPress publication and three-repository archival",
+      "Snapshot refresh, Astro build/preview and production cutover"
     ],
     "link_checkpoint": {
       "stories_with_four_links": 25,
@@ -827,6 +1062,21 @@
       "new_placements_published_records_confirmed": 82,
       "external_http": "not yet verified",
       "status": "all count gates met"
+    },
+    "smartchart_review": {
+      "reviewed_formats": 100,
+      "story_selections": 25,
+      "datasets_staged": 7,
+      "rendered": 0,
+      "artifact": "editorial/archives/2026-12-10-25-story-sprint/smartchart-release-review.json",
+      "commit": "049be137e9245af51452ede6a407cbed3bf091bc"
+    },
+    "canonical_watermark": {
+      "id": 34354,
+      "format": "image/png",
+      "width": 2172,
+      "height": 724,
+      "public_bytes": "inaccessible"
     }
   }
 }
