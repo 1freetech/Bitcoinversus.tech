@@ -34,4 +34,8 @@ Security claims require evidence about the implemented algorithms, independent e
 
 ZenaTech's initiative illustrates how embedded computing and cryptographic migration can intersect. Its commercial and engineering significance will depend on demonstrated silicon, flight integration and validated security properties, rather than the development announcement alone.
 
+## Related technical reading
+
+[RegScript post-quantum signatures](https://bitcoinversus.tech/2026/12/10/bitcoin-regscript-flexible-post-quantum-script-interpreter-december-2026/) · [Hugging Face’s post-quantum SSH key rotation](https://bitcoinversus.tech/2026/12/09/hugging-face-post-quantum-ssh-host-key-rotation-three-endpoints-december-2026/) · [Stripe’s post-quantum key exchange plan](https://bitcoinversus.tech/2026/12/08/stripe-post-quantum-key-exchange-dashboard-api-december-2026/) · [KAIST’s drone structural battery](https://bitcoinversus.tech/2026/11/19/kaist-lithium-sulfur-curved-drone-leg-structural-battery-1000-bends-2026/).
+
 *Source: [Primary release or research update](https://www.globenewswire.com/de/news-release/2026/12/09/3418066/0/en/zenatech-nasdaq-zena-announces-development-of-proprietary-ai-chips-with-post-quantum-cybersecurity-for-autonomous-ai-drones-targeting-nsa-cnsa-2-0-standards.html).*
