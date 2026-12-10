@@ -36,4 +36,8 @@ Domestic production may simplify certain procurement and traceability requiremen
 
 The Group14–Amprius arrangement links material production with a downstream cell manufacturer. Its commercial importance will depend on actual deliveries, consistent material quality and qualified battery performance. Those results, rather than the announcement alone, will establish how effectively the partnership contributes to a more resilient supply chain.
 
+## Related technical reading
+
+[Solidion silicon nanowire anodes](https://bitcoinversus.tech/2026/12/08/solidion-silane-free-silicon-nanowire-anode-patent-december-2026/) · [Volt Carbon lithium-metal cycling](https://bitcoinversus.tech/2026/12/08/volt-carbon-lithium-metal-2000-cycles-anode-free-december-2026/) · [Sila’s silicon-carbon material deal](https://bitcoinversus.tech/2026/11/19/sila-panasonic-billion-dollar-silicon-carbon-anode-moses-lake-2026/) · [KAIST electrolyte-additive research](https://bitcoinversus.tech/2026/11/18/kaist-libob-succinonitrile-tpab-battery-electrolyte-68-7-percent-2026/).
+
 *Source: [Primary announcement](https://group14.technology/resources/press-releases/group14-and-amprius-scale-u-s-battery-supply-chain-to-power-next-gen-defense-and-drone-applications/), 2026-12-08.*
