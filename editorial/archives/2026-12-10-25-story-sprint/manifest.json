@@ -1,6 +1,6 @@
 {
   "standard": "v14.7 FULL cumulative",
-  "status": "25/25 linked and contextual drafts; 7 charts and 1 cover review rendered; existing Astro build passes; live release not certified",
+  "status": "25/25 isolated routes pass; canonical watermark and seven chart images inspected; photo sourcing partially recovered; full release blocked",
   "target": 25,
   "selection": "Fresh primary-source releases selected across technology beats; targeted main-repository keyword deduplication; uniform random rotation and exhaustive cross-repository/WordPress screening not certified. No rotation cursor advancement.",
   "slots": [
@@ -44,6 +44,12 @@
         "manual_qa": "pending",
         "video_candidate": "official Chandra tour; playback unverified",
         "social": "not located"
+      },
+      "production_route_test": {
+        "state": "passed_isolated_fixture",
+        "run": 48638540390,
+        "report_artifact": 16451626984,
+        "public_live": false
       }
     },
     {
@@ -81,6 +87,19 @@
         "format": "none",
         "reason": "Security fixes are qualitative; do not chart counts as severity.",
         "state": "no quantitative chart selected or date resolution insufficient"
+      },
+      "cover_recovery": {
+        "state": "blocked_no_acceptable_cover",
+        "contextual": true
+      },
+      "production_route_test": {
+        "state": "passed_isolated_fixture",
+        "run": 48638540390,
+        "report_artifact": 16451626984,
+        "public_live": false
+      },
+      "photo_recovery": {
+        "state": "no_approved_separate_photo"
       }
     },
     {
@@ -117,7 +136,7 @@
       "smartchart": {
         "format": "dumbbell",
         "reason": "Award bounds USD 200,000–575,000, not individual awards or distribution.",
-        "state": "SVG review preview committed; lossless WebP review rendered in successful isolated CI, exact original mark retrieved and applied once; manual inspection, article embedding and final archival pending",
+        "state": "Downloaded and visually inspected at full resolution and simulated 390 px width; one visible watermark, lossless overlay pixel-exact; mobile labels/source notes too small for full approval; article embed pending",
         "dataset": {
           "chart": "dumbbell",
           "unit": "USD",
@@ -136,6 +155,23 @@
         "cover_and_photo_candidates": "identified and visually inspected; rights pending",
         "video_candidate": "NLR technical webinar; playback unverified",
         "social": "not located"
+      },
+      "cover_recovery": {
+        "state": "review_candidate_rendered_not_approved",
+        "batch": 1,
+        "artifact": 16452408805,
+        "title": "Stand-alone PV plant.jpg",
+        "note": "Contextual rural solar project, not DOE award site; CC BY-SA 4.0 adaptation terms pending.",
+        "contextual": true
+      },
+      "production_route_test": {
+        "state": "passed_isolated_fixture",
+        "run": 48638540390,
+        "report_artifact": 16451626984,
+        "public_live": false
+      },
+      "photo_recovery": {
+        "state": "no_approved_separate_photo"
       }
     },
     {
@@ -173,6 +209,23 @@
         "format": "none",
         "reason": "No measured chip power or flight data.",
         "state": "no quantitative chart selected or date resolution insufficient"
+      },
+      "cover_recovery": {
+        "state": "review_candidate_rendered_not_approved",
+        "batch": 1,
+        "artifact": 16452408805,
+        "title": "Remote controlled flying machine with four helicopter blades.jpg",
+        "note": "Contextual older consumer drone, not ZenaTech chip or aircraft; weak story relevance.",
+        "contextual": true
+      },
+      "production_route_test": {
+        "state": "passed_isolated_fixture",
+        "run": 48638540390,
+        "report_artifact": 16451626984,
+        "public_live": false
+      },
+      "photo_recovery": {
+        "state": "no_approved_separate_photo"
       }
     },
     {
@@ -210,6 +263,19 @@
         "format": "none",
         "reason": "Advisory scope is qualitative, not measured risk.",
         "state": "no quantitative chart selected or date resolution insufficient"
+      },
+      "cover_recovery": {
+        "state": "blocked_no_acceptable_cover",
+        "contextual": true
+      },
+      "production_route_test": {
+        "state": "passed_isolated_fixture",
+        "run": 48638540390,
+        "report_artifact": 16451626984,
+        "public_live": false
+      },
+      "photo_recovery": {
+        "state": "no_approved_separate_photo"
       }
     },
     {
@@ -247,6 +313,23 @@
         "format": "none",
         "reason": "No numerical repeatability series in draft; avoid invented calibration curve.",
         "state": "no quantitative chart selected or date resolution insufficient"
+      },
+      "cover_recovery": {
+        "state": "review_candidate_rendered_not_approved",
+        "batch": 1,
+        "artifact": 16452541649,
+        "title": "Sampling La Tembladera.jpg",
+        "note": "Water sampling context only, not USGS sensor; identifiable people and landscape fit require editorial review.",
+        "contextual": true
+      },
+      "production_route_test": {
+        "state": "passed_isolated_fixture",
+        "run": 48638540390,
+        "report_artifact": 16451626984,
+        "public_live": false
+      },
+      "photo_recovery": {
+        "state": "no_approved_separate_photo"
       }
     },
     {
@@ -284,6 +367,19 @@
         "format": "none",
         "reason": "37 degrees of freedom and three-minute replacement are different units; no benchmark series.",
         "state": "no quantitative chart selected or date resolution insufficient"
+      },
+      "cover_recovery": {
+        "state": "blocked_no_acceptable_cover",
+        "contextual": true
+      },
+      "production_route_test": {
+        "state": "passed_isolated_fixture",
+        "run": 48638540390,
+        "report_artifact": 16451626984,
+        "public_live": false
+      },
+      "photo_recovery": {
+        "state": "no_approved_separate_photo"
       }
     },
     {
@@ -320,7 +416,7 @@
       "smartchart": {
         "format": "waterfall",
         "reason": "Funding €115m prior implied by €140m total minus €25m addition; do not mix funding with physical/logical qubits.",
-        "state": "SVG review preview committed; lossless WebP review rendered in successful isolated CI, exact original mark retrieved and applied once; manual inspection, article embedding and final archival pending",
+        "state": "Downloaded and visually inspected at full resolution and simulated 390 px width; one visible watermark, lossless overlay pixel-exact; mobile labels/source notes too small for full approval; article embed pending",
         "dataset": {
           "chart": "waterfall",
           "unit": "EUR million",
@@ -341,6 +437,19 @@
           "note": "Prior = 140−25; total is cumulative, not an additional contribution"
         },
         "preview_path": "editorial/archives/2026-12-10-25-story-sprint/qa-chart-08-UNBRANDED.svg"
+      },
+      "cover_recovery": {
+        "state": "blocked_no_acceptable_cover",
+        "contextual": true
+      },
+      "production_route_test": {
+        "state": "passed_isolated_fixture",
+        "run": 48638540390,
+        "report_artifact": 16451626984,
+        "public_live": false
+      },
+      "photo_recovery": {
+        "state": "no_approved_separate_photo"
       }
     },
     {
@@ -378,6 +487,23 @@
         "format": "none",
         "reason": "No measured freight runs or intervention rates.",
         "state": "no quantitative chart selected or date resolution insufficient"
+      },
+      "cover_recovery": {
+        "state": "review_candidate_rendered_not_approved",
+        "batch": 2,
+        "artifact": 16451208136,
+        "title": "Container trucks on an American highway.jpg",
+        "note": "Freight context only, not TIER IV Japanese trial; CC BY attribution required.",
+        "contextual": true
+      },
+      "production_route_test": {
+        "state": "passed_isolated_fixture",
+        "run": 48638540390,
+        "report_artifact": 16451626984,
+        "public_live": false
+      },
+      "photo_recovery": {
+        "state": "no_approved_separate_photo"
       }
     },
     {
@@ -415,6 +541,19 @@
         "format": "none",
         "reason": "No battery energy or power rating in draft.",
         "state": "no quantitative chart selected or date resolution insufficient"
+      },
+      "cover_recovery": {
+        "state": "blocked_no_acceptable_cover",
+        "contextual": true
+      },
+      "production_route_test": {
+        "state": "passed_isolated_fixture",
+        "run": 48638540390,
+        "report_artifact": 16451626984,
+        "public_live": false
+      },
+      "photo_recovery": {
+        "state": "no_approved_separate_photo"
       }
     },
     {
@@ -452,6 +591,19 @@
         "format": "gantt",
         "reason": "Application period Jan 18–Feb 2 2027; other phases described only approximately, avoid false date precision. Prefer text until official schedule is retrieved.",
         "state": "no quantitative chart selected or date resolution insufficient"
+      },
+      "cover_recovery": {
+        "state": "blocked_no_acceptable_cover",
+        "contextual": true
+      },
+      "production_route_test": {
+        "state": "passed_isolated_fixture",
+        "run": 48638540390,
+        "report_artifact": 16451626984,
+        "public_live": false
+      },
+      "photo_recovery": {
+        "state": "no_approved_separate_photo"
       }
     },
     {
@@ -490,6 +642,19 @@
         "format": "none",
         "reason": "Revenue exceeds $6bn; previous value only approximately described, no invented quarter estimate.",
         "state": "no quantitative chart selected or date resolution insufficient"
+      },
+      "cover_recovery": {
+        "state": "blocked_no_acceptable_cover",
+        "contextual": true
+      },
+      "production_route_test": {
+        "state": "passed_isolated_fixture",
+        "run": 48638540390,
+        "report_artifact": 16451626984,
+        "public_live": false
+      },
+      "photo_recovery": {
+        "state": "no_approved_separate_photo"
       }
     },
     {
@@ -528,6 +693,19 @@
         "format": "none",
         "reason": "8K/60 fps is target spec, no comparable measured latency.",
         "state": "no quantitative chart selected or date resolution insufficient"
+      },
+      "cover_recovery": {
+        "state": "blocked_no_acceptable_cover",
+        "contextual": true
+      },
+      "production_route_test": {
+        "state": "passed_isolated_fixture",
+        "run": 48638540390,
+        "report_artifact": 16451626984,
+        "public_live": false
+      },
+      "photo_recovery": {
+        "state": "no_approved_separate_photo"
       }
     },
     {
@@ -566,6 +744,20 @@
         "format": "none",
         "reason": "No measured new cell results or disclosed contract amount.",
         "state": "no quantitative chart selected or date resolution insufficient"
+      },
+      "cover_recovery": {
+        "state": "blocked_no_acceptable_cover",
+        "contextual": true
+      },
+      "production_route_test": {
+        "state": "passed_isolated_fixture",
+        "run": 48638540390,
+        "report_artifact": 16451626984,
+        "public_live": false
+      },
+      "photo_recovery": {
+        "state": "rejected_first_pass",
+        "reason": "Unrelated Hydra moon image"
       }
     },
     {
@@ -603,7 +795,7 @@
       "smartchart": {
         "format": "dumbbell",
         "reason": "340–520 initial installation projection, not actual; separate 6,000-home program target.",
-        "state": "SVG review preview committed; lossless WebP review rendered in successful isolated CI, exact original mark retrieved and applied once; manual inspection, article embedding and final archival pending",
+        "state": "Downloaded and visually inspected at full resolution and simulated 390 px width; one visible watermark, lossless overlay pixel-exact; mobile labels/source notes too small for full approval; article embed pending",
         "dataset": {
           "chart": "dumbbell",
           "unit": "installations",
@@ -617,6 +809,23 @@
           "note": "Forecast range, not realized count"
         },
         "preview_path": "editorial/archives/2026-12-10-25-story-sprint/qa-chart-15-UNBRANDED.svg"
+      },
+      "cover_recovery": {
+        "state": "review_candidate_rendered_not_approved",
+        "batch": 3,
+        "artifact": 16453660083,
+        "title": "Solar Panels.jpg",
+        "note": "Solar panels in Spain, not completed project; CC BY attribution required.",
+        "contextual": true
+      },
+      "production_route_test": {
+        "state": "passed_isolated_fixture",
+        "run": 48638540390,
+        "report_artifact": 16451626984,
+        "public_live": false
+      },
+      "photo_recovery": {
+        "state": "no_approved_separate_photo"
       }
     },
     {
@@ -655,6 +864,19 @@
         "format": "none",
         "reason": "No quantitative comparable waveguide measurements.",
         "state": "no quantitative chart selected or date resolution insufficient"
+      },
+      "cover_recovery": {
+        "state": "blocked_no_acceptable_cover",
+        "contextual": true
+      },
+      "production_route_test": {
+        "state": "passed_isolated_fixture",
+        "run": 48638540390,
+        "report_artifact": 16451626984,
+        "public_live": false
+      },
+      "photo_recovery": {
+        "state": "no_approved_separate_photo"
       }
     },
     {
@@ -691,7 +913,7 @@
       "smartchart": {
         "format": "bars",
         "reason": "Ideal aggregate current at 1 MW, 54 V vs 800 V; label model, not test.",
-        "state": "SVG review preview committed; lossless WebP review rendered in successful isolated CI, exact original mark retrieved and applied once; manual inspection, article embedding and final archival pending",
+        "state": "Downloaded and visually inspected at full resolution and simulated 390 px width; one visible watermark, lossless overlay pixel-exact; mobile labels/source notes too small for full approval; article embed pending",
         "dataset": {
           "chart": "bars",
           "unit": "A",
@@ -709,7 +931,21 @@
         },
         "preview_path": "editorial/archives/2026-12-10-25-story-sprint/qa-chart-17-UNBRANDED.svg"
       },
-      "link_qa": "Original in-body links independently confirmed by WordPress get-by-slug as published, unprotected and matching saved URLs; new related links, where present, confirmed by published search. Public HTTP still unavailable."
+      "link_qa": "Original in-body links independently confirmed by WordPress get-by-slug as published, unprotected and matching saved URLs; new related links, where present, confirmed by published search. Public HTTP still unavailable.",
+      "cover_recovery": {
+        "state": "blocked_no_acceptable_cover",
+        "contextual": true
+      },
+      "production_route_test": {
+        "state": "passed_isolated_fixture",
+        "run": 48638540390,
+        "report_artifact": 16451626984,
+        "public_live": false
+      },
+      "photo_recovery": {
+        "state": "rejected_first_pass",
+        "reason": "Unrelated serial transceiver"
+      }
     },
     {
       "number": 18,
@@ -745,7 +981,7 @@
       "smartchart": {
         "format": "groupedBars",
         "reason": "Production Oct 2026 9 BTC; Nov 2026 9.6 BTC; Nov 2025 6.9 BTC. Daily rates separately if charted.",
-        "state": "SVG review preview committed; lossless WebP review rendered in successful isolated CI, exact original mark retrieved and applied once; manual inspection, article embedding and final archival pending",
+        "state": "Downloaded and visually inspected at full resolution and simulated 390 px width; one visible watermark, lossless overlay pixel-exact; mobile labels/source notes too small for full approval; article embed pending",
         "dataset": {
           "chart": "bars",
           "unit": "BTC",
@@ -767,7 +1003,24 @@
         },
         "preview_path": "editorial/archives/2026-12-10-25-story-sprint/qa-chart-18-UNBRANDED.svg"
       },
-      "link_qa": "Original in-body links independently confirmed by WordPress get-by-slug as published, unprotected and matching saved URLs; new related links, where present, confirmed by published search. Public HTTP still unavailable."
+      "link_qa": "Original in-body links independently confirmed by WordPress get-by-slug as published, unprotected and matching saved URLs; new related links, where present, confirmed by published search. Public HTTP still unavailable.",
+      "cover_recovery": {
+        "state": "review_candidate_rendered_not_approved",
+        "batch": 3,
+        "artifact": 16453660083,
+        "title": "Pack top - Antminer BM1387B - John McMaster.jpg",
+        "note": "Older mining ASIC photograph, not PowerCompute site or replacement fleet; CC BY attribution required.",
+        "contextual": true
+      },
+      "production_route_test": {
+        "state": "passed_isolated_fixture",
+        "run": 48638540390,
+        "report_artifact": 16451626984,
+        "public_live": false
+      },
+      "photo_recovery": {
+        "state": "no_approved_separate_photo"
+      }
     },
     {
       "number": 19,
@@ -805,7 +1058,21 @@
         "reason": "Contract ceiling and satellite count are unlike quantities; no per-satellite cost.",
         "state": "no quantitative chart selected or date resolution insufficient"
       },
-      "link_qa": "Original in-body links independently confirmed by WordPress get-by-slug as published, unprotected and matching saved URLs; new related links, where present, confirmed by published search. Public HTTP still unavailable."
+      "link_qa": "Original in-body links independently confirmed by WordPress get-by-slug as published, unprotected and matching saved URLs; new related links, where present, confirmed by published search. Public HTTP still unavailable.",
+      "cover_recovery": {
+        "state": "blocked_no_acceptable_cover",
+        "contextual": true
+      },
+      "production_route_test": {
+        "state": "passed_isolated_fixture",
+        "run": 48638540390,
+        "report_artifact": 16451626984,
+        "public_live": false
+      },
+      "photo_recovery": {
+        "state": "rejected_first_pass",
+        "reason": "Amateur antenna rather than project equipment"
+      }
     },
     {
       "number": 20,
@@ -843,7 +1110,20 @@
         "reason": "Participant count alone is not a performance distribution.",
         "state": "no quantitative chart selected or date resolution insufficient"
       },
-      "link_qa": "Original in-body links independently confirmed by WordPress get-by-slug as published, unprotected and matching saved URLs; new related links, where present, confirmed by published search. Public HTTP still unavailable."
+      "link_qa": "Original in-body links independently confirmed by WordPress get-by-slug as published, unprotected and matching saved URLs; new related links, where present, confirmed by published search. Public HTTP still unavailable.",
+      "cover_recovery": {
+        "state": "blocked_no_acceptable_cover",
+        "contextual": true
+      },
+      "production_route_test": {
+        "state": "passed_isolated_fixture",
+        "run": 48638540390,
+        "report_artifact": 16451626984,
+        "public_live": false
+      },
+      "photo_recovery": {
+        "state": "no_approved_separate_photo"
+      }
     },
     {
       "number": 21,
@@ -883,6 +1163,23 @@
         "format": "none",
         "reason": "44 holes, 26 g, 74 mm are unlike units; no independent flight measurements.",
         "state": "no quantitative chart selected or date resolution insufficient"
+      },
+      "cover_recovery": {
+        "state": "review_candidate_rendered_not_approved",
+        "batch": 4,
+        "artifact": 16453556068,
+        "title": "Pickleball Paddle 2025.jpg",
+        "note": "Contextual sports equipment, not X-44 product; vertical source with black side margins.",
+        "contextual": true
+      },
+      "production_route_test": {
+        "state": "passed_isolated_fixture",
+        "run": 48638540390,
+        "report_artifact": 16451626984,
+        "public_live": false
+      },
+      "photo_recovery": {
+        "state": "no_approved_separate_photo"
       }
     },
     {
@@ -920,7 +1217,7 @@
       "smartchart": {
         "format": "groupedBars",
         "reason": "Two cable speeds × optional extension configuration; vendor reach in metres.",
-        "state": "SVG review preview committed; lossless WebP review rendered in successful isolated CI, exact original mark retrieved and applied once; manual inspection, article embedding and final archival pending",
+        "state": "Downloaded and visually inspected at full resolution and simulated 390 px width; one visible watermark, lossless overlay pixel-exact; mobile labels/source notes too small for full approval; article embed pending",
         "dataset": {
           "chart": "groupedBars",
           "unit": "m",
@@ -939,6 +1236,19 @@
           "note": "Manufacturer-stated reach limits, optional extension"
         },
         "preview_path": "editorial/archives/2026-12-10-25-story-sprint/qa-chart-22-UNBRANDED.svg"
+      },
+      "cover_recovery": {
+        "state": "blocked_no_acceptable_cover",
+        "contextual": true
+      },
+      "production_route_test": {
+        "state": "passed_isolated_fixture",
+        "run": 48638540390,
+        "report_artifact": 16451626984,
+        "public_live": false
+      },
+      "photo_recovery": {
+        "state": "no_approved_separate_photo"
       }
     },
     {
@@ -976,7 +1286,7 @@
       "smartchart": {
         "format": "dumbbell",
         "reason": "849 vs 61.3 ms P99 same stateless end-to-end benchmark; other comparison uses different boundary.",
-        "state": "SVG review preview committed; lossless WebP review rendered in successful isolated CI, exact original mark retrieved and applied once; manual inspection, article embedding and final archival pending",
+        "state": "Downloaded and visually inspected at full resolution and simulated 390 px width; one visible watermark, lossless overlay pixel-exact; mobile labels/source notes too small for full approval; article embed pending",
         "dataset": {
           "chart": "dumbbell",
           "unit": "ms",
@@ -993,6 +1303,20 @@
           "note": "Vendor stateless Kafka 100,000 events/s test; end-to-end P99, do not combine with pipeline-only comparison"
         },
         "preview_path": "editorial/archives/2026-12-10-25-story-sprint/qa-chart-23-UNBRANDED.svg"
+      },
+      "cover_recovery": {
+        "state": "blocked_no_acceptable_cover",
+        "contextual": true,
+        "rejected_first_pass": "Unsuitable archive rack photograph, provenance/context concern"
+      },
+      "production_route_test": {
+        "state": "passed_isolated_fixture",
+        "run": 48638540390,
+        "report_artifact": 16451626984,
+        "public_live": false
+      },
+      "photo_recovery": {
+        "state": "no_approved_separate_photo"
       }
     },
     {
@@ -1031,6 +1355,20 @@
         "format": "none",
         "reason": "No numerical capacity retention series; do not invent.",
         "state": "no quantitative chart selected or date resolution insufficient"
+      },
+      "cover_recovery": {
+        "state": "blocked_no_acceptable_cover",
+        "contextual": true
+      },
+      "production_route_test": {
+        "state": "passed_isolated_fixture",
+        "run": 48638540390,
+        "report_artifact": 16451626984,
+        "public_live": false
+      },
+      "photo_recovery": {
+        "state": "rejected_first_pass",
+        "reason": "Unrelated solar site"
       }
     },
     {
@@ -1069,6 +1407,20 @@
         "format": "none",
         "reason": "Single $3m solicitation amount; no project allocations.",
         "state": "no quantitative chart selected or date resolution insufficient"
+      },
+      "cover_recovery": {
+        "state": "blocked_no_acceptable_cover",
+        "contextual": true,
+        "rejected_first_pass": "Older hybrid vehicle interior; insufficient relevance to battery safety funding"
+      },
+      "production_route_test": {
+        "state": "passed_isolated_fixture",
+        "run": 48638540390,
+        "report_artifact": 16451626984,
+        "public_live": false
+      },
+      "photo_recovery": {
+        "state": "no_approved_separate_photo"
       }
     }
   ],
@@ -1097,7 +1449,14 @@
         "commit": "1f0dba173c4f678f00c28bfc94b00bee2e479a40",
         "result": "success"
       },
-      "scope": "Existing Astro production snapshot only; 25 draft routes not included; latest manifest commit not yet built"
+      "scope": "Existing Astro production snapshot only; 25 draft routes not included; latest manifest commit not yet built",
+      "latest_normal_build": {
+        "run": 7758,
+        "id": 48638540132,
+        "conclusion": "success",
+        "commit": "10feebb6c513f6bca2f094a88e4889c5ab6f1749",
+        "scope": "Existing published snapshot only"
+      }
     },
     "snapshot": "published WordPress posts only; drafts excluded; refresh and full archive preservation must be verified before cutover",
     "editorial_gate": "Drafts remain outside Astro production routes until source, link, visual, multimedia, responsive and publication gates verified.",
@@ -1118,13 +1477,13 @@
       "fully_certified": 0
     },
     "blockers": [
-      "Public HTTP/canonical verification of 100 internal link placements (build #7710 tested zero newly added URLs)",
-      "24 more cover review images and final visual approval on all 25; authentic photo rights and provenance",
-      "Social and English-language video embeds, actual playback and distributed responsive rendering",
-      "Seven chart assets require visual inspection, native embedding and final archive; no native SmartChart engine execution certified",
+      "Public HTTP/canonical verification of internal links",
+      "17 additional stories have no acceptable cover candidate; 7 additional contextual candidates and Chandra remain pending final rights/composition QA",
+      "Separate authentic photographs and distributed social/English video embeds; actual playback unverified",
+      "Seven charts require mobile label/caption improvement, embedding and final responsive QA",
       "Exhaustive duplication and rotation certification",
-      "WordPress publication and three-repository archive",
-      "Production snapshot refresh and 25 story routes not yet tested; Netlify project not confirmed"
+      "WordPress publication, three-repository archival and actual production snapshot refresh",
+      "Production Netlify project not confirmed; isolated fixture is not deployment output"
     ],
     "link_checkpoint": {
       "stories_with_four_links": 25,
@@ -1144,7 +1503,8 @@
       "rendered": 7,
       "artifact": "editorial/archives/2026-12-10-25-story-sprint/smartchart-release-review.json",
       "commit": "049be137e9245af51452ede6a407cbed3bf091bc",
-      "render_status": "WebP review images generated and decoded; manual visual QA pending; custom SVG chart rendering, not native SmartChart engine execution"
+      "render_status": "WebP review images generated and decoded; manual visual QA pending; custom SVG chart rendering, not native SmartChart engine execution",
+      "visual_qa": "All seven actual WebP files inspected and overlay pixels verified; mobile-width labels and source captions need enlargement. No final responsive article rendering certification."
     },
     "canonical_watermark": {
       "id": 34354,
@@ -1164,7 +1524,11 @@
       "chart_datasets": 7,
       "charts_rendered_review": 7,
       "charts_final_qa": 0,
-      "live_published": 0
+      "live_published": 0,
+      "isolated_draft_routes_pass": 25,
+      "covers_rendered_review_unique": 10,
+      "covers_retained_review_candidates_including_chandra": 8,
+      "charts_visual_inspected": 7
     },
     "asset_qa": {
       "workflow": "https://github.com/1freetech/Bitcoinversus.tech/actions/runs/48588559124",
@@ -1176,6 +1540,36 @@
       "webp_observation_review": 1,
       "manual_qa": false,
       "media_checkpoint": "editorial/archives/2026-12-10-25-story-sprint/media-recovery-checkpoint.json"
+    },
+    "route_qa": {
+      "state": "25/25 isolated test routes passed",
+      "workflow_run": 48638540390,
+      "artifact_id": 16451626984,
+      "repeat_workflow": 48639330258,
+      "repeat_route_job": "success",
+      "scope": "Ephemeral snapshot containing existing 11 articles plus 25 draft fixtures; no production snapshot change; links present in HTML, not external HTTP verification"
+    },
+    "photo_qa": {
+      "first_run": 48638540390,
+      "first_pass": {
+        "attempted": 48,
+        "rendered": 11,
+        "covers": 7,
+        "photos": 4
+      },
+      "exact_run": 48639330258,
+      "exact_pass": {
+        "attempted": 48,
+        "rendered": 6,
+        "covers": 6,
+        "photos": 0
+      },
+      "unique_additional_cover_candidates": 9,
+      "plausibly_relevant_additional_candidates": 7,
+      "rejected_unique_covers": 2,
+      "approved_additional_covers": 0,
+      "approved_separate_photos": 0,
+      "notes": "All 4 batches per run completed; output reports and actual image contact sheets inspected. Jobs passing is not asset certification. Most candidates failed preliminary license, format or metadata checks; some first-pass results were unrelated. Seven retained contextual candidates need final relevance, attribution, composition and rights approval. Exact source fallback intentionally does not use unverified generic results."
     }
   }
 }
