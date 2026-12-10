@@ -1,7 +1,7 @@
 """Render QA-only charts with the original approved watermark, never a substitute.
 Outputs are review artifacts, not publication-ready assets."""
 import json, pathlib, re, urllib.request, io
-from PIL import Image
+from PIL import Image, ImageOps
 import cairosvg
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
@@ -42,6 +42,33 @@ try:
             if verified.format != "WEBP" or verified.size != (1200, 700):
                 raise ValueError(f"WebP readback failed: {dest.name}")
         report["charts"].append({"file": dest.name, "size": [1200, 700], "overlays": 1, "status": "rendered; manual visual QA pending"})
+    report["photo_assets"] = []
+    # Actual NASA STS-93 photograph and Chandra X-ray observation; no synthetic scene.
+    for name, url, dimensions, credit in [
+        ("story-01-cover-REVIEW.webp", "https://www.chandra.harvard.edu/graphics/resources/illustrations/deploy/deploy1-300.jpg", (1200, 630), "NASA / STS-93 Cady Coleman, July 23 1999; archival photograph"),
+        ("story-01-xray-REVIEW.webp", "https://chandra.si.edu/photo/2026/doubleagn/doubleagn_xray.jpg", (1200, 1040), "NASA/CXC/SAO/D. Schwartz et al.; processing NASA/CXC/SAO/N. Wolk; X-ray observation, not an optical photograph"),
+    ]:
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": "BitcoinVersus.tech release QA"})
+            with urllib.request.urlopen(req, timeout=20) as res:
+                data = res.read(20_000_001)
+            if len(data) > 20_000_000:
+                raise ValueError("Source image too large")
+            with Image.open(io.BytesIO(data)) as im:
+                im.load()
+                image = ImageOps.contain(im.convert("RGB"), dimensions, Image.Resampling.LANCZOS)
+            canvas = Image.new("RGB", dimensions, "black")
+            canvas.paste(image, ((dimensions[0]-image.width)//2, (dimensions[1]-image.height)//2))
+            canvas.paste(mark, (12, dimensions[1]-72))
+            dest = OUT / name
+            canvas.save(dest, "WEBP", quality=90, method=6)
+            with Image.open(dest) as verified:
+                verified.load()
+                if verified.format != "WEBP" or verified.size != dimensions:
+                    raise ValueError("WebP readback mismatch")
+            report["photo_assets"].append({"file": name, "source": url, "credit": credit, "size": list(dimensions), "overlays": 1, "status": "rendered; manual crop, watermark and rights review pending"})
+        except Exception as exc:
+            report["photo_assets"].append({"file": name, "source": url, "error": str(exc)})
 except Exception as exc:
     report["error"] = str(exc)
 finally:
