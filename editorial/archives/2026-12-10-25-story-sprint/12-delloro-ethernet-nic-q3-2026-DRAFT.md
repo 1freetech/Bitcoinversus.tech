@@ -16,7 +16,7 @@ A network interface card, or NIC, provides the connection between a computing sy
 
 An AI front-end network typically connects computing resources with storage, management systems and other application services. A back-end network connects accelerators working together on distributed computations. These two domains have different traffic patterns and can therefore benefit from different hardware choices.
 
-During distributed training, for example, accelerators may need to exchange intermediate results before proceeding to another stage of computation. The slowest participating connection can influence how long that stage takes. Latency, the time required for information to travel through a system, matters alongside bandwidth, the quantity of data that can be carried per unit of time.
+During distributed training, for example, accelerators may need to exchange intermediate results before proceeding to another stage of computation. The slowest participating connection can influence how long that stage takes. Latency, the time required for information to travel through a system, matters alongside [bandwidth](https://bitcoinversus.tech/2026/11/29/bandwidth-delay-product-tcp-window-100gbps-rtt-network-throughput-explained/), the quantity of data that can be carried per unit of time.
 
 Dell'Oro identifies the migration from 400 to 800 gigabits per second as one driver of accelerator-facing adapter demand. These are interface line rates; actual useful application throughput is lower and depends on the protocol and traffic conditions.
 
@@ -36,6 +36,6 @@ For infrastructure planners, the important lesson is to measure the communicatio
 
 ## Related technical reading
 
-[Ayar Labs’ optical engine tapeout](https://bitcoinversus.tech/2026/12/05/ayar-mediatek-tsmc-coupe-optical-engine-tapeout-200g-wavelength-december-2026/) · [Bandwidth-delay product explained](https://bitcoinversus.tech/2026/11/29/bandwidth-delay-product-tcp-window-100gbps-rtt-network-throughput-explained/) · [Highest-bandwidth Ethernet switch chips](https://bitcoinversus.tech/2026/10/31/top-7-highest-bandwidth-ethernet-switch-chips-2026/) · [KT’s 800 Gbps AI data center links](https://bitcoinversus.tech/2026/10/15/kt-800gbps-ai-data-center-links/).
+[Ayar Labs’ optical engine tapeout](https://bitcoinversus.tech/2026/12/05/ayar-mediatek-tsmc-coupe-optical-engine-tapeout-200g-wavelength-december-2026/) · [Highest-bandwidth Ethernet switch chips](https://bitcoinversus.tech/2026/10/31/top-7-highest-bandwidth-ethernet-switch-chips-2026/) · [KT’s 800 Gbps AI data center links](https://bitcoinversus.tech/2026/10/15/kt-800gbps-ai-data-center-links/).
 
 *Source: [Primary announcement](https://www.delloro.com/newsroom/ethernet-adapter-and-smart-nic-market-revenue-3q-2026/), 2026-12-09.*
