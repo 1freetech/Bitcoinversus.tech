@@ -34,4 +34,8 @@ Sensitivity describes the response to a change in concentration, while specifici
 
 The USGS update highlights a practical principle for sensor engineering: improvements in the electrical readout alone are insufficient if the chemistry at the sensing interface is not understood. More reliable screening will require both chemical control and sound instrumentation.
 
+## Related technical reading
+
+[Water-quality monitoring in cooling systems](https://bitcoinversus.tech/2026/10/09/osdcec-008-data-center-water-systems-cooling-loops-towers-water-quality-blowdown-wue/) · [Analog electrode-contact monitoring](https://bitcoinversus.tech/2026/12/06/open-source-analog-asic-electrode-skin-impedance-2mw-december-2026/) · [Kelvin sensing and parasitic measurement errors](https://bitcoinversus.tech/2026/12/10/ospcb-017-kelvin-current-sensing-shunt-layout-error/) · [Calibration of Hydrosat’s cameras](https://bitcoinversus.tech/2026/11/22/nasa-hydrosat-osiris-eight-cameras-glamr-calibration-2026/).
+
 *Source: [Primary release or research update](https://www.usgs.gov/mission-areas/water-resources/news/new-research-advances-pfas-sensor-technology-water-monitoring).*
