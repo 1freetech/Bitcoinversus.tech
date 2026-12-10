@@ -32,4 +32,4 @@ The value of the selected projects will depend on results measured after impleme
 
 The department's technical assistance could help communities develop comparable engineering evidence rather than simply purchasing equipment. Lower electricity costs remain a program objective, not an independently measured result of these selections. Demonstrated reliability and transparent lifecycle costs will determine whether the projects provide models that other communities can adapt.
 
-Source: [Primary release or research update](https://www.energy.gov/oe/articles/doe-office-electricity-announces-support-rural-microgrid-projects-lower-energy-costs).
+*Source: [Primary release or research update](https://www.energy.gov/oe/articles/doe-office-electricity-announces-support-rural-microgrid-projects-lower-energy-costs).*
