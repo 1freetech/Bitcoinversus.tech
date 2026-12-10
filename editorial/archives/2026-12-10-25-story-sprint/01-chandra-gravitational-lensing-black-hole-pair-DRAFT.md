@@ -32,4 +32,8 @@ A future close binary could emit gravitational waves, ripples in spacetime produ
 
 The engineering lesson is that scientific resolution is not simply a property of a detector. It can also emerge from the combination of instrument sensitivity, a physical model of the observing geometry and independent measurements. In this case, gravity itself supplies part of the observational leverage.
 
+## Related technical reading
+
+[Roman’s initial infrared images](https://bitcoinversus.tech/2026/12/07/nasa-roman-seven-first-images-300-million-stars-december-2026/) · [Kilonova Catcher follow-up observations](https://bitcoinversus.tech/2026/11/25/nasa-kilonova-catcher-amateur-telescopes-roman-gravitational-wave-2026/) · [Euclid’s galaxy and lens survey](https://bitcoinversus.tech/2026/11/15/esa-euclid-900-million-galaxies-15000-lens-candidates-dr1-2026/) · [Hubble’s gravitational-lens gallery](https://bitcoinversus.tech/2026/11/15/nasa-hubble-nine-gravitational-lenses-roman-dark-matter-search-november-2026/).
+
 *Source: [NASA Science, December 9, 2026](https://science.nasa.gov/missions/chandra/nasas-chandra-confirms-record-breaking-black-hole-pair/).*
