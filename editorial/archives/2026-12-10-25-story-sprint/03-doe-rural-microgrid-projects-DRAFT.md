@@ -6,7 +6,7 @@ status: draft
 seo_description: "The December 9 DOE selection covers 18 communities in six states, with technical assistance and funding for locally adapted microgrid projects."
 ---
 
-The U.S. Department of Energy announced on December 9 that ten projects had been selected through its Community Microgrid Assistance Partnership. The projects span 18 communities in Alaska, California, Hawaii, Maine, New Mexico and North Carolina, with more than 27,000 electricity consumers represented. The announcement describes a combined funding opportunity of $4.6 million, with individual awards ranging from $200,000 to $575,000 and technical support lasting up to two years.
+The U.S. Department of Energy announced on December 9 that ten projects had been selected through its Community [Microgrid](https://bitcoinversus.tech/2026/11/28/alaska-pilgrim-hot-springs-75kw-geothermal-microgrid-2027/) Assistance Partnership. The projects span 18 communities in Alaska, California, Hawaii, Maine, New Mexico and North Carolina, with more than 27,000 electricity consumers represented. The announcement describes a combined funding opportunity of $4.6 million, with individual awards ranging from $200,000 to $575,000 and technical support lasting up to two years.
 
 Selection for assistance is not the same as a completed microgrid. The engineering work still has to translate funding and local requirements into systems that deliver dependable electrical service.
 
@@ -34,6 +34,6 @@ The department's technical assistance could help communities develop comparable 
 
 ## Related technical reading
 
-[Viejas microgrid flow battery](https://bitcoinversus.tech/2026/10/04/energy-invinity-viejas-flow-battery-1-gwh-delivered/) · [Microgrid electricity-market simulation](https://bitcoinversus.tech/2026/11/29/blockchain-peer-to-peer-microgrid-electricity-market-56-percent-simulation-2026/) · [Alaska’s geothermal microgrid plans](https://bitcoinversus.tech/2026/11/28/alaska-pilgrim-hot-springs-75kw-geothermal-microgrid-2027/) · [Siemens integrated microgrid switchboard](https://bitcoinversus.tech/2026/10/31/siemens-microgrid-integrated-switchboard-us-2026/).
+[Viejas microgrid flow battery](https://bitcoinversus.tech/2026/10/04/energy-invinity-viejas-flow-battery-1-gwh-delivered/) · [Microgrid electricity-market simulation](https://bitcoinversus.tech/2026/11/29/blockchain-peer-to-peer-microgrid-electricity-market-56-percent-simulation-2026/) · [Siemens integrated microgrid switchboard](https://bitcoinversus.tech/2026/10/31/siemens-microgrid-integrated-switchboard-us-2026/).
 
 *Source: [Primary release or research update](https://www.energy.gov/oe/articles/doe-office-electricity-announces-support-rural-microgrid-projects-lower-energy-costs).*
