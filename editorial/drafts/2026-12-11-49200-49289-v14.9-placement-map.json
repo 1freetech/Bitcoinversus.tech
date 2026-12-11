@@ -1,0 +1,401 @@
+{
+  "date": "2026-12-11",
+  "standard": "v14.9",
+  "selection": {
+    "eligible": [
+      "OSNEC",
+      "OSFEC",
+      "Linux",
+      "OSCSS",
+      "OSPHP",
+      "OSRust",
+      "OSPowerShell",
+      "OSSTC",
+      "OSEEC",
+      "OSC++",
+      "OSGo",
+      "OSPython",
+      "OSSQL",
+      "OSFOTC",
+      "OSPCB"
+    ],
+    "swaps": [
+      [
+        14,
+        1
+      ],
+      [
+        13,
+        3
+      ],
+      [
+        12,
+        11
+      ],
+      [
+        11,
+        5
+      ],
+      [
+        10,
+        0
+      ],
+      [
+        9,
+        9
+      ],
+      [
+        8,
+        6
+      ],
+      [
+        7,
+        4
+      ],
+      [
+        6,
+        5
+      ],
+      [
+        5,
+        1
+      ],
+      [
+        4,
+        3
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        1,
+        0
+      ]
+    ],
+    "draw": [
+      "OSEEC",
+      "OSGo",
+      "OSSTC",
+      "Linux",
+      "OSFOTC"
+    ],
+    "method": "Fisher-Yates draw of eligible tracks; reused three existing unpublished drafts, authored two new lessons"
+  },
+  "watermarkRun": 48845517926,
+  "existingWatermarkWorkflow": ".github/workflows/lesson-photo-49200-49204-v149.yml",
+  "smartChart": {
+    "catalogBlob": "d64dddff3b344bfed5f1cb4dde83b4fc6a9dd13a",
+    "formatsReviewed": 100,
+    "decision": "No table. Small worked calculations, executable labs and contextual photographs; no invented measurement series."
+  },
+  "checks": {
+    "internalLinksHttp200": 20,
+    "brokenLinkCorrected": 1,
+    "goRuntime": "Go 1.23.2, go run -race: 42 three times, calls: 1, exit 0",
+    "linuxRuntime": "readlink: absent.txt; readlink -e: exit 1",
+    "placementVerified": true,
+    "providerPreflightCommit": "256dfa9ae558d602403fdd84df4a8b932e28ec55"
+  },
+  "posts": [
+    {
+      "id": 49288,
+      "title": "OSEEC.038: Transformer Differential Current Compensation — CT Ratios, Common Bases and Through-Current Checks",
+      "cover": 49290,
+      "placement": [
+        {
+          "type": "image",
+          "asset": "https://bitcoinversus.tech/wp-content/uploads/2026/12/49288-photo-v149.webp",
+          "heading": "Concepts and definitions",
+          "before": "Distribution switchgear provides context for the equipment in a protected electrical zone.",
+          "after": "Current magnitudes from different winding sides must be brought to a comparable basis.",
+          "beforeType": "paragraph",
+          "afterType": "paragraph",
+          "italic": true
+        },
+        {
+          "type": "embed",
+          "asset": "https://www.youtube.com/watch?v=ANUeR7Un_wU",
+          "heading": "Concepts and definitions",
+          "before": "Current magnitudes from different winding sides must be brought to a comparable basis.",
+          "after": "A current transformer (CT) reproduces a scaled representation of line current. Its nominal ratio relates primary current to secondary current. A common current base is a chosen reference magnitude that permits equivalent quantities to be expressed in per-unit form. Differential protection compares compensated currents entering or leaving a protected zone according to the relay's sign convention. Transformer winding ratios, vector group, CT polarity and tap position all matter. Magnitude normalization alone is insufficient for a real installation. Review transformer inrush for another source of apparent differential current.",
+          "beforeType": "paragraph",
+          "afterType": "paragraph",
+          "italic": true
+        },
+        {
+          "type": "image",
+          "asset": "https://bitcoinversus.tech/wp-content/uploads/2026/12/49288-photo2-v149.webp",
+          "heading": "Practical laboratory",
+          "before": "A circuit board photograph provides context for electronic measurement hardware, not the relay used in the fictional calculation.",
+          "after": "Current-transformer saturation can complicate the comparison, even after ideal magnitude normalization.",
+          "beforeType": "paragraph",
+          "afterType": "paragraph",
+          "italic": true
+        },
+        {
+          "type": "embed",
+          "asset": "https://www.youtube.com/watch?v=MlhgsLeX3So",
+          "heading": "Practical laboratory",
+          "before": "Current-transformer saturation can complicate the comparison, even after ideal magnitude normalization.",
+          "after": "Consider an idealized single-phase transformer with an illustrative 10:1 voltage ratio, ignoring magnetizing current and losses. Suppose the high-voltage current is 100 A and the low-voltage current is 1000 A. Ideal 200:5 and 1000:5 CTs produce secondary currents of 2.5 A and 5 A respectively. Divide those readings by their respective full-load secondary bases, 2.5 A and 5 A: each becomes 1.0 per unit. With both currents oriented as through-current magnitudes, their ideal difference is zero. If the first normalized reading is instead 0.95 per unit, the difference is 0.05 per unit. These numbers are a paper demonstration, not relay settings or measured data.",
+          "beforeType": "paragraph",
+          "afterType": "paragraph",
+          "italic": true
+        },
+        {
+          "type": "embed",
+          "asset": "https://www.reddit.com/r/ElectricalEngineers/comments/1xdgjps/regarding_ct_selection/",
+          "heading": "Engineering practice",
+          "before": "Compare the practitioner discussion with the authoritative documentation.",
+          "after": "Use the example to answer the following questions.",
+          "beforeType": "paragraph",
+          "afterType": "paragraph",
+          "italic": true
+        }
+      ],
+      "slug": "oseec-038-transformer-differential-current-compensation-ct-ratios",
+      "status": "draft"
+    },
+    {
+      "id": 49289,
+      "title": "OSGo.013: sync.OnceValue — Lazy Initialization, Concurrent Callers and Cached Results",
+      "cover": 49293,
+      "placement": [
+        {
+          "type": "image",
+          "asset": "https://bitcoinversus.tech/wp-content/uploads/2026/12/49289-photo-v149.webp",
+          "heading": "Concepts and definitions",
+          "before": "A technician working at a laptop provides context for testing concurrent service code.",
+          "after": "The key distinction is between performing an action once and safely publishing its result to callers.",
+          "beforeType": "paragraph",
+          "afterType": "paragraph",
+          "italic": true
+        },
+        {
+          "type": "embed",
+          "asset": "https://www.youtube.com/watch?v=AVtGgzddE4E",
+          "heading": "Concepts and definitions",
+          "before": "The key distinction is between performing an action once and safely publishing its result to callers.",
+          "after": "A goroutine is a concurrently executing function. Lazy initialization postpones computation until a value is requested. sync.OnceValue accepts a function returning one value and produces a callable wrapper. The wrapper invokes the original function only once and returns the same result to subsequent callers. It is safe to invoke concurrently. sync.OnceValues performs the corresponding operation for two return values, such as a value and an error. Unlike a retry policy, the wrapper retains the first returned result, including an error returned by a two-value function. See context cancellation for cooperative cancellation and error wrapping for error inspection.",
+          "beforeType": "paragraph",
+          "afterType": "paragraph",
+          "italic": true
+        },
+        {
+          "type": "image",
+          "asset": "https://bitcoinversus.tech/wp-content/uploads/2026/12/49289-photo2-v149.webp",
+          "heading": "Practical laboratory",
+          "before": "A local workstation is enough to execute the synthetic example.",
+          "after": "The sync package overview introduces the related one-time initialization helpers.",
+          "beforeType": "paragraph",
+          "afterType": "paragraph",
+          "italic": true
+        },
+        {
+          "type": "embed",
+          "asset": "https://www.youtube.com/watch?v=007_FmcyBvs",
+          "heading": "Practical laboratory",
+          "before": "The sync package overview introduces the related one-time initialization helpers.",
+          "after": "Run the program with Go 1.21 or later. Three goroutines each request the same synthetic value. A WaitGroup ensures all requests finish before the main function reports the count. The atomic counter measures how often the wrapped initializer ran. The print order is not guaranteed, but every goroutine should report 42 and the count should be one.",
+          "beforeType": "paragraph",
+          "afterType": "paragraph",
+          "italic": true
+        },
+        {
+          "type": "embed",
+          "asset": "https://www.reddit.com/r/golang/comments/1r3if99/do_you_use_init_in_production/",
+          "heading": "Engineering practice",
+          "before": "Compare the practitioner discussion with the authoritative documentation.",
+          "after": "Use the example to answer the following questions.",
+          "beforeType": "paragraph",
+          "afterType": "paragraph",
+          "italic": true
+        }
+      ],
+      "slug": "osgo-013-sync-oncevalue-lazy-initialization-concurrent-callers",
+      "status": "draft"
+    },
+    {
+      "id": 49200,
+      "title": "OSSTC.027: Carrier Identity Verification — Load-Port Association and Mismatch Reconciliation",
+      "cover": 49205,
+      "placement": [
+        {
+          "type": "image",
+          "asset": "https://bitcoinversus.tech/wp-content/uploads/2026/12/49200-photo-v149.webp",
+          "heading": "Concepts and definitions",
+          "before": "Carrier identification is meaningful only when the physical interface and host records agree.",
+          "after": "A wafer photograph gives material context, not evidence of the fictional carrier.",
+          "beforeType": "paragraph",
+          "afterType": "paragraph",
+          "italic": true
+        },
+        {
+          "type": "embed",
+          "asset": "https://www.youtube.com/watch?v=pcmYDn8H_Yc",
+          "heading": "Concepts and definitions",
+          "before": "A wafer photograph gives material context, not evidence of the fictional carrier.",
+          "after": "Carrier management concerns the carrier and its relationship to equipment, while substrate tracking concerns individual wafers. SEMI E87 covers carrier management, including identity and slot-map verification. A load port is the equipment interface where a carrier is received or removed. A successful identity read supplies evidence of an identifier, not proof of correct material contents. Review slot mapping and presence sensing to distinguish the information from physical handling.",
+          "beforeType": "paragraph",
+          "afterType": "paragraph",
+          "italic": true
+        },
+        {
+          "type": "image",
+          "asset": "https://bitcoinversus.tech/wp-content/uploads/2026/12/49200-photo2-v149.webp",
+          "heading": "Practical laboratory",
+          "before": "The next photograph illustrates wafer characterization context rather than an actual identity mismatch.",
+          "after": "Observe how physical transport and host-side reconciliation are separate concerns.",
+          "beforeType": "paragraph",
+          "afterType": "paragraph",
+          "italic": true
+        },
+        {
+          "type": "embed",
+          "asset": "https://www.youtube.com/watch?v=03Imf4QA0BU",
+          "heading": "Practical laboratory",
+          "before": "Observe how physical transport and host-side reconciliation are separate concerns.",
+          "after": "Draw a fictional equipment record expecting carrier A17 at port 1. A reader reports B29. Mark the identity as mismatched and record both values, the port, timestamp and source of the reading. Do not replace the expected identity merely to clear an alarm. Compare a second scenario in which A17 is read correctly but the slot map differs from the approved record. Those are distinct verification outcomes, and neither should be treated as authorization to process material. Use paper only, not a live equipment controller.",
+          "beforeType": "paragraph",
+          "afterType": "paragraph",
+          "italic": true
+        },
+        {
+          "type": "embed",
+          "asset": "https://www.reddit.com/r/Semiconductors/comments/1dulx6u",
+          "heading": "Engineering practice",
+          "before": "The supplementary discussion offers another perspective; compare it with the technical references.",
+          "after": "Apply the preceding definitions to the questions below.",
+          "beforeType": "paragraph",
+          "afterType": "paragraph",
+          "italic": true
+        }
+      ],
+      "slug": "osstc-027-carrier-identity-verification-load-port-association",
+      "status": "draft"
+    },
+    {
+      "id": 49202,
+      "title": "Linux Command #78: readlink — Inspect Stored Symlink Targets and Detect Dangling References",
+      "cover": 49216,
+      "placement": [
+        {
+          "type": "image",
+          "asset": "https://bitcoinversus.tech/wp-content/uploads/2026/12/49202-photo-v149.webp",
+          "heading": "Concepts and definitions",
+          "before": "A terminal session can distinguish the stored pathname from the actual destination.",
+          "after": "The link can exist even when pathname resolution fails.",
+          "beforeType": "paragraph",
+          "afterType": "paragraph",
+          "italic": true
+        },
+        {
+          "type": "embed",
+          "asset": "https://www.youtube.com/watch?v=sNb4bBZrqvY",
+          "heading": "Concepts and definitions",
+          "before": "The link can exist even when pathname resolution fails.",
+          "after": "In its default mode, readlink prints the pathname stored in a symbolic link. For a non-link argument it returns a nonzero exit status. A relative target is interpreted from the directory containing the link, not necessarily the current working directory. GNU readlink -e resolves a path only when every component exists. The realpath command is preferred for general canonicalization. Use stat when inspecting file metadata.",
+          "beforeType": "paragraph",
+          "afterType": "paragraph",
+          "italic": true
+        },
+        {
+          "type": "image",
+          "asset": "https://bitcoinversus.tech/wp-content/uploads/2026/12/49202-photo2-v149.webp",
+          "heading": "Practical laboratory",
+          "before": "Use an isolated workstation or disposable shell session for the example.",
+          "after": "The terminal demonstration introduces the difference between links and ordinary files.",
+          "beforeType": "paragraph",
+          "afterType": "paragraph",
+          "italic": true
+        },
+        {
+          "type": "embed",
+          "asset": "https://www.youtube.com/watch?v=wKB3WxlX_Cc",
+          "heading": "Practical laboratory",
+          "before": "The terminal demonstration introduces the difference between links and ordinary files.",
+          "after": "Create an isolated temporary directory using the following shell commands. The link's stored target is absent.txt, which does not exist. The first read prints that string; the second command fails because the target does not exist. The final command removes only the synthetic link, leaving the empty temporary directory for safe removal.",
+          "beforeType": "paragraph",
+          "afterType": "paragraph",
+          "italic": true
+        },
+        {
+          "type": "embed",
+          "asset": "https://bsky.app/profile/distrowatch.mastodon.social.ap.brid.gy/post/3mvkoryw22cb2",
+          "heading": "Engineering practice",
+          "before": "The supplementary discussion offers another perspective; compare it with the technical references.",
+          "after": "Apply the preceding definitions to the questions below.",
+          "beforeType": "paragraph",
+          "afterType": "paragraph",
+          "italic": true
+        }
+      ],
+      "slug": "linux-command-78-readlink-stored-symlink-targets-dangling-references",
+      "status": "draft"
+    },
+    {
+      "id": 49203,
+      "title": "OSFOTC.025: Optical Loss Reference Methods — One-, Two- and Three-Cord Measurement Boundaries",
+      "cover": 49219,
+      "placement": [
+        {
+          "type": "image",
+          "asset": "https://bitcoinversus.tech/wp-content/uploads/2026/12/49203-photo-v149.webp",
+          "heading": "Concepts and definitions",
+          "before": "The patch panel gives physical context for the connections included in an optical measurement.",
+          "after": "The number of reference connections affects the measurement boundary.",
+          "beforeType": "paragraph",
+          "afterType": "paragraph",
+          "italic": true
+        },
+        {
+          "type": "embed",
+          "asset": "https://www.youtube.com/watch?v=76sUdPW7kuE",
+          "heading": "Concepts and definitions",
+          "before": "The number of reference connections affects the measurement boundary.",
+          "after": "Insertion loss compares received power with reference power. A reference cord is a compatible test lead used to establish the reference and connect the installed link. A one-cord reference excludes no mated connection between reference cords. A two-cord reference includes one such connection in the reference; a three-cord reference includes two. Therefore the chosen method can change the measured loss. reference cord verification and end-face inspection support repeatability.",
+          "beforeType": "paragraph",
+          "afterType": "paragraph",
+          "italic": true
+        },
+        {
+          "type": "image",
+          "asset": "https://bitcoinversus.tech/wp-content/uploads/2026/12/49203-photo2-v149.webp",
+          "heading": "Practical laboratory",
+          "before": "The network rack supplies installation context, not measured loss data.",
+          "after": "Compare the reference setup with the hypothetical arithmetic below.",
+          "beforeType": "paragraph",
+          "afterType": "paragraph",
+          "italic": true
+        },
+        {
+          "type": "embed",
+          "asset": "https://www.youtube.com/watch?v=YK8l6ouXeNw",
+          "heading": "Practical laboratory",
+          "before": "Compare the reference setup with the hypothetical arithmetic below.",
+          "after": "Assume a fictional installed link contributes 1.20 dB, including both end connections in a simplified one-cord model. If a two-cord reference includes a 0.15 dB mated connection, the illustrative reading could become 1.05 dB, assuming identical other contributions. If a three-cord reference includes two connections totaling 0.30 dB, the illustrative result could be 0.90 dB. Actual connection losses vary when mated again; those figures are not conversion constants or certification limits.",
+          "beforeType": "paragraph",
+          "afterType": "paragraph",
+          "italic": true
+        },
+        {
+          "type": "embed",
+          "asset": "https://www.reddit.com/r/FiberOptics/comments/1y3dhtz/how_we_set_up_a_fluke_certifiber_pro_before_fiber/",
+          "heading": "Engineering practice",
+          "before": "The supplementary discussion offers another perspective; compare it with the technical references.",
+          "after": "Apply the preceding definitions to the questions below.",
+          "beforeType": "paragraph",
+          "afterType": "paragraph",
+          "italic": true
+        }
+      ],
+      "slug": "osfotc-025-optical-loss-reference-methods-measurement-boundaries",
+      "status": "draft"
+    }
+  ]
+}
