@@ -1,0 +1,62 @@
+name: QBIT cross-browser and broadcaster video QA
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/bv-48714-cross-browser-qa.yml']
+permissions:
+  contents: read
+jobs:
+  video:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, firefox]
+    timeout-minutes: 5
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright requests
+      - run: playwright install --with-deps ${{ matrix.browser }}
+      - name: Test public player with genuine browser clicks
+        env:
+          BROWSER: ${{ matrix.browser }}
+        run: |
+          python - <<'PY'
+          import os,json
+          from playwright.sync_api import sync_playwright
+          browser=os.environ['BROWSER']
+          candidates=[('youtube-watch','https://www.youtube.com/watch?v=JI87W4dMvvk'),('youtube-alternate','https://www.youtube.com/watch?v=Zofit_RbJ4s'),('abc7','https://abc7chicago.com/videoClip/20141459/')]
+          with sync_playwright() as p:
+              b=getattr(p,browser).launch(headless=True)
+              for name,url in candidates:
+                  page=b.new_page(viewport={'width':1280,'height':900},locale='en-US')
+                  out={'browser':browser,'candidate':name,'url':url}
+                  try:
+                      res=page.goto(url,wait_until='domcontentloaded',timeout=20000)
+                      out['http']=res.status
+                      page.wait_for_timeout(2500)
+                      for frame in page.frames:
+                          for selector in ['button.ytp-large-play-button','button.ytp-play-button','button[aria-label="Play"]','button[aria-label="Play video"]','[data-testid="play-button"]']:
+                              try:
+                                  loc=frame.locator(selector).first
+                                  if loc.is_visible():
+                                      loc.click(timeout=1500);break
+                              except Exception:pass
+                      page.wait_for_timeout(6000)
+                      def state():
+                          vals=[]
+                          for f in page.frames:
+                              try:vals+=f.evaluate("""() => [...document.querySelectorAll('video')].map(v=>({time:v.currentTime,paused:v.paused,ready:v.readyState,duration:Number.isFinite(v.duration)?v.duration:null,error:v.error?.message,tracks:[...v.textTracks].map(t=>({lang:t.language,label:t.label}))}))""")
+                              except Exception:pass
+                          return vals
+                      out['first']=state()
+                      page.wait_for_timeout(3500)
+                      out['second']=state()
+                      out['title']=page.title()
+                  except Exception as e:out['error']=str(e)[:250]
+                  print('BV_CROSS '+json.dumps(out),flush=True)
+                  page.close()
+              b.close()
+          PY
