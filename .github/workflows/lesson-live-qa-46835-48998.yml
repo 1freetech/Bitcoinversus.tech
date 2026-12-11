@@ -51,7 +51,7 @@ jobs:
                                       state=f.evaluate("() => {const v=document.querySelector('video');return v?{time:v.currentTime,paused:v.paused,readyState:v.readyState}:null}")
                                       result['videoPlayback'].append(dict(url=f.url,state=state))
                                   except Exception as e: result['videoPlayback'].append(dict(url=f.url,error=str(e)[:180]))
-                      print('PAGEQA '+json.dumps(result),flush=True)
+                          print('PAGEQA '+json.dumps(result),flush=True)
                       except Exception as e:print('PAGEQA '+json.dumps(dict(id=pid,width=w,error=str(e))),flush=True)
                       finally:page.close()
               browser.close()
