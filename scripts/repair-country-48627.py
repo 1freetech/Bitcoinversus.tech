@@ -37,10 +37,13 @@ def stamp(im,dest):
         assert v.convert("RGB").crop((12,y,192,y+60)).tobytes()==mark.tobytes()
     return {"file":dest.name,"size":list(im.size),"bytes":dest.stat().st_size,"sha256":hashlib.sha256(dest.read_bytes()).hexdigest(),"watermark_pixel_match":True,"overlays":1}
 rows=[]
-im,meta=fetch_photo("Sleek Garments Industry in Ghana.jpg")
-size=(1200,630)
-pic=ImageOps.contain(im,size,Image.Resampling.LANCZOS)
-canvas=Image.new("RGB",size,"black")
-canvas.paste(pic,((size[0]-pic.width)//2,(size[1]-pic.height)//2))
-rows.append({"id":48627,"kind":"cover","status":"rendered",**meta,**stamp(canvas,out/"48627-cover-repaired.webp")})
+for id,kind,names,size in [(48627,"cover",["A Ghanaian Metal Fabricator using a grinding machine.jpg","A Ghanaian Metal Fabricator works the hydraulic press.jpg"],(1200,630)),(48631,"photo",["Power Transformer.jpg","Transformer at substation.jpg","Substation CCVT.jpg"],(1200,800))]:
+    for name in names:
+        try:
+            im,meta=fetch_photo(name)
+            pic=ImageOps.contain(im,size,Image.Resampling.LANCZOS)
+            canvas=Image.new("RGB",size,"black");canvas.paste(pic,((size[0]-pic.width)//2,(size[1]-pic.height)//2))
+            rows.append({"id":id,"kind":kind,"status":"rendered",**meta,**stamp(canvas,out/f"{id}-{kind}-repaired.webp")})
+            break
+        except Exception as e: print(name,str(e))
 (out/"repair-report.json").write_text(json.dumps({"watermark_sha256":hashlib.sha256(mark_bytes).hexdigest(),"assets":rows},indent=2,ensure_ascii=False))
