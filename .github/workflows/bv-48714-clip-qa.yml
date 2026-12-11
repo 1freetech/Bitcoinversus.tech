@@ -13,14 +13,14 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: pip install playwright requests
+      - run: pip install playwright requests imageio-ffmpeg
       - run: playwright install chromium
       - name: Encode and independently test excerpt
         run: |
           set -e
           BASE='https://multimedia.illinois.gov/ioci/2026/GOV/121026-GoogleQuantumWorkforceDevelopment/121026-GoogleQuantumWorkforceDevelopment'
-          ffmpeg -hide_banner -loglevel error -nostdin -rw_timeout 25000000 -ss 23 -i "$BASE.mp4" -t 35 -vf 'scale=480:-2,fps=20' -c:v libvpx-vp9 -b:v 0 -crf 39 -deadline realtime -cpu-used 5 -c:a libopus -b:a 32k -ac 1 -y qbit.webm
-          ffprobe -v error -show_entries stream=codec_type,codec_name,width,height:format=duration,size -of json qbit.webm | tee probe.json
+          FFMPEG=$(python -c 'import imageio_ffmpeg; print(imageio_ffmpeg.get_ffmpeg_exe())')
+          "$FFMPEG" -hide_banner -loglevel error -nostdin -rw_timeout 25000000 -ss 23 -i "$BASE.mp4" -t 35 -vf 'scale=480:-2,fps=20' -c:v libvpx-vp9 -b:v 0 -crf 39 -deadline realtime -cpu-used 5 -c:a libopus -b:a 32k -ac 1 -y qbit.webm
           python - <<'PY'
           import base64,hashlib,json,os
           from playwright.sync_api import sync_playwright
