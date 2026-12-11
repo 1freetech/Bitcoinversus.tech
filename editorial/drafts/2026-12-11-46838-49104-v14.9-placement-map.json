@@ -72,7 +72,8 @@
     "javaRuntime": "[n1, n2] then false",
     "cRuntime": "Found 3; missing key rejected",
     "chefRuntime": "not executed; client unavailable",
-    "paperExamples": "MOS and BGP synthetic"
+    "paperExamples": "MOS and BGP synthetic",
+    "placementVerified": true
   },
   "posts": [
     {
@@ -83,9 +84,51 @@
         {
           "type": "image",
           "asset": "https://bitcoinversus.tech/wp-content/uploads/2026/12/49101-photo-v149.webp",
-          "heading": "Opening",
-          "before": "Infrastructure automation encounters occasional unavailable dependencies. Retrying a resource can recover from a temporary failure, but repeating a non-idempotent action can introduce duplicate side effects. Following why-run mode , this lesson explains how to reason about bounded retry policies before applying them to managed systems. Concepts and definitions A development workstation is one place to review a recipe before testing it on an isolated node.",
-          "after": "The critical distinction is between an action that can be repeated safely and one that creates a new effect each time. https://www.youtube.com/watch?v=_pUdL4w9E7k Chef Infra resource convergence overview. Open original . Chef's retries common property specifies how many retries are attempted after a resource fails; retry_delay specifies the interval in seconds. An initial attempt is separate from the configured retries. The ignore_failure property controls whether convergence continues despite a failure; it is not a successful retry. A transient failure may resolve without changing the recipe, whereas a permanently invalid configuration is unlikely to improve simply because the command runs again. Review resource guards and custom resources before implementing this pattern.",
+          "heading": "Concepts and definitions",
+          "before": "A development workstation is one place to review a recipe before testing it on an isolated node.",
+          "after": "The critical distinction is between an action that can be repeated safely and one that creates a new effect each time.",
+          "beforeType": "paragraph",
+          "afterType": "paragraph",
+          "italic": true
+        },
+        {
+          "type": "embed",
+          "asset": "https://www.youtube.com/watch?v=_pUdL4w9E7k",
+          "heading": "Concepts and definitions",
+          "before": "The critical distinction is between an action that can be repeated safely and one that creates a new effect each time.",
+          "after": "Chef's retries common property specifies how many retries are attempted after a resource fails; retry_delay specifies the interval in seconds. An initial attempt is separate from the configured retries. The ignore_failure property controls whether convergence continues despite a failure; it is not a successful retry. A transient failure may resolve without changing the recipe, whereas a permanently invalid configuration is unlikely to improve simply because the command runs again. Review resource guards and custom resources before implementing this pattern.",
+          "beforeType": "paragraph",
+          "afterType": "paragraph",
+          "italic": true
+        },
+        {
+          "type": "image",
+          "asset": "https://bitcoinversus.tech/wp-content/uploads/2026/12/49101-photo2-v149.webp",
+          "heading": "Practical laboratory",
+          "before": "An isolated test environment should reproduce the failure without exposing a production service.",
+          "after": "Test Kitchen provides a practical way to exercise convergence and validate final state.",
+          "beforeType": "paragraph",
+          "afterType": "paragraph",
+          "italic": true
+        },
+        {
+          "type": "embed",
+          "asset": "https://www.youtube.com/watch?v=T66PB-Kn0kE",
+          "heading": "Practical laboratory",
+          "before": "Test Kitchen provides a practical way to exercise convergence and validate final state.",
+          "after": "On paper, model a resource that encounters a temporary dependency outage on the first attempt and succeeds on the second. With two retries, the resource can make up to three attempts. A five-second retry delay creates one waiting interval before the successful second attempt; if all attempts fail, there are two waiting intervals, excluding action runtime. Now change the failure to invalid credentials. Repeating the same credentials cannot be assumed to fix the problem and may cause lockouts. The exercise is a simulation, not a production Chef run.",
+          "beforeType": "paragraph",
+          "afterType": "paragraph",
+          "italic": true
+        },
+        {
+          "type": "embed",
+          "asset": "https://www.reddit.com/r/devops/comments/iu9di3",
+          "heading": "Engineering practice",
+          "before": "The following discussion offers a supplementary perspective; compare it with the technical reference.",
+          "after": "Use the definitions and worked example to answer the following questions.",
+          "beforeType": "paragraph",
+          "afterType": "paragraph",
           "italic": true
         }
       ]
@@ -98,9 +141,51 @@
         {
           "type": "image",
           "asset": "https://bitcoinversus.tech/wp-content/uploads/2026/12/49102-photo-v149.webp",
-          "heading": "Opening",
-          "before": "An inventory program frequently groups several devices under the same site identifier. Allocating a collection only when a key lacks an associated value avoids repetitive conditional logic. Following Optional and lazy defaults , this lesson examines Map.computeIfAbsent, whose purpose is to compute a mapping when needed rather than merely retrieve a fallback. Concepts and definitions The workspace illustrates a setting where a developer can test small collection examples.",
-          "after": "A map lookup and a mapping computation are separate operations, even when the API combines them. https://www.youtube.com/watch?v=ceh8s-r53m0 HashMap overview with a computeIfAbsent section. Open original . A map associates keys with values. A mapping function receives the key and supplies a prospective value. computeIfAbsent invokes that function when a key has no mapping or its mapped value is null, and inserts the result if it is non-null. If a non-null value exists, the existing value is returned without invoking the function. A null result does not create a new non-null mapping. See generics and collections for type relationships and comparator chaining for ordering grouped records later.",
+          "heading": "Concepts and definitions",
+          "before": "The workspace illustrates a setting where a developer can test small collection examples.",
+          "after": "A map lookup and a mapping computation are separate operations, even when the API combines them.",
+          "beforeType": "paragraph",
+          "afterType": "paragraph",
+          "italic": true
+        },
+        {
+          "type": "embed",
+          "asset": "https://www.youtube.com/watch?v=ceh8s-r53m0",
+          "heading": "Concepts and definitions",
+          "before": "A map lookup and a mapping computation are separate operations, even when the API combines them.",
+          "after": "A map associates keys with values. A mapping function receives the key and supplies a prospective value. computeIfAbsent invokes that function when a key has no mapping or its mapped value is null, and inserts the result if it is non-null. If a non-null value exists, the existing value is returned without invoking the function. A null result does not create a new non-null mapping. See generics and collections for type relationships and comparator chaining for ordering grouped records later.",
+          "beforeType": "paragraph",
+          "afterType": "paragraph",
+          "italic": true
+        },
+        {
+          "type": "image",
+          "asset": "https://bitcoinversus.tech/wp-content/uploads/2026/12/49102-photo2-v149.webp",
+          "heading": "Practical laboratory",
+          "before": "The following workstation photograph supplies context for running the local program.",
+          "after": "The multi-value map demonstration prepares the reader for the grouping example below.",
+          "beforeType": "paragraph",
+          "afterType": "paragraph",
+          "italic": true
+        },
+        {
+          "type": "embed",
+          "asset": "https://www.youtube.com/watch?v=S_sniYjlbLA",
+          "heading": "Practical laboratory",
+          "before": "The multi-value map demonstration prepares the reader for the grouping example below.",
+          "after": "In the synthetic Java example, the first call creates a list and adds a device. The second call obtains the same list and appends another device. A separate key whose mapping function returns null is not inserted into the initially empty mapping. Verify the printed list and boolean; the sample uses a local HashMap, not a concurrent shared cache.",
+          "beforeType": "paragraph",
+          "afterType": "paragraph",
+          "italic": true
+        },
+        {
+          "type": "embed",
+          "asset": "https://www.reddit.com/r/programming/comments/1t3eyd0/one_map_key_one_lookup/",
+          "heading": "Engineering practice",
+          "before": "The following discussion offers a supplementary perspective; compare it with the technical reference.",
+          "after": "Use the definitions and worked example to answer the following questions.",
+          "beforeType": "paragraph",
+          "afterType": "paragraph",
           "italic": true
         }
       ]
@@ -113,9 +198,51 @@
         {
           "type": "image",
           "asset": "https://bitcoinversus.tech/wp-content/uploads/2026/12/49103-photo-v149.webp",
-          "heading": "Opening",
-          "before": "A capacitance-voltage measurement can depend on the direction and history of the applied bias. After MOS capacitor frequency response , this lesson focuses on hysteresis: a difference between forward and reverse sweeps under comparable conditions. The difference is a useful diagnostic, but does not by itself identify the underlying physical defect. Concepts and definitions A silicon wafer provides physical context for the test structures used in device characterization.",
-          "after": "A displacement in voltage is meaningful only when the comparison conditions are defined. https://www.youtube.com/watch?v=Wc4wHg0OQ44 Lecture on MOS capacitor non-idealities and charge-related C–V shifts. Open original . A MOS capacitor comprises a conductive gate, dielectric and semiconductor. The gate bias changes the semiconductor surface charge, affecting measured capacitance. Charge trapping, detrapping and mobile ionic charge can produce history-dependent behavior. Sweep rate, temperature, measurement frequency and initial bias conditions can affect the observed separation. Review accumulation capacitance to distinguish an oxide capacitance estimate from an apparent voltage shift. A repeatable horizontal shift is different from a broad shape change and does not automatically establish a specific mechanism.",
+          "heading": "Concepts and definitions",
+          "before": "A silicon wafer provides physical context for the test structures used in device characterization.",
+          "after": "A displacement in voltage is meaningful only when the comparison conditions are defined.",
+          "beforeType": "paragraph",
+          "afterType": "paragraph",
+          "italic": true
+        },
+        {
+          "type": "embed",
+          "asset": "https://www.youtube.com/watch?v=Wc4wHg0OQ44",
+          "heading": "Concepts and definitions",
+          "before": "A displacement in voltage is meaningful only when the comparison conditions are defined.",
+          "after": "A MOS capacitor comprises a conductive gate, dielectric and semiconductor. The gate bias changes the semiconductor surface charge, affecting measured capacitance. Charge trapping, detrapping and mobile ionic charge can produce history-dependent behavior. Sweep rate, temperature, measurement frequency and initial bias conditions can affect the observed separation. Review accumulation capacitance to distinguish an oxide capacitance estimate from an apparent voltage shift. A repeatable horizontal shift is different from a broad shape change and does not automatically establish a specific mechanism.",
+          "beforeType": "paragraph",
+          "afterType": "paragraph",
+          "italic": true
+        },
+        {
+          "type": "image",
+          "asset": "https://bitcoinversus.tech/wp-content/uploads/2026/12/49103-photo2-v149.webp",
+          "heading": "Practical laboratory",
+          "before": "Wafer handling provides context for the controlled sample preparation required before measurement.",
+          "after": "The frequency-response lecture helps distinguish sweep-history effects from other sources of C–V variation.",
+          "beforeType": "paragraph",
+          "afterType": "paragraph",
+          "italic": true
+        },
+        {
+          "type": "embed",
+          "asset": "https://www.youtube.com/watch?v=3n_rLc897wg",
+          "heading": "Practical laboratory",
+          "before": "The frequency-response lecture helps distinguish sweep-history effects from other sources of C–V variation.",
+          "after": "Consider two hypothetical curves obtained at the same frequency and temperature. At a specified capacitance in a monotonic region, the forward sweep crosses at 0.20 V and the reverse sweep at 0.35 V. Define the signed difference as reverse minus forward: 0.15 V. The absolute separation is 0.15 V. If a repeat sweep changes the apparent separation, record the time and conditions rather than averaging away the evidence. This paper exercise is not device data and does not prescribe safe bias limits or stress conditions.",
+          "beforeType": "paragraph",
+          "afterType": "paragraph",
+          "italic": true
+        },
+        {
+          "type": "embed",
+          "asset": "https://www.reddit.com/r/AskElectronics/comments/1w6m0bi/why_doesnt_the_mosfet_gate_voltage_reach_its_peak/",
+          "heading": "Engineering practice",
+          "before": "The following discussion offers a supplementary perspective; compare it with the technical reference.",
+          "after": "Use the definitions and worked example to answer the following questions.",
+          "beforeType": "paragraph",
+          "afterType": "paragraph",
           "italic": true
         }
       ]
@@ -128,9 +255,51 @@
         {
           "type": "image",
           "asset": "https://bitcoinversus.tech/wp-content/uploads/2026/12/46838-photo-v149.webp",
-          "heading": "Opening",
-          "before": "A sorted inventory of device identifiers can be searched without scanning each entry in application code. The C standard library supplies bsearch, whose correctness depends on the array ordering and comparator contract. Continue from qsort comparators . Foundational principles and definitions The code photograph provides context for studying the comparator implementation.",
-          "after": "The comparator's ordering must be consistent with the array layout. https://www.youtube.com/watch?v=rHoOWG6Ihs4 Portfolio Courses demonstrates comparator callbacks for qsort. Open original . An array is a contiguous sequence of elements of the same type. A key is the value being sought. A comparator is a function returning a negative, zero or positive integer to express ordering. bsearch accepts the address of the key, array base, element count, element size and comparator. The comparator receives a pointer to the key first and a pointer to an array element second. A sorted array arranged by that ordering satisfies the search precondition. NULL is a null pointer constant macro; bsearch returns a null pointer when there is no match. It need not return the first of duplicate matches, and the C standard does not promise a specific algorithm or time complexity.",
+          "heading": "Foundational principles and definitions",
+          "before": "The code photograph provides context for studying the comparator implementation.",
+          "after": "The comparator's ordering must be consistent with the array layout.",
+          "beforeType": "paragraph",
+          "afterType": "paragraph",
+          "italic": true
+        },
+        {
+          "type": "embed",
+          "asset": "https://www.youtube.com/watch?v=rHoOWG6Ihs4",
+          "heading": "Foundational principles and definitions",
+          "before": "The comparator's ordering must be consistent with the array layout.",
+          "after": "An array is a contiguous sequence of elements of the same type. A key is the value being sought. A comparator is a function returning a negative, zero or positive integer to express ordering. bsearch accepts the address of the key, array base, element count, element size and comparator. The comparator receives a pointer to the key first and a pointer to an array element second. A sorted array arranged by that ordering satisfies the search precondition. NULL is a null pointer constant macro; bsearch returns a null pointer when there is no match. It need not return the first of duplicate matches, and the C standard does not promise a specific algorithm or time complexity.",
+          "beforeType": "paragraph",
+          "afterType": "paragraph",
+          "italic": true
+        },
+        {
+          "type": "image",
+          "asset": "https://bitcoinversus.tech/wp-content/uploads/2026/12/46838-photo2-v149.webp",
+          "heading": "Practical laboratory",
+          "before": "A development laptop can compile the synthetic example without accessing production data.",
+          "after": "The search concept is distinct from the C library's specific interface and guarantees.",
+          "beforeType": "paragraph",
+          "afterType": "paragraph",
+          "italic": true
+        },
+        {
+          "type": "embed",
+          "asset": "https://www.youtube.com/watch?v=Uuyv88Tn9iU",
+          "heading": "Practical laboratory",
+          "before": "The search concept is distinct from the C library's specific interface and guarantees.",
+          "after": "Save as search.c and use only synthetic data.",
+          "beforeType": "paragraph",
+          "afterType": "paragraph",
+          "italic": true
+        },
+        {
+          "type": "embed",
+          "asset": "https://www.reddit.com/r/C_Programming/comments/1ovwbj5",
+          "heading": "Troubleshooting and safety",
+          "before": "The following discussion offers a supplementary perspective; compare it with the technical reference.",
+          "after": "Use the definitions and worked example to answer the following questions.",
+          "beforeType": "paragraph",
+          "afterType": "paragraph",
           "italic": true
         }
       ]
@@ -143,9 +312,51 @@
         {
           "type": "image",
           "asset": "https://bitcoinversus.tech/wp-content/uploads/2026/12/49104-photo-v149.webp",
-          "heading": "Opening",
-          "before": "A VPN routing system must distinguish routes from different customers and control which routing tables receive them. Following BGP ADD-PATH , this lesson examines route targets, which are policy attributes used to control route import and export. They are not path identifiers and should not be confused with a route distinguisher. Concepts and definitions A router photograph provides context for routing-control implementations.",
-          "after": "A unique VPN prefix does not automatically determine where it is imported. https://www.youtube.com/watch?v=R8e4vvFmgUo telecomTech distinguishes route targets and route distinguishers. Open original . A virtual routing and forwarding instance, or VRF, provides a separate routing context. In BGP/MPLS IP VPNs, a route distinguisher helps make otherwise overlapping prefixes distinct in VPN route advertisements. A route target is an extended community that can be attached on export and matched on import. A route bearing an appropriate target may become eligible for import into a VRF under its configured policy. A route target is not an encryption mechanism, nor does a matching value guarantee installation as the best route. Compare well-known community policies with these extended attributes.",
+          "heading": "Concepts and definitions",
+          "before": "A router photograph provides context for routing-control implementations.",
+          "after": "A unique VPN prefix does not automatically determine where it is imported.",
+          "beforeType": "paragraph",
+          "afterType": "paragraph",
+          "italic": true
+        },
+        {
+          "type": "embed",
+          "asset": "https://www.youtube.com/watch?v=R8e4vvFmgUo",
+          "heading": "Concepts and definitions",
+          "before": "A unique VPN prefix does not automatically determine where it is imported.",
+          "after": "A virtual routing and forwarding instance, or VRF, provides a separate routing context. In BGP/MPLS IP VPNs, a route distinguisher helps make otherwise overlapping prefixes distinct in VPN route advertisements. A route target is an extended community that can be attached on export and matched on import. A route bearing an appropriate target may become eligible for import into a VRF under its configured policy. A route target is not an encryption mechanism, nor does a matching value guarantee installation as the best route. Compare well-known community policies with these extended attributes.",
+          "beforeType": "paragraph",
+          "afterType": "paragraph",
+          "italic": true
+        },
+        {
+          "type": "image",
+          "asset": "https://bitcoinversus.tech/wp-content/uploads/2026/12/49104-photo2-v149.webp",
+          "heading": "Practical laboratory",
+          "before": "The optical distribution equipment provides physical network context, not a depiction of the simulated topology.",
+          "after": "The lab demonstration connects the policy concepts with route inspection.",
+          "beforeType": "paragraph",
+          "afterType": "paragraph",
+          "italic": true
+        },
+        {
+          "type": "embed",
+          "asset": "https://www.youtube.com/watch?v=6vrTANW0p0E",
+          "heading": "Practical laboratory",
+          "before": "The lab demonstration connects the policy concepts with route inspection.",
+          "after": "Draw three fictional VRFs. Blue imports target 65000:10, Green imports 65000:20, and Shared imports both. Advertise an illustrative VPN route carrying target 65000:10. Blue and Shared are eligible to import it under this simplified target-only policy; Green is not. Add target 65000:20 to the same route and repeat the analysis. This is a paper exercise with documentation-private AS values, not commands for a live router. Real route acceptance depends on additional policy, protocol and forwarding conditions.",
+          "beforeType": "paragraph",
+          "afterType": "paragraph",
+          "italic": true
+        },
+        {
+          "type": "embed",
+          "asset": "https://www.reddit.com/r/networking/comments/lrk0jo/understanding_rd_in_a_vrf/",
+          "heading": "Engineering practice",
+          "before": "The following discussion offers a supplementary perspective; compare it with the technical reference.",
+          "after": "Use the definitions and worked example to answer the following questions.",
+          "beforeType": "paragraph",
+          "afterType": "paragraph",
           "italic": true
         }
       ]
