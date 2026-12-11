@@ -1,0 +1,59 @@
+name: Next lesson instructional chart QA
+on:
+  push:
+    branches: ['qa/lesson-48252-48256-photo-recovery']
+    paths: ['.github/workflows/lesson-chart-48749.yml']
+permissions:
+  contents: read
+jobs:
+  charts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pillow matplotlib numpy
+      - run: |
+          cat > /tmp/lessoncharts.py <<'PY'
+          import io, urllib.request, hashlib, base64, json
+          from PIL import Image
+          import matplotlib
+          matplotlib.use("Agg")
+          import matplotlib.pyplot as plt
+          import numpy as np
+          raw=urllib.request.urlopen("https://bitcoinversus.tech/wp-content/uploads/2026/11/bitcoinversus-neon-green-black-watermark.png",timeout=20).read()
+          assert hashlib.sha256(raw).hexdigest()=="2bcd079133f8132731679e12769a855759e117be268fb8e6153f7ee888827248"
+          mark=Image.open(io.BytesIO(raw)).convert("RGB").resize((180,60),Image.Resampling.LANCZOS)
+          plt.rcParams.update({"figure.facecolor":"black","axes.facecolor":"black","text.color":"white","axes.labelcolor":"white","xtick.color":"white","ytick.color":"white","axes.edgecolor":"#777777","font.size":17,"axes.titleweight":"bold","axes.titlecolor":"white"})
+          def start(title):
+              f,a=plt.subplots(figsize=(12,7),dpi=100)
+              f.subplots_adjust(left=.12,right=.94,top=.81,bottom=.26)
+              a.set_title(title,pad=18)
+              a.grid(alpha=.18,color="#ffffff")
+              return f,a
+          def save(pid,f,caption):
+              f.text(.12,.145,caption,fontsize=15,color="#cccccc")
+              buf=io.BytesIO(); f.savefig(buf,format="png",dpi=100);plt.close(f)
+              im=Image.open(buf).convert("RGB");im.paste(mark,(12,628))
+              o=io.BytesIO();im.save(o,"PNG",optimize=True);b=o.getvalue()
+              print("ASSET "+json.dumps({"id":pid,"bytes":len(b)}),flush=True)
+              enc=base64.b64encode(b).decode()
+              for i in range(0,len(enc),8000):print(f"B64 {pid} chart {i//8000} "+enc[i:i+8000],flush=True)
+          f,a=start("Reference cord substitution: repeated loss readings")
+          a.scatter([1.20,1.24,1.22],[1,1,1],s=100,color="#ff941f",label="Lead A readings")
+          a.scatter([.84,.86,.85],[0,0,0],s=100,color="#39ff14",label="Lead B readings")
+          a.scatter([1.22,.85],[1,0],marker="x",s=220,color="white",linewidths=2.5,label="Mean")
+          a.set(xlabel="Illustrative measured loss (dB)",yticks=[0,1],yticklabels=["Lead B","Lead A"],xlim=(.7,1.4),ylim=(-.5,1.55))
+          a.legend(loc="upper left",facecolor="black",labelcolor="white",fontsize=12,ncol=3)
+          a.annotate("Mean 1.22 dB",(1.22,1),xytext=(1.02,.66),arrowprops={"arrowstyle":"->","color":"white"})
+          a.annotate("Mean 0.85 dB",(.85,0),xytext=(.93,.28),arrowprops={"arrowstyle":"->","color":"white"})
+          save(48753,f,"Synthetic readings, not field data. Difference of means = 0.37 dB.")
+          f,a=start("BGP ADD-PATH: advertised paths for one prefix")
+          a.step([0,1,2,3],[0,1,2,1],where="post",color="#39ff14",lw=3)
+          a.scatter([0,1,2,3],[0,1,2,1],color="#39ff14",s=80)
+          a.set(xlabel="Event sequence (not elapsed time)",ylabel="Advertised paths",xticks=[0,1,2,3],xticklabels=["Start","Add 7","Add 9","Withdraw 7"],yticks=[0,1,2],ylim=(-.1,2.6))
+          a.annotate("Path 9 remains",(3,1),xytext=(1.9,.4),arrowprops={"arrowstyle":"->","color":"white"})
+          save(48754,f,"Illustrative negotiated ADD-PATH exchange; not a packet capture.")
+          PY
+          python /tmp/lessoncharts.py
