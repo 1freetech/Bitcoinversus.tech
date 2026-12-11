@@ -1,0 +1,42 @@
+name: Five lesson preflight (read only)
+on:
+  push:
+    branches: ['qa/lesson-48252-48256-photo-recovery']
+    paths: ['.github/workflows/lesson-preflight-48604.yml']
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Rust lab
+        run: |
+          cat >/tmp/lesson.rs <<'RS'
+          fn main() {
+              let mut samples = [10,20,30,40];
+              let (left,right)=samples.split_at_mut(2);
+              left[0]+=1; right[0]+=5;
+              assert_eq!(samples,[11,20,35,40]);
+              assert!(samples.split_at_mut_checked(5).is_none());
+              assert!(samples.split_at_mut(0).0.is_empty());
+              assert!(samples.split_at_mut(4).1.is_empty());
+              println!("RUST PASS {:?}",samples);
+          }
+          RS
+          rustc /tmp/lesson.rs -o /tmp/lesson
+          /tmp/lesson
+      - name: Public internal links and image assets
+        run: |
+          python - <<'PY'
+          import json,urllib.request,concurrent.futures
+          rows=json.loads("[{\"id\":48604,\"links\":[\"https://bitcoinversus.tech/2026/12/10/osrust-013-fallible-iteration-try-fold-result-early-error/\",\"https://bitcoinversus.tech/2026/12/10/osphp-014-weakmap-object-lifetime-cache-eviction/\",\"https://bitcoinversus.tech/2026/12/10/osjavascript-012-structured-clone-cycles-buffer-transfer/\",\"https://bitcoinversus.tech/2026/12/10/osrust-012-iterators-lazy-adaptors-borrowed-inputs/\"],\"images\":[\"https://bitcoinversus.tech/wp-content/uploads/2026/12/48604-photo.webp\",\"https://bitcoinversus.tech/wp-content/uploads/2026/12/48604-cover.webp\"],\"videos\":[\"https://www.youtube.com/watch?v=qIhoi-74IXc\"]},{\"id\":48605,\"links\":[\"https://bitcoinversus.tech/2026/12/08/osnec-015-ospf-external-metrics-e1-e2/\",\"https://bitcoinversus.tech/2026/10/11/osnec-004-ospf-areas-abrs-area-0-inter-area-routing-verification/\",\"https://bitcoinversus.tech/2026/11/06/osnec-005-ospf-link-state-advertisements-lsdb-spf-path-calculation/\",\"https://bitcoinversus.tech/2026/12/10/osntc-057-bgp-route-flap-damping-penalty-decay-reachability/\"],\"images\":[\"https://bitcoinversus.tech/wp-content/uploads/2026/12/48605-photo.webp\",\"https://bitcoinversus.tech/wp-content/uploads/2026/12/48605-cover.webp\"],\"videos\":[\"https://www.youtube.com/watch?v=BQAS5xHa1_s\"]},{\"id\":48606,\"links\":[\"https://bitcoinversus.tech/2026/12/10/ospcb-018-high-speed-via-stubs-backdrilling-resonance/\",\"https://bitcoinversus.tech/2026/11/14/ospcb-007-differential-pairs-controlled-impedance-kicad-routing/\",\"https://bitcoinversus.tech/2026/11/13/pcb-ground-planes-return-current-paths-copper-zones-kicad/\",\"https://bitcoinversus.tech/2026/12/10/osftc-024-spi-timing-clock-polarity-phase-setup-margin/\"],\"images\":[\"https://bitcoinversus.tech/wp-content/uploads/2026/12/48606-photo.webp\",\"https://bitcoinversus.tech/wp-content/uploads/2026/12/48606-instructional-chart.png\",\"https://bitcoinversus.tech/wp-content/uploads/2026/12/48606-cover.webp\"],\"videos\":[\"https://www.youtube.com/watch?v=nNvBNXQ7zKI\"]},{\"id\":48607,\"links\":[\"https://bitcoinversus.tech/2026/12/10/ositc-021-windows-etw-event-timelines-performance-correlation/\",\"https://bitcoinversus.tech/2026/11/01/ositc-012-windows-performance-monitor-perfmon-counters-baselines-data-collector-sets/\",\"https://bitcoinversus.tech/2026/10/28/ositc-011-windows-resource-monitor-cpu-memory-disk-network-troubleshooting/\",\"https://bitcoinversus.tech/2026/10/27/ositc-010-windows-reliability-monitor-crash-history-perfmon-rel/\"],\"images\":[\"https://bitcoinversus.tech/wp-content/uploads/2026/12/48607-photo.webp\",\"https://bitcoinversus.tech/wp-content/uploads/2026/12/48607-cover.webp\"],\"videos\":[\"https://www.youtube.com/watch?v=CJjPiBt81uc\"]},{\"id\":48608,\"links\":[\"https://bitcoinversus.tech/2026/12/10/osfec-021-dma-cache-coherency-buffer-ownership/\",\"https://bitcoinversus.tech/2026/12/01/osfec-019-task-level-watchdog-supervision-progress-deadlines-fault-latching-timer-wraparound/\",\"https://bitcoinversus.tech/2026/12/10/osftc-025-switch-debouncing-stable-state-edge-qualification/\",\"https://bitcoinversus.tech/2026/12/03/osfec-020-spsc-ring-buffers-atomic-indices-memory-ordering-backpressure/\"],\"images\":[\"https://bitcoinversus.tech/wp-content/uploads/2026/12/48608-photo.webp\",\"https://bitcoinversus.tech/wp-content/uploads/2026/12/48608-instructional-chart.png\",\"https://bitcoinversus.tech/wp-content/uploads/2026/12/48608-cover.webp\"],\"videos\":[\"https://www.youtube.com/watch?v=GC6dGypGctQ\"]}]")
+          def check(u):
+              try:
+                  r=urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':'BitcoinVersus.tech editorial QA'}),timeout=12)
+                  return [u,r.status,r.headers.get('Content-Type'),r.url]
+              except Exception as e:return [u,str(e)]
+          urls=sorted(set(u for row in rows for u in row['links']+row['images']))
+          with concurrent.futures.ThreadPoolExecutor(max_workers=8) as ex:
+              for r in ex.map(check,urls):print('CHECK '+json.dumps(r),flush=True)
+          PY
