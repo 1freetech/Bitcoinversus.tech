@@ -1,0 +1,57 @@
+name: Five lesson instructional chart QA
+on:
+  push:
+    branches: ['qa/lesson-48252-48256-photo-recovery']
+    paths: ['.github/workflows/lesson-chart-48604.yml']
+permissions:
+  contents: read
+jobs:
+  charts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pillow matplotlib numpy
+      - run: |
+          cat > /tmp/lessoncharts.py <<'PY'
+          import io, urllib.request, hashlib, base64, json
+          from PIL import Image
+          import matplotlib
+          matplotlib.use("Agg")
+          import matplotlib.pyplot as plt
+          import numpy as np
+          raw=urllib.request.urlopen("https://bitcoinversus.tech/wp-content/uploads/2026/11/bitcoinversus-neon-green-black-watermark.png",timeout=20).read()
+          assert hashlib.sha256(raw).hexdigest()=="2bcd079133f8132731679e12769a855759e117be268fb8e6153f7ee888827248"
+          mark=Image.open(io.BytesIO(raw)).convert("RGB").resize((180,60),Image.Resampling.LANCZOS)
+          plt.rcParams.update({"figure.facecolor":"black","axes.facecolor":"black","text.color":"white","axes.labelcolor":"white","xtick.color":"white","ytick.color":"white","axes.edgecolor":"#777777","font.size":17,"axes.titleweight":"bold","axes.titlecolor":"white"})
+          def start(title):
+              f,a=plt.subplots(figsize=(12,7),dpi=100)
+              f.subplots_adjust(left=.12,right=.94,top=.81,bottom=.26)
+              a.set_title(title,pad=18)
+              a.grid(alpha=.18,color="#ffffff")
+              return f,a
+          def save(pid,f,caption):
+              f.text(.12,.145,caption,fontsize=15,color="#cccccc")
+              buf=io.BytesIO(); f.savefig(buf,format="png",dpi=100);plt.close(f)
+              im=Image.open(buf).convert("RGB");im.paste(mark,(12,628))
+              o=io.BytesIO();im.save(o,"PNG",optimize=True);b=o.getvalue()
+              print("ASSET "+json.dumps({"id":pid,"bytes":len(b)}),flush=True)
+              enc=base64.b64encode(b).decode()
+              for i in range(0,len(enc),8000):print(f"B64 {pid} chart {i//8000} "+enc[i:i+8000],flush=True)
+          f,a=start("Trace mismatch and arrival-time skew")
+          x=np.linspace(0,2,100);a.plot(x,x*1000/150,color="#39ff14",lw=3);a.scatter([.3,1.5],[2,10],c="#ff941f",s=80)
+          a.annotate("0.3 mm = 2 ps",(.3,2),xytext=(.38,5),arrowprops={"arrowstyle":"->","color":"white"})
+          a.annotate("1.5 mm = 10 ps",(1.5,10),xytext=(1,12),arrowprops={"arrowstyle":"->","color":"white"})
+          a.set(xlabel="Trace length mismatch (mm)",ylabel="Delay mismatch (ps)",ylim=(0,15))
+          save(48606,f,"Illustrative model: equal propagation velocity of 150 million m/s.")
+          f,a=start("Windowed watchdog: hypothetical refresh interval")
+          a.axvspan(0,40,color="#8f2525",alpha=.65);a.axvspan(40,100,color="#276a25",alpha=.75);a.axvspan(100,120,color="#8f2525",alpha=.65)
+          a.scatter([20,65,110],[.4,.4,.4],c=["#ff941f","#39ff14","#ff941f"],s=100)
+          for x,t in [(20,"Too early"),(65,"Valid"),(110,"Too late")]:a.text(x,.56,t,ha="center",fontsize=17)
+          a.plot([55,75],[.22,.22],color="white",lw=5);a.text(65,.1,"55–75 ms",ha="center")
+          a.set(xlim=(0,120),ylim=(0,1),yticks=[],xlabel="Elapsed time since valid refresh (ms)")
+          save(48608,f,"Allowed: 40 ms inclusive to 100 ms exclusive; synthetic timing model.")
+          PY
+          python /tmp/lessoncharts.py
