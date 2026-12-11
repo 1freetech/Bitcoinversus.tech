@@ -1,0 +1,406 @@
+{
+  "date": "2026-12-11",
+  "standard": "v14.9",
+  "selection": {
+    "eligible": [
+      "OSNEC",
+      "OSFEC",
+      "OSCSS",
+      "OSPHP",
+      "OSRust",
+      "OSPowerShell",
+      "OSC++",
+      "OSPython",
+      "OSSQL",
+      "OSPCB",
+      "OSBash",
+      "OSSolidity",
+      "OSJavaScript",
+      "OSRTC",
+      "OSHRE"
+    ],
+    "swaps": [
+      [
+        14,
+        1
+      ],
+      [
+        13,
+        11
+      ],
+      [
+        12,
+        8
+      ],
+      [
+        11,
+        5
+      ],
+      [
+        10,
+        3
+      ],
+      [
+        9,
+        6
+      ],
+      [
+        8,
+        7
+      ],
+      [
+        7,
+        6
+      ],
+      [
+        6,
+        2
+      ],
+      [
+        5,
+        5
+      ],
+      [
+        4,
+        2
+      ],
+      [
+        3,
+        0
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        1,
+        0
+      ]
+    ],
+    "draw": [
+      "OSHRE",
+      "OSBash",
+      "OSRust",
+      "OSNEC",
+      "OSJavaScript"
+    ],
+    "method": "Fisher-Yates draw; all five newly authored after checking published and draft numbers and subject overlap"
+  },
+  "watermarkRun": 48852955395,
+  "smartChart": {
+    "catalogBlob": "d64dddff3b344bfed5f1cb4dde83b4fc6a9dd13a",
+    "formatsReviewed": 100,
+    "decision": "No tables; worked paper calculations and executable labs without fabricated field data."
+  },
+  "checks": {
+    "internalLinksHttp200": 20,
+    "hostedWebpHttp200": 15,
+    "pixelReview": 15,
+    "videoOembedHttp200": 10,
+    "socialOembedHttp200": 5,
+    "videoReplacements": 2,
+    "bashRuntime": "5.2.37: count=3; rack A, empty, rack B; bounded=2",
+    "javascriptRuntime": "Node 22.16.0: 2 renamed; strict assertions passed",
+    "rustRuntime": "rustc 1.100.1: [3, -2, 5]; assertions passed",
+    "placementVerified": true,
+    "providerRetestRun": 48853721807,
+    "playbackWorkflowCommit": "e58fec53c04f9c6f8cb884881740aa588dcf55c7"
+  },
+  "posts": [
+    {
+      "id": 49313,
+      "title": "OSHRE.016: Hashboard Power-Good Timing — Startup Event Records and Fault Isolation",
+      "cover": 49318,
+      "placement": [
+        {
+          "type": "image",
+          "asset": "https://bitcoinversus.tech/wp-content/uploads/2026/12/49313-photo-v149.webp",
+          "heading": "Concepts and definitions",
+          "before": "An older mining PCB illustrates the physical setting of ASIC electronics.",
+          "after": "The status signals describe stages of startup; each has a different interpretation.",
+          "beforeType": "paragraph",
+          "afterType": "paragraph",
+          "italic": true
+        },
+        {
+          "type": "embed",
+          "asset": "https://www.youtube.com/watch?v=HQQpscCFEts",
+          "heading": "Concepts and definitions",
+          "before": "The status signals describe stages of startup; each has a different interpretation.",
+          "after": "A power rail supplies a circuit at a specified voltage. An enable signal requests operation from a regulator or subsystem. A power-good signal reports that monitored conditions have met the relevant supervisor's criteria. It may represent a particular rail or multiple conditions; its meaning, polarity and timing depend on the board documentation. The assertion of power-good does not establish that every ASIC has completed initialization. Likewise, a missing status does not identify one failed component. Review intermittent fault records and tester validation before comparing startup traces.",
+          "beforeType": "paragraph",
+          "afterType": "paragraph",
+          "italic": true
+        },
+        {
+          "type": "image",
+          "asset": "https://bitcoinversus.tech/wp-content/uploads/2026/12/49313-photo2-v149.webp",
+          "heading": "Practical laboratory",
+          "before": "A macro photograph illustrates circuit-board construction, not the example trace.",
+          "after": "The video explains power sequencing concepts relevant to interpreting the fictional events.",
+          "beforeType": "paragraph",
+          "afterType": "paragraph",
+          "italic": true
+        },
+        {
+          "type": "embed",
+          "asset": "https://www.youtube.com/watch?v=vnSX34YLjCo",
+          "heading": "Practical laboratory",
+          "before": "The video explains power sequencing concepts relevant to interpreting the fictional events.",
+          "after": "Consider a fictional service log: enable requested at 0 ms, rail A reported valid at 8 ms, rail B reported valid at 19 ms, and initialization reported complete at 41 ms. The second status follows the first by 11 ms. In a second fictional trace, the last event is absent even though both rail statuses are present. Compare the recorded observations rather than declaring the ASIC damaged. A missing event may reflect a reporting problem or an actual failed stage. These time values are invented for the exercise, not specifications or test settings for an Antminer model.",
+          "beforeType": "paragraph",
+          "afterType": "paragraph",
+          "italic": true
+        },
+        {
+          "type": "embed",
+          "asset": "https://www.reddit.com/r/BitcoinMining/comments/1nwby4r",
+          "heading": "Engineering practice",
+          "before": "The following community discussion adds practitioner context. Compare it with the authoritative reference.",
+          "after": "Apply the definitions and example to the following questions.",
+          "beforeType": "paragraph",
+          "afterType": "paragraph",
+          "italic": true
+        }
+      ],
+      "slug": "oshre-016-hashboard-power-good-timing-startup-event-records",
+      "status": "draft"
+    },
+    {
+      "id": 49314,
+      "title": "OSBash.015: Bash mapfile — Record Arrays, Delimiters and Bounded Reads",
+      "cover": 49321,
+      "placement": [
+        {
+          "type": "image",
+          "asset": "https://bitcoinversus.tech/wp-content/uploads/2026/12/49314-photo-v149.webp",
+          "heading": "Concepts and definitions",
+          "before": "A workstation photograph provides context for monitoring scripts.",
+          "after": "Record boundaries must survive the transition from a stream to an array.",
+          "beforeType": "paragraph",
+          "afterType": "paragraph",
+          "italic": true
+        },
+        {
+          "type": "embed",
+          "asset": "https://www.youtube.com/watch?v=PQ0umTqpQtQ",
+          "heading": "Concepts and definitions",
+          "before": "Record boundaries must survive the transition from a stream to an array.",
+          "after": "The mapfile builtin reads delimited records into an indexed array. By default the delimiter is a newline. The -t option removes the trailing delimiter from each stored record. The -n option limits the number of records read; zero means no limit. With no explicit origin, the target array is cleared before assignment. An unterminated final nonempty record can still be stored. Review process substitution for input routing and NUL-delimited filename handling for data containing embedded newlines. mapfile is a Bash feature rather than a portable POSIX shell builtin.",
+          "beforeType": "paragraph",
+          "afterType": "paragraph",
+          "italic": true
+        },
+        {
+          "type": "image",
+          "asset": "https://bitcoinversus.tech/wp-content/uploads/2026/12/49314-photo2-v149.webp",
+          "heading": "Practical laboratory",
+          "before": "The following keyboard photograph contextualizes the disposable shell session.",
+          "after": "The course's mapfile chapter complements the short command exercise.",
+          "beforeType": "paragraph",
+          "afterType": "paragraph",
+          "italic": true
+        },
+        {
+          "type": "embed",
+          "asset": "https://www.youtube.com/watch?v=Sx9zG7wa4FA",
+          "heading": "Practical laboratory",
+          "before": "The course's mapfile chapter complements the short command exercise.",
+          "after": "Use Bash and synthetic input. Three records contain a space, an empty line and a final string without a terminating newline. Quoting the array expansion preserves the individual elements. The count should be three and the printed bracketed records should be rack A, an empty string, and rack B. The second command limits collection to two records.",
+          "beforeType": "paragraph",
+          "afterType": "paragraph",
+          "italic": true
+        },
+        {
+          "type": "embed",
+          "asset": "https://www.reddit.com/r/bash/comments/197qss0",
+          "heading": "Engineering practice",
+          "before": "The following community discussion adds practitioner context. Compare it with the authoritative reference.",
+          "after": "Apply the definitions and example to the following questions.",
+          "beforeType": "paragraph",
+          "afterType": "paragraph",
+          "italic": true
+        }
+      ],
+      "slug": "osbash-015-mapfile-record-arrays-delimiters-bounded-reads",
+      "status": "draft"
+    },
+    {
+      "id": 49315,
+      "title": "OSRust.016: Rust Slice Windows — Overlapping Samples and Adjacent-Value Comparisons",
+      "cover": 49324,
+      "placement": [
+        {
+          "type": "image",
+          "asset": "https://bitcoinversus.tech/wp-content/uploads/2026/12/49315-photo-v149.webp",
+          "heading": "Concepts and definitions",
+          "before": "A development workstation provides a setting for the borrowed-slice exercise.",
+          "after": "The underlying data remains available while successive shared windows overlap.",
+          "beforeType": "paragraph",
+          "afterType": "paragraph",
+          "italic": true
+        },
+        {
+          "type": "embed",
+          "asset": "https://www.youtube.com/watch?v=HiFx_yWFbeM",
+          "heading": "Concepts and definitions",
+          "before": "The underlying data remains available while successive shared windows overlap.",
+          "after": "A slice is a borrowed view into contiguous elements. An iterator produces successive items on demand. The windows method yields shared slices of a specified positive length, advancing one element at a time. Unlike chunks_exact, successive windows can include the same element. A slice shorter than the requested positive window length yields no windows. A zero window length panics. See disjoint mutable slices for the reason overlapping exclusive mutable references cannot be provided by an ordinary shared-window iterator. lazy iterator adaptors describes how consuming operations process these views.",
+          "beforeType": "paragraph",
+          "afterType": "paragraph",
+          "italic": true
+        },
+        {
+          "type": "image",
+          "asset": "https://bitcoinversus.tech/wp-content/uploads/2026/12/49315-photo2-v149.webp",
+          "heading": "Practical laboratory",
+          "before": "Server racks provide context for the telemetry scenario; no measurements come from this photograph.",
+          "after": "Iterator mapping and collection are the two operations used in the sample below.",
+          "beforeType": "paragraph",
+          "afterType": "paragraph",
+          "italic": true
+        },
+        {
+          "type": "embed",
+          "asset": "https://www.youtube.com/watch?v=Dtkv5i2nelk",
+          "heading": "Practical laboratory",
+          "before": "Iterator mapping and collection are the two operations used in the sample below.",
+          "after": "Compile the synthetic Rust program. Four readings produce three adjacent differences. The source is not modified; the differences are collected into a separate vector. A length-five window produces zero results. The explicit integer type avoids ambiguous arithmetic types. The expected differences are 3, -2 and 5.",
+          "beforeType": "paragraph",
+          "afterType": "paragraph",
+          "italic": true
+        },
+        {
+          "type": "embed",
+          "asset": "https://www.reddit.com/r/rust/comments/c1ib1l",
+          "heading": "Engineering practice",
+          "before": "The following community discussion adds practitioner context. Compare it with the authoritative reference.",
+          "after": "Apply the definitions and example to the following questions.",
+          "beforeType": "paragraph",
+          "afterType": "paragraph",
+          "italic": true
+        }
+      ],
+      "slug": "osrust-016-slice-windows-overlapping-samples-adjacent-comparisons",
+      "status": "draft"
+    },
+    {
+      "id": 49316,
+      "title": "OSNEC.018: OSPF LSA Recency — Sequence Numbers, Checksums and Age Comparisons",
+      "cover": 49327,
+      "placement": [
+        {
+          "type": "image",
+          "asset": "https://bitcoinversus.tech/wp-content/uploads/2026/12/49316-photo-v149.webp",
+          "heading": "Concepts and definitions",
+          "before": "A router photograph contextualizes the devices exchanging LSAs.",
+          "after": "The LSA header identifies the advertisement and carries information used to compare its instances.",
+          "beforeType": "paragraph",
+          "afterType": "paragraph",
+          "italic": true
+        },
+        {
+          "type": "embed",
+          "asset": "https://www.youtube.com/watch?v=9gFQAGjw1KY",
+          "heading": "Concepts and definitions",
+          "before": "The LSA header identifies the advertisement and carries information used to compare its instances.",
+          "after": "An LSA describes link-state information. Its identity is based on LS type, link-state ID and advertising router, within the applicable database scope. RFC 2328 section 13.1 compares instances of the same LSA using their sequence numbers first. The sequence number is a signed 32-bit value; an instance with a larger sequence number is more recent. For equal sequence numbers, the larger unsigned checksum wins. For equal sequence and checksum, a MaxAge instance is newer than a non-MaxAge instance; otherwise an age difference greater than MaxAgeDiff makes the younger instance more recent. If none of these tests distinguishes them, they are treated as the same instance. See area summarization and external metrics for distinct route-selection concepts.",
+          "beforeType": "paragraph",
+          "afterType": "paragraph",
+          "italic": true
+        },
+        {
+          "type": "image",
+          "asset": "https://bitcoinversus.tech/wp-content/uploads/2026/12/49316-photo2-v149.webp",
+          "heading": "Practical laboratory",
+          "before": "A network rack provides physical context for the fictional pair of router records.",
+          "after": "Understanding LSA types is useful before comparing two instances of the same advertisement.",
+          "beforeType": "paragraph",
+          "afterType": "paragraph",
+          "italic": true
+        },
+        {
+          "type": "embed",
+          "asset": "https://www.youtube.com/watch?v=Wf755546JhA",
+          "heading": "Practical laboratory",
+          "before": "Understanding LSA types is useful before comparing two instances of the same advertisement.",
+          "after": "Compare two fictional instances of the same router LSA. The first has sequence 0x80000005 and age 10 seconds; the second has sequence 0x80000006 and age 80 seconds. The second is newer despite its greater age because sequence comparison takes precedence. Now consider identical sequence and checksum values, with ages of 10 and 100 seconds. Neither is MaxAge, and the difference is below the 900-second MaxAgeDiff defined by RFC 2328, so the instances are treated as equivalent for recency comparison. No router configuration is needed for this paper exercise.",
+          "beforeType": "paragraph",
+          "afterType": "paragraph",
+          "italic": true
+        },
+        {
+          "type": "embed",
+          "asset": "https://www.reddit.com/r/networking/comments/192o5wj",
+          "heading": "Engineering practice",
+          "before": "The following community discussion adds practitioner context. Compare it with the authoritative reference.",
+          "after": "Apply the definitions and example to the following questions.",
+          "beforeType": "paragraph",
+          "afterType": "paragraph",
+          "italic": true
+        }
+      ],
+      "slug": "osnec-018-ospf-lsa-recency-sequence-checksum-age-comparisons",
+      "status": "draft"
+    },
+    {
+      "id": 49317,
+      "title": "OSJavaScript.014: Object.groupBy — Null-Prototyped Groups and Shared Element References",
+      "cover": 49330,
+      "placement": [
+        {
+          "type": "image",
+          "asset": "https://bitcoinversus.tech/wp-content/uploads/2026/12/49317-photo-v149.webp",
+          "heading": "Concepts and definitions",
+          "before": "A code photograph provides context for implementing a grouping operation.",
+          "after": "The grouping callback partitions the existing elements rather than copying their contents.",
+          "beforeType": "paragraph",
+          "afterType": "paragraph",
+          "italic": true
+        },
+        {
+          "type": "embed",
+          "asset": "https://www.youtube.com/watch?v=DQ2Ahs3RgnA",
+          "heading": "Concepts and definitions",
+          "before": "The grouping callback partitions the existing elements rather than copying their contents.",
+          "after": "An iterable supplies values through an iterator. A callback returns a grouping key for each value. Object.groupBy builds an object with no prototype; each group property contains an array of the original elements. The key is a string or symbol after property-key conversion. The method does not deep-clone the elements. This differs from structured cloning , which creates independent copies for supported values. Map.groupBy is useful when preserving keys such as distinct object references is important. Feature-check the target runtime before depending on either static method.",
+          "beforeType": "paragraph",
+          "afterType": "paragraph",
+          "italic": true
+        },
+        {
+          "type": "image",
+          "asset": "https://bitcoinversus.tech/wp-content/uploads/2026/12/49317-photo2-v149.webp",
+          "heading": "Practical laboratory",
+          "before": "A workstation is sufficient for the following synthetic JavaScript exercise.",
+          "after": "The short demonstration illustrates the callback-based grouping pattern.",
+          "beforeType": "paragraph",
+          "afterType": "paragraph",
+          "italic": true
+        },
+        {
+          "type": "embed",
+          "asset": "https://www.youtube.com/watch?v=ykwF5IRlGyA",
+          "heading": "Practical laboratory",
+          "before": "The short demonstration illustrates the callback-based grouping pattern.",
+          "after": "Run this example in a modern JavaScript environment supporting Object.groupBy. Three synthetic device records are grouped by state. The first group contains two records. An assertion checks that the result has a null prototype, then the example changes one record through the group and verifies that the original array reflects the modification. No external services or real device data are involved.",
+          "beforeType": "paragraph",
+          "afterType": "paragraph",
+          "italic": true
+        },
+        {
+          "type": "embed",
+          "asset": "https://www.reddit.com/r/learnjavascript/comments/18ct3ri",
+          "heading": "Engineering practice",
+          "before": "The following community discussion adds practitioner context. Compare it with the authoritative reference.",
+          "after": "Apply the definitions and example to the following questions.",
+          "beforeType": "paragraph",
+          "afterType": "paragraph",
+          "italic": true
+        }
+      ],
+      "slug": "osjavascript-014-object-groupby-null-prototype-shared-references",
+      "status": "draft"
+    }
+  ]
+}
