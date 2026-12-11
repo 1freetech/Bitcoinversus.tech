@@ -1,0 +1,61 @@
+name: Lesson preflight 49200-49204 v149
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/lesson-preflight-49200-49204-v149.yml']
+permissions:
+  contents: read
+jobs:
+  preflight:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install playwright && python -m playwright install chromium
+      - run: |
+          python - <<'PY'
+          import concurrent.futures, urllib.request, urllib.parse, json, hashlib
+          from playwright.sync_api import sync_playwright
+          videos=json.loads("[[49200,\"https://www.youtube.com/watch?v=pcmYDn8H_Yc\"],[49200,\"https://www.youtube.com/watch?v=03Imf4QA0BU\"],[49201,\"https://www.youtube.com/watch?v=C8ZFLq24g_A\"],[49201,\"https://www.youtube.com/watch?v=E4FUeWa3WQk\"],[49202,\"https://www.youtube.com/watch?v=sNb4bBZrqvY\"],[49202,\"https://www.youtube.com/watch?v=wKB3WxlX_Cc\"],[49203,\"https://www.youtube.com/watch?v=76sUdPW7kuE\"],[49203,\"https://www.youtube.com/watch?v=YK8l6ouXeNw\"],[49204,\"https://www.youtube.com/watch?v=1ZVcgg0GWJs\"],[49204,\"https://www.youtube.com/watch?v=toMnTvQNlHU\"]]")
+          socials=json.loads("[[49200,\"https://www.reddit.com/r/Semiconductors/comments/1dulx6u\"],[49201,\"https://www.reddit.com/r/PHPhelp/comments/tnl3x5\"],[49202,\"https://bsky.app/profile/distrowatch.mastodon.social.ap.brid.gy/post/3mvkoryw22cb2\"],[49203,\"https://www.reddit.com/r/FiberOptics/comments/1y3dhtz/how_we_set_up_a_fluke_certifiber_pro_before_fiber/\"],[49204,\"https://www.reddit.com/r/sqlite/comments/1i0ppw7\"]]")
+          assets=json.loads("[{\"id\":49200,\"kind\":\"cover\",\"sha256\":\"ebd0dced997f9f4003f2b5e9ba4eefbcf81a34a9a531089680173a6c20efa7a8\",\"bytes\":13180},{\"id\":49200,\"kind\":\"photo\",\"sha256\":\"9a9cae3faf5943e50c1f2f004206ac0bae263cfc0c0ecac00c512f50f6f39c4b\",\"bytes\":59604},{\"id\":49200,\"kind\":\"photo2\",\"sha256\":\"f61e382d6a45e4cd17cf869bbf3573aeed4ea3d70028f5d36ad1d69ec5251b36\",\"bytes\":122696},{\"id\":49201,\"kind\":\"cover\",\"sha256\":\"467df74d4749eb7b7f333cb41a6ad1659fc63aa0f9aac7d1639bcfdf09f6a474\",\"bytes\":27802},{\"id\":49201,\"kind\":\"photo\",\"sha256\":\"036674c731d16e1d6fbb21ecf0a6c6cd184fad45cbeddaeb41cbcb110c51b6e4\",\"bytes\":110856},{\"id\":49201,\"kind\":\"photo2\",\"sha256\":\"0b1ce8f56b1674d87c63f7d9e53306cfb8157e120de5a459c545ea67ddbfda89\",\"bytes\":94322},{\"id\":49202,\"kind\":\"cover\",\"sha256\":\"9ffbf944eac98983cd3e8f2b23f29abe42253d53de69c1704ece1616af76b93e\",\"bytes\":55528},{\"id\":49202,\"kind\":\"photo\",\"sha256\":\"e37b6203f6447b846ade3ee690412cb6e77e3fc21de4845adaccafbf0477798a\",\"bytes\":76416},{\"id\":49202,\"kind\":\"photo2\",\"sha256\":\"c4f78c14cd35a7b805a47f6912ea170d98eaf1358f70e2884167248d9a7cc725\",\"bytes\":41016},{\"id\":49203,\"kind\":\"cover\",\"sha256\":\"57f89aac9259448f29dd387247db7dfbea7bec59eab400f7289776d4d5b41e86\",\"bytes\":64260},{\"id\":49203,\"kind\":\"photo\",\"sha256\":\"3a26f7c92ed61ddc9c7238387bbc1096940bf8cbc69d5666a8e5d5e6ddd2bfb1\",\"bytes\":90548},{\"id\":49203,\"kind\":\"photo2\",\"sha256\":\"8fa024846a97c710020556b16a7b2d21d6de239e98cd9f317501fdf64a1f19ed\",\"bytes\":44992},{\"id\":49204,\"kind\":\"cover\",\"sha256\":\"a950761465da03e1b584fceba8b074aa85c2d124fa3677e22a82f2023fa44429\",\"bytes\":39684},{\"id\":49204,\"kind\":\"photo\",\"sha256\":\"a23b021208672ad1d9d1978cf939e4c29c8c951ac51f41d24032eaf3191beb8d\",\"bytes\":62850},{\"id\":49204,\"kind\":\"photo2\",\"sha256\":\"556fbc54a265c8fb77d06ac6af73f5bfe3794f6d13ce260b279e03ddfb4eb170\",\"bytes\":69458}]")
+          def check_asset(a):
+              try:
+                  url=f"https://bitcoinversus.tech/wp-content/uploads/2026/12/{a['id']}-{a['kind']}-v149.webp"
+                  with urllib.request.urlopen(urllib.request.Request(url,headers={'User-Agent':'BitcoinVersus.tech editorial QA'}),timeout=15) as r:
+                      b=r.read();return dict(a,http=r.status,match=hashlib.sha256(b).hexdigest()==a['sha256'])
+              except Exception as e:return dict(a,error=str(e))
+          with concurrent.futures.ThreadPoolExecutor(max_workers=10) as pool:
+              for r in pool.map(check_asset,assets): print('ASSETQA '+json.dumps(r),flush=True)
+          def check_url(item):
+              pid,u=item
+              try:
+                  target='https://www.youtube.com/oembed?format=json&url='+urllib.parse.quote(u,safe='') if 'youtube.com' in u else u
+                  with urllib.request.urlopen(urllib.request.Request(target,headers={'User-Agent':'Mozilla/5.0'}),timeout=12) as r:
+                      return dict(id=pid,url=u,http=r.status,title=json.loads(r.read()).get('title') if 'youtube.com' in u else None)
+              except Exception as e:return dict(id=pid,url=u,error=str(e))
+          with concurrent.futures.ThreadPoolExecutor(max_workers=10) as pool:
+              for r in pool.map(check_url,videos+socials):print('SOURCEQA '+json.dumps(r),flush=True)
+          with sync_playwright() as pw:
+              browser=pw.chromium.launch(headless=True,args=['--autoplay-policy=no-user-gesture-required'])
+              context=browser.new_context(viewport={'width':1280,'height':720})
+              pages=[]
+              for pid,u in videos:
+                  page=context.new_page()
+                  vid=urllib.parse.parse_qs(urllib.parse.urlsplit(u).query)['v'][0]
+                  try:
+                      page.goto('https://www.youtube.com/embed/'+vid+'?autoplay=1&mute=1',wait_until='domcontentloaded',timeout=10000)
+                      pages.append((pid,u,page))
+                  except Exception as e:print('PLAYQA '+json.dumps(dict(id=pid,url=u,error=str(e))),flush=True);page.close()
+              for pid,u,page in pages:
+                  try:
+                      result=page.evaluate("""async () => {let v=document.querySelector('video');if(!v)return {error:document.body.innerText.slice(0,250)};let start=v.currentTime;try{await Promise.race([v.play(),new Promise((_,reject)=>setTimeout(()=>reject('play timeout'),3000))])}catch(e){}await new Promise(r=>setTimeout(r,2200));return {start,end:v.currentTime,paused:v.paused,readyState:v.readyState,error:v.error?.message||null}}""")
+                      print('PLAYQA '+json.dumps(dict(id=pid,url=u,result=result)),flush=True)
+                  except Exception as e:print('PLAYQA '+json.dumps(dict(id=pid,url=u,error=str(e))),flush=True)
+                  finally:page.close()
+              browser.close()
+          
+          PY
