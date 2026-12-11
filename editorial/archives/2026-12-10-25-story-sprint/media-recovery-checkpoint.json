@@ -52,31 +52,16 @@
     },
     {
       "number": 3,
-      "cover_candidate": {
-        "source": "https://www.nlr.gov/images/libraries/news/program/2026/20261208-community-microgrid-assistance-partnership-selects-10-communities-for-millions-in-funding-to-advance-affordable-reliable-energy-090673.webp",
-        "credit": "Joe DelNero / National Laboratory of the Rockies",
-        "caption": "Elim, Alaska, a first-cohort 2025 C-MAP community, not evidence of a completed second-cohort project.",
-        "status": "source photograph inspected; image gallery reuse rights not yet established, no composition"
-      },
-      "photo_candidate": {
-        "source": "https://www.nlr.gov/images/libraries/news/program/2024/202411-cmap-module-mounting-hughes-village.jpg?Status=Master",
-        "credit": "U.S. DOE",
-        "caption": "Technicians installing solar PV in Hughes, Alaska, archival photograph.",
-        "status": "source photograph inspected; recognizable-person and rights review pending"
-      },
       "video": {
-        "url": "https://www.youtube.com/watch?v=BVykt11N6UI",
-        "source": "National Laboratory of the Rockies C-MAP technical webinar, September 2, 2026",
-        "caption": "Microgrid integration planning; webinar predates the December awards.",
-        "placement": "After Why the controls matter",
-        "status": "English description and speaker details verified; playback unverified"
+        "url": "https://www.youtube.com/watch?v=6ikXMenuLgw",
+        "caption": "Earlier local news coverage of Consumers Energy’s Muskegon solar farm; not footage of Spring Creek.",
+        "status": "Individual contextual video identified; speech and playback unverified"
       },
       "social": {
-        "provider": "linkedin",
-        "url": "https://www.linkedin.com/posts/doeindianenergy_community-microgrid-information-exchange-activity-7512972815248191488-TmVm",
-        "caption": "DOE Office of Indian Energy's earlier C-MAP procurement and commissioning webinar announcement.",
-        "placement": "Distinct relevant narrative section",
-        "status": "Individual public post identified; native rendering pending"
+        "provider": "reddit",
+        "url": "https://www.reddit.com/r/Michigan/comments/1ycqe6w/after_heated_public_meetings_big_solar_developers/",
+        "caption": "Community discussion of a separate northern Michigan solar proposal; not evidence about the Spring Creek project.",
+        "status": "Individual post identified; native rendering unverified"
       }
     },
     {
@@ -457,11 +442,10 @@
     {
       "number": 23,
       "social": {
-        "url": "https://www.linkedin.com/posts/databricks_real-time-mode-for-apache-spark-structured-activity-7440427131773464576-9Gyb",
-        "caption": "Databricks' earlier general-availability announcement for Real-Time Mode, not the December benchmark.",
-        "placement": "After Processing events as they arrive",
-        "status": "individual public publisher post identified; native embed and live rendering pending",
-        "provider": "linkedin"
+        "provider": "reddit",
+        "url": "https://www.reddit.com/r/dataengineering/comments/1wm64sf/getting_started_with_apache_spark_declarative/",
+        "caption": "Community tutorial on Spark declarative pipelines and streaming examples; not the December benchmark.",
+        "status": "Source post identified; native rendering unverified"
       },
       "video": {
         "url": "https://www.youtube.com/watch?v=U0CPBj4Hbw0",
@@ -469,6 +453,13 @@
         "caption": "Databricks engineers discuss Spark 4.1 real-time mode; older technical context, not the December 4.3 benchmark.",
         "placement": "In a distinct relevant technical narrative section",
         "status": "Individual source identified; actual spoken English, embed and playback still require independent verification"
+      },
+      "previous_social_source": {
+        "url": "https://www.linkedin.com/posts/databricks_real-time-mode-for-apache-spark-structured-activity-7440427131773464576-9Gyb",
+        "caption": "Databricks' earlier general-availability announcement for Real-Time Mode, not the December benchmark.",
+        "placement": "After Processing events as they arrive",
+        "status": "individual public publisher post identified; native embed and live rendering pending",
+        "provider": "linkedin"
       }
     },
     {
@@ -481,6 +472,12 @@
         "status": "Individual source identified; actual spoken English, embed and playback still require independent verification"
       },
       "social": {
+        "provider": "reddit",
+        "url": "https://www.reddit.com/r/electricvehicles/comments/1p6q75c/cobaltfree_battery_technology/",
+        "caption": "Earlier community discussion of cobalt-free chemistries; opinions are not validation of the Argonne study.",
+        "status": "Source post identified; native rendering unverified"
+      },
+      "previous_social_source": {
         "provider": "linkedin",
         "url": "https://www.linkedin.com/posts/argonne-national-laboratory_national-battery-day-2026-activity-7429940272714825728-gnWN",
         "caption": "Argonne's earlier National Battery Day overview including manganese-rich cathodes.",
@@ -506,5 +503,36 @@
       }
     }
   ],
-  "editorial_policy": "No LinkedIn post embeds; source links allowed."
+  "editorial_policy": "Never embed LinkedIn posts; LinkedIn news sourcing allowed.",
+  "retired_candidates": [
+    {
+      "number": 3,
+      "cover_candidate": {
+        "source": "https://www.nlr.gov/images/libraries/news/program/2026/20261208-community-microgrid-assistance-partnership-selects-10-communities-for-millions-in-funding-to-advance-affordable-reliable-energy-090673.webp",
+        "credit": "Joe DelNero / National Laboratory of the Rockies",
+        "caption": "Elim, Alaska, a first-cohort 2025 C-MAP community, not evidence of a completed second-cohort project.",
+        "status": "source photograph inspected; image gallery reuse rights not yet established, no composition"
+      },
+      "photo_candidate": {
+        "source": "https://www.nlr.gov/images/libraries/news/program/2024/202411-cmap-module-mounting-hughes-village.jpg?Status=Master",
+        "credit": "U.S. DOE",
+        "caption": "Technicians installing solar PV in Hughes, Alaska, archival photograph.",
+        "status": "source photograph inspected; recognizable-person and rights review pending"
+      },
+      "video": {
+        "url": "https://www.youtube.com/watch?v=BVykt11N6UI",
+        "source": "National Laboratory of the Rockies C-MAP technical webinar, September 2, 2026",
+        "caption": "Microgrid integration planning; webinar predates the December awards.",
+        "placement": "After Why the controls matter",
+        "status": "English description and speaker details verified; playback unverified"
+      },
+      "social": {
+        "provider": "linkedin",
+        "url": "https://www.linkedin.com/posts/doeindianenergy_community-microgrid-information-exchange-activity-7512972815248191488-TmVm",
+        "caption": "DOE Office of Indian Energy's earlier C-MAP procurement and commissioning webinar announcement.",
+        "placement": "Distinct relevant narrative section",
+        "status": "Individual public post identified; native rendering pending"
+      }
+    }
+  ]
 }
