@@ -1,0 +1,47 @@
+name: Next five lesson photo recovery (nonpublishing)
+on:
+  push:
+    branches: ['qa/lesson-48252-48256-photo-recovery']
+    paths: ['.github/workflows/lesson-photo-recovery-48459.yml']
+permissions:
+  contents: read
+jobs:
+  photo-review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install Pillow
+      - name: Render source photographs with approved watermark
+        run: |
+          python - <<'PY'
+          import urllib.request, io, hashlib, base64, json, pathlib
+          from PIL import Image, ImageOps
+          root='https://bitcoinversus.tech/wp-content/uploads/'
+          def get(path):
+              return urllib.request.urlopen(urllib.request.Request(root+path,headers={'User-Agent':'BitcoinVersus.tech editorial image QA'}),timeout=15).read()
+          raw=get('2026/11/bitcoinversus-neon-green-black-watermark.png')
+          assert len(raw)==637179
+          assert hashlib.sha256(raw).hexdigest()=='2bcd079133f8132731679e12769a855759e117be268fb8e6153f7ee888827248'
+          mark=Image.open(io.BytesIO(raw)).convert('RGB').resize((180,60),Image.Resampling.LANCZOS)
+          rows=[[48459,"cover","2026/12/ComputerProgrammer.jpg","Computer programmer — Free-Photos, CC0"],[48459,"photo","2026/12/44836-context-photo-1.jpg","Programming workspace — Preply.com Images, CC BY 2.0"],[48460,"cover","2026/12/47227-programming-original.jpg","Laptop code — Negative Space, CC0"],[48460,"photo","2026/12/osjavascript009-code-photo.jpg","Code photograph — Martin Vorel, CC BY-SA 4.0"],[48461,"cover","2026/12/drhughmanning-semiconductor-microelectronics-wafer.jpg","Test wafer — DrHughManning, CC BY-SA 4.0"],[48461,"photo","2026/12/silicon-wafer-inductiveload-public-domain.jpg","Silicon wafer — Inductiveload, public domain"],[48462,"cover","2026/11/osftc015-arduino-uno-cc0-jrawx.jpg","Arduino Uno — JrawX, CC0"],[48462,"photo","2026/11/osfec014-stm32-microcontroller-microstm32-golonlutoj-cc-by-sa.jpg","STM32 microscope photo — Golonlutoj, CC BY-SA 3.0"],[48463,"cover","2026/12/45688-crac-cooling-context.jpg","Data center air conditioner — Robert.Harker, CC BY-SA 3.0"],[48463,"photo","2026/12/siemens-stulz-blueprint-reference-apc-heat-rejection.jpg","Heat rejection equipment — Raysonho, CC0"]]
+          for pid,kind,path,credit in rows:
+              try:
+                  source=get(path); im=ImageOps.exif_transpose(Image.open(io.BytesIO(source))).convert('RGB'); size=(1200,630) if kind=='cover' else (1200,800)
+                  # Fit photograph above black branding strip; no scene alteration.
+                  pic=ImageOps.contain(im,(size[0],size[1]-72),Image.Resampling.LANCZOS); canvas=Image.new('RGB',size,'black');canvas.paste(pic,((size[0]-pic.width)//2,(size[1]-72-pic.height)//2));canvas.paste(mark,(12,size[1]-72));name=f'{pid}-{kind}.webp';canvas.save(name,'WEBP',quality=82,method=6)
+                  data=pathlib.Path(name).read_bytes(); assert Image.open(io.BytesIO(data)).size==size
+                  print('ASSET '+json.dumps({'id':pid,'kind':kind,'filename':name,'credit':credit,'source':root+path,'sha256':hashlib.sha256(data).hexdigest(),'size':size,'bytes':len(data)}),flush=True)
+                  enc=base64.b64encode(data).decode();
+                  for i in range(0,len(enc),8000): print(f'B64 {pid} {kind} {i//8000} '+enc[i:i+8000],flush=True)
+                  print(f'END {pid} {kind}',flush=True)
+              except Exception as e: print('FAILED',pid,kind,repr(e),flush=True)
+          
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lesson-photo-review-48459-48463
+          path: '*.webp'
