@@ -1,0 +1,43 @@
+name: Playback and search functional retest 48220-48225
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/bv-48220-48225-playback-qa.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright
+      - run: playwright install chromium
+      - run: |
+          python - <<'PY'
+          from playwright.sync_api import sync_playwright
+          from urllib.parse import quote
+          import json
+          ids=[('48220','W_gYQQu6oFI'),('48221','pyHKiAMYGss'),('48222','yoHcvrmEAN4'),('48223','7MB5OWR4mTI'),('48225','ko5dSAkd9_s')]
+          with sync_playwright() as p:
+              b=p.chromium.launch(headless=True,args=['--no-sandbox','--autoplay-policy=no-user-gesture-required'])
+              page=b.new_page()
+              try:
+                  r=page.goto('https://bitcoinversus.tech/?s=solid-state+battery',wait_until='domcontentloaded',timeout=25000)
+                  print('BV_SEARCH '+json.dumps({'http':r.status,'url':page.url,'title':page.title(),'result':page.get_by_text('Adden Energy Reports Solid-State Battery Cells That Operate Without External Pressure',exact=False).count()}),flush=True)
+              except Exception as e:print('BV_SEARCH '+str(e),flush=True)
+              for post,vid in ids:
+                  out={'id':post,'video':vid}
+                  try:
+                      page.goto('https://www.youtube.com/embed/'+vid+'?autoplay=1&mute=1&hl=en-US',wait_until='domcontentloaded',timeout=15000)
+                      page.wait_for_timeout(2000)
+                      play=page.locator('button.ytp-large-play-button')
+                      if play.count() and play.first.is_visible():play.first.click(timeout=2000)
+                      page.wait_for_timeout(2500)
+                      out.update(page.evaluate("""() => {const v=document.querySelector('video');return {time:v?.currentTime??null,paused:v?.paused??null,readyState:v?.readyState??null,error:document.querySelector('.ytp-error-content-wrap')?.innerText??null}}"""))
+                  except Exception as e:out['error']=str(e)
+                  print('BV_PLAY '+json.dumps(out),flush=True)
+              b.close()
+          PY
