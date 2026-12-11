@@ -285,7 +285,11 @@
         "archive_commit": "0c4cee7d9bbd5bad1d9ed9603718bba75cee5798",
         "video_playback_verified": false,
         "native_social_verified": false,
-        "concurrent_asset_change": true
+        "concurrent_asset_change": true,
+        "linkedin_embeds": 0,
+        "latest_cleanup_archive": "editorial/archives/2026-12-10-25-story-sprint/published-batch-01-linkedin-cleanup.json",
+        "latest_cleanup_commit": "0cb9a09f43f8cde669b9dea49c90ea1340895aaa",
+        "reddit_url": "https://www.reddit.com/r/Paperlessngx/comments/1v5bbn7/when_did_paperless_switch_to_valkey/"
       }
     },
     {
@@ -541,7 +545,11 @@
         "archive_commit": "0c4cee7d9bbd5bad1d9ed9603718bba75cee5798",
         "video_playback_verified": false,
         "native_social_verified": false,
-        "concurrent_asset_change": true
+        "concurrent_asset_change": true,
+        "linkedin_embeds": 0,
+        "latest_cleanup_archive": "editorial/archives/2026-12-10-25-story-sprint/published-batch-01-linkedin-cleanup.json",
+        "latest_cleanup_commit": "0cb9a09f43f8cde669b9dea49c90ea1340895aaa",
+        "reddit_url": "https://www.reddit.com/r/nasdaq/comments/1yd5c25/zenatech_nasdaq_zena_highlights_quantum_os/"
       }
     },
     {
@@ -829,7 +837,11 @@
         "archive_commit": "0c4cee7d9bbd5bad1d9ed9603718bba75cee5798",
         "video_playback_verified": false,
         "native_social_verified": false,
-        "concurrent_asset_change": false
+        "concurrent_asset_change": false,
+        "linkedin_embeds": 0,
+        "latest_cleanup_archive": "editorial/archives/2026-12-10-25-story-sprint/published-batch-01-linkedin-cleanup.json",
+        "latest_cleanup_commit": "0cb9a09f43f8cde669b9dea49c90ea1340895aaa",
+        "reddit_url": "https://www.reddit.com/r/water/comments/1pxx5tl/lab_test_results_triple_pfas_vs_city_report/"
       }
     },
     {
@@ -968,7 +980,11 @@
         "archive_commit": "0c4cee7d9bbd5bad1d9ed9603718bba75cee5798",
         "video_playback_verified": false,
         "native_social_verified": false,
-        "concurrent_asset_change": false
+        "concurrent_asset_change": false,
+        "linkedin_embeds": 0,
+        "latest_cleanup_archive": "editorial/archives/2026-12-10-25-story-sprint/published-batch-01-linkedin-cleanup.json",
+        "latest_cleanup_commit": "0cb9a09f43f8cde669b9dea49c90ea1340895aaa",
+        "reddit_url": "https://www.reddit.com/r/robotics/comments/1w748bc/built_a_tendondriven_hand_exoskeleton_and_open/"
       }
     },
     {
@@ -1136,7 +1152,11 @@
         "archive_commit": "0c4cee7d9bbd5bad1d9ed9603718bba75cee5798",
         "video_playback_verified": false,
         "native_social_verified": false,
-        "concurrent_asset_change": false
+        "concurrent_asset_change": false,
+        "linkedin_embeds": 0,
+        "latest_cleanup_archive": "editorial/archives/2026-12-10-25-story-sprint/published-batch-01-linkedin-cleanup.json",
+        "latest_cleanup_commit": "0cb9a09f43f8cde669b9dea49c90ea1340895aaa",
+        "reddit_url": "https://www.reddit.com/r/informaq/comments/1ygzyoa/quobly_closes_140m_series_a_to_scale_silicon/"
       }
     },
     {
@@ -3796,7 +3816,6 @@
     },
     "blockers": [
       "Actual spoken English and video playback, native social rendering, final live responsive visual and independent rights QA",
-      "Historical batch 01 LinkedIn embeds need audit and replacement",
       "Three-repository archival and final production snapshot/Netlify deployment target verification"
     ],
     "link_checkpoint": {
@@ -4019,7 +4038,18 @@
       "linkedin_embeds": 0,
       "fully_certified": 0
     },
-    "editorial_policy": "LinkedIn may be used for news sourcing; never embed LinkedIn posts. Prior batch 01 may contain historical prohibited embed blocks and requires audit."
+    "editorial_policy": "Never embed LinkedIn posts; ordinary source hyperlinks permitted.",
+    "linkedin_cleanup": {
+      "corrected": 5,
+      "archive": "editorial/archives/2026-12-10-25-story-sprint/published-batch-01-linkedin-cleanup.json",
+      "commit": "0cb9a09f43f8cde669b9dea49c90ea1340895aaa",
+      "all_25_saved_embed_records_linkedin_count": 0
+    },
+    "final_publication_index": {
+      "path": "editorial/archives/2026-12-10-25-story-sprint/published-final-25-index.json",
+      "commit": "d3b017924c873788ea06485d5a7b7f083cdd3eef",
+      "count": 25
+    }
   },
   "retired_slots": [
     {
