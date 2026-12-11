@@ -1,0 +1,40 @@
+name: QBIT alternate video playback preflight
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/bv-48714-alt-video-qa.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright requests
+      - run: playwright install chromium
+      - run: |
+          python - <<'PY'
+          import json,requests
+          from playwright.sync_api import sync_playwright
+          with sync_playwright() as p:
+              b=p.chromium.launch(headless=True,args=['--no-sandbox','--autoplay-policy=no-user-gesture-required'])
+              for vid in ['JI87W4dMvvk','Zofit_RbJ4s']:
+                  out={'video':vid}
+                  page=b.new_page(viewport={'width':1280,'height':900})
+                  try:
+                      r=requests.get('https://www.youtube.com/oembed',params={'url':'https://www.youtube.com/watch?v='+vid,'format':'json'},timeout=15)
+                      out['oembed']=r.status_code
+                      out['title']=r.json().get('title') if r.ok else None
+                      page.goto('https://www.youtube.com/embed/'+vid+'?autoplay=1&mute=1&hl=en-US',wait_until='domcontentloaded',timeout=20000)
+                      try:page.locator('.ytp-large-play-button').first.click(timeout=5000)
+                      except Exception:pass
+                      page.wait_for_timeout(5000)
+                      out.update(page.evaluate("""() => ({time:document.querySelector('video')?.currentTime??null,paused:document.querySelector('video')?.paused??null,ready:document.querySelector('video')?.readyState??null,error:document.querySelector('.ytp-error-content-wrap')?.innerText??null})"""))
+                  except Exception as e:out['error']=str(e)[:300]
+                  print('BV_ALT '+json.dumps(out),flush=True)
+                  page.close()
+              b.close()
+          PY
