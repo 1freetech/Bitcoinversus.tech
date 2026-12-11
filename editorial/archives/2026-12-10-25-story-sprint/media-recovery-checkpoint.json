@@ -170,11 +170,11 @@
     {
       "number": 9,
       "social": {
-        "provider": "linkedin",
-        "url": "https://www.linkedin.com/posts/tier-iv-inc_tieriv-autonomousdriving-truck-activity-7436584309454671872-oap3",
-        "caption": "TIER IV's earlier semi-trailer pilot with Yamato Transport, separate from the Suzuyo program.",
-        "placement": "Adjacent to the relevant narrative in a distinct section",
-        "status": "Public individual post found; native rendering not yet verified"
+        "provider": "reddit",
+        "url": "https://www.reddit.com/r/Futurology/comments/1y4ji9h/44_of_us_truck_freight_tonnage_travels_less_than/",
+        "caption": "Community discussion of U.S. port-to-warehouse autonomous freight, not the Japanese trial.",
+        "placement": "Distinct relevant narrative section",
+        "status": "Individual post identified; native rendering unverified"
       },
       "video": {
         "url": "https://www.youtube.com/watch?v=HorirfS-Euc",
@@ -182,6 +182,13 @@
         "caption": "TIER IV engineer Simon Thompson explains Autoware's modular research platform at IEEE IV 2025, not footage of the upcoming Suzuyo trials.",
         "placement": "Distinct relevant technical section",
         "status": "Individual source identified; actual spoken English and playback not yet verified"
+      },
+      "previous_social_source": {
+        "provider": "linkedin",
+        "url": "https://www.linkedin.com/posts/tier-iv-inc_tieriv-autonomousdriving-truck-activity-7436584309454671872-oap3",
+        "caption": "TIER IV's earlier semi-trailer pilot with Yamato Transport, separate from the Suzuyo program.",
+        "placement": "Adjacent to the relevant narrative in a distinct section",
+        "status": "Public individual post found; native rendering not yet verified"
       }
     },
     {
@@ -194,6 +201,13 @@
         "status": "official individual video; spoken language and playback pending"
       },
       "social": {
+        "provider": "reddit",
+        "url": "https://www.reddit.com/r/WeirdWings/comments/1lngdho",
+        "caption": "Earlier community discussion of Electra's hybrid aircraft design; not the BOLD agreement.",
+        "placement": "Distinct relevant narrative section",
+        "status": "Individual post identified; native rendering unverified"
+      },
+      "previous_social_source": {
         "url": "https://www.linkedin.com/posts/electra-aero_clearing-the-el9-for-takeoff-with-fly-by-wire-activity-7434265306023337984-hCZf",
         "caption": "Electra discusses EL9 fly-by-wire and power reserves; earlier manufacturer claims, not certification.",
         "placement": "Adjacent to the relevant technical section, distinct from video and photograph",
@@ -227,6 +241,13 @@
         "status": "Individual source identified; actual spoken English, embed and playback still require independent verification"
       },
       "social": {
+        "provider": "reddit",
+        "url": "https://www.reddit.com/r/networking/comments/1wj7qfe/when_an_ai_fabric_loses_a_path_should_the_network/",
+        "caption": "Networking community discussion of AI Ethernet fabric resilience, not Dell'Oro market measurements.",
+        "placement": "Distinct relevant narrative section",
+        "status": "Individual post identified; native rendering unverified"
+      },
+      "previous_social_source": {
         "provider": "linkedin",
         "url": "https://www.linkedin.com/posts/delloro-group_datacenterswitch-aicluster-aibackendnetworks-activity-7467545597680472064-5v_s",
         "caption": "Dell'Oro's earlier Ethernet AI scale-out switch-market discussion, distinct from adapter revenue.",
@@ -254,11 +275,11 @@
     {
       "number": 14,
       "social": {
-        "url": "https://www.linkedin.com/posts/group14-technologies_supplychainsecurity-energyindependence-activity-7429952036961599489-vuAy",
-        "caption": "Group14's earlier manufacturing and regional supply-chain discussion.",
-        "placement": "Adjacent to the relevant technical section, distinct from video and photograph",
-        "status": "Individual source post identified; native rendering unverified",
-        "provider": "linkedin"
+        "provider": "reddit",
+        "url": "https://www.reddit.com/r/amprius/comments/1yfz70r/amprius_announces_multiyear_commercial_supply/",
+        "caption": "Community reaction to the Amprius–Group14 supply agreement; opinions are not independent commercial or technical validation.",
+        "placement": "Distinct relevant narrative section",
+        "status": "Individual post identified; native rendering unverified"
       },
       "video": {
         "url": "https://www.youtube.com/watch?v=D_WFXtz44pY",
@@ -266,6 +287,13 @@
         "caption": "Discussion of silicon-carbon anode energy density, swelling and Group14's composite structure; not independent validation of the December contract.",
         "placement": "In a distinct relevant technical narrative section",
         "status": "Individual source identified; actual spoken English, embed and playback still require independent verification"
+      },
+      "previous_social_source": {
+        "url": "https://www.linkedin.com/posts/group14-technologies_supplychainsecurity-energyindependence-activity-7429952036961599489-vuAy",
+        "caption": "Group14's earlier manufacturing and regional supply-chain discussion.",
+        "placement": "Adjacent to the relevant technical section, distinct from video and photograph",
+        "status": "Individual source post identified; native rendering unverified",
+        "provider": "linkedin"
       }
     },
     {
@@ -453,5 +481,6 @@
         "status": "Individual public post identified; native rendering pending"
       }
     }
-  ]
+  ],
+  "editorial_policy": "No LinkedIn post embeds. LinkedIn may be cited as a news source; retain prior candidate only in archive."
 }
