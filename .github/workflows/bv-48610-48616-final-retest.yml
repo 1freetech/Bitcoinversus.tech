@@ -1,0 +1,45 @@
+name: Five-story final link and AlphaFold social retest
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/bv-48610-48616-final-retest.yml']
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests playwright
+      - run: playwright install --with-deps chromium
+      - name: Verify links and corrected social embed
+        run: |
+          python - <<'PY'
+          import requests,json,concurrent.futures
+          from playwright.sync_api import sync_playwright
+          data=json.loads("[{\"id\":48610,\"url\":\"https://bitcoinversus.tech/2026/12/11/ercot-batch-zero-155-gw-large-load-grid-interconnection-december-2026/\",\"links\":[\"https://bitcoinversus.tech/2026/11/22/canaan-1gw-duval-county-texas-ercot-batch-zero-2026/\",\"https://bitcoinversus.tech/2026/09/29/cipher-digitals-3-2-gw-ercot-power-queue-turns-bitcoin-mining-sites-into-ai-capacity/\",\"https://bitcoinversus.tech/2026/11/06/ercot-texas-bitcoin-mining-sb6-emergency-power-cuts-november-2026/\",\"https://bitcoinversus.tech/2026/10/09/ercot-pushes-bitcoin-mines-toward-hardware-tested-grid-models/\"]},{\"id\":48612,\"url\":\"https://bitcoinversus.tech/2026/12/11/google-deepmind-alphafold-kinome-150-million-cell-signaling-december-2026/\",\"links\":[\"https://bitcoinversus.tech/2026/12/08/google-deepmind-cellgemma-cell-response-model-december-2026/\",\"https://bitcoinversus.tech/2026/11/18/el-capitan-elmerfold-10700-protein-structures-per-second-2026/\",\"https://bitcoinversus.tech/2026/12/10/oist-protein-engineering-enzyme-loop-cell-signaling-december-2026/\",\"https://bitcoinversus.tech/2026/11/19/boltz-110-million-series-a-ai-drug-discovery-molecular-tokens-2026/\"]},{\"id\":48613,\"url\":\"https://bitcoinversus.tech/2026/12/11/deepx-dx-newton-gpu-npu-robotics-software-ces-2027-december-2026/\",\"links\":[\"https://bitcoinversus.tech/2026/11/14/deepx-dx-m2-samsung-2nm-ai-chip-tape-out-5w-robotics-2026/\",\"https://bitcoinversus.tech/2026/10/05/semiconductors-lola-vision-200-hour-edge-ai-porting-compiler-lvs-250/\",\"https://bitcoinversus.tech/2026/10/15/intera-eagle-cognit-near-memory-edge-ai/\",\"https://bitcoinversus.tech/2026/10/15/google-synaptics-tease-new-low-power-edge-ai-chip/\"]},{\"id\":48615,\"url\":\"https://bitcoinversus.tech/2026/12/11/microsoft-iis-emergency-security-update-cve-2026-105519-december-2026/\",\"links\":[\"https://bitcoinversus.tech/2026/12/08/microsoft-exchange-owa-cve-2026-145693-emergency-mitigation-december-2026/\",\"https://bitcoinversus.tech/2026/11/29/microsoft-windows-server-2028-wsus-removal-enterprise-patch-management-november-2026/\",\"https://bitcoinversus.tech/2026/11/29/windows-server-2025-kb5138318-ipv6-route-timer-hotpatch-november-2026/\",\"https://bitcoinversus.tech/2026/11/05/microsoft-windows-october-2026-1100-cves-ai-patch-gap/\"]},{\"id\":48616,\"url\":\"https://bitcoinversus.tech/2026/12/11/fujitsu-kozuchi-physical-os-v1-multi-robot-coordination-december-2026/\",\"links\":[\"https://bitcoinversus.tech/2026/11/29/singapore-punggol-cleaning-robot-elevator-open-digital-platform-november-2026/\",\"https://bitcoinversus.tech/2026/12/08/osrtc-022-tcp-verification-reference-point-residuals/\",\"https://bitcoinversus.tech/2026/12/03/serve-robotics-shared-space-foundation-model-sidewalk-autonomy-december-2026/\",\"https://bitcoinversus.tech/2026/12/06/suzuki-mitra-modular-robot-base-february-2027-100-prototypes/\"]}]")
+          def http(url):
+              try:
+                  r=requests.get(url,timeout=20)
+                  return {"url":url,"http":r.status_code,"final":r.url}
+              except Exception as e:return {"url":url,"error":str(e)}
+          with concurrent.futures.ThreadPoolExecutor(max_workers=8) as ex:
+              for r in ex.map(http,[u for d in data for u in d["links"]]):print("BV_LINK "+json.dumps(r),flush=True)
+          d=next(x for x in data if x["id"]==48612)
+          with sync_playwright() as p:
+              b=p.chromium.launch(headless=True,args=["--no-sandbox"])
+              for w in [390,1440]:
+                  page=b.new_page(viewport={"width":w,"height":900})
+                  try:
+                      response=page.goto(d["url"],wait_until="domcontentloaded",timeout=25000)
+                      page.evaluate("window.scrollTo(0,document.body.scrollHeight/3)")
+                      page.wait_for_timeout(3500)
+                      info=page.evaluate("""() => ({width:document.documentElement.clientWidth,scrollWidth:document.documentElement.scrollWidth,frames:[...document.querySelectorAll('iframe')].map(x=>({src:x.src,w:x.getBoundingClientRect().width,h:x.getBoundingClientRect().height})),images:[...document.querySelectorAll('article img,main img')].filter(x=>x.src.includes('canonical')).map(x=>({src:x.src,loaded:x.complete&&x.naturalWidth>0}))})""")
+                      print("BV_RETEST "+json.dumps({"id":d["id"],"viewport":w,"http":response.status,**info}),flush=True)
+                  except Exception as e: print("BV_RETEST "+json.dumps({"id":d["id"],"viewport":w,"error":str(e)}),flush=True)
+                  finally:page.close()
+              b.close()
+          PY
