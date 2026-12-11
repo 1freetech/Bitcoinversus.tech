@@ -1,0 +1,40 @@
+name: Public verification 48146–48148
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/bv-48146-48148-public-qa.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  public:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests beautifulsoup4
+      - name: Unauthenticated public HTTP checks
+        run: |
+          python - <<'PY'
+          import requests, hashlib, json
+          from bs4 import BeautifulSoup
+          site='https://bitcoinversus.tech'
+          session=requests.Session()
+          session.headers['User-Agent']='BitcoinVersus editorial public QA/1.0'
+          data=[
+            (48146,'chandra-gravitational-lensing-black-hole-pair','30136d7e48393be7597e955cde577d2555811582e0c7f3601a1387bc1e226373','97e863c4b3cf56dfaf3566d8af3b88ffe09d6a54ae304a71b4fca34e49520e1a'),
+            (48147,'valkey-9-2-2-security-release',None,None),
+            (48148,'zenatech-drone-ai-chip-development',None,None)]
+          for post,slug,ch,ph in data:
+              out={'post':post}
+              try:
+                  r=session.get(f'{site}/2026/12/10/{slug}/',timeout=25); soup=BeautifulSoup(r.text,'html.parser')
+                  out.update(http=r.status_code,url=r.url,title=soup.title.get_text(strip=True) if soup.title else None,photo_present=f'{post}-photo-canonical.webp' in r.text,cover_present=f'{post}-cover-canonical.webp' in r.text,iframes=[x.get('src') for x in soup.find_all('iframe')],has_search=bool(soup.find('form',role='search') or soup.find('input',{'type':'search'})))
+                  for k,expected in [('cover',ch),('photo',ph)]:
+                      m=session.get(f'{site}/wp-content/uploads/2026/12/{post}-{k}-canonical.webp',timeout=25); h=hashlib.sha256(m.content).hexdigest();out[k]={'http':m.status_code,'mime':m.headers.get('content-type'),'bytes':len(m.content),'sha256':h,'matches':h==expected if expected else None}
+              except Exception as e: out['error']=str(e)
+              print('BV_PUBLIC '+json.dumps(out),flush=True)
+          PY
