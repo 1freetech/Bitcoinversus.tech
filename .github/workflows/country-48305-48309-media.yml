@@ -30,3 +30,5 @@ jobs:
           git add qa/country-media/48305-48309/
           git diff --cached --quiet || git commit -m "Record signed-out country publication verification"
           git push origin HEAD:refs/heads/qa/country-48305-48309-media
+
+# Retest title metadata and preserve absent H1 finding.
