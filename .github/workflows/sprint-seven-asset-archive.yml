@@ -44,10 +44,11 @@ jobs:
           dest.mkdir(parents=True,exist_ok=True)
           rows=[]
           names=[]
-          for n in (9,10,11,12,13,14,15):
+          for n in (16,17,18,19,20,21,22):
               names.append((f'story-{n:02}-cover-REVIEW.webp',(1200,630)))
-              names.append((f'story-{n:02}-photo-'+('FINAL-REVIEW.webp' if n in (12,) else 'REVIEW.webp'),(1200,800)))
-          names.extend([('qa-chart-15-MOBILE-REVIEW.webp',None),('qa-chart-15-REVIEW.webp',(1200,700))])
+              names.append((f'story-{n:02}-photo-'+('FINAL-REVIEW.webp' if n in (17,) else 'REVIEW.webp'),(1200,800)))
+          for n in (17,18,22):
+              names.extend([(f'qa-chart-{n:02}-MOBILE-REVIEW.webp',None),(f'qa-chart-{n:02}-REVIEW.webp',(1200,700))])
           for name,size in names:
               paths=list(root.rglob(name))
               assert len(paths)==1,(name,len(paths))
@@ -57,7 +58,7 @@ jobs:
                   dims=list(im.size)
               shutil.copyfile(paths[0],dest/name)
               rows.append(dict(filename=name,dimensions=dims,sha256=hashlib.sha256((dest/name).read_bytes()).hexdigest()))
-          (dest/'second-seven-asset-checks.json').write_text(json.dumps(rows,indent=2)+'\n')
+          (dest/'third-seven-asset-checks.json').write_text(json.dumps(rows,indent=2)+'\n')
           print(json.dumps(rows,indent=2))
           PY
           git config user.name "github-actions[bot]"
