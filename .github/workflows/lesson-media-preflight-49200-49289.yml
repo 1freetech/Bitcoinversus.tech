@@ -1,0 +1,46 @@
+name: Lesson media preflight 49200-49289
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/lesson-media-preflight-49200-49289.yml']
+permissions:
+  contents: read
+jobs:
+  media:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check public provider metadata and hosted image files
+        run: |
+          python - <<'PY'
+          import urllib.request, urllib.parse, json, concurrent.futures, hashlib
+          vids=["pcmYDn8H_Yc","03Imf4QA0BU","sNb4bBZrqvY","wKB3WxlX_Cc","76sUdPW7kuE","YK8l6ouXeNw","ANUeR7Un_wU","MlhgsLeX3So","AVtGgzddE4E","007_FmcyBvs"]
+          socials=["https://www.reddit.com/r/Semiconductors/comments/1dulx6u","https://bsky.app/profile/distrowatch.mastodon.social.ap.brid.gy/post/3mvkoryw22cb2","https://www.reddit.com/r/FiberOptics/comments/1y3dhtz/how_we_set_up_a_fluke_certifiber_pro_before_fiber/","https://www.reddit.com/r/ElectricalEngineers/comments/1xdgjps/regarding_ct_selection/","https://www.reddit.com/r/golang/comments/1r3if99/do_you_use_init_in_production/"]
+          def get(url):
+              with urllib.request.urlopen(urllib.request.Request(url,headers={'User-Agent':'Mozilla/5.0 (compatible; EditorialMediaQA/1.0)'}),timeout=20) as r:
+                  return r.status,r.read()
+          def video(v):
+              try:
+                  u='https://www.youtube.com/oembed?'+urllib.parse.urlencode({'url':'https://www.youtube.com/watch?v='+v,'format':'json'})
+                  st,raw=get(u);d=json.loads(raw)
+                  return dict(id=v,status=st,title=d.get('title'),author=d.get('author_name'),has_embed='iframe' in d.get('html',''))
+              except Exception as e: return dict(id=v,error=str(e))
+          def social(u):
+              try:
+                  ep='https://embed.reddit.com/services/oembed?url=' if 'reddit.com' in u else 'https://embed.bsky.app/oembed?url='
+                  st,raw=get(ep+urllib.parse.quote(u,safe=''));d=json.loads(raw)
+                  return dict(url=u,status=st,title=d.get('title'),provider=d.get('provider_name'),has_html=bool(d.get('html')))
+              except Exception as e:return dict(url=u,error=str(e))
+          def asset(v):
+              pid,kind=v
+              try:
+                  u=f'https://bitcoinversus.tech/wp-content/uploads/2026/12/{pid}-{kind}-v149.webp'
+                  st,raw=get(u)
+                  return dict(id=pid,kind=kind,status=st,bytes=len(raw),sha256=hashlib.sha256(raw).hexdigest(),webp=raw[:4]==b'RIFF' and raw[8:12]==b'WEBP')
+              except Exception as e: return dict(id=pid,kind=kind,error=str(e))
+          with concurrent.futures.ThreadPoolExecutor(max_workers=10) as pool:
+              for v in pool.map(video,vids):print('VIDEOQA '+json.dumps(v),flush=True)
+              for v in pool.map(social,socials):print('SOCIALQA '+json.dumps(v),flush=True)
+              for v in pool.map(asset,[(p,k) for p in [49200,49202,49203,49288,49289] for k in ['cover','photo','photo2']]):print('ASSETQA '+json.dumps(v),flush=True)
+          PY
