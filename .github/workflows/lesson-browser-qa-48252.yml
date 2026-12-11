@@ -1,0 +1,78 @@
+name: Published lesson browser QA (read only)
+on:
+  push:
+    branches: ['qa/lesson-48252-48256-photo-recovery']
+    paths: ['.github/workflows/lesson-browser-qa-48252.yml']
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install Pillow playwright && python -m playwright install chromium
+      - name: Public mobile and desktop QA
+        run: |
+          python - <<'PY'
+          import json, pathlib, base64, hashlib, urllib.request
+          from playwright.sync_api import sync_playwright
+          from PIL import Image
+          from io import BytesIO
+          urls=[
+          (48252,"osrust-013-fallible-iteration-try-fold-result-early-error"),
+          (48253,"ospcb-018-high-speed-via-stubs-backdrilling-resonance"),
+          (48254,"osfotc-022-connector-endface-inspection-contamination-acceptance"),
+          (48255,"osjava-014-sealed-types-permitted-subclasses-extension-boundaries"),
+          (48256,"osntc-057-bgp-route-flap-damping-penalty-decay-reachability")]
+          out=pathlib.Path("lesson-browser-qa");out.mkdir(exist_ok=True)
+          with sync_playwright() as p:
+              browser=p.chromium.launch(headless=True,args=["--autoplay-policy=no-user-gesture-required"])
+              for pid,slug in urls:
+                  url=f"https://bitcoinversus.tech/2026/12/10/{slug}/"
+                  report={"id":pid,"url":url,"devices":[]}
+                  for width,height in [(390,844),(1440,900)]:
+                      page=browser.new_page(viewport={"width":width,"height":height},ignore_https_errors=False)
+                      try:
+                          res=page.goto(url,wait_until="domcontentloaded",timeout=20000)
+                          page.locator("article").first.wait_for(timeout=10000)
+                          page.evaluate("window.scrollTo(0,document.body.scrollHeight)")
+                          page.wait_for_timeout(800)
+                          page.evaluate("window.scrollTo(0,0)")
+                          article=page.locator("article").first
+                          data=article.evaluate("""a=>({images:[...a.querySelectorAll('img')].map(i=>({src:i.currentSrc||i.src,ok:i.complete&&i.naturalWidth>0,alt:i.alt})),iframes:[...a.querySelectorAll('iframe')].map(i=>({src:i.src,title:i.title})),emptyLinks:[...a.querySelectorAll('a')].filter(x=>!x.textContent.trim()&&!x.querySelector('img,svg')).map(x=>x.outerHTML.slice(0,250)),width:document.documentElement.scrollWidth,viewport:innerWidth,internal:[...new Set([...a.querySelectorAll('a[href]')].map(x=>x.href).filter(x=>x.startsWith('https://bitcoinversus.tech/2026/')))]})""")
+                          data.update(viewportSize=[width,height],http=res.status)
+                          data["videoPlayback"]="not verified"
+                          if width==1440:
+                              for frame in page.frames:
+                                  if "youtube" in frame.url:
+                                      try:
+                                          frame.locator(".ytp-large-play-button").first.click(timeout=4000)
+                                          frame.wait_for_timeout(1500)
+                                          data["videoPlayback"]=frame.locator("video").first.evaluate("(v)=>({paused:v.paused,currentTime:v.currentTime,readyState:v.readyState,muted:v.muted})",timeout=4000)
+                                      except Exception as e:data["videoPlayback"]=str(e)[:200]
+                              data["internalHTTP"]=[]
+                              for link in data["internal"]:
+                                  try:
+                                      response=page.request.get(link,timeout=10000)
+                                      data["internalHTTP"].append([link,response.status])
+                                  except Exception as e:data["internalHTTP"].append([link,str(e)[:160]])
+                          page.screenshot(path=str(out/f"{pid}-{width}.png"),full_page=True,timeout=12000)
+                          # Small preview of top and full-page layout, for visual review.
+                          im=Image.open(out/f"{pid}-{width}.png").convert("RGB"); im.thumbnail((600,1800)); buff=BytesIO();im.save(buff,format="JPEG",quality=65); b=base64.b64encode(buff.getvalue()).decode()
+                          for i in range(0,len(b),8000): print(f"SHOT {pid} {width} {i//8000} "+b[i:i+8000],flush=True)
+                          report["devices"].append(data)
+                      except Exception as e:report["devices"].append({"viewportSize":[width,height],"error":str(e)})
+                      finally:page.close()
+                  print("RESULT "+json.dumps(report),flush=True)
+                  (out/f"{pid}.json").write_text(json.dumps(report,indent=2))
+              browser.close()
+          
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lesson-browser-qa-48252-48256
+          path: lesson-browser-qa/
