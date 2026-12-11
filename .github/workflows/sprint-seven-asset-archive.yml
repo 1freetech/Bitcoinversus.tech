@@ -44,10 +44,10 @@ jobs:
           dest.mkdir(parents=True,exist_ok=True)
           rows=[]
           names=[]
-          for n in (23,24,25):
+          for n in (3,):
               names.append((f'story-{n:02}-cover-REVIEW.webp',(1200,630)))
               names.append((f'story-{n:02}-photo-'+('FINAL-REVIEW.webp' if n in () else 'REVIEW.webp'),(1200,800)))
-          for n in (23,):
+          for n in ():
               names.extend([(f'qa-chart-{n:02}-MOBILE-REVIEW.webp',None),(f'qa-chart-{n:02}-REVIEW.webp',(1200,700))])
           for name,size in names:
               paths=list(root.rglob(name))
@@ -58,7 +58,37 @@ jobs:
                   dims=list(im.size)
               shutil.copyfile(paths[0],dest/name)
               rows.append(dict(filename=name,dimensions=dims,sha256=hashlib.sha256((dest/name).read_bytes()).hexdigest()))
-          (dest/'final-three-asset-checks.json').write_text(json.dumps(rows,indent=2)+'\n')
+          # Original unposted solar photographs remain applicable as contextual images.
+          from PIL import ImageDraw, ImageFont
+          markpath=list(root.rglob('approved-watermark-original.png'))
+          assert len(markpath)==1
+          with Image.open(markpath[0]) as original:
+              assert original.format=='PNG' and original.size==(2172,724)
+              mark=original.convert('RGB').resize((150,50),Image.Resampling.LANCZOS)
+          im=Image.new('RGB',(720,760),'#080808')
+          dr=ImageDraw.Draw(im)
+          fp='/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf'
+          fb='/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf'
+          f=ImageFont.truetype(fp,30); b=ImageFont.truetype(fb,36)
+          dr.text((30,28),'Michigan solar additions',font=b,fill='white')
+          dr.text((30,82),'Reported nameplate capacity (MW)',font=f,fill='#cccccc')
+          for i,(label,value) in enumerate([('Spring Creek',140),('Karn',80),('Blackman',2.5)]):
+              yy=150+i*143
+              dr.text((30,yy),label,font=b,fill='white')
+              dr.text((30,yy+48),f'{value:g} MW',font=f,fill='#39ff14')
+              dr.rectangle((30,yy+89,690,yy+115),fill='#252525')
+              dr.rectangle((30,yy+89,30+660*value/140,yy+115),fill='#39ff14')
+          dr.text((30,594),'Total: 222.5 MW',font=b,fill='white')
+          dr.text((30,646),'Source: Consumers Energy, Dec 7, 2026',font=ImageFont.truetype(fp,27),fill='#cccccc')
+          im.paste(mark,(12,704))
+          chart=dest/'qa-chart-03-replacement-MOBILE-REVIEW.webp'
+          im.save(chart,'WEBP',lossless=True,method=6)
+          with Image.open(chart) as check:
+              check.load()
+              assert check.size==(720,760) and check.format=='WEBP'
+              assert check.crop((12,704,162,754)).tobytes()==mark.tobytes()
+          rows.append(dict(filename=chart.name,dimensions=[720,760],sha256=hashlib.sha256(chart.read_bytes()).hexdigest(),watermark_pixel_match=True,source='Consumers Energy Dec 7 release',values_mw=[140,80,2.5]))
+          (dest/'replacement-three-asset-checks.json').write_text(json.dumps(rows,indent=2)+'\n')
           print(json.dumps(rows,indent=2))
           PY
           git config user.name "github-actions[bot]"
