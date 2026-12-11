@@ -1,0 +1,55 @@
+name: QBIT official recording QA
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/bv-48714-official-video-qa.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright requests beautifulsoup4
+      - run: playwright install chromium
+      - run: |
+          python - <<'PY'
+          import requests,json
+          from bs4 import BeautifulSoup
+          from playwright.sync_api import sync_playwright
+          vid='_aXXYxPGQz0'
+          url='https://www.youtube.com/watch?v='+vid
+          r=requests.get('https://www.youtube.com/oembed',params={'url':url,'format':'json'},timeout=20)
+          print('BV_OFFICIAL_OEMBED '+json.dumps({'http':r.status_code,'data':r.json() if r.ok else None}),flush=True)
+          with sync_playwright() as p:
+              b=p.chromium.launch(headless=True,args=['--autoplay-policy=no-user-gesture-required'])
+              page=b.new_page(locale='en-US')
+              for u in [url,'https://www.youtube.com/embed/'+vid+'?autoplay=1&mute=1']:
+                  out={'url':u}
+                  try:
+                      res=page.goto(u,wait_until='domcontentloaded',timeout=20000)
+                      out['http']=res.status
+                      for selector in ['button.ytp-large-play-button','button.ytp-play-button']:
+                          try:
+                              loc=page.locator(selector).first
+                              if loc.is_visible():loc.click(timeout=2000);break
+                          except Exception:pass
+                      page.wait_for_timeout(4000)
+                      out['first']=page.evaluate("""() => [...document.querySelectorAll('video')].map(v=>({time:v.currentTime,paused:v.paused,ready:v.readyState,tracks:[...v.textTracks].map(t=>t.language)}))""")
+                      page.wait_for_timeout(4000)
+                      out['second']=page.evaluate("""() => [...document.querySelectorAll('video')].map(v=>({time:v.currentTime,paused:v.paused,ready:v.readyState}))""")
+                      out['error']=page.locator('.ytp-error-content-wrap').first.inner_text(timeout=500) if page.locator('.ytp-error-content-wrap').count() else None
+                  except Exception as e:out['error']=str(e)[:300]
+                  print('BV_OFFICIAL '+json.dumps(out),flush=True)
+              page.goto('https://cms.illinois.gov/agency/media/video/videos.html',wait_until='domcontentloaded',timeout=20000)
+              page.wait_for_timeout(2500)
+              for f in page.frames:
+                  try:
+                      links=f.locator('a').evaluate_all("""els=>els.map(a=>({text:a.innerText,href:a.href})).filter(a=>/quantum|12.10.26|12.10.2026/i.test(a.text+' '+a.href)).slice(0,30)""")
+                      if links:print('BV_STATE_LINKS '+json.dumps(links),flush=True)
+                  except Exception:pass
+              b.close()
+          PY
