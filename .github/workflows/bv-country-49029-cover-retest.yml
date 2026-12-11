@@ -53,7 +53,7 @@ jobs:
                           page.wait_for_timeout(100)
                           if y>page.evaluate("document.body.scrollHeight"): break
                       page.wait_for_timeout(1500)
-                      result.update(page.evaluate("""()=>({h1:document.querySelector('h1')?.innerText,overflow:document.documentElement.scrollWidth>innerWidth,images:[...document.querySelectorAll('img')].filter(x=>/canonical\.webp|fuel-outlook\.webp/.test(x.currentSrc||x.src)).map(x=>({src:x.currentSrc||x.src,loaded:x.complete&&x.naturalWidth>0,width:x.getBoundingClientRect().width})),youtube:[...document.querySelectorAll('iframe')].filter(x=>x.src.includes('youtube')).map(x=>x.src),social:[...document.querySelectorAll('iframe,blockquote')].filter(x=>/reddit|twitter|bluesky|bsky/.test((x.src||'')+' '+x.className)).length,search:!!document.querySelector('input[type=search]')})"""))
+                      result.update(page.evaluate("""()=>({h1:document.querySelector('h1')?.innerText,overflow:document.documentElement.scrollWidth>innerWidth,images:[...document.querySelectorAll('img')].filter(x=>/canonical\.webp|fuel-outlook\.webp|maseru-cover-repaired\.webp/.test(x.currentSrc||x.src)).map(x=>({src:x.currentSrc||x.src,loaded:x.complete&&x.naturalWidth>0,width:x.getBoundingClientRect().width})),youtube:[...document.querySelectorAll('iframe')].filter(x=>x.src.includes('youtube')).map(x=>x.src),social:[...document.querySelectorAll('iframe,blockquote')].filter(x=>/reddit|twitter|bluesky|bsky/.test((x.src||'')+' '+x.className)).length,search:!!document.querySelector('input[type=search]')})"""))
                       page.screenshot(path=f"review/{id}-{width}.png",full_page=True,timeout=15000)
                       if width==1440:
                           try:
