@@ -1,0 +1,46 @@
+name: UltraLab preflight 48458
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/bv-48458-preflight.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests pillow
+      - name: Public media and link preflight
+        run: |
+          python - <<'PY'
+          import requests, json, hashlib, io, base64, concurrent.futures
+          from PIL import Image
+          data=json.loads("[{\"id\":48458,\"links\":[\"https://bitcoinversus.tech/2026/12/10/doe-cmap-ten-rural-microgrid-projects-six-states-december-2026/\",\"https://bitcoinversus.tech/2026/12/10/silicon-labs-antmicro-renode-virtual-hardware-32-node-december-2026/\",\"https://bitcoinversus.tech/2026/12/10/zayo-nevada-800-mile-open-access-middle-mile-fiber-december-2026/\",\"https://bitcoinversus.tech/2026/12/10/doe-30-universities-industrial-training-assessment-centers-december-2026/\"],\"media\":[\"https://bitcoinversus.tech/wp-content/uploads/2026/12/bv-48458-cover-canonical.webp\",\"https://bitcoinversus.tech/wp-content/uploads/2026/12/bv-48458-photo-canonical.webp\"],\"embeds\":[\"https://www.youtube.com/watch?v=KBv_AiFqWHw\",\"https://www.reddit.com/r/matlab/comments/1y307mf/not_everything_with_hardware_is_hil_what_are_you/\"]}]")
+          def work(d):
+              s=requests.Session()
+              s.headers['User-Agent']='BitcoinVersus editorial QA/1.0'
+              out={'id':d['id'],'links':{},'media':{},'embeds':{}}
+              for u in d['links']:
+                  try:
+                      r=s.get(u,timeout=12);out['links'][u]=r.status_code
+                  except Exception as e:out['links'][u]=str(e)
+              for u in [f"https://bitcoinversus.tech/wp-content/uploads/2026/12/bv-{d['id']}-cover-canonical.webp"]+d['media']:
+                  try:
+                      r=s.get(u,timeout=15);im=Image.open(io.BytesIO(r.content));im.load()
+                      out['media'][u]={'http':r.status_code,'format':im.format,'size':im.size,'sha256':hashlib.sha256(r.content).hexdigest()}
+                      if 'smartchart' in u: print('BV_CHART '+str(d['id'])+' '+base64.b64encode(r.content).decode(),flush=True)
+                  except Exception as e:out['media'][u]=str(e)
+              for u in d['embeds']:
+                  try:
+                      endpoint='https://www.youtube.com/oembed' if 'youtube.com' in u else 'https://www.reddit.com/oembed'
+                      r=s.get(endpoint,params={'url':u,'format':'json'},timeout=15)
+                      out['embeds'][u]={'http':r.status_code,'title':r.json().get('title') if r.ok else None}
+                  except Exception as e:out['embeds'][u]=str(e)
+              print('BV_PREFLIGHT '+json.dumps(out),flush=True)
+          with concurrent.futures.ThreadPoolExecutor(max_workers=5) as ex:list(ex.map(work,data))
+          PY
