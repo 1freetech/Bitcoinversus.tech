@@ -15,7 +15,7 @@ jobs:
         run: |
           python - <<'PY'
           import urllib.request, urllib.parse, json, concurrent.futures, hashlib
-          vids=["HQQpscCFEts","dHf3V3Uqm4w","pH1LeLEkh84","Sx9zG7wa4FA","HiFx_yWFbeM","Dtkv5i2nelk","9gFQAGjw1KY","Wf755546JhA","DQ2Ahs3RgnA","ykwF5IRlGyA"]
+          vids=["HQQpscCFEts","vnSX34YLjCo","PQ0umTqpQtQ","Sx9zG7wa4FA","HiFx_yWFbeM","Dtkv5i2nelk","9gFQAGjw1KY","Wf755546JhA","DQ2Ahs3RgnA","ykwF5IRlGyA"]
           socials=["https://www.reddit.com/r/BitcoinMining/comments/1nwby4r","https://www.reddit.com/r/bash/comments/197qss0","https://www.reddit.com/r/rust/comments/c1ib1l","https://www.reddit.com/r/networking/comments/192o5wj","https://www.reddit.com/r/learnjavascript/comments/18ct3ri"]
           def get(url):
               with urllib.request.urlopen(urllib.request.Request(url,headers={'User-Agent':'Mozilla/5.0 (compatible; EditorialMediaQA/1.0)'}),timeout=20) as r:
