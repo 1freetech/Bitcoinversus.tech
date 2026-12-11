@@ -1,0 +1,23 @@
+name: Bluesky embed preflight
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/bv-48220-48222-social-qa.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - run: |
+          python - <<'PY'
+          import urllib.request,urllib.parse,json
+          for u in ['https://bsky.app/profile/natenergy.nature.com/post/3muww4kegcr2k','https://bsky.app/profile/amoufarek.bsky.social/post/3lhoojygd5k2y']:
+              try:
+                  q='https://embed.bsky.app/oembed?'+urllib.parse.urlencode({'url':u})
+                  r=urllib.request.urlopen(q,timeout=15)
+                  d=json.load(r)
+                  print('BV_SOCIAL',json.dumps({'url':u,'http':r.status,'html':d.get('html','')[:500]}))
+              except Exception as e:print('BV_SOCIAL',json.dumps({'url':u,'error':str(e)}))
+          PY
