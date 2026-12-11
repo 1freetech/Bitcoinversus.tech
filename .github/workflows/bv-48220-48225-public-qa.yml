@@ -1,0 +1,45 @@
+name: Five-story public audit 48220-48225
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/bv-48220-48225-public-qa.yml']
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests beautifulsoup4 playwright
+      - run: playwright install --with-deps chromium
+      - name: Signed-out HTTP and browser audit
+        run: |
+          python - <<'PY'
+          import requests,json,concurrent.futures
+          from bs4 import BeautifulSoup
+          from playwright.sync_api import sync_playwright
+          data=json.loads("[{\"id\":48220,\"url\":\"https://bitcoinversus.tech/2026/12/10/adden-energy-pressure-free-solid-state-lithium-metal-cells-december-2026/\",\"slug\":\"adden-energy-pressure-free-solid-state-lithium-metal-cells-december-2026\",\"media\":[\"https://bitcoinversus.tech/wp-content/uploads/2026/12/bv-48220-photo-canonical.webp\",\"https://bitcoinversus.tech/wp-content/uploads/2026/12/48220-smartchart.webp\"],\"embeds\":[\"https://www.youtube.com/watch?v=W_gYQQu6oFI\",\"https://bsky.app/profile/natenergy.nature.com/post/3muww4kegcr2k\"]},{\"id\":48221,\"url\":\"https://bitcoinversus.tech/2026/12/10/edgecore-pantheon-sonic-800g-open-network-fabric-december-2026/\",\"slug\":\"edgecore-pantheon-sonic-800g-open-network-fabric-december-2026\",\"media\":[\"https://bitcoinversus.tech/wp-content/uploads/2026/12/bv-48221-photo-canonical.webp\",\"https://bitcoinversus.tech/wp-content/uploads/2026/12/48221-smartchart.webp\"],\"embeds\":[\"https://www.youtube.com/watch?v=pyHKiAMYGss\",\"https://www.reddit.com/r/networking/comments/1l2ptvo/\"]},{\"id\":48222,\"url\":\"https://bitcoinversus.tech/2026/12/10/gamestation-130-long-horizon-video-game-agent-benchmark-december-2026/\",\"slug\":\"gamestation-130-long-horizon-video-game-agent-benchmark-december-2026\",\"media\":[\"https://bitcoinversus.tech/wp-content/uploads/2026/12/bv-48222-photo-canonical.webp\"],\"embeds\":[\"https://www.youtube.com/watch?v=yoHcvrmEAN4\",\"https://bsky.app/profile/amoufarek.bsky.social/post/3lhoojygd5k2y\"]},{\"id\":48223,\"url\":\"https://bitcoinversus.tech/2026/12/10/d-rez-superconducting-ai-chip-minnesota-cryogenic-december-2026/\",\"slug\":\"d-rez-superconducting-ai-chip-minnesota-cryogenic-december-2026\",\"media\":[\"https://bitcoinversus.tech/wp-content/uploads/2026/12/bv-48223-photo-canonical.webp\"],\"embeds\":[\"https://www.youtube.com/watch?v=7MB5OWR4mTI\",\"https://www.reddit.com/r/askscience/comments/1wj4cnk/askscience_ama_series_hi_reddit_im_matthew/\"]},{\"id\":48225,\"url\":\"https://bitcoinversus.tech/2026/12/10/doe-30-universities-industrial-training-assessment-centers-december-2026/\",\"slug\":\"doe-30-universities-industrial-training-assessment-centers-december-2026\",\"media\":[\"https://bitcoinversus.tech/wp-content/uploads/2026/12/bv-48225-photo-canonical.webp\"],\"embeds\":[\"https://www.youtube.com/watch?v=ko5dSAkd9_s\",\"https://www.reddit.com/r/engineering/comments/rdknd7/are_energy_audits_useful/\"]}]")
+          def http(d):
+              r=requests.get(d['url'],timeout=25)
+              soup=BeautifulSoup(r.content,'html.parser')
+              out={'id':d['id'],'http':r.status_code,'url':r.url,'title':soup.title.get_text(strip=True) if soup.title else None,'cover':f"bv-{d['id']}-cover-canonical.webp" in r.text,'body_assets':{u:u.split('/')[-1] in r.text for u in d['media']},'embeds':[x.get('src') for x in soup.find_all('iframe')],'search':bool(soup.find('form',role='search') or soup.find('input',{'type':'search'}))}
+              print('BV_PUBLIC '+json.dumps(out),flush=True)
+          with concurrent.futures.ThreadPoolExecutor(max_workers=5) as ex:list(ex.map(http,data))
+          with sync_playwright() as p:
+              b=p.chromium.launch(headless=True,args=['--no-sandbox'])
+              for d in data:
+                  for w in [390,1440]:
+                      page=b.new_page(viewport={'width':w,'height':900})
+                      try:
+                          res=page.goto(d['url'],wait_until='domcontentloaded',timeout=25000)
+                          page.evaluate("window.scrollTo(0,document.body.scrollHeight/2)")
+                          page.wait_for_timeout(1800)
+                          info=page.evaluate("""() => ({width:document.documentElement.clientWidth,scrollWidth:document.documentElement.scrollWidth,search:!!document.querySelector('form[role=search],input[type=search]'),frames:[...document.querySelectorAll('iframe')].map(x=>({src:x.src,w:x.getBoundingClientRect().width,h:x.getBoundingClientRect().height})),images:[...document.querySelectorAll('article img,main img')].filter(x=>x.src.includes('canonical')||x.src.includes('smartchart')).map(x=>({src:x.src,loaded:x.complete&&x.naturalWidth>0,w:x.getBoundingClientRect().width}))})""")
+                          print('BV_BROWSER '+json.dumps({'id':d['id'],'viewport':w,'http':res.status,**info}),flush=True)
+                      except Exception as e:print('BV_BROWSER '+json.dumps({'id':d['id'],'viewport':w,'error':str(e)}),flush=True)
+                      finally:page.close()
+              b.close()
+          PY
