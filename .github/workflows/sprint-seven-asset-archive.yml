@@ -1,4 +1,4 @@
-name: Archive seven reviewed sprint image assets
+name: Archive next seven reviewed sprint image assets
 on:
   workflow_dispatch:
   push:
@@ -44,10 +44,10 @@ jobs:
           dest.mkdir(parents=True,exist_ok=True)
           rows=[]
           names=[]
-          for n in (1,2,4,5,6,7,8):
+          for n in (9,10,11,12,13,14,15):
               names.append((f'story-{n:02}-cover-REVIEW.webp',(1200,630)))
-              names.append((f'story-{n:02}-photo-'+('FINAL-REVIEW.webp' if n in (1,4) else 'REVIEW.webp'),(1200,800)))
-          names.extend([('story-01-xray-REVIEW.webp',(1200,1040)),('qa-chart-08-MOBILE-REVIEW.webp',None),('qa-chart-08-REVIEW.webp',(1200,700))])
+              names.append((f'story-{n:02}-photo-'+('FINAL-REVIEW.webp' if n in (12,) else 'REVIEW.webp'),(1200,800)))
+          names.extend([('qa-chart-15-MOBILE-REVIEW.webp',None),('qa-chart-15-REVIEW.webp',(1200,700))])
           for name,size in names:
               paths=list(root.rglob(name))
               assert len(paths)==1,(name,len(paths))
@@ -57,7 +57,7 @@ jobs:
                   dims=list(im.size)
               shutil.copyfile(paths[0],dest/name)
               rows.append(dict(filename=name,dimensions=dims,sha256=hashlib.sha256((dest/name).read_bytes()).hexdigest()))
-          (dest/'seven-asset-checks.json').write_text(json.dumps(rows,indent=2)+'\n')
+          (dest/'second-seven-asset-checks.json').write_text(json.dumps(rows,indent=2)+'\n')
           print(json.dumps(rows,indent=2))
           PY
           git config user.name "github-actions[bot]"
