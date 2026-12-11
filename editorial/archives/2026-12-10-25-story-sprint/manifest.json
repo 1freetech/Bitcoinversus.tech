@@ -1,6 +1,6 @@
 {
   "standard": "v14.7 FULL cumulative",
-  "status": "14 WordPress stories published and public HTTP verified; remaining slots held; full Super QA exceptions tracked",
+  "status": "21 WordPress stories published and public HTTP verified; slots 23–25 pending and 03 duplicate held; full Super QA exceptions tracked",
   "target": 25,
   "selection": "Fresh primary-source releases selected across technology beats; targeted main-repository keyword deduplication; uniform random rotation and exhaustive cross-repository/WordPress screening not certified. No rotation cursor advancement.",
   "slots": [
@@ -2237,17 +2237,17 @@
       "number": 16,
       "title": "Cellid Plans Glass and Plastic AR Waveguide Demonstrations at CES 2027",
       "category_id": 18,
-      "state": "text draft committed; full QA incomplete",
+      "state": "PUBLISHED_VERIFIED_HTTP_WITH_QA_EXCEPTIONS",
       "path": "editorial/archives/2026-12-10-25-story-sprint/16-cellid-ar-waveguides-ces-2027-DRAFT.md",
       "commit": "973feaa35ec7f8c409ec03f3a8ba396eec815b33",
       "words": 474,
       "source": "https://www.prnewswire.com/news-releases/cellid-to-showcase-latest-ar-waveguide-technology-and-next-generation-ar-glasses-at-ces-2027-302958376.html",
       "source_date": "2026-12-08",
       "missing": [
-        "final publication image rights and attribution placement",
-        "actual English video playback and native social rendering",
-        "final editorial and cross-repository duplicate/rotation certification",
-        "publication and three-repository archival"
+        "actual video playback and spoken English verification",
+        "native Reddit rendering",
+        "final live responsive visual QA and independent image rights review",
+        "three-repository archival"
       ],
       "text_audit": {
         "readback": true,
@@ -2357,13 +2357,28 @@
       },
       "duplicate": {
         "state": "targeted published WordPress search no obvious same-event result; not exhaustive"
+      },
+      "wordpress_id": 48375,
+      "publication": {
+        "url": "https://bitcoinversus.tech/2026/12/10/cellid-ar-waveguides-ces-2027/",
+        "status": "publish",
+        "featured_media": 48373,
+        "images": [
+          48374
+        ],
+        "public_http": 200,
+        "canonical_match": true,
+        "archive_commit": "e1f883bd41d1bfbc9f42b96ccfc3604720ae38e0",
+        "video_playback_verified": false,
+        "native_social_verified": false,
+        "linkedin_embeds": 0
       }
     },
     {
       "number": 17,
       "title": "Enphase Demonstrates 34.5 kV to 800 VDC Conversion for AI Data Centers",
       "category_id": 16,
-      "state": "text draft committed; full QA incomplete",
+      "state": "PUBLISHED_VERIFIED_HTTP_WITH_QA_EXCEPTIONS",
       "path": "editorial/archives/2026-12-10-25-story-sprint/17-enphase-34-5kv-800vdc-test-DRAFT.md",
       "commit": "2a34f6d5ece0a903c095e385e3a34497e3602530",
       "words": 451,
@@ -2371,10 +2386,10 @@
       "source_date": "2026-12-10",
       "internal_link_count": 4,
       "missing": [
-        "final publication image rights and attribution placement",
-        "actual English video playback and native social rendering",
-        "final editorial and cross-repository duplicate/rotation certification",
-        "publication and three-repository archival"
+        "actual video playback and spoken English verification",
+        "native Reddit rendering",
+        "final live responsive visual QA and independent image rights review",
+        "three-repository archival"
       ],
       "text_audit": {
         "readback": true,
@@ -2458,6 +2473,12 @@
           "status": "official individual video, September 8 2026; playback and speech pending"
         },
         "social": {
+          "provider": "reddit",
+          "url": "https://www.reddit.com/r/EEPowerElectronics/comments/1s3d2p1/day_2_apec_direct_800_v_to_12_v_vs_twostage/",
+          "caption": "Earlier discussion of alternative 800 V DC conversion topologies; not Enphase test data.",
+          "status": "Individual public post identified; native rendering unverified"
+        },
+        "previous_social_source": {
           "url": "https://www.linkedin.com/posts/enphase-energy_the-data-center-industry-is-converging-on-activity-7503437583302004738-hWB6",
           "caption": "Enphase's earlier discussion of 800 VDC architecture.",
           "placement": "After the opening discussion",
@@ -2501,13 +2522,29 @@
       },
       "duplicate": {
         "state": "targeted published WordPress search no obvious same-event result; not exhaustive"
+      },
+      "wordpress_id": 48401,
+      "publication": {
+        "url": "https://bitcoinversus.tech/2026/12/10/enphase-34-5kv-800vdc-test/",
+        "status": "publish",
+        "featured_media": 48377,
+        "images": [
+          48382,
+          48380
+        ],
+        "public_http": 200,
+        "canonical_match": true,
+        "archive_commit": "e1f883bd41d1bfbc9f42b96ccfc3604720ae38e0",
+        "video_playback_verified": false,
+        "native_social_verified": false,
+        "linkedin_embeds": 0
       }
     },
     {
       "number": 18,
       "title": "PowerCompute Mines 9.6 Bitcoin in November as Active Hashrate Reaches 850 PH/s",
       "category_id": 1,
-      "state": "text draft committed; full QA incomplete",
+      "state": "PUBLISHED_VERIFIED_HTTP_WITH_QA_EXCEPTIONS",
       "path": "editorial/archives/2026-12-10-25-story-sprint/18-powercompute-november-2026-production-DRAFT.md",
       "commit": "e0fcc9d1bd038e5cc988c32927f78b6022314b8a",
       "words": 442,
@@ -2515,10 +2552,10 @@
       "source_date": "2026-12-10",
       "internal_link_count": 4,
       "missing": [
-        "final publication image rights and attribution placement",
-        "actual English video playback and native social rendering",
-        "final editorial and cross-repository duplicate/rotation certification",
-        "publication and three-repository archival"
+        "actual video playback and spoken English verification",
+        "native Reddit rendering",
+        "final live responsive visual QA and independent image rights review",
+        "three-repository archival"
       ],
       "text_audit": {
         "readback": true,
@@ -2658,13 +2695,29 @@
       },
       "duplicate": {
         "state": "targeted published WordPress search no obvious same-event result; not exhaustive"
+      },
+      "wordpress_id": 48407,
+      "publication": {
+        "url": "https://bitcoinversus.tech/2026/12/10/powercompute-november-2026-production/",
+        "status": "publish",
+        "featured_media": 48404,
+        "images": [
+          48406,
+          48405
+        ],
+        "public_http": 200,
+        "canonical_match": true,
+        "archive_commit": "e1f883bd41d1bfbc9f42b96ccfc3604720ae38e0",
+        "video_playback_verified": false,
+        "native_social_verified": false,
+        "linkedin_embeds": 0
       }
     },
     {
       "number": 19,
       "title": "Viasat Wins Contract Worth Up to $2.6 Billion for Equatys Satellite Network",
       "category_id": 9,
-      "state": "text draft committed; full QA incomplete",
+      "state": "PUBLISHED_VERIFIED_HTTP_WITH_QA_EXCEPTIONS",
       "path": "editorial/archives/2026-12-10-25-story-sprint/19-viasat-equatys-160-satellites-DRAFT.md",
       "commit": "71064a1339fdd5457c09e3d8b09e3982e9df1a7e",
       "words": 449,
@@ -2672,10 +2725,10 @@
       "source_date": "2026-12-09",
       "internal_link_count": 4,
       "missing": [
-        "final publication image rights and attribution placement",
-        "actual English video playback and native social rendering",
-        "final editorial and cross-repository duplicate/rotation certification",
-        "publication and three-repository archival"
+        "actual video playback and spoken English verification",
+        "native Reddit rendering",
+        "final live responsive visual QA and independent image rights review",
+        "three-repository archival"
       ],
       "text_audit": {
         "readback": true,
@@ -2756,18 +2809,30 @@
       "media_candidate_record": {
         "number": 19,
         "video": {
-          "url": "https://www.youtube.com/watch?v=MwT6Py9lvYE",
-          "source": "https://wia.org/webinar-replay-satellite-direct-to-device/",
-          "caption": "Wireless Infrastructure Association's September 2026 satellite direct-to-device webinar with named industry analysts.",
-          "placement": "In a distinct relevant technical narrative section",
-          "status": "Individual source identified; actual spoken English, embed and playback still require independent verification"
+          "url": "https://www.youtube.com/watch?v=Qmkny0Uq5YM",
+          "source": "https://gsoa.space/webinar/the-game-changer-of-direct-to-device-satellite-connectivity/",
+          "caption": "GSOA webinar on direct-to-device satellite connectivity, predating the Equatys contract.",
+          "status": "Official webinar source identified; actual playback and language unverified"
         },
         "social": {
+          "provider": "reddit",
+          "url": "https://www.reddit.com/r/SES_Satellites/comments/1r3j7nb/bridging_satellite_and_cellular_ses_and_lynk_team/",
+          "caption": "Earlier coverage of SES and Lynk direct-to-device connectivity, a separate project from Equatys.",
+          "status": "Individual public post identified; native rendering unverified"
+        },
+        "previous_social_source": {
           "provider": "linkedin",
           "url": "https://www.linkedin.com/posts/viasat_wsbw-viasat-equatys-activity-7505316560060862464-5rPv",
           "caption": "Viasat's earlier Equatys co-founder agreement and shared infrastructure rationale, distinct from the December contract.",
           "placement": "Distinct relevant narrative section",
           "status": "Individual public post identified; native rendering pending"
+        },
+        "previous_video": {
+          "url": "https://www.youtube.com/watch?v=MwT6Py9lvYE",
+          "source": "https://wia.org/webinar-replay-satellite-direct-to-device/",
+          "caption": "Wireless Infrastructure Association's September 2026 satellite direct-to-device webinar with named industry analysts.",
+          "placement": "In a distinct relevant technical narrative section",
+          "status": "Individual source identified; actual spoken English, embed and playback still require independent verification"
         }
       },
       "external_media_qa": {
@@ -2784,13 +2849,28 @@
       },
       "duplicate": {
         "state": "targeted published WordPress search no obvious same-event result; not exhaustive"
+      },
+      "wordpress_id": 48419,
+      "publication": {
+        "url": "https://bitcoinversus.tech/2026/12/10/viasat-equatys-160-satellites/",
+        "status": "publish",
+        "featured_media": 48416,
+        "images": [
+          48418
+        ],
+        "public_http": 200,
+        "canonical_match": true,
+        "archive_commit": "e1f883bd41d1bfbc9f42b96ccfc3604720ae38e0",
+        "video_playback_verified": false,
+        "native_social_verified": false,
+        "linkedin_embeds": 0
       }
     },
     {
       "number": 20,
       "title": "NetDragon and MTN Ghana Complete AI Game Development Bootcamp",
       "category_id": 20,
-      "state": "text draft committed; full QA incomplete",
+      "state": "PUBLISHED_VERIFIED_HTTP_WITH_QA_EXCEPTIONS",
       "path": "editorial/archives/2026-12-10-25-story-sprint/20-netdragon-mtn-ghana-ai-game-development-DRAFT.md",
       "commit": "d913f394ea14ae8a964dd23726d36b846ba378c3",
       "words": 461,
@@ -2798,10 +2878,10 @@
       "source_date": "2026-12-09",
       "internal_link_count": 4,
       "missing": [
-        "final publication image rights and attribution placement",
-        "actual English video playback and native social rendering",
-        "final editorial and cross-repository duplicate/rotation certification",
-        "publication and three-repository archival"
+        "actual video playback and spoken English verification",
+        "native Reddit rendering",
+        "final live responsive visual QA and independent image rights review",
+        "three-repository archival"
       ],
       "text_audit": {
         "readback": true,
@@ -2910,13 +2990,28 @@
       },
       "duplicate": {
         "state": "targeted published WordPress search no obvious same-event result; not exhaustive"
+      },
+      "wordpress_id": 48425,
+      "publication": {
+        "url": "https://bitcoinversus.tech/2026/12/10/netdragon-mtn-ghana-ai-game-development/",
+        "status": "publish",
+        "featured_media": 48423,
+        "images": [
+          48424
+        ],
+        "public_http": 200,
+        "canonical_match": true,
+        "archive_commit": "e1f883bd41d1bfbc9f42b96ccfc3604720ae38e0",
+        "video_playback_verified": false,
+        "native_social_verified": false,
+        "linkedin_embeds": 0
       }
     },
     {
       "number": 21,
       "title": "Franklin Sports Launches 44-Hole Pickleball With Redesigned Shell and Airflow Geometry",
       "category_id": 25,
-      "state": "text draft committed; full QA incomplete",
+      "state": "PUBLISHED_VERIFIED_HTTP_WITH_QA_EXCEPTIONS",
       "path": "editorial/archives/2026-12-10-25-story-sprint/21-franklin-x44-pickleball-engineering-DRAFT.md",
       "commit": "a189a2eab8e1608050ba22778526a49d40152239",
       "words": 479,
@@ -2924,10 +3019,10 @@
       "source_date": "2026-12-08",
       "internal_link_count": 2,
       "missing": [
-        "final publication image rights and attribution placement",
-        "actual English video playback and native social rendering",
-        "final editorial and cross-repository duplicate/rotation certification",
-        "publication and three-repository archival"
+        "actual video playback and spoken English verification",
+        "native Reddit rendering",
+        "final live responsive visual QA and independent image rights review",
+        "three-repository archival"
       ],
       "text_audit": {
         "readback": true,
@@ -3041,23 +3136,38 @@
       },
       "duplicate": {
         "state": "targeted published WordPress search no obvious same-event result; not exhaustive"
+      },
+      "wordpress_id": 48432,
+      "publication": {
+        "url": "https://bitcoinversus.tech/2026/12/10/franklin-x44-pickleball-engineering/",
+        "status": "publish",
+        "featured_media": 48429,
+        "images": [
+          48430
+        ],
+        "public_http": 200,
+        "canonical_match": true,
+        "archive_commit": "e1f883bd41d1bfbc9f42b96ccfc3604720ae38e0",
+        "video_playback_verified": false,
+        "native_social_verified": false,
+        "linkedin_embeds": 0
       }
     },
     {
       "number": 22,
       "title": "Marvell Samples Active Electrical Cables With Up to 12-Meter Reach at 800 Gbps",
       "category_id": 9,
-      "state": "text draft committed; full QA incomplete",
+      "state": "PUBLISHED_VERIFIED_HTTP_WITH_QA_EXCEPTIONS",
       "path": "editorial/archives/2026-12-10-25-story-sprint/22-marvell-active-electrical-cable-product-line-DRAFT.md",
       "commit": "142cc7c28f862383e28bbab3c0fd7a98643e8aa1",
       "words": 478,
       "source": "https://www.marvell.com/company/newsroom/marvell-introduces-industry-leading-active-electrical-cable-product-line.html",
       "source_date": "2026-12-08",
       "missing": [
-        "final publication image rights and attribution placement",
-        "actual English video playback and native social rendering",
-        "final editorial and cross-repository duplicate/rotation certification",
-        "publication and three-repository archival"
+        "actual video playback and spoken English verification",
+        "native Reddit rendering",
+        "final live responsive visual QA and independent image rights review",
+        "three-repository archival"
       ],
       "text_audit": {
         "readback": true,
@@ -3148,6 +3258,12 @@
           "status": "official individual technical demo with named presenter; playback and spoken language pending"
         },
         "social": {
+          "provider": "reddit",
+          "url": "https://www.reddit.com/r/datacenter/comments/1khvtyx",
+          "caption": "Community discussion of copper and optical AI networking, including active electrical cables; not validated Marvell specifications.",
+          "status": "Individual public post identified; native rendering unverified"
+        },
+        "previous_social_source": {
           "url": "https://www.linkedin.com/posts/marvell_introducing-the-golden-cable-initiative-activity-7434281637015711744-UWvH",
           "caption": "Marvell's earlier Golden Cable Initiative announcement.",
           "placement": "After the introduction",
@@ -3191,6 +3307,22 @@
       },
       "duplicate": {
         "state": "targeted published WordPress search no obvious same-event result; not exhaustive"
+      },
+      "wordpress_id": 48443,
+      "publication": {
+        "url": "https://bitcoinversus.tech/2026/12/10/marvell-active-electrical-cable-product-line/",
+        "status": "publish",
+        "featured_media": 48436,
+        "images": [
+          48442,
+          48440
+        ],
+        "public_http": 200,
+        "canonical_match": true,
+        "archive_commit": "e1f883bd41d1bfbc9f42b96ccfc3604720ae38e0",
+        "video_playback_verified": false,
+        "native_social_verified": false,
+        "linkedin_embeds": 0
       }
     },
     {
@@ -3624,11 +3756,11 @@
       },
       "scope": "Existing Astro production snapshot only; 25 draft routes not included; latest manifest commit not yet built",
       "latest_normal_build": {
-        "run": 7803,
-        "id": 48659998067,
+        "run": 7830,
+        "id": 48688332850,
         "conclusion": "success",
-        "commit": "5d10ea4b2f715ea76defbf09584bd900e0ad0b63",
-        "scope": "existing production snapshot only"
+        "commit": "b3516dbc87c7dd859a838b6bf11116d3ad55193d",
+        "scope": "existing snapshot, not final live publication snapshot"
       },
       "subsequent_build_7774": {
         "id": 48645480837,
@@ -3710,7 +3842,7 @@
       "charts_mobile_visual_inspected": 7,
       "charts_final_qa": 0,
       "isolated_draft_routes_pass": 25,
-      "live_published": 14,
+      "live_published": 21,
       "public_link_placements_pass": 100,
       "public_unique_links_pass": 91,
       "media_fixture_browser_checks_pass": 50,
@@ -3722,8 +3854,8 @@
       "attribution_records_prepared": 51,
       "social_oembed_verified": 10,
       "duplicate_slots": 1,
-      "remaining_new_story_candidates": 10,
-      "public_http_verified": 14
+      "remaining_new_story_candidates": 3,
+      "public_http_verified": 21
     },
     "asset_qa": {
       "workflow": "https://github.com/1freetech/Bitcoinversus.tech/actions/runs/48588559124",
@@ -3867,16 +3999,16 @@
       "exhaustive_cross_repository_and_rotation_certification": false
     },
     "latest_publication": {
-      "batch": "02",
+      "batch": "03",
       "count": 7,
-      "cumulative": 14,
-      "archive": "editorial/archives/2026-12-10-25-story-sprint/published-batch-02-seven.json",
-      "commit": "1faa9edee8c71a5b448d6d7c0480206483e3727b",
+      "cumulative": 21,
+      "archive": "editorial/archives/2026-12-10-25-story-sprint/published-batch-03-seven.json",
+      "commit": "e1f883bd41d1bfbc9f42b96ccfc3604720ae38e0",
       "all_public_http": 200,
       "canonical_match": 7,
       "linkedin_embeds": 0,
       "fully_certified": 0
     },
-    "editorial_policy": "LinkedIn may be used for news sourcing; never embed LinkedIn posts in new stories."
+    "editorial_policy": "LinkedIn may be used for news sourcing; never embed LinkedIn posts."
   }
 }
