@@ -1,0 +1,63 @@
+name: Country draft media and embed preflight
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/bv-country-49003-49007-preflight.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    strategy:
+      fail-fast: false
+      matrix:
+        post: [49003,49004,49005,49006,49007]
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests playwright
+      - run: python -m playwright install chromium --with-deps
+      - name: Verify hosted assets and actual video playback
+        env:
+          POST: ${{ matrix.post }}
+        run: |
+          python - <<'PY'
+          import os,json,hashlib,requests
+          from playwright.sync_api import sync_playwright
+          post=int(os.environ["POST"])
+          videos={49003:"7G4ipM2qjfw",49004:"v1BMWczn7JM",49005:"XiUOBdEUqjY",49006:"s8qnzJn0j5I",49007:"fafsQZGEje8"}
+          expected={49003:["bab6510ba17b8990dfd57327531be90181ffa4886028820cd23e7d99cdc885e4","d75a7d517557024a2edeae21033fd62cd88bce32a829e65fd5927518e6b0ec02"],49004:["669d4ec26f382de42e6980b292c1266459701cef73786b13ec1b3a4d0f78895b","eb2d8d8b84a762c87fec25525cd08e269256e2761bd92637ad5b37c4e9061fb2"],49005:["65cec32f85445660180bd31f8d0b3c88f8e620f496101925d5f857f587fad25f","f3499f2eee4f063a5531cc8b5a97ed62b0f2c84a51e3f97f2602148e5c281287"],49006:["f8010176c9def968ad9b01da3b3e84f33ae24450d1949fa4c55aa7627e13eb28","5dc97c2db2967e94da2ce718c86b5ad25c7a4dc5160b5e392e1b4a1265aa1de6"],49007:["f7f3b5be805eba530178b25d4c978ee4f836102e329e8441defae03dba8a9d31","f1b857e1db6d01f8ecbb571ab960aa9b817849eaf6ac08dce3ece8274c409d0c"]}
+          names=[f"{post}-cover-canonical.webp",f"{post}-photo-canonical.webp"]
+          result={"post":post,"assets":[]}
+          for name,sha in zip(names,expected[post]):
+              try:
+                  r=requests.get("https://bitcoinversus.tech/wp-content/uploads/2026/12/"+name,timeout=25)
+                  result["assets"].append({"file":name,"status":r.status_code,"match":hashlib.sha256(r.content).hexdigest()==sha})
+              except Exception as e: result["assets"].append({"file":name,"error":str(e)})
+          vid=videos[post]
+          try:
+              r=requests.get("https://www.youtube.com/oembed",params={"url":"https://www.youtube.com/watch?v="+vid,"format":"json"},timeout=20)
+              result["oembed"]={"status":r.status_code,"title":r.json().get("title") if r.ok else None}
+          except Exception as e:result["oembed_error"]=str(e)
+          with sync_playwright() as p:
+              browser=p.chromium.launch(headless=True,args=["--autoplay-policy=no-user-gesture-required"])
+              page=browser.new_page()
+              for domain in ["www.youtube.com","www.youtube-nocookie.com"]:
+                  try:
+                      response=page.goto("https://"+domain+"/embed/"+vid+"?autoplay=1&mute=1",wait_until="domcontentloaded",timeout=25000)
+                      page.wait_for_timeout(2500)
+                      video=page.locator("video").first
+                      if not video.count():
+                          page.locator(".ytp-large-play-button").first.click(timeout=5000)
+                      a=video.evaluate("(v)=>({time:v.currentTime,paused:v.paused,readyState:v.readyState})",timeout=6000)
+                      page.wait_for_timeout(3000)
+                      b=video.evaluate("(v)=>({time:v.currentTime,paused:v.paused,readyState:v.readyState})",timeout=6000)
+                      result.setdefault("playback",[]).append({"domain":domain,"status":response.status,"first":a,"last":b,"progress":b["time"]>a["time"] and not b["paused"]})
+                      if b["time"]>a["time"] and not b["paused"]: break
+                  except Exception as e:result.setdefault("playback",[]).append({"domain":domain,"error":str(e)[:400]})
+              browser.close()
+          print("BV_PREFLIGHT "+json.dumps(result),flush=True)
+          PY
