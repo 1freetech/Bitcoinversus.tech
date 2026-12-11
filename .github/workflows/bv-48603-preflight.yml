@@ -1,0 +1,46 @@
+name: Treble preflight 48603
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/bv-48603-preflight.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests pillow
+      - name: Public media and link preflight
+        run: |
+          python - <<'PY'
+          import requests, json, hashlib, io, base64, concurrent.futures
+          from PIL import Image
+          data=json.loads("[{\"id\":48603,\"links\":[\"https://bitcoinversus.tech/2026/11/07/ai2-toyblocks-85336-simulated-robot-training-demonstrations-2026/\",\"https://bitcoinversus.tech/2026/09/27/flexiv-rizon-4-displayport-insertion-nvidia-isaac/\",\"https://bitcoinversus.tech/2026/11/15/michigan-prism-robot-control-92-5-percent-walking-survival-2026/\",\"https://bitcoinversus.tech/2026/11/06/mit-uq-daaam-robot-memory-uncertainty-object-correction-2026/\"],\"media\":[\"https://bitcoinversus.tech/wp-content/uploads/2026/12/bv-48603-cover-canonical.webp\",\"https://bitcoinversus.tech/wp-content/uploads/2026/12/bv-48603-photo-canonical.webp\"],\"embeds\":[\"https://www.youtube.com/watch?v=JFx-vZzYk1g\",\"https://www.reddit.com/r/robotics/comments/1yg3r8t/generalized_cross_correlation_algorithm_writeup/\"]}]")
+          def work(d):
+              s=requests.Session()
+              s.headers['User-Agent']='BitcoinVersus editorial QA/1.0'
+              out={'id':d['id'],'links':{},'media':{},'embeds':{}}
+              for u in d['links']:
+                  try:
+                      r=s.get(u,timeout=12);out['links'][u]=r.status_code
+                  except Exception as e:out['links'][u]=str(e)
+              for u in [f"https://bitcoinversus.tech/wp-content/uploads/2026/12/bv-{d['id']}-cover-canonical.webp"]+d['media']:
+                  try:
+                      r=s.get(u,timeout=15);im=Image.open(io.BytesIO(r.content));im.load()
+                      out['media'][u]={'http':r.status_code,'format':im.format,'size':im.size,'sha256':hashlib.sha256(r.content).hexdigest()}
+                      if 'smartchart' in u: print('BV_CHART '+str(d['id'])+' '+base64.b64encode(r.content).decode(),flush=True)
+                  except Exception as e:out['media'][u]=str(e)
+              for u in d['embeds']:
+                  try:
+                      endpoint='https://www.youtube.com/oembed' if 'youtube.com' in u else 'https://www.reddit.com/oembed'
+                      r=s.get(endpoint,params={'url':u,'format':'json'},timeout=15)
+                      out['embeds'][u]={'http':r.status_code,'title':r.json().get('title') if r.ok else None}
+                  except Exception as e:out['embeds'][u]=str(e)
+              print('BV_PREFLIGHT '+json.dumps(out),flush=True)
+          with concurrent.futures.ThreadPoolExecutor(max_workers=5) as ex:list(ex.map(work,data))
+          PY
