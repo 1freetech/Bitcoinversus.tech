@@ -1,0 +1,59 @@
+name: Five published lessons browser QA (read only)
+on:
+  push:
+    branches: ['qa/lesson-48252-48256-photo-recovery']
+    paths: ['.github/workflows/lesson-browser-qa-48604.yml']
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install Pillow playwright && python -m playwright install chromium
+      - name: Parallel signed-out desktop and mobile checks
+        run: |
+          python - <<'PY'
+          import asyncio,json,base64,io
+          from playwright.async_api import async_playwright
+          from PIL import Image, ImageOps
+          rows=[(48604,"osrust-014-disjoint-mutable-slices-split-at-mut"),(48605,"osnec-016-ospf-area-summarization-prefix-boundaries"),(48606,"ospcb-019-differential-pair-skew-electrical-length-delay"),(48607,"ositc-022-windows-sleepstudy-modern-standby-battery-drain"),(48608,"osfec-022-windowed-watchdog-early-refresh-timing-margins")]
+          async def inspect(browser,pid,slug,w,h):
+              page=await browser.new_page(viewport={"width":w,"height":h})
+              result={"id":pid,"viewport":w}
+              try:
+                  res=await page.goto("https://bitcoinversus.tech/2026/12/11/"+slug+"/",wait_until="domcontentloaded",timeout=22000)
+                  result["http"]=res.status
+                  article=page.locator("article").first
+                  await article.wait_for(timeout=8000)
+                  await article.evaluate("a=>{for(const i of a.querySelectorAll('img')) i.loading='eager'; for(const f of a.querySelectorAll('iframe')) f.loading='eager'}")
+                  await page.wait_for_timeout(2500)
+                  result.update(await article.evaluate("""a=>({viewport:innerWidth,documentWidth:document.documentElement.scrollWidth,images:[...a.querySelectorAll('img')].map(i=>({src:i.currentSrc||i.src,ok:i.complete&&i.naturalWidth>0})),frames:[...a.querySelectorAll('iframe')].map(i=>i.src),search:!!document.querySelector('form[role="search"],input[type="search"]'),emptyParagraphs:[...a.querySelectorAll('p')].filter(p=>!p.textContent.trim()&&!p.querySelector('img,iframe')).length,codeOverflow:[...a.querySelectorAll('code')].filter(e=>e.getBoundingClientRect().right>innerWidth).length})"""))
+                  result["videoPlayback"]="not verified"
+                  if w==1440:
+                      for frame in page.frames:
+                          if "youtube" in frame.url:
+                              try:
+                                  await frame.locator(".ytp-large-play-button").first.click(timeout=3500)
+                                  await page.wait_for_timeout(2000)
+                                  result["videoPlayback"]=await frame.locator("video").first.evaluate("(v)=>({paused:v.paused,currentTime:v.currentTime,readyState:v.readyState})",timeout=3000)
+                              except Exception as e:result["videoPlayback"]=str(e)[:200]
+                  shot=await page.screenshot(full_page=True,timeout=10000)
+                  im=Image.open(io.BytesIO(shot)).convert("RGB");im.thumbnail((480,1800))
+                  out=io.BytesIO();im.save(out,"JPEG",quality=60)
+                  b=base64.b64encode(out.getvalue()).decode()
+                  for i in range(0,len(b),8000):print(f"SHOT {pid} {w} {i//8000} "+b[i:i+8000],flush=True)
+              except Exception as e: result["error"]=str(e)[:300]
+              finally: await page.close()
+              print("RESULT "+json.dumps(result),flush=True)
+          async def main():
+              async with async_playwright() as p:
+                  browser=await p.chromium.launch(headless=True,args=["--autoplay-policy=no-user-gesture-required"])
+                  await asyncio.gather(*[inspect(browser,pid,slug,w,h) for pid,slug in rows for w,h in [(390,844),(1440,900)]])
+                  await browser.close()
+          asyncio.run(main())
+          
+          PY
