@@ -14,7 +14,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        post: [48220, 48221, 48222, 48223, 48225]
+        post: [48223]
     steps:
       - uses: actions/setup-python@v5
         with:
@@ -32,7 +32,7 @@ jobs:
             48220:("INL battery testing lab (9192409117).jpg","Coin cells being tested.jpg"),
             48221:("Network switches arranged in a server rack with visible LED lights indicating connection status and power levels.jpg","19-inch rackmount Ethernet switches and patch panels.jpg"),
             48222:("Gaming pc.jpg","Game Controller (53551105521).jpg"),
-            48223:("Quantum lab (53804358991).jpg","Cold part of dilution refrigerator.jpg"),
+            48223:("Quantum lab (53804358991).jpg","Dilution Refrigerator (39016294284).jpg"),
             48225:("CNC Machine Lab.jpg","Energy Auditors preparing to do a power analysis in a Factory.jpg")}
           out=pathlib.Path("review");out.mkdir(exist_ok=True)
           def get(url):
