@@ -1,0 +1,70 @@
+name: Next lesson instructional chart QA
+on:
+  push:
+    branches: ['qa/lesson-48252-48256-photo-recovery']
+    paths: ['.github/workflows/lesson-chart-48459.yml']
+permissions:
+  contents: read
+jobs:
+  charts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pillow matplotlib numpy
+      - run: |
+          cat > /tmp/lessoncharts.py <<'PY'
+          import io, urllib.request, hashlib, base64, json
+          from PIL import Image
+          import matplotlib
+          matplotlib.use("Agg")
+          import matplotlib.pyplot as plt
+          import numpy as np
+          raw=urllib.request.urlopen("https://bitcoinversus.tech/wp-content/uploads/2026/11/bitcoinversus-neon-green-black-watermark.png",timeout=20).read()
+          assert hashlib.sha256(raw).hexdigest()=="2bcd079133f8132731679e12769a855759e117be268fb8e6153f7ee888827248"
+          mark=Image.open(io.BytesIO(raw)).convert("RGB").resize((180,60),Image.Resampling.LANCZOS)
+          plt.rcParams.update({"figure.facecolor":"black","axes.facecolor":"black","text.color":"white","axes.labelcolor":"white","xtick.color":"white","ytick.color":"white","axes.edgecolor":"#777777","font.size":17,"axes.titleweight":"bold","axes.titlecolor":"white"})
+          def start(title):
+              f,a=plt.subplots(figsize=(12,7),dpi=100)
+              f.subplots_adjust(left=.12,right=.94,top=.81,bottom=.26)
+              a.set_title(title,pad=18)
+              a.grid(alpha=.18,color="#ffffff")
+              return f,a
+          def save(pid,f,caption):
+              f.text(.12,.145,caption,fontsize=15,color="#cccccc")
+              buf=io.BytesIO(); f.savefig(buf,format="png",dpi=100);plt.close(f)
+              im=Image.open(buf).convert("RGB");im.paste(mark,(12,628))
+              o=io.BytesIO();im.save(o,"PNG",optimize=True);b=o.getvalue()
+              print("ASSET "+json.dumps({"id":pid,"bytes":len(b)}),flush=True)
+              enc=base64.b64encode(b).decode()
+              for i in range(0,len(enc),8000):print(f"B64 {pid} chart {i//8000} "+enc[i:i+8000],flush=True)
+          f,a=start("Series capacitance versus depletion capacitance")
+          x=np.linspace(10,150,141);a.plot(x,100*x/(100+x),color="#39ff14",lw=3)
+          a.scatter([50,100],[100/3,50],c="#ff941f",s=80,zorder=4)
+          a.annotate("33.3 pF",(50,100/3),xytext=(17,45),arrowprops={"arrowstyle":"->","color":"white"})
+          a.annotate("50 pF",(100,50),xytext=(105,37),arrowprops={"arrowstyle":"->","color":"white"})
+          a.set(xlabel="Depletion capacitance (pF)",ylabel="Total capacitance (pF)",ylim=(0,70))
+          save(48461,f,"Illustrative model: oxide capacitance = 100 pF. Not measured C–V data.")
+          raw=[0,1,0,1,1,0,1,1,1,1];accepted=[];candidate=0;count=0;state=0
+          for v in raw:
+              if v!=candidate:candidate=v;count=1
+              else:count+=1
+              if count>=4:state=candidate
+              accepted.append(state)
+          assert accepted==[0]*9+[1]
+          f,a=start("Four consecutive samples qualify the edge")
+          a.step(range(10),raw,where="post",color="#ff941f",lw=2.7,label="Raw sampled input")
+          a.step(range(10),accepted,where="post",color="#39ff14",lw=3,label="Accepted state")
+          a.scatter(range(10),raw,c="#ff941f",s=30);a.scatter(range(10),accepted,c="#39ff14",s=30)
+          a.set(xlabel="Sample time (ms)",ylabel="Logic state",xticks=range(10),yticks=[0,1],ylim=(-.15,1.3))
+          a.legend(loc="upper left",facecolor="black",labelcolor="white")
+          save(48462,f,"Synthetic samples at 1 ms intervals; accepted transition at 9 ms.")
+          f,a=start("Extra filter resistance increases fan input power")
+          vals=[80*10/.6/1000,200*10/.6/1000];a.barh(["Clean: 80 Pa","Loaded: 200 Pa"],vals,color=["#777777","#39ff14"],height=.45)
+          a.set(xlabel="Modeled filter-related input power (kW)",xlim=(0,4.2))
+          for i,v in enumerate(vals):a.text(v+.06,i,f"{v:.2f} kW",va="center")
+          save(48463,f,"Illustrative same-flow case: 10 m³/s, efficiency 0.60; difference = 2 kW.")
+          PY
+          python /tmp/lessoncharts.py
