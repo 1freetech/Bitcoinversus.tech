@@ -1,0 +1,313 @@
+{
+  "date": "2026-12-11",
+  "standard": "v14.9",
+  "selection": {
+    "eligible": [
+      "OSJava",
+      "OSNEC",
+      "OSFEC",
+      "Linux",
+      "OSChefInfra",
+      "OSSolidity",
+      "OSJavaScript",
+      "OSCSS",
+      "OSBash",
+      "OSC",
+      "OSSEC",
+      "OSRTC",
+      "OSHRE",
+      "OSNTC",
+      "OSPHP"
+    ],
+    "swaps": [
+      [
+        14,
+        7
+      ],
+      [
+        13,
+        4
+      ],
+      [
+        12,
+        10
+      ],
+      [
+        11,
+        9
+      ],
+      [
+        10,
+        1
+      ],
+      [
+        9,
+        0
+      ],
+      [
+        8,
+        3
+      ],
+      [
+        7,
+        4
+      ],
+      [
+        6,
+        2
+      ],
+      [
+        5,
+        4
+      ],
+      [
+        4,
+        1
+      ],
+      [
+        3,
+        0
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "draw": [
+      "OSBash",
+      "OSSolidity",
+      "OSJavaScript",
+      "OSRTC",
+      "OSHRE"
+    ],
+    "method": "Fisher-Yates, excluding previous two batches; one existing unpublished draft reused"
+  },
+  "watermarkRun": 48817166668,
+  "smartChart": {
+    "catalogBlob": "d64dddff3b344bfed5f1cb4dde83b4fc6a9dd13a",
+    "formatsReviewed": 100,
+    "decision": "No tables. Code, paper calculations and authentic contextual photos support these lessons; no additional quantitative chart necessary. I²R modeled relationship is explained arithmetically."
+  },
+  "checks": {
+    "internalLinksHttp200": 20,
+    "bashRuntime": "3 literal records, count=3",
+    "javascriptRuntime": "true false true; assertions passed",
+    "solidityRuntime": "not executed, solc unavailable"
+  },
+  "posts": [
+    {
+      "id": 46835,
+      "title": "OSBash.014: Bash read — Literal Lines, IFS and Unterminated Records",
+      "cover": 49008,
+      "placement": [
+        {
+          "type": "image",
+          "asset": "https://bitcoinversus.tech/wp-content/uploads/2026/12/46835-photo-v149.webp",
+          "heading": "Foundational principles and definitions",
+          "before": "The following photograph provides context for the equipment or working environment.",
+          "after": "The distinction between field processing and raw input is important for monitoring scripts."
+        },
+        {
+          "type": "embed",
+          "asset": "https://www.youtube.com/watch?v=o2eLoIHVxsQ",
+          "heading": "Foundational principles and definitions",
+          "before": "The distinction between field processing and raw input is important for monitoring scripts.",
+          "after": "A builtin is a command implemented inside the shell. The read builtin reads input into variables. IFS (Internal Field Separator) controls field splitting; setting it empty for read prevents leading an"
+        },
+        {
+          "type": "image",
+          "asset": "https://bitcoinversus.tech/wp-content/uploads/2026/12/46835-photo2-v149.webp",
+          "heading": "Practical laboratory",
+          "before": "The next contextual photograph illustrates the working environment for this exercise.",
+          "after": "Use the synthetic record sequence below to verify the behavior instead of relying on terminal appearance."
+        },
+        {
+          "type": "embed",
+          "asset": "https://www.youtube.com/watch?v=lS0WADBX65s",
+          "heading": "Practical laboratory",
+          "before": "Use the synthetic record sequence below to verify the behavior instead of relying on terminal appearance.",
+          "after": "Generate three records, including spaces, a backslash and an unterminated final record. Use process substitution to avoid modifying a file."
+        },
+        {
+          "type": "embed",
+          "asset": "https://www.reddit.com/r/bash/comments/1f9pgy9",
+          "heading": "Troubleshooting and safety",
+          "before": "Practitioner discussions can provide additional context when compared with the authoritative technical references.",
+          "after": "Practice exercises"
+        }
+      ]
+    },
+    {
+      "id": 48995,
+      "title": "OSSolidity.011: Receive and Fallback Functions — Empty Calldata, Unmatched Selectors and Payability",
+      "cover": 49011,
+      "placement": [
+        {
+          "type": "image",
+          "asset": "https://bitcoinversus.tech/wp-content/uploads/2026/12/48995-photo-v149.webp",
+          "heading": "Concepts and definitions",
+          "before": "The following photograph provides context for the equipment or working environment.",
+          "after": "A dispatch decision must be distinguished from a successful value transfer."
+        },
+        {
+          "type": "embed",
+          "asset": "https://www.youtube.com/watch?v=CMVC6Tp9gq4",
+          "heading": "Concepts and definitions",
+          "before": "A dispatch decision must be distinguished from a successful value transfer.",
+          "after": "A conventional external function selector occupies the first four bytes and identifies the requested function signature. A receive function is external and payable, with no arguments or return values."
+        },
+        {
+          "type": "image",
+          "asset": "https://bitcoinversus.tech/wp-content/uploads/2026/12/48995-photo2-v149.webp",
+          "heading": "Practical laboratory",
+          "before": "The next contextual photograph illustrates the working environment for this exercise.",
+          "after": "In the simulator, compare logs for each input shape and test reverts independently."
+        },
+        {
+          "type": "embed",
+          "asset": "https://www.youtube.com/watch?v=hcQyRmFOmvA",
+          "heading": "Practical laboratory",
+          "before": "In the simulator, compare logs for each input shape and test reverts independently.",
+          "after": "The example emits a different event for an empty call and an unmatched selector. Use a zero-value call with empty data, then a zero-value call with data 0x12345678. Inspect the transaction logs rather"
+        },
+        {
+          "type": "embed",
+          "asset": "https://www.reddit.com/r/solidity/comments/1fo9vfe",
+          "heading": "Engineering practice",
+          "before": "Practitioner discussions can provide additional context when compared with the authoritative technical references.",
+          "after": "Five exercises and explained answers"
+        }
+      ]
+    },
+    {
+      "id": 48996,
+      "title": "OSJavaScript.013: Object.hasOwn — Own Properties, Inherited Keys and Presence Checks",
+      "cover": 49014,
+      "placement": [
+        {
+          "type": "image",
+          "asset": "https://bitcoinversus.tech/wp-content/uploads/2026/12/48996-photo-v149.webp",
+          "heading": "Concepts and definitions",
+          "before": "The following photograph provides context for the equipment or working environment.",
+          "after": "A prototype lookup may provide a value even when the object has no own key."
+        },
+        {
+          "type": "embed",
+          "asset": "https://www.youtube.com/watch?v=HPS7WqxOOTg",
+          "heading": "Concepts and definitions",
+          "before": "A prototype lookup may provide a value even when the object has no own key.",
+          "after": "The in operator reports both own and inherited properties. Object.hasOwn reports only own properties, including non-enumerable ones. It also works on objects without a prototype, and on objects that d"
+        },
+        {
+          "type": "image",
+          "asset": "https://bitcoinversus.tech/wp-content/uploads/2026/12/48996-photo2-v149.webp",
+          "heading": "Practical laboratory",
+          "before": "The next contextual photograph illustrates the working environment for this exercise.",
+          "after": "Test the three boolean outcomes and compare the behavior of a null-prototype dictionary."
+        },
+        {
+          "type": "embed",
+          "asset": "https://www.youtube.com/watch?v=Myz4tuHgDo0",
+          "heading": "Practical laboratory",
+          "before": "Test the three boolean outcomes and compare the behavior of a null-prototype dictionary.",
+          "after": "The object inherits a site name but owns an enabled field whose value is undefined. Compare the membership operator and ownership test. Add a property with value false and verify that ownership remain"
+        },
+        {
+          "type": "embed",
+          "asset": "https://www.reddit.com/r/javascript/comments/1vux0xh/the_structured_clone_algorithm_what_javascript/",
+          "heading": "Engineering practice",
+          "before": "Practitioner discussions can provide additional context when compared with the authoritative technical references.",
+          "after": "Five exercises and explained answers"
+        }
+      ]
+    },
+    {
+      "id": 48997,
+      "title": "OSRTC.023: Robot Workpiece Frames — Orientation, Origin and Independent Coordinate Verification",
+      "cover": 49020,
+      "placement": [
+        {
+          "type": "image",
+          "asset": "https://bitcoinversus.tech/wp-content/uploads/2026/12/48997-photo-v149.webp",
+          "heading": "Concepts and definitions",
+          "before": "The following photograph provides context for the equipment or working environment.",
+          "after": "The frame transformation determines how a programmed coordinate maps to the work cell."
+        },
+        {
+          "type": "embed",
+          "asset": "https://www.youtube.com/watch?v=7j83xOtFxkc",
+          "heading": "Concepts and definitions",
+          "before": "The frame transformation determines how a programmed coordinate maps to the work cell.",
+          "after": "A workpiece frame describes positions relative to a fixture or part; a tool frame describes the tool relative to the robot flange. Translating a frame shifts its origin, while rotating it changes the "
+        },
+        {
+          "type": "image",
+          "asset": "https://bitcoinversus.tech/wp-content/uploads/2026/12/48997-photo2-v149.webp",
+          "heading": "Practical laboratory",
+          "before": "The next contextual photograph illustrates the working environment for this exercise.",
+          "after": "Use independent paper calculations to detect orientation errors without commanding motion."
+        },
+        {
+          "type": "embed",
+          "asset": "https://www.youtube.com/watch?v=YnC-ccytJlw",
+          "heading": "Practical laboratory",
+          "before": "Use independent paper calculations to detect orientation errors without commanding motion.",
+          "after": "Draw a base coordinate system and a workpiece origin at (100, 50) mm. Rotate the workpiece axes 90 degrees counterclockwise in the plane. A target at (20, 10) mm in workpiece coordinates then has base"
+        },
+        {
+          "type": "embed",
+          "asset": "https://www.reddit.com/r/Fanuc/comments/1xmtlxc/irvision_programming/",
+          "heading": "Engineering practice",
+          "before": "Practitioner discussions can provide additional context when compared with the authoritative technical references.",
+          "after": "Five exercises and explained answers"
+        }
+      ]
+    },
+    {
+      "id": 48998,
+      "title": "OSHRE.015: Hashboard Power Contact Heating — Resistance, Current and I²R Loss",
+      "cover": 49028,
+      "placement": [
+        {
+          "type": "image",
+          "asset": "https://bitcoinversus.tech/wp-content/uploads/2026/12/48998-photo-v149.webp",
+          "heading": "Concepts and definitions",
+          "before": "The following photograph provides context for the equipment or working environment.",
+          "after": "A circuit-board photograph gives physical context; the contact-resistance values below are hypothetical."
+        },
+        {
+          "type": "embed",
+          "asset": "https://www.youtube.com/watch?v=iI3ym3Wu9i0",
+          "heading": "Concepts and definitions",
+          "before": "A circuit-board photograph gives physical context; the contact-resistance values below are hypothetical.",
+          "after": "Under a simplified steady DC model, voltage drop across a resistive element equals current multiplied by resistance. Power dissipated as heat equals current squared multiplied by resistance. The squar"
+        },
+        {
+          "type": "image",
+          "asset": "https://bitcoinversus.tech/wp-content/uploads/2026/12/48998-photo2-v149.webp",
+          "heading": "Practical laboratory",
+          "before": "The next contextual photograph illustrates the working environment for this exercise.",
+          "after": "Apply the power equation on paper only; it does not predict a connector's temperature or current rating."
+        },
+        {
+          "type": "embed",
+          "asset": "https://www.youtube.com/watch?v=3VmVnnEsThs",
+          "heading": "Practical laboratory",
+          "before": "Apply the power equation on paper only; it does not predict a connector's temperature or current rating.",
+          "after": "Assume a fictional connection carrying 15 A with a resistance of 8 milliohms. The voltage drop is 0.12 V and dissipated power is 1.8 W. If current doubles to 30 A at the same resistance, the drop beco"
+        },
+        {
+          "type": "embed",
+          "asset": "https://www.reddit.com/r/BitcoinMining/comments/10i2b10",
+          "heading": "Engineering practice",
+          "before": "Practitioner discussions can provide additional context when compared with the authoritative technical references.",
+          "after": "Five exercises and explained answers"
+        }
+      ]
+    }
+  ]
+}
