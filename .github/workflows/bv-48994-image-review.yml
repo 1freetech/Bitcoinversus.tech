@@ -1,0 +1,113 @@
+name: Bitaxe 48994 image review (nonpublishing)
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/bv-48994-image-review.yml'
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    strategy:
+      fail-fast: false
+      matrix:
+        post: [48994]
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install Pillow
+      - name: Produce review assets only
+        env:
+          POST: ${{ matrix.post }}
+        run: |
+          python - <<'PY'
+          import base64, hashlib, io, json, os, pathlib, urllib.request, urllib.parse
+          from PIL import Image, ImageOps, ImageDraw, ImageFont
+          post=int(os.environ["POST"])
+          pairs={48994:("Antminer ASIC Miner.jpeg","Bitcoin USB rig.jpg")}
+          out=pathlib.Path("review");out.mkdir(exist_ok=True)
+          def get(url):
+              req=urllib.request.Request(url,headers={"User-Agent":"BitcoinVersus.tech editorial image QA/1.0 (https://bitcoinversus.tech/)"})
+              with urllib.request.urlopen(req,timeout=25) as r:
+                  data=r.read(30000000)
+              return data
+          watermark=get("https://bitcoinversus.tech/wp-content/uploads/2026/11/bitcoinversus-neon-green-black-watermark.png")
+          assert hashlib.sha256(watermark).hexdigest()=="2bcd079133f8132731679e12769a855759e117be268fb8e6153f7ee888827248"
+          mark=Image.open(io.BytesIO(watermark)).convert("RGB")
+          assert mark.size==(2172,724)
+          def source(file):
+              name=file.replace(" ","_")
+              hash=hashlib.md5(name.encode()).hexdigest()
+              url="https://upload.wikimedia.org/wikipedia/commons/"+hash[0]+"/"+hash[:2]+"/"+urllib.parse.quote(name)
+              data=get(url)
+              im=ImageOps.exif_transpose(Image.open(io.BytesIO(data))).convert("RGB")
+              return im,hashlib.sha256(data).hexdigest(),url
+          def emit(im,kind,metadata):
+              path=out/f"{post}-{kind}.webp"
+              # Preserve the underlying photo aspect ratio; add the mark only once, on the lower black strip.
+              im.save(path,"WEBP",quality=86,method=6,lossless=kind.startswith("chart"))
+              b=path.read_bytes()
+              assert Image.open(io.BytesIO(b)).format=="WEBP"
+              print("BV_META "+json.dumps({"post":post,"kind":kind,"size":im.size,"bytes":len(b),"sha256":hashlib.sha256(b).hexdigest(),**metadata}),flush=True)
+              enc=base64.b64encode(b).decode()
+              for i in range(0,len(enc),3000):
+                  print("BV_B64 "+kind+" "+str(i//3000)+" "+enc[i:i+3000],flush=True)
+              print("BV_END "+kind,flush=True)
+          for idx,kind in enumerate(("cover","photo")):
+              file=pairs[post][idx]
+              original,sha,url=source(file)
+              if kind=="cover":
+                  canvas=Image.new("RGB",(1200,630),"black")
+                  fitted=ImageOps.contain(original,(1200,550),Image.Resampling.LANCZOS)
+                  canvas.paste(fitted,((1200-fitted.width)//2,(550-fitted.height)//2))
+                  canvas.paste(mark.resize((180,60),Image.Resampling.LANCZOS),(16,554))
+              else:
+                  fitted=ImageOps.contain(original,(1400,1200),Image.Resampling.LANCZOS)
+                  canvas=Image.new("RGB",(max(400,fitted.width),fitted.height+80),"black")
+                  canvas.paste(fitted,((canvas.width-fitted.width)//2,0))
+                  canvas.paste(mark.resize((180,60),Image.Resampling.LANCZOS),(16,canvas.height-70))
+              emit(canvas,kind,{"source":url,"source_sha256":sha,"file":file,"watermark_count_applied":1})
+          # Original chart designs, based on the supplied two-device capture.
+          green="#39ff14"; gray="#aeb9c0"; dark="#101719"; white="#ffffff"
+          def font(sz,bold=False):
+              return ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans"+("-Bold" if bold else "")+".ttf",sz)
+          def base(title,sub,size):
+              im=Image.new("RGB",size,"black"); d=ImageDraw.Draw(im)
+              d.text((42,28),title,font=font(35,True),fill=white)
+              d.text((42,82),sub,font=font(22),fill=gray)
+              return im,d
+          im,d=base("Estimated hashrate allocation","Two Bitaxes | December 4–5, 2026 | 20h 58m 30s",(1200,650))
+          for y,label,btc,other,share in [(160,"Naja Duo",3.50,.98,21.8),(280,"Gamma",1.04,.03,2.8),(400,"Combined",4.54,1.01,18.2)]:
+              d.text((42,y),label,font=font(26,True),fill=white)
+              d.text((1130,y),f"{share:.1f}% non-Bitcoin",font=font(25,True),fill=white,anchor="ra")
+              x=42; bw=1088; z=round(bw*(100-share)/100)
+              d.rectangle((x,y+39,x+z,y+74),fill=green)
+              d.rectangle((x+z,y+39,x+bw,y+74),fill="#85939e")
+              d.text((42,y+78),f"{btc:.2f} TH/s Bitcoin",font=font(20),fill=green)
+              d.text((1130,y+78),f"{other:.2f} TH/s other",font=font(20),fill=gray,anchor="ra")
+          d.text((42,533),"Difficulty-weighted accepted shares; rounded rates shown.",font=font(20),fill=gray)
+          im.paste(mark.resize((180,60),Image.Resampling.LANCZOS),(16,574))
+          emit(im,"chart-allocation",{"data":"reported estimates; shares derived from unrounded inputs"})
+          names=["Bitcoin Cash","eCash (ECX)","Qbit","DigiByte","eCash (XEC)","BitcoinII","Bitcoin SV","Bitcoin Cash II","Peercoin","Unidentified"]
+          vals=[827,206,67,65,46,13,5,5,4,4]
+          assert sum(vals)==1242
+          im,d=base("Non-Bitcoin jobs by chain","1,242 notifications | Counts, not hashrate shares",(1200,1010))
+          for i,(n,v) in enumerate(zip(names,vals)):
+              y=145+i*72
+              d.text((42,y+5),n,font=font(25),fill=white)
+              d.rectangle((350,y+9,350+round(685*v/827),y+39),fill=green)
+              d.text((1100,y+4),str(v),font=font(27,True),fill=white,anchor="ra")
+          d.text((42,882),"Source: Skot / HashScope capture, December 4–5, 2026.",font=font(21),fill=gray)
+          im.paste(mark.resize((180,60),Image.Resampling.LANCZOS),(16,934))
+          emit(im,"chart-chains",{"total":sum(vals),"data":"reported notification counts"})
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: bv-${{ matrix.post }}-review
+          path: review/
+          if-no-files-found: error
