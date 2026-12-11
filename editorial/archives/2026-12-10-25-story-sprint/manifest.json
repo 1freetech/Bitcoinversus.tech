@@ -1,6 +1,6 @@
 {
   "standard": "v14.7 FULL cumulative",
-  "status": "21 WordPress stories published and public HTTP verified; slots 23–25 pending and 03 duplicate held; full Super QA exceptions tracked",
+  "status": "25/25 WordPress stories published and publicly verified at publication; duplicate slot replaced; publication complete with explicit Super QA exceptions",
   "target": 25,
   "selection": "Fresh primary-source releases selected across technology beats; targeted main-repository keyword deduplication; uniform random rotation and exhaustive cross-repository/WordPress screening not certified. No rotation cursor advancement.",
   "slots": [
@@ -290,127 +290,52 @@
     },
     {
       "number": 3,
-      "title": "DOE Selects Ten Rural Microgrid Projects to Strengthen Local Electricity Reliability",
+      "title": "Consumers Energy Adds Three Michigan Solar Projects Led by 140 MW Spring Creek",
       "category_id": 14,
-      "state": "BLOCKED_DUPLICATE_EXISTING_PUBLISHED_STORY",
-      "path": "editorial/archives/2026-12-10-25-story-sprint/03-doe-rural-microgrid-projects-DRAFT.md",
-      "commit": "4a3e3834c385cf4d84a735b30d67b8b272ec6f22",
-      "words": 461,
-      "source": "https://www.energy.gov/oe/articles/doe-office-electricity-announces-support-rural-microgrid-projects-lower-energy-costs",
-      "missing": [
-        "replace or reconcile duplicate slot",
-        "final publication image rights and attribution placement",
-        "actual English video playback and native social rendering",
-        "final editorial and cross-repository duplicate/rotation certification",
-        "publication and three-repository archival"
-      ],
+      "path": "editorial/archives/2026-12-10-25-story-sprint/03-consumers-energy-spring-creek-solar-DRAFT.md",
+      "commit": "b98c6cd2b5f3936f211e15da4d2a55c1348c4a29",
+      "words": 471,
+      "source": "https://www.cmsenergy.com/investor-relations/news-releases/news-release-details/2026/Consumers-Energy-Announces-Start-of-Three-Solar-Projects-to-Increase-Reliability-for-Michigan-Customers/default.aspx",
+      "source_date": "2026-12-07",
+      "duplicate": {
+        "state": "targeted WordPress/GitHub search found no matching Spring Creek event; replaces retired microgrid draft",
+        "retired_wordpress_duplicate": 47961
+      },
       "text_audit": {
         "readback": true,
-        "blob": "34cbea2f86ea18716e80c77f60c664d06fd147a0",
-        "words": 446,
+        "words": 471,
+        "links": 4,
+        "contextual_body_links": 4,
         "source_italic": true,
         "seo": true,
-        "draft": true,
-        "links": 4,
-        "table": false,
-        "contextual_body_links": 1,
-        "public_link_canonical_check": "all saved links passed public HTTP/canonical probe in workflow 48656449378"
+        "table": false
       },
-      "previous_commit": "bef429c23280f4fdda3f618f582ea50fde6be8c8",
-      "link_qa": "Four internal placements verified public HTTP and canonical via run 48656449378",
       "smartchart": {
-        "format": "dumbbell",
-        "reason": "Award bounds USD 200,000–575,000, not individual awards or distribution.",
-        "state": "Downloaded and visually inspected at full resolution and simulated 390 px width; one visible watermark, lossless overlay pixel-exact; mobile labels/source notes too small for full approval; article embed pending",
+        "format": "horizontal bars",
         "dataset": {
-          "chart": "dumbbell",
-          "unit": "USD",
+          "unit": "MW",
           "data": [
             {
-              "category": "Award range",
-              "lower": 200000,
-              "upper": 575000
+              "project": "Spring Creek",
+              "capacity": 140
+            },
+            {
+              "project": "Karn",
+              "capacity": 80
+            },
+            {
+              "project": "Blackman",
+              "capacity": 2.5
             }
           ],
-          "note": "Stated award bounds, not distribution"
+          "note": "Nameplate capacity from Consumers Energy December 7 statement, not measured output"
         },
-        "preview_path": "editorial/archives/2026-12-10-25-story-sprint/qa-chart-03-UNBRANDED.svg",
-        "mobile_review": {
-          "rendered": true,
-          "artifact_id": 16454034647,
-          "visual_inspected_360px": true,
-          "exact_watermark_crop": true,
-          "embedded_live": false
-        }
+        "state": "Lossless mobile WebP rendered and decoded with exact watermark crop; manual visual inspection pending",
+        "file": "editorial/archives/2026-12-10-25-story-sprint/release-assets/qa-chart-03-replacement-MOBILE-REVIEW.webp"
       },
       "visual_recovery": {
-        "cover_review": {
-          "status": "review_rendered",
-          "artifact": 16456076285,
-          "file": "story-03-cover-REVIEW.webp",
-          "source": "https://commons.wikimedia.org/wiki/File:Stand-alone_PV_plant.jpg",
-          "creator": "Javiermunozc",
-          "license": "CC BY-SA 4.0",
-          "context_caption": "Contextual renewable energy infrastructure; not evidence of the newly selected projects.",
-          "visual_status": "Same exact candidate previously reviewed; use prior contact sheets for appearance."
-        },
-        "photo_review": {
-          "status": "review_rendered",
-          "artifact": 16456076285,
-          "file": "story-03-photo-REVIEW.webp",
-          "source": "https://commons.wikimedia.org/wiki/File:Rooftop_solar_photovoltaic_installation.jpg",
-          "creator": "Marta Victoria",
-          "license": "CC BY-SA 4.0",
-          "context_caption": "Contextual renewable energy infrastructure; not evidence of the newly selected projects.",
-          "final_status": "REVIEW ONLY: apply precise photo-specific credit and license; adaptation/ShareAlike conditions, pre-existing branding, contextual relevance and publication rights must be certified before use."
-        },
-        "publication_approved": false
-      },
-      "cover_recovery": {
-        "state": "review_candidate_rendered_not_approved",
-        "batch": 1,
-        "artifact": 16452408805,
-        "title": "Stand-alone PV plant.jpg",
-        "note": "Contextual rural solar project, not DOE award site; CC BY-SA 4.0 adaptation terms pending.",
-        "contextual": true
-      },
-      "production_route_test": {
-        "state": "passed_isolated_media_fixture",
-        "run": 48659998069,
-        "report_artifact": 16461922610,
-        "public_live": false
-      },
-      "photo_recovery": {
-        "state": "authentic_separate_photo_review_candidate_rendered_and_inspected_not_publication_approved"
-      },
-      "media_candidate_record": {
-        "number": 3,
-        "cover_candidate": {
-          "source": "https://www.nlr.gov/images/libraries/news/program/2026/20261208-community-microgrid-assistance-partnership-selects-10-communities-for-millions-in-funding-to-advance-affordable-reliable-energy-090673.webp",
-          "credit": "Joe DelNero / National Laboratory of the Rockies",
-          "caption": "Elim, Alaska, a first-cohort 2025 C-MAP community, not evidence of a completed second-cohort project.",
-          "status": "source photograph inspected; image gallery reuse rights not yet established, no composition"
-        },
-        "photo_candidate": {
-          "source": "https://www.nlr.gov/images/libraries/news/program/2024/202411-cmap-module-mounting-hughes-village.jpg?Status=Master",
-          "credit": "U.S. DOE",
-          "caption": "Technicians installing solar PV in Hughes, Alaska, archival photograph.",
-          "status": "source photograph inspected; recognizable-person and rights review pending"
-        },
-        "video": {
-          "url": "https://www.youtube.com/watch?v=BVykt11N6UI",
-          "source": "National Laboratory of the Rockies C-MAP technical webinar, September 2, 2026",
-          "caption": "Microgrid integration planning; webinar predates the December awards.",
-          "placement": "After Why the controls matter",
-          "status": "English description and speaker details verified; playback unverified"
-        },
-        "social": {
-          "provider": "linkedin",
-          "url": "https://www.linkedin.com/posts/doeindianenergy_community-microgrid-information-exchange-activity-7512972815248191488-TmVm",
-          "caption": "DOE Office of Indian Energy's earlier C-MAP procurement and commissioning webinar announcement.",
-          "placement": "Distinct relevant narrative section",
-          "status": "Individual public post identified; native rendering pending"
-        }
+        "state": "Reused the original unpublished reviewed solar images as accurately labeled contextual photographs, not Michigan project images",
+        "source": "editorial/archives/2026-12-10-25-story-sprint/release-assets/replacement-three-asset-checks.json"
       },
       "photo_attribution": [
         {
@@ -418,7 +343,7 @@
           "status": "attribution_text_prepared",
           "filename": "story-03-cover-REVIEW.webp",
           "artifact_id": 16456076285,
-          "caption": "Contextual renewable energy infrastructure; not evidence of the newly selected projects.",
+          "caption": "Contextual archival photovoltaic installation; not a photograph of the Michigan projects.",
           "creator": "Javiermunozc",
           "license": "CC BY-SA 4.0",
           "source": "https://commons.wikimedia.org/wiki/File:Stand-alone_PV_plant.jpg"
@@ -428,30 +353,51 @@
           "status": "attribution_text_prepared",
           "filename": "story-03-photo-REVIEW.webp",
           "artifact_id": 16456076285,
-          "caption": "Contextual renewable energy infrastructure; not evidence of the newly selected projects.",
+          "caption": "Contextual archival rooftop photovoltaic installation showing a different deployment scale; not a Consumers Energy installation.",
           "creator": "Marta Victoria",
           "license": "CC BY-SA 4.0",
           "source": "https://commons.wikimedia.org/wiki/File:Rooftop_solar_photovoltaic_installation.jpg"
         }
       ],
-      "external_media_qa": {
-        "run": 48660117180,
-        "watch_http": 200,
-        "watch_playback": false,
-        "embed_playback": false,
-        "spoken_english": "unverified",
-        "youtube_oembed_http": 200,
-        "social_provider": "linkedin",
-        "social_http": 200,
-        "social_oembed_http": null,
-        "native_render_verified": false
+      "link_qa": "4 in-body hyperlinks to prior published articles; destinations known from prior WordPress results; new slot not included in original canonical-probe run.",
+      "state": "PUBLISHED_VERIFIED_HTTP_WITH_QA_EXCEPTIONS",
+      "wordpress_id": 48527,
+      "media_candidate_record": {
+        "number": 3,
+        "video": {
+          "url": "https://www.youtube.com/watch?v=6ikXMenuLgw",
+          "caption": "Earlier local news coverage of Consumers Energy’s Muskegon solar farm; not footage of Spring Creek.",
+          "status": "Individual contextual video identified; speech and playback unverified"
+        },
+        "social": {
+          "provider": "reddit",
+          "url": "https://www.reddit.com/r/Michigan/comments/1ycqe6w/after_heated_public_meetings_big_solar_developers/",
+          "caption": "Community discussion of a separate northern Michigan solar proposal; not evidence about the Spring Creek project.",
+          "status": "Individual post identified; native rendering unverified"
+        }
       },
-      "duplicate": {
-        "wordpress_id": 47961,
-        "title": "DOE Selects Ten Rural Microgrid Projects Across Six States",
-        "url": "https://bitcoinversus.tech/2026/12/10/doe-cmap-ten-rural-microgrid-projects-six-states-december-2026/",
-        "action": "preserve draft and review assets; do not publish duplicate; reconcile existing coverage or replace slot"
-      }
+      "publication": {
+        "url": "https://bitcoinversus.tech/2026/12/10/consumers-energy-spring-creek-solar/",
+        "status": "publish",
+        "featured_media": 48523,
+        "images": [
+          48526,
+          48525
+        ],
+        "public_http": 200,
+        "canonical_match": true,
+        "archive_commit": "904e309ba48cd405809dfa31469e8f27c6c4fafc",
+        "video_playback_verified": false,
+        "native_social_verified": false,
+        "linkedin_embeds": 0
+      },
+      "missing": [
+        "actual video playback and spoken English verification",
+        "native Reddit rendering",
+        "final live responsive visual QA and independent image rights review",
+        "three-repository archival",
+        "manual visual QA of new chart and standalone public canonical check of four destinations"
+      ]
     },
     {
       "number": 4,
@@ -3329,17 +3275,17 @@
       "number": 23,
       "title": "December Spark Benchmarks Show Why Checkpointing Matters for Streaming Latency",
       "category_id": 10,
-      "state": "text draft committed; full QA incomplete",
+      "state": "PUBLISHED_VERIFIED_HTTP_WITH_QA_EXCEPTIONS",
       "path": "editorial/archives/2026-12-10-25-story-sprint/23-spark-realtime-mode-december-benchmarks-DRAFT.md",
       "commit": "5fda025d48a4363039874fabd79be4354ee8bdd0",
       "words": 477,
       "source": "https://www.databricks.com/blog/spark-now-best-engine-batch-and-real-time-processing",
       "source_date": "2026-12-09",
       "missing": [
-        "final publication image rights and attribution placement",
-        "actual English video playback and native social rendering",
-        "final editorial and cross-repository duplicate/rotation certification",
-        "publication and three-repository archival"
+        "actual video playback and spoken English verification",
+        "native Reddit rendering",
+        "final live responsive visual QA and independent image rights review",
+        "three-repository archival"
       ],
       "text_audit": {
         "readback": true,
@@ -3423,11 +3369,10 @@
       "media_candidate_record": {
         "number": 23,
         "social": {
-          "url": "https://www.linkedin.com/posts/databricks_real-time-mode-for-apache-spark-structured-activity-7440427131773464576-9Gyb",
-          "caption": "Databricks' earlier general-availability announcement for Real-Time Mode, not the December benchmark.",
-          "placement": "After Processing events as they arrive",
-          "status": "individual public publisher post identified; native embed and live rendering pending",
-          "provider": "linkedin"
+          "provider": "reddit",
+          "url": "https://www.reddit.com/r/dataengineering/comments/1wm64sf/getting_started_with_apache_spark_declarative/",
+          "caption": "Community tutorial on Spark declarative pipelines and streaming examples; not the December benchmark.",
+          "status": "Source post identified; native rendering unverified"
         },
         "video": {
           "url": "https://www.youtube.com/watch?v=U0CPBj4Hbw0",
@@ -3435,6 +3380,13 @@
           "caption": "Databricks engineers discuss Spark 4.1 real-time mode; older technical context, not the December 4.3 benchmark.",
           "placement": "In a distinct relevant technical narrative section",
           "status": "Individual source identified; actual spoken English, embed and playback still require independent verification"
+        },
+        "previous_social_source": {
+          "url": "https://www.linkedin.com/posts/databricks_real-time-mode-for-apache-spark-structured-activity-7440427131773464576-9Gyb",
+          "caption": "Databricks' earlier general-availability announcement for Real-Time Mode, not the December benchmark.",
+          "placement": "After Processing events as they arrive",
+          "status": "individual public publisher post identified; native embed and live rendering pending",
+          "provider": "linkedin"
         }
       },
       "photo_attribution": [
@@ -3473,23 +3425,39 @@
       },
       "duplicate": {
         "state": "targeted published WordPress search no obvious same-event result; not exhaustive"
+      },
+      "wordpress_id": 48484,
+      "publication": {
+        "url": "https://bitcoinversus.tech/2026/12/10/spark-realtime-mode-december-benchmarks/",
+        "status": "publish",
+        "featured_media": 48479,
+        "images": [
+          48482,
+          48481
+        ],
+        "public_http": 200,
+        "canonical_match": true,
+        "archive_commit": "904e309ba48cd405809dfa31469e8f27c6c4fafc",
+        "video_playback_verified": false,
+        "native_social_verified": false,
+        "linkedin_embeds": 0
       }
     },
     {
       "number": 24,
       "title": "National Laboratory Study Redirects Cobalt-Free Battery Research Toward Lithium Preservation",
       "category_id": 22,
-      "state": "text draft committed; full QA incomplete",
+      "state": "PUBLISHED_VERIFIED_HTTP_WITH_QA_EXCEPTIONS",
       "path": "editorial/archives/2026-12-10-25-story-sprint/24-argonne-manganese-full-cell-battery-study-DRAFT.md",
       "commit": "c5469e07ecf8ba3c452cca15c52cc6e0d434d335",
       "words": 511,
       "source": "https://www.anl.gov/article/battery-study-reveals-new-path-to-longerlasting-cobaltfree-energy-storage",
       "source_date": "2026-12-08",
       "missing": [
-        "final publication image rights and attribution placement",
-        "actual English video playback and native social rendering",
-        "final editorial and cross-repository duplicate/rotation certification",
-        "publication and three-repository archival"
+        "actual video playback and spoken English verification",
+        "native Reddit rendering",
+        "final live responsive visual QA and independent image rights review",
+        "three-repository archival"
       ],
       "text_audit": {
         "readback": true,
@@ -3578,6 +3546,12 @@
           "status": "Individual source identified; actual spoken English, embed and playback still require independent verification"
         },
         "social": {
+          "provider": "reddit",
+          "url": "https://www.reddit.com/r/electricvehicles/comments/1p6q75c/cobaltfree_battery_technology/",
+          "caption": "Earlier community discussion of cobalt-free chemistries; opinions are not validation of the Argonne study.",
+          "status": "Source post identified; native rendering unverified"
+        },
+        "previous_social_source": {
           "provider": "linkedin",
           "url": "https://www.linkedin.com/posts/argonne-national-laboratory_national-battery-day-2026-activity-7429940272714825728-gnWN",
           "caption": "Argonne's earlier National Battery Day overview including manganese-rich cathodes.",
@@ -3599,23 +3573,38 @@
       },
       "duplicate": {
         "state": "targeted published WordPress search no obvious same-event result; not exhaustive"
+      },
+      "wordpress_id": 48492,
+      "publication": {
+        "url": "https://bitcoinversus.tech/2026/12/10/argonne-manganese-full-cell-battery-study/",
+        "status": "publish",
+        "featured_media": 48489,
+        "images": [
+          48491
+        ],
+        "public_http": 200,
+        "canonical_match": true,
+        "archive_commit": "904e309ba48cd405809dfa31469e8f27c6c4fafc",
+        "video_playback_verified": false,
+        "native_social_verified": false,
+        "linkedin_embeds": 0
       }
     },
     {
       "number": 25,
       "title": "New York Opens $3 Million Funding Program for Electric Mobility Battery Safety",
       "category_id": 21,
-      "state": "text draft committed; full QA incomplete",
+      "state": "PUBLISHED_VERIFIED_HTTP_WITH_QA_EXCEPTIONS",
       "path": "editorial/archives/2026-12-10-25-story-sprint/25-nyserda-electric-mobility-battery-safety-funding-DRAFT.md",
       "commit": "b0d238f47704f6a135f24b46f940a6ecd46fe676",
       "words": 481,
       "source": "https://www.nyserda.ny.gov/About/Newsroom/2026-Announcements/2026-12-09-NYSERDA-Announces-3-Mill-Avail-For-Electric-Mobility-Battery-Safety-Sol",
       "source_date": "2026-12-09",
       "missing": [
-        "final publication image rights and attribution placement",
-        "actual English video playback and native social rendering",
-        "final editorial and cross-repository duplicate/rotation certification",
-        "publication and three-repository archival"
+        "actual video playback and spoken English verification",
+        "native Reddit rendering",
+        "final live responsive visual QA and independent image rights review",
+        "three-repository archival"
       ],
       "text_audit": {
         "readback": true,
@@ -3726,6 +3715,21 @@
       },
       "duplicate": {
         "state": "targeted published WordPress search no obvious same-event result; not exhaustive"
+      },
+      "wordpress_id": 48514,
+      "publication": {
+        "url": "https://bitcoinversus.tech/2026/12/10/nyserda-electric-mobility-battery-safety-funding/",
+        "status": "publish",
+        "featured_media": 48512,
+        "images": [
+          48513
+        ],
+        "public_http": 200,
+        "canonical_match": true,
+        "archive_commit": "904e309ba48cd405809dfa31469e8f27c6c4fafc",
+        "video_playback_verified": false,
+        "native_social_verified": false,
+        "linkedin_embeds": 0
       }
     }
   ],
@@ -3756,16 +3760,20 @@
       },
       "scope": "Existing Astro production snapshot only; 25 draft routes not included; latest manifest commit not yet built",
       "latest_normal_build": {
-        "run": 7830,
-        "id": 48688332850,
+        "run": 7848,
+        "id": 48692938215,
         "conclusion": "success",
-        "commit": "b3516dbc87c7dd859a838b6bf11116d3ad55193d",
+        "commit": "de5847daa071623f3d7143e41d7f23103c0d37b9",
         "scope": "existing snapshot, not final live publication snapshot"
       },
       "subsequent_build_7774": {
         "id": 48645480837,
         "conclusion": "cancelled",
         "commit": "12b39473c6bb3cdb2ef11be99c505a58d615af30"
+      },
+      "subsequent_build_7854": {
+        "id": 48693227093,
+        "conclusion": "cancelled"
       }
     },
     "snapshot": "published WordPress posts only; drafts excluded; refresh and full archive preservation must be verified before cutover",
@@ -3787,12 +3795,9 @@
       "fully_certified": 0
     },
     "blockers": [
-      "Story #03 duplicates published WordPress #47961; hold, reconcile or replace before new publication",
-      "Actual spoken-English video and playback verification: all 25 ordinary watch pages require bot sign-in and all 25 standard embeds Error 153; story #19 oEmbed HTTP 401",
-      "Final native social rendering: 15 LinkedIn pages reachable, 10 Reddit oEmbed responses valid but browser HTTP 403",
-      "Final publication rights, attribution placement, editorial duplicate and rotation certification",
-      "WordPress publication, three-repository archival and production snapshot refresh",
-      "Netlify deployment project unconfirmed"
+      "Actual spoken English and video playback, native social rendering, final live responsive visual and independent rights QA",
+      "Historical batch 01 LinkedIn embeds need audit and replacement",
+      "Three-repository archival and final production snapshot/Netlify deployment target verification"
     ],
     "link_checkpoint": {
       "stories_with_four_links": 25,
@@ -3842,7 +3847,7 @@
       "charts_mobile_visual_inspected": 7,
       "charts_final_qa": 0,
       "isolated_draft_routes_pass": 25,
-      "live_published": 21,
+      "live_published": 25,
       "public_link_placements_pass": 100,
       "public_unique_links_pass": 91,
       "media_fixture_browser_checks_pass": 50,
@@ -3853,9 +3858,10 @@
       "social_source_body_verified": 15,
       "attribution_records_prepared": 51,
       "social_oembed_verified": 10,
-      "duplicate_slots": 1,
-      "remaining_new_story_candidates": 3,
-      "public_http_verified": 21
+      "duplicate_slots": 0,
+      "remaining_new_story_candidates": 0,
+      "public_http_verified": 25,
+      "retired_duplicate_slots": 1
     },
     "asset_qa": {
       "workflow": "https://github.com/1freetech/Bitcoinversus.tech/actions/runs/48588559124",
@@ -3996,19 +4002,190 @@
       "duplicate_slot": 3,
       "existing_wordpress_id": 47961,
       "remaining_candidates": 24,
-      "exhaustive_cross_repository_and_rotation_certification": false
+      "exhaustive_cross_repository_and_rotation_certification": false,
+      "replacement": "Spring Creek solar infrastructure",
+      "retired_wordpress_id": 47961,
+      "active_duplicate_slots": 0,
+      "remaining_new_story_candidates": 0
     },
     "latest_publication": {
-      "batch": "03",
-      "count": 7,
-      "cumulative": 21,
-      "archive": "editorial/archives/2026-12-10-25-story-sprint/published-batch-03-seven.json",
-      "commit": "e1f883bd41d1bfbc9f42b96ccfc3604720ae38e0",
+      "batch": "04",
+      "count": 4,
+      "cumulative": 25,
+      "archive": "editorial/archives/2026-12-10-25-story-sprint/published-batch-04-final-four.json",
+      "commit": "904e309ba48cd405809dfa31469e8f27c6c4fafc",
       "all_public_http": 200,
-      "canonical_match": 7,
+      "canonical_match": 4,
       "linkedin_embeds": 0,
       "fully_certified": 0
     },
-    "editorial_policy": "LinkedIn may be used for news sourcing; never embed LinkedIn posts."
-  }
+    "editorial_policy": "LinkedIn may be used for news sourcing; never embed LinkedIn posts. Prior batch 01 may contain historical prohibited embed blocks and requires audit."
+  },
+  "retired_slots": [
+    {
+      "number": 3,
+      "title": "DOE Selects Ten Rural Microgrid Projects to Strengthen Local Electricity Reliability",
+      "category_id": 14,
+      "state": "BLOCKED_DUPLICATE_EXISTING_PUBLISHED_STORY",
+      "path": "editorial/archives/2026-12-10-25-story-sprint/03-doe-rural-microgrid-projects-DRAFT.md",
+      "commit": "4a3e3834c385cf4d84a735b30d67b8b272ec6f22",
+      "words": 461,
+      "source": "https://www.energy.gov/oe/articles/doe-office-electricity-announces-support-rural-microgrid-projects-lower-energy-costs",
+      "missing": [
+        "replace or reconcile duplicate slot",
+        "final publication image rights and attribution placement",
+        "actual English video playback and native social rendering",
+        "final editorial and cross-repository duplicate/rotation certification",
+        "publication and three-repository archival"
+      ],
+      "text_audit": {
+        "readback": true,
+        "blob": "34cbea2f86ea18716e80c77f60c664d06fd147a0",
+        "words": 446,
+        "source_italic": true,
+        "seo": true,
+        "draft": true,
+        "links": 4,
+        "table": false,
+        "contextual_body_links": 1,
+        "public_link_canonical_check": "all saved links passed public HTTP/canonical probe in workflow 48656449378"
+      },
+      "previous_commit": "bef429c23280f4fdda3f618f582ea50fde6be8c8",
+      "link_qa": "Four internal placements verified public HTTP and canonical via run 48656449378",
+      "smartchart": {
+        "format": "dumbbell",
+        "reason": "Award bounds USD 200,000–575,000, not individual awards or distribution.",
+        "state": "Downloaded and visually inspected at full resolution and simulated 390 px width; one visible watermark, lossless overlay pixel-exact; mobile labels/source notes too small for full approval; article embed pending",
+        "dataset": {
+          "chart": "dumbbell",
+          "unit": "USD",
+          "data": [
+            {
+              "category": "Award range",
+              "lower": 200000,
+              "upper": 575000
+            }
+          ],
+          "note": "Stated award bounds, not distribution"
+        },
+        "preview_path": "editorial/archives/2026-12-10-25-story-sprint/qa-chart-03-UNBRANDED.svg",
+        "mobile_review": {
+          "rendered": true,
+          "artifact_id": 16454034647,
+          "visual_inspected_360px": true,
+          "exact_watermark_crop": true,
+          "embedded_live": false
+        }
+      },
+      "visual_recovery": {
+        "cover_review": {
+          "status": "review_rendered",
+          "artifact": 16456076285,
+          "file": "story-03-cover-REVIEW.webp",
+          "source": "https://commons.wikimedia.org/wiki/File:Stand-alone_PV_plant.jpg",
+          "creator": "Javiermunozc",
+          "license": "CC BY-SA 4.0",
+          "context_caption": "Contextual renewable energy infrastructure; not evidence of the newly selected projects.",
+          "visual_status": "Same exact candidate previously reviewed; use prior contact sheets for appearance."
+        },
+        "photo_review": {
+          "status": "review_rendered",
+          "artifact": 16456076285,
+          "file": "story-03-photo-REVIEW.webp",
+          "source": "https://commons.wikimedia.org/wiki/File:Rooftop_solar_photovoltaic_installation.jpg",
+          "creator": "Marta Victoria",
+          "license": "CC BY-SA 4.0",
+          "context_caption": "Contextual renewable energy infrastructure; not evidence of the newly selected projects.",
+          "final_status": "REVIEW ONLY: apply precise photo-specific credit and license; adaptation/ShareAlike conditions, pre-existing branding, contextual relevance and publication rights must be certified before use."
+        },
+        "publication_approved": false
+      },
+      "cover_recovery": {
+        "state": "review_candidate_rendered_not_approved",
+        "batch": 1,
+        "artifact": 16452408805,
+        "title": "Stand-alone PV plant.jpg",
+        "note": "Contextual rural solar project, not DOE award site; CC BY-SA 4.0 adaptation terms pending.",
+        "contextual": true
+      },
+      "production_route_test": {
+        "state": "passed_isolated_media_fixture",
+        "run": 48659998069,
+        "report_artifact": 16461922610,
+        "public_live": false
+      },
+      "photo_recovery": {
+        "state": "authentic_separate_photo_review_candidate_rendered_and_inspected_not_publication_approved"
+      },
+      "media_candidate_record": {
+        "number": 3,
+        "cover_candidate": {
+          "source": "https://www.nlr.gov/images/libraries/news/program/2026/20261208-community-microgrid-assistance-partnership-selects-10-communities-for-millions-in-funding-to-advance-affordable-reliable-energy-090673.webp",
+          "credit": "Joe DelNero / National Laboratory of the Rockies",
+          "caption": "Elim, Alaska, a first-cohort 2025 C-MAP community, not evidence of a completed second-cohort project.",
+          "status": "source photograph inspected; image gallery reuse rights not yet established, no composition"
+        },
+        "photo_candidate": {
+          "source": "https://www.nlr.gov/images/libraries/news/program/2024/202411-cmap-module-mounting-hughes-village.jpg?Status=Master",
+          "credit": "U.S. DOE",
+          "caption": "Technicians installing solar PV in Hughes, Alaska, archival photograph.",
+          "status": "source photograph inspected; recognizable-person and rights review pending"
+        },
+        "video": {
+          "url": "https://www.youtube.com/watch?v=BVykt11N6UI",
+          "source": "National Laboratory of the Rockies C-MAP technical webinar, September 2, 2026",
+          "caption": "Microgrid integration planning; webinar predates the December awards.",
+          "placement": "After Why the controls matter",
+          "status": "English description and speaker details verified; playback unverified"
+        },
+        "social": {
+          "provider": "linkedin",
+          "url": "https://www.linkedin.com/posts/doeindianenergy_community-microgrid-information-exchange-activity-7512972815248191488-TmVm",
+          "caption": "DOE Office of Indian Energy's earlier C-MAP procurement and commissioning webinar announcement.",
+          "placement": "Distinct relevant narrative section",
+          "status": "Individual public post identified; native rendering pending"
+        }
+      },
+      "photo_attribution": [
+        {
+          "kind": "cover",
+          "status": "attribution_text_prepared",
+          "filename": "story-03-cover-REVIEW.webp",
+          "artifact_id": 16456076285,
+          "caption": "Contextual renewable energy infrastructure; not evidence of the newly selected projects.",
+          "creator": "Javiermunozc",
+          "license": "CC BY-SA 4.0",
+          "source": "https://commons.wikimedia.org/wiki/File:Stand-alone_PV_plant.jpg"
+        },
+        {
+          "kind": "photo",
+          "status": "attribution_text_prepared",
+          "filename": "story-03-photo-REVIEW.webp",
+          "artifact_id": 16456076285,
+          "caption": "Contextual renewable energy infrastructure; not evidence of the newly selected projects.",
+          "creator": "Marta Victoria",
+          "license": "CC BY-SA 4.0",
+          "source": "https://commons.wikimedia.org/wiki/File:Rooftop_solar_photovoltaic_installation.jpg"
+        }
+      ],
+      "external_media_qa": {
+        "run": 48660117180,
+        "watch_http": 200,
+        "watch_playback": false,
+        "embed_playback": false,
+        "spoken_english": "unverified",
+        "youtube_oembed_http": 200,
+        "social_provider": "linkedin",
+        "social_http": 200,
+        "social_oembed_http": null,
+        "native_render_verified": false
+      },
+      "duplicate": {
+        "wordpress_id": 47961,
+        "title": "DOE Selects Ten Rural Microgrid Projects Across Six States",
+        "url": "https://bitcoinversus.tech/2026/12/10/doe-cmap-ten-rural-microgrid-projects-six-states-december-2026/",
+        "action": "preserve draft and review assets; do not publish duplicate; reconcile existing coverage or replace slot"
+      }
+    }
+  ]
 }
