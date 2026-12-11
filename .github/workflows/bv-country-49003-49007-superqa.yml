@@ -1,0 +1,75 @@
+name: Country 49003–49007 public browser QA
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/bv-country-49003-49007-superqa.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 9
+    strategy:
+      fail-fast: false
+      matrix:
+        post: [49003,49004,49005,49006,49007]
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright requests
+      - run: python -m playwright install chromium --with-deps
+      - name: Public browser and hosted image audit
+        env:
+          POST: ${{ matrix.post }}
+        run: |
+          python - <<'PY'
+          import os,json,hashlib,requests,pathlib
+          from playwright.sync_api import sync_playwright
+          id=int(os.environ["POST"])
+          slugs={49003:"cameroon-480-mw-emergency-solar-uae-partner-december-2026",49004:"nepal-electricity-trading-transmission-ordinance-december-2026",49005:"lesotho-wasco-renoka-catchment-rasebala-dam-december-2026",49006:"botswana-jwaneng-100mw-solar-launch-december-2026",49007:"niger-turkiye-dargol-industrial-gold-processing-december-2026"}
+          expected={49003:["bab6510ba17b8990dfd57327531be90181ffa4886028820cd23e7d99cdc885e4","d75a7d517557024a2edeae21033fd62cd88bce32a829e65fd5927518e6b0ec02"],49004:["669d4ec26f382de42e6980b292c1266459701cef73786b13ec1b3a4d0f78895b","eb2d8d8b84a762c87fec25525cd08e269256e2761bd92637ad5b37c4e9061fb2"],49005:["65cec32f85445660180bd31f8d0b3c88f8e620f496101925d5f857f587fad25f","f3499f2eee4f063a5531cc8b5a97ed62b0f2c84a51e3f97f2602148e5c281287","8c849de433c3299e748ebcb134797334e40bb7209366f7ac1b0490e9eb27d725"],49006:["f8010176c9def968ad9b01da3b3e84f33ae24450d1949fa4c55aa7627e13eb28","5dc97c2db2967e94da2ce718c86b5ad25c7a4dc5160b5e392e1b4a1265aa1de6"],49007:["f7f3b5be805eba530178b25d4c978ee4f836102e329e8441defae03dba8a9d31","f1b857e1db6d01f8ecbb571ab960aa9b817849eaf6ac08dce3ece8274c409d0c","ab96128c4552d425d1b113238918afb6a5824d2378c0ef823035eb88fd500400"]}
+          url="https://bitcoinversus.tech/2026/12/11/"+slugs[id]+"/"
+          filenames=[f"{id}-cover-canonical.webp",f"{id}-photo-canonical.webp"]+([f"{id}-data-share.webp"] if id in [49005,49007] else [])
+          assets=[]
+          for name,sha in zip(filenames,expected[id]):
+              try:
+                  r=requests.get("https://bitcoinversus.tech/wp-content/uploads/2026/12/"+name,timeout=25)
+                  assets.append({"file":name,"status":r.status_code,"sha256":hashlib.sha256(r.content).hexdigest(),"match":hashlib.sha256(r.content).hexdigest()==sha})
+              except Exception as e: assets.append({"file":name,"error":str(e)})
+          print("BV_ASSETS "+json.dumps(assets),flush=True)
+          pathlib.Path("review").mkdir(exist_ok=True)
+          with sync_playwright() as p:
+              browser=p.chromium.launch(headless=True,args=["--autoplay-policy=no-user-gesture-required"])
+              for width in [390,1440]:
+                  page=browser.new_page(viewport={"width":width,"height":900})
+                  result={"post":id,"width":width}
+                  try:
+                      resp=page.goto(url,wait_until="domcontentloaded",timeout=45000)
+                      result["status"]=resp.status
+                      for y in range(0,12000,650):
+                          page.evaluate("(y)=>window.scrollTo(0,y)",y)
+                          page.wait_for_timeout(100)
+                          if y>page.evaluate("document.body.scrollHeight"): break
+                      page.wait_for_timeout(1500)
+                      result.update(page.evaluate("""()=>({h1:document.querySelector('h1')?.innerText,overflow:document.documentElement.scrollWidth>innerWidth,images:[...document.querySelectorAll('img')].filter(x=>/canonical\.webp|data-share\.webp/.test(x.currentSrc||x.src)).map(x=>({src:x.currentSrc||x.src,loaded:x.complete&&x.naturalWidth>0,width:x.getBoundingClientRect().width})),youtube:[...document.querySelectorAll('iframe')].filter(x=>x.src.includes('youtube')).map(x=>x.src),social:[...document.querySelectorAll('iframe,blockquote')].filter(x=>((x.src||'')+' '+x.className).includes('reddit')).length,search:!!document.querySelector('input[type=search]')})"""))
+                      page.screenshot(path=f"review/{id}-{width}.png",full_page=True,timeout=15000)
+                      if width==1440:
+                          try:
+                              player=page.frame_locator("iframe[src*='youtube']").first
+                              player.locator(".ytp-large-play-button").click(timeout=8000)
+                              page.wait_for_timeout(5000)
+                              result["playback"]=player.locator("video").evaluate("(v)=>({currentTime:v.currentTime,paused:v.paused,readyState:v.readyState})",timeout=8000)
+                          except Exception as e: result["playback_error"]=str(e)[:400]
+                  except Exception as e: result["error"]=str(e)[:500]
+                  print("BV_BROWSER "+json.dumps(result),flush=True)
+                  page.close()
+              browser.close()
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: country-${{ matrix.post }}-screenshots
+          path: review/
+          if-no-files-found: ignore
