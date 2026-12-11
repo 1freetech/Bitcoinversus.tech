@@ -14,8 +14,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python -m pip install Pillow
-      - run: python scripts/repair-country-48309.py
+      - run: python -m pip install beautifulsoup4
+      - run: python scripts/verify-country-48305-48309-publication.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -28,5 +28,5 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add qa/country-media/48305-48309/
-          git diff --cached --quiet || git commit -m "Render country draft assets for editorial review"
+          git diff --cached --quiet || git commit -m "Record signed-out country publication verification"
           git push origin HEAD:refs/heads/qa/country-48305-48309-media
