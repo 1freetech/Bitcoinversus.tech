@@ -1,0 +1,70 @@
+name: Archive seven reviewed sprint image assets
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/sprint-seven-asset-archive.yml'
+permissions:
+  contents: write
+  actions: read
+jobs:
+  archive-reviewed-assets:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          run-id: 48644466688
+          pattern: sprint-photo-review-batch-*
+          path: build/seven-assets/photos
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          run-id: 48644061999
+          name: sprint-release-asset-qa
+          path: build/seven-assets/charts
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          run-id: 48656802138
+          name: sprint-final-photo-review
+          path: build/seven-assets/replacements
+      - run: python -m pip install Pillow
+      - name: Verify and archive only selected reviewed files
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          from PIL import Image
+          import shutil,hashlib,json
+          root=Path('build/seven-assets')
+          dest=Path('editorial/archives/2026-12-10-25-story-sprint/release-assets')
+          dest.mkdir(parents=True,exist_ok=True)
+          rows=[]
+          names=[]
+          for n in (1,2,4,5,6,7,8):
+              names.append((f'story-{n:02}-cover-REVIEW.webp',(1200,630)))
+              names.append((f'story-{n:02}-photo-'+('FINAL-REVIEW.webp' if n in (1,4) else 'REVIEW.webp'),(1200,800)))
+          names.extend([('story-01-xray-REVIEW.webp',(1200,1040)),('qa-chart-08-MOBILE-REVIEW.webp',None),('qa-chart-08-REVIEW.webp',(1200,700))])
+          for name,size in names:
+              paths=list(root.rglob(name))
+              assert len(paths)==1,(name,len(paths))
+              with Image.open(paths[0]) as im:
+                  im.load()
+                  assert im.format=='WEBP' and (size is None or im.size==size),(name,im.size)
+                  dims=list(im.size)
+              shutil.copyfile(paths[0],dest/name)
+              rows.append(dict(filename=name,dimensions=dims,sha256=hashlib.sha256((dest/name).read_bytes()).hexdigest()))
+          (dest/'seven-asset-checks.json').write_text(json.dumps(rows,indent=2)+'\n')
+          print(json.dumps(rows,indent=2))
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add editorial/archives/2026-12-10-25-story-sprint/release-assets/
+          if ! git diff --cached --quiet; then
+            git commit -m "Archive seven story review images with verified WebP checksums"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
