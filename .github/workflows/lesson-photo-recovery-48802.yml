@@ -26,7 +26,7 @@ jobs:
           assert len(raw)==637179
           assert hashlib.sha256(raw).hexdigest()=='2bcd079133f8132731679e12769a855759e117be268fb8e6153f7ee888827248'
           mark=Image.open(io.BytesIO(raw)).convert('RGB').resize((180,60),Image.Resampling.LANCZOS)
-          rows=[[48802,"cover","2026/12/osbash011-linux-laptop-solayev.jpg","Linux laptop — Solijon Solayev, CC BY-SA 4.0"],[48802,"photo","2026/12/ossql011-nersc-technician-coetzee.jpg","Technician with laptop — Derrick Coetzee, CC0"],[48803,"cover","2026/12/oscsharp010-programming-bloxgros.jpg","Programming — Bloxgros, CC BY-SA 4.0"],[48803,"photo","2026/12/osjavascript009-code-photo.jpg","Code photograph — Martin Vorel, CC BY-SA 4.0"],[48804,"cover","2026/12/oscss007-coding-workstation-farzad-nazifi.jpg","Coding workstation — Farzad Nazifi, CC0"],[48804,"photo","2026/12/44836-context-photo-1.jpg","Programming workspace — Preply.com Images, CC BY 2.0"],[48805,"cover","2026/12/bidgee-australian-pole-mounted-transformer-2008.jpg","Distribution transformer — Bidgee, CC BY 3.0"],[48805,"photo","2026/12/45888-context-photo-original-recovery.jpg","Distribution switchgear — Rsparks3, CC0"],[48806,"cover","2026/12/osstc024-wafer-cleanroom-niftyfiftycat.jpg","Wafer handling — Niftyfiftycat, CC BY-SA 4.0"],[48806,"photo","2026/12/silicon-wafer-inductiveload-public-domain.jpg","Silicon wafer — Inductiveload, public domain"]]
+          rows=[[48803,"cover","2026/12/notdjey-xeon-workstation-2019.jpg","Xeon workstation — Notdjey, CC BY 2.0"]]
           for pid,kind,path,credit in rows:
               try:
                   source=get(path); im=ImageOps.exif_transpose(Image.open(io.BytesIO(source))).convert('RGB'); size=(1200,630) if kind=='cover' else (1200,800)
