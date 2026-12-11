@@ -1,0 +1,45 @@
+name: In-article video playback alternative 48220-48225
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/bv-48220-48225-inarticle-playback.yml']
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright
+      - run: playwright install chromium
+      - run: |
+          python - <<'PY'
+          from playwright.sync_api import sync_playwright
+          import json,concurrent.futures
+          data=[(48220,'adden-energy-pressure-free-solid-state-lithium-metal-cells-december-2026'),(48221,'edgecore-pantheon-sonic-800g-open-network-fabric-december-2026'),(48222,'gamestation-130-long-horizon-video-game-agent-benchmark-december-2026'),(48223,'d-rez-superconducting-ai-chip-minnesota-cryogenic-december-2026'),(48225,'doe-30-universities-industrial-training-assessment-centers-december-2026')]
+          def test(t):
+              i,slug=t;out={'id':i}
+              try:
+                  with sync_playwright() as p:
+                      b=p.chromium.launch(headless=True,args=['--no-sandbox','--autoplay-policy=no-user-gesture-required'])
+                      page=b.new_page(viewport={'width':1440,'height':900})
+                      failures=[]
+                      page.on('requestfailed',lambda req:failures.append({'url':req.url[:140],'error':req.failure}) if 'youtube' in req.url or 'googlevideo' in req.url else None)
+                      page.goto('https://bitcoinversus.tech/2026/12/10/'+slug+'/',wait_until='domcontentloaded',timeout=25000)
+                      frame=page.locator('iframe[src*="youtube.com/embed"]')
+                      frame.first.scroll_into_view_if_needed(timeout=8000)
+                      f=frame.first.content_frame
+                      play=f.locator('.ytp-large-play-button')
+                      try:play.first.click(timeout=10000)
+                      except Exception as e:out['click_error']=str(e)[:200]
+                      page.wait_for_timeout(10000)
+                      out['video']=f.locator('video').first.evaluate("""v=>({time:v.currentTime,paused:v.paused,readyState:v.readyState,mediaError:v.error?.message})""",timeout=4000)
+                      out['failures']=failures[:8]
+                      b.close()
+              except Exception as e:out['error']=str(e)[:350]
+              print('BV_INARTICLE '+json.dumps(out),flush=True)
+          with concurrent.futures.ThreadPoolExecutor(max_workers=5) as ex:list(ex.map(test,data))
+          PY
