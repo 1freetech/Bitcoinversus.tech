@@ -26,7 +26,7 @@ jobs:
           assert len(raw)==637179
           assert hashlib.sha256(raw).hexdigest()=='2bcd079133f8132731679e12769a855759e117be268fb8e6153f7ee888827248'
           mark=Image.open(io.BytesIO(raw)).convert('RGB').resize((180,60),Image.Resampling.LANCZOS)
-          rows=[[48870,"cover","2026/12/osgo009-nersc-rack.jpg","Networked servers — Derrick Coetzee, CC0"],[48870,"photo","2026/12/notdjey-xeon-workstation-2019.jpg","Xeon workstation — Notdjey, CC BY 2.0"],[48871,"cover","2026/11/rustcodeonscreen.jpg","Code on a laptop — Slashme, CC0"],[48871,"photo","2026/12/44836-context-photo-1.jpg","Programming workspace — Preply.com Images, CC BY 2.0"],[48872,"cover","2026/12/45455-network-core-routers.jpg","Core routers — Patrick Finnegan, CC BY 2.0"],[48872,"photo","2026/12/osntc054-cisco-router-maraguache.jpg","Cisco router — Maraguache, CC BY-SA 4.0"],[48873,"cover","2026/11/osfec014-stm32-microcontroller-microstm32-golonlutoj-cc-by-sa.jpg","STM32 microscope photograph — Golonlutoj, CC BY-SA 3.0"],[48873,"photo","2026/11/osftc015-arduino-uno-cc0-jrawx.jpg","Arduino Uno — JrawX, CC0"],[48874,"cover","2026/12/osbash011-linux-laptop-solayev.jpg","Linux laptop — Solijon Solayev, CC BY-SA 4.0"],[48874,"photo","2026/12/ossql011-nersc-technician-coetzee.jpg","Technician with laptop — Derrick Coetzee, CC0"]]
+          rows=[[48871,"cover","2026/12/mac-studio-azuresaturn-cc0.jpg","Mac Studio workstation — AzureSaturn, CC0"],[48874,"cover","2026/12/47552-desktop-source-photo.jpg","Desktop workstation — Nenad Stojković, CC BY 2.0"]]
           for pid,kind,path,credit in rows:
               try:
                   source=get(path); im=ImageOps.exif_transpose(Image.open(io.BytesIO(source))).convert('RGB'); size=(1200,630) if kind=='cover' else (1200,800)
