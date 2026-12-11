@@ -104,7 +104,16 @@
     "rustRuntime": "rustc 1.100.1: [3, -2, 5]; assertions passed",
     "placementVerified": true,
     "providerRetestRun": 48853721807,
-    "playbackWorkflowCommit": "e58fec53c04f9c6f8cb884881740aa588dcf55c7"
+    "playbackWorkflowCommit": "e58fec53c04f9c6f8cb884881740aa588dcf55c7",
+    "finalCopyRetested": true,
+    "playback": {
+      "iframeRun": 48854286166,
+      "error150": 10,
+      "watchRun": 48854632338,
+      "botChallenge": 10,
+      "advanced": 0,
+      "release": "hold"
+    }
   },
   "posts": [
     {
@@ -254,7 +263,7 @@
           "type": "image",
           "asset": "https://bitcoinversus.tech/wp-content/uploads/2026/12/49315-photo2-v149.webp",
           "heading": "Practical laboratory",
-          "before": "Server racks provide context for the telemetry scenario; no measurements come from this photograph.",
+          "before": "Server racks provide context for the telemetry scenario; the photograph supplies no measurements.",
           "after": "Iterator mapping and collection are the two operations used in the sample below.",
           "beforeType": "paragraph",
           "afterType": "paragraph",
@@ -265,7 +274,7 @@
           "asset": "https://www.youtube.com/watch?v=Dtkv5i2nelk",
           "heading": "Practical laboratory",
           "before": "Iterator mapping and collection are the two operations used in the sample below.",
-          "after": "Compile the synthetic Rust program. Four readings produce three adjacent differences. The source is not modified; the differences are collected into a separate vector. A length-five window produces zero results. The explicit integer type avoids ambiguous arithmetic types. The expected differences are 3, -2 and 5.",
+          "after": "Save the synthetic program as windows.rs, then compile and run it with the commands below. Four readings produce three adjacent differences. The source is not modified; the differences are collected into a separate vector. A length-five window produces zero results. The explicit integer type avoids ambiguous arithmetic types. The expected differences are 3, -2 and 5.",
           "beforeType": "paragraph",
           "afterType": "paragraph",
           "italic": true
@@ -304,7 +313,7 @@
           "asset": "https://www.youtube.com/watch?v=9gFQAGjw1KY",
           "heading": "Concepts and definitions",
           "before": "The LSA header identifies the advertisement and carries information used to compare its instances.",
-          "after": "An LSA describes link-state information. Its identity is based on LS type, link-state ID and advertising router, within the applicable database scope. RFC 2328 section 13.1 compares instances of the same LSA using their sequence numbers first. The sequence number is a signed 32-bit value; an instance with a larger sequence number is more recent. For equal sequence numbers, the larger unsigned checksum wins. For equal sequence and checksum, a MaxAge instance is newer than a non-MaxAge instance; otherwise an age difference greater than MaxAgeDiff makes the younger instance more recent. If none of these tests distinguishes them, they are treated as the same instance. See area summarization and external metrics for distinct route-selection concepts.",
+          "after": "A link-state advertisement (LSA) describes link-state information. Its identity is based on LS type, link-state ID and advertising router, within the applicable database scope. RFC 2328 section 13.1 compares instances of the same LSA using their sequence numbers first. The sequence number is a signed 32-bit value; an instance with a larger sequence number is more recent. For equal sequence numbers, the larger unsigned checksum wins. For equal sequence and checksum, a MaxAge instance is newer than a non-MaxAge instance; otherwise an age difference greater than MaxAgeDiff makes the younger instance more recent. If none of these tests distinguishes them, they are treated as the same instance. See area summarization and external metrics for distinct route-selection concepts.",
           "beforeType": "paragraph",
           "afterType": "paragraph",
           "italic": true
@@ -324,7 +333,7 @@
           "asset": "https://www.youtube.com/watch?v=Wf755546JhA",
           "heading": "Practical laboratory",
           "before": "Understanding LSA types is useful before comparing two instances of the same advertisement.",
-          "after": "Compare two fictional instances of the same router LSA. The first has sequence 0x80000005 and age 10 seconds; the second has sequence 0x80000006 and age 80 seconds. The second is newer despite its greater age because sequence comparison takes precedence. Now consider identical sequence and checksum values, with ages of 10 and 100 seconds. Neither is MaxAge, and the difference is below the 900-second MaxAgeDiff defined by RFC 2328, so the instances are treated as equivalent for recency comparison. No router configuration is needed for this paper exercise.",
+          "after": "Compare two fictional instances of the same router LSA. The first has sequence 0x80000005 and age 10 seconds; the second has sequence 0x80000006 and age 80 seconds. The second is newer despite its greater age because sequence comparison takes precedence. Now consider identical sequence and checksum values, with ages of 10 and 100 seconds. Neither is MaxAge, and the difference is below the 900-second MaxAgeDiff defined by RFC 2328, so the instances are treated as equivalent for recency comparison. No router configuration is needed for the paper exercise.",
           "beforeType": "paragraph",
           "afterType": "paragraph",
           "italic": true
@@ -363,7 +372,7 @@
           "asset": "https://www.youtube.com/watch?v=DQ2Ahs3RgnA",
           "heading": "Concepts and definitions",
           "before": "The grouping callback partitions the existing elements rather than copying their contents.",
-          "after": "An iterable supplies values through an iterator. A callback returns a grouping key for each value. Object.groupBy builds an object with no prototype; each group property contains an array of the original elements. The key is a string or symbol after property-key conversion. The method does not deep-clone the elements. This differs from structured cloning , which creates independent copies for supported values. Map.groupBy is useful when preserving keys such as distinct object references is important. Feature-check the target runtime before depending on either static method.",
+          "after": "An iterable supplies values through an iterator. A callback returns a grouping key for each value. Object.groupBy builds an object with no prototype; each group property contains an array of the original elements. The key is a string or symbol after property-key conversion. The method does not deep-clone the elements. Grouping differs from structured cloning, which creates independent copies for supported values. Map.groupBy is useful when preserving keys such as distinct object references is important. Feature-check the target runtime before depending on either static method.",
           "beforeType": "paragraph",
           "afterType": "paragraph",
           "italic": true
@@ -383,7 +392,7 @@
           "asset": "https://www.youtube.com/watch?v=ykwF5IRlGyA",
           "heading": "Practical laboratory",
           "before": "The short demonstration illustrates the callback-based grouping pattern.",
-          "after": "Run this example in a modern JavaScript environment supporting Object.groupBy. Three synthetic device records are grouped by state. The first group contains two records. An assertion checks that the result has a null prototype, then the example changes one record through the group and verifies that the original array reflects the modification. No external services or real device data are involved.",
+          "after": "Run the example in a modern JavaScript environment supporting Object.groupBy. Three synthetic device records are grouped by state. The first group contains two records. An assertion checks that the result has a null prototype, then the example changes one record through the group and verifies that the original array reflects the modification. No external services or real device data are involved.",
           "beforeType": "paragraph",
           "afterType": "paragraph",
           "italic": true
