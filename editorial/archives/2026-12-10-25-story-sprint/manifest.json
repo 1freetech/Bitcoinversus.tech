@@ -1,19 +1,20 @@
 {
   "standard": "v14.7 FULL cumulative",
-  "status": "25 draft slots; all media candidates collected; isolated layout and link QA passed; release BLOCKED by duplicate slot, external playback, final rights/editorial gates and unconfirmed deployment target",
+  "status": "7 WordPress stories published and public HTTP verified; remaining slots held; full Super QA exceptions tracked",
   "target": 25,
   "selection": "Fresh primary-source releases selected across technology beats; targeted main-repository keyword deduplication; uniform random rotation and exhaustive cross-repository/WordPress screening not certified. No rotation cursor advancement.",
   "slots": [
     {
       "number": 1,
-      "state": "text draft committed; full QA incomplete",
+      "state": "PUBLISHED_VERIFIED_HTTP_WITH_QA_EXCEPTIONS",
       "path": "editorial/archives/2026-12-10-25-story-sprint/01-chandra-gravitational-lensing-black-hole-pair-DRAFT.md",
       "commit": "8f2953179cf15d9c6858ea0a72f7b774d3325711",
       "missing": [
-        "final publication image rights and attribution placement",
-        "actual English video playback and native social rendering",
-        "final editorial and cross-repository duplicate/rotation certification",
-        "publication and three-repository archival"
+        "actual video playback and spoken English verification",
+        "native social rendering",
+        "final live mobile/desktop visual and image rights QA",
+        "three-repository archival",
+        "reconcile concurrent cover and in-story photo replacement attribution and pixel QA"
       ],
       "text_audit": {
         "readback": true,
@@ -129,22 +130,38 @@
       },
       "duplicate": {
         "state": "targeted published WordPress search no obvious same-event result; not exhaustive"
+      },
+      "wordpress_id": 48146,
+      "publication": {
+        "url": "https://bitcoinversus.tech/2026/12/10/chandra-gravitational-lensing-black-hole-pair/",
+        "status": "publish",
+        "featured_media": 48199,
+        "images": [
+          48200
+        ],
+        "public_http": 200,
+        "canonical_match": true,
+        "archive_commit": "0c4cee7d9bbd5bad1d9ed9603718bba75cee5798",
+        "video_playback_verified": false,
+        "native_social_verified": false,
+        "concurrent_asset_change": true
       }
     },
     {
       "number": 2,
       "title": "Valkey 9.2.2 Security Update Highlights the Risks of Shared In-Memory Infrastructure",
       "category_id": 10,
-      "state": "text draft committed; full QA incomplete",
+      "state": "PUBLISHED_VERIFIED_HTTP_WITH_QA_EXCEPTIONS",
       "path": "editorial/archives/2026-12-10-25-story-sprint/02-valkey-9-2-2-security-release-DRAFT.md",
       "commit": "91b2c263114ba62023fad7b4e5462c19b378939c",
       "words": 463,
       "source": "https://github.com/valkey-io/valkey/releases/tag/9.2.2",
       "missing": [
-        "final publication image rights and attribution placement",
-        "actual English video playback and native social rendering",
-        "final editorial and cross-repository duplicate/rotation certification",
-        "publication and three-repository archival"
+        "actual video playback and spoken English verification",
+        "native social rendering",
+        "final live mobile/desktop visual and image rights QA",
+        "three-repository archival",
+        "reconcile concurrent cover and in-story photo replacement attribution and pixel QA"
       ],
       "text_audit": {
         "readback": true,
@@ -254,6 +271,21 @@
       },
       "duplicate": {
         "state": "targeted published WordPress search no obvious same-event result; not exhaustive"
+      },
+      "wordpress_id": 48147,
+      "publication": {
+        "url": "https://bitcoinversus.tech/2026/12/10/valkey-9-2-2-security-release/",
+        "status": "publish",
+        "featured_media": 48201,
+        "images": [
+          48202
+        ],
+        "public_http": 200,
+        "canonical_match": true,
+        "archive_commit": "0c4cee7d9bbd5bad1d9ed9603718bba75cee5798",
+        "video_playback_verified": false,
+        "native_social_verified": false,
+        "concurrent_asset_change": true
       }
     },
     {
@@ -425,16 +457,17 @@
       "number": 4,
       "title": "ZenaTech Announces Low-Power Drone AI Chip Development With Post-Quantum Security Goals",
       "category_id": 4,
-      "state": "text draft committed; full QA incomplete",
+      "state": "PUBLISHED_VERIFIED_HTTP_WITH_QA_EXCEPTIONS",
       "path": "editorial/archives/2026-12-10-25-story-sprint/04-zenatech-drone-ai-chip-development-DRAFT.md",
       "commit": "752fa1ab7e8e1e854b5d556e1f7c57ffc0dcca05",
       "words": 451,
       "source": "https://www.globenewswire.com/de/news-release/2026/12/09/3418066/0/en/zenatech-nasdaq-zena-announces-development-of-proprietary-ai-chips-with-post-quantum-cybersecurity-for-autonomous-ai-drones-targeting-nsa-cnsa-2-0-standards.html",
       "missing": [
-        "final publication image rights and attribution placement",
-        "actual English video playback and native social rendering",
-        "final editorial and cross-repository duplicate/rotation certification",
-        "publication and three-repository archival"
+        "actual video playback and spoken English verification",
+        "native social rendering",
+        "final live mobile/desktop visual and image rights QA",
+        "three-repository archival",
+        "reconcile concurrent cover and in-story photo replacement attribution and pixel QA"
       ],
       "text_audit": {
         "readback": true,
@@ -548,22 +581,37 @@
       },
       "duplicate": {
         "state": "targeted published WordPress search no obvious same-event result; not exhaustive"
+      },
+      "wordpress_id": 48148,
+      "publication": {
+        "url": "https://bitcoinversus.tech/2026/12/10/zenatech-drone-ai-chip-development/",
+        "status": "publish",
+        "featured_media": 48203,
+        "images": [
+          48205
+        ],
+        "public_http": 200,
+        "canonical_match": true,
+        "archive_commit": "0c4cee7d9bbd5bad1d9ed9603718bba75cee5798",
+        "video_playback_verified": false,
+        "native_social_verified": false,
+        "concurrent_asset_change": true
       }
     },
     {
       "number": 5,
       "title": "Firefox ESR 153.9 Patches Security Defects Across Browser Isolation Boundaries",
       "category_id": 12,
-      "state": "text draft committed; full QA incomplete",
+      "state": "PUBLISHED_VERIFIED_HTTP_WITH_QA_EXCEPTIONS",
       "path": "editorial/archives/2026-12-10-25-story-sprint/05-firefox-esr-153-9-security-update-DRAFT.md",
       "commit": "bb19364196e3b507e92f4aa668be156e5acdda30",
       "words": 470,
       "source": "https://www.mozilla.org/en-US/security/advisories/mfsa2026-138/",
       "missing": [
-        "final publication image rights and attribution placement",
-        "actual English video playback and native social rendering",
-        "final editorial and cross-repository duplicate/rotation certification",
-        "publication and three-repository archival"
+        "actual video playback and spoken English verification",
+        "native social rendering",
+        "final live mobile/desktop visual and image rights QA",
+        "three-repository archival"
       ],
       "text_audit": {
         "readback": true,
@@ -673,22 +721,37 @@
       },
       "duplicate": {
         "state": "targeted published WordPress search no obvious same-event result; not exhaustive"
+      },
+      "wordpress_id": 48149,
+      "publication": {
+        "url": "https://bitcoinversus.tech/2026/12/10/firefox-esr-153-9-security-update/",
+        "status": "publish",
+        "featured_media": 48171,
+        "images": [
+          48173
+        ],
+        "public_http": 200,
+        "canonical_match": true,
+        "archive_commit": "0c4cee7d9bbd5bad1d9ed9603718bba75cee5798",
+        "video_playback_verified": false,
+        "native_social_verified": false,
+        "concurrent_asset_change": false
       }
     },
     {
       "number": 6,
       "title": "USGS Research Finds Signal Chemistry Matters for Electrochemical PFAS Sensors",
       "category_id": 16,
-      "state": "text draft committed; full QA incomplete",
+      "state": "PUBLISHED_VERIFIED_HTTP_WITH_QA_EXCEPTIONS",
       "path": "editorial/archives/2026-12-10-25-story-sprint/06-usgs-pfas-electrochemical-sensor-DRAFT.md",
       "commit": "6758c886f2548a0cf580c92f59e27ffcc640647c",
       "words": 480,
       "source": "https://www.usgs.gov/mission-areas/water-resources/news/new-research-advances-pfas-sensor-technology-water-monitoring",
       "missing": [
-        "final publication image rights and attribution placement",
-        "actual English video playback and native social rendering",
-        "final editorial and cross-repository duplicate/rotation certification",
-        "publication and three-repository archival"
+        "actual video playback and spoken English verification",
+        "native social rendering",
+        "final live mobile/desktop visual and image rights QA",
+        "three-repository archival"
       ],
       "text_audit": {
         "readback": true,
@@ -806,22 +869,37 @@
       },
       "duplicate": {
         "state": "targeted published WordPress search no obvious same-event result; not exhaustive"
+      },
+      "wordpress_id": 48150,
+      "publication": {
+        "url": "https://bitcoinversus.tech/2026/12/10/usgs-pfas-electrochemical-sensor/",
+        "status": "publish",
+        "featured_media": 48177,
+        "images": [
+          48179
+        ],
+        "public_http": 200,
+        "canonical_match": true,
+        "archive_commit": "0c4cee7d9bbd5bad1d9ed9603718bba75cee5798",
+        "video_playback_verified": false,
+        "native_social_verified": false,
+        "concurrent_asset_change": false
       }
     },
     {
       "number": 7,
       "title": "Hyperhands Debuts 37-Degree-of-Freedom Robotic Hand With Replaceable Tendons",
       "category_id": 13,
-      "state": "text draft committed; full QA incomplete",
+      "state": "PUBLISHED_VERIFIED_HTTP_WITH_QA_EXCEPTIONS",
       "path": "editorial/archives/2026-12-10-25-story-sprint/07-hyperhands-f1-tendon-driven-robot-hand-DRAFT.md",
       "commit": "039917613bf3ce00b6b028337660a7a0aa01f5b1",
       "words": 472,
       "source": "https://www.prnewswire.com/news-releases/hyperhands-debuts-world-first-pin-free-tendon-driven-f1-dexterous-hand-at-gitex-global-2026-bringing-commercial-orders-and-global-ambitions-to-dubai-302962120.html",
       "missing": [
-        "final publication image rights and attribution placement",
-        "actual English video playback and native social rendering",
-        "final editorial and cross-repository duplicate/rotation certification",
-        "publication and three-repository archival"
+        "actual video playback and spoken English verification",
+        "native social rendering",
+        "final live mobile/desktop visual and image rights QA",
+        "three-repository archival"
       ],
       "text_audit": {
         "readback": true,
@@ -930,22 +1008,37 @@
       },
       "duplicate": {
         "state": "targeted published WordPress search no obvious same-event result; not exhaustive"
+      },
+      "wordpress_id": 48151,
+      "publication": {
+        "url": "https://bitcoinversus.tech/2026/12/10/hyperhands-f1-tendon-driven-robot-hand/",
+        "status": "publish",
+        "featured_media": 48184,
+        "images": [
+          48186
+        ],
+        "public_http": 200,
+        "canonical_match": true,
+        "archive_commit": "0c4cee7d9bbd5bad1d9ed9603718bba75cee5798",
+        "video_playback_verified": false,
+        "native_social_verified": false,
+        "concurrent_asset_change": false
       }
     },
     {
       "number": 8,
       "title": "Quobly Expands Series A to €140 Million as Silicon Quantum Computer Roadmap Advances",
       "category_id": 31,
-      "state": "text draft committed; full QA incomplete",
+      "state": "PUBLISHED_VERIFIED_HTTP_WITH_QA_EXCEPTIONS",
       "path": "editorial/archives/2026-12-10-25-story-sprint/08-quobly-series-a-silicon-spin-qubits-DRAFT.md",
       "commit": "65bfcccf0e67a754493926322639a84ef5601122",
       "words": 469,
       "source": "https://www.quobly.io/press-releases/quobly-expands-series-a-to-e140-million-152-million-to-accelerate-commercialization-of-its-silicon-based-quantum-computer/",
       "missing": [
-        "final publication image rights and attribution placement",
-        "actual English video playback and native social rendering",
-        "final editorial and cross-repository duplicate/rotation certification",
-        "publication and three-repository archival"
+        "actual video playback and spoken English verification",
+        "native social rendering",
+        "final live mobile/desktop visual and image rights QA",
+        "three-repository archival"
       ],
       "text_audit": {
         "readback": true,
@@ -1082,6 +1175,22 @@
       },
       "duplicate": {
         "state": "targeted published WordPress search no obvious same-event result; not exhaustive"
+      },
+      "wordpress_id": 48157,
+      "publication": {
+        "url": "https://bitcoinversus.tech/2026/12/10/quobly-series-a-silicon-spin-qubits/",
+        "status": "publish",
+        "featured_media": 48195,
+        "images": [
+          48197,
+          48196
+        ],
+        "public_http": 200,
+        "canonical_match": true,
+        "archive_commit": "0c4cee7d9bbd5bad1d9ed9603718bba75cee5798",
+        "video_playback_verified": false,
+        "native_social_verified": false,
+        "concurrent_asset_change": false
       }
     },
     {
@@ -3467,7 +3576,7 @@
       "charts_mobile_visual_inspected": 7,
       "charts_final_qa": 0,
       "isolated_draft_routes_pass": 25,
-      "live_published": 0,
+      "live_published": 7,
       "public_link_placements_pass": 100,
       "public_unique_links_pass": 91,
       "media_fixture_browser_checks_pass": 50,
@@ -3479,7 +3588,8 @@
       "attribution_records_prepared": 51,
       "social_oembed_verified": 10,
       "duplicate_slots": 1,
-      "remaining_new_story_candidates": 24
+      "remaining_new_story_candidates": 17,
+      "public_http_verified": 7
     },
     "asset_qa": {
       "workflow": "https://github.com/1freetech/Bitcoinversus.tech/actions/runs/48588559124",
@@ -3621,6 +3731,15 @@
       "existing_wordpress_id": 47961,
       "remaining_candidates": 24,
       "exhaustive_cross_repository_and_rotation_certification": false
+    },
+    "latest_publication": {
+      "batch": "01",
+      "count": 7,
+      "archive": "editorial/archives/2026-12-10-25-story-sprint/published-batch-01-seven.json",
+      "commit": "0c4cee7d9bbd5bad1d9ed9603718bba75cee5798",
+      "all_public_http": 200,
+      "canonical_match": 7,
+      "fully_certified": 0
     }
   }
 }
