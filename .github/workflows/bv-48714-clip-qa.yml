@@ -1,0 +1,45 @@
+name: QBIT authorized optimized broadcast excerpt
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/bv-48714-clip-qa.yml']
+permissions:
+  contents: read
+jobs:
+  clip:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright requests
+      - run: playwright install chromium
+      - name: Encode and independently test excerpt
+        run: |
+          set -e
+          BASE='https://multimedia.illinois.gov/ioci/2026/GOV/121026-GoogleQuantumWorkforceDevelopment/121026-GoogleQuantumWorkforceDevelopment'
+          ffmpeg -hide_banner -loglevel error -nostdin -rw_timeout 25000000 -ss 23 -i "$BASE.mp4" -t 35 -vf 'scale=480:-2,fps=20' -c:v libvpx-vp9 -b:v 0 -crf 39 -deadline realtime -cpu-used 5 -c:a libopus -b:a 32k -ac 1 -y qbit.webm
+          ffprobe -v error -show_entries stream=codec_type,codec_name,width,height:format=duration,size -of json qbit.webm | tee probe.json
+          python - <<'PY'
+          import base64,hashlib,json,os
+          from playwright.sync_api import sync_playwright
+          with sync_playwright() as p:
+              b=p.chromium.launch(headless=True,args=['--autoplay-policy=no-user-gesture-required','--allow-file-access-from-files'])
+              page=b.new_page()
+              page.goto('file://'+os.path.abspath('qbit.webm'))
+              v=page.locator('video')
+              v.evaluate('v=>v.play()')
+              page.wait_for_timeout(1800)
+              a=v.evaluate('v=>({time:v.currentTime,paused:v.paused,ready:v.readyState,width:v.videoWidth,height:v.videoHeight})')
+              page.wait_for_timeout(1800)
+              z=v.evaluate('v=>({time:v.currentTime,paused:v.paused,ready:v.readyState,width:v.videoWidth,height:v.videoHeight})')
+              ok=z['time']>a['time'] and not z['paused'] and z['width']>0 and z['height']>0
+              print('BV_CLIP_PLAY '+json.dumps({'first':a,'second':z,'pass':ok}),flush=True)
+              b.close()
+              if not ok:raise RuntimeError('Playback not demonstrated')
+          data=open('qbit.webm','rb').read()
+          print('BV_CLIP_META '+json.dumps({'bytes':len(data),'sha256':hashlib.sha256(data).hexdigest(),'source_start':23,'duration':35}),flush=True)
+          enc=base64.b64encode(data).decode()
+          for i in range(0,len(enc),12000):print('BV_CLIP_B64 '+str(i//12000)+' '+enc[i:i+12000],flush=True)
+          PY
