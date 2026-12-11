@@ -99,7 +99,14 @@
     "goRuntime": "Go 1.23.2, go run -race: 42 three times, calls: 1, exit 0",
     "linuxRuntime": "readlink: absent.txt; readlink -e: exit 1",
     "placementVerified": true,
-    "providerPreflightCommit": "256dfa9ae558d602403fdd84df4a8b932e28ec55"
+    "providerPreflightCommit": "256dfa9ae558d602403fdd84df4a8b932e28ec55",
+    "preflightRetestRun": 48846314115,
+    "videoOembed": 10,
+    "socialOembed": 5,
+    "hostedWebp": 15,
+    "videoCorrections": 2,
+    "redditEndpointCorrected": true,
+    "actualPlayback": "not verified by metadata"
   },
   "posts": [
     {
@@ -139,7 +146,7 @@
         },
         {
           "type": "embed",
-          "asset": "https://www.youtube.com/watch?v=MlhgsLeX3So",
+          "asset": "https://www.youtube.com/watch?v=LYX9kC0uXaI",
           "heading": "Practical laboratory",
           "before": "Current-transformer saturation can complicate the comparison, even after ideal magnitude normalization.",
           "after": "Consider an idealized single-phase transformer with an illustrative 10:1 voltage ratio, ignoring magnetizing current and losses. Suppose the high-voltage current is 100 A and the low-voltage current is 1000 A. Ideal 200:5 and 1000:5 CTs produce secondary currents of 2.5 A and 5 A respectively. Divide those readings by their respective full-load secondary bases, 2.5 A and 5 A: each becomes 1.0 per unit. With both currents oriented as through-current magnitudes, their ideal difference is zero. If the first normalized reading is instead 0.95 per unit, the difference is 0.05 per unit. These numbers are a paper demonstration, not relay settings or measured data.",
@@ -198,7 +205,7 @@
         },
         {
           "type": "embed",
-          "asset": "https://www.youtube.com/watch?v=007_FmcyBvs",
+          "asset": "https://www.youtube.com/watch?v=DOj1G7CMT-I",
           "heading": "Practical laboratory",
           "before": "The sync package overview introduces the related one-time initialization helpers.",
           "after": "Run the program with Go 1.21 or later. Three goroutines each request the same synthetic value. A WaitGroup ensures all requests finish before the main function reports the count. The atomic counter measures how often the wrapped initializer ran. The print order is not guaranteed, but every goroutine should report 42 and the count should be one.",
