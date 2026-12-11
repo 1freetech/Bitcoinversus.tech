@@ -1,0 +1,38 @@
+name: PEI 48865 signed-out publication QA
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/bv-48865-public-qa.yml']
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests beautifulsoup4 playwright
+      - run: playwright install --with-deps chromium
+      - run: |
+          python - <<'PY'
+          import requests,json
+          from bs4 import BeautifulSoup
+          from playwright.sync_api import sync_playwright
+          u="https://bitcoinversus.tech/2026/12/11/power-efficiency-theory-mass-energy-equivalence-physics-of-valuation/"
+          r=requests.get(u,timeout=25); s=BeautifulSoup(r.content,"html.parser")
+          print("BV_PUBLIC "+json.dumps({"http":r.status_code,"url":r.url,"canonical":s.select_one('link[rel=canonical]').get('href') if s.select_one('link[rel=canonical]') else None,"h1":[x.get_text(strip=True) for x in s.select('h1')],"assets":{str(i):str(i) in r.text for i in [48924,48925,48940,48941]},"videos":{v:v in r.text for v in ["eOCKNH0zaho","bBC-nXj3Ng4"]}}),flush=True)
+          with sync_playwright() as p:
+              b=p.chromium.launch(headless=True,args=['--no-sandbox'])
+              for w in [390,1440]:
+                  page=b.new_page(viewport={'width':w,'height':900})
+                  try:
+                      res=page.goto(u,wait_until='domcontentloaded',timeout=25000)
+                      page.evaluate("async()=>{for(const im of document.querySelectorAll('article img,main img')){im.loading='eager';}await Promise.allSettled([...document.images].map(i=>i.decode()));}")
+                      result=page.evaluate("""()=>({width:document.documentElement.clientWidth,scrollWidth:document.documentElement.scrollWidth,images:[...document.querySelectorAll('img')].filter(x=>x.src.includes('pei-48865')).map(x=>({src:x.src,loaded:x.complete&&x.naturalWidth>0,width:x.getBoundingClientRect().width})),frames:[...document.querySelectorAll('iframe')].map(x=>({src:x.src,width:x.getBoundingClientRect().width})),search:!!document.querySelector('form[role=search],input[type=search]')})""")
+                      print("BV_BROWSER "+json.dumps({"viewport":w,"http":res.status,**result}),flush=True)
+                  except Exception as e:print("BV_BROWSER "+json.dumps({"viewport":w,"error":str(e)}),flush=True)
+                  finally:page.close()
+              b.close()
+          PY
