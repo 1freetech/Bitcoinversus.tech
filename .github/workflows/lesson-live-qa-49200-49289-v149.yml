@@ -1,0 +1,64 @@
+name: Live lesson QA 49200-49289-v149
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/lesson-live-qa-49200-49289-v149.yml']
+permissions:
+  contents: read
+jobs:
+  live-qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install playwright && python -m playwright install chromium
+      - name: Verify public pages, photos and media rendering
+        run: |
+          python - <<'PY'
+          import json, pathlib, hashlib, urllib.request, concurrent.futures
+          from playwright.sync_api import sync_playwright
+          rows=json.loads("[\"oseec-038-transformer-differential-current-compensation-ct-ratios\",\"osgo-013-sync-oncevalue-lazy-initialization-concurrent-callers\",\"osstc-027-carrier-identity-verification-load-port-association\",\"linux-command-78-readlink-stored-symlink-targets-dangling-references\",\"osfotc-025-optical-loss-reference-methods-measurement-boundaries\"]")
+          root='https://bitcoinversus.tech'
+          def asset(pid,kind):
+              u=f'{root}/wp-content/uploads/2026/12/{pid}-{kind}-v149.webp'
+              try:
+                  with urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':'BitcoinVersus.tech editorial QA'}),timeout=15) as r:
+                      b=r.read(); return dict(id=pid,kind=kind,status=r.status,sha256=hashlib.sha256(b).hexdigest(),bytes=len(b))
+              except Exception as e:return dict(id=pid,kind=kind,error=str(e))
+          with concurrent.futures.ThreadPoolExecutor(max_workers=10) as pool:
+              for r in pool.map(lambda x:asset(*x),[(p,k) for p in [49288,49289,49200,49202,49203] for k in ['cover','photo','photo2']]):print('ASSETQA '+json.dumps(r),flush=True)
+          with sync_playwright() as pw:
+              browser=pw.chromium.launch(headless=True)
+              for pid,slug in zip([49288,49289,49200,49202,49203],rows):
+                  for w,h in [(390,844),(1440,900)]:
+                      page=browser.new_page(viewport={'width':w,'height':h})
+                      try:
+                          response=page.goto(f'{root}/2026/12/11/{slug}/',wait_until='domcontentloaded',timeout=20000)
+                          page.wait_for_timeout(1200)
+                          result=page.evaluate("""() => {const c=document.querySelector('.entry-content')||document.querySelector('article')||document.querySelector('main');return {pageWidth:document.documentElement.scrollWidth,viewport:innerWidth,articleWidth:c?.scrollWidth,articleClient:c?.clientWidth,images:[...c?.querySelectorAll('img')||[]].map(i=>({alt:i.alt,loaded:i.complete&&i.naturalWidth>0,src:i.getAttribute('src')})),embeds:[...c?.querySelectorAll('iframe')||[]].map(i=>i.src),code:[...c?.querySelectorAll('code')||[]].map(i=>({whiteSpace:getComputedStyle(i).whiteSpace,overflow:i.scrollWidth>i.clientWidth&&i.clientWidth>0})),emptyLinks:[...c?.querySelectorAll('a')||[]].filter(a=>!a.textContent.trim()&&!a.querySelector('img,svg')&&!a.getAttribute('aria-label')).map(a=>a.outerHTML.slice(0,400)),search:!!document.querySelector('form[role=search],form.search-form,form.wp-block-search')}}""")
+                          page.screenshot(path=f'{pid}-{w}.png',full_page=True,timeout=15000)
+                          result.update(id=pid,width=w,http=response.status if response else None)
+                          if w==1440:
+                              result['videoPlayback']=[]
+                              for f in [f for f in page.frames if 'youtube.com/embed' in f.url or 'youtube-nocookie.com/embed' in f.url]:
+                                  v=dict(url=f.url)
+                                  try:
+                                      f.locator('button.ytp-large-play-button').click(timeout=5000)
+                                      page.wait_for_timeout(2500)
+                                      v['state']=f.evaluate("() => {const v=document.querySelector('video');return v?{time:v.currentTime,paused:v.paused,readyState:v.readyState}:null}")
+                                  except Exception as e: v['error']=str(e)[:220]
+                                  result['videoPlayback'].append(v)
+                          print('PAGEQA '+json.dumps(result),flush=True)
+                      except Exception as e:print('PAGEQA '+json.dumps(dict(id=pid,width=w,error=str(e))),flush=True)
+                      finally:page.close()
+              browser.close()
+          
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: live-lesson-browser-screenshots-49200-49289-v149
+          path: '*.png'
