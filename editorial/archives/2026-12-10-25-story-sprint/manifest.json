@@ -1,6 +1,6 @@
 {
   "standard": "v14.7 FULL cumulative",
-  "status": "7 WordPress stories published and public HTTP verified; remaining slots held; full Super QA exceptions tracked",
+  "status": "14 WordPress stories published and public HTTP verified; remaining slots held; full Super QA exceptions tracked",
   "target": 25,
   "selection": "Fresh primary-source releases selected across technology beats; targeted main-repository keyword deduplication; uniform random rotation and exhaustive cross-repository/WordPress screening not certified. No rotation cursor advancement.",
   "slots": [
@@ -1197,16 +1197,16 @@
       "number": 9,
       "title": "TIER IV Joins Japanese Port-to-Inland Autonomous Freight Infrastructure Project",
       "category_id": 28,
-      "state": "text draft committed; full QA incomplete",
+      "state": "PUBLISHED_VERIFIED_HTTP_WITH_QA_EXCEPTIONS",
       "path": "editorial/archives/2026-12-10-25-story-sprint/09-tier-iv-suzuyo-autonomous-freight-DRAFT.md",
       "commit": "baf60b7164687933ffb40b40706d796a9cdc90fc",
       "words": 500,
       "source": "https://tier4.co.jp/en/updates/press-release/20261209-tieriv-to-develop-autonomous-transport-infrastructure",
       "missing": [
-        "final publication image rights and attribution placement",
-        "actual English video playback and native social rendering",
-        "final editorial and cross-repository duplicate/rotation certification",
-        "publication and three-repository archival"
+        "actual video playback and spoken English verification",
+        "native Reddit rendering",
+        "final live responsive visual QA and independent image rights review",
+        "three-repository archival"
       ],
       "text_audit": {
         "readback": true,
@@ -1292,11 +1292,11 @@
       "media_candidate_record": {
         "number": 9,
         "social": {
-          "provider": "linkedin",
-          "url": "https://www.linkedin.com/posts/tier-iv-inc_tieriv-autonomousdriving-truck-activity-7436584309454671872-oap3",
-          "caption": "TIER IV's earlier semi-trailer pilot with Yamato Transport, separate from the Suzuyo program.",
-          "placement": "Adjacent to the relevant narrative in a distinct section",
-          "status": "Public individual post found; native rendering not yet verified"
+          "provider": "reddit",
+          "url": "https://www.reddit.com/r/Futurology/comments/1y4ji9h/44_of_us_truck_freight_tonnage_travels_less_than/",
+          "caption": "Community discussion of U.S. port-to-warehouse autonomous freight, not the Japanese trial.",
+          "placement": "Distinct relevant narrative section",
+          "status": "Individual post identified; native rendering unverified"
         },
         "video": {
           "url": "https://www.youtube.com/watch?v=HorirfS-Euc",
@@ -1304,6 +1304,13 @@
           "caption": "TIER IV engineer Simon Thompson explains Autoware's modular research platform at IEEE IV 2025, not footage of the upcoming Suzuyo trials.",
           "placement": "Distinct relevant technical section",
           "status": "Individual source identified; actual spoken English and playback not yet verified"
+        },
+        "previous_social_source": {
+          "provider": "linkedin",
+          "url": "https://www.linkedin.com/posts/tier-iv-inc_tieriv-autonomousdriving-truck-activity-7436584309454671872-oap3",
+          "caption": "TIER IV's earlier semi-trailer pilot with Yamato Transport, separate from the Suzuyo program.",
+          "placement": "Adjacent to the relevant narrative in a distinct section",
+          "status": "Public individual post found; native rendering not yet verified"
         }
       },
       "external_media_qa": {
@@ -1320,22 +1327,37 @@
       },
       "duplicate": {
         "state": "targeted published WordPress search no obvious same-event result; not exhaustive"
+      },
+      "wordpress_id": 48274,
+      "publication": {
+        "url": "https://bitcoinversus.tech/2026/12/10/tier-iv-suzuyo-autonomous-freight/",
+        "status": "publish",
+        "featured_media": 48270,
+        "images": [
+          48272
+        ],
+        "public_http": 200,
+        "canonical_match": true,
+        "archive_commit": "1faa9edee8c71a5b448d6d7c0480206483e3727b",
+        "video_playback_verified": false,
+        "native_social_verified": false,
+        "linkedin_embeds": 0
       }
     },
     {
       "number": 10,
       "title": "Electra Selects BOLD Batteries for Hybrid-Electric EL9 Aircraft",
       "category_id": 17,
-      "state": "text draft committed; full QA incomplete",
+      "state": "PUBLISHED_VERIFIED_HTTP_WITH_QA_EXCEPTIONS",
       "path": "editorial/archives/2026-12-10-25-story-sprint/10-electra-bold-el9-hybrid-aircraft-batteries-DRAFT.md",
       "commit": "360f4f9e36a36097943ddbda0d86435b3a3ffd2e",
       "words": 470,
       "source": "https://www.prnewswire.com/news-releases/electra-selects-bold-to-supply-advanced-batteries-for-its-hybrid-electric-el9-ultra-short-aircraft-302962250.html",
       "missing": [
-        "final publication image rights and attribution placement",
-        "actual English video playback and native social rendering",
-        "final editorial and cross-repository duplicate/rotation certification",
-        "publication and three-repository archival"
+        "actual video playback and spoken English verification",
+        "native Reddit rendering",
+        "final live responsive visual QA and independent image rights review",
+        "three-repository archival"
       ],
       "text_audit": {
         "readback": true,
@@ -1402,6 +1424,13 @@
           "status": "official individual video; spoken language and playback pending"
         },
         "social": {
+          "provider": "reddit",
+          "url": "https://www.reddit.com/r/WeirdWings/comments/1lngdho",
+          "caption": "Earlier community discussion of Electra's hybrid aircraft design; not the BOLD agreement.",
+          "placement": "Distinct relevant narrative section",
+          "status": "Individual post identified; native rendering unverified"
+        },
+        "previous_social_source": {
           "url": "https://www.linkedin.com/posts/electra-aero_clearing-the-el9-for-takeoff-with-fly-by-wire-activity-7434265306023337984-hCZf",
           "caption": "Electra discusses EL9 fly-by-wire and power reserves; earlier manufacturer claims, not certification.",
           "placement": "Adjacent to the relevant technical section, distinct from video and photograph",
@@ -1445,22 +1474,37 @@
       },
       "duplicate": {
         "state": "targeted published WordPress search no obvious same-event result; not exhaustive"
+      },
+      "wordpress_id": 48279,
+      "publication": {
+        "url": "https://bitcoinversus.tech/2026/12/10/electra-bold-el9-hybrid-aircraft-batteries/",
+        "status": "publish",
+        "featured_media": 48276,
+        "images": [
+          48278
+        ],
+        "public_http": 200,
+        "canonical_match": true,
+        "archive_commit": "1faa9edee8c71a5b448d6d7c0480206483e3727b",
+        "video_playback_verified": false,
+        "native_social_verified": false,
+        "linkedin_embeds": 0
       }
     },
     {
       "number": 11,
       "title": "Google Announces 2027 Summer of Code With Open-Source Mentoring at Its Core",
       "category_id": 11,
-      "state": "text draft committed; full QA incomplete",
+      "state": "PUBLISHED_VERIFIED_HTTP_WITH_QA_EXCEPTIONS",
       "path": "editorial/archives/2026-12-10-25-story-sprint/11-google-summer-of-code-2027-DRAFT.md",
       "commit": "1fd77861740691bfd594e5853a4828e81d0e75bc",
       "words": 492,
       "source": "https://opensource.googleblog.com/2026/12/collaborate-code-create-gsoc-2027-is-here.html",
       "missing": [
-        "final publication image rights and attribution placement",
-        "actual English video playback and native social rendering",
-        "final editorial and cross-repository duplicate/rotation certification",
-        "publication and three-repository archival"
+        "actual video playback and spoken English verification",
+        "native Reddit rendering",
+        "final live responsive visual QA and independent image rights review",
+        "three-repository archival"
       ],
       "text_audit": {
         "readback": true,
@@ -1569,23 +1613,38 @@
       },
       "duplicate": {
         "state": "targeted published WordPress search no obvious same-event result; not exhaustive"
+      },
+      "wordpress_id": 48290,
+      "publication": {
+        "url": "https://bitcoinversus.tech/2026/12/10/google-summer-of-code-2027/",
+        "status": "publish",
+        "featured_media": 48288,
+        "images": [
+          48289
+        ],
+        "public_http": 200,
+        "canonical_match": true,
+        "archive_commit": "1faa9edee8c71a5b448d6d7c0480206483e3727b",
+        "video_playback_verified": false,
+        "native_social_verified": false,
+        "linkedin_embeds": 0
       }
     },
     {
       "number": 12,
       "title": "Ethernet Adapter Revenue Tops $6 Billion as AI Networks Move Toward 800 Gbps",
       "category_id": 9,
-      "state": "text draft committed; full QA incomplete",
+      "state": "PUBLISHED_VERIFIED_HTTP_WITH_QA_EXCEPTIONS",
       "path": "editorial/archives/2026-12-10-25-story-sprint/12-delloro-ethernet-nic-q3-2026-DRAFT.md",
       "commit": "4710aa71d444d48fa153d5460d9c342094927ba5",
       "words": 505,
       "source": "https://www.delloro.com/newsroom/ethernet-adapter-and-smart-nic-market-revenue-3q-2026/",
       "source_date": "2026-12-09",
       "missing": [
-        "final publication image rights and attribution placement",
-        "actual English video playback and native social rendering",
-        "final editorial and cross-repository duplicate/rotation certification",
-        "publication and three-repository archival"
+        "actual video playback and spoken English verification",
+        "native Reddit rendering",
+        "final live responsive visual QA and independent image rights review",
+        "three-repository archival"
       ],
       "text_audit": {
         "readback": true,
@@ -1674,6 +1733,13 @@
           "status": "Individual source identified; actual spoken English, embed and playback still require independent verification"
         },
         "social": {
+          "provider": "reddit",
+          "url": "https://www.reddit.com/r/networking/comments/1wj7qfe/when_an_ai_fabric_loses_a_path_should_the_network/",
+          "caption": "Networking community discussion of AI Ethernet fabric resilience, not Dell'Oro market measurements.",
+          "placement": "Distinct relevant narrative section",
+          "status": "Individual post identified; native rendering unverified"
+        },
+        "previous_social_source": {
           "provider": "linkedin",
           "url": "https://www.linkedin.com/posts/delloro-group_datacenterswitch-aicluster-aibackendnetworks-activity-7467545597680472064-5v_s",
           "caption": "Dell'Oro's earlier Ethernet AI scale-out switch-market discussion, distinct from adapter revenue.",
@@ -1695,23 +1761,38 @@
       },
       "duplicate": {
         "state": "targeted published WordPress search no obvious same-event result; not exhaustive"
+      },
+      "wordpress_id": 48294,
+      "publication": {
+        "url": "https://bitcoinversus.tech/2026/12/10/delloro-ethernet-nic-q3-2026/",
+        "status": "publish",
+        "featured_media": 48292,
+        "images": [
+          48293
+        ],
+        "public_http": 200,
+        "canonical_match": true,
+        "archive_commit": "1faa9edee8c71a5b448d6d7c0480206483e3727b",
+        "video_playback_verified": false,
+        "native_social_verified": false,
+        "linkedin_embeds": 0
       }
     },
     {
       "number": 13,
       "title": "VeriSilicon Introduces AI Video Enhancement IP Targeting 8K at 60 Frames per Second",
       "category_id": 6,
-      "state": "text draft committed; full QA incomplete",
+      "state": "PUBLISHED_VERIFIED_HTTP_WITH_QA_EXCEPTIONS",
       "path": "editorial/archives/2026-12-10-25-story-sprint/13-verisilicon-aivp9000-video-ip-DRAFT.md",
       "commit": "3bfd4b89c65c1ffe13a6c76d8534e4e0a4f82c0f",
       "words": 483,
       "source": "https://aapnews.aap.com.au/aapreleases/cision20261207AE12368",
       "source_date": "2026-12-08",
       "missing": [
-        "final publication image rights and attribution placement",
-        "actual English video playback and native social rendering",
-        "final editorial and cross-repository duplicate/rotation certification",
-        "publication and three-repository archival"
+        "actual video playback and spoken English verification",
+        "native Reddit rendering",
+        "final live responsive visual QA and independent image rights review",
+        "three-repository archival"
       ],
       "text_audit": {
         "readback": true,
@@ -1821,23 +1902,38 @@
       },
       "duplicate": {
         "state": "targeted published WordPress search no obvious same-event result; not exhaustive"
+      },
+      "wordpress_id": 48298,
+      "publication": {
+        "url": "https://bitcoinversus.tech/2026/12/10/verisilicon-aivp9000-video-ip/",
+        "status": "publish",
+        "featured_media": 48296,
+        "images": [
+          48297
+        ],
+        "public_http": 200,
+        "canonical_match": true,
+        "archive_commit": "1faa9edee8c71a5b448d6d7c0480206483e3727b",
+        "video_playback_verified": false,
+        "native_social_verified": false,
+        "linkedin_embeds": 0
       }
     },
     {
       "number": 14,
       "title": "Group14 Signs Multi-Year Silicon Anode Supply Agreement With Amprius",
       "category_id": 16,
-      "state": "text draft committed; full QA incomplete",
+      "state": "PUBLISHED_VERIFIED_HTTP_WITH_QA_EXCEPTIONS",
       "path": "editorial/archives/2026-12-10-25-story-sprint/14-group14-amprius-silicon-anode-supply-DRAFT.md",
       "commit": "3b7dcf6158610b36dda2db3d80160502eb33c6ee",
       "words": 468,
       "source": "https://group14.technology/resources/press-releases/group14-and-amprius-scale-u-s-battery-supply-chain-to-power-next-gen-defense-and-drone-applications/",
       "source_date": "2026-12-08",
       "missing": [
-        "final publication image rights and attribution placement",
-        "actual English video playback and native social rendering",
-        "final editorial and cross-repository duplicate/rotation certification",
-        "publication and three-repository archival"
+        "actual video playback and spoken English verification",
+        "native Reddit rendering",
+        "final live responsive visual QA and independent image rights review",
+        "three-repository archival"
       ],
       "text_audit": {
         "readback": true,
@@ -1897,11 +1993,11 @@
       "media_candidate_record": {
         "number": 14,
         "social": {
-          "url": "https://www.linkedin.com/posts/group14-technologies_supplychainsecurity-energyindependence-activity-7429952036961599489-vuAy",
-          "caption": "Group14's earlier manufacturing and regional supply-chain discussion.",
-          "placement": "Adjacent to the relevant technical section, distinct from video and photograph",
-          "status": "Individual source post identified; native rendering unverified",
-          "provider": "linkedin"
+          "provider": "reddit",
+          "url": "https://www.reddit.com/r/amprius/comments/1yfz70r/amprius_announces_multiyear_commercial_supply/",
+          "caption": "Community reaction to the Amprius–Group14 supply agreement; opinions are not independent commercial or technical validation.",
+          "placement": "Distinct relevant narrative section",
+          "status": "Individual post identified; native rendering unverified"
         },
         "video": {
           "url": "https://www.youtube.com/watch?v=D_WFXtz44pY",
@@ -1909,6 +2005,13 @@
           "caption": "Discussion of silicon-carbon anode energy density, swelling and Group14's composite structure; not independent validation of the December contract.",
           "placement": "In a distinct relevant technical narrative section",
           "status": "Individual source identified; actual spoken English, embed and playback still require independent verification"
+        },
+        "previous_social_source": {
+          "url": "https://www.linkedin.com/posts/group14-technologies_supplychainsecurity-energyindependence-activity-7429952036961599489-vuAy",
+          "caption": "Group14's earlier manufacturing and regional supply-chain discussion.",
+          "placement": "Adjacent to the relevant technical section, distinct from video and photograph",
+          "status": "Individual source post identified; native rendering unverified",
+          "provider": "linkedin"
         }
       },
       "photo_attribution": [
@@ -1947,23 +2050,38 @@
       },
       "duplicate": {
         "state": "targeted published WordPress search no obvious same-event result; not exhaustive"
+      },
+      "wordpress_id": 48303,
+      "publication": {
+        "url": "https://bitcoinversus.tech/2026/12/10/group14-amprius-silicon-anode-supply/",
+        "status": "publish",
+        "featured_media": 48300,
+        "images": [
+          48302
+        ],
+        "public_http": 200,
+        "canonical_match": true,
+        "archive_commit": "1faa9edee8c71a5b448d6d7c0480206483e3727b",
+        "video_playback_verified": false,
+        "native_social_verified": false,
+        "linkedin_embeds": 0
       }
     },
     {
       "number": 15,
       "title": "Solutions30 Plans Solar, Storage and EV Charging Installations for Rural Galicia",
       "category_id": 15,
-      "state": "text draft committed; full QA incomplete",
+      "state": "PUBLISHED_VERIFIED_HTTP_WITH_QA_EXCEPTIONS",
       "path": "editorial/archives/2026-12-10-25-story-sprint/15-solutions30-galicia-residential-energy-DRAFT.md",
       "commit": "be32cd8fe97c9e3ee51418e9e2ff4a4d7f971007",
       "words": 489,
       "source": "https://www.globenewswire.com/news-release/2026/12/09/3418577/0/en/solutions30-continues-to-deploy-its-diversification-into-energy-in-spain.html",
       "source_date": "2026-12-09",
       "missing": [
-        "final publication image rights and attribution placement",
-        "actual English video playback and native social rendering",
-        "final editorial and cross-repository duplicate/rotation certification",
-        "publication and three-repository archival"
+        "actual video playback and spoken English verification",
+        "native Reddit rendering",
+        "final live responsive visual QA and independent image rights review",
+        "three-repository archival"
       ],
       "text_audit": {
         "readback": true,
@@ -2097,6 +2215,22 @@
       },
       "duplicate": {
         "state": "targeted published WordPress search no obvious same-event result; not exhaustive"
+      },
+      "wordpress_id": 48313,
+      "publication": {
+        "url": "https://bitcoinversus.tech/2026/12/10/solutions30-galicia-residential-energy/",
+        "status": "publish",
+        "featured_media": 48310,
+        "images": [
+          48312,
+          48311
+        ],
+        "public_http": 200,
+        "canonical_match": true,
+        "archive_commit": "1faa9edee8c71a5b448d6d7c0480206483e3727b",
+        "video_playback_verified": false,
+        "native_social_verified": false,
+        "linkedin_embeds": 0
       }
     },
     {
@@ -3576,7 +3710,7 @@
       "charts_mobile_visual_inspected": 7,
       "charts_final_qa": 0,
       "isolated_draft_routes_pass": 25,
-      "live_published": 7,
+      "live_published": 14,
       "public_link_placements_pass": 100,
       "public_unique_links_pass": 91,
       "media_fixture_browser_checks_pass": 50,
@@ -3588,8 +3722,8 @@
       "attribution_records_prepared": 51,
       "social_oembed_verified": 10,
       "duplicate_slots": 1,
-      "remaining_new_story_candidates": 17,
-      "public_http_verified": 7
+      "remaining_new_story_candidates": 10,
+      "public_http_verified": 14
     },
     "asset_qa": {
       "workflow": "https://github.com/1freetech/Bitcoinversus.tech/actions/runs/48588559124",
@@ -3733,13 +3867,16 @@
       "exhaustive_cross_repository_and_rotation_certification": false
     },
     "latest_publication": {
-      "batch": "01",
+      "batch": "02",
       "count": 7,
-      "archive": "editorial/archives/2026-12-10-25-story-sprint/published-batch-01-seven.json",
-      "commit": "0c4cee7d9bbd5bad1d9ed9603718bba75cee5798",
+      "cumulative": 14,
+      "archive": "editorial/archives/2026-12-10-25-story-sprint/published-batch-02-seven.json",
+      "commit": "1faa9edee8c71a5b448d6d7c0480206483e3727b",
       "all_public_http": 200,
       "canonical_match": 7,
+      "linkedin_embeds": 0,
       "fully_certified": 0
-    }
+    },
+    "editorial_policy": "LinkedIn may be used for news sourcing; never embed LinkedIn posts in new stories."
   }
 }
