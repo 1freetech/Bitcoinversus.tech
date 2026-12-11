@@ -1,0 +1,45 @@
+name: UltraLab public audit 48458
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/bv-48458-public-qa.yml']
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests beautifulsoup4 playwright
+      - run: playwright install --with-deps chromium
+      - name: Signed-out HTTP and browser audit
+        run: |
+          python - <<'PY'
+          import requests,json,concurrent.futures
+          from bs4 import BeautifulSoup
+          from playwright.sync_api import sync_playwright
+          data=json.loads("[{\"id\":48458,\"url\":\"https://bitcoinversus.tech/2026/12/10/netl-ultralab-five-partners-distributed-energy-testing-december-2026/\",\"slug\":\"netl-ultralab-five-partners-distributed-energy-testing-december-2026\",\"media\":[\"https://bitcoinversus.tech/wp-content/uploads/2026/12/bv-48458-photo-canonical.webp\"],\"embeds\":[\"https://www.youtube.com/watch?v=KBv_AiFqWHw\",\"https://www.reddit.com/r/matlab/comments/1y307mf/not_everything_with_hardware_is_hil_what_are_you/\"]}]")
+          def http(d):
+              r=requests.get(d['url'],timeout=25)
+              soup=BeautifulSoup(r.content,'html.parser')
+              out={'id':d['id'],'http':r.status_code,'url':r.url,'title':soup.title.get_text(strip=True) if soup.title else None,'cover':f"bv-{d['id']}-cover-canonical.webp" in r.text,'body_assets':{u:u.split('/')[-1] in r.text for u in d['media']},'embeds':[x.get('src') for x in soup.find_all('iframe')],'search':bool(soup.find('form',role='search') or soup.find('input',{'type':'search'}))}
+              print('BV_PUBLIC '+json.dumps(out),flush=True)
+          with concurrent.futures.ThreadPoolExecutor(max_workers=5) as ex:list(ex.map(http,data))
+          with sync_playwright() as p:
+              b=p.chromium.launch(headless=True,args=['--no-sandbox'])
+              for d in data:
+                  for w in [390,1440]:
+                      page=b.new_page(viewport={'width':w,'height':900})
+                      try:
+                          res=page.goto(d['url'],wait_until='domcontentloaded',timeout=25000)
+                          page.evaluate("window.scrollTo(0,document.body.scrollHeight/2)")
+                          page.wait_for_timeout(1800)
+                          info=page.evaluate("""() => ({width:document.documentElement.clientWidth,scrollWidth:document.documentElement.scrollWidth,search:!!document.querySelector('form[role=search],input[type=search]'),frames:[...document.querySelectorAll('iframe')].map(x=>({src:x.src,w:x.getBoundingClientRect().width,h:x.getBoundingClientRect().height})),images:[...document.querySelectorAll('article img,main img')].filter(x=>x.src.includes('canonical')||x.src.includes('smartchart')).map(x=>({src:x.src,loaded:x.complete&&x.naturalWidth>0,w:x.getBoundingClientRect().width}))})""")
+                          print('BV_BROWSER '+json.dumps({'id':d['id'],'viewport':w,'http':res.status,**info}),flush=True)
+                      except Exception as e:print('BV_BROWSER '+json.dumps({'id':d['id'],'viewport':w,'error':str(e)}),flush=True)
+                      finally:page.close()
+              b.close()
+          PY
