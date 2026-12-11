@@ -1,0 +1,47 @@
+name: PEI 48865 media preflight
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/bv-48865-preflight.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests playwright
+      - run: playwright install --with-deps chromium
+      - run: |
+          python - <<'PY'
+          import requests, hashlib,json
+          from playwright.sync_api import sync_playwright
+          urls={"cover":("https://bitcoinversus.tech/wp-content/uploads/2026/12/pei-48865-bitcoin-mining-farm-cover.webp","0b10f7c50b8cfa414aed74841d22254075cd68e76e67087b4e4d9e32b7f938ac"),"photo":("https://bitcoinversus.tech/wp-content/uploads/2026/12/pei-48865-einstein-vienna-1921.webp","680d524f285d79f3bcb6b82b521b9dc4ea50cf22a980c3b7c60b580cede91530"),"poster":("https://bitcoinversus.tech/wp-content/uploads/2026/12/pei-relative-price-framework.webp",None)}
+          for k,(u,h) in urls.items():
+              try:
+                  r=requests.get(u,timeout=15);sha=hashlib.sha256(r.content).hexdigest()
+                  print("BV_ASSET "+json.dumps({"kind":k,"http":r.status_code,"bytes":len(r.content),"sha256":sha,"match":sha==h if h else None}),flush=True)
+              except Exception as e: print("BV_ASSET "+json.dumps({"kind":k,"error":str(e)}),flush=True)
+          with sync_playwright() as p:
+              b=p.chromium.launch(headless=True,args=['--no-sandbox','--autoplay-policy=no-user-gesture-required'])
+              page=b.new_page()
+              try:
+                  r=page.goto('https://www.youtube.com/embed/Nx-jYgI0QVI?autoplay=1&mute=1&hl=en-US&start=9080',wait_until='domcontentloaded',timeout=20000)
+                  page.wait_for_timeout(3000)
+                  play=page.locator('button.ytp-large-play-button')
+                  if play.count() and play.first.is_visible():play.first.click(timeout=2000)
+                  first=page.evaluate("document.querySelector('video')?.currentTime??null")
+                  page.wait_for_timeout(3000)
+                  second=page.evaluate("document.querySelector('video')?.currentTime??null")
+                  print("BV_VIDEO "+json.dumps({"http":r.status,"first":first,"second":second,"advanced":first is not None and second is not None and second>first,"error":page.locator('.ytp-error-content-wrap').all_inner_texts()}),flush=True)
+              except Exception as e: print("BV_VIDEO "+json.dumps({"error":str(e)}),flush=True)
+              try:
+                  r=page.goto('https://platform.twitter.com/embed/Tweet.html?id=2128486919206252899',wait_until='domcontentloaded',timeout=20000)
+                  page.wait_for_timeout(3000)
+                  print("BV_SOCIAL "+json.dumps({"http":r.status,"text":page.locator('body').inner_text()[:500]}),flush=True)
+              except Exception as e: print("BV_SOCIAL "+json.dumps({"error":str(e)}),flush=True)
+              b.close()
+          PY
