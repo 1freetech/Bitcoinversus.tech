@@ -1,0 +1,111 @@
+name: Five story 48610–48616 image review (nonpublishing)
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/bv-48610-48616-image-review.yml'
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    strategy:
+      fail-fast: false
+      matrix:
+        post: [48610,48612,48613,48615,48616]
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install Pillow
+      - name: Produce review assets only
+        env:
+          POST: ${{ matrix.post }}
+        run: |
+          python - <<'PY'
+          import base64, hashlib, io, json, os, pathlib, urllib.request, urllib.parse
+          from PIL import Image, ImageOps, ImageDraw, ImageFont
+          post=int(os.environ["POST"])
+          pairs={
+            48610:("Gable street substation (3), Houston-TX.jpg","FEMA - 39262 - Utility crews working on power lines in Texas.jpg"),
+            48612:("Medical Laboratory Scientist US NIH.jpg","Pipetting.jpg"),
+            48613:("NVIDIA Jetson Nano Developer Kit (40650425503).jpg","Nvidia Jetson Nano 2 Development Kit 15 14 39 352000.jpeg"),
+            48615:("Datacenter Server Racks (22370909788).jpg","Rear of rack at NERSC data center - closeup.jpg"),
+            48616:("Robot arm operates machine in factory setting.jpg","Staeubli Robots line.jpg")}
+          out=pathlib.Path("review");out.mkdir(exist_ok=True)
+          def get(url):
+              req=urllib.request.Request(url,headers={"User-Agent":"BitcoinVersus.tech editorial image QA/1.0 (https://bitcoinversus.tech/)"})
+              with urllib.request.urlopen(req,timeout=25) as r:
+                  data=r.read(30000000)
+              return data
+          watermark=get("https://bitcoinversus.tech/wp-content/uploads/2026/11/bitcoinversus-neon-green-black-watermark.png")
+          assert hashlib.sha256(watermark).hexdigest()=="2bcd079133f8132731679e12769a855759e117be268fb8e6153f7ee888827248"
+          mark=Image.open(io.BytesIO(watermark)).convert("RGB")
+          assert mark.size==(2172,724)
+          def source(file):
+              name=file.replace(" ","_")
+              hash=hashlib.md5(name.encode()).hexdigest()
+              url="https://upload.wikimedia.org/wikipedia/commons/"+hash[0]+"/"+hash[:2]+"/"+urllib.parse.quote(name)
+              data=get(url)
+              im=ImageOps.exif_transpose(Image.open(io.BytesIO(data))).convert("RGB")
+              return im,hashlib.sha256(data).hexdigest(),url
+          def emit(im,kind,metadata):
+              path=out/f"{post}-{kind}.webp"
+              # Preserve the underlying photo aspect ratio; add the mark only once, on the lower black strip.
+              im.save(path,"WEBP",quality=86 if kind!="chart" else 95,method=6,lossless=(kind=="chart"))
+              b=path.read_bytes()
+              assert Image.open(io.BytesIO(b)).format=="WEBP"
+              print("BV_META "+json.dumps({"post":post,"kind":kind,"size":im.size,"bytes":len(b),"sha256":hashlib.sha256(b).hexdigest(),**metadata}),flush=True)
+              enc=base64.b64encode(b).decode()
+              for i in range(0,len(enc),3000):
+                  print("BV_B64 "+kind+" "+str(i//3000)+" "+enc[i:i+3000],flush=True)
+              print("BV_END "+kind,flush=True)
+          for idx,kind in enumerate(("cover","photo")):
+              file=pairs[post][idx]
+              original,sha,url=source(file)
+              if kind=="cover":
+                  canvas=Image.new("RGB",(1200,630),"black")
+                  fitted=ImageOps.contain(original,(1200,550),Image.Resampling.LANCZOS)
+                  canvas.paste(fitted,((1200-fitted.width)//2,(550-fitted.height)//2))
+                  canvas.paste(mark.resize((180,60),Image.Resampling.LANCZOS),(16,554))
+              else:
+                  fitted=ImageOps.contain(original,(1600,1400),Image.Resampling.LANCZOS)
+                  canvas=Image.new("RGB",(max(400,fitted.width),fitted.height+80),"black")
+                  canvas.paste(fitted,((canvas.width-fitted.width)//2,0))
+                  canvas.paste(mark.resize((180,60),Image.Resampling.LANCZOS),(16,canvas.height-70))
+              emit(canvas,kind,{"source":url,"source_sha256":sha,"file":file,"watermark_count_applied":1})
+          if post in (48610,48616):
+              canvas=Image.new("RGB",(1200,630),"black")
+              d=ImageDraw.Draw(canvas)
+              font=lambda n:ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",n)
+              if post==48610:
+                  title="ERCOT Batch Zero eligibility review"
+                  labels=[("Qualified",155555),("Other reviewed capacity",11243)]
+                  total=166798
+                  d.text((36,100),"Proposed peak demand — MW",font=font(28),fill="white")
+                  x=36
+                  for i,(lab,val) in enumerate(labels):
+                      w=round(1128*val/total);d.rectangle((x,165,x+w,245),fill=["#39ff14","#606b75"][i]);x+=w
+                  for i,(lab,val) in enumerate(labels):
+                      d.text((36,280+i*65),f"{lab}: {val:,} MW ({val/total:.1%})",font=font(30),fill="white")
+                  d.text((36,440),"Eligibility to continue studies, not operating demand.",font=font(25),fill="#cccccc")
+              else:
+                  title="Fujitsu internal task success evaluation"
+                  d.text((36,100),"Success rate (%) — company-reported test",font=font(28),fill="white")
+                  for i,(lab,val) in enumerate([("Conventional method",81.3),("Kozuchi Physical OS",98.3)]):
+                      y=165+i*140
+                      d.text((36,y),f"{lab}: {val:.1f}%",font=font(30),fill="white")
+                      d.rectangle((36,y+46,36+int(1128*val/100),y+87),fill=["#606b75","#39ff14"][i])
+                  d.text((36,465),"17.0 percentage-point difference; not a field benchmark.",font=font(24),fill="#cccccc")
+              d.text((36,30),title,font=font(39),fill="#39ff14")
+              canvas.paste(mark.resize((180,60),Image.Resampling.LANCZOS),(16,554))
+              emit(canvas,"chart",{"watermark_count_applied":1,"source":"ERCOT December 10 release" if post==48610 else "Fujitsu December 9 announcement"})
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: bv-${{ matrix.post }}-review
+          path: review/
+          if-no-files-found: error
