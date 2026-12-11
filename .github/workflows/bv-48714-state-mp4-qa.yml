@@ -1,0 +1,42 @@
+name: QBIT state-authorized broadcast playback
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/bv-48714-state-mp4-qa.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright requests
+      - run: playwright install chromium
+      - run: |
+          python - <<'PY'
+          import requests,json
+          from playwright.sync_api import sync_playwright
+          base='https://multimedia.illinois.gov/ioci/2026/GOV/121026-GoogleQuantumWorkforceDevelopment/121026-GoogleQuantumWorkforceDevelopment'
+          url=base+'.mp4'
+          r=requests.get(url,headers={'Range':'bytes=0-65535'},stream=True,timeout=20)
+          print('BV_MP4 '+json.dumps({'http':r.status_code,'mime':r.headers.get('content-type'),'range':r.headers.get('content-range'),'length':r.headers.get('content-length')}),flush=True);r.close()
+          c=requests.get(base+'.srt',timeout=20)
+          print('BV_CAPTIONS '+json.dumps({'http':c.status_code,'length':len(c.content),'sample':c.text[:700]}),flush=True)
+          with sync_playwright() as p:
+              b=p.chromium.launch(headless=True,args=['--autoplay-policy=no-user-gesture-required'])
+              page=b.new_page()
+              page.set_content('<html><body><video controls preload="auto" width="640" src="'+url+'"></video></body></html>')
+              v=page.locator('video')
+              try:
+                  v.evaluate('v=>v.play()',timeout=20000)
+              except Exception as e:print('BV_PLAY_EXCEPTION '+str(e)[:300],flush=True)
+              page.wait_for_timeout(4000)
+              a=v.evaluate('v=>({time:v.currentTime,paused:v.paused,ready:v.readyState,duration:v.duration,width:v.videoWidth,height:v.videoHeight,error:v.error?.message})')
+              page.wait_for_timeout(4000)
+              z=v.evaluate('v=>({time:v.currentTime,paused:v.paused,ready:v.readyState,duration:v.duration,width:v.videoWidth,height:v.videoHeight,error:v.error?.message})')
+              print('BV_STATE_PLAY '+json.dumps({'first':a,'second':z,'pass':z['time']>a['time'] and not z['paused'] and z['width']>0}),flush=True)
+              b.close()
+          PY
