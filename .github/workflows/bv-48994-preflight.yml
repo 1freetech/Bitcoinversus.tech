@@ -1,0 +1,47 @@
+name: Bitaxe 48994 independent media preflight
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/bv-48994-preflight.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests playwright
+      - run: playwright install chromium
+      - run: |
+          python - <<'PY'
+          import requests,hashlib,json
+          from playwright.sync_api import sync_playwright
+          for k,h in {"original-cover":"6a36588422d1ec70090550292d059e969741d3138456e611537904f50bbede72","photo":"6770c1cf79aeeefa059f1b83e282ad84e2d4cffcceae50fb5b54341171b0ab02","chart-allocation":"819e8dc000accef6d724d352ad40131ec93e435ae02f3ed4035f8ecd4ba7a73d","chart-chains":"77974bab2405e9ef0e6ac2be03fef9d2d5d4c376a37dc2a6269dd9b408e1d266"}.items():
+              try:
+                  r=requests.get("https://bitcoinversus.tech/wp-content/uploads/2026/12/bv-48994-"+k+"-canonical.webp",timeout=15)
+                  print("BV_ASSET "+json.dumps({"kind":k,"http":r.status_code,"match":hashlib.sha256(r.content).hexdigest()==h}),flush=True)
+              except Exception as e:print("BV_ASSET "+str(e),flush=True)
+          with sync_playwright() as p:
+              b=p.chromium.launch(headless=True,args=['--no-sandbox','--autoplay-policy=no-user-gesture-required'])
+              page=b.new_page()
+              for v in ["a6h5D0vLya0","pjiAnM-ZZTY"]:
+                  try:
+                      r=page.goto("https://www.youtube.com/embed/"+v+"?autoplay=1&mute=1&hl=en-US",wait_until="domcontentloaded",timeout=18000)
+                      page.wait_for_timeout(2000)
+                      play=page.locator("button.ytp-large-play-button")
+                      if play.count() and play.first.is_visible():play.first.click(timeout=2000)
+                      a=page.evaluate("document.querySelector('video')?.currentTime??null")
+                      page.wait_for_timeout(3500)
+                      z=page.evaluate("document.querySelector('video')?.currentTime??null")
+                      print("BV_VIDEO "+json.dumps({"id":v,"http":r.status,"first":a,"second":z,"advanced":a is not None and z is not None and z>a}),flush=True)
+                  except Exception as e:print("BV_VIDEO "+json.dumps({"id":v,"error":str(e)}),flush=True)
+              try:
+                  r=page.goto("https://platform.twitter.com/embed/Tweet.html?id=2131394988844126222",wait_until="domcontentloaded",timeout=18000)
+                  page.wait_for_timeout(2500)
+                  print("BV_SOCIAL "+json.dumps({"http":r.status,"text":page.locator("body").inner_text()[:650]}),flush=True)
+              except Exception as e:print("BV_SOCIAL "+str(e),flush=True)
+              b.close()
+          PY
