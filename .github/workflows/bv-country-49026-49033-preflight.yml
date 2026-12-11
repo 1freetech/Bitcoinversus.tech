@@ -1,0 +1,63 @@
+name: Country draft media and embed preflight
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/bv-country-49026-49033-preflight.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    strategy:
+      fail-fast: false
+      matrix:
+        post: [49026,49027,49029,49031,49033]
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests playwright
+      - run: python -m playwright install chromium --with-deps
+      - name: Verify hosted assets and actual video playback
+        env:
+          POST: ${{ matrix.post }}
+        run: |
+          python - <<'PY'
+          import os,json,hashlib,requests
+          from playwright.sync_api import sync_playwright
+          post=int(os.environ["POST"])
+          videos={49026:"2Jm5RVHLlcQ",49027:"HwAtUlcIrWM",49029:"Dbm_SqvCI58",49031:"iFQE1vaoVWI",49033:"5bfBZMHkY40"}
+          expected={49026:["a62d0c47f3423e1c957f2c571fc32ac7d78f8afea3f9a9da74a54e341761a832","634d203312d9ad200d4606e1eb8c0284fc7d4c044e4a2b4e4aaaf5f9d43443ea","cfbb13d411aac9aa93a2a6226b30733145441ea6eb1680750013bc7d18b441ed"],49027:["d7fcd07ed8683fb0ef4a336faecdfc349ae03fd23be5aa8e40a7e7f87d89a492","c049ec76fb13135de811f0127c00e102f2c7c7066b344b0cbb076a0c8398630b"],49029:["9b22bbbe0e84525f26af05d7252f63c38d0c40025feaa25dcd00771a0bb9a654","abc13f883c34ae702178c547cf253a3e9a35f4210fe77c71f4571e1f82180698"],49031:["7ae7883a5e54b5cd3e2fa04565d25b1c493ed33b18550af162ab85b3c0581167","cbe6166c901639b65d1c264797d16e0b6e2e62b86102837b831fbe5f9ec05daf"],49033:["9e55f562e16df087981654dc15046c158e6a13d41c2a3a16277c5d3e689859e6","034aa5a9caa9763ce3973ec64636b7e0a4651fd733d1a0069f51bb0395f9e049"]}
+          names=[f"{post}-cover-canonical.webp",f"{post}-photo-canonical.webp"]+(["49026-fuel-outlook.webp"] if post==49026 else [])
+          result={"post":post,"assets":[]}
+          for name,sha in zip(names,expected[post]):
+              try:
+                  r=requests.get("https://bitcoinversus.tech/wp-content/uploads/2026/12/"+name,timeout=25)
+                  result["assets"].append({"file":name,"status":r.status_code,"match":hashlib.sha256(r.content).hexdigest()==sha})
+              except Exception as e: result["assets"].append({"file":name,"error":str(e)})
+          vid=videos[post]
+          try:
+              r=requests.get("https://www.youtube.com/oembed",params={"url":"https://www.youtube.com/watch?v="+vid,"format":"json"},timeout=20)
+              result["oembed"]={"status":r.status_code,"title":r.json().get("title") if r.ok else None}
+          except Exception as e:result["oembed_error"]=str(e)
+          with sync_playwright() as p:
+              browser=p.chromium.launch(headless=True,args=["--autoplay-policy=no-user-gesture-required"])
+              page=browser.new_page()
+              for domain in ["www.youtube.com","www.youtube-nocookie.com"]:
+                  try:
+                      response=page.goto("https://"+domain+"/embed/"+vid+"?autoplay=1&mute=1",wait_until="domcontentloaded",timeout=25000)
+                      page.wait_for_timeout(2500)
+                      video=page.locator("video").first
+                      if not video.count():
+                          page.locator(".ytp-large-play-button").first.click(timeout=5000)
+                      a=video.evaluate("(v)=>({time:v.currentTime,paused:v.paused,readyState:v.readyState})",timeout=6000)
+                      page.wait_for_timeout(3000)
+                      b=video.evaluate("(v)=>({time:v.currentTime,paused:v.paused,readyState:v.readyState})",timeout=6000)
+                      result.setdefault("playback",[]).append({"domain":domain,"status":response.status,"first":a,"last":b,"progress":b["time"]>a["time"] and not b["paused"]})
+                      if b["time"]>a["time"] and not b["paused"]: break
+                  except Exception as e:result.setdefault("playback",[]).append({"domain":domain,"error":str(e)[:400]})
+              browser.close()
+          print("BV_PREFLIGHT "+json.dumps(result),flush=True)
+          PY
