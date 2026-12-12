@@ -1,0 +1,70 @@
+name: Verify five published lessons and native publisher playback
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/lessons-50725-50729-live-publication-qa.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    strategy:
+      fail-fast: false
+      matrix:
+        id: [50725,50726,50727,50728,50729]
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright beautifulsoup4 && python -m playwright install chromium
+      - name: Signed-out page and native iframe QA
+        env:
+          PID: ${{ matrix.id }}
+        run: |
+          python - <<'PY'
+          import json,os,urllib.request
+          from bs4 import BeautifulSoup
+          from playwright.sync_api import sync_playwright
+          rows=json.loads("[{\"id\":50725,\"url\":\"https://bitcoinversus.tech/2026/12/12/osdctc-027-alarm-deadband-persistence-chatter/\",\"video\":\"https://fast.wistia.net/embed/iframe/xcpahmyuee\",\"title\":\"OSDCTC.027: Alarm Deadband and Persistence — Preventing Chatter Without Hiding Faults\",\"cover\":50141},{\"id\":50726,\"url\":\"https://bitcoinversus.tech/2026/12/12/osdcec-026-chilled-water-low-delta-t-flow-load/\",\"video\":\"https://playout.3qsdn.com/embed/b01d8108-4088-493f-801b-5e7ec70ab00b\",\"title\":\"OSDCEC.026: Chilled-Water Low Delta-T — Flow, Thermal Load and Diagnostic Boundaries\",\"cover\":46528},{\"id\":50727,\"url\":\"https://bitcoinversus.tech/2026/12/12/osfotc-028-otdr-ghost-events-multiple-reflections/\",\"video\":\"https://players.brightcove.net/4303072874001/3uJTrytG4C_default/index.html?videoId=1712350293639637154\",\"title\":\"OSFOTC.028: OTDR Ghost Events — Multiple Reflections and False Distance Markers\",\"cover\":50139},{\"id\":50728,\"url\":\"https://bitcoinversus.tech/2026/12/12/osfoec-023-polarization-dependent-loss-power-extremes/\",\"video\":\"https://player.pbs.org/viralplayer/3014935024/\",\"title\":\"OSFOEC.023: Polarization-Dependent Loss — Power Extremes and Measurement Uncertainty\",\"cover\":50143},{\"id\":50729,\"url\":\"https://bitcoinversus.tech/2026/12/12/osftc-027-i2c-clock-stretching-diagnostics-timeouts/\",\"video\":\"https://players.brightcove.net/3816841626001/d0PyGHVSu_default/index.html?videoId=6288224255001\",\"title\":\"OSFTC.027: I²C Clock-Stretching Diagnostics — Timing Evidence and Transaction Timeouts\",\"cover\":49943}]")
+          t=next(x for x in rows if x['id']==int(os.environ['PID']))
+          try:
+              with urllib.request.urlopen(urllib.request.Request(t['url'],headers={'User-Agent':'Mozilla/5.0'}),timeout=25) as r:
+                  soup=BeautifulSoup(r.read(),'html.parser')
+                  print('PUBLICQA '+json.dumps({'id':t['id'],'http':r.status,'heading':soup.find('h1').get_text(' ',strip=True),'expectedIframe':any(t['video'] in str(x) for x in soup.find_all('iframe')),'password':bool(soup.select('.post-password-form')),'ogImage':soup.select_one('meta[property="og:image"]')['content']}),flush=True)
+          except Exception as e:print('PUBLICQA '+json.dumps({'id':t['id'],'error':str(e)}),flush=True)
+          with sync_playwright() as pw:
+              b=pw.chromium.launch(headless=True,args=['--autoplay-policy=no-user-gesture-required'])
+              for w in [390,1200]:
+                  p=b.new_page(viewport={'width':w,'height':900})
+                  out={'id':t['id'],'width':w,'playback':False}
+                  try:
+                      r=p.goto(t['url'],wait_until='domcontentloaded',timeout=25000)
+                      out['http']=r.status if r else None
+                      frame_el=p.locator('iframe[src="'+t['video']+'"]').first
+                      if frame_el.count():
+                          frame_el.scroll_into_view_if_needed(timeout=8000)
+                          p.wait_for_timeout(4500)
+                      out.update(p.evaluate("""() => {let m=document.querySelector('.entry-content')||document.querySelector('main')||document.body;return {overflow:document.documentElement.scrollWidth>innerWidth,heading:document.querySelector('h1')?.innerText,images:[...m.querySelectorAll('img')].map(i=>({src:i.currentSrc||i.src,loaded:i.complete&&i.naturalWidth>0})),iframes:[...m.querySelectorAll('iframe')].map(i=>({src:i.src,width:i.getBoundingClientRect().width,height:i.getBoundingClientRect().height})),tables:m.querySelectorAll('table').length}}"""))
+                      for f in p.frames:
+                          if not f.url.startswith(t['video']):continue
+                          for sel in ['.vjs-big-play-button','button[aria-label="Play"]','.play-button','button[title="Play"]']:
+                              try:
+                                  el=f.locator(sel).first
+                                  if el.count() and el.is_visible():el.click(timeout=1000)
+                              except Exception:pass
+                          try:
+                              v=f.locator('video').first
+                              if v.count():
+                                  v.evaluate('(v)=>{v.muted=true;v.play().catch(()=>{})}')
+                                  start=v.evaluate('(v)=>v.currentTime')
+                                  p.wait_for_timeout(3000)
+                                  end=v.evaluate('(v)=>v.currentTime')
+                                  out.update(start=start,end=end,playback=end>start,player=f.url)
+                          except Exception as e:out['playerError']=str(e)[:300]
+                  except Exception as e:out['error']=str(e)
+                  print('LIVEQA '+json.dumps(out),flush=True)
+                  p.close()
+              b.close()
+          PY
