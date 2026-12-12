@@ -1,0 +1,25 @@
+name: V15 replacement video route check
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/bv-v15-49842-49843-video-retest.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  retest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests
+      - run: |
+          python - <<'PY'
+          import requests,json
+          for pid,vid in [(49842,"Ir-XaIT4w1E"),(49843,"vZkA0z9JRgw")]:
+              r=requests.get("https://www.youtube.com/oembed",params={"url":"https://www.youtube.com/watch?v="+vid,"format":"json"},timeout=20)
+              d=r.json() if r.ok else {}
+              print("BV_RETEST "+json.dumps({"id":pid,"http":r.status_code,"title":d.get("title"),"author":d.get("author_name"),"html_present":bool(d.get("html"))}))
+          PY
