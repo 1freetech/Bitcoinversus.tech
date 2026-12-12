@@ -1,0 +1,33 @@
+name: Verify two hosted category hero covers
+on:
+  push:
+    paths:
+      - '.github/workflows/category-hero-hosted-verification-6005-39453.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests pillow
+      - run: |
+          python - <<'PY'
+          import requests, hashlib, io
+          from PIL import Image
+          def get(url):
+              r=requests.get(url,timeout=30);r.raise_for_status();return r.content
+          raw=get('https://bitcoinversus.tech/wp-content/uploads/2026/11/bitcoinversus-neon-green-black-watermark.png')
+          assert hashlib.sha256(raw).hexdigest()=='2bcd079133f8132731679e12769a855759e117be268fb8e6153f7ee888827248'
+          mark=Image.open(io.BytesIO(raw)).convert('RGB').resize((180,60),Image.Resampling.LANCZOS)
+          for pid,sha in [(6005,'1982309744e0c4b9c857b826c190d98bdf3bb325ea8078fab3d7dbd5022217b9'),(39453,'56d7b6ed2b836ae0fc371a68065d2974417628f6705777c299f66a7972a4cd34')]:
+              raw=get(f'https://bitcoinversus.tech/wp-content/uploads/2026/12/bv-{pid}-canonical-cover.webp')
+              im=Image.open(io.BytesIO(raw))
+              assert im.format=='WEBP' and im.size==(1200,630)
+              assert hashlib.sha256(raw).hexdigest()==sha
+              assert im.convert('RGB').crop((12,558,192,618)).tobytes()==mark.tobytes()
+              print('HOSTED_PASS',pid,sha,im.size,im.format,flush=True)
+          PY
