@@ -1,0 +1,36 @@
+name: OSFEC.024 non-graph microcontroller cover
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/osfec024-nongraph-cover.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install Pillow
+      - run: |
+          python - <<'PY'
+          import hashlib,urllib.request,urllib.parse,io,base64,json
+          from PIL import Image,ImageOps
+          def get(u):
+              with urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':'BitcoinVersus.tech editorial QA/1.0 (https://bitcoinversus.tech/)'}),timeout=30) as r:return r.read()
+          n='Microcontroller.jpg';h=hashlib.md5(n.encode()).hexdigest()
+          u='https://upload.wikimedia.org/wikipedia/commons/'+h[0]+'/'+h[:2]+'/'+urllib.parse.quote(n)
+          im=Image.open(io.BytesIO(get(u))).convert('RGB')
+          raw=get('https://bitcoinversus.tech/wp-content/uploads/2026/11/bitcoinversus-neon-green-black-watermark.png')
+          assert hashlib.sha256(raw).hexdigest()=='2bcd079133f8132731679e12769a855759e117be268fb8e6153f7ee888827248'
+          canvas=Image.new('RGB',(1200,630),'black');fit=ImageOps.contain(im,(1200,550),Image.Resampling.LANCZOS)
+          canvas.paste(fit,((1200-fit.width)//2,(550-fit.height)//2))
+          canvas.paste(Image.open(io.BytesIO(raw)).convert('RGB').resize((180,60),Image.Resampling.LANCZOS),(16,554))
+          f=io.BytesIO();canvas.save(f,'WEBP',quality=85,method=6);b=f.getvalue()
+          print('BV_META '+json.dumps(dict(size=canvas.size,sha256=hashlib.sha256(b).hexdigest(),source=u)),flush=True)
+          enc=base64.b64encode(b).decode()
+          for i in range(0,len(enc),3000):print('BV_B64 cover '+str(i//3000)+' '+enc[i:i+3000],flush=True)
+          PY
