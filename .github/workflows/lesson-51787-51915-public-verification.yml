@@ -1,0 +1,71 @@
+name: Signed-out verification of repaired lessons
+on:
+  push:
+    paths: ['.github/workflows/lesson-51787-51915-public-verification.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - id: 51787
+            slug: osntc-060-bgp-next-hop-tracking-recursive-reachability
+          - id: 51788
+            slug: osnec-019-ospf-external-forwarding-address-asbr-resolution
+          - id: 51789
+            slug: ospython-057-queuehandler-prepare-message-serialization
+          - id: 51790
+            slug: linux-command-81-paste-combine-corresponding-lines
+          - id: 51915
+            slug: windows-command-060-powercfg-waketimers-scheduled-wake-events
+    steps:
+      - run: pip install requests beautifulsoup4 playwright && python -m playwright install chromium
+      - env:
+          PID: ${{ matrix.id }}
+          SLUG: ${{ matrix.slug }}
+        run: |
+          python -u - <<'PY'
+          import requests,os,json,time
+          from bs4 import BeautifulSoup
+          from playwright.sync_api import sync_playwright
+          pid=int(os.environ['PID']);url='https://bitcoinversus.tech/2026/12/12/'+os.environ['SLUG']+'/'
+          for n in range(4):
+              r=requests.get(url,timeout=30,headers={'User-Agent':'Mozilla/5.0'})
+              if r.status_code==200:break
+              time.sleep(5)
+          s=BeautifulSoup(r.text,'html.parser');canonical=s.find('link',rel='canonical')
+          og=s.find('meta',property='og:image')
+          print('PUBLIC '+json.dumps(dict(id=pid,http=r.status_code,url=r.url,canonical=canonical.get('href') if canonical else None,title=s.title.get_text(strip=True) if s.title else None,og_image=og.get('content') if og else None,video_count=len(s.select('video, iframe[src*="learn-video.azurefd.net"]')))),flush=True)
+          if r.status_code!=200:raise RuntimeError('Public URL unavailable')
+          with sync_playwright() as pw:
+              b=pw.chromium.launch(headless=True,args=['--autoplay-policy=no-user-gesture-required'])
+              for w in (390,1200):
+                  p=b.new_page(viewport={'width':w,'height':900})
+                  try:
+                      q=p.goto(url,wait_until='domcontentloaded',timeout=45000)
+                      p.wait_for_timeout(1000)
+                      out=p.evaluate("""()=>({overflow:document.documentElement.scrollWidth>innerWidth,headline:document.querySelector('h1')?.innerText,videoCount:document.querySelectorAll('video, iframe[src*="learn-video.azurefd.net"]').length,articleText:document.body.innerText.includes('Exercises and answer key')||document.body.innerText.includes('Exercises and explained answers'),oldDuplicate:document.body.innerHTML.includes('Wf755546JhA')||document.body.innerHTML.includes('9L77QExPmI0')})""")
+                      print('LIVE '+json.dumps(dict(id=pid,width=w,http=q.status,**out)),flush=True)
+                      for i in range(p.locator('video, iframe[src*="learn-video.azurefd.net"]').count()):
+                          el=p.locator('video, iframe[src*="learn-video.azurefd.net"]').nth(i)
+                          try:
+                              el.scroll_into_view_if_needed(timeout=7000)
+                              if el.evaluate('(e)=>e.tagName')=='IFRAME':
+                                  f=el.content_frame
+                                  try:f.get_by_role('button',name='Play').first.click(timeout=5000)
+                                  except Exception:pass
+                                  v=f.locator('video').first
+                              else:v=el
+                              v.wait_for(state='attached',timeout=12000)
+                              v.evaluate('(v)=>{v.muted=true;v.play().catch(()=>{})}')
+                              q=v.evaluate('''async v=>{for(let i=0;i<15;i++){await new Promise(r=>setTimeout(r,1000));if(v.currentTime>1&&v.webkitVideoDecodedByteCount>0&&v.webkitAudioDecodedByteCount>0)break;}return {time:v.currentTime,audio:v.webkitAudioDecodedByteCount,video:v.webkitVideoDecodedByteCount}}''')
+                              print('LIVEVIDEO '+json.dumps(dict(id=pid,width=w,index=i,playback=q['time']>1 and q['audio']>0 and q['video']>0,**q)),flush=True)
+                              v.evaluate('(v)=>v.pause()')
+                          except Exception as e:print('LIVEVIDEO '+json.dumps(dict(id=pid,width=w,index=i,playback=False,error=str(e)[:180])),flush=True)
+                  finally:p.close()
+              b.close()
+          PY
