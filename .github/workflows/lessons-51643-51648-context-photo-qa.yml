@@ -1,0 +1,39 @@
+name: Canonical lesson context photographs
+on:
+  push:
+    paths: ['.github/workflows/lessons-51643-51648-context-photo-qa.yml']
+permissions:
+  contents: read
+jobs:
+  photo:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        id: [51644,51647,51648]
+    steps:
+      - run: pip install pillow requests
+      - env:
+          PID: ${{ matrix.id }}
+        run: |
+          python -u - <<'PY'
+          import requests,os,json,hashlib,base64,io
+          from PIL import Image,ImageOps
+          pid=int(os.environ['PID'])
+          rows=json.loads("[[51644,\"osshakespeare007-globe-john-darch.jpg\"],[51647,\"osemojicode007-programming-laptop.jpg\"],[51648,\"oszig006-context-keyboard.jpg\"]]")
+          name=next(x[1] for x in rows if x[0]==pid)
+          base='https://bitcoinversus.tech/wp-content/uploads/'
+          def get(url):
+              r=requests.get(url,timeout=30);r.raise_for_status();return r.content
+          mark=get(base+'2026/11/bitcoinversus-neon-green-black-watermark.png')
+          assert hashlib.sha256(mark).hexdigest()=='2bcd079133f8132731679e12769a855759e117be268fb8e6153f7ee888827248'
+          m=Image.open(io.BytesIO(mark)).convert('RGBA').resize((180,60),Image.Resampling.LANCZOS)
+          src=get(base+'2026/12/'+name)
+          im=ImageOps.contain(Image.open(io.BytesIO(src)).convert('RGB'),(1200,800),Image.Resampling.LANCZOS)
+          canvas=Image.new('RGBA',(1200,800),'black');canvas.paste(im,((1200-im.width)//2,(800-im.height)//2))
+          canvas.paste((0,0,0,255),(12,728,192,788));canvas.alpha_composite(m,(12,728))
+          out=io.BytesIO();canvas.convert('RGB').save(out,'WEBP',quality=83,method=6)
+          data=out.getvalue();encoded=base64.b64encode(data).decode()
+          print('PHOTOQA '+json.dumps(dict(id=pid,size=[1200,800],bytes=len(data),sha256=hashlib.sha256(data).hexdigest(),sourceSha256=hashlib.sha256(src).hexdigest(),watermarkPosition=[12,728])),flush=True)
+          for i in range(0,len(encoded),4000):print('PHOTOB64 '+encoded[i:i+4000],flush=True)
+          PY
