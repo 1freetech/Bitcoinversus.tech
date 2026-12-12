@@ -1,0 +1,63 @@
+name: Five lessons YouTube referrer playback retest
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/lessons-50725-50729-referrer-retest.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  playback:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {id: 50725, video: BOW7JTw5t2M}
+          - {id: 50726, video: Qo_OcN0cf4c}
+          - {id: 50727, video: 0h_KHvl0AxI}
+          - {id: 50728, video: zdXTXW-Kodo}
+          - {id: 50729, video: Ag60R0ZNyvk}
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright && python -m playwright install chromium
+      - name: Test browser embedding with valid referring origin
+        env:
+          PID: ${{ matrix.id }}
+          VID: ${{ matrix.video }}
+        run: |
+          python - <<'PY'
+          import json,os
+          from playwright.sync_api import sync_playwright
+          vid=os.environ['VID']
+          with sync_playwright() as pw:
+              b=pw.chromium.launch(headless=True,args=['--autoplay-policy=no-user-gesture-required'])
+              for host in ['www.youtube.com','www.youtube-nocookie.com']:
+                  page=b.new_page(viewport={'width':1200,'height':900})
+                  result={'id':os.environ['PID'],'host':host,'playback':False}
+                  try:
+                      origin='https://bitcoinversus.tech'
+                      url=origin+'/qa-local-video-test/'
+                      html=f'<html><body><iframe width="720" height="405" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" src="https://{host}/embed/{vid}?autoplay=1&mute=1&origin=https%3A%2F%2Fbitcoinversus.tech"></iframe></body></html>'
+                      page.route(url,lambda route:route.fulfill(status=200,content_type='text/html',body=html,headers={'Referrer-Policy':'strict-origin-when-cross-origin'}))
+                      page.goto(url,wait_until='domcontentloaded',timeout=20000)
+                      page.wait_for_timeout(4500)
+                      f=next((f for f in page.frames if '/embed/' in f.url),None)
+                      if f:
+                          v=f.locator('video').first
+                          if v.count():
+                              try:v.evaluate('(v)=>{v.muted=true;v.play().catch(()=>{})}')
+                              except Exception:pass
+                              start=v.evaluate('(v)=>v.currentTime')
+                              page.wait_for_timeout(4000)
+                              end=v.evaluate('(v)=>v.currentTime')
+                              result.update(start=start,end=end,playback=end>start)
+                          result['body']=f.locator('body').inner_text(timeout=3000)[:500]
+                  except Exception as e:result['error']=str(e)
+                  finally:page.close()
+                  print('REFERRERQA '+json.dumps(result),flush=True)
+              b.close()
+          PY
