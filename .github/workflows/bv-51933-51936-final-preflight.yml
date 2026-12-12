@@ -1,0 +1,30 @@
+name: BV descending 12 to 10 final preflight
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/bv-51933-51936-final-preflight.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: pip install pillow requests
+      - run: |
+          python -u - <<'PY'
+          import requests,hashlib,io,concurrent.futures,json
+          from PIL import Image
+          base='https://bitcoinversus.tech/wp-content/uploads/2026/12/'
+          expected={51933:'5d61caba0fb96e8d12a6c2dea86302307309255c0dc81a90cf753e3cd8c1edf3',51935:'2000c31a46a0c26da7ddd72bb35c8bb207ec40e404a2b1de9a16cdaa09909ee5',51936:'386b49c3b2309a9a8250e222760f70958ae10be6e6b8bf6f9f900d5e791ff8b3'}
+          mark=Image.open(io.BytesIO(requests.get('https://bitcoinversus.tech/wp-content/uploads/2026/11/bitcoinversus-neon-green-black-watermark.png',timeout=15).content)).convert('RGBA').resize((180,60),Image.Resampling.LANCZOS).convert('RGB')
+          for i,h in expected.items():
+            r=requests.get(base+f'bv-{i}-licensed-canonical-cover-1.webp',timeout=20);r.raise_for_status();im=Image.open(io.BytesIO(r.content))
+            ok=im.size==(1200,630) and im.format=='WEBP' and hashlib.sha256(r.content).hexdigest()==h and im.convert('RGB').crop((16,554,196,614)).tobytes()==mark.tobytes()
+            print('BV_COVER '+json.dumps(dict(id=i,ok=ok,sha=hashlib.sha256(r.content).hexdigest())),flush=True);assert ok
+          links=['semiconductors','cybersecurity','quantum-computing','data-center-news','computer-programming','linux-2','information-technology','windows']
+          def link(x):
+            r=requests.get('https://bitcoinversus.tech/category/'+x+'/',timeout=20);print('BV_LINK',x,r.status_code,r.url,flush=True);return r.status_code==200
+          with concurrent.futures.ThreadPoolExecutor(max_workers=8) as e: assert all(e.map(link,links))
+          PY
