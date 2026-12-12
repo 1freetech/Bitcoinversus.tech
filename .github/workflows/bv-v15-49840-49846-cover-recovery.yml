@@ -1,0 +1,131 @@
+name: V15 seven topic-specific editorial cover recovery
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/bv-v15-49840-49846-cover-recovery.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  cover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install Pillow
+      - name: Render seven editorial illustrations and verify canonical mark
+        run: |
+          python - <<'PY'
+          import urllib.request,hashlib,io,base64,json
+          from PIL import Image,ImageDraw,ImageFont
+          req=urllib.request.Request("https://bitcoinversus.tech/wp-content/uploads/2026/11/bitcoinversus-neon-green-black-watermark.png",headers={"User-Agent":"BitcoinVersus.tech editorial QA"})
+          mark=urllib.request.urlopen(req,timeout=25).read()
+          assert hashlib.sha256(mark).hexdigest()=="2bcd079133f8132731679e12769a855759e117be268fb8e6153f7ee888827248"
+          logo=Image.open(io.BytesIO(mark)).convert("RGB").resize((180,60),Image.Resampling.LANCZOS)
+          def font(n,b=False):return ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans"+("-Bold" if b else "")+".ttf",n)
+          entries=[
+          (49840,"AUTOMOTIVE MEMORY",["LPDDR6","for edge AI"],"Embedded DRAM and compute"),
+          (49841,"PHYSICAL AI",["Delivery robots","meet 5G"],"Cellular fleet connectivity"),
+          (49842,"RESEARCH NETWORKS",["400 Gbps","to Horizon"],"Optical links and HPC"),
+          (49843,"THERMAL ENGINEERING",["10 MW CO₂","cooling"],"Closed-loop heat transfer"),
+          (49844,"QUANTUM COMPUTING",["Lasers for","neutral atoms"],"Optical trapping and control"),
+          (49845,"OFFSHORE WIND",["Sunrise Wind","first power"],"Turbines and HVDC export"),
+          (49846,"SPACE WEATHER",["Geospace","constellation"],"Upper-atmosphere instruments")]
+          for pid,kicker,lines,sub in entries:
+              im=Image.new("RGB",(1200,630),"#101820");d=ImageDraw.Draw(im)
+              white="#ecf2f4";cyan="#58d8e5";grey="#6f899a";dark="#182a35";green="#7dcfa3";gold="#ffc77b"
+              def line(points,fill=cyan,width=5):d.line(points,fill=fill,width=width,joint="curve")
+              def rect(box,fill=dark,outline=grey,width=3,r=8):d.rounded_rectangle(box,radius=r,fill=fill,outline=outline,width=width)
+              def circle(x,y,r,fill=cyan,outline=None):d.ellipse((x-r,y-r,x+r,y+r),fill=fill,outline=outline,width=3)
+              d.rectangle((0,0,1200,9),fill=cyan)
+              d.text((52,45),kicker,font=font(24,True),fill=cyan)
+              for i,t in enumerate(lines):d.text((48,155+i*70),t,font=font(55,True),fill=white)
+              d.text((52,333),sub,font=font(23),fill="#bacbd3")
+              d.text((52,480),"CONCEPTUAL EDITORIAL ILLUSTRATION",font=font(17,True),fill="#98acb7")
+              d.line((555,100,555,480),fill="#31454f",width=2)
+              if pid==49840:
+                  rect((596,112,1144,485),fill="#173e37",outline=green)
+                  for y in (155,225,295,365,435):
+                      line([(615,y),(685,y),(745,270),(810,270)],green,3)
+                      line([(1115,y),(1060,y),(1010,270),(940,270)],green,3)
+                  rect((798,200,952,350),fill="#29343e",outline=white)
+                  d.text((817,253),"SoC",font=font(36,True),fill=white)
+                  for x in (625,1015):
+                      for y in (140,335):
+                          rect((x,y,x+112,y+90),fill="#1b2530",outline=gold)
+                          d.text((x+13,y+32),"DRAM",font=font(18,True),fill=gold)
+              elif pid==49841:
+                  line([(600,455),(1150,455)],grey,5)
+                  for x,y in ((675,365),(920,390)):
+                      rect((x-68,y-70,x+68,y+45),fill="#d9e6e8",outline=cyan,r=18)
+                      rect((x-48,y-49,x+48,y-6),fill="#253b48",outline=grey)
+                      for xx in (x-46,x,x+46):circle(xx,y+48,16,"#0a1116",grey)
+                  line([(1050,320),(1080,130),(1110,320)],grey,6)
+                  line([(1063,190),(1097,190)],white,5)
+                  for r in (38,72,108):d.arc((1080-r,130-r,1080+r,130+r),120,240,fill=cyan,width=4)
+                  line([(715,275),(805,205),(1010,145)],cyan,3)
+              elif pid==49842:
+                  for x in (620,820,1010):
+                      rect((x,130,x+130,455),fill="#1d303c",outline=grey)
+                      for y in range(155,430,39):
+                          rect((x+12,y,x+118,y+25),fill="#111a21",outline=grey,r=3)
+                          for j in range(4):circle(x+25+17*j,y+12,3,green)
+                  for y in (205,245,285,325):
+                      line([(750,y),(775,y),(775,105),(980,105),(980,y),(1010,y)],gold,3)
+                  d.text((758,470),"OPTICAL BACKBONE",font=font(20,True),fill=cyan)
+              elif pid==49843:
+                  rect((620,140,1125,455),fill="#132833",outline=grey)
+                  for x in (645,1000):
+                      rect((x,175,x+100,397),fill="#263b46",outline=white)
+                      for y in range(195,385,24):line([(x+12,y),(x+88,y)],grey,3)
+                  circle(870,280,65,"#344951",white)
+                  for x,y in ((870,243),(908,280),(870,317),(832,280)):line([(870,280),(x,y)],gold,8)
+                  line([(745,210),(780,210),(780,145),(950,145),(950,210),(1000,210)],cyan,8)
+                  line([(745,365),(780,365),(780,420),(950,420),(950,365),(1000,365)],gold,8)
+                  d.text((815,368),"CO₂ LOOP",font=font(18,True),fill=cyan)
+              elif pid==49844:
+                  rect((598,380,1146,450),fill="#263745",outline=grey)
+                  rect((625,180,745,250),fill="#1d2930",outline=gold)
+                  d.text((644,201),"LASER",font=font(20,True),fill=gold)
+                  line([(745,215),(830,215),(830,305),(930,305)],gold,5)
+                  line([(815,200),(845,230)],white,7)
+                  line([(815,290),(845,320)],white,7)
+                  rect((920,168,1117,360),fill="#132730",outline=cyan,r=26)
+                  for row in range(4):
+                      for col in range(5):circle(945+36*col,210+35*row,5,cyan)
+                  line([(930,305),(980,305)],gold,4)
+                  d.text((942,371),"ATOM ARRAY",font=font(20,True),fill=cyan)
+              elif pid==49845:
+                  d.rectangle((595,342,1150,480),fill="#1c5369")
+                  d.polygon([(1050,342),(1150,305),(1150,480),(1050,480)],fill="#3e6655")
+                  for x,y in ((645,185),(785,135),(905,195)):
+                      line([(x,y),(x,395)],white,7)
+                      for dx,dy in ((-65,45),(60,35),(0,-72)):line([(x,y),(x+dx,y+dy)],white,5)
+                      circle(x,y,8,cyan)
+                  rect((944,325,1025,395),fill="#263b46",outline=gold)
+                  line([(985,395),(985,447),(1087,447),(1087,377),(1140,377)],gold,6)
+                  d.text((949,400),"HVDC",font=font(14,True),fill=white)
+              elif pid==49846:
+                  d.ellipse((594,320,1190,915),fill="#194e73",outline=cyan,width=6)
+                  d.arc((592,288,1192,900),190,344,fill=green,width=6)
+                  rect((824,168,930,276),fill="#bdc8d0",outline=white)
+                  for x in (610,946):
+                      rect((x,187,x+195,256),fill="#1f4771",outline=cyan)
+                      for j in range(1,5):line([(x+j*39,190),(x+j*39,253)],grey,2)
+                  line([(805,220),(824,220)],white,5)
+                  line([(930,220),(946,220)],white,5)
+                  circle(876,166,20,"#d3e0e3",grey)
+                  line([(876,276),(822,340)],gold,3)
+                  line([(876,276),(930,340)],gold,3)
+                  for x in (620,675,730):line([(x,135),(x+35,175)],gold,4)
+              d.rectangle((0,545,1200,630),fill="black")
+              im.paste(logo,(16,554))
+              f=io.BytesIO();im.save(f,"WEBP",lossless=True,method=6);b=f.getvalue()
+              assert Image.open(io.BytesIO(b)).size==(1200,630)
+              assert Image.open(io.BytesIO(b)).convert("RGB").crop((16,554,196,614)).tobytes()==logo.tobytes()
+              print("BV_META "+json.dumps({"post":pid,"bytes":len(b),"sha256":hashlib.sha256(b).hexdigest(),"size":[1200,630],"watermark_count_applied":1,"watermark_pixel_exact":True}))
+              enc=base64.b64encode(b).decode()
+              for i in range(0,len(enc),3000):print("BV_B64 "+str(pid)+" "+str(i//3000)+" "+enc[i:i+3000])
+          PY
