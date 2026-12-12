@@ -1,0 +1,45 @@
+name: BV 50787 canonical cover recovery
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/bv-50787-canonical-cover.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests pillow
+      - run: |
+          python - <<'PY'
+          import requests,io,hashlib,base64,json
+          from PIL import Image,ImageOps
+          def get(u):
+              r=requests.get(u,timeout=35);r.raise_for_status();return r.content
+          root='https://bitcoinversus.tech/wp-content/uploads/'
+          raw=get(root+'2026/11/bitcoinversus-neon-green-black-watermark.png')
+          assert hashlib.sha256(raw).hexdigest()=='2bcd079133f8132731679e12769a855759e117be268fb8e6153f7ee888827248'
+          mark=Image.open(io.BytesIO(raw)).convert('RGB').resize((180,60),Image.Resampling.LANCZOS)
+          src=root+'2026/12/FH6_Exp-1-Reveal_KeyArt_Horizontal_1920x1080_RGB-441796eaff3f9b82b895-1600x900-1.jpg'
+          original=ImageOps.exif_transpose(Image.open(io.BytesIO(get(src)))).convert('RGB')
+          canvas=Image.new('RGB',(1200,630),'black')
+          pic=ImageOps.contain(original,(1200,538),Image.Resampling.LANCZOS)
+          canvas.paste(pic,((1200-pic.width)//2,(538-pic.height)//2))
+          canvas.paste(mark,(16,554))
+          out=io.BytesIO();canvas.save(out,'WEBP',lossless=True,method=6);data=out.getvalue()
+          check=Image.open(io.BytesIO(data)).convert('RGB')
+          assert check.size==(1200,630) and check.crop((16,554,196,614)).tobytes()==mark.tobytes()
+          open('50787-cover.webp','wb').write(data)
+          print('BV_META '+json.dumps({'id':50787,'width':1200,'height':630,'sha256':hashlib.sha256(data).hexdigest(),'source':src}),flush=True)
+          b64=base64.b64encode(data).decode()
+          for i in range(0,len(b64),8000):print('BV_B64 cover '+str(i//8000)+' '+b64[i:i+8000],flush=True)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bv-50787-cover
+          path: 50787-cover.webp
