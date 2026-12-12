@@ -1,0 +1,61 @@
+name: Topic-specific educational covers 49201-49317
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/lesson-specific-covers-49201-49317-v149.yml']
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install Pillow
+      - name: Render seven topic-specific editorial illustrations
+        run: |
+          python - <<'PY'
+          import urllib.request, io, hashlib, base64, json
+          from PIL import Image, ImageDraw, ImageFont
+          raw=urllib.request.urlopen(urllib.request.Request('https://bitcoinversus.tech/wp-content/uploads/2026/11/bitcoinversus-neon-green-black-watermark.png',headers={'User-Agent':'BitcoinVersus editorial QA'}),timeout=30).read()
+          assert hashlib.sha256(raw).hexdigest()=='2bcd079133f8132731679e12769a855759e117be268fb8e6153f7ee888827248'
+          mark=Image.open(io.BytesIO(raw)).convert('RGB').resize((180,60),Image.Resampling.LANCZOS)
+          font='/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf'
+          bold='/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf'
+          mono='/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf'
+          def f(size,kind=font):return ImageFont.truetype(kind,size)
+          rows=[
+          (49201,'PHP  /  015','array_is_list','Sequential vs. sparse keys',[('LIST','0: a   1: b','JSON array: ["a","b"]'),('SPARSE','0: a   2: b','JSON object: {"0":"a","2":"b"}')]),
+          (49204,'SQLITE  /  015','UPSERT','Resolve a key conflict',[('STORED ROW','id=a  ts=20  value=5','Keep current value'),('INCOMING ROW','id=a  ts=10  value=9','Older timestamp: reject update')]),
+          (49313,'HASHBOARD  /  016','Power-good timing','Illustrative startup event record',[('0 ms   →   8 ms','Enable → Rail A valid','Request and status are distinct'),('19 ms   →   41 ms','Rail B valid → Initialized','Illustrative only; not a board spec')]),
+          (49314,'BASH  /  015','mapfile','Read lines into an indexed array',[('INPUT','rack A  /  [empty]  /  rack B','Three records, including blank'),('ARRAY','[0] rack A   [1] ""   [2] rack B','mapfile -t records')]),
+          (49315,'RUST  /  016','Slice windows','Overlapping adjacent pairs',[('SOURCE','10    13    11    16','windows(2)'),('DIFFERENCES','+3       -2       +5','13−10     11−13     16−11')]),
+          (49316,'OSPFv2  /  018','LSA recency','Compare matching advertisement instances',[('FIRST','Sequence number','Higher signed sequence wins'),('IF EQUAL','Checksum → age rules','Apply RFC 2328 §13.1')]),
+          (49317,'JAVASCRIPT  /  014','Object.groupBy','Group records by operational state',[('INPUT','n1: ready  n2: hold  n3: ready','Group by state'),('RESULT','ready: [n1,n3]   hold: [n2]','Null prototype; shared references')])
+          ]
+          for pid,tag,title,sub,panels in rows:
+           im=Image.new('RGB',(1200,630),'#101817');d=ImageDraw.Draw(im)
+           d.rectangle((0,0,1199,8),fill='#39ff14')
+           d.text((64,43),tag,font=f(23,bold),fill='#39ff14')
+           d.text((64,86),title,font=f(57,bold),fill='#f1f5f2')
+           d.text((66,160),sub,font=f(27),fill='#a6bfb5')
+           for i,(label,main,detail) in enumerate(panels):
+            y=228+i*137
+            d.rounded_rectangle((64,y,1136,y+117),radius=12,fill='#192926',outline='#35564a',width=2)
+            d.text((88,y+12),label,font=f(18,bold),fill='#39ff14')
+            d.text((88,y+39),main,font=f(29,mono),fill='#f1f5f2')
+            d.text((88,y+79),detail,font=f(21),fill='#b9cdc4')
+           d.rectangle((0,557,1199,629),fill='black')
+           im.paste(mark,(12,558))
+           d.text((1136,586),'EDITORIAL ILLUSTRATION',font=f(17,bold),fill='#a6bfb5',anchor='ra')
+           assert im.size==(1200,630)
+           b=io.BytesIO();im.save(b,format='WEBP',quality=86,method=6);data=b.getvalue()
+           print('ASSET '+json.dumps({'id':pid,'filename':f'{pid}-topic-cover-v149.webp','sha256':hashlib.sha256(data).hexdigest(),'size':[1200,630],'bytes':len(data)}),flush=True)
+           s=base64.b64encode(data).decode()
+           for i in range(0,len(s),8000):print(f'B64 {pid} {i//8000} '+s[i:i+8000],flush=True)
+           print(f'END {pid}',flush=True)
+          
+          PY
