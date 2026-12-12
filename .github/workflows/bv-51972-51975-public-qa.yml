@@ -1,0 +1,69 @@
+name: BV 51972-51975 public QA
+on:
+  push:
+    paths: ['.github/workflows/bv-51972-51975-public-qa.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests pillow numpy beautifulsoup4 playwright
+      - run: python -m playwright install --with-deps chromium
+      - run: |
+          python -u - <<'PY'
+          import requests,io,hashlib,numpy as np
+          from PIL import Image
+          from bs4 import BeautifulSoup
+          from playwright.sync_api import sync_playwright
+          base='https://bitcoinversus.tech/'
+          items=[[51972,"bitari-30-million-ipo-withdrawal-1300mw-wheeler-bitcoin-mining-ai-december-2026","83e31642efa703dcce5a54c215988163ef28986b9dbe128602325411ea2d00a7","0USHL_Q5Cbg"],[51974,"resetdata-centuria-200-million-contract-80-million-2mw-b300-australia-december-2026","fd52f48f2ae3420ee83da39006bc6c61be7cd7cb90e5c2d07ba93fd0222b5288","6kliQ7ljM0I"],[51975,"broadwing-google-adm-400mw-carbon-capture-power-illinois-investment-december-2026","a104c3cef3b45c22a1ba42118a4cf1412cd0c69000e0d783a45a00482b38057f","k-ElABZOfKQ"]]
+          def get(u):
+              r=requests.get(u,timeout=20);r.raise_for_status();return r.content
+          wm=np.asarray(Image.open(io.BytesIO(get(base+'wp-content/uploads/2026/11/bitcoinversus-neon-green-black-watermark.png'))).convert('RGB').resize((180,60),Image.Resampling.LANCZOS),dtype=float)
+          for id,_,sha,vid in items:
+              try:
+                  data=get(base+'wp-content/uploads/2026/12/bv-'+str(id)+'-unique-canonical-cover.webp')
+                  im=Image.open(io.BytesIO(data));a=np.asarray(im.convert('RGB'),dtype=float)
+                  print('COVER',id,im.format,im.size,'sha_match',hashlib.sha256(data).hexdigest()==sha,'MAE',float(np.mean(np.abs(a[554:614,16:196]-wm))),flush=True)
+              except Exception as e: print('COVER_ERROR',id,str(e),flush=True)
+              try:
+                  r=requests.get('https://www.youtube.com/oembed',params={'url':'https://www.youtube.com/watch?v='+vid,'format':'json'},timeout=15)
+                  print('OEMBED',id,r.status_code,r.json().get('title'),r.json().get('author_name'),flush=True)
+              except Exception as e: print('OEMBED_ERROR',id,str(e),flush=True)
+          with sync_playwright() as p:
+              b=p.chromium.launch(headless=True,args=['--no-sandbox','--autoplay-policy=no-user-gesture-required'])
+              for id,slug,_,vid in items:
+                  url=base+'2026/12/12/'+slug+'/'
+                  try:
+                      r=requests.get(url,timeout=20)
+                      print('PUBLIC_HTTP',id,r.status_code,r.url,flush=True)
+                      soup=BeautifulSoup(r.text,'html.parser')
+                      main=soup.select_one('.entry-content') or soup.select_one('article')
+                      if main:
+                          for link in sorted(set(a.get('href') for a in main.select('a[href]') if a.get('href','').startswith(base+'20'))):
+                              try: print('LINK',id,requests.get(link,timeout=15).status_code,link,flush=True)
+                              except Exception as e: print('LINK_ERROR',id,link,str(e),flush=True)
+                  except Exception as e: print('HTTP_ERROR',id,str(e),flush=True)
+                  for width in [390,1280]:
+                      page=b.new_page(viewport={'width':width,'height':800})
+                      try:
+                          res=page.goto(url,wait_until='domcontentloaded',timeout=25000)
+                          frame=page.locator('iframe[src*="youtube"],iframe[data-src*="youtube"]').first
+                          frame.scroll_into_view_if_needed(timeout=12000)
+                          print('PAGE_LAYOUT',id,width,res.status,frame.get_attribute('src'),page.evaluate("({viewport:innerWidth,scrollWidth:document.documentElement.scrollWidth})"),flush=True)
+                          f=frame.content_frame
+                          f.locator('video').first.wait_for(timeout=12000)
+                          f.locator('video').first.evaluate("(v)=>{v.muted=true;v.play().catch(()=>{})}")
+                          f.locator('video').first.evaluate("(v)=>v.currentTime")
+                          page.wait_for_timeout(3000)
+                          state=f.locator('video').first.evaluate("(v)=>({time:v.currentTime,ready:v.readyState})")
+                          print('PLAYBACK',id,width,state,'pass',state['time']>0.5,flush=True)
+                      except Exception as e: print('PUBLIC_FAIL',id,width,str(e),flush=True)
+                      page.close()
+              b.close()
+          PY
