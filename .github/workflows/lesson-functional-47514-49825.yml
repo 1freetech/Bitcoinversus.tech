@@ -1,0 +1,101 @@
+name: Five lesson functional QA 47514–49825
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/lesson-functional-47514-49825.yml']
+permissions:
+  contents: read
+jobs:
+  assets:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install Pillow
+      - name: Download hosted images and generate additional authentic optical context
+        run: |
+          python - <<'PY'
+          import json, urllib.request, urllib.parse, hashlib, io, base64, concurrent.futures
+          from PIL import Image, ImageOps
+          records=json.loads("[{\"id\":47514,\"cover\":\"https://bitcoinversus.tech/wp-content/uploads/2026/12/47514-topic-cover-v149.webp\",\"images\":[\"https://bitcoinversus.tech/wp-content/uploads/2026/12/osdctc-026-asperitas-context.webp\",\"https://bitcoinversus.tech/wp-content/uploads/2026/12/osdctc-026-telemetry-sample-age.webp\"],\"videos\":[\"E2XJfmAEdqw\",\"-tDGzwsBokY\"],\"links\":[\"https://commons.wikimedia.org/wiki/File:Asperitas_AIC24_Immersion_system.jpg\",\"https://creativecommons.org/licenses/by-sa/4.0/\",\"https://reference.opcfoundation.org/specs/OPC-10000-4/7.11\",\"https://reference.opcfoundation.org/specs/OPC-10000-4/7.11.3\",\"https://reference.opcfoundation.org/specs/OPC-10000-4/7.11.4\",\"https://reference.opcfoundation.org/specs/OPC-10000-6/6.3\",\"https://bitcoinversus.tech/2026/12/08/osdctc-025-leak-detection-wet-alarms-sensor-faults/\",\"https://bitcoinversus.tech/2026/12/03/osdctc-024-differential-pressure-scaling-cdu-bms/\",\"https://bitcoinversus.tech/2026/10/31/osdctc-016-liquid-cooling-monitoring-cdu-telemetry-leak-detection/\",\"https://bitcoinversus.tech/2026/11/28/osdctc-023-cdu-pump-cavitation-trapped-air-diagnostics/\"],\"socials\":[\"https://www.reddit.com/r/PLC/comments/1obf6zx/has_anyone_here_dealt_with_timestamp_drift/\"]},{\"id\":49822,\"cover\":\"https://bitcoinversus.tech/wp-content/uploads/2026/12/49822-topic-cover-v149.webp\",\"images\":[\"https://bitcoinversus.tech/wp-content/uploads/2026/12/49822-photo-canonical.webp\"],\"videos\":[\"zit6eWY2hD8\"],\"links\":[\"https://commons.wikimedia.org/wiki/File:Air_Handling_Unit.jpg\",\"https://creativecommons.org/licenses/by/3.0/\",\"https://www.reddit.com/r/HVAC/comments/1f609ku\",\"https://handbook.ashrae.org/Handbooks/A23/IP/A23_Ch48/A23_Ch48_ip.aspx\",\"https://bitcoinversus.tech/2026/12/10/osdcec-024-air-filter-pressure-drop-same-flow-baselines-fan-energy/\",\"https://bitcoinversus.tech/2026/12/10/osdcec-023-airside-economizer-dew-point-failover/\",\"https://bitcoinversus.tech/2026/12/10/osdcec-022-chilled-water-differential-pressure-reset-valve-demand/\",\"https://bitcoinversus.tech/2026/11/28/osdcec-019-heat-exchanger-approach-lmtd-thermal-capacity/\"],\"socials\":[\"https://www.reddit.com/r/HVAC/comments/1f609ku\",\"https://www.reddit.com/r/HVAC/comments/1mufg8z\"]},{\"id\":49823,\"cover\":\"https://bitcoinversus.tech/wp-content/uploads/2026/12/49823-topic-cover-v149.webp\",\"images\":[\"https://bitcoinversus.tech/wp-content/uploads/2026/12/49823-photo-canonical.webp\"],\"videos\":[\"hlgdOZ2Xh5Q\"],\"links\":[\"https://commons.wikimedia.org/wiki/File:OTDR_-_Yokogawa_AQ7270_-_6.jpg\",\"https://creativecommons.org/licenses/by/3.0/\",\"https://www.reddit.com/r/FiberOptics/comments/1g4yoj1\",\"https://www.foa.org/tech/ref/testing/OTDR/OTDR.html\",\"https://www.foa.org/tech/ref/quickstart/OTDR.html\",\"https://bitcoinversus.tech/2026/12/12/osfotc-026-otdr-dead-zones-event-detection-loss-measurement-and-pulse-width/\",\"https://bitcoinversus.tech/2026/12/11/osfotc-025-optical-loss-reference-methods-measurement-boundaries/\",\"https://bitcoinversus.tech/2026/12/11/osfotc-023-reference-test-cord-verification-substitution-repeatability/\",\"https://bitcoinversus.tech/2026/12/10/osfotc-021-bidirectional-otdr-event-loss-apparent-gainers/\"],\"socials\":[\"https://www.reddit.com/r/FiberOptics/comments/1g4yoj1\",\"https://www.reddit.com/r/FiberOptics/comments/1razisi/otdr_receivelanding_reel/\"]},{\"id\":47518,\"cover\":\"https://bitcoinversus.tech/wp-content/uploads/2026/12/47518-topic-cover-v149.webp\",\"images\":[\"https://bitcoinversus.tech/wp-content/uploads/2026/12/49203-photo-v149.webp\",\"https://bitcoinversus.tech/wp-content/uploads/2026/12/47518-chart.webp\"],\"videos\":[\"eJc41RtX7g4\"],\"links\":[\"https://bitcoinversus.tech/wp-content/uploads/2026/12/ams-ix-fiber-patch-panel-fabienne-serriere.jpg\",\"https://creativecommons.org/licenses/by-sa/3.0/\",\"https://www.itu.int/epublications/publication/itu-t-g-652-2024-08-characteristics-of-a-single-mode-optical-fibre-and-cable\",\"https://www.itu.int/epublications/en/publication/itu-t-g-suppl-39-2025-10-optical-system-design-and-engineering-considerations/en\",\"https://bitcoinversus.tech/2026/12/08/osfoec-021-residual-chromatic-dispersion-mixed-spans-compensation/\",\"https://bitcoinversus.tech/2026/10/04/osfoec-002-fiber-dispersion-engineering-modal-chromatic-pmd-pulse-broadening-reach-limits/\",\"https://bitcoinversus.tech/2026/10/13/osfoec-010-optical-performance-monitoring-telemetry/\",\"https://bitcoinversus.tech/2026/11/28/osfoec-019-polarization-maintaining-fiber-birefringence-beat-length-per/\",\"https://www.foa.org/tech/ref/testing/test/CD_PMD.html\",\"https://www.itu.int/epublications/publication/itu-t-g-650-3-2017-08-test-methods-for-installed-single-mode-optical-fibre-cable-links\"],\"socials\":[\"https://www.reddit.com/r/FiberOptics/comments/154h86k\"]},{\"id\":49825,\"cover\":\"https://bitcoinversus.tech/wp-content/uploads/2026/12/49825-topic-cover-v149.webp\",\"images\":[\"https://bitcoinversus.tech/wp-content/uploads/2026/12/49825-photo-canonical.webp\"],\"videos\":[\"ec7J4AVFQfo\"],\"links\":[\"https://creativecommons.org/licenses/by-sa/4.0/\",\"https://www.reddit.com/r/embedded/comments/r1scqu\",\"https://wiki.st.com/stm32mcu/wiki/Basics_of_power_supply_design_for_MCU\",\"https://bitcoinversus.tech/2026/11/01/osftc-015-brownout-reset-diagnostics-embedded-firmware/\",\"https://bitcoinversus.tech/2026/11/07/osftc-016-mcu-clock-source-diagnostics-oscillators-pll-clock-failure/\",\"https://bitcoinversus.tech/2026/12/02/osftc-021-mcu-timer-input-capture-frequency-pulse-width-counter-rollover/\",\"https://bitcoinversus.tech/2026/12/11/osfec-022-windowed-watchdog-early-refresh-timing-margins/\"],\"socials\":[\"https://www.reddit.com/r/embedded/comments/r1scqu\"]}]")
+          def get(url):
+              req=urllib.request.Request(url,headers={'User-Agent':'BitcoinVersus.tech editorial QA/1.0 (https://bitcoinversus.tech/)'})
+              with urllib.request.urlopen(req,timeout=20) as r:return r.status,r.read(30000000)
+          def asset(item):
+              pid,kind,u=item
+              try:
+                  status,b=get(u);im=Image.open(io.BytesIO(b));im.load()
+                  meta=dict(id=pid,kind=kind,url=u,http=status,size=im.size,format=im.format,sha256=hashlib.sha256(b).hexdigest())
+                  # Emit smaller review image without modifying the hosted original.
+                  preview=io.BytesIO();ImageOps.contain(im.convert('RGB'),(1000,750)).save(preview,'WEBP',quality=76)
+                  return meta,base64.b64encode(preview.getvalue()).decode()
+              except Exception as e:return dict(id=pid,kind=kind,url=u,error=str(e)),None
+          items=[(r['id'],'cover',r['cover']) for r in records]+[(r['id'],f'body{i+1}',u) for r in records for i,u in enumerate(r['images'])]
+          with concurrent.futures.ThreadPoolExecutor(max_workers=5) as pool:
+              for meta,b in pool.map(asset,items):
+                  print('ASSETQA '+json.dumps(meta),flush=True)
+                  if b:
+                      for i in range(0,len(b),3000):print('PREVIEW '+str(meta['id'])+' '+meta['kind']+' '+str(i//3000)+' '+b[i:i+3000],flush=True)
+          name='Adjusting_a_power_meter_at_an_optical_communications_system_testbed.jpg';h=hashlib.md5(name.encode()).hexdigest()
+          url='https://upload.wikimedia.org/wikipedia/commons/'+h[0]+'/'+h[:2]+'/'+urllib.parse.quote(name)
+          _,raw=get(url);_,wm=get('https://bitcoinversus.tech/wp-content/uploads/2026/11/bitcoinversus-neon-green-black-watermark.png')
+          assert hashlib.sha256(wm).hexdigest()=='2bcd079133f8132731679e12769a855759e117be268fb8e6153f7ee888827248'
+          im=ImageOps.contain(ImageOps.exif_transpose(Image.open(io.BytesIO(raw))).convert('RGB'),(1200,900),Image.Resampling.LANCZOS)
+          canvas=Image.new('RGB',(im.width,im.height+70),'black');canvas.paste(im,(0,0));canvas.paste(Image.open(io.BytesIO(wm)).convert('RGB').resize((180,60),Image.Resampling.LANCZOS),(16,im.height+5))
+          out=io.BytesIO();canvas.save(out,'WEBP',quality=85,method=6);b=out.getvalue();print('PHOTOQA '+json.dumps(dict(sha256=hashlib.sha256(b).hexdigest(),size=canvas.size,bytes=len(b),source=url)),flush=True)
+          enc=base64.b64encode(b).decode()
+          for i in range(0,len(enc),3000):print('PHOTO_B64 '+str(i//3000)+' '+enc[i:i+3000],flush=True)
+          PY
+  links:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - name: Check public references and video oEmbed
+        run: |
+          python - <<'PY'
+          import json,urllib.request,urllib.parse,concurrent.futures
+          records=json.loads("[{\"id\":47514,\"cover\":\"https://bitcoinversus.tech/wp-content/uploads/2026/12/47514-topic-cover-v149.webp\",\"images\":[\"https://bitcoinversus.tech/wp-content/uploads/2026/12/osdctc-026-asperitas-context.webp\",\"https://bitcoinversus.tech/wp-content/uploads/2026/12/osdctc-026-telemetry-sample-age.webp\"],\"videos\":[\"E2XJfmAEdqw\",\"-tDGzwsBokY\"],\"links\":[\"https://commons.wikimedia.org/wiki/File:Asperitas_AIC24_Immersion_system.jpg\",\"https://creativecommons.org/licenses/by-sa/4.0/\",\"https://reference.opcfoundation.org/specs/OPC-10000-4/7.11\",\"https://reference.opcfoundation.org/specs/OPC-10000-4/7.11.3\",\"https://reference.opcfoundation.org/specs/OPC-10000-4/7.11.4\",\"https://reference.opcfoundation.org/specs/OPC-10000-6/6.3\",\"https://bitcoinversus.tech/2026/12/08/osdctc-025-leak-detection-wet-alarms-sensor-faults/\",\"https://bitcoinversus.tech/2026/12/03/osdctc-024-differential-pressure-scaling-cdu-bms/\",\"https://bitcoinversus.tech/2026/10/31/osdctc-016-liquid-cooling-monitoring-cdu-telemetry-leak-detection/\",\"https://bitcoinversus.tech/2026/11/28/osdctc-023-cdu-pump-cavitation-trapped-air-diagnostics/\"],\"socials\":[\"https://www.reddit.com/r/PLC/comments/1obf6zx/has_anyone_here_dealt_with_timestamp_drift/\"]},{\"id\":49822,\"cover\":\"https://bitcoinversus.tech/wp-content/uploads/2026/12/49822-topic-cover-v149.webp\",\"images\":[\"https://bitcoinversus.tech/wp-content/uploads/2026/12/49822-photo-canonical.webp\"],\"videos\":[\"zit6eWY2hD8\"],\"links\":[\"https://commons.wikimedia.org/wiki/File:Air_Handling_Unit.jpg\",\"https://creativecommons.org/licenses/by/3.0/\",\"https://www.reddit.com/r/HVAC/comments/1f609ku\",\"https://handbook.ashrae.org/Handbooks/A23/IP/A23_Ch48/A23_Ch48_ip.aspx\",\"https://bitcoinversus.tech/2026/12/10/osdcec-024-air-filter-pressure-drop-same-flow-baselines-fan-energy/\",\"https://bitcoinversus.tech/2026/12/10/osdcec-023-airside-economizer-dew-point-failover/\",\"https://bitcoinversus.tech/2026/12/10/osdcec-022-chilled-water-differential-pressure-reset-valve-demand/\",\"https://bitcoinversus.tech/2026/11/28/osdcec-019-heat-exchanger-approach-lmtd-thermal-capacity/\"],\"socials\":[\"https://www.reddit.com/r/HVAC/comments/1f609ku\",\"https://www.reddit.com/r/HVAC/comments/1mufg8z\"]},{\"id\":49823,\"cover\":\"https://bitcoinversus.tech/wp-content/uploads/2026/12/49823-topic-cover-v149.webp\",\"images\":[\"https://bitcoinversus.tech/wp-content/uploads/2026/12/49823-photo-canonical.webp\"],\"videos\":[\"hlgdOZ2Xh5Q\"],\"links\":[\"https://commons.wikimedia.org/wiki/File:OTDR_-_Yokogawa_AQ7270_-_6.jpg\",\"https://creativecommons.org/licenses/by/3.0/\",\"https://www.reddit.com/r/FiberOptics/comments/1g4yoj1\",\"https://www.foa.org/tech/ref/testing/OTDR/OTDR.html\",\"https://www.foa.org/tech/ref/quickstart/OTDR.html\",\"https://bitcoinversus.tech/2026/12/12/osfotc-026-otdr-dead-zones-event-detection-loss-measurement-and-pulse-width/\",\"https://bitcoinversus.tech/2026/12/11/osfotc-025-optical-loss-reference-methods-measurement-boundaries/\",\"https://bitcoinversus.tech/2026/12/11/osfotc-023-reference-test-cord-verification-substitution-repeatability/\",\"https://bitcoinversus.tech/2026/12/10/osfotc-021-bidirectional-otdr-event-loss-apparent-gainers/\"],\"socials\":[\"https://www.reddit.com/r/FiberOptics/comments/1g4yoj1\",\"https://www.reddit.com/r/FiberOptics/comments/1razisi/otdr_receivelanding_reel/\"]},{\"id\":47518,\"cover\":\"https://bitcoinversus.tech/wp-content/uploads/2026/12/47518-topic-cover-v149.webp\",\"images\":[\"https://bitcoinversus.tech/wp-content/uploads/2026/12/49203-photo-v149.webp\",\"https://bitcoinversus.tech/wp-content/uploads/2026/12/47518-chart.webp\"],\"videos\":[\"eJc41RtX7g4\"],\"links\":[\"https://bitcoinversus.tech/wp-content/uploads/2026/12/ams-ix-fiber-patch-panel-fabienne-serriere.jpg\",\"https://creativecommons.org/licenses/by-sa/3.0/\",\"https://www.itu.int/epublications/publication/itu-t-g-652-2024-08-characteristics-of-a-single-mode-optical-fibre-and-cable\",\"https://www.itu.int/epublications/en/publication/itu-t-g-suppl-39-2025-10-optical-system-design-and-engineering-considerations/en\",\"https://bitcoinversus.tech/2026/12/08/osfoec-021-residual-chromatic-dispersion-mixed-spans-compensation/\",\"https://bitcoinversus.tech/2026/10/04/osfoec-002-fiber-dispersion-engineering-modal-chromatic-pmd-pulse-broadening-reach-limits/\",\"https://bitcoinversus.tech/2026/10/13/osfoec-010-optical-performance-monitoring-telemetry/\",\"https://bitcoinversus.tech/2026/11/28/osfoec-019-polarization-maintaining-fiber-birefringence-beat-length-per/\",\"https://www.foa.org/tech/ref/testing/test/CD_PMD.html\",\"https://www.itu.int/epublications/publication/itu-t-g-650-3-2017-08-test-methods-for-installed-single-mode-optical-fibre-cable-links\"],\"socials\":[\"https://www.reddit.com/r/FiberOptics/comments/154h86k\"]},{\"id\":49825,\"cover\":\"https://bitcoinversus.tech/wp-content/uploads/2026/12/49825-topic-cover-v149.webp\",\"images\":[\"https://bitcoinversus.tech/wp-content/uploads/2026/12/49825-photo-canonical.webp\"],\"videos\":[\"ec7J4AVFQfo\"],\"links\":[\"https://creativecommons.org/licenses/by-sa/4.0/\",\"https://www.reddit.com/r/embedded/comments/r1scqu\",\"https://wiki.st.com/stm32mcu/wiki/Basics_of_power_supply_design_for_MCU\",\"https://bitcoinversus.tech/2026/11/01/osftc-015-brownout-reset-diagnostics-embedded-firmware/\",\"https://bitcoinversus.tech/2026/11/07/osftc-016-mcu-clock-source-diagnostics-oscillators-pll-clock-failure/\",\"https://bitcoinversus.tech/2026/12/02/osftc-021-mcu-timer-input-capture-frequency-pulse-width-counter-rollover/\",\"https://bitcoinversus.tech/2026/12/11/osfec-022-windowed-watchdog-early-refresh-timing-margins/\"],\"socials\":[\"https://www.reddit.com/r/embedded/comments/r1scqu\"]}]")
+          items=[(r['id'],'link',u) for r in records for u in r['links']]+[(r['id'],'video','https://www.youtube.com/oembed?'+urllib.parse.urlencode({'url':'https://www.youtube.com/watch?v='+v,'format':'json'})) for r in records for v in r['videos']]+[(r['id'],'social','https://www.reddit.com/oembed?url='+urllib.parse.quote(u,safe='')) for r in records for u in r['socials']]
+          def test(item):
+              pid,kind,u=item
+              try:
+                  with urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':'Mozilla/5.0'}),timeout=15) as r:return dict(id=pid,kind=kind,url=u,http=r.status)
+              except Exception as e:return dict(id=pid,kind=kind,url=u,error=str(e))
+          with concurrent.futures.ThreadPoolExecutor(max_workers=6) as pool:
+              for r in pool.map(test,items):print('LINKQA '+json.dumps(r),flush=True)
+          PY
+  playback:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    strategy:
+      fail-fast: false
+      matrix:
+        video: [E2XJfmAEdqw, -tDGzwsBokY, zit6eWY2hD8, hlgdOZ2Xh5Q, eJc41RtX7g4, ec7J4AVFQfo]
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright && python -m playwright install chromium
+      - name: Verify playback clock advances
+        env:
+          VID: ${{ matrix.video }}
+        run: |
+          python - <<'PY'
+          import os,json
+          from playwright.sync_api import sync_playwright
+          vid=os.environ['VID']
+          with sync_playwright() as pw:
+              b=pw.chromium.launch(headless=True,args=['--autoplay-policy=no-user-gesture-required'])
+              page=b.new_page(viewport={'width':1280,'height':720})
+              try:
+                  resp=page.goto('https://www.youtube.com/watch?v='+vid,wait_until='domcontentloaded',timeout=20000)
+                  page.wait_for_timeout(2000)
+                  state=lambda:page.evaluate("() => {let v=document.querySelector('video');return {t:v?.currentTime||0,paused:v?.paused,ready:v?.readyState,error:v?.error?.code,body:document.body.innerText.slice(0,250)}}")
+                  a=state();page.evaluate("() => {let v=document.querySelector('video');if(v){v.muted=true;v.play().catch(()=>{})}}");page.wait_for_timeout(4000);d=state()
+                  print('PLAYQA '+json.dumps(dict(vid=vid,http=resp.status if resp else None,before=a,after=d,advanced=d['t']>a['t'])),flush=True)
+              except Exception as e:print('PLAYQA '+json.dumps(dict(vid=vid,error=str(e))),flush=True)
+              b.close()
+          PY
