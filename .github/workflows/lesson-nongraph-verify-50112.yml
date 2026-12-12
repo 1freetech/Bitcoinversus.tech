@@ -1,0 +1,46 @@
+name: Verify lesson covers and context assets
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/lesson-nongraph-verify-50112.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install Pillow beautifulsoup4
+      - run: |
+          python - <<'PY'
+          import urllib.request, urllib.parse, json, io, concurrent.futures
+          from PIL import Image
+          from bs4 import BeautifulSoup
+          rows=json.loads("[[47514,\"47514-nongraph-cover.webp\",\"osdctc-026-telemetry-freshness-heartbeats-quality-flags\",[\"osdctc-026-asperitas-context.webp\",\"osdctc-026-telemetry-sample-age.webp\"]],[49822,\"49822-cover-canonical.webp\",\"osdcec-025-cooling-coil-approach-temperature-sensor-validation\",[\"49822-photo-canonical.webp\"]],[49823,\"49823-nongraph-cover.webp\",\"osfotc-027-otdr-launch-receive-fibers-end-connections\",[\"49823-photo-canonical.webp\"]],[47518,\"47518-nongraph-cover.webp\",\"osfoec-022-statistical-pmd-mixed-span-rss-budget\",[\"49203-photo-v149.webp\",\"47518-chart.webp\"]],[49825,\"49825-cover-canonical.webp\",\"osftc-026-mcu-reset-cause-flags-capture-clear-boot-evidence\",[\"49825-photo-canonical.webp\"]],[50112,\"50112-nongraph-cover.webp\",null,[\"50112-context-media.webp\"],\"YXKDjVcCWyE\"],[50114,\"50114-nongraph-cover.webp\",null,[\"50114-context-media.webp\"],\"kUixTh0Jnx4\"],[50116,\"50116-nongraph-cover.webp\",null,[\"50116-context-media.webp\"],\"BqAar_t58x8\"],[50117,\"50117-nongraph-cover.webp\",null,[\"50117-context-media.webp\"],\"f9piq5faeEo\"],[50119,\"50119-nongraph-cover.webp\",null,[\"50119-context-media.webp\"],\"YdtEzweT_FE\"]]")
+          def get(u):
+              with urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':'Mozilla/5.0'}),timeout=20) as r:return r.status,r.read(30000000)
+          def check(row):
+              pid,cover,slug,photos,*video=row
+              out={'id':pid,'assets':[]}
+              for name in [cover]+photos:
+                  try:
+                      status,b=get('https://bitcoinversus.tech/wp-content/uploads/2026/12/'+name);im=Image.open(io.BytesIO(b));im.load()
+                      out['assets'].append(dict(name=name,http=status,size=im.size,format=im.format))
+                  except Exception as e:out['assets'].append(dict(name=name,error=str(e)))
+              if slug:
+                  try:
+                      status,b=get('https://bitcoinversus.tech/2026/12/12/'+slug+'/');s=BeautifulSoup(b,'html.parser');og=s.select_one('meta[property="og:image"]')
+                      out['public']=dict(http=status,heading=s.find('h1').get_text(' ',strip=True),coverMatch=cover in (og.get('content','') if og else ''))
+                  except Exception as e:out['public']=dict(error=str(e))
+              if video:
+                  try:
+                      status,b=get('https://www.youtube.com/oembed?'+urllib.parse.urlencode({'url':'https://www.youtube.com/watch?v='+video[0],'format':'json'}));v=json.loads(b);out['video']=dict(http=status,title=v.get('title'),author=v.get('author_name'))
+                  except Exception as e:out['video']=dict(error=str(e))
+              return out
+          with concurrent.futures.ThreadPoolExecutor(max_workers=5) as pool:
+              for r in pool.map(check,rows):print('BV_VERIFY '+json.dumps(r),flush=True)
+          PY
