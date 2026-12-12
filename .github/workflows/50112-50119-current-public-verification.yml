@@ -1,0 +1,54 @@
+name: Verify current five published lesson revisions
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/50112-50119-current-public-verification.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    strategy:
+      fail-fast: false
+      matrix:
+        id: [50112,50114,50116,50117,50119]
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install beautifulsoup4 playwright && python -m playwright install chromium
+      - name: Signed-out page, native media playback and link verification
+        env:
+          PID: ${{ matrix.id }}
+        run: |
+          python - <<'PY'
+          import json,urllib.request,os,concurrent.futures
+          from bs4 import BeautifulSoup
+          from playwright.sync_api import sync_playwright
+          rows=json.loads("[{\"id\":50112,\"title\":\"OSFEC.024: Q15 Multiplication — Product Scaling, Quantization and Saturation\",\"url\":\"https://bitcoinversus.tech/2026/12/12/osfec-024-q15-multiplication-product-scaling-quantization-saturation/\",\"featured\":50168,\"video\":[\"https://videos.files.wordpress.com/HO13qHUj/50112-english-review.mp4\"],\"links\":[\"https://commons.wikimedia.org/wiki/File:Microcontroller.jpg\",\"https://creativecommons.org/licenses/by-sa/4.0/\",\"https://commons.wikimedia.org/wiki/File:Microcontroller_Boards.jpg\",\"https://creativecommons.org/licenses/by-sa/2.0/\",\"https://arm-software.github.io/CMSIS-DSP/v1.17.1/group__BasicMult.html\",\"https://bitcoinversus.tech/2026/12/11/osfec-023-q15-saturating-addition-fixed-point-overflow/\",\"https://bitcoinversus.tech/2026/11/28/osfec-018-fixed-point-arithmetic-q15-saturation-embedded-dsp/\",\"https://bitcoinversus.tech/2026/12/10/osfec-021-dma-cache-coherency-buffer-ownership/\",\"https://bitcoinversus.tech/2026/12/03/osfec-020-spsc-ring-buffers-atomic-indices-memory-ordering-backpressure/\"]},{\"id\":50114,\"title\":\"OSHistory.023: The Credit Crisis of 1763 — Bills of Exchange, Liquidity and Cross-Border Contagion\",\"url\":\"https://bitcoinversus.tech/2026/12/12/oshistory-023-credit-crisis-1763-bills-of-exchange-liquidity-contagion/\",\"featured\":50144,\"video\":[\"https://videos.files.wordpress.com/3cwwfVhT/50114-english-review.mp4\"],\"links\":[\"https://commons.wikimedia.org/wiki/File:De_oude_beurs_in_Amsterdam.png\",\"https://commons.wikimedia.org/wiki/File:Engraving_depicting_the_Amsterdam_Stock_Exchange,_built_by_Hendrik_de_Keyser_c._1612.jpg\",\"https://libertystreeteconomics.newyorkfed.org/2014/02/crisis-chronicles-the-commercial-credit-crisis-of-1763-and-todays-tri-party-repo-market/\",\"https://ideas.repec.org/a/tpr/jeurec/v2y2004i6p929-968.html\",\"https://bitcoinversus.tech/2026/12/03/oshistory-022-france-1724-1726-credit-crisis-silver-ecu-deflation/\",\"https://bitcoinversus.tech/2026/12/01/oshistory-021-mississippi-bubble-1720-john-law-banknotes-shares-financial-collapse/\",\"https://bitcoinversus.tech/2026/11/28/oshistory-020-south-sea-bubble-debt-conversion-shares-investor-risk/\",\"https://bitcoinversus.tech/2026/10/27/oshistory-014-bills-of-exchange-merchant-credit-money/\"]},{\"id\":50116,\"title\":\"OSHE.013: Brooklyn Bridge Pneumatic Caissons — Compressed Air, Foundations and Worker Safety\",\"url\":\"https://bitcoinversus.tech/2026/12/12/oshe-013-brooklyn-bridge-pneumatic-caissons-foundations-worker-safety/\",\"featured\":50264,\"video\":[\"https://videos.files.wordpress.com/U9blBkNV/50116-english-review.mp4\"],\"links\":[\"https://commons.wikimedia.org/wiki/File:Brooklyn_Bridge_Under_Construction_1878.jpg\",\"https://commons.wikimedia.org/wiki/File:ExteriorViewOfBrooklynBridgeCaisson_HarpersWeekly_1870.jpg\",\"https://www.asce.org/publications-and-news/civil-engineering-source/civil-engineering-magazine/issues/magazine-issue/article/2022/07/new-yorks-brooklyn-bridge-is-an-engineering-marvel/\",\"https://pubmed.ncbi.nlm.nih.gov/15686275/\",\"https://bitcoinversus.tech/2026/12/03/oshe-012-crystal-palace-glass-24-foot-grid-prefabrication/\",\"https://bitcoinversus.tech/2026/12/01/oshe-011-roman-barbegal-watermills-hydraulic-head-overshot-wheels-industrial-power/\",\"https://bitcoinversus.tech/2026/11/28/oshe-010-roman-pantheon-concrete-dome-oculus-load-paths/\",\"https://bitcoinversus.tech/2026/11/23/oshe-009-roman-aqueduct-gravity-gradient-pont-du-gard-water-engineering/\"]},{\"id\":50117,\"title\":\"OSHMS.010: The Siemens–Martin Open-Hearth Furnace — Regenerative Heating and Steel Scrap\",\"url\":\"https://bitcoinversus.tech/2026/12/12/oshms-010-siemens-martin-open-hearth-furnace-regenerative-heating-steel-scrap/\",\"featured\":50146,\"video\":[\"https://videos.files.wordpress.com/gdIIwein/50117-english-review.mp4\"],\"links\":[\"https://commons.wikimedia.org/wiki/File:Ladle_of_molten_iron_is_poured_into_an_open_hearth_furnace_for_conversion_into_steel1a35060v.jpg\",\"https://commons.wikimedia.org/wiki/File:DH_SiemensMartin_1900.jpg\",\"https://www.materialinsights.org/technologies/open_hearth_steelmaking/\",\"https://bitcoinversus.tech/2026/12/03/oshms-009-bessemer-converter-steel-carbon-phosphorus/\",\"https://bitcoinversus.tech/2026/11/22/oshms-005-ancient-iron-smelting-bloomery-furnace-bloom-slag/\",\"https://bitcoinversus.tech/2026/11/18/oshms-004-tubal-cain-bronze-iron-scripture-archaeology-alloy-engineering/\",\"https://bitcoinversus.tech/2026/11/28/oshms-007-ancient-egyptian-glass-quartz-plant-ash-core-forming/\"]},{\"id\":50119,\"title\":\"OSITC.023: Windows Reliability Monitor — Correlating Application Failures With Change History\",\"url\":\"https://bitcoinversus.tech/2026/12/12/ositc-023-windows-reliability-monitor-application-failures-change-history/\",\"featured\":50147,\"video\":[\"https://videos.files.wordpress.com/rRITWlzo/50119-english-review.mp4\"],\"links\":[\"https://commons.wikimedia.org/wiki/File:Laptop_computer.jpeg\",\"https://creativecommons.org/licenses/by-sa/4.0/\",\"https://learn.microsoft.com/windows-server/administration/windows-commands/perfmon\",\"https://learn.microsoft.com/en-us/previous-versions/windows/desktop/racwmiprov/win32-reliabilityrecords\",\"https://bitcoinversus.tech/2026/12/11/ositc-022-windows-sleepstudy-modern-standby-battery-drain/\",\"https://bitcoinversus.tech/2026/12/10/ositc-021-windows-etw-event-timelines-performance-correlation/\",\"https://bitcoinversus.tech/2026/12/04/ositc-020-windows-performance-counters-sample-windows/\",\"https://bitcoinversus.tech/2026/12/01/ositc-019-windows-group-policy-troubleshooting-gpresult-rsop-activityid/\"]}]")
+          t=next(x for x in rows if x['id']==int(os.environ['PID']))
+          def get(u):
+              with urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':'Mozilla/5.0'}),timeout=15) as r:return r.status,r.read(20000000)
+          def check(u):
+              try:
+                  status,_=get(u);return dict(url=u,http=status)
+              except Exception as e:return dict(url=u,error=str(e))
+          with concurrent.futures.ThreadPoolExecutor(max_workers=5) as pool:
+              for a in pool.map(check,t['links']):print('LINKQA '+json.dumps(a),flush=True)
+          status,b=get(t['url']);s=BeautifulSoup(b,'html.parser')
+          print('PUBLICQA '+json.dumps(dict(id=t['id'],http=status,heading=s.find('h1').get_text(' ',strip=True),og=s.select_one('meta[property="og:image"]')['content'],password=bool(s.select('.post-password-form')))),flush=True)
+          with sync_playwright() as pw:
+              browser=pw.chromium.launch(headless=True,args=['--autoplay-policy=no-user-gesture-required'])
+              for w in [390,1200]:
+                  p=browser.new_page(viewport={'width':w,'height':900})
+                  try:
+                      resp=p.goto(t['url'],wait_until='domcontentloaded',timeout=25000)
+                      p.wait_for_timeout(1500)
+                      result=p.evaluate("""async () => {const main=document.querySelector('main')||document.body;let v=main.querySelector('video');let state=null;if(v){v.muted=true;let start=v.currentTime;try{await Promise.race([v.play(),new Promise(r=>setTimeout(r,3500))])}catch(e){}await new Promise(r=>setTimeout(r,1800));state={start:start,end:v.currentTime,ready:v.readyState,error:v.error?.code};v.pause()}return {width:innerWidth,scroll:document.documentElement.scrollWidth,heading:main.querySelector('h1')?.innerText,videoCount:main.querySelectorAll('video').length,play:state,images:[...main.querySelectorAll('img')].map(x=>({src:x.currentSrc||x.src,loaded:x.complete&&x.naturalWidth>0})),code:[...main.querySelectorAll('p[style*="pre-wrap"]')].map(x=>({wrap:getComputedStyle(x).whiteSpace,overflow:x.scrollWidth>x.clientWidth+1}))}}""")
+                      print('BROWSERQA '+json.dumps(dict(id=t['id'],http=resp.status,**result)),flush=True)
+                  except Exception as e:print('BROWSERQA '+json.dumps(dict(id=t['id'],width=w,error=str(e))),flush=True)
+                  finally:p.close()
+              browser.close()
+          PY
