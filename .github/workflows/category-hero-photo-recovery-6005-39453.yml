@@ -1,0 +1,58 @@
+name: Category hero photo recovery 6005 and 39453
+on:
+  push:
+    paths:
+      - '.github/workflows/category-hero-photo-recovery-6005-39453.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pillow requests
+      - name: Render two licensed photographs with canonical mark
+        run: |
+          python - <<'PY'
+          from PIL import Image, ImageOps
+          import requests, io, hashlib, pathlib, json
+          ua={'User-Agent':'BitcoinVersus.tech editorial photo recovery (https://bitcoinversus.tech/)'}
+          def get(url):
+              r=requests.get(url,headers=ua,timeout=35);r.raise_for_status();return r.content
+          raw=get('https://bitcoinversus.tech/wp-content/uploads/2026/11/bitcoinversus-neon-green-black-watermark.png')
+          assert hashlib.sha256(raw).hexdigest()=='2bcd079133f8132731679e12769a855759e117be268fb8e6153f7ee888827248'
+          mark=Image.open(io.BytesIO(raw)).convert('RGB').resize((180,60),Image.Resampling.LANCZOS)
+          rows=[(6005,['https://upload.wikimedia.org/wikipedia/commons/f/f9/FB-Miami-IowaSt-Ward-2024Pop-TartsBowl.jpg'],(0.56,0.15)),(39453,['https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/Watering_grass_mechanism_closeup.jpg/1280px-Watering_grass_mechanism_closeup.jpg','https://upload.wikimedia.org/wikipedia/commons/5/52/Watering_grass_mechanism_closeup.jpg'],(0.5,0.5))]
+          out=pathlib.Path('qa/category-hero-recovery-20261212');out.mkdir(parents=True,exist_ok=True)
+          for pid,urls,center in rows:
+              try:
+                  for url in urls:
+                      try: original=ImageOps.exif_transpose(Image.open(io.BytesIO(get(url)))).convert('RGB');break
+                      except Exception as e: print('source retry',pid,str(e))
+                  else: raise RuntimeError('all sources failed')
+                  if pid==6005:
+                      # crop upper body, preserving the helmet and Miami number 1
+                      original=original.crop((0,0,original.width,round(original.width*630/1200)))
+                      center=(.5,.5)
+                  im=ImageOps.fit(original,(1200,630),Image.Resampling.LANCZOS,centering=center)
+                  im.paste(mark,(12,558))
+                  path=out/f'bv-{pid}-canonical.webp'
+                  im.save(path,'WEBP',lossless=True,method=6)
+                  check=Image.open(path).convert('RGB')
+                  assert check.size==(1200,630) and check.crop((12,558,192,618)).tobytes()==mark.tobytes()
+                  print('BV_PHOTO',pid,hashlib.sha256(path.read_bytes()).hexdigest(),path.stat().st_size)
+              except Exception as e: print('BV_ERROR',pid,str(e))
+          assert list(out.glob('*.webp')), 'no successful images'
+          PY
+      - name: Save verified assets to repository
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add qa/category-hero-recovery-20261212/*.webp
+          git commit -m 'Recover licensed photographic category hero covers' || exit 0
+          git pull --rebase
+          git push
