@@ -1,0 +1,62 @@
+name: Five native English lesson videos
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/lesson-native-video-47514-49825.yml']
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    strategy:
+      fail-fast: false
+      matrix:
+        post: [47514,49822,49823,47518,49825]
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install Pillow && sudo apt-get update -qq && sudo apt-get install -y -qq espeak ffmpeg
+      - name: Render original narrated microlecture and verify decoding
+        env:
+          POST: ${{ matrix.post }}
+        run: |
+          python - <<'PY'
+          import os,json,subprocess,urllib.request,hashlib,io,base64,pathlib
+          from PIL import Image,ImageDraw,ImageFont
+          post=int(os.environ['POST']); scripts=json.loads("{\"47514\":[[\"Telemetry freshness\",\"Age = observation time - confirmed acquisition\",\"A recent sample can still be invalid.\",\"Telemetry freshness measures elapsed time since confirmed acquisition. A recent sample can still be invalid.\"],[\"Example at time 100 s\",\"Supply 4 s: fresh | Return 20 s: stale\",\"Flow 2 s: bad quality, invalid.\",\"In our simulated example, supply is fresh at four seconds, return is stale at twenty seconds, and flow is invalid despite its recent sample.\"],[\"Verify independently\",\"Check timestamps, quality and heartbeat\",\"Use site-specific thresholds.\",\"Check timestamps, quality flags and heartbeat evidence together. Use site specific limits, not the example as a universal threshold.\"]],\"47518\":[[\"Statistical PMD\",\"Characteristic delay, not a maximum\",\"Independent spans combine in quadrature.\",\"Polarization mode dispersion causes different group delays. Independent randomly coupled spans can be combined statistically.\"],[\"Two span example\",\"100 km x 0.1 ps/sqrt(km) coefficient\",\"25 km x 0.2 ps/sqrt(km) coefficient.\",\"Each span contributes one picosecond, calculated as its coefficient times the square root of its length.\"],[\"Combined estimate\",\"sqrt(1 squared + 1 squared) = 1.414 ps\",\"Not a deterministic worst-case delay.\",\"The combined characteristic estimate is one point four one four picoseconds. It is not a guaranteed maximum or outage probability.\"]],\"49822\":[[\"Cooling coil approach\",\"Leaving air - entering chilled water\",\"Define the boundary first.\",\"For this lesson, coil approach equals leaving air temperature minus entering chilled water temperature at the same coil.\"],[\"Compare conditions\",\"15 - 7 = 8 K | 17 - 7 = 10 K\",\"17 - 9 = 8 K.\",\"The baseline difference is eight kelvins. A later reading is ten. If water temperature rises too, the difference can return to eight.\"],[\"Validate the sensors\",\"Check flow, load and valve demand\",\"A difference is not a diagnosis.\",\"Compare flow, load, sensor accuracy and valve demand before drawing a conclusion. Do not override protective controls.\"]],\"49823\":[[\"OTDR test leads\",\"Launch lead + installed fiber + receive lead\",\"Measure both end connections.\",\"A launch fiber provides backscatter before the first connection. A receive fiber provides backscatter after the last connection.\"],[\"Example distance axis\",\"150 m + 800 m + 150 m\",\"Near 150 m | Far 950 m.\",\"In the illustrative link, the near connection is at one hundred fifty meters. The far connection is at nine hundred fifty meters.\"],[\"Verify test conditions\",\"Record pulse width and fiber type\",\"Do not look into an optical port.\",\"Choose lead lengths for the instrument dead zones. Record test settings, and follow approved optical safety procedures.\"]],\"49825\":[[\"MCU reset-cause flags\",\"Capture raw status before clearing\",\"Multiple flags may remain asserted.\",\"Reset cause flags can help explain a restart. Capture the raw status before clearing it using the documented device procedure.\"],[\"Simulated mask\",\"12 = software + watchdog flags\",\"These are arbitrary model bits.\",\"Our simulated value twelve decodes into software and watchdog flags. These are arbitrary model bits, not real device register positions.\"],[\"Correlate boot evidence\",\"Record boot count and firmware version\",\"Multiple bits do not establish event order.\",\"Record boot count, firmware version and timing evidence. Multiple asserted bits do not establish the order or root cause of events.\"]]}"); scenes=scripts[str(post)]
+          d=pathlib.Path('video');d.mkdir(exist_ok=True)
+          req=urllib.request.Request('https://bitcoinversus.tech/wp-content/uploads/2026/11/bitcoinversus-neon-green-black-watermark.png',headers={'User-Agent':'BitcoinVersus.tech editorial QA'})
+          with urllib.request.urlopen(req,timeout=20) as r:wm=r.read()
+          assert hashlib.sha256(wm).hexdigest()=='2bcd079133f8132731679e12769a855759e117be268fb8e6153f7ee888827248'
+          mark=Image.open(io.BytesIO(wm)).convert('RGB').resize((144,48),Image.Resampling.LANCZOS)
+          font='/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf';bold='/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf'
+          for i,(title,line1,line2,narration) in enumerate(scenes):
+              im=Image.new('RGB',(640,360),'#101918');dr=ImageDraw.Draw(im)
+              dr.rectangle((0,0,640,5),fill='#39ff14')
+              dr.text((24,25),'LESSON LAB  /  '+str(i+1)+' OF 3',font=ImageFont.truetype(bold,16),fill='#39ff14')
+              dr.text((24,72),title,font=ImageFont.truetype(bold,29),fill='white')
+              for yy,line in [(150,line1),(205,line2)]:
+                  size=20
+                  while dr.textlength(line,font=ImageFont.truetype(font,size))>590:size-=1
+                  dr.text((24,yy),line,font=ImageFont.truetype(font,size),fill='#e5eeee')
+              dr.rectangle((0,308,640,359),fill='black');im.paste(mark,(10,310))
+              im.save(d/f'{i}.png')
+              subprocess.run(['espeak','-v','en-us','-s','145','-w',str(d/f'{i}.wav'),narration],check=True)
+              subprocess.run(['ffmpeg','-hide_banner','-loglevel','error','-y','-loop','1','-framerate','8','-i',str(d/f'{i}.png'),'-i',str(d/f'{i}.wav'),'-c:v','libx264','-preset','fast','-crf','30','-pix_fmt','yuv420p','-c:a','aac','-b:a','32k','-ar','22050','-ac','1','-shortest',str(d/f'{i}.mp4')],check=True)
+          (d/'concat.txt').write_text(''.join("file '"+str(i)+".mp4'\n" for i in range(len(scenes))))
+          out=d/f'{post}-lab.mp4'
+          subprocess.run(['ffmpeg','-hide_banner','-loglevel','error','-y','-f','concat','-safe','0','-i',str(d/'concat.txt'),'-c','copy','-movflags','+faststart',str(out)],check=True)
+          subprocess.run(['ffmpeg','-v','error','-i',str(out),'-f','null','-'],check=True)
+          info=json.loads(subprocess.check_output(['ffprobe','-v','error','-show_streams','-show_format','-of','json',str(out)]))
+          assert {'video','audio'}=={s['codec_type'] for s in info['streams']}
+          b=out.read_bytes();print('VIDEOQA '+json.dumps(dict(post=post,bytes=len(b),sha256=hashlib.sha256(b).hexdigest(),duration=info['format']['duration'],streams=[s['codec_type'] for s in info['streams']],language='English synthesized narration',watermark='original canonical asset once per frame')),flush=True)
+          enc=base64.b64encode(b).decode()
+          for i in range(0,len(enc),3000):print('VIDEO_B64 '+str(i//3000)+' '+enc[i:i+3000],flush=True)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lesson-${{ matrix.post }}-video
+          path: video/*-lab.mp4
