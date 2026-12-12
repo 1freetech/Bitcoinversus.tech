@@ -1,0 +1,58 @@
+name: BV 51065 live article embed regression QA
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/bv-51065-live-embed-qa.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright
+      - run: python -m playwright install --with-deps chromium
+      - run: |
+          python - <<'PY'
+          import json
+          from playwright.sync_api import sync_playwright
+          from concurrent.futures import ThreadPoolExecutor
+          url='https://bitcoinversus.tech/2026/12/12/top-seven-nfl-defensive-rookies-week-14-2026/'
+          ids=['2127114817932824947','2119803244746867103','2104597082007126431','2104939654109618251','2104287438059258081','2099214145631527119','2092413363724730816']
+          def test(width):
+              with sync_playwright() as p:
+                  b=p.chromium.launch(headless=True,args=['--no-sandbox','--autoplay-policy=no-user-gesture-required'])
+                  page=b.new_page(viewport={'width':width,'height':900})
+                  response=page.goto(url,wait_until='domcontentloaded',timeout=40000)
+                  print('BV_LIVE_PAGE '+json.dumps({'width':width,'http':response.status,'title':page.title()}),flush=True)
+                  locs=page.locator('figure.wp-block-embed-twitter')
+                  print('BV_LIVE_COUNT '+json.dumps({'width':width,'count':locs.count()}),flush=True)
+                  for idx,id in enumerate(ids):
+                      result={'id':id,'width':width,'pass':False}
+                      try:
+                          loc=locs.nth(idx)
+                          loc.scroll_into_view_if_needed(timeout=12000)
+                          page.wait_for_timeout(2000)
+                          iframe=loc.locator('iframe').first
+                          iframe.wait_for(state='visible',timeout=15000)
+                          f=iframe.content_frame
+                          result['src']=iframe.get_attribute('src')
+                          for sel in ['[data-testid="playButton"]','button[aria-label="Play"]','[role="button"][aria-label="Play video"]','[aria-label="Play video"]']:
+                              for btn in f.locator(sel).all():
+                                  try:btn.click(timeout=1500)
+                                  except Exception:pass
+                          v=f.locator('video').first
+                          v.wait_for(state='attached',timeout=10000)
+                          before=v.evaluate("(v)=>{v.muted=true;v.play().catch(()=>{});return v.currentTime}")
+                          page.wait_for_timeout(2500)
+                          after=v.evaluate("(v)=>({time:v.currentTime,ready:v.readyState,paused:v.paused})")
+                          result.update({'before':before,'after':after,'pass':after['time']>before+0.5 and after['ready']>=2})
+                      except Exception as e:result['error']=str(e)[:350]
+                      print('BV_LIVE_VIDEO '+json.dumps(result),flush=True)
+                  b.close()
+          with ThreadPoolExecutor(max_workers=2) as pool:list(pool.map(test,[1280,390]))
+          PY
