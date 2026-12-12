@@ -1,0 +1,50 @@
+name: BV 51624-51626 public QA
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/bv-51624-51626-public-verification.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests playwright beautifulsoup4
+      - run: python -m playwright install --with-deps chromium
+      - run: |
+          python - <<'PY'
+          import requests
+          from bs4 import BeautifulSoup
+          from playwright.sync_api import sync_playwright
+          items=[[51624,"https://bitcoinversus.tech/2026/12/12/vaneck-6-3gw-bitcoin-mining-ai-texas-grid-capacity-risk-december-2026/"],[51625,"https://bitcoinversus.tech/2026/12/12/applied-digital-149-billion-bonds-150mw-meta-boyce-louisiana-december-2026/"],[51626,"https://bitcoinversus.tech/2026/12/12/everwind-hypertec-95mw-point-tupper-canada-ai-data-center-epc-december-2026/"]]
+          with sync_playwright() as p:
+              b=p.chromium.launch(headless=True,args=['--no-sandbox','--autoplay-policy=no-user-gesture-required'])
+              for id,url in items:
+                  try:
+                      r=requests.get(url,timeout=20)
+                      print('PUBLIC_HTTP',id,r.status_code,r.url,flush=True)
+                      soup=BeautifulSoup(r.text,'html.parser')
+                      main=soup.select_one('.entry-content') or soup.select_one('article')
+                      if main:
+                          links=set(a.get('href') for a in main.select('a[href]') if a.get('href','').startswith('https://bitcoinversus.tech/20'))
+                          for link in sorted(links):
+                              try: print('LINK',id,requests.get(link,timeout=15).status_code,link,flush=True)
+                              except Exception as e: print('LINK_ERROR',id,link,str(e),flush=True)
+                  except Exception as e: print('HTTP_ERROR',id,str(e),flush=True)
+                  for width in [390,1280]:
+                      page=b.new_page(viewport={'width':width,'height':800})
+                      try:
+                          res=page.goto(url,wait_until='domcontentloaded',timeout=20000)
+                          loc=page.locator('video').first
+                          loc.scroll_into_view_if_needed(timeout=10000)
+                          loc.evaluate("(v)=>{v.muted=true;v.play().catch(()=>{})}")
+                          page.wait_for_function("document.querySelector('video').currentTime>0.5",timeout=20000)
+                          print('PUBLIC_PASS',id,width,res.status,loc.evaluate("(v)=>({time:v.currentTime,ready:v.readyState,width:v.getBoundingClientRect().width})"),page.evaluate("({viewport:innerWidth,scrollWidth:document.documentElement.scrollWidth})"),flush=True)
+                      except Exception as e: print('PUBLIC_FAIL',id,width,str(e),flush=True)
+                      page.close()
+              b.close()
+          PY
