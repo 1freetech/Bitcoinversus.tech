@@ -1,0 +1,59 @@
+name: Retest replacement TI educational video
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/lesson-50729-ti-video-retest.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright && python -m playwright install chromium
+      - run: |
+          python - <<'PY'
+          import json,urllib.request,urllib.parse
+          from playwright.sync_api import sync_playwright
+          url='https://www.youtube.com/watch?v=eUHgfQf0hHY'
+          try:
+              with urllib.request.urlopen('https://www.youtube.com/oembed?'+urllib.parse.urlencode({'url':url,'format':'json'}),timeout=20) as r:
+                  j=json.load(r);print('TI_METADATA '+json.dumps({'http':r.status,'title':j.get('title'),'author':j.get('author_name')}),flush=True)
+          except Exception as e:print('TI_METADATA '+str(e),flush=True)
+          with sync_playwright() as p:
+              b=p.chromium.launch(headless=True,args=['--autoplay-policy=no-user-gesture-required'])
+              for mode in ['youtube','publisher']:
+                  page=b.new_page(viewport={'width':1200,'height':900})
+                  out={'mode':mode,'playback':False}
+                  try:
+                      if mode=='youtube':
+                          u='https://bitcoinversus.tech/qa-local-video-test/'
+                          page.route(u,lambda r:r.fulfill(status=200,content_type='text/html',body='<iframe width="720" height="405" allow="autoplay; encrypted-media" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/eUHgfQf0hHY?autoplay=1&mute=1"></iframe>'))
+                      else:u='https://www.ti.com/video/6288224255001'
+                      response=page.goto(u,wait_until='domcontentloaded',timeout=25000)
+                      out['http']=response.status if response else None
+                      page.wait_for_timeout(4000)
+                      for f in page.frames:
+                          v=f.locator('video').first
+                          if v.count():
+                              try:
+                                  v.evaluate('(v)=>{v.muted=true;v.play().catch(()=>{})}')
+                                  start=v.evaluate('(v)=>v.currentTime')
+                                  page.wait_for_timeout(3000)
+                                  end=v.evaluate('(v)=>v.currentTime')
+                                  out.update(start=start,end=end,playback=end>start)
+                                  if out['playback']:break
+                              except Exception:pass
+                      out['page_title']=page.title()
+                      if mode=='youtube':
+                          f=next((f for f in page.frames if '/embed/' in f.url),None)
+                          if f:out['body']=f.locator('body').inner_text(timeout=3000)[:500]
+                  except Exception as e:out['error']=str(e)
+                  finally:page.close()
+                  print('TI_PLAYERQA '+json.dumps(out),flush=True)
+              b.close()
+          PY
