@@ -1,0 +1,65 @@
+name: Seven v15 lessons native player retest
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/lessons-50461-50469-native-player-retest.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    strategy:
+      fail-fast: false
+      matrix:
+        id: [50461,50463,50465,50466,50467,50468,50469]
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install beautifulsoup4 playwright && python -m playwright install chromium
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - name: Signed-out public checks and video playback
+        env:
+          PID: ${{ matrix.id }}
+        run: |
+          python - <<'PY'
+          import json,os,urllib.request,hashlib,pathlib,subprocess
+          from bs4 import BeautifulSoup
+          from playwright.sync_api import sync_playwright
+          rows=json.loads("[{\"id\":50461,\"url\":\"https://bitcoinversus.tech/2026/12/12/osc-015-memmove-overlapping-buffers-byte-range-boundaries/\",\"title\":\"OSC.015: C memmove — Overlapping Buffers and Byte-Range Boundaries\",\"cover\":50517,\"guid\":\"PXdvNz0p\",\"video\":\"https://videos.files.wordpress.com/PXdvNz0p/50461-v15-review.mp4\",\"savedVideo\":true,\"status\":\"publish\"},{\"id\":50463,\"url\":\"https://bitcoinversus.tech/2026/12/12/osrust-018-map-while-prefix-parsing-fused-termination/\",\"title\":\"OSRust.018: Iterator map_while — Prefix Parsing and Fused Termination\",\"cover\":50521,\"guid\":\"x508uHC9\",\"video\":\"https://videos.files.wordpress.com/x508uHC9/50463-v15-review.mp4\",\"savedVideo\":true,\"status\":\"publish\"},{\"id\":50465,\"url\":\"https://bitcoinversus.tech/2026/12/12/osgo-016-context-withcancelcause-cancellation-first-cause/\",\"title\":\"OSGo.016: context.WithCancelCause — Cancellation Reasons and First-Cause Semantics\",\"cover\":50524,\"guid\":\"lhVPUukg\",\"video\":\"https://videos.files.wordpress.com/lhVPUukg/50465-v15-review.mp4\",\"savedVideo\":true,\"status\":\"publish\"},{\"id\":50466,\"url\":\"https://bitcoinversus.tech/2026/12/12/osjava-020-completablefuture-handle-success-failure-outcomes/\",\"title\":\"OSJava.020: CompletableFuture handle — Transforming Success and Failure Outcomes\",\"cover\":50527,\"guid\":\"eFPYo5yb\",\"video\":\"https://videos.files.wordpress.com/eFPYo5yb/50466-v15-review.mp4\",\"savedVideo\":true,\"status\":\"publish\"},{\"id\":50467,\"url\":\"https://bitcoinversus.tech/2026/12/12/osjavascript-015-promise-any-first-fulfillment-aggregateerror/\",\"title\":\"OSJavaScript.015: Promise.any — First Fulfillment and AggregateError\",\"cover\":50531,\"guid\":\"6IN8vJYs\",\"video\":\"https://videos.files.wordpress.com/6IN8vJYs/50467-v15-review.mp4\",\"savedVideo\":true,\"status\":\"publish\"},{\"id\":50468,\"url\":\"https://bitcoinversus.tech/2026/12/12/oshtml-012-meter-progress-measurements-task-completion/\",\"title\":\"OSHTML.012: HTML meter and progress — Measurements, Task Completion and Accessible Labels\",\"cover\":50536,\"guid\":\"DUzcqH37\",\"video\":\"https://videos.files.wordpress.com/DUzcqH37/50468-v15-review.mp4\",\"savedVideo\":true,\"status\":\"publish\"},{\"id\":50469,\"url\":\"https://bitcoinversus.tech/2026/12/12/osphp-016-array-key-first-last-ordered-keys-empty-arrays/\",\"title\":\"OSPHP.016: array_key_first and array_key_last — Ordered Keys and Empty Arrays\",\"cover\":50546,\"guid\":\"ACuvx96r\",\"video\":\"https://videos.files.wordpress.com/ACuvx96r/50469-v15-review.mp4\",\"savedVideo\":true,\"status\":\"publish\"}]")
+          t=next(x for x in rows if x['id']==int(os.environ['PID']))
+          def get(u):
+              with urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':'Mozilla/5.0'}),timeout=25) as r:return r.status,r.read(30000000)
+          try:
+              status,b=get(t['url']);s=BeautifulSoup(b,'html.parser')
+              print('PUBLICQA '+json.dumps(dict(id=t['id'],http=status,heading=s.find('h1').get_text(' ',strip=True),og=s.select_one('meta[property="og:image"]')['content'],password=bool(s.select('.post-password-form')),guidInHTML=t['guid'] in str(s))),flush=True)
+          except Exception as e:print('PUBLICQA '+json.dumps(dict(id=t['id'],error=str(e))),flush=True)
+          try:
+              status,b=get(t['video']);p=pathlib.Path('review.mp4');p.write_bytes(b)
+              subprocess.run(['ffmpeg','-v','error','-i',str(p),'-f','null','-'],check=True)
+              print('VIDEOQA '+json.dumps(dict(id=t['id'],http=status,decode=True,sha=hashlib.sha256(b).hexdigest())),flush=True)
+          except Exception as e:print('VIDEOQA '+json.dumps(dict(id=t['id'],error=str(e))),flush=True)
+          with sync_playwright() as pw:
+              browser=pw.chromium.launch(headless=True,args=['--autoplay-policy=no-user-gesture-required'])
+              for w in [390,1200]:
+                  p=browser.new_page(viewport={'width':w,'height':900})
+                  try:
+                      resp=p.goto(t['url'],wait_until='domcontentloaded',timeout=25000)
+                      p.wait_for_timeout(1800)
+                      p.evaluate("() => {document.querySelector('main video, main iframe, .wp-block-video, .wp-block-jetpack-videopress')?.scrollIntoView()}")
+                      p.wait_for_timeout(1000)
+                      geom=p.evaluate("""() => {let m=document.querySelector('main')||document.body;return {width:innerWidth,scroll:document.documentElement.scrollWidth,heading:document.querySelector('h1')?.innerText,images:[...m.querySelectorAll('img')].map(x=>({src:x.currentSrc||x.src,loaded:x.complete&&x.naturalWidth>0})),code:[...m.querySelectorAll('p[style*="pre-wrap"]')].map(x=>({wrap:getComputedStyle(x).whiteSpace,overflow:x.scrollWidth>x.clientWidth+1})),frames:[...m.querySelectorAll('iframe')].map(x=>x.src)}}""")
+                      play=None
+                      for frame in p.frames:
+                          try:
+                              if frame.locator('video').count():
+                                  play=frame.evaluate("""async () => {let v=document.querySelector('video');v.muted=true;let start=v.currentTime;try{await Promise.race([v.play(),new Promise(r=>setTimeout(r,4000))])}catch(e){}await new Promise(r=>setTimeout(r,1800));let x={start:start,end:v.currentTime,ready:v.readyState,error:v.error?.code};v.pause();return x}""")
+                                  if play and play['end']>play['start']:break
+                          except Exception:pass
+                      print('BROWSERQA '+json.dumps(dict(id=t['id'],http=resp.status if resp else None,play=play,**geom)),flush=True)
+                  except Exception as e:print('BROWSERQA '+json.dumps(dict(id=t['id'],width=w,error=str(e))),flush=True)
+                  finally:p.close()
+              browser.close()
+          PY
