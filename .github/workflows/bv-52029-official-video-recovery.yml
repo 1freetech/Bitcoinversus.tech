@@ -1,0 +1,55 @@
+name: BV 52029 official video recovery
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/bv-52029-official-video-recovery.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests playwright beautifulsoup4
+      - run: python -m playwright install --with-deps chromium
+      - run: |
+          python - <<'PY'
+          import requests,re
+          from bs4 import BeautifulSoup
+          from playwright.sync_api import sync_playwright
+          from concurrent.futures import ThreadPoolExecutor
+          urls=['https://docs.paloaltonetworks.com/resources/videos/globalprotect-remote-access-vpn-setup','https://live.paloaltonetworks.com/t5/prisma-access-webinars/improving-your-globalprotect-deployment-authentication-hip/ta-p/478110','https://www.youtube-nocookie.com/embed/oK6vYIwRF4M?autoplay=1&mute=1','https://www.youtube-nocookie.com/embed/avq_7StVbzA?autoplay=1&mute=1']
+          def check(url):
+              try:
+                  r=requests.get(url,timeout=20);s=BeautifulSoup(r.text,'html.parser')
+                  print('SOURCE',url,r.status_code,[(x.name,x.get('src'),x.get('data-video-id'),x.get('data-account'),x.get('data-player')) for x in s.select('iframe,video,video-js,source')][:20],flush=True)
+                  for x in re.findall(r'https?[^\s"<>]+(?:\.mp4|\.m3u8|players\.brightcove\.net[^\s"<>]*)',r.text)[:10]:print('MEDIA_CANDIDATE',url,x,flush=True)
+              except Exception as e:print('SOURCE_ERROR',url,str(e),flush=True)
+              with sync_playwright() as p:
+                  b=p.chromium.launch(headless=True,args=['--no-sandbox','--autoplay-policy=no-user-gesture-required'])
+                  page=b.new_page(viewport={'width':1280,'height':800})
+                  try:
+                      page.goto(url,wait_until='domcontentloaded',timeout=25000);page.wait_for_timeout(4000)
+                      for selector in ['button:has-text("Accept All")','button:has-text("Accept all")','button.ytp-large-play-button','button.vjs-big-play-button','button[aria-label="Play"]']:
+                          for f in page.frames:
+                              try:
+                                  loc=f.locator(selector).first
+                                  if loc.count() and loc.is_visible():loc.click(timeout=1500)
+                              except:pass
+                      page.wait_for_timeout(2000)
+                      for f in page.frames:
+                          print('FRAME',url,f.url,flush=True)
+                          for v in f.locator('video').all():
+                              try:
+                                  v.evaluate('(v)=>{v.muted=true;v.play().catch(()=>{})}')
+                                  page.wait_for_timeout(5000)
+                                  print('PLAYER',url,f.url,v.evaluate("(v)=>({time:v.currentTime,ready:v.readyState,src:v.currentSrc,decodedAudio:v.webkitAudioDecodedByteCount})"),flush=True)
+                              except Exception as e:print('PLAYER_ERROR',url,str(e),flush=True)
+                  except Exception as e:print('BROWSER_ERROR',url,str(e),flush=True)
+                  finally:b.close()
+          with ThreadPoolExecutor(max_workers=4) as pool:list(pool.map(check,urls))
+          r=requests.get('https://bitcoinversus.tech/category/computer-programming/',timeout=20);print('CORRECTED_LINK',r.status_code,r.url,flush=True)
+          PY
