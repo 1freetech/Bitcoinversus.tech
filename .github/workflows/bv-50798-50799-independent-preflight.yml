@@ -1,0 +1,87 @@
+name: BV 50798-50799 independent preflight
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/bv-50798-50799-independent-preflight.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests pillow playwright
+      - run: python -m playwright install --with-deps chromium
+      - run: |
+          python - <<'PY'
+          import requests,io,json,hashlib,concurrent.futures
+          from PIL import Image
+          from playwright.sync_api import sync_playwright
+          rows=json.loads("[{\"id\":50798,\"status\":\"draft\",\"slug\":\"ocean-stratum-v2-datum-gateway-encryption-december-2026\",\"link\":\"https://bitcoinversus.tech/?p=50798\",\"title\":\"OCEAN Brings Encrypted Stratum V2 Connections to Bitcoin Mining Gateways\",\"cover\":\"https://bitcoinversus.tech/wp-content/uploads/2026/12/bv-48994-original-cover-canonical.webp\",\"photos\":[\"https://bitcoinversus.tech/wp-content/uploads/2026/12/bv-sprint-story-18-cover.webp\"],\"video\":[\"https://www.youtube.com/watch?v=qpJ4KDXNPZI\"],\"social\":[\"https://x.com/ocean_mining/status/2131142034530685408\"],\"internal\":[\"https://bitcoinversus.tech/2026/10/11/stratum-v1-vs-stratum-v2/\",\"https://bitcoinversus.tech/2026/09/30/btrust-stratum-v2-braidpool-bitcoin-core-mining-grants/\",\"https://bitcoinversus.tech/2026/10/05/bitcoin-mining-ocean-bip-110-rented-hash-fragility/\",\"https://bitcoinversus.tech/2026/12/07/texas-power-prices-bitcoin-mining-curtailment-hashrate-november-2026/\"]},{\"id\":50799,\"status\":\"draft\",\"slug\":\"eu-electricity-network-charges-grid-connection-ready-projects-december-2026\",\"link\":\"https://bitcoinversus.tech/?p=50799\",\"title\":\"EU Backs Grid Connection Priority for Ready Projects in Electricity Tariff Reform\",\"cover\":\"https://bitcoinversus.tech/wp-content/uploads/2026/12/43014-doe-grid-cover.webp\",\"photos\":[\"https://bitcoinversus.tech/wp-content/uploads/2026/12/bv-sprint-story-17-photo-FINAL.webp\"],\"video\":[\"https://www.youtube.com/watch?v=1BxKmPK4nlc\"],\"social\":[\"https://www.reddit.com/r/eutech/comments/1yfutwf/fixing_europes_electricity_problem/\"],\"internal\":[\"https://bitcoinversus.tech/2026/12/11/ercot-batch-zero-155-gw-large-load-grid-interconnection-december-2026/\",\"https://bitcoinversus.tech/2026/12/07/caiso-flexible-interim-load-interconnection-bitcoin-mining-december-2026/\",\"https://bitcoinversus.tech/2026/12/08/thailand-third-party-access-renewable-electricity-wheeling-december-2026/\",\"https://bitcoinversus.tech/2026/12/08/germany-ultranet-2gw-hvdc-first-current-december-2026/\"]}]")
+          ua={'User-Agent':'Mozilla/5.0 BitcoinVersus.tech editorial QA'}
+          def get(u):
+              try:
+                  r=requests.get(u,headers=ua,timeout=20);return dict(http=r.status_code,url=r.url,bytes=len(r.content)),r.content
+              except Exception as e:return {'error':str(e)},b''
+          _,raw=get('https://bitcoinversus.tech/wp-content/uploads/2026/11/bitcoinversus-neon-green-black-watermark.png')
+          assert hashlib.sha256(raw).hexdigest()=='2bcd079133f8132731679e12769a855759e117be268fb8e6153f7ee888827248'
+          mark=Image.open(io.BytesIO(raw)).convert('RGB')
+          def asset(u):
+              o,b=get(u)
+              try:
+                  im=Image.open(io.BytesIO(b));o.update(size=im.size,format=im.format,sha256=hashlib.sha256(b).hexdigest())
+                  rgb=im.convert('RGB')
+                  matches=[]
+                  for w in (180,216,240):
+                      h=w//3;ref=mark.resize((w,h),Image.Resampling.LANCZOS).tobytes()
+                      for x in (0,12,16,20,24):
+                          for dy in (0,12,16,20,24):
+                              y=im.height-h-dy
+                              if y>=0 and rgb.crop((x,y,x+w,y+h)).tobytes()==ref:matches.append([x,y,w,h])
+                  o['canonical_exact_matches']=matches
+              except Exception as e:o['decode_error']=str(e)
+              return o
+          def test(row):
+              out=dict(id=row['id'],status=row['status'],cover=asset(row['cover']),photos=[asset(u) for u in row['photos']],links=[get(u)[0] for u in row['internal']],video=[],social=[])
+              for typ,ep in [('video','https://www.youtube.com/oembed'),('social','https://www.reddit.com/oembed')]:
+                  for u in row[typ]:
+                      try:
+                          endpoint='https://publish.twitter.com/oembed' if 'x.com/' in u else ep
+                              r=requests.get(endpoint,params={'url':u,'format':'json'},headers=ua,timeout=20);o={'url':u,'http':r.status_code}
+                          if r.ok:
+                              z=r.json();o.update(title=z.get('title'),html=bool(z.get('html')),author=z.get('author_name'))
+                          out[typ].append(o)
+                      except Exception as e:out[typ].append({'url':u,'error':str(e)})
+              if row['status']=='publish':out['public']=get(row['link'])[0]
+              return out
+          with concurrent.futures.ThreadPoolExecutor(max_workers=2) as pool:
+              for o in pool.map(test,rows):print('BV_CHECK '+json.dumps(o),flush=True)
+          with sync_playwright() as pw:
+              browser=pw.chromium.launch(headless=True,args=['--no-sandbox','--autoplay-policy=no-user-gesture-required'])
+              for row in rows:
+                  p=browser.new_page()
+                  try:
+                      for v in row['video']:
+                          vid=v.split('v=')[-1]
+                          p.goto('https://www.youtube.com/embed/'+vid+'?autoplay=1&mute=1',wait_until='domcontentloaded',timeout=12000)
+                          p.wait_for_timeout(2500);vloc=p.locator('video').first
+                          if vloc.count():
+                              vloc.evaluate("(v)=>{v.muted=true;v.play().catch(()=>{})}");p.wait_for_timeout(2500)
+                              data=vloc.evaluate("(v)=>({time:v.currentTime,ready:v.readyState,paused:v.paused})")
+                          else:data={'video_element':False,'body':p.locator('body').inner_text(timeout=5000)[:300]}
+                          print('BV_PLAYER '+json.dumps({'id':row['id'],'player':data}),flush=True)
+                      if row['status']=='publish':
+                          for w in (390,1280):
+                              p.set_viewport_size({'width':w,'height':900})
+                              r=p.goto(row['link'],wait_until='domcontentloaded',timeout=18000)
+                              p.wait_for_timeout(1000)
+                              data=p.evaluate("()=>({viewport:innerWidth,scrollWidth:document.documentElement.scrollWidth,heading:document.querySelector('h1')?.innerText,canonical:document.querySelector('link[rel=canonical]')?.href,frames:[...document.querySelectorAll('iframe')].map(x=>x.src),featured:document.querySelectorAll('.wp-post-image,.wp-block-post-featured-image').length})")
+                              print('BV_PUBLIC '+json.dumps({'id':row['id'],'width':w,'http':r.status,**data}),flush=True)
+                  except Exception as e:print('BV_BROWSER_ERROR '+json.dumps({'id':row['id'],'error':str(e)}),flush=True)
+                  finally:p.close()
+              browser.close()
+          PY
