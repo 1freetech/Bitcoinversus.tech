@@ -1,0 +1,51 @@
+name: BV five stories independent public native video verification
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/bv-50952-50957-public-final.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests playwright
+      - run: playwright install chromium
+      - run: |
+          python - <<'PY'
+          import json,requests,concurrent.futures
+          from playwright.sync_api import sync_playwright
+          rows=json.loads("[{\"id\":50952,\"link\":\"https://bitcoinversus.tech/2026/12/12/libya-medusa-cable-misrata-landing-december-2026/\",\"title\":\"Libya Marks Medusa Cable Landing at Misrata as International Fiber Routes Expand\",\"video\":\"https://upload.wikimedia.org/wikipedia/commons/b/b3/Fiber_optic_cables_%E2%80%94_How_they_work.webm\",\"cover\":\"bv-50952-cover-exact-canonical.webp\",\"photo\":\"bv-50952-photo-exact-canonical.webp\",\"links\":[\"https://bitcoinversus.tech/2026/11/27/vts-vietnam-thailand-singapore-600tbps-subsea-fiber-cable-2030-2026/\",\"https://bitcoinversus.tech/2026/12/12/pakistan-tw1-submarine-cable-maintenance-december-2026/\",\"https://bitcoinversus.tech/2026/12/12/nigeria-borno-ipnx-digital-infrastructure-mou-december-2026/\",\"https://bitcoinversus.tech/2026/12/12/burkina-faso-pactdigital-1000-rural-localities-broadband-december-2026/\"]},{\"id\":50953,\"link\":\"https://bitcoinversus.tech/2026/12/12/senegal-ases-space-data-ai-dakar-saltis-december-2026/\",\"title\":\"Senegal Space Agency Highlights Computing and Storage Needs for African AI at Dakar Forum\",\"video\":\"https://assets.science.nasa.gov/content/dam/science/missions/landsat/landsat-4-6-mission-pages/Landsat-6-mapping-the-future.mp4\",\"cover\":\"bv-50953-cover-exact-canonical.webp\",\"photo\":\"bv-50953-photo-exact-canonical.webp\",\"links\":[\"https://bitcoinversus.tech/2026/12/12/vietnam-viettel-two-ai-data-centers-60-mw-december-2026/\",\"https://bitcoinversus.tech/2026/11/27/vts-vietnam-thailand-singapore-600tbps-subsea-fiber-cable-2030-2026/\",\"https://bitcoinversus.tech/2026/12/12/nigeria-borno-ipnx-digital-infrastructure-mou-december-2026/\",\"https://bitcoinversus.tech/2026/12/12/telekom-malaysia-gentari-43-mwp-six-facilities-solar-december-2026/\"]},{\"id\":50955,\"link\":\"https://bitcoinversus.tech/2026/12/12/samba-security-releases-aes-gmac-signing-december-2026/\",\"title\":\"Samba Issues Security Releases Across Three Branches and Removes AES-GMAC Signing\",\"video\":\"https://upload.wikimedia.org/wikipedia/commons/transcoded/c/c7/Lecture_9_-_Security_and_Cryptography_%282020%29.webm/Lecture_9_-_Security_and_Cryptography_%282020%29.webm.360p.vp9.webm\",\"cover\":\"bv-50955-cover-exact-canonical.webp\",\"photo\":\"bv-50955-photo-exact-canonical.webp\",\"links\":[\"https://bitcoinversus.tech/2026/12/12/bitcoin-bip377-hardware-signer-message-encoding-december-2026/\",\"https://bitcoinversus.tech/2026/12/12/grml-2026-12-cloud-init-tmux-linux-rescue-december-2026/\",\"https://bitcoinversus.tech/2025/04/03/linux-firewall-configuration-and-setup/\",\"https://bitcoinversus.tech/2026/12/12/nigeria-borno-ipnx-digital-infrastructure-mou-december-2026/\"]},{\"id\":50956,\"link\":\"https://bitcoinversus.tech/2026/12/12/seatrium-jack-up-vessels-tennet-dutch-hvdc-december-2026/\",\"title\":\"Seatrium Charters Two Jack-Up Vessels for Three Dutch Offshore Converter Platforms\",\"video\":\"https://upload.wikimedia.org/wikipedia/commons/6/6a/What_Is_the_Smart_Grid-.webm\",\"cover\":\"bv-50956-cover-exact-canonical.webp\",\"photo\":\"bv-50956-photo-exact-canonical.webp\",\"links\":[\"https://bitcoinversus.tech/2026/12/12/orsted-sunrise-wind-924mw-first-electricity-hvdc-december-2026/\",\"https://bitcoinversus.tech/2026/12/12/moldova-vulcanesti-chisinau-400kv-grid-resilience-december-2026/\",\"https://bitcoinversus.tech/2026/12/12/sri-lanka-grid-battery-storage-1245-mw-tender-december-2026/\",\"https://bitcoinversus.tech/2026/12/12/xcharge-brooklyn-gridlink-9-46-mwh-ev-depot-december-2026/\"]},{\"id\":50957,\"link\":\"https://bitcoinversus.tech/2026/12/12/quantum-emotion-eshield-q-vpn-cloud-marketplaces-december-2026/\",\"title\":\"Quantum eMotion Lists eShield-Q Post-Quantum VPN Gateway on Two Cloud Marketplaces\",\"video\":\"https://upload.wikimedia.org/wikipedia/commons/f/fb/Understanding_the_NIST_standards_and_IBM%27s_contributions_to_post-quantum_cryptography.webm\",\"cover\":\"bv-50957-cover-exact-canonical.webp\",\"photo\":\"bv-50957-photo-exact-canonical.webp\",\"links\":[\"https://bitcoinversus.tech/2026/12/12/bitcoin-bip377-hardware-signer-message-encoding-december-2026/\",\"https://bitcoinversus.tech/2026/12/12/vietnam-viettel-two-ai-data-centers-60-mw-december-2026/\",\"https://bitcoinversus.tech/2026/12/12/nigeria-borno-ipnx-digital-infrastructure-mou-december-2026/\",\"https://bitcoinversus.tech/2026/12/12/grml-2026-12-cloud-init-tmux-linux-rescue-december-2026/\"]}]")
+          ua='BitcoinVersus.tech editorial QA/1.0 (https://bitcoinversus.tech/)'
+          def links(row):
+            out=[]
+            for u in row['links']:
+              try:out.append(dict(url=u,http=requests.get(u,headers={'User-Agent':ua},timeout=20).status_code))
+              except Exception as e:out.append(dict(url=u,error=str(e)))
+            return dict(id=row['id'],links=out)
+          for o in concurrent.futures.ThreadPoolExecutor(max_workers=5).map(links,rows):print('BV_LINKS '+json.dumps(o),flush=True)
+          with sync_playwright() as p:
+            b=p.chromium.launch(headless=True,args=['--autoplay-policy=no-user-gesture-required'])
+            for row in rows:
+              for width in [390,1280]:
+                page=b.new_page(viewport={'width':width,'height':900},user_agent=ua)
+                o=dict(id=row['id'],width=width,playback=False)
+                try:
+                  r=page.goto(row['link'],wait_until='domcontentloaded',timeout=35000);o.update(http=r.status,heading=page.locator('h1').first.inner_text(),scrollWidth=page.evaluate('document.documentElement.scrollWidth'))
+                  v=page.locator('video').first;v.scroll_into_view_if_needed();v.evaluate('(v)=>{v.muted=true;v.play().catch(()=>{})}');page.wait_for_timeout(3000);start=v.evaluate('(v)=>v.currentTime');page.wait_for_timeout(3000);end=v.evaluate('(v)=>v.currentTime')
+                  o.update(start=start,end=end,playback=end>start,ready=v.evaluate('(v)=>v.readyState'),audioBytes=v.evaluate('(v)=>v.webkitAudioDecodedByteCount'),source=v.evaluate('(v)=>v.currentSrc'))
+                  imgs=[]
+                  for filename in [row['cover'],row['photo']]:
+                    im=page.locator('img[src*="'+filename+'"]').first
+                    if im.count():im.scroll_into_view_if_needed();page.wait_for_timeout(350);imgs.append(dict(file=filename,loaded=im.evaluate('(i)=>i.complete&&i.naturalWidth>0'),matches=page.locator('img[src*="'+filename+'"]').count()))
+                    else:imgs.append(dict(file=filename,loaded=False))
+                  o['images']=imgs
+                except Exception as e:o['error']=str(e)
+                print('BV_PUBLIC '+json.dumps(o),flush=True);page.close()
+            b.close()
+          PY
