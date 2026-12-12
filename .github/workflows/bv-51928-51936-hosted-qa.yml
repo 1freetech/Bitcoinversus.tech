@@ -1,0 +1,60 @@
+name: BV five rotation hosted QA and robotics video recovery
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/bv-51928-51936-hosted-qa.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: pip install pillow requests playwright
+      - run: python -m playwright install chromium
+      - run: |
+          python -u - <<'PY'
+          import requests,io,hashlib,json,re,html,concurrent.futures
+          from PIL import Image
+          from playwright.sync_api import sync_playwright
+          base='https://bitcoinversus.tech/wp-content/uploads/2026/12/'
+          covers={51928:'8f34fe98fb2adecc19b368d15c54ac011d08575ad3c7f8cc4ed9a0f3232d09a1',51929:'b0e06ee65bb878a44b0bf8c78bd5d716eb2148e975f7f9fea70c310d0ed48837',51933:'5d61caba0fb96e8d12a6c2dea86302307309255c0dc81a90cf753e3cd8c1edf3',51935:'2000c31a46a0c26da7ddd72bb35c8bb207ec40e404a2b1de9a16cdaa09909ee5',51936:'386b49c3b2309a9a8250e222760f70958ae10be6e6b8bf6f9f900d5e791ff8b3'}
+          def get(u):
+              r=requests.get(u,timeout=25,headers={'User-Agent':'BitcoinVersusEditorial/1.0 (https://bitcoinversus.tech)'});r.raise_for_status();return r
+          m=Image.open(io.BytesIO(get('https://bitcoinversus.tech/wp-content/uploads/2026/11/bitcoinversus-neon-green-black-watermark.png').content)).convert('RGB').resize((180,60),Image.Resampling.LANCZOS)
+          def cover(item):
+              i,h=item
+              try:
+                  b=get(base+'bv-'+str(i)+'-licensed-canonical-cover.webp').content
+                  im=Image.open(io.BytesIO(b)).convert('RGB')
+                  print('BV_COVER '+json.dumps(dict(id=i,size=im.size,sha_match=hashlib.sha256(b).hexdigest()==h,canonical_exact=im.crop((16,554,196,614)).tobytes()==m.tobytes())),flush=True)
+              except Exception as e: print('BV_COVER_ERROR '+str(e),flush=True)
+          with concurrent.futures.ThreadPoolExecutor(max_workers=5) as ex: list(ex.map(cover,covers.items()))
+          slugs=['energy','electrical-engineering','solar-energy','infrastructure','robotics','mechanical-industrial-engineering','artificial-intelligence','information-technology','semiconductors','cybersecurity','quantum-computing','data-center-news','computer-programming','linux-2','windows']
+          def link(s):
+              try:
+                  r=get('https://bitcoinversus.tech/category/'+s+'/');print('BV_LINK '+json.dumps(dict(slug=s,status=r.status_code,final=r.url)),flush=True)
+              except Exception as e: print('BV_LINK_ERROR '+json.dumps(dict(slug=s,error=str(e))),flush=True)
+          with concurrent.futures.ThreadPoolExecutor(max_workers=8) as ex: list(ex.map(link,slugs))
+          source='https://www.dvidshub.net/video/993431/dla-demonstrates-ai-toolkit-modern-logistics-open-caption'
+          try:
+              page=get(source)
+              urls=re.findall(r'https://[^"\s<>]+?\.mp4',html.unescape(page.text).replace('\\/','/'))
+              urls=[x for x in dict.fromkeys(urls) if 'cloudfront.net' in x or 'dvidshub.net' in x]
+              print('BV_ROBOT_SOURCE '+json.dumps(dict(source=source,urls=urls[:10])),flush=True)
+              if urls:
+                  url=urls[0]
+                  with sync_playwright() as p:
+                      b=p.chromium.launch(args=['--autoplay-policy=no-user-gesture-required'])
+                      for w in [390,1280]:
+                          page=b.new_page(viewport={'width':w,'height':900})
+                          page.set_content('<meta name="viewport" content="width=device-width,initial-scale=1"><video controls muted style="width:100%;max-width:800px" src="'+url+'"></video>')
+                          page.locator('video').evaluate('(v)=>v.play().catch(()=>{})')
+                          try:page.wait_for_function("document.querySelector('video').currentTime>1",timeout=15000)
+                          except Exception:pass
+                          print('BV_ROBOT_PLAY '+json.dumps(dict(width=w,url=url,**page.locator('video').evaluate("(v)=>({time:v.currentTime,ready:v.readyState,audio:v.webkitAudioDecodedByteCount||0,error:v.error?.message||''})"))),flush=True)
+                          page.close()
+                      b.close()
+          except Exception as e: print('BV_ROBOT_ERROR '+str(e),flush=True)
+          PY
