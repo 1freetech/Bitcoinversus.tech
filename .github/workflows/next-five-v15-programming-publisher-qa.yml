@@ -1,0 +1,76 @@
+name: Inspect five next programming lesson publishers
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/next-five-v15-programming-publisher-qa.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {id: 12, url: 'https://updraft.cyfrin.io/courses/advanced-foundry/how-to-create-an-NFT-collection/evm-opcodes-advanced'}
+          - {id: 17, url: 'https://cdn.cs50.net/sql/2023/x/lectures/1/lecture1-360p.mp4'}
+          - {id: 18, url: 'https://hpc.nih.gov/training/handouts/BashScripting_20191217.mp4'}
+          - {id: 14, url: 'https://learn.microsoft.com/en-us/shows/getting-started-with-microsoft-powershell/objects-for-the-admin/embed'}
+          - {id: 11, url: 'https://learn.microsoft.com/en-us/shows/csharp-for-beginners/language-integrated-query-linq-and-ienumerable-csharp-for-beginners/embed'}
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright && python -m playwright install chromium
+      - name: Official player inspection
+        env:
+          PID: ${{ matrix.id }}
+          URL: ${{ matrix.url }}
+        run: |
+          python - <<'PY'
+          import json,os,re
+          from playwright.sync_api import sync_playwright
+          u=os.environ['URL']
+          with sync_playwright() as p:
+              b=p.chromium.launch(headless=True,args=['--autoplay-policy=no-user-gesture-required'])
+              page=b.new_page(viewport={'width':1200,'height':900})
+              out={'id':os.environ['PID'],'url':u,'playback':False}
+              try:
+                  res=page.goto(u,wait_until='domcontentloaded',timeout=25000)
+                  out.update(http=res.status if res else None,title=page.title())
+                  page.wait_for_timeout(3000)
+                  for label in ['Accept all cookies','Accept All Cookies','Accept All','Accept all']:
+                      try:
+                          button=page.get_by_role('button',name=label,exact=True).first
+                          if button.count():button.click(timeout=1000)
+                      except Exception:pass
+                  for selector in ['.vjs-big-play-button','.play-button','button[aria-label="Play"]','button[title="Play"]']:
+                      for f in page.frames:
+                          try:
+                              el=f.locator(selector).first
+                              if el.count() and el.is_visible():el.click(timeout=1500)
+                          except Exception:pass
+                  page.wait_for_timeout(2000)
+                  out['players']=[];out['embedElements']=[]
+                  for f in page.frames:
+                      try:
+                          out['embedElements'].extend(f.locator('video-js, video, [data-video-id], [data-account], [data-player], [data-wistia-id], [class*="wistia_async_"], wistia-player, iframe').evaluate_all('(els)=>els.slice(0,20).map(e=>({tag:e.tagName,attrs:Object.fromEntries([...e.attributes].filter(a=>a.name!=="style").map(a=>[a.name,a.value.slice(0,300)]))}))'))
+                          for v in f.locator('video').all()[:5]:
+                              try:
+                                  v.scroll_into_view_if_needed(timeout=2000)
+                                  v.evaluate('(v)=>{v.muted=true;v.play().catch(()=>{})}')
+                                  start=v.evaluate('(v)=>v.currentTime')
+                                  page.wait_for_timeout(3000)
+                                  end=v.evaluate('(v)=>v.currentTime')
+                                  meta=v.evaluate('(v)=>({duration:v.duration,ready:v.readyState,tracks:[...v.textTracks].map(t=>({language:t.language,label:t.label,kind:t.kind})),audio:v.audioTracks?[...v.audioTracks].map(a=>({language:a.language,label:a.label})):[]})')
+                                  out['players'].append({'frame':f.url,'start':start,'end':end,'playback':end>start,**meta})
+                                  out['playback']|=end>start
+                              except Exception:pass
+                      except Exception as e:out.setdefault('errors',[]).append(str(e)[:200])
+                  out['scripts']=page.locator('script[src]').evaluate_all('(els)=>els.map(e=>e.src).filter(s=>/wistia|brightcove|3qsdn/i.test(s)).slice(0,20)')
+              except Exception as e:out['error']=str(e)
+              print('EMBEDQA '+json.dumps(out),flush=True)
+              b.close()
+          PY
