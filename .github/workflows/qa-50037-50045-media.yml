@@ -1,0 +1,62 @@
+name: QA 50037-50045 media
+on:
+  push:
+    paths:
+      - '.github/workflows/qa-50037-50045-media.yml'
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - run: pip install requests pillow playwright
+      - run: python -m playwright install chromium
+      - run: |
+          python - <<'PY'
+          import requests,base64,hashlib
+          from PIL import Image,ImageDraw
+          from io import BytesIO
+          from playwright.sync_api import sync_playwright
+          specs=[{"id":50037,"cover":"https://bitcoinversus.tech/wp-content/uploads/2026/12/50037-v15-cover.webp","images":["https://bitcoinversus.tech/wp-content/uploads/2026/12/waymo-i-pace-san-francisco-9yz-bitcoinversus.webp"],"vids":["NPuqXnagtCw"],"links":["https://bitcoinversus.tech/2026/12/12/singapore-lta-autonomous-vehicle-pulse-report-189300-km-december-2026/","https://bitcoinversus.tech/2026/12/10/waymo-230-square-miles-texas-florida-december-2026/","https://bitcoinversus.tech/2026/12/11/spain-dgt-97-robotaxi-test-slots-waymo-avomo-december-2026/","https://bitcoinversus.tech/2026/12/09/rivian-d2-uber-robotaxi-2028-point-to-point-supervised-driving-december-2026/"]},{"id":50038,"cover":"https://bitcoinversus.tech/wp-content/uploads/2026/12/50038-v15-cover.webp","images":["https://bitcoinversus.tech/wp-content/uploads/2026/12/bv-48603-photo-canonical.webp","https://bitcoinversus.tech/wp-content/uploads/2026/12/50038-v15-chart.webp"],"vids":["2Qb-km4yklg"],"links":["https://bitcoinversus.tech/2026/08/10/model-routing/","https://bitcoinversus.tech/2026/12/10/thinking-machines-tinker-serving-public-beta-seven-models-december-2026/","https://bitcoinversus.tech/2026/12/11/mit-algopilot-llm-solver-strategy-selection-december-2026/","https://bitcoinversus.tech/2026/12/09/ai2-specter3-scientific-patent-retrieval-december-2026/"]},{"id":50039,"cover":"https://bitcoinversus.tech/wp-content/uploads/2026/12/50039-v15-cover.webp","images":["https://bitcoinversus.tech/wp-content/uploads/2026/12/48750-photo-canonical.webp"],"vids":["mpQZVYPuDGU"],"links":["https://bitcoinversus.tech/2026/12/10/cloudflare-security-audit-skill-451-case-benchmark-december-2026/","https://bitcoinversus.tech/2026/12/10/cloudflare-cloud-workload-security-inline-api-policy-december-2026/","https://bitcoinversus.tech/2026/12/11/openwrt-single-stable-security-support-policy-december-2026/","https://bitcoinversus.tech/2026/12/05/cloudflare-ceo-rsa-2048-elliptic-curve-warning-post-quantum-2027/"]},{"id":50040,"cover":"https://bitcoinversus.tech/wp-content/uploads/2026/12/50040-v15-cover.webp","images":["https://bitcoinversus.tech/wp-content/uploads/2026/12/bv-sprint-story-06-photo-REVIEW.webp"],"vids":["zmlBnG8kbUk"],"links":["https://bitcoinversus.tech/2026/12/11/cumi-infineon-200mm-sic-substrate-india-december-2026/","https://bitcoinversus.tech/2026/12/11/nexstrom-itri-wafer-scale-wse2-cwcvd-december-2026/","https://bitcoinversus.tech/2026/12/11/data4-airjoule-marcoussis-waste-heat-to-water-commissioning-december-2026/","https://bitcoinversus.tech/2026/12/12/karman-industries-320-million-10mw-co2-cooling-december-2026/"]},{"id":50042,"cover":"https://bitcoinversus.tech/wp-content/uploads/2026/12/50042-v15-cover.webp","images":["https://bitcoinversus.tech/wp-content/uploads/2026/12/bv-49653-photo-canonical.webp"],"vids":["7PSXtru6mmY"],"links":["https://bitcoinversus.tech/2026/12/11/bitgo-managed-security-ai-assisted-assessments-december-2026/","https://bitcoinversus.tech/2026/12/10/cloudflare-security-audit-skill-451-case-benchmark-december-2026/","https://bitcoinversus.tech/2026/12/10/thinking-machines-tinker-serving-public-beta-seven-models-december-2026/","https://bitcoinversus.tech/2026/12/09/hugging-face-post-quantum-ssh-host-key-rotation-three-endpoints-december-2026/"]},{"id":50044,"cover":"https://bitcoinversus.tech/wp-content/uploads/2026/12/50044-v15-cover.webp","images":["https://bitcoinversus.tech/wp-content/uploads/2026/12/49652-photo2-v149.webp","https://bitcoinversus.tech/wp-content/uploads/2026/12/50044-v15-chart.webp"],"vids":["tw9e61Bct-E"],"links":["https://bitcoinversus.tech/2026/12/11/openwrt-single-stable-security-support-policy-december-2026/","https://bitcoinversus.tech/2026/12/10/ark-core-3140-nodejs-24-new-installer-december-2026/","https://bitcoinversus.tech/2026/12/11/kfc-compiler-hbm-hbf-gpu-memory-scheduling-december-2026/","https://bitcoinversus.tech/2026/12/10/cloudflare-security-audit-skill-451-case-benchmark-december-2026/"]},{"id":50045,"cover":"https://bitcoinversus.tech/wp-content/uploads/2026/12/50045-v15-cover.webp","images":["https://bitcoinversus.tech/wp-content/uploads/2026/12/bv-49581-photo-canonical.webp"],"vids":["Q1Y-vkXqCKM"],"links":["https://bitcoinversus.tech/2026/10/02/gmi-cloud-668-million-global-ai-compute-expansion/","https://bitcoinversus.tech/2026/12/10/thinking-machines-tinker-serving-public-beta-seven-models-december-2026/","https://bitcoinversus.tech/2026/12/11/kfc-compiler-hbm-hbf-gpu-memory-scheduling-december-2026/","https://bitcoinversus.tech/2026/12/11/soluna-applied-digital-dorothy-3-chronoscale-52-8mw-lease-december-2026/"]}]
+          assets=[(str(s['id'])+' cover',s['cover']) for s in specs]+[(str(s['id'])+' body '+str(i+1),u) for s in specs for i,u in enumerate(s['images'])]
+          for batch in range(0,len(assets),8):
+              group=assets[batch:batch+8]
+              sheet=Image.new('RGB',(1000,4*290),'#202020'); draw=ImageDraw.Draw(sheet)
+              for i,(label,url) in enumerate(group):
+                  x=i%2*500; y=i//2*290
+                  try:
+                      r=requests.get(url,timeout=15); r.raise_for_status(); im=Image.open(BytesIO(r.content)); im.load()
+                      print('ASSET',label,r.status_code,im.format,im.size,hashlib.sha256(r.content).hexdigest())
+                      im.thumbnail((500,266)); sheet.paste(im.convert('RGB'),(x,y)); draw.text((x+5,y+268),label,fill='white')
+                  except Exception as e: print('ASSET_ERROR',label,str(e))
+              b=BytesIO(); sheet.save(b,'JPEG',quality=77); a=base64.b64encode(b.getvalue()).decode()
+              for k in range(0,len(a),2400): print('SHEET_'+str(batch//8)+':'+a[k:k+2400])
+          for s in specs:
+              for u in s['links']:
+                  try: print('LINK',s['id'],requests.get(u,timeout=10).status_code,u)
+                  except Exception as e: print('LINK_ERROR',s['id'],str(e))
+              for v in s['vids']:
+                  try:
+                      r=requests.get('https://www.youtube.com/oembed',params={'url':'https://www.youtube.com/watch?v='+v},timeout=12); print('META',s['id'],v,r.status_code,r.json().get('title','') if r.ok else '')
+                  except Exception as e: print('META_ERROR',s['id'],str(e))
+          with sync_playwright() as pw:
+              browser=pw.chromium.launch(headless=True,args=['--autoplay-policy=no-user-gesture-required'])
+              page=browser.new_page()
+              for s in specs:
+                  for v in s['vids']:
+                      try:
+                          page.goto('https://www.youtube.com/embed/'+v+'?autoplay=1&mute=1',wait_until='domcontentloaded',timeout=15000,referer='https://bitcoinversus.tech/')
+                          try: page.locator('.ytp-large-play-button').click(timeout=1500)
+                          except: pass
+                          page.wait_for_timeout(1800)
+                          t1=page.locator('video').first.evaluate('(v)=>v.currentTime',timeout=1800) if page.locator('video').count() else None
+                          page.wait_for_timeout(1800)
+                          t2=page.locator('video').first.evaluate('(v)=>v.currentTime',timeout=1800) if page.locator('video').count() else None
+                          print('PLAYBACK',s['id'],v,t1,t2)
+                      except Exception as e: print('PLAYBACK_ERROR',s['id'],str(e)[:160])
+                  try:
+                      r=page.goto('https://bitcoinversus.tech/?p='+str(s['id'])+'&preview=true',wait_until='domcontentloaded',timeout=12000); print('PREVIEW',s['id'],r.status if r else None)
+                  except Exception as e: print('PREVIEW_ERROR',s['id'],str(e)[:160])
+              browser.close()
+          PY
