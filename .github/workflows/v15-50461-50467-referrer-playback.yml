@@ -1,0 +1,47 @@
+name: Third-party embed playback with site referrer
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/v15-50461-50467-referrer-playback.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  playback:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    strategy:
+      fail-fast: false
+      matrix:
+        video: [nFl1cNXk85s,Dtkv5i2nelk,TBZ-m9h4Ymo,12ehImLWXiI,1l4wHWQCCIc]
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright && python -m playwright install chromium
+      - name: Test site-origin referrer and playback clock
+        env:
+          VID: ${{ matrix.video }}
+        run: |
+          python - <<'PY'
+          import os,json
+          from playwright.sync_api import sync_playwright
+          vid=os.environ['VID']
+          with sync_playwright() as pw:
+              b=pw.chromium.launch(headless=True,args=['--autoplay-policy=no-user-gesture-required'])
+              p=b.new_page(viewport={'width':1200,'height':900})
+              # Local test harness at the publisher's origin, not a published lesson.
+              u='https://bitcoinversus.tech/__qa_video_harness__'
+              html='<html><head><meta name="referrer" content="strict-origin-when-cross-origin"></head><body><iframe width="800" height="450" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture" src="https://www.youtube.com/embed/'+vid+'?autoplay=1&mute=1&origin=https%3A%2F%2Fbitcoinversus.tech"></iframe></body></html>'
+              p.route(u,lambda r:r.fulfill(status=200,content_type='text/html',body=html))
+              try:
+                  p.goto(u,wait_until='domcontentloaded');p.wait_for_timeout(6000)
+                  f=next(x for x in p.frames if 'youtube.com/embed/' in x.url)
+                  state=lambda:f.evaluate("() => {let v=document.querySelector('video');return {time:v?.currentTime||0,ready:v?.readyState,error:v?.error?.code,text:document.body.innerText.slice(0,220)}}")
+                  a=state()
+                  f.evaluate("() => {let v=document.querySelector('video');if(v){v.muted=true;v.play().catch(()=>{})}}")
+                  p.wait_for_timeout(4500);z=state()
+                  print('REFQA '+json.dumps(dict(video=vid,before=a,after=z,advanced=z['time']>a['time'])),flush=True)
+              except Exception as e:print('REFQA '+json.dumps(dict(video=vid,error=str(e))),flush=True)
+              b.close()
+          PY
