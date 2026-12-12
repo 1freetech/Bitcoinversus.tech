@@ -1,0 +1,33 @@
+name: BV distinct infrastructure covers B
+on:
+  push:
+    paths: ['.github/workflows/bv-infra-distinct-covers-20261212-b.yml']
+permissions:
+  contents: read
+jobs:
+  cover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - run: pip install pillow requests
+      - run: |
+          python -u - <<'PY'
+          import requests,hashlib,io,base64,json
+          from PIL import Image,ImageOps
+          from urllib.parse import quote
+          def get(u):
+              r=requests.get(u,headers={'User-Agent':'BitcoinVersusEditorial/1.0 (https://bitcoinversus.tech)'},timeout=30);r.raise_for_status();return r.content
+          mark=get('https://bitcoinversus.tech/wp-content/uploads/2026/11/bitcoinversus-neon-green-black-watermark.png')
+          assert hashlib.sha256(mark).hexdigest()=='2bcd079133f8132731679e12769a855759e117be268fb8e6153f7ee888827248'
+          m=Image.open(io.BytesIO(mark)).convert('RGBA').resize((180,60),Image.Resampling.LANCZOS)
+          for i,n in enumerate(["Cryptocurrency_Mining_Farm.jpg","Data_Center_của_CMC_Telecom_(2).jpg","OneX_Data_Center.jpg"]):
+              try:
+                  d=hashlib.md5(n.encode()).hexdigest(); src=get('https://upload.wikimedia.org/wikipedia/commons/'+d[0]+'/'+d[:2]+'/'+quote(n))
+                  im=ImageOps.fit(Image.open(io.BytesIO(src)).convert('RGB'),(1200,630),Image.Resampling.LANCZOS).convert('RGBA')
+                  im.paste((0,0,0,255),(16,554,196,614));im.alpha_composite(m,(16,554))
+                  out=io.BytesIO();im.convert('RGB').save(out,'WEBP',quality=86,method=6)
+                  data=out.getvalue(); enc=base64.b64encode(data).decode()
+                  print('COVERQA '+json.dumps(dict(index=i,size=[1200,630],sha256=hashlib.sha256(data).hexdigest(),sourceSha256=hashlib.sha256(src).hexdigest(),watermarkPosition=[16,554])),flush=True)
+                  for j in range(0,len(enc),4000):print('COVERB64 '+str(i)+' '+enc[j:j+4000],flush=True)
+              except Exception as e: print('COVER_FAIL',i,str(e),flush=True)
+          PY
