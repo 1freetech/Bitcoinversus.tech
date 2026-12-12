@@ -1,0 +1,64 @@
+name: BV 51226 Ravens historical article live QA
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/bv-51226-live-qa.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright
+      - run: python -m playwright install --with-deps chromium
+      - run: |
+          python - <<'PY'
+          import json,urllib.request,hashlib
+          from playwright.sync_api import sync_playwright
+          from concurrent.futures import ThreadPoolExecutor
+          url='https://bitcoinversus.tech/2026/12/12/2000-baltimore-ravens-defense-super-bowl-xxxv-historical-analysis/'
+          ids=['1303362461987340288','1622653974527574016','2090242932825637353','2078083782544904275']
+          assets={'ray-lewis-ravens-championship-canonical.webp':'41d468bc33df438c03a28d967ff3a3d96d46dd9cc55bd29fdbafb4be61841c3f','2000-ravens-smartchart-season.webp':'fc23c1be9507dbd0bb2d16353f0c06dc81fc05861402df2aba3decf23c4ff048','2000-ravens-smartchart-takeaways.webp':'a85795e6d4c79253c36574d33b194de8f983068b9ed8be56ee0df69d585842e5','2000-ravens-smartchart-playoffs.webp':'073763a354b370b24a21d8083bd13b2639baac7c4d7cb7ed8d7b9be6bb85beef'}
+          for name,expected in assets.items():
+              try:
+                  raw=urllib.request.urlopen('https://bitcoinversus.tech/wp-content/uploads/2026/12/'+name,timeout=25).read()
+                  print('BV_ASSET '+json.dumps({'name':name,'pass':hashlib.sha256(raw).hexdigest()==expected}),flush=True)
+              except Exception as e:print('BV_ASSET '+json.dumps({'name':name,'error':str(e)}),flush=True)
+          def test(width):
+              with sync_playwright() as p:
+                  b=p.chromium.launch(headless=True,args=['--no-sandbox','--autoplay-policy=no-user-gesture-required'])
+                  page=b.new_page(viewport={'width':width,'height':900})
+                  response=page.goto(url,wait_until='domcontentloaded',timeout=40000)
+                  print('BV_LIVE_PAGE '+json.dumps({'width':width,'http':response.status,'title':page.title()}),flush=True)
+                  locs=page.locator('figure.wp-block-embed-twitter')
+                  print('BV_LIVE_COUNT '+json.dumps({'width':width,'count':locs.count()}),flush=True)
+                  for idx,id in enumerate(ids):
+                      result={'id':id,'width':width,'pass':False}
+                      try:
+                          loc=locs.nth(idx)
+                          loc.scroll_into_view_if_needed(timeout=12000)
+                          page.wait_for_timeout(2000)
+                          iframe=loc.locator('iframe').first
+                          iframe.wait_for(state='visible',timeout=15000)
+                          f=iframe.content_frame
+                          result['src']=iframe.get_attribute('src')
+                          for sel in ['[data-testid="playButton"]','button[aria-label="Play"]','[role="button"][aria-label="Play video"]','[aria-label="Play video"]']:
+                              for btn in f.locator(sel).all():
+                                  try:btn.click(timeout=1500)
+                                  except Exception:pass
+                          v=f.locator('video').first
+                          v.wait_for(state='attached',timeout=10000)
+                          before=v.evaluate("(v)=>{v.muted=true;v.play().catch(()=>{});return v.currentTime}")
+                          page.wait_for_timeout(2500)
+                          after=v.evaluate("(v)=>({time:v.currentTime,ready:v.readyState,paused:v.paused})")
+                          result.update({'before':before,'after':after,'pass':after['time']>before+0.5 and after['ready']>=2})
+                      except Exception as e:result['error']=str(e)[:350]
+                      print('BV_LIVE_VIDEO '+json.dumps(result),flush=True)
+                  b.close()
+          with ThreadPoolExecutor(max_workers=2) as pool:list(pool.map(test,[1280,390]))
+          PY
