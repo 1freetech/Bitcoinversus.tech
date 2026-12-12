@@ -1,0 +1,83 @@
+name: BV category rotation 14 to 10 cover and media preflight
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/bv-51928-51936-cover-media-preflight.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  cover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: pip install pillow requests
+      - run: |
+          python -u - <<'PY'
+          import requests,hashlib,io,base64,json,concurrent.futures
+          from PIL import Image,ImageOps
+          from urllib.parse import quote
+          def get(u):
+              r=requests.get(u,headers={'User-Agent':'BitcoinVersusEditorial/1.0 (https://bitcoinversus.tech)'},timeout=30);r.raise_for_status();return r.content
+          mark=get('https://bitcoinversus.tech/wp-content/uploads/2026/11/bitcoinversus-neon-green-black-watermark.png')
+          assert hashlib.sha256(mark).hexdigest()=='2bcd079133f8132731679e12769a855759e117be268fb8e6153f7ee888827248'
+          m=Image.open(io.BytesIO(mark)).convert('RGBA').resize((180,60),Image.Resampling.LANCZOS)
+          entries={51928:'Solar_Panel_Farm.jpg',51929:'Industry_Robot.jpg',51933:'ASPEED_AST2400_BMC_Baseboard_management_controller.jpg',51935:'Laptop_Programmcode.jpg',51936:'Leo_Meyerovich_typing_on_laptop_during_Web_Browser_demo_at_Par_Lab_Retreat_(8442841051).jpg'}
+          def render(item):
+              i,n=item
+              try:
+                  d=hashlib.md5(n.encode()).hexdigest(); url='https://upload.wikimedia.org/wikipedia/commons/'+d[0]+'/'+d[:2]+'/'+quote(n)
+                  src=get(url)
+                  im=ImageOps.fit(Image.open(io.BytesIO(src)).convert('RGB'),(1200,630),Image.Resampling.LANCZOS).convert('RGBA')
+                  im.paste((0,0,0,255),(16,554,196,614));im.alpha_composite(m,(16,554))
+                  out=io.BytesIO();im.convert('RGB').save(out,'WEBP',lossless=True,method=4)
+                  data=out.getvalue(); enc=base64.b64encode(data).decode()
+                  decoded=Image.open(io.BytesIO(data)).convert('RGB')
+                  assert decoded.crop((16,554,196,614)).tobytes()==m.convert('RGB').tobytes()
+                  return (i,dict(id=i,size=list(decoded.size),sha256=hashlib.sha256(data).hexdigest(),sourceSha256=hashlib.sha256(src).hexdigest(),source=url,canonical_exact=True),enc)
+              except Exception as e: print('COVER_FAIL',i,str(e),flush=True);return (i,None,None)
+          with concurrent.futures.ThreadPoolExecutor(max_workers=5) as ex: results=list(ex.map(render,entries.items()))
+          for i,meta,enc in results:
+              if meta:
+                  print('COVERQA '+json.dumps(meta),flush=True)
+                  for j in range(0,len(enc),4000):print('COVERB64 '+str(i)+' '+enc[j:j+4000],flush=True)
+          assert all(m for _,m,_ in results)
+          PY
+  media:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: pip install requests playwright
+      - run: python -m playwright install chromium
+      - run: |
+          python -u - <<'PY'
+          import requests, re, html,json,concurrent.futures
+          from playwright.sync_api import sync_playwright
+          pages={51933:'https://media.ccc.de/v/denog18-74-post-quantum-secure-networking',51935:'https://media.ccc.de/v/sps26-110867-packaging-foss-python-appli',51936:'https://media.ccc.de/v/rc3-113142-the_elephant_in_the_background'}
+          direct={51928:'https://upload.wikimedia.org/wikipedia/commons/a/a5/Empowering_Africa-_Solar_Energy.webm'}
+          for i,page in pages.items():
+              try:
+                  r=requests.get(page,timeout=20);r.raise_for_status()
+                  urls=re.findall(r'https://cdn\.media\.ccc\.de/[^"\s<>]+\.mp4',html.unescape(r.text))
+                  candidates=[u for u in urls if '-eng-' in u and ('/h264-sd/' in u or '_sd.mp4' in u)]
+                  if candidates: direct[i]=candidates[0]
+                  print('BV_MEDIA_SOURCE '+json.dumps(dict(id=i,page=page,url=direct.get(i))),flush=True)
+              except Exception as e: print('BV_MEDIA_ERROR '+str(e),flush=True)
+          def test(item):
+              i,url=item
+              try:
+                  with sync_playwright() as p:
+                      b=p.chromium.launch(args=['--autoplay-policy=no-user-gesture-required'])
+                      for w in (390,1280):
+                          page=b.new_page(viewport={'width':w,'height':900})
+                          page.set_content('<meta name="viewport" content="width=device-width,initial-scale=1"><video style="width:100%;max-width:800px" controls muted src="'+url+'"></video>')
+                          page.locator('video').evaluate('(v)=>{v.play().catch(()=>{});}')
+                          try: page.wait_for_function("document.querySelector('video').currentTime>1",timeout=15000)
+                          except Exception: pass
+                          info=page.locator('video').evaluate("(v)=>({time:v.currentTime,ready:v.readyState,audio:v.webkitAudioDecodedByteCount||0,error:v.error?.message||''})")
+                          print('BV_MEDIA '+json.dumps(dict(id=i,width=w,url=url,**info)),flush=True)
+                          page.close()
+                      b.close()
+              except Exception as e: print('BV_MEDIA_ERROR '+json.dumps(dict(id=i,error=str(e))),flush=True)
+          with concurrent.futures.ThreadPoolExecutor(max_workers=4) as ex: list(ex.map(test,direct.items()))
+          PY
