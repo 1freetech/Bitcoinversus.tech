@@ -1,0 +1,38 @@
+name: QA 50037-50045 final hosted visual retest
+on:
+  push:
+    paths:
+      - '.github/workflows/qa-50037-50045-final-visuals.yml'
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - run: pip install requests pillow
+      - run: |
+          python - <<'PY'
+          import requests,base64,hashlib
+          from PIL import Image,ImageDraw
+          from io import BytesIO
+          specs=[{"id":50037,"images":["https://bitcoinversus.tech/wp-content/uploads/2026/12/50037-v15-photo-recovered.webp","https://bitcoinversus.tech/wp-content/uploads/2026/12/bv-50037-engineering-diagram-canonical.webp"],"social":["https://www.reddit.com/r/SelfDrivingCars/comments/1yb96ww/tesla_completes_10m_autonomous_miles/"],"cover":"https://bitcoinversus.tech/wp-content/uploads/2026/12/50037-v15-cover.webp"},{"id":50038,"images":["https://bitcoinversus.tech/wp-content/uploads/2026/12/50038-v15-photo-recovered.webp","https://bitcoinversus.tech/wp-content/uploads/2026/12/50038-v15-chart.webp"],"social":["https://www.reddit.com/r/u_NewsFromGoogle/comments/1yho1xl/introducing_gemini_transcribe_live_1_and_gemini/"],"cover":"https://bitcoinversus.tech/wp-content/uploads/2026/12/50038-v15-cover.webp"},{"id":50039,"images":["https://bitcoinversus.tech/wp-content/uploads/2026/12/50039-v15-photo-recovered.webp","https://bitcoinversus.tech/wp-content/uploads/2026/12/bv-50039-engineering-diagram-canonical.webp"],"social":["https://www.reddit.com/r/dns/comments/1yhhtws/cloudflares_forced_withdrawal_of_1111_from_belgium/"],"cover":"https://bitcoinversus.tech/wp-content/uploads/2026/12/50039-v15-cover.webp"},{"id":50040,"images":["https://bitcoinversus.tech/wp-content/uploads/2026/12/50040-v15-photo-recovered.webp","https://bitcoinversus.tech/wp-content/uploads/2026/12/bv-50040-engineering-diagram-canonical.webp"],"social":["https://www.reddit.com/r/MEPEngineering/comments/1v7jzo9/data_center_heat_reuse/"],"cover":"https://bitcoinversus.tech/wp-content/uploads/2026/12/50040-v15-cover.webp"},{"id":50042,"images":["https://bitcoinversus.tech/wp-content/uploads/2026/12/50042-v15-photo-recovered.webp","https://bitcoinversus.tech/wp-content/uploads/2026/12/bv-50042-engineering-diagram-canonical.webp"],"social":["https://www.reddit.com/r/LLMDevs/comments/1xo5ird/how_to_verify_a_llm_providers_zero_data_retention/"],"cover":"https://bitcoinversus.tech/wp-content/uploads/2026/12/50042-v15-cover.webp"},{"id":50044,"images":["https://bitcoinversus.tech/wp-content/uploads/2026/12/50044-v15-photo-recovered.webp","https://bitcoinversus.tech/wp-content/uploads/2026/12/50044-v15-chart.webp"],"social":["https://twitter.com/WarpBuilds/status/2131056545165418919"],"cover":"https://bitcoinversus.tech/wp-content/uploads/2026/12/50044-v15-cover.webp"},{"id":50045,"images":["https://bitcoinversus.tech/wp-content/uploads/2026/12/50045-v15-photo-recovered.webp","https://bitcoinversus.tech/wp-content/uploads/2026/12/bv-50045-engineering-diagram-canonical.webp"],"social":["https://twitter.com/gmi_cloud/status/2131070454291165683"],"cover":"https://bitcoinversus.tech/wp-content/uploads/2026/12/50045-v15-cover.webp"}]
+          assets=[(str(s['id'])+' cover',s['cover']) for s in specs]+[(str(s['id'])+' body '+str(i+1),u) for s in specs for i,u in enumerate(s['images'])]
+          for start in range(0,len(assets),8):
+              sheet=Image.new('RGB',(1000,4*290),'#202020'); d=ImageDraw.Draw(sheet)
+              for i,(label,url) in enumerate(assets[start:start+8]):
+                  x=(i%2)*500; y=(i//2)*290
+                  try:
+                      r=requests.get(url,timeout=12); r.raise_for_status(); im=Image.open(BytesIO(r.content)); im.load()
+                      print('ASSET',label,r.status_code,im.format,im.size,hashlib.sha256(r.content).hexdigest())
+                      im.thumbnail((500,266)); sheet.paste(im.convert('RGB'),(x,y)); d.text((x+5,y+270),label,fill='white')
+                  except Exception as e: print('ASSET_ERROR',label,str(e))
+              b=BytesIO(); sheet.save(b,'JPEG',quality=77); a=base64.b64encode(b.getvalue()).decode()
+              for k in range(0,len(a),2400): print('SHEET_'+str(start//8)+':'+a[k:k+2400])
+          for s in specs:
+              for u in s['social']:
+                  try:
+                      ep='https://www.reddit.com/oembed' if 'reddit.com' in u else 'https://publish.twitter.com/oembed'
+                      r=requests.get(ep,params={'url':u},timeout=12); print('SOCIAL',s['id'],r.status_code,u)
+                  except Exception as e: print('SOCIAL_ERROR',s['id'],str(e))
+          PY
