@@ -1,0 +1,78 @@
+name: QA 50037-50045 remediation
+on:
+  push:
+    paths:
+      - '.github/workflows/qa-50037-50045-remediation.yml'
+permissions:
+  contents: read
+jobs:
+  graphics:
+    runs-on: ubuntu-latest
+    steps:
+      - run: pip install requests pillow
+      - run: |
+          python - <<'PY'
+          import requests,base64,hashlib
+          from PIL import Image,ImageDraw,ImageFont
+          from io import BytesIO
+          specs=[{"id":50037,"title":"Expansion requires renewed validation","nodes":["Defined domain","New scenarios","Validate safety"],"note":"Conceptual process; not a measured safety result.","video":["NPuqXnagtCw","2t2pMtJGv6k"]},{"id":50038,"video":["2Qb-km4yklg","TMW8wot2sd4"]},{"id":50039,"title":"Resolver dependency","nodes":["Application","Recursive DNS","Authoritative DNS"],"note":"A failed resolver can prevent name lookup even when IP connectivity remains.","video":["mpQZVYPuDGU","3FPaTvCJojQ"]},{"id":50040,"title":"Water recovery in industry","nodes":["Feedwater","Treatment","Reuse"],"note":"Conceptual water pathway; no project-specific recovery rate implied.","video":["zmlBnG8kbUk","C3EMpzuFr0s"]},{"id":50042,"title":"Data retention boundaries","nodes":["Request","Model processing","Response"],"note":"Review persistence in upstream logs, gateways and monitoring separately.","video":["7PSXtru6mmY","u-Gy1PQ4dYw"]},{"id":50044,"video":["tw9e61Bct-E","R8_veQiYBjI"]},{"id":50045,"title":"Dedicated inference capacity","nodes":["Customer requests","Reserved GPUs","Responses"],"note":"Conceptual allocation; throughput and latency depend on workload.","video":["Q1Y-vkXqCKM","coUkzxdGB90"]}]
+          r=requests.get('https://bitcoinversus.tech/wp-content/uploads/2026/11/bitcoinversus-neon-green-black-watermark.png',timeout=25); r.raise_for_status()
+          assert hashlib.sha256(r.content).hexdigest()=='2bcd079133f8132731679e12769a855759e117be268fb8e6153f7ee888827248'
+          logo=Image.open(BytesIO(r.content)).convert('RGB'); logo.thumbnail((216,72))
+          for s in specs:
+              if 'nodes' not in s: continue
+              im=Image.new('RGB',(1200,630),'#101820'); d=ImageDraw.Draw(im)
+              f=lambda n: ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf',n)
+              d.text((48,40),s['title'],font=f(42),fill='#ffffff')
+              d.text((48,108),'ENGINEERING CONCEPT  |  NOT MEASURED DATA',font=f(22),fill='#9adce5')
+              for i,label in enumerate(s['nodes']):
+                  x=48+i*390
+                  d.rounded_rectangle((x,220,x+320,390),radius=18,outline='#39ff14',width=4,fill='#21313b')
+                  d.text((x+160,305),label,font=f(27),fill='white',anchor='mm')
+                  if i<2:
+                      d.line((x+320,305,x+383,305),fill='#8edbe3',width=5)
+                      d.polygon([(x+383,305),(x+366,295),(x+366,315)],fill='#8edbe3')
+              import textwrap
+              d.multiline_text((48,444),'\n'.join(textwrap.wrap(s['note'],width=74)),font=f(27),fill='#e6e6e6',spacing=8)
+              d.rectangle((0,558,1200,630),fill='black'); im.paste(logo,(0,558))
+              b=BytesIO(); im.save(b,'WEBP',quality=90,method=6); data=b.getvalue()
+              print('GRAPHIC',s['id'],im.size,hashlib.sha256(data).hexdigest())
+              a=base64.b64encode(data).decode()
+              for i in range(0,len(a),2400): print('GRAPHIC_'+str(s['id'])+':'+a[i:i+2400])
+          PY
+  playback:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - run: pip install requests playwright
+      - run: python -m playwright install chromium
+      - run: |
+          python - <<'PY'
+          import requests
+          from playwright.sync_api import sync_playwright
+          specs=[{"id":50037,"title":"Expansion requires renewed validation","nodes":["Defined domain","New scenarios","Validate safety"],"note":"Conceptual process; not a measured safety result.","video":["NPuqXnagtCw","2t2pMtJGv6k"]},{"id":50038,"video":["2Qb-km4yklg","TMW8wot2sd4"]},{"id":50039,"title":"Resolver dependency","nodes":["Application","Recursive DNS","Authoritative DNS"],"note":"A failed resolver can prevent name lookup even when IP connectivity remains.","video":["mpQZVYPuDGU","3FPaTvCJojQ"]},{"id":50040,"title":"Water recovery in industry","nodes":["Feedwater","Treatment","Reuse"],"note":"Conceptual water pathway; no project-specific recovery rate implied.","video":["zmlBnG8kbUk","C3EMpzuFr0s"]},{"id":50042,"title":"Data retention boundaries","nodes":["Request","Model processing","Response"],"note":"Review persistence in upstream logs, gateways and monitoring separately.","video":["7PSXtru6mmY","u-Gy1PQ4dYw"]},{"id":50044,"video":["tw9e61Bct-E","R8_veQiYBjI"]},{"id":50045,"title":"Dedicated inference capacity","nodes":["Customer requests","Reserved GPUs","Responses"],"note":"Conceptual allocation; throughput and latency depend on workload.","video":["Q1Y-vkXqCKM","coUkzxdGB90"]}]
+          with sync_playwright() as p:
+              browser=p.chromium.launch(headless=True,args=['--autoplay-policy=no-user-gesture-required'])
+              for s in specs:
+                  for v in s['video']:
+                      try:
+                          r=requests.get('https://www.youtube.com/oembed',params={'url':'https://www.youtube.com/watch?v='+v,'format':'json'},timeout=12)
+                          print('META',s['id'],v,r.status_code,r.json().get('title','') if r.ok else '')
+                          page=browser.new_page()
+                          page.goto('https://www.youtube.com/watch?v='+v,wait_until='domcontentloaded',timeout=12000)
+                          for selector in ['button:has-text("Accept all")','button:has-text("Reject all")','.ytp-large-play-button','.ytp-play-button']:
+                              try:
+                                  el=page.locator(selector).first
+                                  if el.is_visible(): el.click(timeout=1200)
+                              except: pass
+                          try: page.locator('video').first.evaluate('(v)=>{v.muted=true;v.play().catch(()=>{});}',timeout=1500)
+                          except: pass
+                          page.wait_for_timeout(1500)
+                          def state():
+                              return page.locator('video').first.evaluate('(v)=>({t:v.currentTime,paused:v.paused,ready:v.readyState,error:v.error?.code||null})',timeout=1500) if page.locator('video').count() else {}
+                          a=state(); page.wait_for_timeout(2500); b=state()
+                          print('WATCH_TEST',s['id'],v,a,b)
+                          page.close()
+                      except Exception as e: print('WATCH_ERROR',s['id'],v,str(e)[:160])
+              browser.close()
+          PY
