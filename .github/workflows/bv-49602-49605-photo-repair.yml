@@ -1,0 +1,76 @@
+name: NBA photograph recovery
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/bv-49602-49605-photo-repair.yml']
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        post: [49602,49603,49604,49605]
+    env:
+      POST: ${{ matrix.post }}
+      DATA: '{"49602":{"teams":["Utah Jazz","Los Angeles Lakers"],"tables":[[["Keyonte George",26],["Lauri Markkanen",24],["Ace Bailey",14],["Jusuf Nurkic",8],["Darryn Peterson",6],["Jaxson Hayes",19],["Brice Sensabaugh",13],["Cam Thomas",8],["Kyle Filipowski",2],["Josh Okogie",0]],[["Austin Reaves",34],["Quentin Grimes",24],["Walker Kessler",12],["Matisse Thybulle",10],["Jake LaRavia",2],["Collin Sexton",16],["Sandro Mamukelashvili",10],["Ziaire Williams",5],["Carson Cooper",4],["Adou Thiero",2]]],"quarters":[[35,29,23,33],[39,23,39,18]],"files":["KEYONTE GEORGE sets up for a shot against the LA Clippers, November 17, 2026.jpg","Austin Reaves (cropped).jpg"]},"49603":{"teams":["New York Knicks","Charlotte Hornets"],"tables":[[["Karl-Anthony Towns",33],["Jalen Brunson",22],["Mikal Bridges",20],["Landry Shamet",15],["Josh Hart",11],["Jose Alvarado",5],["Miles McBride",5],["Mohamed Diawara",3],["Andre Drummond",0],["Pacôme Dadiet",0],["Dalton Knecht",0]],[["Naz Reid",22],["Coby White",21],["Grayson Allen",15],["Moussa Diabaté",15],["Grant Williams",11],["Brandon Miller",11],["Sion James",3],["Ryan Kalkbrenner",2],["Christian Anderson",2],["Dennis Schröder",1]]],"quarters":[[29,22,27,36],[34,28,24,17]],"files":["Karl-Anthony Towns (51914283512) (square).jpg","Jalen Brunson.jpg"]},"49604":{"teams":["Toronto Raptors","Milwaukee Bucks"],"tables":[[["Scottie Barnes",27],["Jamison Battle",23],["RJ Barrett",17],["Immanuel Quickley",16],["Collin Murray-Boyles",15],["Jakob Poeltl",10],["Jamal Shead",10],["Alijah Martin",5],["Ja''Kobe Walter",5],["Allen Graves",2]],[["Tyler Herro",25],["Jaime Jaquez Jr.",20],["Nate Ament",19],["Brayden Burries",13],["Kyle Kuzma",10],["Pete Nance",10],["Kel''el Ware",9],["AJ Green",5],["Ryan Rollins",4],["Ousmane Dieng",4]]],"quarters":[[31,28,40,31],[24,29,37,29]],"files":["Scottie Barnes, Wizards vs Raptors on October 12, 2021 (cropped).jpg","R. J. BARRETT.jpg"]},"49605":{"teams":["Oklahoma City Thunder","Phoenix Suns"],"tables":[[["Ajay Mitchell",25],["Alex Caruso",5],["Isaiah Hartenstein",10],["Jared McCain",20],["Shai Gilgeous-Alexander",25],["Aday Mara",10],["Bennett Stirtz",20],["Kenrich Williams",8],["Nique Clifford",0],["Brooks Barnhizer",0],["Micah Peavy",0],["Nikola Topić",0]],[["Dillon Brooks",33],["Miles Bridges",11],["Khaman Maluach",4],["Devin Booker",19],["Collin Gillespie",3],["Ryan Dunn",5],["Oso Ighodaro",3],["Jordan Goodwin",14],["Dejounte Murray",12],["Jamaree Bouyea",0],["Rasheer Fleming",0],["Koa Peat",0],["Pat Spencer",0]]],"quarters":[[33,26,31,33],[29,28,21,26]],"files":["Shai Gilgeous-Alexander (51815871018) (cropped).jpg","Devinbookercrop.png"]},"49606":{"teams":["Dallas Mavericks","Portland Trail Blazers"],"tables":[[["Cooper Flagg",25],["Daniel Gafford",22],["Kyrie Irving",18],["P.J. Washington",15],["Caleb Martin",7],["Santi Aldama",10],["Naji Marshall",9],["Morez Johnson",9],["Walter Clayton Jr.",8],["Max Christie",3],["Zaccharie Risacher",3],["Moussa Cisse",0]],[["Deni Avdija",27],["Toumani Camara",17],["Sidy Cissoko",14],["Ja Morant",12],["Donovan Clingan",6],["Scoot Henderson",9],["Robert Williams III",3],["Jayson Kent",3],["Micah Potter",2],["John Tonje",2],["Branden Carlson",0],["Chris Youngblood",0]]],"quarters":[[41,28,32,28],[39,16,22,18]],"files":["Duke and Wake Forest basketball game, 2025-03-03 Wake Forest Cooper Flagg dunking A.jpg","Daniel Gafford.jpg"]}}'
+    steps:
+      - run: pip install Pillow
+      - run: |
+          python - <<'PY'
+          import base64,hashlib,io,json,os,urllib.request,urllib.parse,pathlib
+          from PIL import Image,ImageOps,ImageDraw,ImageFont
+          i=int(os.environ["POST"]); data=json.loads(os.environ["DATA"])[str(i)]
+          def get(u):
+           req=urllib.request.Request(u,headers={"User-Agent":"BitcoinVersus.tech editorial QA/1.0 (https://bitcoinversus.tech/)"})
+           with urllib.request.urlopen(req,timeout=30) as r:return r.read(30000000)
+          markdata=get("https://bitcoinversus.tech/wp-content/uploads/2026/11/bitcoinversus-neon-green-black-watermark.png")
+          assert hashlib.sha256(markdata).hexdigest()=="2bcd079133f8132731679e12769a855759e117be268fb8e6153f7ee888827248"
+          mark=Image.open(io.BytesIO(markdata)).convert("RGB").resize((180,60),Image.Resampling.LANCZOS)
+          out=pathlib.Path("review");out.mkdir(exist_ok=True)
+          def emit(im,k,meta):
+           p=out/f"{i}-{k}.webp";im.save(p,"WEBP",quality=82,method=6,lossless=k.startswith("chart"))
+           b=p.read_bytes()
+           print("BV_META "+json.dumps({"post":i,"kind":k,"size":im.size,"sha256":hashlib.sha256(b).hexdigest(),"bytes":len(b),**meta}),flush=True)
+           enc=base64.b64encode(b).decode()
+           for j in range(0,len(enc),3000):print("BV_B64 "+k+" "+str(j//3000)+" "+enc[j:j+3000],flush=True)
+           print("BV_END "+k,flush=True)
+          for k,f in zip(("cover","photo"),data["files"]):
+           try:
+            name=f.replace(" ","_");h=hashlib.md5(name.encode()).hexdigest();u="https://upload.wikimedia.org/wikipedia/commons/"+h[0]+"/"+h[:2]+"/"+urllib.parse.quote(name)
+            raw=get(u);original=ImageOps.exif_transpose(Image.open(io.BytesIO(raw))).convert("RGB")
+            size=(1200,630) if k=="cover" else (1200,850)
+            im=Image.new("RGB",size,"black");fit=ImageOps.contain(original,(size[0],size[1]-80),Image.Resampling.LANCZOS)
+            im.paste(fit,((size[0]-fit.width)//2,(size[1]-80-fit.height)//2));im.paste(mark,(16,size[1]-72))
+            emit(im,k,{"file":f,"source":u,"source_sha256":hashlib.sha256(raw).hexdigest(),"watermark_count_applied":1})
+           except Exception as e:print("BV_ERROR "+k+" "+str(e),flush=True)
+          font="/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"; bold="/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
+          def F(n,b=False):return ImageFont.truetype(bold if b else font,n)
+          g="#39ff14";o="#ff941f"
+          def base(title,subtitle,h):
+           im=Image.new("RGB",(1200,h),"#080808");d=ImageDraw.Draw(im)
+           d.text((28,22),title,font=F(32,True),fill=g);d.text((30,73),subtitle,font=F(22),fill="white")
+           d.text((30,h-110),"Source: December 10, 2026 game box score.",font=F(18),fill="#ddd");im.paste(mark,(16,h-72));return im,d
+          a,b=data["quarters"]
+          im,d=base("Points by quarter",data["teams"][0]+" (green) | "+data["teams"][1]+" (orange)",630)
+          for j,(v,z) in enumerate(zip(a,b)):
+           y=125+j*85;d.text((30,y+12),"Q"+str(j+1),font=F(28),fill="white")
+           for n,(k,c) in enumerate(((v,g),(z,o))):
+            yy=y+n*30;d.rectangle((200,yy,200+900*k/45,yy+23),fill=c);d.text((210+900*k/45,yy),str(k),font=F(24),fill="white")
+          emit(im,"chart",{"watermark_count_applied":1})
+          mx=max(35,max(x[1] for team in data["tables"] for x in team)+2)
+          for n,group in enumerate(data["tables"]):
+           group=sorted(group,key=lambda x:-x[1])
+           h=180+len(group)*66+100
+           im,d=base(data["teams"][n]+" player scoring","All participating players | points",h)
+           for j,(name,v) in enumerate(group):
+            y=125+j*66;d.text((30,y+3),name,font=F(24),fill="white");d.ellipse((405+700*v/mx-9,y+5,405+700*v/mx+9,y+23),fill=g)
+            d.line((405,y+14,405+700*v/mx,y+14),fill=g,width=4);d.text((425+700*v/mx,y),str(v),font=F(24),fill="white")
+           emit(im,"chart-player-"+str(n+1),{"watermark_count_applied":1})
+          
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bv-${{ matrix.post }}-review
+          path: review/
