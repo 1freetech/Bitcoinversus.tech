@@ -35,39 +35,36 @@
   ],
   "reconciliation_note": "New standalone primary-news ledger created because no existing canonical primary-news cursor file was located. Previous cursor inferred from WordPress #38250 (semiconductors); historical independent-series assignment not confirmed. Other series untouched.",
   "last_confirmed_publication": {
-    "category_number": 13,
-    "category": "Robotics & Automation",
-    "wordpress_id": 51720,
-    "title": "Allegheny Health Network Invests $80 Million in 24 New da Vinci 5 Surgical Robots",
-    "url": "https://bitcoinversus.tech/2026/12/12/allegheny-health-network-80-million-da-vinci-5-surgical-robots-december-2026/",
-    "archive": "archive/2026/12/2026-12-12-v15.2-51719-51720-published.json",
-    "archive_blob": "3540daff426ddd304e903557826b8c2fb7205ca5",
+    "category_number": 12,
+    "category": "Cybersecurity",
+    "wordpress_id": 52029,
+    "title": "Palo Alto Networks Warns of Active PAN-OS Exploit Attempts as More Security Hotfixes Target December 16",
+    "url": "https://bitcoinversus.tech/2026/12/12/palo-alto-pan-os-cve-2026-0342-saml-security-hotfix-december-2026/",
+    "archive": "archive/2026/12/2026-12-12-v15.2-52029-published.json",
+    "archive_blob": "053d79e8506ba4c9b6249f7be0744c9c98454352",
     "archive_exact_readback": true,
-    "status": "Published; independent signed-out browser functional QA passed",
+    "status": "Published and independently verified",
     "verification": {
       "wordpress_status": "publish",
       "signed_out_http": 200,
       "canonical_match": true,
-      "featured_media": 51783,
+      "featured_media": 52030,
       "three_repository_archives_verified": true,
-      "public_playback_run": 49032802499,
-      "public_playback_job": 150820543911,
-      "viewports": [
-        390,
-        1280
-      ],
-      "article_hero_count": 1,
-      "inline_cover_count": 0
+      "hosted_watermark_exact": true,
+      "official_brightcove_playback_mobile_and_desktop": true,
+      "horizontal_overflow": false,
+      "preflight_run": 49033801581,
+      "replacement_run": 49034213823,
+      "public_run": 49034362757
     },
-    "exceptions": [
-      "Manual visual inspection and independent listening not established",
-      "Full rendered SmartChart catalog review not established; no chart/table used"
-    ],
-    "editor_authorization": "Complete outstanding functional Super QA, publish, independently verify, synchronize archives and advance to #12."
+    "limitations": [
+      "Initial playback and audio decoding verified, not full-duration playback or independent listening",
+      "Full manual visual/accessibility audit and exhaustive historical duplicate search not established"
+    ]
   },
   "next_category": {
-    "number": 12,
-    "name": "Cybersecurity"
+    "number": 11,
+    "name": "Programming"
   },
   "history": [
     {
@@ -4781,6 +4778,34 @@
         "Full rendered SmartChart catalog review not established; no chart/table used"
       ],
       "editor_authorization": "Complete outstanding functional Super QA, publish, independently verify, synchronize archives and advance to #12."
+    },
+    {
+      "category_number": 12,
+      "category": "Cybersecurity",
+      "wordpress_id": 52029,
+      "title": "Palo Alto Networks Warns of Active PAN-OS Exploit Attempts as More Security Hotfixes Target December 16",
+      "url": "https://bitcoinversus.tech/2026/12/12/palo-alto-pan-os-cve-2026-0342-saml-security-hotfix-december-2026/",
+      "archive": "archive/2026/12/2026-12-12-v15.2-52029-published.json",
+      "archive_blob": "053d79e8506ba4c9b6249f7be0744c9c98454352",
+      "archive_exact_readback": true,
+      "status": "Published and independently verified",
+      "verification": {
+        "wordpress_status": "publish",
+        "signed_out_http": 200,
+        "canonical_match": true,
+        "featured_media": 52030,
+        "three_repository_archives_verified": true,
+        "hosted_watermark_exact": true,
+        "official_brightcove_playback_mobile_and_desktop": true,
+        "horizontal_overflow": false,
+        "preflight_run": 49033801581,
+        "replacement_run": 49034213823,
+        "public_run": 49034362757
+      },
+      "limitations": [
+        "Initial playback and audio decoding verified, not full-duration playback or independent listening",
+        "Full manual visual/accessibility audit and exhaustive historical duplicate search not established"
+      ]
     }
   ],
   "supplemental_publications": [
@@ -6858,5 +6883,5 @@
     "rule": "No company is categorically excluded, including AWS and Amazon. Historical exclusion records remain factual."
   },
   "direction": "descending",
-  "rotation_status": "Descending #17–#13 published; #14 and #13 independently verified in signed-out browser at 390 and 1280 px, native playback and exact three-repository archives confirmed. Next #12 Cybersecurity."
+  "rotation_status": "Descending #12 Cybersecurity published and independently verified; next #11 Programming."
 }
