@@ -1,0 +1,48 @@
+name: Sports final media preflight 49535-49539
+on:
+  push:
+    paths: ['.github/workflows/bv-49535-49539-preflight.yml']
+jobs:
+  qa:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        post: [49535, 49536, 49537, 49538, 49539]
+    env:
+      POST: ${{ matrix.post }}
+      DATA: '{"49535":{"assets":[{"url":"https://bitcoinversus.tech/wp-content/uploads/2026/12/bv-49535-cover-canonical.webp","sha":"1f99c7547d0253940c31f9c90b9761ca8853001a85e913281ec7a97589c22269","size":[1200,630]},{"url":"https://bitcoinversus.tech/wp-content/uploads/2026/12/bv-49535-chart-canonical.webp","sha":"8d4dbae0b98d23c20b9d697dbf72bc32c81f74a8bc5a2de2a20065492a3fd6c7","size":[1200,630]},{"url":"https://bitcoinversus.tech/wp-content/uploads/2026/12/bv-49535-chart-player-1-canonical.webp","sha":"01ec6586c9ef98596fd96ad74a14ee4250c9a6c056fb25eb06d3eda3d75c2d55","size":[1200,1037]},{"url":"https://bitcoinversus.tech/wp-content/uploads/2026/12/bv-49535-chart-player-2-canonical.webp","sha":"5089d6458f7c7b5586d41d5e09c7beb0257c4b57e7ddb675a0d8ab509f9d5e14","size":[1200,1098]},{"url":"https://bitcoinversus.tech/wp-content/uploads/2026/12/bv-49535-photo-canonical.webp","sha":"48cf5b4910c717b1070f21385d3ccd9f1ed12e74b9a8c8d566bd7e9b1077d5a9","size":[1200,850]}],"video":"x2OmIEz5u3E","links":["https://bitcoinversus.tech/2026/11/21/worst-nba-team-vs-best-euroleague-bucks-valencia-seven-game-series-2026/","https://bitcoinversus.tech/2026/11/21/michael-jordan-euroleague-alternate-universe-scouting-report-stats/","https://bitcoinversus.tech/2026/12/05/xbotgo-falcon-fleet-three-camera-ai-basketball-production-december-2026/","https://bitcoinversus.tech/2026/12/09/hawk-eye-2026-smarter-sports-power-list-optical-tracking-december-2026/"],"social":"https://www.reddit.com/r/warriors/comments/1yi3quf/postgame_thread_golden_state_warriors_1310_defeat/"},"49536":{"assets":[{"url":"https://bitcoinversus.tech/wp-content/uploads/2026/12/bv-49536-cover-canonical.webp","sha":"5bf87d69c9ad08eb77c3e1688e9a7f38e62ed450debde27db173b3cab3a4dcf8","size":[1200,630]},{"url":"https://bitcoinversus.tech/wp-content/uploads/2026/12/bv-49536-chart-canonical.webp","sha":"ead2d8855600bbc6baeeed0a769602644b4e5dae16f86d7caa74d0d40d7a5bb9","size":[1200,630]},{"url":"https://bitcoinversus.tech/wp-content/uploads/2026/12/bv-49536-chart-player-1-canonical.webp","sha":"ae58786f5f959cd17d3d09082ef3729b05e2eb2e001809ee053aee34c0fe87a6","size":[1200,1159]},{"url":"https://bitcoinversus.tech/wp-content/uploads/2026/12/bv-49536-chart-player-2-canonical.webp","sha":"07aae262534e78952c3436669a3076daa7c1f4ebf521fd473d87b50e7d7a6125","size":[1200,976]},{"url":"https://bitcoinversus.tech/wp-content/uploads/2026/12/bv-49536-photo-canonical.webp","sha":"3b7f1e86463b8fae53da6c633b99fb74ead2c70a87dea7ef65145b1e368f388f","size":[1200,850]}],"video":"w-ahUKaLZW0","links":["https://bitcoinversus.tech/2026/11/21/worst-nba-team-vs-best-euroleague-bucks-valencia-seven-game-series-2026/","https://bitcoinversus.tech/2026/11/21/michael-jordan-euroleague-alternate-universe-scouting-report-stats/","https://bitcoinversus.tech/2026/12/05/xbotgo-falcon-fleet-three-camera-ai-basketball-production-december-2026/","https://bitcoinversus.tech/2026/12/09/hawk-eye-2026-smarter-sports-power-list-optical-tracking-december-2026/"],"social":"https://www.reddit.com/r/clevelandcavs/comments/1yi0u0b/post_game_thread_cleveland_cavaliers_miami_heat/"},"49537":{"assets":[{"url":"https://bitcoinversus.tech/wp-content/uploads/2026/12/bv-49537-cover-canonical.webp","sha":"26dd02fd41b88c16b1910b9b502f6967eaef36faa0172efb8efbe0868ae39607","size":[1200,630]},{"url":"https://bitcoinversus.tech/wp-content/uploads/2026/12/bv-49537-photo-canonical.webp","sha":"b0b5f7172b5587f246b3801832598f8a9a58c5fa52677d00e16cb054e037a57a","size":[1200,850]},{"url":"https://bitcoinversus.tech/wp-content/uploads/2026/12/bv-49537-chart-canonical.webp","sha":"b6140ca898bf1fbaa4fb8f4b8eccdf79b14f23dcf176f0e9d044d1a3b43d1fb1","size":[1200,915]}],"video":"qUxxBl1Q_UA","links":["https://bitcoinversus.tech/2026/11/26/every-defensive-coverage-explained-football-strategy-cover-0-to-9/","https://bitcoinversus.tech/2026/11/26/mike-tomlin-a-servant-of-football-steelers-leadership-2026/","https://bitcoinversus.tech/2026/11/25/top-4-greatest-wide-receivers-nfl-history-randy-moss-calvin-johnson-jerry-rice-antonio-brown/","https://bitcoinversus.tech/2026/10/05/sports-greatest-passing-td-int-ratio-seasons-nfl-history/"],"social":"https://www.reddit.com/r/nfl/comments/1ygbfmt/nfl_power_rankings_combined_week_13/"},"49538":{"assets":[{"url":"https://bitcoinversus.tech/wp-content/uploads/2026/12/bv-49538-cover-canonical.webp","sha":"3234631cb5f0317a5ab25dacc0fda6a79181cc269effa2befe6392221faa677b","size":[1200,630]},{"url":"https://bitcoinversus.tech/wp-content/uploads/2026/12/bv-49538-photo-canonical.webp","sha":"308d38d356629567e8f6cf9dd35b846b04b3a4aceace0bf2cd53f93f4d208066","size":[1200,850]},{"url":"https://bitcoinversus.tech/wp-content/uploads/2026/12/bv-49538-chart-canonical.webp","sha":"d43a2cdf2bc9b8aecaeea373978b7398aa74765c8b33ef955cb89eb7ab4619fc","size":[1200,732]}],"video":"SvlIwbYYFT0","links":["https://bitcoinversus.tech/2026/11/26/every-defensive-coverage-explained-football-strategy-cover-0-to-9/","https://bitcoinversus.tech/2026/11/26/mike-tomlin-a-servant-of-football-steelers-leadership-2026/","https://bitcoinversus.tech/2026/11/25/top-4-greatest-wide-receivers-nfl-history-randy-moss-calvin-johnson-jerry-rice-antonio-brown/","https://bitcoinversus.tech/2026/10/05/sports-greatest-passing-td-int-ratio-seasons-nfl-history/"],"social":"https://www.reddit.com/r/NFLv2/comments/1ygvhcf/week_14_adjusted_qb_ranking/"},"49539":{"assets":[{"url":"https://bitcoinversus.tech/wp-content/uploads/2026/12/bv-49539-cover-canonical.webp","sha":"0187e7bb1ab20db24656991699f1d1b6bba6847c4e054621cfda381d7b37d554","size":[1200,630]},{"url":"https://bitcoinversus.tech/wp-content/uploads/2026/12/bv-49539-photo-canonical.webp","sha":"617ecf4be69d4480dd1255ebc9ac91bf7e705f7848e8a5016dcd6937b0d3ec5e","size":[1200,850]},{"url":"https://bitcoinversus.tech/wp-content/uploads/2026/12/bv-49539-chart-canonical.webp","sha":"dc04ef9421cc63e14c1badacf9c3d5e00adf12cb325d9ef95fbd4c5b78d4efb6","size":[1200,630]},{"url":"https://bitcoinversus.tech/wp-content/uploads/2026/12/bv-49539-chart-pitching-canonical.webp","sha":"bf6d4d6d570c7489d46fe7bbbe2b05128c9fa6800630b27742babb8447a756c2","size":[1200,630]}],"video":"VuVcD81gLi0","links":["https://bitcoinversus.tech/2026/10/01/gaming-mlb-the-show-27-wishlist-3-things-players-keep-asking-for/","https://bitcoinversus.tech/2026/12/09/hawk-eye-2026-smarter-sports-power-list-optical-tracking-december-2026/","https://bitcoinversus.tech/2026/12/07/polyu-sports-science-markerless-motion-capture-ai-december-2026/","https://bitcoinversus.tech/2026/12/07/spire-academy-beyond-pulse-athlete-wearables-december-2026/"],"social":"https://www.reddit.com/r/CHICubs/comments/1xuatvr/mooney_the_making_of_an_mvp_how_pete/"}}'
+    steps:
+      - run: pip install requests pillow playwright && python -m playwright install chromium
+      - run: |
+          python - <<'PY'
+          import os,json,hashlib,io,requests
+          from PIL import Image
+          from playwright.sync_api import sync_playwright
+          data=json.loads(os.environ["DATA"])[os.environ["POST"]]
+          def out(v): print("BV_QA "+json.dumps(v),flush=True)
+          for a in data["assets"]:
+           try:
+            r=requests.get(a["url"],timeout=25); im=Image.open(io.BytesIO(r.content)); out({"asset":a["url"],"http":r.status_code,"hash":hashlib.sha256(r.content).hexdigest()==a["sha"],"format":im.format,"dimensions":list(im.size)==a["size"]})
+           except Exception as e: out({"asset":a["url"],"error":str(e)})
+          for u in data["links"]+([data["social"]] if data.get("social") else []):
+           try: out({"link":u,"status":requests.get(u,timeout=20,headers={"User-Agent":"Mozilla/5.0"}).status_code})
+           except Exception as e: out({"link":u,"error":str(e)})
+          with sync_playwright() as p:
+           browser=p.chromium.launch(headless=True,args=["--autoplay-policy=no-user-gesture-required"])
+           for host in ["www.youtube.com","www.youtube-nocookie.com"]:
+            try:
+             page=browser.new_page()
+             page.goto("https://"+host+"/embed/"+data["video"]+"?autoplay=1&mute=1",wait_until="domcontentloaded",timeout=25000)
+             page.wait_for_timeout(5000)
+             try: page.locator(".ytp-large-play-button").click(timeout=3000)
+             except: pass
+             a=page.evaluate("document.querySelector('video')?.currentTime ?? null")
+             page.wait_for_timeout(5000)
+             b=page.evaluate("document.querySelector('video')?.currentTime ?? null")
+             out({"video":data["video"],"host":host,"start":a,"end":b,"playback":a is not None and b is not None and b>a+1})
+             page.close()
+            except Exception as e: out({"video":data["video"],"host":host,"error":str(e)})
+           browser.close()
+          
+          PY
