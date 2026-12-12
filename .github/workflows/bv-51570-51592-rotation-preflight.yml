@@ -1,0 +1,57 @@
+name: BV five-story descending rotation functional preflight
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/bv-51570-51592-rotation-preflight.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests pillow playwright
+      - run: python -m playwright install --with-deps chromium
+      - run: |
+          python - <<'PY'
+          import requests,hashlib,io
+          from PIL import Image
+          from playwright.sync_api import sync_playwright
+          base='https://bitcoinversus.tech/wp-content/uploads/'
+          def get(u):
+              r=requests.get(u,timeout=25);r.raise_for_status();return r.content
+          mark=Image.open(io.BytesIO(get(base+'2026/11/bitcoinversus-neon-green-black-watermark.png'))).convert('RGB').resize((180,60),Image.Resampling.LANCZOS)
+          for n,f in [(51593,'bv-51570.webp'),(51618,'bv-51571.webp'),(51621,'bv-51572.webp'),(51022,'apple-siri-tool-intents-iphone-16-pro-cover.webp'),(51023,'siri-historical-iphone-reminder-karlis-dambrans.webp'),(51024,'iphone-16-action-button-kyu3a-context.webp')]:
+              try:
+                  data=get(base+'2026/12/'+f);im=Image.open(io.BytesIO(data));a=im.convert('RGB')
+                  print('MEDIA',n,im.format,im.size,hashlib.sha256(data).hexdigest(),'canonical_exact',a.crop((16,a.height-76,196,a.height-16)).tobytes()==mark.tobytes(),flush=True)
+              except Exception as e:print('MEDIA_ERROR',n,str(e),flush=True)
+          with sync_playwright() as p:
+              browser=p.chromium.launch(headless=True,args=['--no-sandbox','--autoplay-policy=no-user-gesture-required'])
+              for v in ['Sempwv5MPMQ','wJQ4xQVCXLc','NpK-q2hoazc','iSQEFVsaxs4','oZVOwlkuLoI']:
+                  page=browser.new_page()
+                  try:
+                      r=requests.get('https://www.youtube.com/oembed',params={'url':'https://www.youtube.com/watch?v='+v,'format':'json'},timeout=15)
+                      print('OEMBED',v,r.status_code,r.text[:300],flush=True)
+                      page.goto('https://www.youtube.com/embed/'+v+'?autoplay=1&mute=1',wait_until='domcontentloaded',timeout=20000)
+                      page.wait_for_timeout(2500);loc=page.locator('video').first
+                      if loc.count():
+                          loc.evaluate("(v)=>{v.muted=true;v.play().catch(()=>{})}");page.wait_for_timeout(4000)
+                          print('PLAYER',v,loc.evaluate("(v)=>({time:v.currentTime,ready:v.readyState,paused:v.paused})"),flush=True)
+                      else:print('PLAYER',v,'no video element',flush=True)
+                  except Exception as e:print('PLAYER_ERROR',v,str(e),flush=True)
+                  page.close()
+              page=browser.new_page()
+              try:
+                  page.goto('https://devstreaming-cdn.apple.com/videos/wwdc/2026/240/4/d46aac11-3990-42cd-bb33-4ce5e958b902/downloads/wwdc2026-240_sd.mp4?dl=1',wait_until='domcontentloaded',timeout=20000)
+                  loc=page.locator('video').first
+                  if loc.count():
+                      loc.evaluate("(v)=>{v.muted=true;v.play().catch(()=>{})}");page.wait_for_timeout(5000)
+                      print('APPLE_PLAYER',loc.evaluate("(v)=>({time:v.currentTime,ready:v.readyState,paused:v.paused})"),flush=True)
+              except Exception as e:print('APPLE_ERROR',str(e),flush=True)
+              browser.close()
+          PY
