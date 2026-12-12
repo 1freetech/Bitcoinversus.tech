@@ -1,0 +1,55 @@
+name: Final v15 lesson public verification after shortcode removal
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/v15-50461-50467-final-authentic-media.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  public:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    strategy:
+      fail-fast: false
+      matrix:
+        id: [50461,50463,50465,50466,50467]
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install beautifulsoup4 playwright && python -m playwright install chromium
+      - name: Public page, responsive geometry and authentic embed playback
+        env:
+          PID: ${{ matrix.id }}
+        run: |
+          python - <<'PY'
+          import os,json,urllib.request
+          from bs4 import BeautifulSoup
+          from playwright.sync_api import sync_playwright
+          rows=json.loads("[{\"id\":50461,\"url\":\"https://bitcoinversus.tech/2026/12/12/osc-015-memmove-overlapping-buffers-byte-range-boundaries/\",\"title\":\"OSC.015: C memmove — Overlapping Buffers and Byte-Range Boundaries\",\"status\":\"publish\",\"featured\":50517,\"video\":\"nFl1cNXk85s\",\"native\":false,\"synthetic\":true,\"fallback\":true,\"cats\":[44329,2509703,6]},{\"id\":50463,\"url\":\"https://bitcoinversus.tech/2026/12/12/osrust-018-map-while-prefix-parsing-fused-termination/\",\"title\":\"OSRust.018: Iterator map_while — Prefix Parsing and Fused Termination\",\"status\":\"publish\",\"featured\":50521,\"video\":\"Dtkv5i2nelk\",\"native\":false,\"synthetic\":true,\"fallback\":true,\"cats\":[44329,2509703,6]},{\"id\":50465,\"url\":\"https://bitcoinversus.tech/2026/12/12/osgo-016-context-withcancelcause-cancellation-first-cause/\",\"title\":\"OSGo.016: context.WithCancelCause — Cancellation Reasons and First-Cause Semantics\",\"status\":\"publish\",\"featured\":50524,\"video\":\"TBZ-m9h4Ymo\",\"native\":false,\"synthetic\":true,\"fallback\":true,\"cats\":[44329,2509703,6]},{\"id\":50466,\"url\":\"https://bitcoinversus.tech/2026/12/12/osjava-020-completablefuture-handle-success-failure-outcomes/\",\"title\":\"OSJava.020: CompletableFuture handle — Transforming Success and Failure Outcomes\",\"status\":\"publish\",\"featured\":50527,\"video\":\"12ehImLWXiI\",\"native\":false,\"synthetic\":true,\"fallback\":true,\"cats\":[44329,2509703,6]},{\"id\":50467,\"url\":\"https://bitcoinversus.tech/2026/12/12/osjavascript-015-promise-any-first-fulfillment-aggregateerror/\",\"title\":\"OSJavaScript.015: Promise.any — First Fulfillment and AggregateError\",\"status\":\"publish\",\"featured\":50531,\"video\":\"1l4wHWQCCIc\",\"native\":false,\"synthetic\":true,\"fallback\":true,\"cats\":[44329,2509703,6]}]")
+          t=next(x for x in rows if x['id']==int(os.environ['PID']))
+          with urllib.request.urlopen(urllib.request.Request(t['url'],headers={'User-Agent':'Mozilla/5.0'}),timeout=25) as r:
+              s=BeautifulSoup(r.read(),'html.parser');h=s.find('h1');og=s.select_one('meta[property="og:image"]')
+              print('PUBLICQA '+json.dumps(dict(id=t['id'],http=r.status,heading=h.get_text(' ',strip=True) if h else None,og=og.get('content') if og else None,password=bool(s.select('.post-password-form')),synthetic=('synthetic English narration' in s.get_text(' ',strip=True)),videopress=bool(s.select('iframe[src*="videopress.com/embed/"]')))),flush=True)
+          with sync_playwright() as pw:
+              b=pw.chromium.launch(headless=True,args=['--autoplay-policy=no-user-gesture-required'])
+              for w in [390,1200]:
+                  p=b.new_page(viewport={'width':w,'height':900})
+                  try:
+                      resp=p.goto(t['url'],wait_until='domcontentloaded',timeout=25000);p.wait_for_timeout(1800)
+                      q=p.evaluate("""() => {let m=document.querySelector('main')||document.body;return {heading:m.querySelector('h1')?.innerText,scroll:document.documentElement.scrollWidth,viewport:innerWidth,images:[...m.querySelectorAll('img')].map(i=>({src:i.currentSrc||i.src,loaded:i.complete&&i.naturalWidth>0})),code:[...m.querySelectorAll('p[style*="pre-wrap"]')].map(e=>({wrap:getComputedStyle(e).whiteSpace,overflow:e.scrollWidth>e.clientWidth+1})),native:m.querySelectorAll('video').length,frames:[...m.querySelectorAll('iframe')].map(e=>e.src),fallback:[...m.querySelectorAll('a')].some(a=>a.innerText.includes('Watch directly on YouTube'))}}""")
+                      f=next((f for f in p.frames if 'youtube.com/embed/' in f.url),None);play=None
+                      if f:
+                          try:
+                              state=lambda:f.evaluate("() => {let v=document.querySelector('video');return {time:v?.currentTime||0,ready:v?.readyState,text:document.body.innerText.slice(0,150)}}")
+                              a=state();
+                              try: f.locator('.ytp-large-play-button').first.click(timeout=3000)
+                              except Exception: pass
+                              f.evaluate("() => {let v=document.querySelector('video');if(v){v.muted=true;v.play().catch(()=>{})}}");p.wait_for_timeout(3500);z=state();play=dict(before=a,after=z,advanced=z['time']>a['time'])
+                          except Exception as e:play=dict(error=str(e))
+                      print('VIEWQA '+json.dumps(dict(id=t['id'],http=resp.status,width=w,play=play,**q)),flush=True)
+                  except Exception as e:print('VIEWQA '+json.dumps(dict(id=t['id'],width=w,error=str(e))),flush=True)
+                  finally:p.close()
+              b.close()
+          PY
