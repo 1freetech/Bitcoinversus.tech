@@ -1,0 +1,50 @@
+name: Lesson photo recovery 49648-49656-second-v149
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/lesson-photo2-49648-49656-v149.yml']
+permissions:
+  contents: read
+jobs:
+  photo-review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install Pillow
+      - name: Render approved watermark on existing licensed photos
+        run: |
+          python - <<'PY'
+          import urllib.request, io, hashlib, base64, json, pathlib
+          from PIL import Image, ImageOps
+          root='https://bitcoinversus.tech/wp-content/uploads/'
+          def get(path):
+              return urllib.request.urlopen(urllib.request.Request(root+path,headers={'User-Agent':'BitcoinVersus.tech editorial image QA'}),timeout=20).read()
+          raw=get('2026/11/bitcoinversus-neon-green-black-watermark.png')
+          assert len(raw)==637179
+          assert hashlib.sha256(raw).hexdigest()=='2bcd079133f8132731679e12769a855759e117be268fb8e6153f7ee888827248'
+          mark=Image.open(io.BytesIO(raw)).convert('RGB').resize((180,60),Image.Resampling.LANCZOS)
+          print('WATERMARK SHA256 VERIFIED',flush=True)
+          rows=json.loads("[[49648,\"photo2\",\"2026/12/47552-desktop-source-photo.jpg\",\"Desktop workstation — Nenad Stojković, CC BY 2.0\"],[49650,\"photo2\",\"2026/12/45455-network-core-routers.jpg\",\"Core routers — Patrick Finnegan, CC BY 2.0\"],[49652,\"photo2\",\"2026/12/cardano-node-infrastructure-reference-server-rack.jpg\",\"Server and network rack — Jan Prucha, CC BY-SA 3.0\"],[49654,\"photo2\",\"2026/12/osntc054-cisco-router-maraguache.jpg\",\"Cisco router — Maraguache, CC BY-SA 4.0\"],[49656,\"photo2\",\"2026/12/47227-programming-original.jpg\",\"Laptop code — Negative Space, CC0\"]]")
+          for pid,kind,path,credit in rows:
+              try:
+                  source=get(path); im=ImageOps.exif_transpose(Image.open(io.BytesIO(source))).convert('RGB')
+                  size=(1200,630) if kind=='cover' else (1200,800)
+                  pic=ImageOps.contain(im,(size[0],size[1]-72),Image.Resampling.LANCZOS)
+                  canvas=Image.new('RGB',size,'black');canvas.paste(pic,((size[0]-pic.width)//2,(size[1]-72-pic.height)//2));canvas.paste(mark,(12,size[1]-72))
+                  name=f'{pid}-{kind}-v149.webp';canvas.save(name,'WEBP',quality=82,method=6)
+                  data=pathlib.Path(name).read_bytes();assert Image.open(io.BytesIO(data)).size==size
+                  print('ASSET '+json.dumps({'id':pid,'kind':kind,'filename':name,'credit':credit,'source':root+path,'sha256':hashlib.sha256(data).hexdigest(),'size':size,'bytes':len(data)}),flush=True)
+                  enc=base64.b64encode(data).decode()
+                  for i in range(0,len(enc),8000):print(f'B64 {pid} {kind} {i//8000} '+enc[i:i+8000],flush=True)
+                  print(f'END {pid} {kind}',flush=True)
+              except Exception as e: print('FAILED',pid,kind,repr(e),flush=True)
+          
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lesson-photo-review-49648-49656-second-v149
+          path: '*.webp'
