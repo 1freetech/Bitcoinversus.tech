@@ -1,0 +1,67 @@
+name: QA 49850-49856 media checks
+on:
+  push:
+    paths:
+      - '.github/workflows/qa-49850-49856-media-check.yml'
+permissions:
+  contents: read
+jobs:
+  media:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - run: pip install requests pillow playwright
+      - run: python -m playwright install --with-deps chromium
+      - name: Check source media and draft access
+        run: |
+          python - <<'PY'
+          import requests,base64,hashlib
+          from PIL import Image,ImageDraw
+          from io import BytesIO
+          from playwright.sync_api import sync_playwright
+          photos=[
+           'https://bitcoinversus.tech/wp-content/uploads/2026/12/bv-49850-photo-canonical.webp',
+           'https://bitcoinversus.tech/wp-content/uploads/2026/12/bv-49434-photo-canonical.webp',
+           'https://bitcoinversus.tech/wp-content/uploads/2026/12/bv-49852-photo-canonical.webp',
+           'https://bitcoinversus.tech/wp-content/uploads/2026/11/nasa-jpl-perseverance-mars-selfie-2021-archive.jpg',
+           'https://bitcoinversus.tech/wp-content/uploads/2026/12/bv-49854-photo-canonical.webp',
+           'https://bitcoinversus.tech/wp-content/uploads/2026/12/bv-49855-photo-canonical.webp',
+           'https://bitcoinversus.tech/wp-content/uploads/2026/12/48043-photo-canonical.webp']
+          vids=['Vd5FIWUvgf0','fjQ3Yorw-Ps','jSDLfcNhThw','eH6W39iE5bs','N6EmNPFwL4k','ZRhV9VSRrRM','AiGO5JsG3Oo']
+          sheet=Image.new('RGB',(960,4*300),'#222222'); draw=ImageDraw.Draw(sheet)
+          for i,url in enumerate(photos):
+              try:
+                  r=requests.get(url,timeout=20); r.raise_for_status()
+                  im=Image.open(BytesIO(r.content)); im.load()
+                  print('PHOTO',49850+i,r.status_code,im.format,im.size,hashlib.sha256(r.content).hexdigest())
+                  im.thumbnail((480,276)); sheet.paste(im.convert('RGB'),((i%2)*480,(i//2)*300)); draw.text(((i%2)*480+8,(i//2)*300+280),str(49850+i),fill='white')
+              except Exception as e: print('PHOTO_ERROR',49850+i,str(e))
+          b=BytesIO(); sheet.save(b,format='JPEG',quality=75); a=base64.b64encode(b.getvalue()).decode()
+          for i in range(0,len(a),2400): print('QA_BODY_CHUNK:'+a[i:i+2400])
+          for i,v in enumerate(vids):
+              try:
+                  r=requests.get('https://www.youtube.com/oembed',params={'url':'https://www.youtube.com/watch?v='+v,'format':'json'},timeout=12)
+                  print('VIDEO_META',49850+i,r.status_code,r.json().get('title','') if r.ok else '')
+              except Exception as e: print('VIDEO_META_ERROR',49850+i,str(e))
+          with sync_playwright() as pw:
+              browser=pw.chromium.launch(headless=True,args=['--autoplay-policy=no-user-gesture-required'])
+              page=browser.new_page(viewport={'width':1000,'height':800})
+              for i,v in enumerate(vids):
+                  try:
+                      page.goto('https://www.youtube.com/embed/'+v+'?autoplay=1&mute=1&enablejsapi=1',wait_until='domcontentloaded',timeout=15000,referer='https://bitcoinversus.tech/')
+                      try: page.locator('.ytp-large-play-button').click(timeout=2500)
+                      except: pass
+                      page.wait_for_timeout(2500)
+                      t1=page.locator('video').first.evaluate('(v)=>v.currentTime',timeout=2500) if page.locator('video').count() else None
+                      page.wait_for_timeout(2500)
+                      t2=page.locator('video').first.evaluate('(v)=>v.currentTime',timeout=2500) if page.locator('video').count() else None
+                      error=page.locator('.ytp-error-content-wrap').inner_text(timeout=1000) if page.locator('.ytp-error-content-wrap').count() else ''
+                      print('PLAYBACK',49850+i,v,t1,t2,'PASS' if t1 is not None and t2 is not None and t2>t1+.5 else 'NOT_VERIFIED',error.replace('\n',' ')[:180])
+                  except Exception as e: print('PLAYBACK_ERROR',49850+i,str(e)[:200])
+              for p in range(49850,49857):
+                  try:
+                      res=page.goto(f'https://bitcoinversus.tech/?p={p}&preview=true',wait_until='domcontentloaded',timeout=12000)
+                      print('PREVIEW',p,res.status if res else None,page.title())
+                  except Exception as e: print('PREVIEW_ERROR',p,str(e)[:150])
+              browser.close()
+          PY
