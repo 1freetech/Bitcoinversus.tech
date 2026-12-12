@@ -25,7 +25,7 @@ jobs:
           raw=get('https://bitcoinversus.tech/wp-content/uploads/2026/11/bitcoinversus-neon-green-black-watermark.png')
           assert hashlib.sha256(raw).hexdigest()=='2bcd079133f8132731679e12769a855759e117be268fb8e6153f7ee888827248'
           mark=Image.open(io.BytesIO(raw)).convert('RGB').resize((180,60),Image.Resampling.LANCZOS)
-          names=json.loads("{\"50798-cover\":\"Bitcoin mining farm.jpg\",\"50798-photo\":\"USB ASIC miner.jpg\",\"50799-cover\":\"Lietuvos elektrinė.JPG\"}")
+          names=json.loads("{\"50798-cover\":\"Bitcoin mining farm.jpg\",\"50798-photo\":\"Bitcoin USB rig.jpg\",\"50799-cover\":\"Lietuvos elektrinė.JPG\"}")
           def render(item):
               k,n=item
               try:
