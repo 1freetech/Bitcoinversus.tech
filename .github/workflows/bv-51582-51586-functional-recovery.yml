@@ -1,0 +1,78 @@
+name: BV 51582-51586 functional recovery
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/bv-51582-51586-functional-recovery.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests playwright
+      - run: python -m playwright install chromium
+      - run: |
+          python - <<'PY'
+          import requests,json,concurrent.futures
+          from playwright.sync_api import sync_playwright
+          from urllib.parse import quote
+          vids={51582:'WDZPDAgIWwQ',51583:'hnG_JiCkceM',51584:'6ruol0PIKmQ',51585:'u6WkpvXelCA',51586:'8sjgnYg1uWw'}
+          refs={51582:'https://ella.link/video/lumalink-french-guiana-direct-link-europe/',51583:'https://www.adb.org/news/videos/new-energy-grid-transmission-investments-are-lighting-papua-new-guinea',51584:'https://www.sabcnews.com/sabcnews/live-minister-ramokgopa-outlines-key-energy-procurement-milestones/',51586:'https://zenodo.org/records/22920996'}
+          live='https://bitcoinversus.tech/2026/12/12/rubin-observatory-chile-inauguration-50000-asteroid-discoveries-december-2026/'
+          def check(item):
+            k,u=item
+            try:
+              r=requests.get(u,timeout=20); print('BV_SOURCE '+json.dumps(dict(id=k,status=r.status_code,final=r.url)),flush=True)
+            except Exception as e: print('BV_SOURCE_ERROR '+json.dumps(dict(id=k,error=str(e))),flush=True)
+          with concurrent.futures.ThreadPoolExecutor(max_workers=5) as ex: list(ex.map(check,refs.items()))
+          failures=[]
+          with sync_playwright() as p:
+            b=p.chromium.launch(args=['--autoplay-policy=no-user-gesture-required'])
+            for k,v in vids.items():
+              page=b.new_page()
+              try:
+                r=requests.get('https://www.youtube.com/oembed',params={'url':'https://www.youtube.com/watch?v='+v,'format':'json'},timeout=15)
+                print('BV_OEMBED '+json.dumps(dict(id=k,status=r.status_code,title=r.json().get('title') if r.ok else None)),flush=True)
+                page.route('https://bitcoinversus.tech/__qa_player__',lambda route:route.fulfill(content_type='text/html',body='<iframe width="640" height="360" allow="autoplay; encrypted-media" src="https://www.youtube.com/embed/'+v+'?autoplay=1&mute=1&origin=https%3A%2F%2Fbitcoinversus.tech"></iframe>'))
+                page.goto('https://bitcoinversus.tech/__qa_player__',wait_until='domcontentloaded',timeout=20000)
+                frame=page.frame_locator('iframe')
+                try: frame.locator('button.ytp-large-play-button').click(timeout=2500)
+                except Exception: pass
+                page.wait_for_timeout(4000)
+                f=next((x for x in page.frames if 'youtube.com/embed/' in x.url),None)
+                t0=f.evaluate("document.querySelector('video')?.currentTime ?? -1") if f else -1
+                page.wait_for_timeout(3000)
+                t1=f.evaluate("document.querySelector('video')?.currentTime ?? -1") if f else -1
+                err=f.evaluate("document.querySelector('.ytp-error-content-wrap')?.innerText || ''") if f else 'no frame'
+                ok=t1>t0+0.5
+                print('BV_PLAY '+json.dumps(dict(id=k,before=t0,after=t1,advanced=ok,error=err[:500],english_audio='not tested')),flush=True)
+                if not ok: failures.append(k)
+              except Exception as e:
+                print('BV_PLAY_ERROR '+json.dumps(dict(id=k,error=str(e))),flush=True); failures.append(k)
+              finally: page.close()
+            for w in [390,1280]:
+              page=b.new_page(viewport={'width':w,'height':900})
+              try:
+                r=page.goto(live,wait_until='domcontentloaded',timeout=25000)
+                page.wait_for_timeout(2000)
+                info=page.evaluate("""() => ({title:document.title, overflow:document.documentElement.scrollWidth>innerWidth, videos:[...document.querySelectorAll('article video')].map(v=>({src:v.currentSrc||v.src,ready:v.readyState}))})""")
+                print('BV_LIVE '+json.dumps(dict(id=51585,width=w,status=r.status if r else None,**info)),flush=True)
+                for v in page.locator('article video').all():
+                  try:
+                    v.evaluate("(v)=>{v.muted=true;v.play().catch(()=>{});}")
+                    t0=v.evaluate("(v)=>v.currentTime")
+                    page.wait_for_timeout(3000)
+                    t1=v.evaluate("(v)=>v.currentTime")
+                    print('BV_NATIVE '+json.dumps(dict(id=51585,width=w,before=t0,after=t1,advanced=t1>t0+0.5)),flush=True)
+                  except Exception as e: print('BV_NATIVE_ERROR '+str(e),flush=True)
+              except Exception as e: print('BV_LIVE_ERROR '+str(e),flush=True)
+              finally: page.close()
+            b.close()
+          print('BV_FAILED_YOUTUBE '+json.dumps(failures),flush=True)
+          assert not failures, 'Playback remains unverified; do not infer a QA pass from metadata'
+          PY
