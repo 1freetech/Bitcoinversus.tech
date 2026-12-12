@@ -1,0 +1,52 @@
+name: BV 50952-50957 canonical geographic cover recovery
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/bv-50952-50957-cover-recovery.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pillow requests
+      - run: |
+          python - <<'PY'
+          import hashlib,urllib.parse,io,base64,json,concurrent.futures,requests
+          from PIL import Image,ImageOps
+          ua={'User-Agent':'BitcoinVersus.tech editorial QA/1.0 (https://bitcoinversus.tech/)'}
+          def get(u):
+              r=requests.get(u,headers=ua,timeout=40);r.raise_for_status();return r.content
+          raw=get('https://bitcoinversus.tech/wp-content/uploads/2026/11/bitcoinversus-neon-green-black-watermark.png')
+          assert hashlib.sha256(raw).hexdigest()=='2bcd079133f8132731679e12769a855759e117be268fb8e6153f7ee888827248'
+          mark=Image.open(io.BytesIO(raw)).convert('RGB').resize((180,60),Image.Resampling.LANCZOS)
+          specs=json.loads("[[\"50952-cover\",\"Misrata Sea fishing port.jpg\",null],[\"50952-photo\",null,\"https://bitcoinversus.tech/wp-content/uploads/2026/12/49652-photo2-v149.webp\"],[\"50953-cover\",\"Dakar, Senegal.JPG\",null],[\"50953-photo\",null,\"https://bitcoinversus.tech/wp-content/uploads/2026/12/bv-sprint-story-19-photo.webp\"],[\"50955-cover\",null,\"https://bitcoinversus.tech/wp-content/uploads/2026/12/49656-cover-v149.webp\"],[\"50955-photo\",null,\"https://bitcoinversus.tech/wp-content/uploads/2026/12/50042-v15-photo-recovered.webp\"],[\"50956-cover\",\"Wind turbine installation vessel MPI Resolution in IJmuiden, Netherlands (1).jpg\",null],[\"50956-photo\",\"Wind turbine installation vessel MPI Resolution in IJmuiden, Netherlands (2).jpg\",null],[\"50957-cover\",null,\"https://bitcoinversus.tech/wp-content/uploads/2026/12/49289-cover-v149.webp\"],[\"50957-photo\",null,\"https://bitcoinversus.tech/wp-content/uploads/2026/12/50042-v15-photo-recovered.webp\"]]")
+          def render(spec):
+              k,n,old=spec
+              try:
+                  if n:
+                      n=n.replace(' ','_');h=hashlib.md5(n.encode()).hexdigest();u='https://upload.wikimedia.org/wikipedia/commons/'+h[0]+'/'+h[:2]+'/'+urllib.parse.quote(n)
+                  else:u=old
+                  im=ImageOps.exif_transpose(Image.open(io.BytesIO(get(u)))).convert('RGB')
+                  if old:im=im.crop((0,0,im.width,im.height-80))
+                  H=630 if k.endswith('cover') else 800
+                  canvas=Image.new('RGB',(1200,H),'black');fit=ImageOps.contain(im,(1200,H-80),Image.Resampling.LANCZOS)
+                  canvas.paste(fit,((1200-fit.width)//2,(H-80-fit.height)//2))
+                  # Compress only the photograph before stamping an exact lossless mark.
+                  pre=io.BytesIO();canvas.save(pre,'JPEG',quality=72);canvas=Image.open(io.BytesIO(pre.getvalue())).convert('RGB');canvas.paste(mark,(16,H-76))
+                  f=io.BytesIO();canvas.save(f,'WEBP',lossless=True,method=6);b=f.getvalue()
+                  out=Image.open(io.BytesIO(b)).convert('RGB')
+                  assert out.size==(1200,H) and out.crop((16,H-76,196,H-16)).tobytes()==mark.tobytes()
+                  return k,u,b,None
+              except Exception as e:return k,None,None,str(e)
+          for k,u,b,err in concurrent.futures.ThreadPoolExecutor(max_workers=5).map(render,specs):
+              if err:print('BV_ERROR',k,err,flush=True);continue
+              print('BV_META '+json.dumps(dict(id=k,sha256=hashlib.sha256(b).hexdigest(),source=u)),flush=True)
+              enc=base64.b64encode(b).decode()
+              for i in range(0,len(enc),3000):print('BV_B64 '+k+' '+str(i//3000)+' '+enc[i:i+3000],flush=True)
+          PY
