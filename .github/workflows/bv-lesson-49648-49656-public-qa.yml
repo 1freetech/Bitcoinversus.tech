@@ -1,0 +1,49 @@
+name: Lesson public audit 49648-49656
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/bv-lesson-49648-49656-public-qa.yml']
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests beautifulsoup4 playwright
+      - run: playwright install --with-deps chromium
+      - name: Signed-out HTTP and browser audit
+        run: |
+          python - <<'PY'
+          import requests,json,concurrent.futures
+          from bs4 import BeautifulSoup
+          from playwright.sync_api import sync_playwright
+          items=json.loads("[{\"id\":49648,\"url\":\"https://bitcoinversus.tech/2026/12/12/osjava-018-completablefuture-thencombine-joining-independent-results-and-handling-failures/\",\"slug\":\"osjava-018-completablefuture-thencombine-joining-independent-results-and-handling-failures\",\"title\":\"OSJava.018: CompletableFuture thenCombine — Joining Independent Results and Handling Failures\"},{\"id\":49650,\"url\":\"https://bitcoinversus.tech/2026/12/12/osgo-014-context-afterfunc-cancellation-callbacks-and-stop-semantics/\",\"slug\":\"osgo-014-context-afterfunc-cancellation-callbacks-and-stop-semantics\",\"title\":\"OSGo.014: context.AfterFunc — Cancellation Callbacks and Stop Semantics\"},{\"id\":49652,\"url\":\"https://bitcoinversus.tech/2026/12/12/oschefinfra-010-sensitive-resources-reducing-secret-exposure-in-convergence-logs/\",\"slug\":\"oschefinfra-010-sensitive-resources-reducing-secret-exposure-in-convergence-logs\",\"title\":\"OSChefInfra.010: Sensitive Resources — Reducing Secret Exposure in Convergence Logs\"},{\"id\":49654,\"url\":\"https://bitcoinversus.tech/2026/12/12/osfotc-026-otdr-dead-zones-event-detection-loss-measurement-and-pulse-width/\",\"slug\":\"osfotc-026-otdr-dead-zones-event-detection-loss-measurement-and-pulse-width\",\"title\":\"OSFOTC.026: OTDR Dead Zones — Event Detection, Loss Measurement and Pulse Width\"},{\"id\":49656,\"url\":\"https://bitcoinversus.tech/2026/12/12/linux-command-79-comm-compare-sorted-inventories-and-identify-missing-records/\",\"slug\":\"linux-command-79-comm-compare-sorted-inventories-and-identify-missing-records\",\"title\":\"Linux Command #79: comm — Compare Sorted Inventories and Identify Missing Records\"}]")
+          def http(d):
+              try:
+                  r=requests.get(d['url'],timeout=25,headers={'User-Agent':'Mozilla/5.0 BitcoinVersus-public-QA'})
+                  s=BeautifulSoup(r.content,'html.parser')
+                  h=s.find('h1')
+                  a=s.find('article')
+                  print('BV_PUBLIC '+json.dumps({'id':d['id'],'http':r.status_code,'url':r.url,'h1':h.get_text(strip=True) if h else None,'article':bool(a),'bodyTextLength':len(a.get_text(strip=True)) if a else 0,'permalinkMatch':d['slug'] in r.url}),flush=True)
+              except Exception as e: print('BV_PUBLIC '+json.dumps({'id':d['id'],'error':str(e)}),flush=True)
+          with concurrent.futures.ThreadPoolExecutor(max_workers=5) as e:list(e.map(http,items))
+          with sync_playwright() as p:
+              b=p.chromium.launch(headless=True,args=['--no-sandbox'])
+              for d in items:
+                  for w in [390,1440]:
+                      ctx=b.new_context(viewport={'width':w,'height':900})
+                      page=ctx.new_page()
+                      try:
+                          res=page.goto(d['url'],wait_until='domcontentloaded',timeout=25000)
+                          page.evaluate("document.querySelectorAll('img').forEach(i=>i.loading='eager');window.scrollTo(0,document.body.scrollHeight/2)")
+                          page.wait_for_timeout(1800)
+                          info=page.evaluate("""() => ({h1:document.querySelector('h1')?.innerText,overflow:document.documentElement.scrollWidth>document.documentElement.clientWidth,article:!!document.querySelector('article'),search:!!document.querySelector('form[role=search],input[type=search]'),images:[...document.querySelectorAll('article img,main img')].filter(x=>/canonical|country-chart|webp/i.test(x.src)).map(x=>({src:x.src,loaded:x.complete&&x.naturalWidth>0,width:x.getBoundingClientRect().width})),code:[...document.querySelectorAll('article code,main code')].map(x=>({wrap:getComputedStyle(x).whiteSpace,overflow:x.getBoundingClientRect().right>document.documentElement.clientWidth+1})),frames:[...document.querySelectorAll('iframe')].map(x=>x.src)})""")
+                          print('BV_BROWSER '+json.dumps({'id':d['id'],'viewport':w,'http':res.status,'url':page.url,**info}),flush=True)
+                      except Exception as e:print('BV_BROWSER '+json.dumps({'id':d['id'],'viewport':w,'error':str(e)}),flush=True)
+                      finally:ctx.close()
+              b.close()
+          PY
