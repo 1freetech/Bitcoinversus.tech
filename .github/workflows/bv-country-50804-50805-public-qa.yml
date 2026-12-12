@@ -1,0 +1,46 @@
+name: Country 50804 50805 public multimedia QA
+on:
+  push:
+    paths: ['.github/workflows/bv-country-50804-50805-public-qa.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - id: 50804
+            url: https://bitcoinversus.tech/2026/12/12/malawi-tnm-ai-summit-local-data-centers-december-2026/
+          - id: 50805
+            url: https://bitcoinversus.tech/2026/12/12/bosnia-herzegovina-sarajevo-distribution-grid-charges-december-2026/
+    steps:
+      - run: pip install requests playwright
+      - run: playwright install chromium
+      - env:
+          URL: ${{ matrix.url }}
+          POST_ID: ${{ matrix.id }}
+        run: |
+          timeout -k 5 65 python -u - <<'PY'
+          import os,json,requests
+          from playwright.sync_api import sync_playwright
+          url=os.environ['URL'];id=os.environ['POST_ID']
+          r=requests.get(url,timeout=(5,12));print('PUBLIC_HTTP',id,r.status_code,r.url,flush=True)
+          with sync_playwright() as pw:
+              b=pw.chromium.launch(headless=True,args=['--autoplay-policy=no-user-gesture-required'])
+              for w in [390,1280]:
+                  p=b.new_page(viewport={'width':w,'height':900});p.set_default_timeout(5000)
+                  try:
+                      resp=p.goto(url,wait_until='domcontentloaded',timeout=15000)
+                      a=p.locator('article').first
+                      v=a.locator('video').first
+                      v.scroll_into_view_if_needed();v.evaluate('(v)=>{v.muted=true;v.play().catch(()=>{})}')
+                      p.wait_for_timeout(2500);start=v.evaluate('(v)=>v.currentTime');p.wait_for_timeout(2500);end=v.evaluate('(v)=>v.currentTime')
+                      result=dict(id=id,width=w,http=resp.status,title=p.locator('h1').first.inner_text(),canonical=p.locator('link[rel=canonical]').get_attribute('href'),start=start,end=end,ready=v.evaluate('(v)=>v.readyState'),audio_bytes=v.evaluate('(v)=>v.webkitAudioDecodedByteCount'),overflow=p.evaluate('document.documentElement.scrollWidth>innerWidth'),images=a.locator('img').evaluate_all('(imgs)=>imgs.map(i=>({src:i.currentSrc,loaded:i.complete&&i.naturalWidth>0}))'))
+                      print('PUBLIC_VIDEO',json.dumps(result),flush=True)
+                  except Exception as e: print('PUBLIC_ERROR',id,w,str(e),flush=True)
+                  finally:p.close()
+              b.close()
+          PY
