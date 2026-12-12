@@ -1,0 +1,37 @@
+name: BV Samba MIT security lecture native preflight
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/bv-50955-mit-native-retest.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests playwright
+      - run: playwright install chromium
+      - run: |
+          python - <<'PY'
+          import json,requests
+          from playwright.sync_api import sync_playwright
+          src='https://upload.wikimedia.org/wikipedia/commons/transcoded/c/c7/Lecture_9_-_Security_and_Cryptography_%282020%29.webm/Lecture_9_-_Security_and_Cryptography_%282020%29.webm.360p.vp9.webm'
+          ua='BitcoinVersus.tech editorial QA/1.0 (https://bitcoinversus.tech/)'
+          r=requests.get(src,headers={'User-Agent':ua,'Range':'bytes=0-65535'},stream=True,timeout=30);print('BV_PROBE',r.status_code,r.headers.get('Content-Type'),flush=True);r.close()
+          with sync_playwright() as p:
+            b=p.chromium.launch(headless=True,args=['--autoplay-policy=no-user-gesture-required'])
+            for width in [390,1280]:
+              page=b.new_page(viewport={'width':width,'height':900},user_agent=ua)
+              url='https://bitcoinversus.tech/qa-local-native-video/'
+              page.route(url,lambda r:r.fulfill(status=200,content_type='text/html',body='<meta name="viewport" content="width=device-width"><video style="max-width:100%" controls autoplay muted src="'+src+'"></video>'))
+              page.goto(url,wait_until='domcontentloaded')
+              v=page.locator('video').first;v.evaluate('(v)=>{v.muted=true;v.play().catch(()=>{})}');page.wait_for_timeout(3000);start=v.evaluate('(v)=>v.currentTime');page.wait_for_timeout(3000);end=v.evaluate('(v)=>v.currentTime')
+              print('BV_PLAYER '+json.dumps(dict(width=width,start=start,end=end,playback=end>start,ready=v.evaluate('(v)=>v.readyState'),audioBytes=v.evaluate('(v)=>v.webkitAudioDecodedByteCount'),source=v.evaluate('(v)=>v.currentSrc'))),flush=True)
+              page.close()
+            b.close()
+          PY
