@@ -1,0 +1,64 @@
+name: Formal lessons alternate publisher video recovery
+on:
+  push:
+    paths: ['.github/workflows/lessons-50965-50969-video-recovery-v152.yml']
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    strategy:
+      fail-fast: false
+      matrix:
+        id: [50965,50968,50969]
+    steps:
+      - run: pip install requests beautifulsoup4 playwright && python -m playwright install chromium
+      - env:
+          PID: ${{ matrix.id }}
+        run: |
+          python -u - <<'PY'
+          import requests,json,re,os,html
+          from bs4 import BeautifulSoup
+          from playwright.sync_api import sync_playwright
+          pid=int(os.environ['PID'])
+          pages={50965:['https://updraft.cyfrin.io/courses/advanced-foundry/how-to-create-an-nft-collection/evm-encoding','https://ocw.mit.edu/courses/15-s12-blockchain-and-money-fall-2018/resources/session-6-smart-contracts-and-dapps/'],50968:['https://learn.microsoft.com/en-us/shows/getting-started-with-microsoft-powershell/objects-for-the-admin'],50969:['https://learn.microsoft.com/en-us/shows/csharp-for-beginners/language-integrated-query-linq-and-ienumerable-csharp-for-beginners']}[pid]
+          candidates={50965:[('iframe','https://www.youtube.com/embed/upVloLUw5Z0'),('iframe','https://www.youtube.com/embed/JPkgJwJHYSc'),('iframe','https://archive.org/embed/MIT15.S12F18/MIT15_S12F18_lec06_300k.mp4'),('video','https://archive.org/download/MIT15.S12F18/MIT15_S12F18_lec06_300k.mp4')],50968:[('iframe','https://www.youtube.com/embed/BI8uHrAVDpE'),('iframe','https://learn-video.azurefd.net/vod/player?show=getting-started-with-microsoft-powershell&ep=objects-for-the-admin')],50969:[('iframe','https://www.youtube.com/embed/4ro5UCqU0P4'),('iframe','https://learn-video.azurefd.net/vod/player?show=csharp-for-beginners&ep=language-integrated-query-linq-and-ienumerable-csharp-for-beginners')]}[pid]
+          for u in pages:
+              try:
+                  s=requests.get(u,timeout=15).text
+                  s=html.unescape(s.replace('\\/','/'))
+                  for x in re.findall(r'https?://[^\s"<>\\]+?\.(?:mp4|m3u8)(?:\?[^\s"<>\\]+)?',s):
+                      if ('microsoft' in x or 'azure' in x or 'akamaized' in x or 'archive.org' in x or 'cloudinary' in x) and ('video',x) not in candidates:candidates.append(('video',x))
+              except Exception as e:print('DISCOVERY_ERROR',str(e),flush=True)
+          print('CANDIDATES '+json.dumps(candidates),flush=True)
+          with sync_playwright() as pw:
+              b=pw.chromium.launch(headless=True,args=['--autoplay-policy=no-user-gesture-required'])
+              for kind,u in candidates[:12]:
+                  p=b.new_page(viewport={'width':390,'height':900})
+                  out={'id':pid,'kind':kind,'url':u,'playback':False}
+                  try:
+                      src=html.escape(u,quote=True)
+                      el=f'<video controls muted playsinline style="width:100%" src="{src}"></video>' if kind=='video' else f'<iframe style="width:100%;height:220px" allow="autoplay; fullscreen; encrypted-media" allowfullscreen src="{src}"></iframe>'
+                      origin='https://bitcoinversus.tech/qa-local-lesson-candidate/'
+                      p.route(origin,lambda r:r.fulfill(status=200,content_type='text/html',body='<html><head><meta name="viewport" content="width=device-width,initial-scale=1"></head><body>'+el+'</body></html>'))
+                      p.goto(origin,wait_until='domcontentloaded',timeout=20000);p.wait_for_timeout(2500)
+                      for f in p.frames:
+                          for sel in ['.vjs-big-play-button','button[aria-label="Play"]','button[title="Play"]','.ytp-large-play-button']:
+                              try:
+                                  q=f.locator(sel).first
+                                  if q.count() and q.is_visible():q.click(timeout=700)
+                              except:pass
+                          try:
+                              v=f.locator('video').first
+                              if v.count():
+                                  v.evaluate('(v)=>{v.muted=true;v.play().catch(()=>{})}')
+                                  t=v.evaluate('(v)=>v.currentTime');p.wait_for_timeout(3000);end=v.evaluate('(v)=>v.currentTime')
+                                  out.update(start=t,end=end,playback=end>t,frame=f.url)
+                                  if end>t:break
+                          except:pass
+                  except Exception as e:out['error']=str(e)[:300]
+                  print('CANDIDATEQA '+json.dumps(out),flush=True);p.close()
+                  if out['playback']:break
+              b.close()
+          PY
