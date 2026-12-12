@@ -1,0 +1,64 @@
+name: Verify public educational polarization demonstrations
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/lesson-50728-polarization-publisher-qa.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      matrix:
+        url: ['https://www.pbs.org/video/unit-6-segment-g-light-polarization-08f6h3/', 'https://www.gpb.org/physics-in-motion/unit-6/light-polarization', 'https://www.archive.org/download/MITlaser_demo/demo-7_300k.mp4', 'https://physics.weber.edu/amiri/physicsvideos/part2/polarization/default.asp']
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright && python -m playwright install chromium
+      - name: Check education video and available embed
+        env:
+          URL: ${{ matrix.url }}
+        run: |
+          python - <<'PY'
+          import json,os
+          from playwright.sync_api import sync_playwright
+          u=os.environ['URL']
+          with sync_playwright() as p:
+              b=p.chromium.launch(headless=True,args=['--autoplay-policy=no-user-gesture-required'])
+              page=b.new_page(viewport={'width':1200,'height':900})
+              out={'url':u,'playback':False}
+              try:
+                  r=page.goto(u,wait_until='domcontentloaded',timeout=25000)
+                  out.update(http=r.status if r else None,title=page.title())
+                  page.wait_for_timeout(4000)
+                  for sel in ['button[aria-label="Play"]','.vjs-big-play-button','button[title="Play"]','.play-button']:
+                      for f in page.frames:
+                          try:
+                              el=f.locator(sel).first
+                              if el.count() and el.is_visible():el.click(timeout=1500)
+                          except Exception:pass
+                  out['players']=[]
+                  out['iframes']=[];out['embedFields']=[]
+                  for f in page.frames:
+                      try:
+                          out['iframes'].extend(f.locator('iframe').evaluate_all('(els)=>els.map(e=>({src:e.src,title:e.title}))'))
+                          out['embedFields'].extend(f.locator('input,textarea').evaluate_all('(els)=>els.map(e=>e.value).filter(x=>x.includes("iframe")||x.includes("player")).slice(0,15)'))
+                          for v in f.locator('video').all()[:4]:
+                              try:
+                                  v.evaluate('(v)=>{v.muted=true;v.play().catch(()=>{})}')
+                                  start=v.evaluate('(v)=>v.currentTime')
+                                  page.wait_for_timeout(3000)
+                                  end=v.evaluate('(v)=>v.currentTime')
+                                  out['players'].append({'frame':f.url,'start':start,'end':end,'playback':end>start})
+                                  out['playback']|=end>start
+                              except Exception:pass
+                      except Exception:pass
+                  if 'weber.edu' in u:out['mediaLinks']=page.locator('a').evaluate_all('(els)=>els.map(e=>({url:e.href,onclick:e.getAttribute("onclick")})).filter(x=>/mp4|video/i.test(JSON.stringify(x))).slice(0,20)')
+              except Exception as e:out['error']=str(e)
+              print('POLQA '+json.dumps(out),flush=True)
+              b.close()
+          PY
