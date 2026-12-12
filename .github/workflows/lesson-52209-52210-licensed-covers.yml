@@ -18,7 +18,7 @@ jobs:
           from PIL import Image,ImageOps
           root='editorial/assets/2026-12-12-52209-52210'
           os.makedirs(root,exist_ok=True)
-          s=requests.Session();s.headers['User-Agent']='BitcoinVersus.tech editorial media preparation'
+          s=requests.Session();s.headers['User-Agent']='BitcoinVersus.tech editorial image preparation (contact: https://bitcoinversus.tech/)'
           def get(u):
               r=s.get(u,timeout=35);r.raise_for_status();return r.content
           raw=get('https://bitcoinversus.tech/wp-content/uploads/2026/11/bitcoinversus-neon-green-black-watermark.png')
@@ -29,7 +29,13 @@ jobs:
           for pid,name,author,license in items:
               title=name.replace(' ','_');h=hashlib.md5(title.encode()).hexdigest()
               url='https://upload.wikimedia.org/wikipedia/commons/'+h[0]+'/'+h[:2]+'/'+quote(title)
-              source=get(url);im=ImageOps.exif_transpose(Image.open(io.BytesIO(source))).convert('RGB')
+              source=None
+              for u in [url,'https://upload.wikimedia.org/wikipedia/commons/thumb/'+h[0]+'/'+h[:2]+'/'+quote(title)+'/1280px-'+quote(title)]:
+                  try:
+                      source=get(u);break
+                  except Exception as e:print('SOURCE RETRY '+str(e),flush=True)
+              if source is None:raise RuntimeError('Unable to retrieve licensed photograph '+title)
+              im=ImageOps.exif_transpose(Image.open(io.BytesIO(source))).convert('RGB')
               cover=ImageOps.fit(im,(1200,630),method=Image.Resampling.LANCZOS);cover.paste(mark,(0,530))
               fn=f'{root}/{pid}-cover.webp';cover.save(fn,format='WEBP',quality=89,method=6)
               b=open(fn,'rb').read();record=dict(id=pid,file=fn,source='https://commons.wikimedia.org/wiki/File:'+quote(title),author=author,license=license,sha256=hashlib.sha256(b).hexdigest(),size=[1200,630]);manifest.append(record);print('COVER '+json.dumps(record),flush=True)
