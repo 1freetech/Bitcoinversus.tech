@@ -1,0 +1,54 @@
+name: Five lesson signed-out publication QA
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/lesson-public-47514-49825.yml']
+permissions:
+  contents: read
+jobs:
+  public:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install beautifulsoup4 playwright && python -m playwright install chromium
+      - name: Verify public content and responsive viewport
+        run: |
+          python - <<'PY'
+          import urllib.request, json, concurrent.futures, re, pathlib, base64
+          from bs4 import BeautifulSoup
+          from playwright.sync_api import sync_playwright
+          targets=json.loads("[{\"id\":47514,\"link\":\"https://bitcoinversus.tech/2026/12/12/osdctc-026-telemetry-freshness-heartbeats-quality-flags/\",\"title\":\"OSDCTC.026: Data Center Telemetry Freshness — Heartbeats, Quality Flags and Stale Readings\",\"featured_media\":49946},{\"id\":49822,\"link\":\"https://bitcoinversus.tech/2026/12/12/osdcec-025-cooling-coil-approach-temperature-sensor-validation/\",\"title\":\"OSDCEC.025: Cooling Coil Approach Temperature — Air-Water Boundaries and Sensor Validation\",\"featured_media\":49947},{\"id\":49823,\"link\":\"https://bitcoinversus.tech/2026/12/12/osfotc-027-otdr-launch-receive-fibers-end-connections/\",\"title\":\"OSFOTC.027: OTDR Launch and Receive Fibers — Measuring Both End Connections\",\"featured_media\":49948},{\"id\":47518,\"link\":\"https://bitcoinversus.tech/2026/12/12/osfoec-022-statistical-pmd-mixed-span-rss-budget/\",\"title\":\"OSFOEC.022: Statistical Polarization-Mode Dispersion — Mixed-Span Root-Sum-Square Budgets\",\"featured_media\":49949},{\"id\":49825,\"link\":\"https://bitcoinversus.tech/2026/12/12/osftc-026-mcu-reset-cause-flags-capture-clear-boot-evidence/\",\"title\":\"OSFTC.026: MCU Reset-Cause Flags — Capture, Clear and Correlate Boot Evidence\",\"featured_media\":49950}]")
+          def check(t):
+              try:
+                  with urllib.request.urlopen(urllib.request.Request(t['link'],headers={'User-Agent':'Mozilla/5.0'}),timeout=25) as r:
+                      soup=BeautifulSoup(r.read(),'html.parser');h=soup.find('h1'); heading=h.get_text(' ',strip=True) if h else ''
+                      return dict(id=t['id'],http=r.status,url=r.geturl(),heading=heading,match=t['title'].split(':')[0] in heading,iframes=len(soup.select('iframe')),password=bool(soup.select('.post-password-form')))
+              except Exception as e:return dict(id=t['id'],error=str(e))
+          with concurrent.futures.ThreadPoolExecutor(max_workers=5) as pool:
+              for result in pool.map(check,targets):print('PUBLICQA '+json.dumps(result),flush=True)
+          out=pathlib.Path('review');out.mkdir(exist_ok=True)
+          with sync_playwright() as pw:
+              b=pw.chromium.launch(headless=True)
+              for t in targets:
+                  for w in [390,1200]:
+                      p=b.new_page(viewport={'width':w,'height':900})
+                      try:
+                          resp=p.goto(t['link'],wait_until='domcontentloaded',timeout=25000)
+                          p.wait_for_timeout(1000)
+                          result=p.evaluate("""() => ({heading:document.querySelector('h1')?.innerText,scroll:document.documentElement.scrollWidth,viewport:innerWidth,images:[...document.querySelectorAll('article img')].length,iframe:document.querySelectorAll('article iframe').length})""")
+                          print('VIEWQA '+json.dumps(dict(id=t['id'],width=w,http=resp.status if resp else None,**result)),flush=True)
+                          p.screenshot(path=str(out/f"{t['id']}-{w}.png"),full_page=False,timeout=12000)
+                      except Exception as e:print('VIEWQA '+json.dumps(dict(id=t['id'],width=w,error=str(e))),flush=True)
+                      finally:p.close()
+              b.close()
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: publication-viewports
+          path: review/
+          if-no-files-found: ignore
