@@ -1,0 +1,51 @@
+name: BV final public verification 51582-51586
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/bv-51582-51586-public-verification.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  public:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright requests
+      - run: python -m playwright install chromium
+      - run: |
+          python - <<'PY'
+          import concurrent.futures,json,requests
+          from playwright.sync_api import sync_playwright
+          base='https://bitcoinversus.tech/2026/12/12/'
+          posts={51582:'french-guiana-lumalink-2100-km-submarine-cable-europe-december-2026/',51583:'papua-new-guinea-adb-20-million-energy-project-readiness-december-2026/',51584:'south-africa-1040mw-solar-200mw-battery-commercial-close-gas-rfp-december-2026/',51586:'doe-digital-infrastructure-innovation-forum-data-center-grid-water-december-2026/'}
+          def check(item):
+            i,slug=item
+            url=base+slug
+            results=[]
+            try:
+              with sync_playwright() as p:
+                b=p.chromium.launch(args=['--autoplay-policy=no-user-gesture-required'])
+                for w in (390,1280):
+                  page=b.new_page(viewport={'width':w,'height':900})
+                  r=page.goto(url,wait_until='domcontentloaded',timeout=25000)
+                  video=page.locator('article video').first
+                  video.wait_for(timeout=10000)
+                  video.evaluate('(v)=>{v.muted=true;v.play().catch(()=>{});}')
+                  try: page.wait_for_function("document.querySelector('article video').currentTime>1",timeout=15000)
+                  except Exception: pass
+                  v=video.evaluate("(v)=>({src:v.currentSrc||v.src,time:v.currentTime,ready:v.readyState,error:v.error?.message||'',audio:v.webkitAudioDecodedByteCount||0})")
+                  info=page.evaluate("""() => ({title:document.title,overflow:document.documentElement.scrollWidth>innerWidth,canonical:document.querySelector('link[rel=canonical]')?.href,headings:document.querySelectorAll('h1').length,article:!!document.querySelector('article'),images:[...document.querySelectorAll('article img')].map(x=>({src:x.currentSrc||x.src,complete:x.complete,naturalWidth:x.naturalWidth}))})""")
+                  ok=r.status==200 and v['time']>1 and v['ready']>=2 and not info['overflow'] and info['article'] and info['canonical']==url
+                  print('BV_PUBLIC '+json.dumps(dict(id=i,viewport=w,status=r.status,pass_qa=ok,video=v,**info)),flush=True)
+                  results.append(ok)
+                  page.close()
+                b.close()
+            except Exception as e: print('BV_ERROR '+json.dumps(dict(id=i,error=str(e))),flush=True);return False
+            return len(results)==2 and all(results)
+          with concurrent.futures.ThreadPoolExecutor(max_workers=4) as ex: results=list(ex.map(check,posts.items()))
+          assert all(results), 'Public functional QA failed'
+          PY
