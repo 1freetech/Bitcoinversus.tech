@@ -1,0 +1,79 @@
+name: Lesson playback QA 49648-49656
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/lesson-playback-49648-49656-v149.yml']
+permissions:
+  contents: read
+jobs:
+  playback:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install playwright && python -m playwright install chromium
+      - name: Official embedded player and hosted-byte checks
+        run: |
+          python - <<'PY'
+          import json, urllib.request, hashlib, concurrent.futures, threading
+          from http.server import ThreadingHTTPServer,BaseHTTPRequestHandler
+          from playwright.sync_api import sync_playwright
+          assets=json.loads("[{\"id\":49648,\"kind\":\"cover\",\"filename\":\"49648-cover-v149.webp\",\"credit\":\"Programming workspace — Preply.com Images, CC BY 2.0\",\"source\":\"https://bitcoinversus.tech/wp-content/uploads/2026/12/44836-context-photo-1.jpg\",\"sha256\":\"467df74d4749eb7b7f333cb41a6ad1659fc63aa0f9aac7d1639bcfdf09f6a474\",\"size\":[1200,630],\"bytes\":27802},{\"id\":49648,\"kind\":\"photo\",\"filename\":\"49648-photo-v149.webp\",\"credit\":\"Code photograph — Martin Vorel, CC BY-SA 4.0\",\"source\":\"https://bitcoinversus.tech/wp-content/uploads/2026/12/osjavascript009-code-photo.jpg\",\"sha256\":\"036674c731d16e1d6fbb21ecf0a6c6cd184fad45cbeddaeb41cbcb110c51b6e4\",\"size\":[1200,800],\"bytes\":110856},{\"id\":49650,\"kind\":\"cover\",\"filename\":\"49650-cover-v149.webp\",\"credit\":\"Networked servers — Derrick Coetzee, CC0\",\"source\":\"https://bitcoinversus.tech/wp-content/uploads/2026/12/osgo009-nersc-rack.jpg\",\"sha256\":\"cb298c315a0068cd883a2dc40c50f0fa204fb49288397aa79621f79da1e6f5c2\",\"size\":[1200,630],\"bytes\":42796},{\"id\":49650,\"kind\":\"photo\",\"filename\":\"49650-photo-v149.webp\",\"credit\":\"Mac Studio workstation — AzureSaturn, CC0\",\"source\":\"https://bitcoinversus.tech/wp-content/uploads/2026/12/mac-studio-azuresaturn-cc0.jpg\",\"sha256\":\"0b1ce8f56b1674d87c63f7d9e53306cfb8157e120de5a459c545ea67ddbfda89\",\"size\":[1200,800],\"bytes\":94322},{\"id\":49652,\"kind\":\"cover\",\"filename\":\"49652-cover-v149.webp\",\"credit\":\"Xeon workstation — Notdjey, CC BY 2.0\",\"source\":\"https://bitcoinversus.tech/wp-content/uploads/2026/12/notdjey-xeon-workstation-2019.jpg\",\"sha256\":\"833881b708904d6d2b9acbdde87a9440ee5fa731bf366ad670471edcd366cc0b\",\"size\":[1200,630],\"bytes\":27184},{\"id\":49652,\"kind\":\"photo\",\"filename\":\"49652-photo-v149.webp\",\"credit\":\"Technician with laptop — Derrick Coetzee, CC0\",\"source\":\"https://bitcoinversus.tech/wp-content/uploads/2026/12/ossql011-nersc-technician-coetzee.jpg\",\"sha256\":\"556fbc54a265c8fb77d06ac6af73f5bfe3794f6d13ce260b279e03ddfb4eb170\",\"size\":[1200,800],\"bytes\":69458},{\"id\":49654,\"kind\":\"cover\",\"filename\":\"49654-cover-v149.webp\",\"credit\":\"Optical patch panel — Fabienne Serriere, CC BY-SA 3.0\",\"source\":\"https://bitcoinversus.tech/wp-content/uploads/2026/12/ams-ix-fiber-patch-panel-fabienne-serriere.jpg\",\"sha256\":\"d56edfff86ee89a53f4baa7af0fda8e6773325438a7330b89edd622e98e27d2d\",\"size\":[1200,630],\"bytes\":64950},{\"id\":49654,\"kind\":\"photo\",\"filename\":\"49654-photo-v149.webp\",\"credit\":\"Optical distribution frame — Adamantios, CC BY-SA 3.0\",\"source\":\"https://bitcoinversus.tech/wp-content/uploads/2026/12/optical-distribution-frame-adamantios-2007.jpg\",\"sha256\":\"e20142fd53806415bc5160658ab4a90d5c4c2e26282ea01f481bf2d99250b2aa\",\"size\":[1200,800],\"bytes\":104856},{\"id\":49656,\"kind\":\"cover\",\"filename\":\"49656-cover-v149.webp\",\"credit\":\"Linux workstation — Kowalski7cc, CC0\",\"source\":\"https://bitcoinversus.tech/wp-content/uploads/2026/12/ospython052-linux-laptop-kowalski7cc.jpg\",\"sha256\":\"9ffbf944eac98983cd3e8f2b23f29abe42253d53de69c1704ece1616af76b93e\",\"size\":[1200,630],\"bytes\":55528},{\"id\":49656,\"kind\":\"photo\",\"filename\":\"49656-photo-v149.webp\",\"credit\":\"Laptop keyboard — Sa’Adat-E-Zubaire, CC0\",\"source\":\"https://bitcoinversus.tech/wp-content/uploads/2026/12/windows059-hp-probook-keyboard.jpg\",\"sha256\":\"e37b6203f6447b846ade3ee690412cb6e77e3fc21de4845adaccafbf0477798a\",\"size\":[1200,800],\"bytes\":76416},{\"id\":49648,\"kind\":\"photo2\",\"filename\":\"49648-photo2-v149.webp\",\"credit\":\"Desktop workstation — Nenad Stojković, CC BY 2.0\",\"source\":\"https://bitcoinversus.tech/wp-content/uploads/2026/12/47552-desktop-source-photo.jpg\",\"sha256\":\"37aaece2703ed0498b5f8dd0994f744d4c197606fb75e6a7454ace5efef1ef4a\",\"size\":[1200,800],\"bytes\":57598},{\"id\":49650,\"kind\":\"photo2\",\"filename\":\"49650-photo2-v149.webp\",\"credit\":\"Core routers — Patrick Finnegan, CC BY 2.0\",\"source\":\"https://bitcoinversus.tech/wp-content/uploads/2026/12/45455-network-core-routers.jpg\",\"sha256\":\"3168581f20940a6d87455b5af1d342a5b1de5b46ece605e1e95cb122b6566c9c\",\"size\":[1200,800],\"bytes\":94738},{\"id\":49652,\"kind\":\"photo2\",\"filename\":\"49652-photo2-v149.webp\",\"credit\":\"Server and network rack — Jan Prucha, CC BY-SA 3.0\",\"source\":\"https://bitcoinversus.tech/wp-content/uploads/2026/12/cardano-node-infrastructure-reference-server-rack.jpg\",\"sha256\":\"8fa024846a97c710020556b16a7b2d21d6de239e98cd9f317501fdf64a1f19ed\",\"size\":[1200,800],\"bytes\":44992},{\"id\":49654,\"kind\":\"photo2\",\"filename\":\"49654-photo2-v149.webp\",\"credit\":\"Cisco router — Maraguache, CC BY-SA 4.0\",\"source\":\"https://bitcoinversus.tech/wp-content/uploads/2026/12/osntc054-cisco-router-maraguache.jpg\",\"sha256\":\"3b3a569ef239f59b1e3dceb026cba1695a6ede785010cdc12f0604fc8214bb84\",\"size\":[1200,800],\"bytes\":60232},{\"id\":49656,\"kind\":\"photo2\",\"filename\":\"49656-photo2-v149.webp\",\"credit\":\"Laptop code — Negative Space, CC0\",\"source\":\"https://bitcoinversus.tech/wp-content/uploads/2026/12/47227-programming-original.jpg\",\"sha256\":\"74421dc832f8a109aa93d14b5d7efe3959637b0fb78c393b16bcf6428ebfc5aa\",\"size\":[1200,800],\"bytes\":40648}]")
+          videos=json.loads("[[49648,\"xpjvY45Hbyg\"],[49648,\"js6YPbb4cQk\"],[49650,\"2cxmJUJ2Ge0\"],[49650,\"TBZ-m9h4Ymo\"],[49652,\"_pUdL4w9E7k\"],[49652,\"T66PB-Kn0kE\"],[49654,\"xyCvZw1EVaw\"],[49654,\"mOfFXDRnObs\"],[49656,\"0pvRERj-kjs\"],[49656,\"eRDbueg4mn0\"]]")
+          def asset(a):
+              try:
+                  u=f"https://bitcoinversus.tech/wp-content/uploads/2026/12/{a['id']}-{a['kind']}-v149.webp"
+                  with urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':'BitcoinVersus.tech editorial QA'}),timeout=15) as r:
+                      b=r.read();return dict(a,http=r.status,match=hashlib.sha256(b).hexdigest()==a['sha256'])
+              except Exception as e:return dict(a,error=str(e))
+          with concurrent.futures.ThreadPoolExecutor(max_workers=10) as pool:
+              for a in pool.map(asset,assets):print('ASSETQA '+json.dumps(a),flush=True)
+          links=json.loads("[\"https://bitcoinversus.tech/2026/12/11/osjava-017-map-computeifabsent-lazy-initialization-collection-grouping/\",\"https://bitcoinversus.tech/2026/12/11/osjava-016-optional-map-flatmap-lazy-defaults/\",\"https://bitcoinversus.tech/2026/12/11/osjava-015-comparator-chaining-primary-keys-tie-breakers/\",\"https://bitcoinversus.tech/2026/12/11/osdotnet-010-linked-cancellation-tokens-caller-deadlines/\",\"https://bitcoinversus.tech/2026/12/11/osgo-013-sync-oncevalue-lazy-initialization-concurrent-callers/\",\"https://bitcoinversus.tech/2026/12/11/osgo-012-errors-join-multiple-failure-causes/\",\"https://bitcoinversus.tech/2026/12/08/osgo-011-error-wrapping-errors-is-as/\",\"https://bitcoinversus.tech/2026/12/11/oschefinfra-009-resource-retries-transient-failures-bounded-attempts/\",\"https://bitcoinversus.tech/2026/12/11/oschefinfra-008-why-run-preview-convergence-proposed-changes/\",\"https://bitcoinversus.tech/2026/12/07/oschefinfra-007-resource-guards-idempotence-drift/\",\"https://bitcoinversus.tech/2026/12/05/oschefinfra-006-chef-custom-resources-properties-unified-mode/\",\"https://bitcoinversus.tech/2026/12/11/osfotc-025-optical-loss-reference-methods-measurement-boundaries/\",\"https://bitcoinversus.tech/2026/12/11/osfotc-024-optical-loss-acceptance-margins-measurement-uncertainty/\",\"https://bitcoinversus.tech/2026/12/11/osfotc-023-reference-test-cord-verification-substitution-repeatability/\",\"https://bitcoinversus.tech/2026/12/10/osfotc-021-bidirectional-otdr-event-loss-apparent-gainers/\",\"https://bitcoinversus.tech/2026/12/11/linux-command-78-readlink-stored-symlink-targets-dangling-references/\",\"https://bitcoinversus.tech/2026/12/11/linux-command-77-mktemp-secure-temporary-files-directories/\",\"https://bitcoinversus.tech/2026/12/11/linux-command-76-realpath-canonical-paths-symbolic-links/\",\"https://bitcoinversus.tech/2026/12/08/linux-command-75-stat-inodes-hard-links-file-metadata/\"]")
+          socials=json.loads("[[49648,\"https://www.reddit.com/r/java/comments/1l5omfb\"],[49650,\"https://www.reddit.com/r/golang/comments/1rhzdxd/what_cancelled_my_go_context/\"],[49652,\"https://www.reddit.com/r/devops/comments/iu9di3\"],[49654,\"https://www.reddit.com/r/FiberOptics/comments/1m8lsll\"],[49656,\"https://bsky.app/profile/distrowatch.mastodon.social.ap.brid.gy/post/3mvkoryw22cb2\"]]")
+          def urlqa(u):
+              try:
+                  with urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':'Mozilla/5.0'}),timeout=15) as r:return {'url':u,'http':r.status}
+              except Exception as e:return {'url':u,'error':str(e)}
+          with concurrent.futures.ThreadPoolExecutor(max_workers=12) as pool:
+              for a in pool.map(urlqa,links):print('LINKQA '+json.dumps(a),flush=True)
+          import urllib.parse
+          for pid,vid in videos:
+              print('OEMBED '+json.dumps(dict(id=pid,video=vid,**urlqa('https://www.youtube.com/oembed?'+urllib.parse.urlencode({'url':'https://www.youtube.com/watch?v='+vid,'format':'json'})))),flush=True)
+          for pid,u in socials:
+              endpoint=('https://www.reddit.com/oembed?url='+urllib.parse.quote(u,safe='')) if 'reddit.com' in u else ('https://embed.bsky.app/oembed?url='+urllib.parse.quote(u,safe=''))
+              print('SOCIALQA '+json.dumps(dict(id=pid,**urlqa(endpoint))),flush=True)
+          allowed={v for _,v in videos}
+          class Handler(BaseHTTPRequestHandler):
+              def do_GET(self):
+                  vid=self.path.strip('/').split('?')[0]
+                  if vid not in allowed: self.send_error(404);return
+                  content="""<!doctype html><html><head><meta name="referrer" content="strict-origin-when-cross-origin"></head><body><div id="player"></div><script>window.ev=[];function onYouTubeIframeAPIReady(){window.player=new YT.Player('player',{width:960,height:540,videoId:VIDEO,playerVars:{origin:location.origin,playsinline:1},events:{onReady:e=>{ev.push('ready');e.target.mute();e.target.playVideo()},onStateChange:e=>ev.push(e.data),onError:e=>ev.push('error:'+e.data)}})}</script><script src="https://www.youtube.com/iframe_api"></script></body></html>""".replace('VIDEO',json.dumps(vid))
+                  self.send_response(200);self.send_header('Content-Type','text/html');self.end_headers();self.wfile.write(content.encode())
+          srv=ThreadingHTTPServer(('127.0.0.1',0),Handler);threading.Thread(target=srv.serve_forever,daemon=True).start()
+          with sync_playwright() as pw:
+              b=pw.chromium.launch(headless=True,args=['--autoplay-policy=no-user-gesture-required'])
+              c=b.new_context(viewport={'width':1280,'height':720})
+              pages=[]
+              for pid,vid in videos:
+                  p=c.new_page()
+                  try:
+                      p.goto(f'http://127.0.0.1:{srv.server_port}/{vid}',wait_until='domcontentloaded',timeout=15000)
+                      pages.append((pid,vid,p))
+                  except Exception as e:print('PLAYQA '+json.dumps(dict(id=pid,video=vid,error=str(e))),flush=True);p.close()
+              for pid,vid,p in pages:
+                  try:
+                      p.wait_for_timeout(1500)
+                      def state():
+                          return p.evaluate("() => ({events:window.ev, time:window.player?.getCurrentTime?.(), state:window.player?.getPlayerState?.(), duration:window.player?.getDuration?.()})")
+                      a=state();p.wait_for_timeout(2500);d=state()
+                      frames=[f for f in p.frames if 'youtube.com/embed' in f.url]
+                      error=frames[0].locator('body').inner_text(timeout=2000)[:250] if frames and not d.get('duration') else None
+                      print('PLAYQA '+json.dumps(dict(id=pid,video=vid,start=a,end=d,advanced=(d.get('time') or 0)>(a.get('time') or 0),frameError=error)),flush=True)
+                  except Exception as e: print('PLAYQA '+json.dumps(dict(id=pid,video=vid,error=str(e))),flush=True)
+                  finally:p.close()
+              b.close()
+          srv.shutdown()
+          PY
