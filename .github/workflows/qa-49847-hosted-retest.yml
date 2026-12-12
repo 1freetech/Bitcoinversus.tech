@@ -1,0 +1,22 @@
+name: QA 49847 hosted retest
+on:
+  push:
+    paths:
+      - '.github/workflows/qa-49847-hosted-retest.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - run: pip install requests pillow
+      - run: |
+          python - <<'PY'
+          import requests,hashlib
+          from PIL import Image
+          from io import BytesIO
+          for f,h in [('cover','52765d132694e888ecc60de4307ffe3b29fa52756c58582f7ba4f1c6104fa824'),('photo-1','47ed266c3afb99d92b6ae270d90bc690f8b484cb0af1ee73203de37746a02a89'),('photo-2','1c632b02475e866b2734ab25bd7e41c9dd16fd931824f4f1debb3a3bcfbf6d15')]:
+              r=requests.get('https://bitcoinversus.tech/wp-content/uploads/2026/12/bv-49847-'+f+'-canonical.webp',timeout=20);r.raise_for_status(); im=Image.open(BytesIO(r.content));im.load();print('HOSTED',f,r.status_code,im.format,im.size,hashlib.sha256(r.content).hexdigest()==h)
+          for d,slug in [('11','mit-meridian-robot-localization-aerial-imagery-december-2026'),('10','samsung-kt-skt-ai-ran-industrial-robot-shipyard-petrochemical-december-2026'),('11','ntt-toshiba-cloud-plc-900km-optical-control-december-2026'),('11','nexcom-robowiz-us-robotics-ecosystem-partners-december-2026')]:
+              r=requests.get('https://bitcoinversus.tech/2026/12/'+d+'/'+slug+'/',timeout=15);print('LINK',r.status_code,slug)
+          PY
