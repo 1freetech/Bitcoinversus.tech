@@ -1,0 +1,43 @@
+name: BV 51585 direct media and hosted cover
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/bv-51585-direct-media.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests pillow beautifulsoup4
+      - run: |
+          python - <<'PY'
+          import requests,hashlib,io,re
+          from PIL import Image
+          from bs4 import BeautifulSoup
+          h={'User-Agent':'BitcoinVersus editorial QA/1.0'}
+          def fetch(u):return requests.get(u,headers=h,timeout=15)
+          cover=fetch('https://bitcoinversus.tech/wp-content/uploads/2026/12/bv-51585-rubin-canonical-cover.webp');cover.raise_for_status()
+          mark=fetch('https://bitcoinversus.tech/wp-content/uploads/2026/11/bitcoinversus-neon-green-black-watermark.png');mark.raise_for_status()
+          m=Image.open(io.BytesIO(mark.content)).convert('RGB').resize((180,60),Image.Resampling.LANCZOS)
+          im=Image.open(io.BytesIO(cover.content)).convert('RGB')
+          print('HOSTED_COVER',im.size,hashlib.sha256(cover.content).hexdigest(),im.crop((16,554,196,614)).tobytes()==m.tobytes(),flush=True)
+          for page in ['https://rubinobservatory.org/gallery/collections/news-videos/noirlab2631b','https://rubinobservatory.org/gallery/collections/news-videos/noirlab2631a','https://www.lsst.org/gallery/videos','https://www6.slac.stanford.edu/media/how-rubin-observatory-maps-universe-every-night']:
+              try:
+                  r=fetch(page);print('PAGE',r.status_code,r.url,flush=True)
+                  soup=BeautifulSoup(r.text,'html.parser')
+                  for a in soup.find_all(['a','video','source']):
+                      u=a.get('href') or a.get('src') or ''
+                      if re.search(r'\.mp4|\.webm|download.video',u,re.I):print('VIDEO_LINK',u,a.get_text(strip=True)[:150],flush=True)
+                  for u in set(re.findall(r'https?[^"<>\\\s]+?\.(?:mp4|webm)',r.text,re.I)): print('VIDEO_LINK',u,flush=True)
+              except Exception as e: print('ERROR',str(e),flush=True)
+          for u in ['https://storage.noirlab.edu/media/archives/videos/hd_1080p/noirlab2631a.mp4','https://storage.noirlab.edu/media/archives/videos/hd_720p/noirlab2631a.mp4','https://storage.noirlab.edu/media/archives/videos/hd_1080p/noirlab2631b.mp4']:
+              try:
+                  r=requests.get(u,headers={**h,'Range':'bytes=0-1023'},stream=True,timeout=15);print('CANDIDATE',r.status_code,r.headers.get('content-type'),r.url,flush=True);r.close()
+              except Exception as e:print('ERROR',str(e),flush=True)
+          PY
