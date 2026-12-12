@@ -1,0 +1,172 @@
+name: BV subject-specific original editorial covers 49850-49855
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/bv-49850-49855-editorial-covers.yml']
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    strategy:
+      fail-fast: false
+      matrix:
+        post: [49850,49852,49854,49855]
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install Pillow
+      - name: Render original editorial illustration
+        env:
+          POST: ${{ matrix.post }}
+        run: |
+          python - <<'PY'
+          import base64,hashlib,io,json,os,pathlib,urllib.request,math
+          from PIL import Image,ImageDraw,ImageFont
+          post=int(os.environ["POST"])
+          S=2
+          W,H=1200,630
+          im=Image.new("RGB",(W*S,H*S),"#090f18")
+          d=ImageDraw.Draw(im)
+          def rect(x,y,w,h,fill,outline=None,rad=0,width=1):
+              b=tuple(int(v*S) for v in (x,y,x+w,y+h))
+              if rad:d.rounded_rectangle(b,radius=rad*S,fill=fill,outline=outline,width=width*S)
+              else:d.rectangle(b,fill=fill,outline=outline,width=width*S)
+          def line(pts,fill,width=2):
+              d.line([(int(x*S),int(y*S)) for x,y in pts],fill=fill,width=width*S,joint="curve")
+          def circle(x,y,r,fill,outline=None,width=1):
+              d.ellipse(tuple(int(v*S) for v in (x-r,y-r,x+r,y+r)),fill=fill,outline=outline,width=width*S)
+          def poly(pts,fill,outline=None):
+              d.polygon([(int(x*S),int(y*S)) for x,y in pts],fill=fill,outline=outline)
+          def text(x,y,txt,size=24,color="#f1f5f9",bold=False):
+              f=ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans"+("-Bold" if bold else "")+".ttf",size*S)
+              d.text((x*S,y*S),txt,font=f,fill=color)
+          def grid():
+              for x in range(0,1200,40):line([(x,0),(x,550)],"#121f2a",1)
+              for y in range(0,550,40):line([(0,y),(1200,y)],"#121f2a",1)
+          grid()
+          G="#39ff14"; CY="#66d9ef"; GR="#93a6bb"; WH="#f5f7fa"; DARK="#121e2d"
+          rect(42,42,8,82,G)
+          text(65,43,"ENGINEERING  /  EDITORIAL ILLUSTRATION",16,GR,True)
+          if post==49850:
+              text(65,92,"LPDDR6",66,WH,True)
+              text(68,174,"Automotive memory",30,G,True)
+              text(68,230,"High-bandwidth embedded computing",20,GR)
+              # cutaway conceptual automotive compute board
+              rect(480,76,666,430,"#164135","#387e63",rad=28,width=3)
+              for x in range(516,1130,28):
+                  for y in range(100,495,28):circle(x,y,1.6,"#528577")
+              for x,y in [(560,120),(560,343),(935,120),(935,343)]:
+                  rect(x,y,135,92,"#101923","#7fa9b4",rad=9,width=2)
+                  for a in range(8):
+                      line([(x+11+a*15,y-7),(x+11+a*15,y)],"#d1bd82",3)
+                      line([(x+11+a*15,y+92),(x+11+a*15,y+99)],"#d1bd82",3)
+                  text(x+17,y+34,"DRAM",20,CY,True)
+              rect(745,210,150,145,"#182939","#cbd5e1",rad=11,width=3)
+              text(772,247,"SoC",34,WH,True);text(765,294,"compute",16,GR)
+              for x,y in [(695,166),(695,389),(935,166),(935,389)]:
+                  x2=745 if x<745 else 895
+                  for j in range(4):
+                      line([(x,y+j*5),(x2+(12 if x2==745 else -12),y+j*5),(x2+(12 if x2==745 else -12),245+j*12),(x2,245+j*12)],G,2)
+              text(68,352,"Conceptual architecture",19,GR)
+              text(68,381,"Not a product photograph",19,GR)
+          elif post==49852:
+              text(65,94,"AI RAN",62,WH,True)
+              text(68,174,"Radio network optimization",27,G,True)
+              text(68,229,"Software-enabled beamforming",20,GR)
+              # panel antenna and radio tower, distinct beams
+              line([(805,103),(805,475)],"#a6bbc9",12)
+              line([(755,475),(805,275),(855,475)],"#70899c",7)
+              line([(740,475),(870,475)],"#b5c5d1",6)
+              rect(766,116,36,126,"#b4c5cf",rad=6);rect(818,105,36,126,"#b4c5cf",rad=6)
+              for y in range(132,226,24):
+                  line([(776,y),(792,y)],"#384958",2);line([(828,y),(844,y)],"#384958",2)
+              # light beam paths
+              for j in range(4):
+                  line([(857,137+j*14),(1005+j*11,90+j*12),(1120,105+j*18)],CY,3)
+                  line([(857,182+j*13),(1000+j*11,264+j*10),(1120,290+j*15)],G,3)
+                  line([(857,226+j*8),(975+j*12,410+j*8),(1120,445+j*12)],"#ba9cff",3)
+              for x,y in [(1112,124),(1112,319),(1112,469)]:
+                  rect(x-16,y-26,32,54,"#0f1a27","#d6e2ec",rad=5,width=2);circle(x,y+18,2,WH)
+              rect(515,400,135,72,"#182a38",CY,rad=10,width=2);text(533,414,"AI",28,CY,True);text(533,448,"inference",14,WH)
+              line([(650,436),(735,436),(735,265),(766,265)],CY,3)
+              text(68,362,"Illustrative signal paths",19,GR)
+              text(68,392,"Not a coverage map",19,GR)
+          elif post==49854:
+              text(65,94,"ROBOTICS",51,WH,True)
+              text(68,164,"Cooperative retail",31,G,True)
+              text(68,203,"automation",31,G,True)
+              text(68,262,"Humanoid + specialized robots",20,GR)
+              # store aisle and robot shapes
+              rect(480,96,660,405,"#172536","#304458",rad=18,width=2)
+              for x in [500,1020]:
+                  rect(x,120,95,245,"#223447","#52667a",rad=4,width=2)
+                  for y in [138,199,260,321]:
+                      line([(x+8,y),(x+87,y)],"#8191a1",3)
+                      for j in range(3):rect(x+12+j*24,y+5,17,27,["#e1aa62","#629ab1","#85a581"][j],rad=2)
+              # humanoid 
+              circle(757,155,34,"#d8e3e8","#819aaf",2)
+              rect(731,145,52,19,"#142a40",rad=8);rect(718,197,78,102,"#d7e4ea","#a0afbc",rad=17,width=2)
+              circle(711,215,15,"#788f9f");circle(803,215,15,"#788f9f")
+              line([(710,215),(681,272),(709,298)],"#c0d1d9",22)
+              line([(803,215),(836,260),(867,275)],"#c0d1d9",22)
+              rect(731,292,26,102,"#aebfcd",rad=11);rect(761,292,26,102,"#aebfcd",rad=11)
+              rect(719,384,39,18,"#d4e1e7",rad=7);rect(762,384,39,18,"#d4e1e7",rad=7)
+              # delivery cart carrying tote
+              rect(850,311,142,80,"#d9e5eb",rad=12);rect(865,326,112,20,"#0f2235",rad=6);rect(871,286,100,31,"#e5ae62",rad=6)
+              circle(879,397,14,"#354856");circle(964,397,14,"#354856")
+              # wheeled cleaner
+              rect(615,356,67,62,"#c3d5df",rad=20);rect(630,366,37,13,CY,rad=5)
+              line([(648,437),(756,437),(915,437)],G,3)
+              for x in (648,756,915):circle(x,437,5,G)
+              text(68,375,"Conceptual multi-robot workflow",18,GR)
+              text(68,405,"Not the actual PUDU D9",18,GR)
+          elif post==49855:
+              text(65,94,"AIRSIDE",60,WH,True)
+              text(68,171,"Autonomous baggage",29,G,True)
+              text(68,209,"transport",29,G,True)
+              text(68,268,"Cabinless electric logistics",20,GR)
+              # airport ground area, aircraft silhouette
+              poly([(480,430),(1138,430),(1199,548),(430,548)],"#263545")
+              for x in range(470,1160,130):line([(x,496),(x+75,496)],"#748798",4)
+              poly([(840,120),(1040,120),(1100,133),(1100,145),(1002,151),(1035,190),(1006,190),(934,151),(867,147),(824,140)],"#a2b5c2")
+              line([(480,220),(1145,220)],"#354c61",2)
+              # electric robot cargo platform, no brand marks
+              rect(601,338,450,76,"#daa92c","#f4cc65",rad=18,width=3)
+              rect(625,304,390,44,"#f4c851",rad=8)
+              rect(656,192,325,114,"#c79a35","#f7d26d",rad=10,width=2)
+              for x in (675,792,902):rect(x,213,82,77,"#e5bd6b","#705827",rad=5,width=2)
+              circle(674,418,42,"#0c1119","#81919e",3);circle(674,418,15,"#536778")
+              circle(976,418,42,"#0c1119","#81919e",3);circle(976,418,15,"#536778")
+              rect(1009,350,31,20,"#dbf3ff",rad=4);rect(604,350,12,20,"#ef7777",rad=3)
+              rect(623,294,16,12,CY,rad=3);rect(1012,294,16,12,CY,rad=3)
+              for r in (35,62,90):
+                  d.arc((int((1020-r)*S),int((300-r)*S),int((1020+r)*S),int((300+r)*S)),start=290,end=355,fill=CY,width=3*S)
+              text(68,375,"Conceptual logistics platform",18,GR)
+              text(68,405,"Not the actual Blanc Robot",18,GR)
+          else: raise ValueError(post)
+          rect(0,550,1200,80,"black")
+          req=urllib.request.Request("https://bitcoinversus.tech/wp-content/uploads/2026/11/bitcoinversus-neon-green-black-watermark.png",headers={"User-Agent":"BitcoinVersus.tech editorial image QA/1.0"})
+          with urllib.request.urlopen(req,timeout=25) as r: mark_bytes=r.read()
+          assert hashlib.sha256(mark_bytes).hexdigest()=="2bcd079133f8132731679e12769a855759e117be268fb8e6153f7ee888827248"
+          mark=Image.open(io.BytesIO(mark_bytes)).convert("RGB")
+          assert mark.size==(2172,724)
+          im=im.resize((1200,630),Image.Resampling.LANCZOS)
+          im.paste(mark.resize((240,80),Image.Resampling.LANCZOS),(12,550))
+          out=pathlib.Path("review");out.mkdir(exist_ok=True)
+          p=out/f"{post}-cover.webp";im.save(p,"WEBP",quality=90,method=6)
+          b=p.read_bytes();assert Image.open(io.BytesIO(b)).size==(1200,630)
+          print("BV_META "+json.dumps({"post":post,"kind":"cover","size":[1200,630],"bytes":len(b),"sha256":hashlib.sha256(b).hexdigest(),"watermark_count_applied":1,"type":"original editorial illustration"}),flush=True)
+          enc=base64.b64encode(b).decode()
+          for i in range(0,len(enc),3000):print("BV_B64 cover "+str(i//3000)+" "+enc[i:i+3000],flush=True)
+          print("BV_END cover",flush=True)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: bv-${{ matrix.post }}-cover-review
+          path: review/
+          if-no-files-found: error
