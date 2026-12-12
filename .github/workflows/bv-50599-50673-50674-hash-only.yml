@@ -1,0 +1,24 @@
+name: Verify original cover byte identity
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/bv-50599-50673-50674-hash-only.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - run: |
+          python - <<'PY'
+          import urllib.request,hashlib,json,concurrent.futures
+          base='https://bitcoinversus.tech/wp-content/uploads/'
+          rows=[('50599','2026/12/bv-50599-canonical-cover.webp','26f6bbc4d4aada38f749e7448e4fc184772cc711f73125039dbbfef5dbefec1c'),('50673','2026/12/bv-50673-canonical-cover.webp','0908f083b1d2edc565e7f55850f773108765076516fc079dd6c8734bb33cb493'),('50674','2026/12/bv-50674-canonical-cover.webp','2c4a4749cd8f355de979ed12d6431f99a1389ee0ff7a3634b09de24538260880'),('canonical','2026/11/bitcoinversus-neon-green-black-watermark.png','2bcd079133f8132731679e12769a855759e117be268fb8e6153f7ee888827248')]
+          def test(row):
+              i,path,expected=row
+              with urllib.request.urlopen(urllib.request.Request(base+path,headers={'User-Agent':'BitcoinVersus.tech editorial QA'}),timeout=15) as r:
+                  h=hashlib.sha256(r.read()).hexdigest()
+                  print('BV_EXACT '+json.dumps({'id':i,'status':r.status,'sha256':h,'original_match':h==expected}),flush=True)
+          with concurrent.futures.ThreadPoolExecutor(max_workers=4) as e:list(e.map(test,rows))
+          PY
