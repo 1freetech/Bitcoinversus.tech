@@ -1,0 +1,35 @@
+name: QA 49853 photo branding
+on:
+  push:
+    paths:
+      - '.github/workflows/qa-49853-photo-brand.yml'
+permissions:
+  contents: read
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    steps:
+      - run: pip install pillow requests
+      - run: |
+          python - <<'PY'
+          import requests,base64,hashlib
+          from PIL import Image,ImageOps
+          from io import BytesIO
+          def fetch(url):
+              r=requests.get(url,timeout=30); r.raise_for_status()
+              return r.content
+          source=fetch('https://bitcoinversus.tech/wp-content/uploads/2026/11/nasa-jpl-perseverance-mars-selfie-2021-archive.jpg')
+          logo=fetch('https://bitcoinversus.tech/wp-content/uploads/2026/11/bitcoinversus-neon-green-black-watermark.png')
+          print('LOGO_SHA',hashlib.sha256(logo).hexdigest())
+          im=ImageOps.exif_transpose(Image.open(BytesIO(source))).convert('RGB')
+          im.thumbnail((1400,1050),Image.Resampling.LANCZOS)
+          mark=Image.open(BytesIO(logo)).convert('RGB')
+          mark.thumbnail((300,100),Image.Resampling.LANCZOS)
+          # Keep the source image intact and place exactly one original mark in a separate black strip.
+          out=Image.new('RGB',(im.width,im.height+mark.height),'black')
+          out.paste(im,(0,0)); out.paste(mark,(0,im.height))
+          b=BytesIO(); out.save(b,format='WEBP',quality=84,method=6)
+          data=b.getvalue(); print('PHOTO_OUT',out.size,hashlib.sha256(data).hexdigest(),len(data))
+          a=base64.b64encode(data).decode()
+          for i in range(0,len(a),2400): print('QA_WEBP_CHUNK:'+a[i:i+2400])
+          PY
