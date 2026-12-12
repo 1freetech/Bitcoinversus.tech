@@ -32,7 +32,9 @@ jobs:
               pos=v.bounding_box()
               print('VIDEO_BOX',width,pos,flush=True)
               # Click the native play control once; no injected handler to double-toggle it.
-              page.mouse.click(pos['x']+23,pos['y']+pos['height']-22)
+              before=v.evaluate("(v)=>({time:v.currentTime,paused:v.paused})")
+              print('BEFORE_GESTURE',width,json.dumps(before),flush=True)
+              if before['paused']:page.mouse.click(pos['x']+23,pos['y']+pos['height']-22)
               for i in range(4):
                   page.wait_for_timeout(2000)
                   print('NATIVE_CONTROL',width,i,json.dumps(v.evaluate("(v)=>({time:v.currentTime,ready:v.readyState,paused:v.paused,audio:v.webkitAudioDecodedByteCount,error:v.error?.message})")),flush=True)
