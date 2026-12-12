@@ -1,0 +1,50 @@
+name: Country public video DOM retest
+on:
+  push:
+    paths: ['.github/workflows/bv-country-50804-50805-public-video-retest.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - id: 50804
+            url: https://bitcoinversus.tech/2026/12/12/malawi-tnm-ai-summit-local-data-centers-december-2026/
+          - id: 50805
+            url: https://bitcoinversus.tech/2026/12/12/bosnia-herzegovina-sarajevo-distribution-grid-charges-december-2026/
+    steps:
+      - run: pip install playwright requests
+      - run: playwright install chromium
+      - env:
+          URL: ${{ matrix.url }}
+          POST_ID: ${{ matrix.id }}
+        run: |
+          timeout -k 5 65 python -u - <<'PY'
+          import os,json,requests
+          from playwright.sync_api import sync_playwright
+          url=os.environ['URL'];id=os.environ['POST_ID']
+          r=requests.get(url,timeout=(5,12));print('PUBLIC_HTTP',id,r.status_code,r.url,'video_markup', '<video' in r.text,flush=True)
+          with sync_playwright() as pw:
+              b=pw.chromium.launch(headless=True,args=['--autoplay-policy=no-user-gesture-required'])
+              for w in [390,1280]:
+                  p=b.new_page(viewport={'width':w,'height':900});p.set_default_timeout(5000)
+                  try:
+                      resp=p.goto(url,wait_until='domcontentloaded',timeout=15000)
+                      p.wait_for_timeout(1200)
+                      data=p.evaluate("""()=>({heading:document.querySelector('h1')?.innerText,canonical:document.querySelector('link[rel=canonical]')?.href,overflow:document.documentElement.scrollWidth>innerWidth,videos:[...document.querySelectorAll('video')].map(v=>({src:v.currentSrc||v.src,outer:v.outerHTML.slice(0,500),rect:v.getBoundingClientRect().toJSON()})),frames:[...document.querySelectorAll('iframe')].map(f=>f.src),body:document.body.innerText.slice(0,500),images:[...document.querySelectorAll('main img,article img,.entry-content img')].map(i=>({src:i.currentSrc,loaded:i.complete&&i.naturalWidth>0}))})""")
+                      print('PUBLIC_DOM',id,w,json.dumps(data),flush=True)
+                      v=p.locator('video[src*="wikimedia"],video:has(source[src*="wikimedia"])').first
+                      if not v.count():v=p.locator('video').first
+                      if v.count():
+                          v.evaluate('(v)=>{v.scrollIntoView();v.muted=true;v.play().catch(()=>{})}')
+                          p.wait_for_timeout(2500);start=v.evaluate('(v)=>v.currentTime');p.wait_for_timeout(2500);end=v.evaluate('(v)=>v.currentTime')
+                          print('PUBLIC_PLAYBACK',id,w,json.dumps(dict(start=start,end=end,ready=v.evaluate('(v)=>v.readyState'),audio_bytes=v.evaluate('(v)=>v.webkitAudioDecodedByteCount'),src=v.evaluate('(v)=>v.currentSrc'))),flush=True)
+                      else:print('NO_VIDEO',id,w,flush=True)
+                  except Exception as e:print('PUBLIC_ERROR',id,w,str(e),flush=True)
+                  finally:p.close()
+              b.close()
+          PY
