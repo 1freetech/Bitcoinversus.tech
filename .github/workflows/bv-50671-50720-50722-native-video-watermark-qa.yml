@@ -1,0 +1,65 @@
+name: BV three-story native video and watermark QA
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/bv-50671-50720-50722-native-video-watermark-qa.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests pillow playwright && python -m playwright install chromium
+      - run: |
+          python - <<'PY'
+          import requests,io,hashlib,base64,json,concurrent.futures
+          from PIL import Image,ImageOps
+          from playwright.sync_api import sync_playwright
+          root='https://bitcoinversus.tech/wp-content/uploads/'
+          def get(u):
+           r=requests.get(u,timeout=30);r.raise_for_status();return r.content
+          markraw=get(root+'2026/11/bitcoinversus-neon-green-black-watermark.png')
+          assert hashlib.sha256(markraw).hexdigest()=='2bcd079133f8132731679e12769a855759e117be268fb8e6153f7ee888827248'
+          mark=Image.open(io.BytesIO(markraw)).convert('RGB').resize((180,60),Image.Resampling.LANCZOS)
+          for kind,src,size in [('cover','2026/12/drhughmanning-semiconductor-microelectronics-wafer.jpg',(1200,630)),('photo','2026/12/silicon-wafer-inductiveload-public-domain.jpg',(1200,800))]:
+           try:
+            original=ImageOps.exif_transpose(Image.open(io.BytesIO(get(root+src)))).convert('RGB')
+            pic=ImageOps.contain(original,(size[0],size[1]-92))
+            canvas=Image.new('RGB',size,'black');canvas.paste(pic,((size[0]-pic.width)//2,(size[1]-92-pic.height)//2));canvas.paste(mark,(16,size[1]-76))
+            out=io.BytesIO();canvas.save(out,'WEBP',lossless=True);raw=out.getvalue()
+            assert Image.open(io.BytesIO(raw)).convert('RGB').crop((16,size[1]-76,196,size[1]-16)).tobytes()==mark.tobytes()
+            print('BV_ASSET '+json.dumps({'kind':kind,'sha256':hashlib.sha256(raw).hexdigest(),'size':size}),flush=True)
+            b64=base64.b64encode(raw).decode()
+            for i in range(0,len(b64),8000):print('BV_B64 '+kind+' '+str(i//8000)+' '+b64[i:i+8000],flush=True)
+           except Exception as e:print('BV_ASSET_ERROR '+repr(e),flush=True)
+          videos=[(50671,'https://upload.wikimedia.org/wikipedia/commons/6/6a/What_Is_the_Smart_Grid-.webm'),(50720,'https://ntrs.nasa.gov/api/citations/20240007508/downloads/TVAC_Final.mp4'),(50722,'https://www.ti.com/video/6370601542112')]
+          with sync_playwright() as p:
+           b=p.chromium.launch(headless=True,args=['--autoplay-policy=no-user-gesture-required'])
+           for pid,url in videos:
+            page=b.new_page()
+            out={'id':pid,'url':url,'playback':False}
+            try:
+             if pid==50722:page.goto(url,wait_until='domcontentloaded',timeout=30000)
+             else:
+              u='https://bitcoinversus.tech/qa-native-video-test/'
+              page.route(u,lambda r:r.fulfill(status=200,content_type='text/html',body='<video controls autoplay muted src="'+url+'"></video>'))
+              page.goto(u,wait_until='domcontentloaded',timeout=30000)
+             page.wait_for_timeout(4000)
+             for f in page.frames:
+              v=f.locator('video').first
+              if v.count():
+               v.evaluate('(v)=>{v.muted=true;v.play().catch(()=>{})}')
+               start=v.evaluate('(v)=>v.currentTime')
+               page.wait_for_timeout(4000)
+               end=v.evaluate('(v)=>v.currentTime')
+               out.update(start=start,end=end,ready=v.evaluate('(v)=>v.readyState'),playback=end>start,src=v.evaluate('(v)=>v.currentSrc'))
+               if out['playback']:break
+            except Exception as e:out['error']=str(e)
+            print('BV_NATIVE '+json.dumps(out),flush=True);page.close()
+           b.close()
+          PY
