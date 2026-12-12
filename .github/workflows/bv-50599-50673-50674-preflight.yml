@@ -1,0 +1,57 @@
+name: Mixed rotation 50599 50673 50674 media QA
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/bv-50599-50673-50674-preflight.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests pillow beautifulsoup4 playwright
+      - run: python -m playwright install chromium
+      - name: Independent hosted asset and player checks
+        run: |
+          python - <<'PY'
+          import requests, io, json, concurrent.futures
+          from PIL import Image,ImageChops
+          from bs4 import BeautifulSoup
+          from playwright.sync_api import sync_playwright
+          site='https://bitcoinversus.tech'
+          urls=[(50599,'bv-50599-canonical-cover.webp','6bFS_AIjrAo'),(50673,'bv-50673-canonical-cover.webp','FgQBFk13k6M'),(50674,'bv-50674-canonical-cover.webp','Ja3ETXLmklI')]
+          mark=Image.open(io.BytesIO(requests.get(site+'/wp-content/uploads/2026/11/bitcoinversus-neon-green-black-watermark.png',timeout=20).content)).convert('RGB')
+          for id,file,vid in urls:
+              try:
+                  r=requests.get(site+'/wp-content/uploads/2026/12/'+file,timeout=20)
+                  im=Image.open(io.BytesIO(r.content)); rgb=im.convert('RGB')
+                  exact=[]
+                  for w in (165,180,192,198,210,216,225,240,252,270,300):
+                      h=round(w/3)
+                      m=mark.resize((w,h),Image.Resampling.LANCZOS)
+                      for x in (0,8,10,12,16,20):
+                          for pad in (0,8,10,12,16,20):
+                              y=rgb.height-h-pad
+                              if ImageChops.difference(rgb.crop((x,y,x+w,y+h)),m).getbbox() is None: exact.append([x,y,w,h])
+                  o=requests.get('https://www.youtube.com/oembed',params={'url':'https://www.youtube.com/watch?v='+vid,'format':'json'},timeout=20)
+                  print('BV_MEDIA '+json.dumps({'id':id,'http':r.status_code,'size':im.size,'format':im.format,'exact_candidates':exact,'oembed':o.status_code,'video_title':o.json().get('title') if o.ok else None}),flush=True)
+              except Exception as e: print('BV_MEDIA '+json.dumps({'id':id,'error':str(e)}),flush=True)
+          with sync_playwright() as p:
+              b=p.chromium.launch(headless=True,args=['--no-sandbox','--autoplay-policy=no-user-gesture-required'])
+              for id,file,vid in urls:
+                  page=b.new_page()
+                  try:
+                      page.goto('https://www.youtube.com/embed/'+vid+'?autoplay=1&mute=1',wait_until='domcontentloaded',timeout=20000)
+                      page.wait_for_timeout(6000)
+                      a=page.evaluate("()=>[...document.querySelectorAll('video')].map(v=>({t:v.currentTime,ready:v.readyState}))")
+                      page.wait_for_timeout(2500)
+                      z=page.evaluate("()=>[...document.querySelectorAll('video')].map(v=>({t:v.currentTime,ready:v.readyState}))")
+                      print('BV_PLAY '+json.dumps({'id':id,'before':a,'after':z}),flush=True)
+                  except Exception as e: print('BV_PLAY '+json.dumps({'id':id,'error':str(e)}),flush=True)
+                  finally: page.close()
+              b.close()
+          PY
