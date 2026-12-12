@@ -1,0 +1,53 @@
+name: Seven lesson 47510-49825 media preflight
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/lesson-seven-47510-49825-preflight-v149.yml']
+permissions:
+  contents: read
+jobs:
+  retest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests playwright && playwright install chromium
+      - name: Verify hosted covers, links and playback
+        run: |
+          python - <<'PY'
+          import requests, hashlib, json, concurrent.futures, asyncio
+          from playwright.async_api import async_playwright
+          cfg=json.loads("{\"links\":[\"https://bitcoinversus.tech/2026/12/08/osdctc-025-leak-detection-wet-alarms-sensor-faults/\",\"https://bitcoinversus.tech/2026/12/03/osdctc-024-differential-pressure-scaling-cdu-bms/\",\"https://bitcoinversus.tech/2026/10/31/osdctc-016-liquid-cooling-monitoring-cdu-telemetry-leak-detection/\",\"https://bitcoinversus.tech/2026/11/28/osdctc-023-cdu-pump-cavitation-trapped-air-diagnostics/\",\"https://bitcoinversus.tech/2026/12/10/osdcec-024-air-filter-pressure-drop-same-flow-baselines-fan-energy/\",\"https://bitcoinversus.tech/2026/12/10/osdcec-023-airside-economizer-dew-point-failover/\",\"https://bitcoinversus.tech/2026/12/10/osdcec-022-chilled-water-differential-pressure-reset-valve-demand/\",\"https://bitcoinversus.tech/2026/11/28/osdcec-019-heat-exchanger-approach-lmtd-thermal-capacity/\",\"https://bitcoinversus.tech/2026/12/12/osfotc-026-otdr-dead-zones-event-detection-loss-measurement-and-pulse-width/\",\"https://bitcoinversus.tech/2026/12/11/osfotc-025-optical-loss-reference-methods-measurement-boundaries/\",\"https://bitcoinversus.tech/2026/12/11/osfotc-023-reference-test-cord-verification-substitution-repeatability/\",\"https://bitcoinversus.tech/2026/12/10/osfotc-021-bidirectional-otdr-event-loss-apparent-gainers/\",\"https://bitcoinversus.tech/2026/12/08/osfoec-021-residual-chromatic-dispersion-mixed-spans-compensation/\",\"https://bitcoinversus.tech/2026/10/04/osfoec-002-fiber-dispersion-engineering-modal-chromatic-pmd-pulse-broadening-reach-limits/\",\"https://bitcoinversus.tech/2026/10/13/osfoec-010-optical-performance-monitoring-telemetry/\",\"https://bitcoinversus.tech/2026/11/28/osfoec-019-polarization-maintaining-fiber-birefringence-beat-length-per/\",\"https://bitcoinversus.tech/2026/11/01/osftc-015-brownout-reset-diagnostics-embedded-firmware/\",\"https://bitcoinversus.tech/2026/11/07/osftc-016-mcu-clock-source-diagnostics-oscillators-pll-clock-failure/\",\"https://bitcoinversus.tech/2026/12/02/osftc-021-mcu-timer-input-capture-frequency-pulse-width-counter-rollover/\",\"https://bitcoinversus.tech/2026/12/11/osfec-022-windowed-watchdog-early-refresh-timing-margins/\",\"https://bitcoinversus.tech/2026/12/08/osrec-022-odometry-covariance-propagation-heading-position-error/\",\"https://bitcoinversus.tech/2026/12/07/osrec-021-differential-drive-odometry-calibration-wheel-radius-track-width/\",\"https://bitcoinversus.tech/2026/10/31/osrec-013-robot-state-estimation-kalman-filters-sensor-fusion-uncertainty/\",\"https://bitcoinversus.tech/2026/12/03/osrec-020-lidar-timestamps-robot-poses-ros-2/\",\"https://bitcoinversus.tech/2026/12/08/oscss-011-logical-properties-inline-start-writing-direction/\",\"https://bitcoinversus.tech/2026/12/07/oscss-009-focus-visible-keyboard-navigation-forced-colors/\",\"https://bitcoinversus.tech/2026/11/08/oscss-002-css-cascade-specificity-layers-importance-inheritance/\",\"https://bitcoinversus.tech/2026/12/08/oscss-010-flex-overflow-min-width-zero-mobile-wrapping/\"],\"videos\":[\"E2XJfmAEdqw\",\"-tDGzwsBokY\",\"zit6eWY2hD8\",\"hlgdOZ2Xh5Q\",\"eJc41RtX7g4\",\"ec7J4AVFQfo\",\"lP76kfAHOfM\",\"n3lcjY4Mm00\"],\"socials\":[\"https://www.reddit.com/r/PLC/comments/1obf6zx/has_anyone_here_dealt_with_timestamp_drift/\",\"https://www.reddit.com/r/HVAC/comments/1f609ku\",\"https://www.reddit.com/r/HVAC/comments/1mufg8z\",\"https://www.reddit.com/r/FiberOptics/comments/1g4yoj1\",\"https://www.reddit.com/r/FiberOptics/comments/1razisi/otdr_receivelanding_reel/\",\"https://www.reddit.com/r/FiberOptics/comments/154h86k\",\"https://www.reddit.com/r/embedded/comments/r1scqu\",\"https://www.reddit.com/r/ROS/comments/1unkli2/ekf_help_needed/\",\"https://www.reddit.com/r/css/comments/1vzu1st/five_sites_in_my_sample_ship_a_preferscolorscheme/\"],\"covers\":[{\"id\":47514,\"url\":\"https://bitcoinversus.tech/wp-content/uploads/2026/12/47514-topic-cover-v149.webp\",\"sha\":\"39d8e5875859d8305ab0155e78ccdb7e15595ec09ca0b9859e82383131ff094e\"},{\"id\":49822,\"url\":\"https://bitcoinversus.tech/wp-content/uploads/2026/12/49822-topic-cover-v149.webp\",\"sha\":\"31058469bd22301de0f9cc81509513b0ab94de7c6710bc554c2b9fc27acb4e4d\"},{\"id\":49823,\"url\":\"https://bitcoinversus.tech/wp-content/uploads/2026/12/49823-topic-cover-v149.webp\",\"sha\":\"2839efbc3235903c52f59a1dd8c40fdcfd9cfe77996109731f1447e96dcfcb15\"},{\"id\":47518,\"url\":\"https://bitcoinversus.tech/wp-content/uploads/2026/12/47518-topic-cover-v149.webp\",\"sha\":\"2751a24d58d5c2cde353813b5f8f04449e7e742965ddf77c96d52b86361d906a\"},{\"id\":49825,\"url\":\"https://bitcoinversus.tech/wp-content/uploads/2026/12/49825-topic-cover-v149.webp\",\"sha\":\"8364181aae12d6fc8978add0e4d93ba08d8bb2d7b59d12a9a29c79fe3cbb4065\"},{\"id\":47510,\"url\":\"https://bitcoinversus.tech/wp-content/uploads/2026/12/47510-topic-cover-v149.webp\",\"sha\":\"2bbffbb5612a16be55eb054d9ddb34a9183f5d270a636a045c87029a763bf6cf\"},{\"id\":47516,\"url\":\"https://bitcoinversus.tech/wp-content/uploads/2026/12/47516-topic-cover-v149.webp\",\"sha\":\"55adeeed2bd2e5cdbd85c4d8f2a2495a59bfc160ff3b824954479dcc5c1d06b3\"}],\"bodies\":[\"https://bitcoinversus.tech/wp-content/uploads/2026/12/osdctc-026-asperitas-context.webp\",\"https://bitcoinversus.tech/wp-content/uploads/2026/12/osdctc-026-telemetry-sample-age.webp\",\"https://bitcoinversus.tech/wp-content/uploads/2026/12/49822-photo-canonical.webp\",\"https://bitcoinversus.tech/wp-content/uploads/2026/12/49823-photo-canonical.webp\",\"https://bitcoinversus.tech/wp-content/uploads/2026/12/49203-photo-v149.webp\",\"https://bitcoinversus.tech/wp-content/uploads/2026/12/47518-chart.webp\",\"https://bitcoinversus.tech/wp-content/uploads/2026/12/49825-photo-canonical.webp\",\"https://bitcoinversus.tech/wp-content/uploads/2026/12/47510-mobile-robot-context-v149.webp\",\"https://bitcoinversus.tech/wp-content/uploads/2026/12/47510-chart.webp\",\"https://bitcoinversus.tech/wp-content/uploads/2026/12/49317-photo-v149.webp\",\"https://bitcoinversus.tech/wp-content/uploads/2026/12/47516-chart.webp\"]}")
+          def check(item):
+           try:
+            r=requests.get(item['url'],headers={'User-Agent':'Mozilla/5.0'},timeout=18)
+            print('HTTPQA '+json.dumps({**item,'http':r.status_code,'hashMatch':hashlib.sha256(r.content).hexdigest()==item['sha'] if 'sha' in item else None}),flush=True)
+           except Exception as e:print('HTTPQA '+json.dumps({**item,'error':str(e)}),flush=True)
+          items=cfg['covers']+[{'kind':'body','url':v} for v in cfg['bodies']]+[{'kind':'link','url':v} for v in cfg['links']]+[{'kind':'social','url':v} for v in cfg['socials']]
+          with concurrent.futures.ThreadPoolExecutor(max_workers=6) as e:list(e.map(check,items))
+          async def main():
+           async with async_playwright() as p:
+            b=await p.chromium.launch(headless=True,args=['--autoplay-policy=no-user-gesture-required'])
+            sem=asyncio.Semaphore(4)
+            async def test(v):
+             async with sem:
+              page=await b.new_page()
+              try:
+               await page.goto('https://www.youtube.com/embed/'+v+'?autoplay=1&mute=1',wait_until='domcontentloaded',timeout=18000)
+               await page.wait_for_timeout(1500)
+               get="() => ({t:document.querySelector('video')?.currentTime||0,ready:document.querySelector('video')?.readyState||0,body:document.body.innerText.slice(0,240)})"
+               before=await page.evaluate(get)
+               await page.evaluate("() => {let v=document.querySelector('video');if(v){v.muted=true;v.play().catch(()=>{})}}")
+               await page.wait_for_timeout(2200)
+               after=await page.evaluate(get)
+               print('VIDEOQA '+json.dumps({'id':v,'advanced':after['t']>before['t'],'before':before,'after':after}),flush=True)
+              except Exception as e:print('VIDEOQA '+json.dumps({'id':v,'error':str(e)}),flush=True)
+              finally:await page.close()
+            await asyncio.gather(*(test(v) for v in cfg['videos']))
+            await b.close()
+          asyncio.run(main())
+          
+          PY
