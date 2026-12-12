@@ -27,7 +27,7 @@ jobs:
           d=json.load(open('editorial/drafts/2026-12-12-51787-51915-v15.3-licensed-covers-preflight.json'))
           t=next(x for x in d['posts'] if x['id']==pid);m=next(x for x in d['manifest'] if x['id']==pid)
           s=BeautifulSoup(t['content'],'html.parser')
-          def emit(kind,**kw):print(kind+' '+json.dumps(dict(id=pid,**kw),ensure_ascii=False),flush=True)
+          def emit(event,**kw):print(event+' '+json.dumps(dict(id=pid,**kw),ensure_ascii=False),flush=True)
           session=requests.Session();session.headers['User-Agent']='Mozilla/5.0 BitcoinVersus.tech editorial QA'
           cover='https://bitcoinversus.tech/wp-content/uploads/2026/12/bv-'+str(pid)+'-v153-licensed-cover.webp'
           raw=session.get(cover,timeout=25);raw.raise_for_status()
