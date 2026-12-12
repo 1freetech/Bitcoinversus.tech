@@ -1,0 +1,55 @@
+name: QA 49848 quantum story
+on:
+  push:
+    paths:
+      - '.github/workflows/qa-49848-quantum.yml'
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: pip install requests pillow playwright
+      - run: python -m playwright install chromium
+      - run: |
+          python - <<'PY'
+          import requests,base64,hashlib
+          from PIL import Image
+          from io import BytesIO
+          from playwright.sync_api import sync_playwright
+          urls=['https://bitcoinversus.tech/wp-content/uploads/2026/12/bv-48223-cover-canonical.webp','https://bitcoinversus.tech/wp-content/uploads/2026/12/bv-49434-photo-canonical.webp']
+          for i,url in enumerate(urls):
+              r=requests.get(url,timeout=20); r.raise_for_status()
+              im=Image.open(BytesIO(r.content)); im.load()
+              print('ASSET',i,r.status_code,im.format,im.size,hashlib.sha256(r.content).hexdigest())
+              im.thumbnail((720,480)); b=BytesIO(); im.convert('RGB').save(b,format='JPEG',quality=80)
+              a=base64.b64encode(b.getvalue()).decode()
+              for k in range(0,len(a),2400): print('PIXEL_'+str(i)+':'+a[k:k+2400])
+          for slug,date in [('fermilab-entangled-photons-50-km-fiber-quantum-networking-december-2026','12'),('quantinuum-helios-real-time-gpu-decoding-quantum-kirigami-december-2026','06'),('mit-google-on-premises-quantum-computer-2028-laboratory-december-2026','09'),('atom-computing-355-million-neutral-atom-modular-quantum-computers-december-2026','08')]:
+              r=requests.get('https://bitcoinversus.tech/2026/12/'+date+'/'+slug+'/',timeout=15); print('LINK',r.status_code,slug)
+          vids=['Ehe5d59aKsw','KQkwVa2PbtY']
+          for v in vids:
+              r=requests.get('https://www.youtube.com/oembed',params={'url':'https://www.youtube.com/watch?v='+v,'format':'json'},timeout=15)
+              print('META',v,r.status_code,r.json().get('title','') if r.ok else '')
+          try:
+              r=requests.get('https://publish.twitter.com/oembed',params={'url':'https://x.com/TNECD/status/2130695767752851897'},timeout=15); print('SOCIAL',r.status_code)
+          except Exception as e: print('SOCIAL_ERROR',str(e))
+          with sync_playwright() as pw:
+              browser=pw.chromium.launch(headless=True,args=['--autoplay-policy=no-user-gesture-required'])
+              page=browser.new_page()
+              for v in vids:
+                  try:
+                      page.goto('https://www.youtube.com/embed/'+v+'?autoplay=1&mute=1',wait_until='domcontentloaded',timeout=18000,referer='https://bitcoinversus.tech/')
+                      try: page.locator('.ytp-large-play-button').click(timeout=2000)
+                      except: pass
+                      page.wait_for_timeout(3000)
+                      t1=page.locator('video').first.evaluate('(v)=>v.currentTime',timeout=2500) if page.locator('video').count() else None
+                      page.wait_for_timeout(3000)
+                      t2=page.locator('video').first.evaluate('(v)=>v.currentTime',timeout=2500) if page.locator('video').count() else None
+                      print('PLAYBACK',v,t1,t2)
+                  except Exception as e: print('PLAYBACK_ERROR',v,str(e)[:200])
+              r=page.goto('https://bitcoinversus.tech/?p=49848&preview=true',wait_until='domcontentloaded',timeout=18000)
+              print('PREVIEW',r.status if r else None,page.title())
+              browser.close()
+          PY
