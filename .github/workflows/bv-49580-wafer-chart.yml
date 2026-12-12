@@ -1,0 +1,39 @@
+name: Silicon carbide wafer geometry comparison
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/bv-49580-wafer-chart.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install Pillow
+      - run: |
+          python - <<'PY'
+          import urllib.request,hashlib,io,base64,json
+          from PIL import Image,ImageDraw,ImageFont
+          r=urllib.request.Request("https://bitcoinversus.tech/wp-content/uploads/2026/11/bitcoinversus-neon-green-black-watermark.png",headers={"User-Agent":"BitcoinVersus.tech editorial QA"})
+          mark=urllib.request.urlopen(r,timeout=25).read()
+          assert hashlib.sha256(mark).hexdigest()=="2bcd079133f8132731679e12769a855759e117be268fb8e6153f7ee888827248"
+          im=Image.new("RGB",(1200,630),"#11171a");d=ImageDraw.Draw(im)
+          def font(n,b=False):return ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans"+("-Bold" if b else "")+".ttf",n)
+          d.text((52,42),"Gross wafer surface area",font=font(44,True),fill="white")
+          d.text((52,108),"Calculated circular area | before edge exclusion",font=font(29),fill="#bfc7cc")
+          for y,label,val,color in [(198,"150 mm wafer",17671,"#8da1ae"),(340,"200 mm wafer",31416,"#39ff14")]:
+              d.text((52,y),label,font=font(31,True),fill="white")
+              d.rounded_rectangle((52,y+45,52+int(1000*val/31416),y+105),radius=9,fill=color)
+              d.text((65,y+52),f"{val:,} mm²",font=font(34,True),fill="#071008")
+          d.text((52,481),"Area = πr²; +77.8% gross area, not usable die yield.",font=font(25),fill="#c4cbd1")
+          d.rectangle((0,545,1200,630),fill="black")
+          im.paste(Image.open(io.BytesIO(mark)).convert("RGB").resize((180,60),Image.Resampling.LANCZOS),(16,554))
+          f=io.BytesIO();im.save(f,"WEBP",lossless=True,method=6);b=f.getvalue()
+          print("BV_META "+json.dumps({"kind":"chart","bytes":len(b),"sha256":hashlib.sha256(b).hexdigest(),"size":im.size,"watermark_count_applied":1}))
+          enc=base64.b64encode(b).decode()
+          for i in range(0,len(enc),3000):print("BV_B64 chart "+str(i//3000)+" "+enc[i:i+3000])
+          PY
