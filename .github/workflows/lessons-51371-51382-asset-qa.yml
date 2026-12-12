@@ -1,0 +1,47 @@
+name: Five lesson assets and links QA
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/lessons-51371-51382-asset-qa.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests pillow
+      - run: |
+          python - <<'PY'
+          import requests,io,hashlib,json,concurrent.futures
+          from PIL import Image
+          base='https://bitcoinversus.tech/wp-content/uploads/2026/12/'
+          markraw=requests.get('https://bitcoinversus.tech/wp-content/uploads/2026/11/bitcoinversus-neon-green-black-watermark.png',timeout=20).content
+          assert hashlib.sha256(markraw).hexdigest()=='2bcd079133f8132731679e12769a855759e117be268fb8e6153f7ee888827248'
+          mark=Image.open(io.BytesIO(markraw)).convert('RGB')
+          rows=json.loads("[[51371,\"47514-nongraph-cover.webp\",\"osdctc-026-asperitas-context.webp\"],[51373,\"42189-canonical-cover-sweep005.webp\",\"49822-photo-canonical.webp\"],[51376,\"49823-nongraph-cover.webp\",\"49823-photo-canonical.webp\"],[51379,\"47518-nongraph-cover.webp\",\"49203-photo-v149.webp\"],[51382,\"49825-cover-canonical.webp\",\"49825-photo-canonical.webp\"]]")
+          links=json.loads("[{\"id\":51371,\"links\":[\"https://bitcoinversus.tech/2026/12/12/osdctc-027-alarm-deadband-persistence-chatter/\",\"https://bitcoinversus.tech/2026/12/12/osdctc-026-telemetry-freshness-heartbeats-quality-flags/\",\"https://bitcoinversus.tech/2026/12/08/osdctc-025-leak-detection-wet-alarms-sensor-faults/\",\"https://bitcoinversus.tech/2026/12/03/osdctc-024-differential-pressure-scaling-cdu-bms/\",\"https://bitcoinversus.tech/2026/11/28/osdctc-023-cdu-pump-cavitation-trapped-air-diagnostics/\"]},{\"id\":51373,\"links\":[\"https://bitcoinversus.tech/2026/12/12/osdcec-026-chilled-water-low-delta-t-flow-load/\",\"https://bitcoinversus.tech/2026/12/12/osdcec-025-cooling-coil-approach-temperature-sensor-validation/\",\"https://bitcoinversus.tech/2026/12/10/osdcec-024-air-filter-pressure-drop-same-flow-baselines-fan-energy/\",\"https://bitcoinversus.tech/2026/12/10/osdcec-022-chilled-water-differential-pressure-reset-valve-demand/\",\"https://bitcoinversus.tech/2026/11/28/osdcec-019-heat-exchanger-approach-lmtd-thermal-capacity/\"]},{\"id\":51376,\"links\":[\"https://bitcoinversus.tech/2026/12/12/osfotc-028-otdr-ghost-events-multiple-reflections/\",\"https://bitcoinversus.tech/2026/12/12/osfotc-027-otdr-launch-receive-fibers-end-connections/\",\"https://bitcoinversus.tech/2026/12/12/osfotc-026-otdr-dead-zones-event-detection-loss-measurement-and-pulse-width/\",\"https://bitcoinversus.tech/2026/12/11/osfotc-025-optical-loss-reference-methods-measurement-boundaries/\",\"https://bitcoinversus.tech/2026/12/10/osfotc-021-bidirectional-otdr-event-loss-apparent-gainers/\"]},{\"id\":51379,\"links\":[\"https://bitcoinversus.tech/2026/12/12/osfoec-023-polarization-dependent-loss-power-extremes/\",\"https://bitcoinversus.tech/2026/12/12/osfoec-022-statistical-pmd-mixed-span-rss-budget/\",\"https://bitcoinversus.tech/2026/12/08/osfoec-021-residual-chromatic-dispersion-mixed-spans-compensation/\",\"https://bitcoinversus.tech/2026/11/28/osfoec-019-polarization-maintaining-fiber-birefringence-beat-length-per/\",\"https://bitcoinversus.tech/2026/10/13/osfoec-010-optical-performance-monitoring-telemetry/\"]},{\"id\":51382,\"links\":[\"https://bitcoinversus.tech/2026/12/12/osftc-027-i2c-clock-stretching-diagnostics-timeouts/\",\"https://bitcoinversus.tech/2026/12/12/osftc-026-mcu-reset-cause-flags-capture-clear-boot-evidence/\",\"https://bitcoinversus.tech/2026/12/02/osftc-021-mcu-timer-input-capture-frequency-pulse-width-counter-rollover/\",\"https://bitcoinversus.tech/2026/11/07/osftc-016-mcu-clock-source-diagnostics-oscillators-pll-clock-failure/\",\"https://bitcoinversus.tech/2026/11/01/osftc-015-brownout-reset-diagnostics-embedded-firmware/\"]}]")
+          def asset(ident,kind,fn):
+              try:
+                  r=requests.get(base+fn,timeout=25);r.raise_for_status();im=Image.open(io.BytesIO(r.content));rgb=im.convert('RGB');matches=[]
+                  for w in (180,216,240):
+                      h=w//3;ref=mark.resize((w,h),Image.Resampling.LANCZOS).tobytes()
+                      for x in (0,12,16,20,24):
+                          for dy in (0,12,16,20,24):
+                              y=im.height-h-dy
+                              if y>=0 and rgb.crop((x,y,x+w,y+h)).tobytes()==ref:matches.append([x,y,w,h])
+                  print('ASSETQA '+json.dumps(dict(id=ident,kind=kind,size=im.size,format=im.format,matches=matches,sha256=hashlib.sha256(r.content).hexdigest())),flush=True)
+              except Exception as e:print('ASSETERROR',ident,kind,str(e),flush=True)
+          def link(ident,url):
+              try:
+                  r=requests.get(url,timeout=20);print('LINKQA '+json.dumps(dict(id=ident,url=url,http=r.status_code)),flush=True)
+              except Exception as e:print('LINKERROR',ident,url,str(e),flush=True)
+          with concurrent.futures.ThreadPoolExecutor(max_workers=10) as pool:
+              tasks=[pool.submit(asset,i,k,f) for i,c,p in rows for k,f in [('cover',c),('photo',p)]]
+              tasks += [pool.submit(link,r['id'],u) for r in links for u in r['links']]
+              for t in tasks:t.result()
+          PY
