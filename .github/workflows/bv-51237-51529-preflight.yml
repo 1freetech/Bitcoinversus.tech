@@ -18,13 +18,25 @@ jobs:
       - run: python -m playwright install --with-deps chromium
       - run: |
           python - <<'PY'
-          import requests,hashlib,io,numpy as np
-          from PIL import Image
+          import requests,hashlib,io,base64,numpy as np
+          from PIL import Image,ImageOps
           from playwright.sync_api import sync_playwright
           base='https://bitcoinversus.tech/wp-content/uploads/'
           def get(url):
               r=requests.get(url,timeout=25);r.raise_for_status();return r.content
           mark=Image.open(io.BytesIO(get(base+'2026/11/bitcoinversus-neon-green-black-watermark.png'))).convert('RGB')
+          for n,f in [(51237,'2026/10/robot_arm_operates_machine_in_factory_setting.jpg'),(51529,'2026/12/drhughmanning-semiconductor-microelectronics-wafer.jpg')]:
+              try:
+                  photo=ImageOps.contain(Image.open(io.BytesIO(get(base+f))).convert('RGB'),(1200,630),Image.Resampling.LANCZOS)
+                  im=Image.new('RGB',(1200,630),'black');im.paste(photo,((1200-photo.width)//2,(630-photo.height)//2))
+                  tmp=io.BytesIO();im.save(tmp,'WEBP',quality=62);im=Image.open(io.BytesIO(tmp.getvalue())).convert('RGB')
+                  m=mark.resize((180,60),Image.Resampling.LANCZOS);im.paste(m,(16,554))
+                  tmp=io.BytesIO();im.save(tmp,'WEBP',lossless=True,method=6);data=tmp.getvalue()
+                  assert Image.open(io.BytesIO(data)).convert('RGB').crop((16,554,196,614)).tobytes()==m.tobytes()
+                  print('REBUILT',n,len(data),hashlib.sha256(data).hexdigest(),flush=True)
+                  enc=base64.b64encode(data).decode()
+                  for i in range(0,len(enc),12000):print('COVER_'+str(n)+'_'+str(i//12000).zfill(4)+' '+enc[i:i+12000],flush=True)
+              except Exception as e:print('REBUILD_ERROR',n,str(e),flush=True)
           for n,f in [(49245,'bv-49207-cover-canonical.webp'),(48480,'48461-cover.webp')]:
               try:
                   data=get(base+'2026/12/'+f);im=Image.open(io.BytesIO(data));a=im.convert('RGB')
@@ -37,7 +49,7 @@ jobs:
               except Exception as e:print('SOURCE_ERROR',str(e),flush=True)
           with sync_playwright() as p:
               browser=p.chromium.launch(headless=True,args=['--no-sandbox','--autoplay-policy=no-user-gesture-required'])
-              for v in ['XuZiIm5mFgw','rz2EczRs54w']:
+              for v in ['XuZiIm5mFgw','5mJlYPQ2ZDw','kpixnHjrIVo','ooS_8OerXfs']:
                   page=browser.new_page()
                   try:
                       r=requests.get('https://www.youtube.com/oembed',params={'url':'https://www.youtube.com/watch?v='+v,'format':'json'},timeout=20)
