@@ -1,0 +1,45 @@
+name: Three mixed rotation public verification
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/bv-50599-50673-50674-public-release.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests beautifulsoup4 playwright
+      - run: python -m playwright install chromium
+      - run: |
+          python - <<'PY'
+          import requests,json,concurrent.futures
+          from bs4 import BeautifulSoup
+          from playwright.sync_api import sync_playwright
+          rows=[(50599,'burkina-faso-pactdigital-1000-rural-localities-broadband-december-2026','bv-50599-canonical-cover.webp'),(50673,'runtime-agentic-robotics-simulation-planning-december-2026','bv-50673-canonical-cover.webp'),(50674,'bitcoin-bip377-hardware-signer-message-encoding-december-2026','bv-50674-canonical-cover.webp')]
+          def url(slug):return 'https://bitcoinversus.tech/2026/12/12/'+slug+'/'
+          def check(row):
+              i,slug,cover=row
+              try:
+                  r=requests.get(url(slug),timeout=25);s=BeautifulSoup(r.text,'html.parser');c=s.select_one('link[rel=canonical]')
+                  print('BV_PUBLIC '+json.dumps({'id':i,'http':r.status_code,'canonical':c.get('href') if c else None,'title':s.title.get_text(strip=True) if s.title else None,'cover':cover in r.text,'iframes':[f.get('src') for f in s.find_all('iframe')]}),flush=True)
+              except Exception as e: print('BV_PUBLIC '+json.dumps({'id':i,'error':str(e)}),flush=True)
+          with concurrent.futures.ThreadPoolExecutor(max_workers=3) as e:list(e.map(check,rows))
+          with sync_playwright() as p:
+              b=p.chromium.launch(headless=True,args=['--no-sandbox'])
+              for i,slug,cover in rows:
+                  for w,h in [(390,844),(1440,900)]:
+                      page=b.new_page(viewport={'width':w,'height':h})
+                      try:
+                          r=page.goto(url(slug),wait_until='domcontentloaded',timeout=20000)
+                          page.wait_for_timeout(500)
+                          d=page.evaluate("(cover)=>({viewport:innerWidth,documentWidth:document.documentElement.scrollWidth,cover:[...document.images].filter(i=>i.src.includes(cover)).map(i=>({loaded:i.complete&&i.naturalWidth>0,width:i.getBoundingClientRect().width})),h1:document.querySelector('h1')?.innerText})",cover)
+                          print('BV_BROWSER '+json.dumps({'id':i,'width':w,'http':r.status if r else None,**d}),flush=True)
+                      except Exception as e: print('BV_BROWSER '+json.dumps({'id':i,'width':w,'error':str(e)}),flush=True)
+                      finally:page.close()
+              b.close()
+          PY
