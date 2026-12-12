@@ -1,0 +1,54 @@
+name: Four story media and internal link preflight
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/bv-49487-49490-preflight-qa.yml']
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests beautifulsoup4 playwright
+      - run: playwright install --with-deps chromium
+      - run: |
+          python - <<'PY'
+          import requests,json,hashlib,concurrent.futures
+          from playwright.sync_api import sync_playwright
+          base="https://bitcoinversus.tech"
+          data={49487:("phVyQYyAzfQ","https://www.reddit.com/r/drones/comments/1qk57dy/i_built_an_opensource_satellitebased_visual/","5a5794c1bb223426f6a57046eeb1e5d21c00b68acfdd477585e3a353d5e57a7f","2866fcdde798ef7b0ca7a4c3ad89d53d7d785ad3cf41a5962c0e0343fb69907f"),49488:("j80jsWFm8Lc","https://www.reddit.com/r/EverythingScience/comments/1x0kstk/atomically_thin_transistors_could_transform/","44b99b81a78bcb40416ef8c7a7fba696e5bff6ca1ab5e78c8b669c990acf77ac","42d5d2eaa88a55bc0d2db3022b6a9a92e2e39a84b6fb2a2d6e088fb330613642"),49489:("9PhovLOOtfM","https://www.reddit.com/r/solarenergy/comments/1rxawu3/is_pervoskite_still_not_ready_for_scale/","68d59c1f7c10f1f5e1f11493c94f417415102e2f10ba6a77fa134a913e350c93","bb69e07af7b90dd8f1b0b926602e9dd6b555984a19401f0797b1fc0e662898c8"),49490:("iNVmrOi4CIc","https://www.reddit.com/r/Physics/comments/n9wzm9","7cf53da974616c61b112e5a6494e31ba9835a8deb1f21f04fe03e818a6309ec6","3bfd08214a6b9a8c45ba38bbe8581f7bb7a2f7fa3599b08662b5c3ecc527f87e")}
+          def check(i):
+              v,s,*hs=data[i]
+              for k,expected in zip(("cover-canonical","photo-canonical"),hs):
+                  a=requests.get(base+f"/wp-content/uploads/2026/12/bv-{i}-{k}.webp",timeout=20)
+                  print("BV_ASSET "+json.dumps({"post":i,"kind":k,"http":a.status_code,"hash_match":hashlib.sha256(a.content).hexdigest()==expected}),flush=True)
+              try:
+                  a=requests.get("https://www.youtube.com/oembed",params={"url":"https://www.youtube.com/watch?v="+v,"format":"json"},timeout=15);print("BV_VIDEO "+json.dumps({"post":i,"status":a.status_code,"title":a.json().get("title") if a.ok else None}),flush=True)
+              except Exception as e:print("BV_VIDEO "+json.dumps({"post":i,"error":str(e)}),flush=True)
+              try:
+                  a=requests.get(s,timeout=15);print("BV_SOCIAL "+json.dumps({"post":i,"status":a.status_code}),flush=True)
+              except Exception as e:print("BV_SOCIAL "+json.dumps({"post":i,"error":str(e)}),flush=True)
+          with concurrent.futures.ThreadPoolExecutor(max_workers=4) as ex:list(ex.map(check,data))
+          with sync_playwright() as p:
+              b=p.chromium.launch(headless=True,args=["--no-sandbox","--autoplay-policy=no-user-gesture-required"])
+              for i,(v,*_) in data.items():
+                  for host in ["www.youtube.com","www.youtube-nocookie.com"]:
+                      page=b.new_page()
+                      try:
+                          page.goto("https://"+host+"/embed/"+v+"?autoplay=1&mute=1",wait_until="domcontentloaded",timeout=18000)
+                          page.wait_for_timeout(1500)
+                          try:page.locator(".ytp-large-play-button").click(timeout=2000)
+                          except:pass
+                          a=page.evaluate("()=>document.querySelector('video')?.currentTime ?? null")
+                          page.wait_for_timeout(4000)
+                          z=page.evaluate("()=>document.querySelector('video')?.currentTime ?? null")
+                          print("BV_PLAY "+json.dumps({"post":i,"host":host,"start":a,"end":z,"advanced":a is not None and z is not None and z>a+0.5}),flush=True)
+                          if a is not None and z is not None and z>a+0.5:break
+                      except Exception as e:print("BV_PLAY "+json.dumps({"post":i,"host":host,"error":str(e)}),flush=True)
+                      finally:page.close()
+              b.close()
+          PY
