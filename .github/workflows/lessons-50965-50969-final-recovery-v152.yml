@@ -1,0 +1,75 @@
+name: Formal programming lesson video endpoint recovery
+on:
+  push:
+    paths: ['.github/workflows/lessons-50965-50969-final-recovery-v152.yml']
+permissions:
+  contents: read
+jobs:
+  recover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    strategy:
+      fail-fast: false
+      matrix:
+        id: [50965,50968,50969]
+    steps:
+      - run: pip install requests playwright && python -m playwright install chromium
+      - env:
+          PID: ${{ matrix.id }}
+        run: |
+          python -u - <<'PY'
+          import requests,json,os,re
+          from playwright.sync_api import sync_playwright
+          pid=int(os.environ['PID'])
+          pages={50965:'https://archive.org/download/MIT15.S12F18/MIT15_S12F18_lec06_300k.mp4',50968:'https://learn.microsoft.com/en-us/shows/getting-started-with-microsoft-powershell/objects-for-the-admin',50969:'https://learn.microsoft.com/en-us/shows/csharp-for-beginners/language-integrated-query-linq-and-ienumerable-csharp-for-beginners'}
+          candidates=[]
+          if pid==50965:
+              try:
+                  j=requests.get('https://archive.org/metadata/MIT15.S12F18',timeout=20).json()
+                  print('ARCHIVE '+json.dumps({'server':j.get('server'),'dir':j.get('dir'),'files':[f.get('name') for f in j.get('files',[]) if 'lec06' in f.get('name','')]}),flush=True)
+                  for f in j.get('files',[]):
+                      n=f.get('name','')
+                      if 'lec06' in n and n.endswith(('.mp4','.ogv','.webm')):
+                          candidates.append('https://'+j['server']+j['dir']+'/'+n)
+              except Exception as e:print('ARCHIVEERROR',str(e),flush=True)
+          with sync_playwright() as pw:
+              b=pw.chromium.launch(headless=True,args=['--autoplay-policy=no-user-gesture-required'])
+              p=b.new_page(viewport={'width':1200,'height':900})
+              def observe(r):
+                  if any(s in r.url.lower() for s in ['.mp4','.m3u8','.mpd','manifest','video.azure','one-stream','videoplayer']):
+                      print('NETWORK '+json.dumps({'status':r.status,'url':r.url}),flush=True)
+                      if r.status in (200,206) and re.search(r'\.mp4(?:\?|$)',r.url) and r.url not in candidates:candidates.append(r.url)
+              p.on('response',observe)
+              try:
+                  p.goto(pages[pid],wait_until='domcontentloaded',timeout=25000)
+                  p.wait_for_timeout(4000)
+                  for frame in p.frames:
+                      for sel in ['button[aria-label*="Play"]','button[title*="Play"]','.vjs-big-play-button','video']:
+                          try:
+                              q=frame.locator(sel).first
+                              if q.count() and q.is_visible():q.click(timeout=1000)
+                          except:pass
+                      try:
+                          print('FRAME '+json.dumps({'url':frame.url,'video':frame.locator('video').count(),'text':frame.locator('body').inner_text(timeout=2000)[:250]}),flush=True)
+                          if frame.locator('video').count():
+                              v=frame.locator('video').first
+                              print('VIDEO '+json.dumps(v.evaluate('(v)=>({src:v.currentSrc,ready:v.readyState,error:v.error?.message})')),flush=True)
+                      except:pass
+                  p.wait_for_timeout(3000)
+              except Exception as e:print('PAGEERROR',str(e)[:400],flush=True)
+              p.close()
+              for u in candidates[:12]:
+                  p=b.new_page(viewport={'width':390,'height':900})
+                  out={'id':pid,'url':u,'playback':False}
+                  try:
+                      origin='https://bitcoinversus.tech/qa-lesson-native-recovery/'
+                      p.route(origin,lambda r:r.fulfill(status=200,content_type='text/html',body='<html><body><video controls muted autoplay playsinline src="'+u.replace('&','&amp;')+'"></video></body></html>'))
+                      p.goto(origin,wait_until='domcontentloaded',timeout=15000)
+                      v=p.locator('video');v.evaluate('(v)=>{v.muted=true;v.play().catch(()=>{})}')
+                      p.wait_for_timeout(2000);t=v.evaluate('(v)=>v.currentTime');p.wait_for_timeout(3000);end=v.evaluate('(v)=>v.currentTime')
+                      out.update(start=t,end=end,playback=end>t,error=v.evaluate('(v)=>v.error?.message'))
+                  except Exception as e:out['error']=str(e)[:300]
+                  print('RECOVERY '+json.dumps(out),flush=True);p.close()
+                  if out['playback']:break
+              b.close()
+          PY
