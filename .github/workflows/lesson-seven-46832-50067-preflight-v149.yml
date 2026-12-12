@@ -1,0 +1,69 @@
+name: Seven lesson 46832-50067 media and Rust preflight
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/lesson-seven-46832-50067-preflight-v149.yml']
+permissions:
+  contents: read
+jobs:
+  retest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests playwright && playwright install chromium
+      - name: Compile and execute Rust lesson
+        run: |
+          cat > scan.rs <<'RS'
+          fn main() {
+              let changes = [3_i32, -1, 4];
+              let balances: Vec<i32> = changes.into_iter()
+                  .scan(0, |state, change| {
+                      *state += change;
+                      Some(*state)
+                  }).collect();
+              assert_eq!(balances, vec![3, 2, 6]);
+              println!("{:?}", balances);
+          }
+          RS
+          rustc --edition=2021 scan.rs -o scan
+          ./scan
+      - name: Verify hosted covers, links and playback
+        run: |
+          python - <<'PY'
+          import requests, hashlib, json, concurrent.futures, asyncio
+          from playwright.async_api import async_playwright
+          cfg=json.loads("{\"links\":[\"https://bitcoinversus.tech/2026/12/08/oshtml-010-details-summary-native-disclosure-exclusive-groups/\",\"https://bitcoinversus.tech/2026/12/05/oshtml-009-native-dialogs-modal-focus-keyboard-dismissal-form-results/\",\"https://bitcoinversus.tech/2026/12/01/oshtml-008-audio-video-native-players-webvtt-captions-accessibility/\",\"https://bitcoinversus.tech/2026/11/29/oshtml-007-responsive-images-srcset-sizes-picture-accessible-image-selection/\",\"https://bitcoinversus.tech/2026/12/12/osjava-018-completablefuture-thencombine-joining-independent-results-and-handling-failures/\",\"https://bitcoinversus.tech/2026/12/11/osjava-017-map-computeifabsent-lazy-initialization-collection-grouping/\",\"https://bitcoinversus.tech/2026/12/11/osjava-016-optional-map-flatmap-lazy-defaults/\",\"https://bitcoinversus.tech/2026/12/11/osjava-015-comparator-chaining-primary-keys-tie-breakers/\",\"https://bitcoinversus.tech/2026/12/12/osgo-014-context-afterfunc-cancellation-callbacks-and-stop-semantics/\",\"https://bitcoinversus.tech/2026/12/11/osgo-013-sync-oncevalue-lazy-initialization-concurrent-callers/\",\"https://bitcoinversus.tech/2026/12/11/osgo-012-errors-join-multiple-failure-causes/\",\"https://bitcoinversus.tech/2026/12/08/osgo-011-error-wrapping-errors-is-as/\",\"https://bitcoinversus.tech/2026/12/12/osbash-015-mapfile-record-arrays-delimiters-bounded-reads/\",\"https://bitcoinversus.tech/2026/12/11/osbash-014-read-literal-lines-ifs-unterminated-records/\",\"https://bitcoinversus.tech/2026/12/08/osbash-013-process-substitution-loop-scope-streams/\",\"https://bitcoinversus.tech/2026/12/07/osbash-011-null-delimited-filenames-safe-file-traversal/\",\"https://bitcoinversus.tech/2026/12/12/linux-command-79-comm-compare-sorted-inventories-and-identify-missing-records/\",\"https://bitcoinversus.tech/2026/12/11/linux-command-78-readlink-stored-symlink-targets-dangling-references/\",\"https://bitcoinversus.tech/2026/12/11/linux-command-77-mktemp-secure-temporary-files-directories/\",\"https://bitcoinversus.tech/2026/12/11/linux-command-76-realpath-canonical-paths-symbolic-links/\",\"https://bitcoinversus.tech/2026/12/12/ossql-015-sqlite-upsert-conflict-targets-excluded-values/\",\"https://bitcoinversus.tech/2026/12/11/ossql-014-sqlite-partial-indexes-predicate-selective-uniqueness/\",\"https://bitcoinversus.tech/2026/12/08/ossql-013-deferred-foreign-keys-referential-integrity-commit/\",\"https://bitcoinversus.tech/2026/12/08/ossql-012-sqlite-query-plans-composite-covering-indexes/\",\"https://bitcoinversus.tech/2026/12/12/osrust-016-slice-windows-overlapping-samples-adjacent-comparisons/\",\"https://bitcoinversus.tech/2026/12/11/osrust-015-exact-slice-chunks-fixed-width-remainder-validation/\",\"https://bitcoinversus.tech/2026/12/11/osrust-014-disjoint-mutable-slices-split-at-mut/\",\"https://bitcoinversus.tech/2026/12/10/osrust-012-iterators-lazy-adaptors-borrowed-inputs/\"],\"videos\":[\"2h7BQYJRbys\",\"xpjvY45Hbyg\",\"2cxmJUJ2Ge0\",\"PQ0umTqpQtQ\",\"0pvRERj-kjs\",\"1ZVcgg0GWJs\",\"HiFx_yWFbeM\"],\"socials\":[\"https://www.reddit.com/r/css/comments/1vzu1st/five_sites_in_my_sample_ship_a_preferscolorscheme/\",\"https://www.reddit.com/r/java/comments/1l5omfb\",\"https://www.reddit.com/r/golang/comments/1rhzdxd/what_cancelled_my_go_context/\",\"https://www.reddit.com/r/bash/comments/197qss0\",\"https://bsky.app/profile/distrowatch.mastodon.social.ap.brid.gy/post/3mvkoryw22cb2\",\"https://www.reddit.com/r/sqlite/comments/1i0ppw7\",\"https://www.reddit.com/r/rust/comments/c1ib1l\"],\"covers\":[{\"id\":46832,\"url\":\"https://bitcoinversus.tech/wp-content/uploads/2026/12/46832-topic-cover-v149.webp\",\"sha\":\"2b15eb541cfcd8e72635ce936ae69fd60ad506ebedf5fe8707f59e8cfbd1165d\"},{\"id\":50060,\"url\":\"https://bitcoinversus.tech/wp-content/uploads/2026/12/50060-topic-cover-v149.webp\",\"sha\":\"d673d565b3632671673d604fbba8b8109f99bb74bc422c4d475a7c9106f9a7f1\"},{\"id\":50062,\"url\":\"https://bitcoinversus.tech/wp-content/uploads/2026/12/50062-topic-cover-v149.webp\",\"sha\":\"f142c34a51bb1c84ba97780c77405b20cf7fe1c3d5296d4dd64967b3f8e2cd1a\"},{\"id\":50063,\"url\":\"https://bitcoinversus.tech/wp-content/uploads/2026/12/50063-topic-cover-v149.webp\",\"sha\":\"5d2729b030055b30933f443c061b8d8811680fd300ecdb58b0e141cf89fb8ebc\"},{\"id\":50065,\"url\":\"https://bitcoinversus.tech/wp-content/uploads/2026/12/50065-topic-cover-v149.webp\",\"sha\":\"00ed585f1f5b8b98584347f5826b2b043b7f4a98717e926d1f44cce0383e743f\"},{\"id\":50066,\"url\":\"https://bitcoinversus.tech/wp-content/uploads/2026/12/50066-topic-cover-v149.webp\",\"sha\":\"174a09690f3b484d17b05e87baa4a4bb1d6f156dc7d9d228ecceca4137305e0d\"},{\"id\":50067,\"url\":\"https://bitcoinversus.tech/wp-content/uploads/2026/12/50067-topic-cover-v149.webp\",\"sha\":\"6f73a7c5d35eceab0fcde4d0d3692ee525e91ddd788fd9b7921a5c1b06060195\"}],\"bodies\":[\"https://bitcoinversus.tech/wp-content/uploads/2026/12/49317-photo-v149.webp\",\"https://bitcoinversus.tech/wp-content/uploads/2026/12/49648-photo-v149.webp\",\"https://bitcoinversus.tech/wp-content/uploads/2026/12/49648-photo2-v149.webp\",\"https://bitcoinversus.tech/wp-content/uploads/2026/12/49650-photo-v149.webp\",\"https://bitcoinversus.tech/wp-content/uploads/2026/12/49650-photo2-v149.webp\",\"https://bitcoinversus.tech/wp-content/uploads/2026/12/49314-photo-v149.webp\",\"https://bitcoinversus.tech/wp-content/uploads/2026/12/49314-photo2-v149.webp\",\"https://bitcoinversus.tech/wp-content/uploads/2026/12/49656-photo-v149.webp\",\"https://bitcoinversus.tech/wp-content/uploads/2026/12/49656-photo2-v149.webp\",\"https://bitcoinversus.tech/wp-content/uploads/2026/12/49204-photo-v149.webp\",\"https://bitcoinversus.tech/wp-content/uploads/2026/12/49204-photo2-v149.webp\",\"https://bitcoinversus.tech/wp-content/uploads/2026/12/49315-photo-v149.webp\",\"https://bitcoinversus.tech/wp-content/uploads/2026/12/49315-photo2-v149.webp\"]}")
+          def check(item):
+           try:
+            r=requests.get(item['url'],headers={'User-Agent':'Mozilla/5.0'},timeout=18)
+            print('HTTPQA '+json.dumps({**item,'http':r.status_code,'hashMatch':hashlib.sha256(r.content).hexdigest()==item['sha'] if 'sha' in item else None}),flush=True)
+           except Exception as e:print('HTTPQA '+json.dumps({**item,'error':str(e)}),flush=True)
+          items=cfg['covers']+[{'kind':'body','url':v} for v in cfg['bodies']]+[{'kind':'link','url':v} for v in cfg['links']]+[{'kind':'social','url':v} for v in cfg['socials']]
+          with concurrent.futures.ThreadPoolExecutor(max_workers=6) as e:list(e.map(check,items))
+          async def main():
+           async with async_playwright() as p:
+            b=await p.chromium.launch(headless=True,args=['--autoplay-policy=no-user-gesture-required'])
+            sem=asyncio.Semaphore(4)
+            async def test(v):
+             async with sem:
+              page=await b.new_page()
+              try:
+               await page.goto('https://www.youtube.com/embed/'+v+'?autoplay=1&mute=1',wait_until='domcontentloaded',timeout=18000)
+               await page.wait_for_timeout(1500)
+               get="() => ({t:document.querySelector('video')?.currentTime||0,ready:document.querySelector('video')?.readyState||0,body:document.body.innerText.slice(0,240)})"
+               before=await page.evaluate(get)
+               await page.evaluate("() => {let v=document.querySelector('video');if(v){v.muted=true;v.play().catch(()=>{})}}")
+               await page.wait_for_timeout(2200)
+               after=await page.evaluate(get)
+               print('VIDEOQA '+json.dumps({'id':v,'advanced':after['t']>before['t'],'before':before,'after':after}),flush=True)
+              except Exception as e:print('VIDEOQA '+json.dumps({'id':v,'error':str(e)}),flush=True)
+              finally:await page.close()
+            await asyncio.gather(*(test(v) for v in cfg['videos']))
+            await b.close()
+          asyncio.run(main())
+          
+          PY
