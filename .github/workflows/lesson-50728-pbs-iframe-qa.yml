@@ -1,0 +1,66 @@
+name: Test PBS polarization iframe at mobile and desktop widths
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/lesson-50728-pbs-iframe-qa.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {id: 50728, url: 'https://player.pbs.org/viralplayer/3014935024/'}
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright && python -m playwright install chromium
+      - name: Validate external iframe
+        env:
+          PID: ${{ matrix.id }}
+          URL: ${{ matrix.url }}
+        run: |
+          python - <<'PY'
+          import json,os
+          from playwright.sync_api import sync_playwright
+          u=os.environ['URL']
+          with sync_playwright() as p:
+              b=p.chromium.launch(headless=True,args=['--autoplay-policy=no-user-gesture-required'])
+              for width in [390,1200]:
+                  page=b.new_page(viewport={'width':width,'height':900})
+                  out={'id':os.environ['PID'],'width':width,'url':u,'playback':False}
+                  try:
+                      origin='https://bitcoinversus.tech/qa-local-publisher-test/'
+                      html=f'<html><head><meta name="viewport" content="width=device-width, initial-scale=1"></head><body><div style="width:100%;max-width:900px;aspect-ratio:16/9"><iframe title="Educational video" style="border:0;width:100%;height:100%" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" allowfullscreen src="{u.replace("&","&amp;")}"></iframe></div></body></html>'
+                      page.route(origin,lambda r:r.fulfill(status=200,content_type='text/html',body=html))
+                      page.goto(origin,wait_until='domcontentloaded',timeout=25000)
+                      page.wait_for_timeout(5000)
+                      out['overflow']=page.evaluate('document.documentElement.scrollWidth>innerWidth')
+                      for f in page.frames:
+                          if f==page.main_frame:continue
+                          for sel in ['.vjs-big-play-button','button[aria-label="Play"]','.play-button','button[title="Play"]']:
+                              try:
+                                  el=f.locator(sel).first
+                                  if el.count() and el.is_visible():el.click(timeout=1000)
+                              except Exception:pass
+                          try:
+                              v=f.locator('video').first
+                              if v.count():
+                                  v.evaluate('(v)=>{v.muted=true;v.play().catch(()=>{})}')
+                                  start=v.evaluate('(v)=>v.currentTime')
+                                  page.wait_for_timeout(3000)
+                                  end=v.evaluate('(v)=>v.currentTime')
+                                  out.update(start=start,end=end,playback=end>start,frame=f.url,duration=v.evaluate('(v)=>v.duration'),ready=v.evaluate('(v)=>v.readyState'))
+                                  if out['playback']:break
+                          except Exception:pass
+                      out['frames']=[f.url for f in page.frames]
+                  except Exception as e:out['error']=str(e)
+                  print('IFRAMEQA '+json.dumps(out),flush=True)
+                  page.close()
+              b.close()
+          PY
