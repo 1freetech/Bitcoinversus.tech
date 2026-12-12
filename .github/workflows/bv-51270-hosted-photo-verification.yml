@@ -1,0 +1,31 @@
+name: Verify hosted repaired UCLA photographs
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/bv-51270-hosted-photo-verification.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests pillow
+      - run: |
+          python - <<'PY'
+          import requests,io,hashlib
+          from PIL import Image
+          base='https://bitcoinversus.tech/wp-content/uploads/'
+          def get(path):
+              r=requests.get(base+path,timeout=20);r.raise_for_status();return r.content
+          mark=Image.open(io.BytesIO(get('2026/11/bitcoinversus-neon-green-black-watermark.png'))).convert('RGB').resize((180,60),Image.Resampling.LANCZOS)
+          for f,sha,size in [('51270-vault-canonical.webp','5a0739085ce14b2b7cacfaa547f78d329b9fe4604308ffac5bd61591516bdd9b',(1200,630)),('51270-tapes-canonical.webp','131c88a29e63107ee8a443ab0d38fcdd3203dfeff9798baf9a19b324aa50cd5b',(900,675))]:
+              data=get('2026/12/'+f);im=Image.open(io.BytesIO(data));a=im.convert('RGB')
+              assert hashlib.sha256(data).hexdigest()==sha and im.size==size and im.format=='WEBP'
+              assert a.crop((16,a.height-76,196,a.height-16)).tobytes()==mark.tobytes()
+              print('HOSTED PASS',f,sha,flush=True)
+          PY
