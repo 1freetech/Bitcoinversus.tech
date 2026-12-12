@@ -1,0 +1,53 @@
+name: Lesson independent watch and link retest 49648–49656
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/lesson-watch-retest-49648-49656-v149.yml']
+permissions:
+  contents: read
+jobs:
+  retest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install playwright && python -m playwright install chromium
+      - name: Retest provider watch pages and rate-limited references
+        run: |
+          python - <<'PY'
+          import json, urllib.request, time
+          from playwright.sync_api import sync_playwright
+          links=['https://bitcoinversus.tech/2026/12/11/osdotnet-010-linked-cancellation-tokens-caller-deadlines/','https://bitcoinversus.tech/2026/12/07/oschefinfra-007-resource-guards-idempotence-drift/','https://bitcoinversus.tech/2026/12/11/osfotc-024-optical-loss-acceptance-margins-measurement-uncertainty/','https://bitcoinversus.tech/2026/12/11/osfotc-023-reference-test-cord-verification-substitution-repeatability/','https://bitcoinversus.tech/2026/12/10/osfotc-021-bidirectional-otdr-event-loss-apparent-gainers/','https://bitcoinversus.tech/2026/12/11/linux-command-78-readlink-stored-symlink-targets-dangling-references/']
+          for url in links:
+              try:
+                  with urllib.request.urlopen(urllib.request.Request(url,headers={'User-Agent':'Mozilla/5.0'}),timeout=12) as r: print('RELINK '+json.dumps(dict(url=url,status=r.status)),flush=True)
+              except Exception as e: print('RELINK '+json.dumps(dict(url=url,error=str(e))),flush=True)
+              time.sleep(0.7)
+          videos=['xpjvY45Hbyg','js6YPbb4cQk','2cxmJUJ2Ge0','TBZ-m9h4Ymo','_pUdL4w9E7k','T66PB-Kn0kE','xyCvZw1EVaw','mOfFXDRnObs','0pvRERj-kjs','eRDbueg4mn0']
+          with sync_playwright() as pw:
+              b=pw.chromium.launch(headless=True,args=['--autoplay-policy=no-user-gesture-required'])
+              ctx=b.new_context(viewport={'width':1280,'height':720})
+              pages=[]
+              for vid in videos:
+                  p=ctx.new_page()
+                  try:
+                      response=p.goto('https://www.youtube.com/watch?v='+vid,wait_until='domcontentloaded',timeout=14000)
+                      pages.append((vid,p,response.status if response else None))
+                  except Exception as e:
+                      print('WATCHQA '+json.dumps(dict(vid=vid,error=str(e))),flush=True);p.close()
+              for vid,p,status in pages:
+                  try:
+                      p.wait_for_timeout(700)
+                      state=lambda:p.evaluate("() => {let v=document.querySelector('video');return {t:v?.currentTime||0,paused:v?.paused,ready:v?.readyState,error:v?.error?.code,body:document.body.innerText.slice(0,300)}}")
+                      before=state()
+                      p.evaluate("() => {let v=document.querySelector('video'); if(v){v.muted=true;v.play().catch(()=>{})}}")
+                      p.wait_for_timeout(2000)
+                      after=state()
+                      print('WATCHQA '+json.dumps(dict(vid=vid,status=status,before=before,after=after,advanced=after['t']>before['t'])),flush=True)
+                  except Exception as e: print('WATCHQA '+json.dumps(dict(vid=vid,error=str(e))),flush=True)
+                  finally:p.close()
+              b.close()
+          PY
