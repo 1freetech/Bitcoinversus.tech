@@ -1,0 +1,37 @@
+name: QA 49850-49856 public check
+on:
+  push:
+    paths:
+      - '.github/workflows/qa-49850-49856-public-check.yml'
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: pip install playwright requests
+      - run: python -m playwright install --with-deps chromium
+      - name: Signed-out public browser checks
+        run: |
+          python - <<'PY'
+          from playwright.sync_api import sync_playwright
+          import requests, json
+          urls=["https://bitcoinversus.tech/2026/12/12/micron-automotive-lpddr6-memory-sampling-2tbps-december-2026/","https://bitcoinversus.tech/2026/12/12/epfl-light-programmable-lithium-niobate-photonic-resonator-december-2026/","https://bitcoinversus.tech/2026/12/12/ericsson-ai-ran-60000-commercial-sites-december-2026/","https://bitcoinversus.tech/2026/12/12/nasa-perseverance-primary-uhf-radio-restored-december-2026/","https://bitcoinversus.tech/2026/12/12/pudu-d9-humanoid-smart-mall-cooperative-robots-gitex-december-2026/","https://bitcoinversus.tech/2026/12/12/dhl-oxa-applied-ev-heathrow-autonomous-baggage-validation-december-2026/","https://bitcoinversus.tech/2026/12/12/texas-advanced-nuclear-development-345-million-14-projects-december-2026/"]
+          with sync_playwright() as pw:
+              browser=pw.chromium.launch(headless=True)
+              for i,url in enumerate(urls):
+                  try:
+                      r=requests.get(url,timeout=20); print('PUBLIC',49850+i,r.status_code,r.url)
+                  except Exception as e: print('PUBLIC_ERROR',49850+i,str(e))
+                  for w in (390,1200):
+                      page=browser.new_page(viewport={'width':w,'height':900})
+                      try:
+                          res=page.goto(url,wait_until='domcontentloaded',timeout=20000)
+                          page.wait_for_timeout(750)
+                          data=page.evaluate("""() => {const root=document.documentElement;const article=document.querySelector('article')||document.querySelector('main')||document.body;return {viewport:root.clientWidth,scrollWidth:root.scrollWidth,h1:document.querySelector('h1')?.innerText,images:[...article.querySelectorAll('img')].map(x=>({loaded:x.complete&&x.naturalWidth>0,src:x.currentSrc})),frames:[...article.querySelectorAll('iframe')].map(x=>x.src)}}""")
+                          print('BROWSER',49850+i,w,res.status if res else None,json.dumps(data))
+                      except Exception as e: print('BROWSER_ERROR',49850+i,w,str(e)[:200])
+                      finally: page.close()
+              browser.close()
+          PY
