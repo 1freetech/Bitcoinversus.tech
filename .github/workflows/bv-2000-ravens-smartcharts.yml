@@ -1,0 +1,87 @@
+name: BV 2000 Ravens historical SmartCharts
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/bv-2000-ravens-smartcharts.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests pillow matplotlib
+      - run: |
+          python - <<'PY'
+          import io,base64,json,hashlib,requests
+          from PIL import Image
+          import matplotlib
+          matplotlib.use('Agg')
+          import matplotlib.pyplot as plt
+          from matplotlib.ticker import MaxNLocator
+          raw=requests.get('https://bitcoinversus.tech/wp-content/uploads/2026/11/bitcoinversus-neon-green-black-watermark.png',timeout=30).content
+          assert hashlib.sha256(raw).hexdigest()=='2bcd079133f8132731679e12769a855759e117be268fb8e6153f7ee888827248'
+          mark=Image.open(io.BytesIO(raw)).convert('RGB').resize((180,60),Image.Resampling.LANCZOS)
+          plt.rcParams.update({'font.family':'DejaVu Sans','font.size':13,'text.color':'#f7f7f8','axes.labelcolor':'#f7f7f8','xtick.color':'#e7e7ed','ytick.color':'#e7e7ed','axes.edgecolor':'#464657','figure.facecolor':'#14141c','axes.facecolor':'#14141c'})
+          purple='#a28bff';gold='#f6cf68';muted='#707080'
+          def finish(fig,name):
+              buf=io.BytesIO();fig.savefig(buf,format='png',dpi=120);plt.close(fig)
+              im=Image.open(buf).convert('RGB')
+              canvas=Image.new('RGB',(1200,760),'black')
+              assert im.size==(1200,684),im.size
+              canvas.paste(im,(0,0));canvas.paste(mark,(16,692))
+              out=io.BytesIO();canvas.save(out,'WEBP',lossless=True,method=4);data=out.getvalue()
+              check=Image.open(io.BytesIO(data)).convert('RGB')
+              assert check.crop((16,692,196,752)).tobytes()==mark.tobytes()
+              print('BV_CHART '+json.dumps({'name':name,'sha256':hashlib.sha256(data).hexdigest(),'bytes':len(data),'size':check.size}),flush=True)
+              b64=base64.b64encode(data).decode()
+              for i in range(0,len(b64),8000):print('BV_B64 '+name+' '+str(i//8000)+' '+b64[i:i+8000],flush=True)
+              open(name+'.webp','wb').write(data)
+          vals=[0,36,19,0,0,10,10,14,9,7,23,0,7,3,7,20]
+          assert sum(vals)==165
+          fig,ax=plt.subplots(figsize=(10,5.7))
+          fig.subplots_adjust(left=.08,right=.97,bottom=.19,top=.79)
+          x=range(1,17)
+          ax.bar(x,vals,color=[purple if v else gold for v in vals],width=.72)
+          for i,v in zip(x,vals):
+              ax.text(i,v+.8,str(v),ha='center',fontsize=12,color=gold if not v else 'white')
+          ax.axhline(165/16,color=gold,ls='--',lw=1.5,label='Season average: 10.3')
+          ax.set_xticks(list(x),['PIT','JAX','MIA','CIN','CLE','JAX','WAS','TEN','PIT','CIN','TEN','DAL','CLE','SD','ARI','NYJ'],rotation=45,ha='right')
+          ax.set_ylim(0,41);ax.set_ylabel('Opponent points');ax.spines[['top','right']].set_visible(False)
+          ax.grid(axis='y',alpha=.16);ax.set_axisbelow(True);ax.legend(loc='upper right',facecolor='#14141c',labelcolor='white',frameon=False)
+          fig.text(.08,.94,'The 165-point season',fontsize=23,weight='bold')
+          fig.text(.08,.87,'2000 regular season | 16 games, four shutouts',fontsize=13)
+          finish(fig,'season')
+          fig,ax=plt.subplots(figsize=(10,5.7))
+          fig.subplots_adjust(left=.07,right=.95,bottom=.10,top=.79)
+          wedges,_=ax.pie([26,23],colors=[purple,gold],startangle=90,counterclock=False,wedgeprops={'width':.29,'edgecolor':'#14141c','linewidth':3})
+          ax.text(0,.08,'49',ha='center',va='center',fontsize=46,weight='bold')
+          ax.text(0,-.21,'takeaways',ha='center',va='center',fontsize=14)
+          ax.legend(wedges,['26 fumble recoveries (53.1%)','23 interceptions (46.9%)'],loc='lower center',bbox_to_anchor=(.5,-.18),frameon=False,labelcolor='white',fontsize=12)
+          fig.text(.08,.94,'Two routes to possession',fontsize=23,weight='bold')
+          fig.text(.08,.87,'2000 regular season | NFL-leading takeaways',fontsize=13)
+          finish(fig,'takeaways')
+          fig,ax=plt.subplots(figsize=(10,5.7))
+          fig.subplots_adjust(left=.24,right=.94,bottom=.18,top=.79)
+          names=['Denver','Tennessee','Oakland','NY Giants'];a=[21,24,16,34];b=[3,10,3,7]
+          assert sum(a)==95 and sum(b)==23
+          y=list(range(4))
+          ax.barh([i-.17 for i in y],a,height=.30,color=purple,label='Baltimore')
+          ax.barh([i+.17 for i in y],b,height=.30,color=gold,label='Opponent')
+          for i,(u,v) in enumerate(zip(a,b)):
+              ax.text(u+.5,i-.17,str(u),va='center');ax.text(v+.5,i+.17,str(v),va='center')
+          ax.set_yticks(y,names);ax.invert_yaxis();ax.set_xlim(0,39);ax.set_xlabel('Final scoreboard points')
+          ax.spines[['top','right']].set_visible(False);ax.grid(axis='x',alpha=.16);ax.set_axisbelow(True)
+          ax.legend(loc='lower right',frameon=False,labelcolor='white')
+          fig.text(.08,.94,'The road to Super Bowl XXXV',fontsize=23,weight='bold')
+          fig.text(.08,.87,'Four playoff wins | 95 points scored, 23 conceded',fontsize=13)
+          finish(fig,'playoffs')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bv-2000-ravens-smartcharts
+          path: '*.webp'
