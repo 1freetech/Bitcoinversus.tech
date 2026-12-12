@@ -1,0 +1,62 @@
+name: Four technology stories signed-out public QA
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/bv-49433-49436-public-qa.yml']
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests beautifulsoup4 playwright
+      - run: playwright install --with-deps chromium
+      - run: |
+          python - <<'PY'
+          import requests,json,hashlib,concurrent.futures
+          from bs4 import BeautifulSoup
+          from playwright.sync_api import sync_playwright
+          base="https://bitcoinversus.tech"
+          posts={49433:("ntt-toshiba-cloud-plc-900km-optical-control-december-2026","a8p4PiIRuiY"),49434:("beacon-photonics-20-million-chip-scale-lasers-december-2026","fjQ3Yorw-Ps"),49435:("rohm-025mm-silicon-capacitor-optical-transceivers-december-2026","ARwBwHZESOY"),49436:("uk-proqure-planqc-neutral-atom-testbed-december-2026","lfoxGYzdI0s")}
+          hashes={49433:("182c1bbf70341b3a303550f4df3af48f4843e63ec5c2c76437ddc91872695f14","575b63e122257b27a3cfb3c1697178cb2065e1a480d2ca950b1391f8c10068af"),49434:("5a65641226797e2293e887b958d044dda7f22bdc6104cb2671595d9554f9000e","7fec8b5d161685ed0bcd2d0474e55c8435d2a0acb655c4de8da6a26237791180"),49435:("03c1d6f45141eabc493471989d7a21c72c4ca1b4f80d30fc1182825960fff5cf","387a566c2d2693d2e2a8f906cb484a243b8ca8d3f405ae068d8f5a744178b13c"),49436:("86f2d326df4be043eb2e949925d2be7c6d747d67ec38edeea96ecd61d1028868","bb1a57cf9acb51ed5d361d950bfd76abfc31f2cdd8f0ccd7c485db266b042cbf")}
+          def url(i):return base+"/2026/12/11/"+posts[i][0]+"/"
+          def http(i):
+              r=requests.get(url(i),timeout=25);s=BeautifulSoup(r.content,"html.parser")
+              c=s.select_one('link[rel=canonical]')
+              print("BV_PUBLIC "+json.dumps({"post":i,"http":r.status_code,"canonical":c.get("href") if c else None,"h1":[x.get_text(strip=True) for x in s.select("h1")],"video":posts[i][1] in r.text,"reddit":"reddit.com/r/" in r.text}),flush=True)
+              kinds=list(zip(("cover-canonical","photo-canonical"),hashes[i]))
+              if i==49433:kinds.append(("response-chart","e56976283e4fb8a736734e407859a19934e6de93e3c727e2929b8d13ed7ac788"))
+              for k,expected in kinds:
+                  a=requests.get(base+f"/wp-content/uploads/2026/12/bv-{i}-{k}.webp",timeout=25)
+                  print("BV_ASSET "+json.dumps({"post":i,"kind":k,"http":a.status_code,"hash_match":hashlib.sha256(a.content).hexdigest()==expected}),flush=True)
+          with concurrent.futures.ThreadPoolExecutor(max_workers=4) as ex:list(ex.map(http,posts))
+          with sync_playwright() as p:
+              b=p.chromium.launch(headless=True,args=["--no-sandbox","--autoplay-policy=no-user-gesture-required"])
+              for i in posts:
+                  for w in [390,1440]:
+                      page=b.new_page(viewport={"width":w,"height":900})
+                      try:
+                          res=page.goto(url(i),wait_until="domcontentloaded",timeout=25000)
+                          page.evaluate("async()=>{let a=[...document.images];for(const im of a)im.loading='eager';await Promise.race([Promise.allSettled(a.map(i=>i.decode())),new Promise(r=>setTimeout(r,7000))]);}")
+                          result=page.evaluate("""(id)=>({width:document.documentElement.clientWidth,scrollWidth:document.documentElement.scrollWidth,images:[...document.images].filter(x=>x.src.includes('bv-'+id)).map(x=>({src:x.src,loaded:x.complete&&x.naturalWidth>0,width:x.getBoundingClientRect().width})),frames:[...document.querySelectorAll('iframe')].map(x=>({src:x.src,width:x.getBoundingClientRect().width})),search:!!document.querySelector('form[role=search],input[type=search]')})""",i)
+                          print("BV_BROWSER "+json.dumps({"post":i,"viewport":w,"http":res.status,**result}),flush=True)
+                      except Exception as e: print("BV_BROWSER "+json.dumps({"post":i,"viewport":w,"error":str(e)}),flush=True)
+                      finally:page.close()
+                  page=b.new_page()
+                  try:
+                      page.goto("https://www.youtube.com/embed/"+posts[i][1]+"?autoplay=1&mute=1",wait_until="domcontentloaded",timeout=20000)
+                      page.wait_for_timeout(2000)
+                      try:page.locator(".ytp-large-play-button").click(timeout=2500)
+                      except:pass
+                      a=page.evaluate("()=>document.querySelector('video')?.currentTime ?? null")
+                      page.wait_for_timeout(5000)
+                      z=page.evaluate("()=>document.querySelector('video')?.currentTime ?? null")
+                      print("BV_PLAY "+json.dumps({"post":i,"start":a,"end":z,"advanced":a is not None and z is not None and z>a+0.5}),flush=True)
+                  except Exception as e:print("BV_PLAY "+json.dumps({"post":i,"error":str(e)}),flush=True)
+                  finally:page.close()
+              b.close()
+          PY
