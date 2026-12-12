@@ -1,0 +1,38 @@
+name: QA 49848 award chart
+on:
+  push:
+    paths:
+      - '.github/workflows/qa-49848-award-chart.yml'
+permissions:
+  contents: read
+jobs:
+  chart:
+    runs-on: ubuntu-latest
+    steps:
+      - run: pip install requests pillow
+      - run: |
+          python - <<'PY'
+          import requests,base64,hashlib
+          from PIL import Image,ImageDraw,ImageFont
+          from io import BytesIO
+          u='https://bitcoinversus.tech/wp-content/uploads/2026/11/bitcoinversus-neon-green-black-watermark.png'
+          r=requests.get(u,timeout=25); r.raise_for_status()
+          assert hashlib.sha256(r.content).hexdigest()=='2bcd079133f8132731679e12769a855759e117be268fb8e6153f7ee888827248'
+          logo=Image.open(BytesIO(r.content)).convert('RGB'); logo.thumbnail((258,86))
+          im=Image.new('RGB',(1200,780),'#101418'); d=ImageDraw.Draw(im)
+          def f(s): return ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf',s)
+          d.text((48,35),'Tennessee quantum infrastructure grants',font=f(42),fill='white')
+          d.text((50,96),'December 9, 2026  |  $43.0 million awarded',font=f(27),fill='#d4d4d4')
+          vals=[19.5,12.4,5.7,5.4]; names=['UT Chattanooga','Oak Ridge Foundation','Tennessee Tech','Middle Tennessee State']
+          for i,(n,v) in enumerate(zip(names,vals)):
+              y=165+i*116
+              d.text((50,y),n,font=f(29),fill='white')
+              d.rounded_rectangle((50,y+43,50+int(48*v),y+81),radius=6,fill='#39ff14')
+              d.text((65+int(48*v),y+43),f'${v:.1f}M',font=f(28),fill='white')
+          d.text((50,650),'Source: Tennessee Department of Economic and Community Development',font=f(23),fill='#bcbcbc')
+          d.rectangle((0,700,1200,780),fill='black'); im.paste(logo,(0,700))
+          b=BytesIO(); im.save(b,'WEBP',quality=90,method=6); data=b.getvalue()
+          print('CHART',im.size,hashlib.sha256(data).hexdigest())
+          a=base64.b64encode(data).decode()
+          for i in range(0,len(a),2400): print('CHART_CHUNK:'+a[i:i+2400])
+          PY
