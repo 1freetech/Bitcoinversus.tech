@@ -1,0 +1,33 @@
+name: BV current five-story cover verification
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/bv-51717-51720-current-cover-verification.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests pillow
+      - run: |
+          python - <<'PY'
+          import requests,io,hashlib
+          from PIL import Image
+          base='https://bitcoinversus.tech/wp-content/uploads/'
+          def get(p):
+              r=requests.get(base+p,timeout=20);r.raise_for_status();return r.content
+          mark=Image.open(io.BytesIO(get('2026/11/bitcoinversus-neon-green-black-watermark.png'))).convert('RGB').resize((180,60),Image.Resampling.LANCZOS)
+          for id,f in [(51717,'bv-51717-original-canonical-1.webp'),(51718,'bv-51718-original-canonical-1.webp'),(51584,'bv-51584-original-canonical-cover.webp'),(51719,'bv-51719-original-canonical-1.webp'),(51720,'bv-51720-original-canonical-1.webp'),(47923,'big-muddy-solar-usda-credit-watermarked.webp')]:
+              try:
+                  data=get('2026/12/'+f);im=Image.open(io.BytesIO(data));a=im.convert('RGB')
+                  print('CURRENT',id,im.format,im.size,hashlib.sha256(data).hexdigest(),'exact_mark',a.crop((16,a.height-76,196,a.height-16)).tobytes()==mark.tobytes(),flush=True)
+              except Exception as e:print('CURRENT_ERROR',id,str(e),flush=True)
+          v='_RmaK-1-bnQ';r=requests.get('https://www.youtube.com/oembed',params={'url':'https://www.youtube.com/watch?v='+v,'format':'json'},timeout=20)
+          print('FORGE_ENGLISH',r.status_code,r.text[:400],flush=True)
+          PY
