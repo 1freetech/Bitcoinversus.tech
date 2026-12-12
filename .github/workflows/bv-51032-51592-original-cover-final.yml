@@ -1,0 +1,41 @@
+name: BV original Siri and Watch Air cover finalization
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/bv-51032-51592-original-cover-final.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests pillow
+      - run: |
+          python - <<'PY'
+          import requests,hashlib,io,base64
+          from PIL import Image,ImageOps
+          base='https://bitcoinversus.tech/wp-content/uploads/'
+          def get(p):
+              r=requests.get(base+p,timeout=25);r.raise_for_status();return r.content
+          raw=get('2026/11/bitcoinversus-neon-green-black-watermark.png')
+          assert hashlib.sha256(raw).hexdigest()=='2bcd079133f8132731679e12769a855759e117be268fb8e6153f7ee888827248'
+          m=Image.open(io.BytesIO(raw)).convert('RGB').resize((180,60),Image.Resampling.LANCZOS)
+          for id in [51570,51571,51572]:
+              b=get('2026/12/bv-'+str(id)+'-canonical.webp');im=Image.open(io.BytesIO(b))
+              print('EXISTING',id,im.format,im.size,hashlib.sha256(b).hexdigest(),im.convert('RGB').crop((16,554,196,614)).tobytes()==m.tobytes(),flush=True)
+          for id,f,crop in [(51032,'bv-51032-original-siri-concept.png',True),(51592,'bv-51592-rectangular-watch-original.png',False)]:
+              im=Image.open(io.BytesIO(get('2026/12/'+f))).convert('RGB')
+              if crop: im=im.crop((0,0,im.width,int(im.height*.89)))
+              im=ImageOps.fit(im,(1200,630),method=Image.Resampling.LANCZOS)
+              b=io.BytesIO();im.save(b,'WEBP',quality=65);b.seek(0);im=Image.open(b).convert('RGB')
+              im.paste(m,(16,554));b=io.BytesIO();im.save(b,'WEBP',lossless=True,method=6);data=b.getvalue()
+              assert Image.open(io.BytesIO(data)).convert('RGB').crop((16,554,196,614)).tobytes()==m.tobytes()
+              print('FINAL_SHA',id,hashlib.sha256(data).hexdigest(),len(data),flush=True)
+              enc=base64.b64encode(data).decode()
+              for n,i in enumerate(range(0,len(enc),12000)):print('FINAL_DATA_'+str(id)+'_'+str(n).zfill(4)+' '+enc[i:i+12000],flush=True)
+          PY
