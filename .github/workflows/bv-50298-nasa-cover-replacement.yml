@@ -1,0 +1,37 @@
+name: BV NASA tissue cover replacement and hosted QA
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/bv-50298-nasa-cover-replacement.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install Pillow requests
+      - run: |
+          python - <<'PY'
+          import requests,hashlib,io,base64,json
+          from PIL import Image,ImageOps
+          def get(u):
+              r=requests.get(u,headers={'User-Agent':'BitcoinVersus.tech editorial QA/1.0'},timeout=25);r.raise_for_status();return r.content
+          mark=get('https://bitcoinversus.tech/wp-content/uploads/2026/11/bitcoinversus-neon-green-black-watermark.png')
+          assert hashlib.sha256(mark).hexdigest()=='2bcd079133f8132731679e12769a855759e117be268fb8e6153f7ee888827248'
+          im=ImageOps.exif_transpose(Image.open(io.BytesIO(get('https://images-assets.nasa.gov/image/iss075e0154066/iss075e0154066~orig.jpg')))).convert('RGB')
+          canvas=Image.new('RGB',(1200,630),'black');fit=ImageOps.contain(im,(1200,550))
+          canvas.paste(fit,((1200-fit.width)//2,(550-fit.height)//2))
+          canvas.paste(Image.open(io.BytesIO(mark)).convert('RGB').resize((180,60),Image.Resampling.LANCZOS),(16,554))
+          f=io.BytesIO();canvas.save(f,'WEBP',quality=83,method=6);b=f.getvalue()
+          print('BV_META '+json.dumps({'id':50298,'sha256':hashlib.sha256(b).hexdigest(),'size':canvas.size}),flush=True)
+          enc=base64.b64encode(b).decode()
+          for i in range(0,len(enc),3000):print('BV_B64 50298 '+str(i//3000)+' '+enc[i:i+3000],flush=True)
+          for k,h in {50291:'680c626a23987165aad8f753c71fcaf17413503aed40808b214c0d5266011b3e',50293:'1766307f94d00c53db1421c92fcd379592ba055f31771052419cf15d3d512b1b',50296:'3902be02b4f86825303a5985f24d0c93ef7a5079d8fccdbc6f2eab33c83ca73d',50300:'54fc3fe2af509e30f7c2dd8045069dab612b7e36407e4f34dc7224470809e581'}.items():
+              data=get(f'https://bitcoinversus.tech/wp-content/uploads/2026/12/bv-{k}-canonical-cover.webp')
+              img=Image.open(io.BytesIO(data));print('HOSTED',k,img.size,img.format,hashlib.sha256(data).hexdigest()==h,flush=True)
+          PY
