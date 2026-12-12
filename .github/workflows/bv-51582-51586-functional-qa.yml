@@ -1,0 +1,72 @@
+name: BV five-story hosted media and browser QA
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/bv-51582-51586-functional-qa.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests pillow playwright
+      - run: python -m playwright install chromium
+      - run: |
+          python - <<'PY'
+          import requests,io,hashlib,re,json,concurrent.futures,html
+          from PIL import Image
+          from playwright.sync_api import sync_playwright
+          from pathlib import Path
+          rows=json.loads(Path('qa/drafts/2026-12-12-51582-51586-rendered-fixture.json').read_text())
+          expected={51582:'a730f34dea2c8de28ebd15ddd7d31edb19cc95b3d6df95259103ec623409b622',51583:'522871f9ecedef4989520989796ff94580a95ea2c432ec48920e73df5edd824c',51584:'6d02c3d81f80399a14c1fa70715baeabb56bc5818dcb8ec3872d9d5a62fd80e0',51586:'39b5cbdf42375fd57685c8add96a1d99d3c41b76f5cb9765314c67a52bfa3aa5'}
+          videos={51582:'WDZPDAgIWwQ',51583:'hnG_JiCkceM',51584:'6ruol0PIKmQ',51585:'u6WkpvXelCA',51586:'8sjgnYg1uWw'}
+          def get(u): 
+           r=requests.get(u,timeout=25);r.raise_for_status();return r
+          raw=get('https://bitcoinversus.tech/wp-content/uploads/2026/11/bitcoinversus-neon-green-black-watermark.png').content
+          assert hashlib.sha256(raw).hexdigest()=='2bcd079133f8132731679e12769a855759e117be268fb8e6153f7ee888827248'
+          mark=Image.open(io.BytesIO(raw)).convert('RGB').resize((180,60),Image.Resampling.LANCZOS)
+          def asset(r):
+           try:
+            data=get(r['cover']).content; im=Image.open(io.BytesIO(data)).convert('RGB')
+            digest=hashlib.sha256(data).hexdigest()
+            return {'id':r['id'],'size':im.size,'sha256':digest,'expected_sha_match':digest==expected.get(r['id']) if r['id'] in expected else None,'canonical_crop_exact':im.crop((16,554,196,614)).tobytes()==mark.tobytes()}
+           except Exception as e:return {'id':r['id'],'error':str(e)}
+          with concurrent.futures.ThreadPoolExecutor(max_workers=5) as ex:
+           for result in ex.map(asset,rows):print('BV_COVER '+json.dumps(result),flush=True)
+          links=sorted(set(html.unescape(u) for r in rows for u in re.findall(r'href="(https://bitcoinversus.tech/[^"]+)"',r['html']) if '/wp-content/' not in u and '/wp-admin/' not in u))
+          def link(u):
+           try:
+            r=get(u);return {'url':u,'status':r.status_code,'final':r.url}
+           except Exception as e:return {'url':u,'error':str(e)}
+          with concurrent.futures.ThreadPoolExecutor(max_workers=8) as ex:
+           for result in ex.map(link,links):print('BV_LINK '+json.dumps(result),flush=True)
+          with sync_playwright() as p:
+           b=p.chromium.launch(headless=True,args=['--autoplay-policy=no-user-gesture-required'])
+           for r in rows:
+            try:
+             for w in [390,1280]:
+              page=b.new_page(viewport={'width':w,'height':900})
+              page.set_content('<style>body{margin:0;font-family:Arial}main{max-width:800px;margin:auto;padding:12px}img,video{max-width:100%;height:auto}iframe{width:100%;max-width:100%;aspect-ratio:16/9;height:auto}figure{margin:12px 0}p{overflow-wrap:anywhere}</style><main><h1>'+html.escape(r['title'])+'</h1><img src="'+r['cover']+'">'+r['html']+'</main>',wait_until='domcontentloaded',timeout=20000)
+              page.wait_for_timeout(700)
+              overflow=page.evaluate('document.documentElement.scrollWidth > innerWidth')
+              print('BV_LAYOUT '+json.dumps({'id':r['id'],'viewport':w,'fixture_only':True,'overflow':overflow}),flush=True)
+              page.close()
+             page=b.new_page()
+             page.goto('https://www.youtube.com/embed/'+videos[r['id']]+'?autoplay=1&mute=1',wait_until='domcontentloaded',timeout=20000)
+             try:page.locator('button.ytp-large-play-button').click(timeout=1500)
+             except:pass
+             page.wait_for_timeout(4000)
+             t0=page.evaluate("document.querySelector('video')?.currentTime ?? -1")
+             page.wait_for_timeout(2500)
+             t1=page.evaluate("document.querySelector('video')?.currentTime ?? -1")
+             print('BV_PLAY '+json.dumps({'id':r['id'],'before':t0,'after':t1,'advanced':t1>t0+0.5,'audio_language_not_tested':True}),flush=True)
+             page.close()
+            except Exception as e:print('BV_PLAY '+json.dumps({'id':r['id'],'error':str(e)[:500]}),flush=True)
+           b.close()
+          PY
