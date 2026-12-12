@@ -1,0 +1,65 @@
+name: Mixed rotation exact asset and functional video retest
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/bv-50599-50673-50674-functional-retest.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests pillow playwright yt-dlp
+      - run: python -m playwright install chromium
+      - run: |
+          python - <<'PY'
+          import requests,hashlib,io,json,concurrent.futures,subprocess,re
+          from PIL import Image
+          from playwright.sync_api import sync_playwright
+          site='https://bitcoinversus.tech'
+          rows=[(50599,'burkina-faso-pactdigital-1000-rural-localities-broadband-december-2026','26f6bbc4d4aada38f749e7448e4fc184772cc711f73125039dbbfef5dbefec1c','6bFS_AIjrAo'),(50673,'runtime-agentic-robotics-simulation-planning-december-2026','0908f083b1d2edc565e7f55850f773108765076516fc079dd6c8734bb33cb493','FgQBFk13k6M'),(50674,'bitcoin-bip377-hardware-signer-message-encoding-december-2026','2c4a4749cd8f355de979ed12d6431f99a1389ee0ff7a3634b09de24538260880','Ja3ETXLmklI')]
+          mark=requests.get(site+'/wp-content/uploads/2026/11/bitcoinversus-neon-green-black-watermark.png',timeout=20)
+          print('BV_MARK '+json.dumps({'http':mark.status_code,'sha256':hashlib.sha256(mark.content).hexdigest(),'matches_original':hashlib.sha256(mark.content).hexdigest()=='2bcd079133f8132731679e12769a855759e117be268fb8e6153f7ee888827248'}),flush=True)
+          def check(row):
+              i,slug,expected,vid=row
+              try:
+                  r=requests.get(site+'/wp-content/uploads/2026/12/bv-'+str(i)+'-canonical-cover.webp',timeout=20)
+                  digest=hashlib.sha256(r.content).hexdigest(); im=Image.open(io.BytesIO(r.content))
+                  print('BV_HASH '+json.dumps({'id':i,'http':r.status_code,'sha256':digest,'matches_original_render':digest==expected,'size':im.size,'format':im.format}),flush=True)
+              except Exception as e:print('BV_HASH '+json.dumps({'id':i,'error':str(e)}),flush=True)
+              try:
+                  y=subprocess.run(['yt-dlp','--no-playlist','--skip-download','--dump-single-json','https://www.youtube.com/watch?v='+vid],capture_output=True,text=True,timeout=40)
+                  d=json.loads(y.stdout) if y.returncode==0 else {}
+                  print('BV_LANG '+json.dumps({'id':i,'returncode':y.returncode,'title':d.get('title'),'language':d.get('language'),'caption_languages':list(d.get('subtitles',{})),'automatic_caption_languages':list(d.get('automatic_captions',{}))[:20],'audio_languages':sorted(set(f.get('language') for f in d.get('formats',[]) if f.get('language'))),'error':y.stderr[-500:] if y.returncode else None}),flush=True)
+              except Exception as e:print('BV_LANG '+json.dumps({'id':i,'error':str(e)}),flush=True)
+          with concurrent.futures.ThreadPoolExecutor(max_workers=3) as e:list(e.map(check,rows))
+          with sync_playwright() as p:
+              b=p.chromium.launch(headless=True,args=['--no-sandbox'])
+              for i,slug,expected,vid in rows:
+                  page=b.new_page(viewport={'width':1440,'height':900})
+                  try:
+                      r=page.goto(site+'/2026/12/12/'+slug+'/',wait_until='domcontentloaded',timeout=20000)
+                      frame=page.frame_locator('iframe[src*="'+vid+'"]')
+                      target=page.locator('iframe[src*="'+vid+'"]').first
+                      target.scroll_into_view_if_needed(timeout=8000)
+                      page.wait_for_timeout(1500)
+                      clicked=False
+                      for sel in ['.ytp-large-play-button','.ytp-play-button']:
+                          try:
+                              frame.locator(sel).first.click(timeout=2500);clicked=True;break
+                          except Exception:pass
+                      page.wait_for_timeout(4000)
+                      f=next((f for f in page.frames if vid in f.url),None)
+                      js="()=>({videos:[...document.querySelectorAll('video')].map(v=>({time:v.currentTime,ready:v.readyState,paused:v.paused,error:v.error?.message})),error:document.querySelector('.ytp-error-content-wrap')?.innerText,player:document.querySelector('#movie_player')?.getPlayerState?.()})"
+                      a=f.evaluate(js) if f else None
+                      page.wait_for_timeout(3500)
+                      z=f.evaluate(js) if f else None
+                      print('BV_PLAYER '+json.dumps({'id':i,'http':r.status if r else None,'clicked':clicked,'before':a,'after':z}),flush=True)
+                  except Exception as e:print('BV_PLAYER '+json.dumps({'id':i,'error':str(e)}),flush=True)
+                  finally:page.close()
+              b.close()
+          PY
