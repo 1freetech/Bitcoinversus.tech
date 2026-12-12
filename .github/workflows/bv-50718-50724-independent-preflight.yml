@@ -1,0 +1,86 @@
+name: BV seven-story hosted independent preflight
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/bv-50718-50724-independent-preflight.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests pillow playwright
+      - run: python -m playwright install --with-deps chromium
+      - run: |
+          python - <<'PY'
+          import requests,io,json,hashlib,concurrent.futures
+          from PIL import Image
+          from playwright.sync_api import sync_playwright
+          rows=json.loads("[{\"id\":50718,\"status\":\"publish\",\"slug\":\"vietnam-viettel-two-ai-data-centers-60-mw-december-2026\",\"link\":\"https://bitcoinversus.tech/2026/12/12/vietnam-viettel-two-ai-data-centers-60-mw-december-2026/\",\"title\":\"Vietnam Opens Two Viettel AI Data Centers Adding 60 MW of Capacity\",\"cover\":\"https://bitcoinversus.tech/wp-content/uploads/2026/12/bv-48615-cover-canonical.webp\",\"photos\":[\"https://bitcoinversus.tech/wp-content/uploads/2026/12/50044-v15-photo-recovered.webp\"],\"video\":[\"https://www.youtube.com/watch?v=zDAYZU4A3w0\"],\"social\":[\"https://www.reddit.com/r/VietNam/comments/1eh0ra4\"],\"internal\":[\"https://bitcoinversus.tech/2026/12/12/gmi-cloud-dedicated-inference-reserved-b300-gpus-december-2026/\",\"https://bitcoinversus.tech/2026/11/27/vts-vietnam-thailand-singapore-600tbps-subsea-fiber-cable-2030-2026/\",\"https://bitcoinversus.tech/2026/12/12/telekom-malaysia-gentari-43-mwp-six-facilities-solar-december-2026/\",\"https://bitcoinversus.tech/2026/12/12/gradiant-270-million-water-infrastructure-orders-december-2026/\"]},{\"id\":50719,\"status\":\"publish\",\"slug\":\"nigeria-borno-ipnx-digital-infrastructure-mou-december-2026\",\"link\":\"https://bitcoinversus.tech/2026/12/12/nigeria-borno-ipnx-digital-infrastructure-mou-december-2026/\",\"title\":\"Nigeria’s Borno State and ipNX Sign Agreement to Explore Digital Infrastructure\",\"cover\":\"https://bitcoinversus.tech/wp-content/uploads/2026/12/48966-cover-dec11.webp\",\"photos\":[\"https://bitcoinversus.tech/wp-content/uploads/2026/12/49823-nongraph-cover.webp\"],\"video\":[\"https://www.youtube.com/watch?v=N_kA8EpCUQo\"],\"social\":[\"https://www.reddit.com/r/Nigeria/comments/1xbtt0q/how_do_you_go_about_reliable_internet/\"],\"internal\":[\"https://bitcoinversus.tech/2026/12/12/burkina-faso-pactdigital-1000-rural-localities-broadband-december-2026/\",\"https://bitcoinversus.tech/2026/12/12/pakistan-tw1-submarine-cable-maintenance-december-2026/\",\"https://bitcoinversus.tech/2026/11/27/vts-vietnam-thailand-singapore-600tbps-subsea-fiber-cable-2030-2026/\",\"https://bitcoinversus.tech/2026/12/12/telekom-malaysia-gentari-43-mwp-six-facilities-solar-december-2026/\"]},{\"id\":50720,\"status\":\"draft\",\"slug\":\"axiom-space-sortie-suit-short-artemis-moonwalks-december-2026\",\"link\":\"https://bitcoinversus.tech/?p=50720\",\"title\":\"Axiom Space Develops Lighter Sortie Suit for Short Artemis Moonwalks\",\"cover\":\"https://bitcoinversus.tech/wp-content/uploads/2026/12/bv-50720-cover-canonical.webp\",\"photos\":[\"https://bitcoinversus.tech/wp-content/uploads/2026/12/bv-50720-photo-canonical.webp\"],\"video\":[\"https://www.youtube.com/watch?v=Y41RRsylDrI\",\"https://www.youtube.com/watch?v=rILcAvSq2aU\"],\"social\":[\"https://www.reddit.com/r/IAmA/comments/1v0xpgn/were_developing_the_nextgeneration_spacesuit_to/\"],\"internal\":[\"https://bitcoinversus.tech/2026/11/16/axiom-axemu-spacesuit-critical-design-review-2026-nasa-artemis/\",\"https://bitcoinversus.tech/2026/11/08/nasa-max-power-eight-firms-10-billion-moon-base-clps2-november-2026/\",\"https://bitcoinversus.tech/2026/11/30/nasa-sr1-freedom-nuclear-electric-propulsion-mars-design-review-november-2026/\",\"https://bitcoinversus.tech/2026/11/21/zeno-power-20-watt-seabed-stirling-generator-nonradioactive-2026/\"]},{\"id\":50721,\"status\":\"draft\",\"slug\":\"nasa-johns-hopkins-apl-sr1-freedom-heat-rejection-december-2026\",\"link\":\"https://bitcoinversus.tech/?p=50721\",\"title\":\"NASA Selects Johns Hopkins APL to Develop SR-1 Freedom Spacecraft Cooling\",\"cover\":\"https://bitcoinversus.tech/wp-content/uploads/2026/12/bv-50721-cover-canonical.webp\",\"photos\":[\"https://bitcoinversus.tech/wp-content/uploads/2026/12/bv-50721-photo-canonical.webp\"],\"video\":[\"https://www.youtube.com/watch?v=ifXti9CHeWU\"],\"social\":[\"https://www.reddit.com/r/space/comments/1y4qybk/nasa_weve_decided_on_key_design_features_and/\"],\"internal\":[\"https://bitcoinversus.tech/2026/11/30/nasa-sr1-freedom-nuclear-electric-propulsion-mars-design-review-november-2026/\",\"https://bitcoinversus.tech/2026/11/21/zeno-power-20-watt-seabed-stirling-generator-nonradioactive-2026/\",\"https://bitcoinversus.tech/2026/12/12/gradiant-270-million-water-infrastructure-orders-december-2026/\",\"https://bitcoinversus.tech/2026/11/16/axiom-axemu-spacesuit-critical-design-review-2026-nasa-artemis/\"]},{\"id\":50722,\"status\":\"draft\",\"slug\":\"idc-2027-semiconductor-market-2-9-trillion-forecast-december-2026\",\"link\":\"https://bitcoinversus.tech/?p=50722\",\"title\":\"IDC Forecasts $2.9 Trillion Semiconductor Market in 2027 as Memory Demand Expands\",\"cover\":\"https://bitcoinversus.tech/wp-content/uploads/2026/12/49103-cover-v149.webp\",\"photos\":[\"https://bitcoinversus.tech/wp-content/uploads/2026/12/49200-photo-v149.webp\"],\"video\":[\"https://www.youtube.com/watch?v=EGdNaKTh9Ag\"],\"social\":[\"https://www.reddit.com/r/HPC/comments/1x2bows/how_bad_is_the_memory_shortage_finance_guy_asking/\"],\"internal\":[\"https://bitcoinversus.tech/2026/12/12/gmi-cloud-dedicated-inference-reserved-b300-gpus-december-2026/\",\"https://bitcoinversus.tech/2026/11/13/nebius-q3-2026-revenue-571-percent-ai-infrastructure-73-billion/\",\"https://bitcoinversus.tech/2026/11/28/apple-us-smartphone-shipments-57-percent-q3-2026-memory-costs/\",\"https://bitcoinversus.tech/2026/11/08/global-smartphone-shipments-drop-22-percent-q3-2026-idc-memory-shortage/\"]},{\"id\":50723,\"status\":\"publish\",\"slug\":\"grml-2026-12-cloud-init-tmux-linux-rescue-december-2026\",\"link\":\"https://bitcoinversus.tech/2026/12/12/grml-2026-12-cloud-init-tmux-linux-rescue-december-2026/\",\"title\":\"Grml 2026.12 Adds Cloud-Init and Replaces Console GNU Screen With tmux\",\"cover\":\"https://bitcoinversus.tech/wp-content/uploads/2026/12/49656-cover-v149.webp\",\"photos\":[\"https://bitcoinversus.tech/wp-content/uploads/2026/12/lesson-35675-photographic-cover.webp\"],\"video\":[\"https://www.youtube.com/watch?v=UxbiDtEXuxg\"],\"social\":[\"https://www.reddit.com/r/linux/comments/1w7eawm/grml_202609_released/\"],\"internal\":[\"https://bitcoinversus.tech/2026/12/12/warpbuild-persistent-github-actions-runners-build-disk-december-2026/\",\"https://bitcoinversus.tech/2026/12/10/clonezilla-live-3357-source-write-protection-december-2026/\",\"https://bitcoinversus.tech/2025/04/03/linux-firewall-configuration-and-setup/\",\"https://bitcoinversus.tech/2026/12/10/space-grade-linux-foundation-yocto-spacecraft-software-december-2026/\"]},{\"id\":50724,\"status\":\"draft\",\"slug\":\"xcharge-brooklyn-gridlink-9-46-mwh-ev-depot-december-2026\",\"link\":\"https://bitcoinversus.tech/?p=50724\",\"title\":\"XCharge Highlights Planned Brooklyn Battery-Backed EV Depot With 9.46 MWh of Storage\",\"cover\":\"https://bitcoinversus.tech/wp-content/uploads/2026/12/bv-50724-cover-canonical.webp\",\"photos\":[\"https://bitcoinversus.tech/wp-content/uploads/2026/12/bv-50601-canonical-cover.webp\",\"https://bitcoinversus.tech/wp-content/uploads/2026/12/bv-50724-photo-canonical.webp\"],\"video\":[\"https://www.youtube.com/watch?v=HCxFTs6F_uM\"],\"social\":[\"https://www.reddit.com/r/WallStreetbetsELITE/comments/1sz4ff7/fast_charging_is_starting_to_expose_the_weak/\"],\"internal\":[\"https://bitcoinversus.tech/2026/12/12/sri-lanka-grid-battery-storage-1245-mw-tender-december-2026/\",\"https://bitcoinversus.tech/2026/12/12/armenia-800-mw-energy-storage-solar-capacity-december-2026/\",\"https://bitcoinversus.tech/2026/12/12/telekom-malaysia-gentari-43-mwp-six-facilities-solar-december-2026/\",\"https://bitcoinversus.tech/2026/12/12/michigan-nature-autonomous-driving-safety-scalability-december-2026/\"]}]")
+          ua={'User-Agent':'Mozilla/5.0 BitcoinVersus.tech editorial QA'}
+          def get(u):
+              try:
+                  r=requests.get(u,headers=ua,timeout=20);return dict(http=r.status_code,url=r.url,bytes=len(r.content)),r.content
+              except Exception as e:return {'error':str(e)},b''
+          _,raw=get('https://bitcoinversus.tech/wp-content/uploads/2026/11/bitcoinversus-neon-green-black-watermark.png')
+          assert hashlib.sha256(raw).hexdigest()=='2bcd079133f8132731679e12769a855759e117be268fb8e6153f7ee888827248'
+          mark=Image.open(io.BytesIO(raw)).convert('RGB')
+          def asset(u):
+              o,b=get(u)
+              try:
+                  im=Image.open(io.BytesIO(b));o.update(size=im.size,format=im.format,sha256=hashlib.sha256(b).hexdigest())
+                  rgb=im.convert('RGB')
+                  matches=[]
+                  for w in (180,216,240):
+                      h=w//3;ref=mark.resize((w,h),Image.Resampling.LANCZOS).tobytes()
+                      for x in (0,12,16,20,24):
+                          for dy in (0,12,16,20,24):
+                              y=im.height-h-dy
+                              if y>=0 and rgb.crop((x,y,x+w,y+h)).tobytes()==ref:matches.append([x,y,w,h])
+                  o['canonical_exact_matches']=matches
+              except Exception as e:o['decode_error']=str(e)
+              return o
+          def test(row):
+              out=dict(id=row['id'],status=row['status'],cover=asset(row['cover']),photos=[asset(u) for u in row['photos']],links=[get(u)[0] for u in row['internal']],video=[],social=[])
+              for typ,ep in [('video','https://www.youtube.com/oembed'),('social','https://www.reddit.com/oembed')]:
+                  for u in row[typ]:
+                      try:
+                          r=requests.get(ep,params={'url':u,'format':'json'},headers=ua,timeout=20);o={'url':u,'http':r.status_code}
+                          if r.ok:
+                              z=r.json();o.update(title=z.get('title'),html=bool(z.get('html')),author=z.get('author_name'))
+                          out[typ].append(o)
+                      except Exception as e:out[typ].append({'url':u,'error':str(e)})
+              if row['status']=='publish':out['public']=get(row['link'])[0]
+              return out
+          with concurrent.futures.ThreadPoolExecutor(max_workers=7) as pool:
+              for o in pool.map(test,rows):print('BV_CHECK '+json.dumps(o),flush=True)
+          with sync_playwright() as pw:
+              browser=pw.chromium.launch(headless=True,args=['--no-sandbox','--autoplay-policy=no-user-gesture-required'])
+              for row in rows:
+                  p=browser.new_page()
+                  try:
+                      for v in row['video']:
+                          vid=v.split('v=')[-1]
+                          p.goto('https://www.youtube.com/embed/'+vid+'?autoplay=1&mute=1',wait_until='domcontentloaded',timeout=12000)
+                          p.wait_for_timeout(2500);vloc=p.locator('video').first
+                          if vloc.count():
+                              vloc.evaluate("(v)=>{v.muted=true;v.play().catch(()=>{})}");p.wait_for_timeout(2500)
+                              data=vloc.evaluate("(v)=>({time:v.currentTime,ready:v.readyState,paused:v.paused})")
+                          else:data={'video_element':False,'body':p.locator('body').inner_text(timeout=5000)[:300]}
+                          print('BV_PLAYER '+json.dumps({'id':row['id'],'player':data}),flush=True)
+                      if row['status']=='publish':
+                          for w in (390,1280):
+                              p.set_viewport_size({'width':w,'height':900})
+                              r=p.goto(row['link'],wait_until='domcontentloaded',timeout=18000)
+                              p.wait_for_timeout(1000)
+                              data=p.evaluate("()=>({viewport:innerWidth,scrollWidth:document.documentElement.scrollWidth,heading:document.querySelector('h1')?.innerText,canonical:document.querySelector('link[rel=canonical]')?.href,frames:[...document.querySelectorAll('iframe')].map(x=>x.src),featured:document.querySelectorAll('.wp-post-image,.wp-block-post-featured-image').length})")
+                              print('BV_PUBLIC '+json.dumps({'id':row['id'],'width':w,'http':r.status,**data}),flush=True)
+                  except Exception as e:print('BV_BROWSER_ERROR '+json.dumps({'id':row['id'],'error':str(e)}),flush=True)
+                  finally:p.close()
+              browser.close()
+          PY
