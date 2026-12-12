@@ -1,0 +1,43 @@
+name: BV five published stories independent browser QA
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/bv-50291-50300-public-verification.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests playwright Pillow
+      - run: python -m playwright install chromium
+      - run: |
+          python - <<'PY'
+          import json,requests,hashlib,io
+          from playwright.sync_api import sync_playwright
+          from PIL import Image
+          urls=json.loads("{\"50291\":\"https://bitcoinversus.tech/2026/12/12/telekom-malaysia-gentari-43-mwp-six-facilities-solar-december-2026/\",\"50293\":\"https://bitcoinversus.tech/2026/12/12/pakistan-tw1-submarine-cable-maintenance-december-2026/\",\"50296\":\"https://bitcoinversus.tech/2026/12/12/d-wave-davidson-technologies-acquisition-agreement-december-2026/\",\"50298\":\"https://bitcoinversus.tech/2026/12/12/johns-hopkins-cosmos-heart-space-cardiac-digital-twins-december-2026/\",\"50300\":\"https://bitcoinversus.tech/2026/12/12/emory-georgia-tech-wearable-ai-heat-kidney-injury-december-2026/\"}")
+          expected={'50291':'680c626a23987165aad8f753c71fcaf17413503aed40808b214c0d5266011b3e','50293':'1766307f94d00c53db1421c92fcd379592ba055f31771052419cf15d3d512b1b','50296':'3902be02b4f86825303a5985f24d0c93ef7a5079d8fccdbc6f2eab33c83ca73d','50298':'c9ed7436a2b8fabe62dffedae0fc11c100b1aeee71b6d5079f06e55b40fd1400','50300':'54fc3fe2af509e30f7c2dd8045069dab612b7e36407e4f34dc7224470809e581'}
+          with sync_playwright() as p:
+              browser=p.chromium.launch()
+              for id,url in urls.items():
+                  try:
+                      r=requests.get(url,timeout=25,headers={'User-Agent':'Mozilla/5.0'}); print('PUBLIC',id,r.status_code,r.url,flush=True)
+                      b=requests.get(f'https://bitcoinversus.tech/wp-content/uploads/2026/12/bv-{id}-canonical-cover.webp',timeout=20);b.raise_for_status();im=Image.open(io.BytesIO(b.content));print('COVER',id,im.format,im.size,hashlib.sha256(b.content).hexdigest()==expected[id],flush=True)
+                  except Exception as e: print('FETCH_ERROR',id,str(e),flush=True)
+                  for w in [390,1280]:
+                      page=browser.new_page(viewport={'width':w,'height':900})
+                      try:
+                          response=page.goto(url,wait_until='domcontentloaded',timeout=25000)
+                          page.evaluate("async()=>{document.querySelectorAll('img').forEach(x=>x.loading='eager');await Promise.race([Promise.all([...document.images].map(x=>x.decode().catch(()=>{}))),new Promise(r=>setTimeout(r,4000))]);}")
+                          d=page.evaluate("""()=>({title:document.title,canonical:document.querySelector('link[rel=canonical]')?.href,heading:document.querySelector('h1')?.innerText,viewport:innerWidth,scrollWidth:document.documentElement.scrollWidth,images:[...document.querySelectorAll('article img,main img')].filter(x=>x.complete&&x.naturalWidth>0).length,frames:[...document.querySelectorAll('iframe')].map(x=>x.src),featured:[...document.querySelectorAll('img')].filter(x=>x.src.includes('-canonical-cover')).length})""")
+                          print('BROWSER',id,w,response.status,json.dumps(d),flush=True)
+                      except Exception as e:print('BROWSER_ERROR',id,w,str(e)[:250],flush=True)
+                      finally:page.close()
+              browser.close()
+          PY
