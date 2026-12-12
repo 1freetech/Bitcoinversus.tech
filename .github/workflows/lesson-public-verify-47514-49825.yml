@@ -1,0 +1,62 @@
+name: Verify five published lessons 47514–49825
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/lesson-public-verify-47514-49825.yml']
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    strategy:
+      fail-fast: false
+      matrix:
+        post: [47514,49822,49823,47518,49825]
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright && python -m playwright install chromium
+      - name: Public HTTP and browser playback test
+        env:
+          POST: ${{ matrix.post }}
+        run: |
+          python - <<'PY'
+          import json,os,hashlib,urllib.request,pathlib
+          from playwright.sync_api import sync_playwright
+          records=json.loads("[{\"id\":47514,\"slug\":\"osdctc-026-telemetry-freshness-heartbeats-quality-flags\",\"cover\":49946,\"video\":\"https://videos.files.wordpress.com/oYoKMR4M/47514-native-english-lab.mp4\",\"sha\":\"30241ec5d1b6d19fcacddca79885b514d3d166abe3af4847b7cd3a7aa49fd8b7\"},{\"id\":49822,\"slug\":\"osdcec-025-cooling-coil-approach-temperature-sensor-validation\",\"cover\":49947,\"video\":\"https://videos.files.wordpress.com/PZGKHQ5A/49822-native-english-lab.mp4\",\"sha\":\"3fbfbdf4076840e8a190819604f1a7ee402f261445b2c5a9c674b7b91c253c37\"},{\"id\":49823,\"slug\":\"osfotc-027-otdr-launch-receive-fibers-end-connections\",\"cover\":49948,\"video\":\"https://videos.files.wordpress.com/0zOSzSVh/49823-native-english-lab.mp4\",\"sha\":\"96d3fb5ff8f99d1e845810e9032812017187394ed397f8923f03edabf461134e\"},{\"id\":47518,\"slug\":\"osfoec-022-statistical-pmd-mixed-span-rss-budget\",\"cover\":49949,\"video\":\"https://videos.files.wordpress.com/2AwceO1J/47518-native-english-lab.mp4\",\"sha\":\"debf86c61d95fd8fead57fcde55fb7dc8289f4a3173f88cfba6be66a38b20ce8\"},{\"id\":49825,\"slug\":\"osftc-026-mcu-reset-cause-flags-capture-clear-boot-evidence\",\"cover\":49950,\"video\":\"https://videos.files.wordpress.com/LWmTzNTW/49825-native-english-lab.mp4\",\"sha\":\"99e2d96301a3851e3fdd1eff03b03a3ec4c011039eb092e9e8857bc1646c886d\"}]");post=next(p for p in records if p['id']==int(os.environ['POST']))
+          url='https://bitcoinversus.tech/2026/12/12/'+post['slug']+'/'
+          d=pathlib.Path('qa');d.mkdir(exist_ok=True)
+          try:
+              req=urllib.request.Request(post['video'],headers={'User-Agent':'BitcoinVersus.tech editorial QA'})
+              with urllib.request.urlopen(req,timeout=20) as r:
+                  b=r.read();print('VIDEOHTTP '+json.dumps(dict(post=post['id'],status=r.status,bytes=len(b),sha256=hashlib.sha256(b).hexdigest(),exact=hashlib.sha256(b).hexdigest()==post['sha'])),flush=True)
+          except Exception as e:print('VIDEOHTTP '+json.dumps(dict(post=post['id'],error=str(e))),flush=True)
+          with sync_playwright() as pw:
+              browser=pw.chromium.launch(headless=True,args=['--autoplay-policy=no-user-gesture-required'])
+              for w,h in [(1440,1000),(390,844)]:
+                  page=browser.new_page(viewport={'width':w,'height':h})
+                  try:
+                      r=page.goto(url,wait_until='domcontentloaded',timeout=40000);page.wait_for_timeout(1500)
+                      data=page.evaluate("""() => {const a=document.querySelector('article')||document.querySelector('main')||document.body;const v=a.querySelector('video');const text=a.innerText;return {title:document.title,heading:document.querySelector('h1')?.innerText,viewport:innerWidth,documentWidth:document.documentElement.scrollWidth,articleWidth:a.scrollWidth,articleClientWidth:a.clientWidth,images:[...a.querySelectorAll('img')].map(i=>({url:i.currentSrc||i.src,loaded:i.complete&&i.naturalWidth>0})),videos:a.querySelectorAll('video').length,videoSrc:v?.currentSrc||v?.src,paragraphs:a.querySelectorAll('p').length,wordCount:text.trim().split(/\\s+/).length}}""")
+                      page.screenshot(path=str(d/f'{post["id"]}-{w}.png'),full_page=True)
+                      playback={}
+                      v=page.locator('article video, main video, .wp-block-video video').first
+                      if v.count():
+                          v.scroll_into_view_if_needed(timeout=10000)
+                          v.evaluate("(v)=>{v.muted=true;v.play().catch(()=>{})}");page.wait_for_timeout(2000)
+                          before=v.evaluate("(v)=>({t:v.currentTime,ready:v.readyState,error:v.error?.code||null,paused:v.paused})");page.wait_for_timeout(2500)
+                          after=v.evaluate("(v)=>({t:v.currentTime,ready:v.readyState,error:v.error?.code||null,paused:v.paused})")
+                          playback=dict(before=before,after=after,advanced=after['t']>before['t'])
+                      print('PUBLICQA '+json.dumps(dict(id=post['id'],width=w,url=page.url,http=r.status if r else None,data=data,playback=playback)),flush=True)
+                  except Exception as e:print('PUBLICQA '+json.dumps(dict(id=post['id'],width=w,error=str(e))),flush=True)
+                  finally:page.close()
+              browser.close()
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lesson-public-${{ matrix.post }}
+          path: qa/
