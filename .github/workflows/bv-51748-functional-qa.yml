@@ -1,0 +1,52 @@
+name: BV 51748 functional QA
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/bv-51748-functional-qa.yml']
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests pillow playwright
+      - run: python -m playwright install --with-deps chromium
+      - run: |
+          python - <<'PY'
+          import requests,io,hashlib
+          from PIL import Image
+          from playwright.sync_api import sync_playwright
+          from concurrent.futures import ThreadPoolExecutor
+          base='https://bitcoinversus.tech/'
+          mark=Image.open(io.BytesIO(requests.get(base+'wp-content/uploads/2026/11/bitcoinversus-neon-green-black-watermark.png',timeout=20).content)).convert('RGB').resize((180,60),Image.Resampling.LANCZOS)
+          data=requests.get(base+'wp-content/uploads/2026/12/bv-51748-canonical.webp',timeout=20).content
+          im=Image.open(io.BytesIO(data))
+          print('COVER',im.format,im.size,'sha256',hashlib.sha256(data).hexdigest(),'canonical_exact',im.convert('RGB').crop((16,554,196,614)).tobytes()==mark.tobytes(),flush=True)
+          for u in [base+'category/mechanical-industrial-engineering/',base+'category/robotics/',base+'category/energy/',base+'category/semiconductors/']:
+              try:
+                  r=requests.get(u,timeout=15); print('LINK',r.status_code,r.url,flush=True)
+              except Exception as e:print('LINK_FAIL',u,str(e),flush=True)
+          def video(v):
+              with sync_playwright() as p:
+                  b=p.chromium.launch(headless=True,args=['--no-sandbox','--autoplay-policy=no-user-gesture-required'])
+                  page=b.new_page(viewport={'width':1280,'height':800})
+                  try:
+                      r=requests.get('https://www.youtube.com/oembed',params={'url':'https://www.youtube.com/watch?v='+v,'format':'json'},timeout=15)
+                      print('OEMBED',v,r.status_code,r.json().get('title'),r.json().get('author_name'),flush=True)
+                      page.goto('https://www.youtube-nocookie.com/embed/'+v+'?autoplay=1&mute=1',wait_until='domcontentloaded',timeout=20000)
+                      page.wait_for_timeout(2000)
+                      btn=page.locator('button.ytp-large-play-button')
+                      if btn.count() and btn.first.is_visible():btn.first.click(timeout=3000)
+                      loc=page.locator('video').first
+                      if loc.count():
+                          loc.evaluate("(v)=>{v.muted=true;v.play().catch(()=>{})}"); page.wait_for_timeout(7000)
+                          print('PLAYBACK',v,loc.evaluate("(v)=>({time:v.currentTime,ready:v.readyState,error:v.error?.message})"),flush=True)
+                      else:print('PLAYBACK',v,'no video element',flush=True)
+                  except Exception as e:print('PLAYBACK_FAIL',v,str(e),flush=True)
+                  finally:b.close()
+          with ThreadPoolExecutor(max_workers=2) as pool:list(pool.map(video,['DJMIy1rH0PU','5qk-p8bZ-sA']))
+          PY
