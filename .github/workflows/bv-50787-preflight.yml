@@ -1,0 +1,53 @@
+name: BV 50787 hosted cover and player preflight
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/bv-50787-preflight.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests pillow playwright
+      - run: python -m playwright install --with-deps chromium
+      - run: |
+          python - <<'PY'
+          import requests,hashlib,io,json
+          from PIL import Image
+          from playwright.sync_api import sync_playwright
+          base='https://bitcoinversus.tech/wp-content/uploads/'
+          def get(u):
+              r=requests.get(u,timeout=25);r.raise_for_status();return r.content
+          raw=get(base+'2026/11/bitcoinversus-neon-green-black-watermark.png')
+          assert hashlib.sha256(raw).hexdigest()=='2bcd079133f8132731679e12769a855759e117be268fb8e6153f7ee888827248'
+          b=get(base+'2026/12/forza-horizon-6-racers-paradise-canonical-50787.webp')
+          assert hashlib.sha256(b).hexdigest()=='7d4a5de4c3a006b57384e0ef4fafb7408771f0626319c6bd4f6a78694d4e4f31'
+          im=Image.open(io.BytesIO(b));assert im.format=='WEBP' and im.size==(1200,630)
+          mark=Image.open(io.BytesIO(raw)).convert('RGB').resize((180,60),Image.Resampling.LANCZOS)
+          assert im.convert('RGB').crop((16,554,196,614)).tobytes()==mark.tobytes()
+          print('BV_HOSTED_COVER PASS exact uploaded bytes and canonical watermark',flush=True)
+          v='https://www.youtube.com/watch?v=1pM1-WsXtVs'
+          r=requests.get('https://www.youtube.com/oembed',params={'url':v,'format':'json'},timeout=25)
+          print('BV_OEMBED '+str(r.status_code)+' '+r.text[:500],flush=True)
+          with sync_playwright() as p:
+              browser=p.chromium.launch(headless=True,args=['--no-sandbox','--autoplay-policy=no-user-gesture-required'])
+              page=browser.new_page()
+              try:
+                  page.goto('https://www.youtube.com/embed/1pM1-WsXtVs?autoplay=1&mute=1',wait_until='domcontentloaded',timeout=20000)
+                  page.wait_for_timeout(3500)
+                  loc=page.locator('video').first
+                  if loc.count():
+                      loc.evaluate("(v)=>{v.muted=true;v.play().catch(()=>{})}")
+                      page.wait_for_timeout(3500)
+                      result=loc.evaluate("(v)=>({time:v.currentTime,ready:v.readyState,paused:v.paused})")
+                  else:result={'video_element':False,'body':page.locator('body').inner_text(timeout=5000)[:300]}
+                  print('BV_PLAYER '+json.dumps(result),flush=True)
+              except Exception as e:print('BV_PLAYER_ERROR '+str(e),flush=True)
+              browser.close()
+          PY
