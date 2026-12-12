@@ -42,11 +42,11 @@ jobs:
                   o={'id':r['id'],'width':w}
                   try:
                       resp=page.goto(r['link'],wait_until='domcontentloaded',timeout=15000)
-                      o.update(http=resp.status,heading=page.locator('h1').first.inner_text(),scrollWidth=page.evaluate('document.documentElement.scrollWidth'),videoCount=page.locator('article video').count())
-                      v=page.locator('article video').first
+                      page.wait_for_timeout(1200);o.update(http=resp.status,heading=page.locator('h1').first.inner_text(),scrollWidth=page.evaluate('document.documentElement.scrollWidth'),videoCount=page.locator('video').count())
+                      v=page.locator('video').first
                       if v.count():
                           v.scroll_into_view_if_needed();v.evaluate("(v)=>{v.muted=true;v.play().catch(()=>{})}");page.wait_for_timeout(2500);a=v.evaluate("(v)=>v.currentTime");page.wait_for_timeout(2500);z=v.evaluate("(v)=>({time:v.currentTime,ready:v.readyState,src:v.currentSrc,audioBytes:v.webkitAudioDecodedByteCount,error:v.error?.message})");o.update(start=a,end=z['time'],ready=z['ready'],src=z['src'],audioBytes=z['audioBytes'],playback=z['time']>a,error=z.get('error'))
-                      o['images']=page.evaluate("()=>[...document.querySelectorAll('article img')].map(i=>({src:i.currentSrc||i.src,loaded:i.complete&&i.naturalWidth>0}))")
+                      o['images']=page.evaluate("()=>[...document.querySelectorAll('main img, article img, .entry-content img, .wp-block-image img, .wp-post-image')].map(i=>({src:i.currentSrc||i.src,loaded:i.complete&&i.naturalWidth>0}))")
                   except Exception as e:o['error']=str(e)
                   print('PUBLIC_FINAL',json.dumps(o),flush=True);page.close()
               b.close()
