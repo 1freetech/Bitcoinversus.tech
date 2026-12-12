@@ -1,0 +1,60 @@
+name: BV 51719 51720 functional recovery
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/bv-51719-51720-functional-recovery.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright requests pillow
+      - run: python -m playwright install chromium
+      - run: |
+          python - <<'PY'
+          import requests, re, json, hashlib, io, concurrent.futures
+          from PIL import Image
+          from playwright.sync_api import sync_playwright
+          assets={51719:('https://bitcoinversus.tech/wp-content/uploads/2026/12/bv-51719-original-canonical-1.webp','4364eaca5de2f9f48a467aadb7c4da150987b4225ae09c742b962301e2b360ec'),51720:('https://bitcoinversus.tech/wp-content/uploads/2026/12/bv-51720-original-canonical-1.webp','e7fd16b111ff28c7eb8ba9857b69e034cfa63cf292c7dda51a22891de2a891b1')}
+          for i,(u,h) in assets.items():
+            r=requests.get(u,timeout=15); r.raise_for_status(); im=Image.open(io.BytesIO(r.content)); ok=im.size==(1200,630) and im.format=='WEBP' and hashlib.sha256(r.content).hexdigest()==h
+            print('BV_COVER',i,im.size,ok,flush=True); assert ok
+          src='https://www.dvidshub.net/video/736197/nmcsds-robotic-surgery-system'
+          r=requests.get(src,timeout=15)
+          e=requests.get('https://www.dvidshub.net/video/embed/736197',timeout=15)
+          print('BV_DVIDS_STATUS',r.status_code,e.status_code,flush=True)
+          for x in (r,e):
+            print('BV_DVIDS_MEDIA',re.findall(r'https?[^"\s<>]+?\\?\.(?:mp4|m3u8)',x.text)[:15],flush=True)
+          items=[(51719,'https://upload.wikimedia.org/wikipedia/commons/2/28/Combined_cycle_animation.webm','native'),(51720,'https://www.dvidshub.net/video/embed/736197','iframe')]
+          def test(item):
+            i,u,kind=item
+            with sync_playwright() as p:
+              b=p.chromium.launch(args=['--autoplay-policy=no-user-gesture-required'])
+              results=[]
+              for w in (390,1280):
+                page=b.new_page(viewport={'width':w,'height':900})
+                markup='<meta name="viewport" content="width=device-width,initial-scale=1"><style>video,iframe{width:100%;max-width:800px;aspect-ratio:16/9;height:auto}</style>'+('<video controls playsinline src="'+u+'"></video>' if kind=='native' else '<iframe allow="autoplay; fullscreen" src="'+u+'"></iframe>')
+                page.route('https://bitcoinversus.tech/__functional_qa__',lambda route:route.fulfill(content_type='text/html',body=markup))
+                page.goto('https://bitcoinversus.tech/__functional_qa__',wait_until='domcontentloaded',timeout=20000)
+                try:
+                  frame=page if kind=='native' else page.frame_locator('iframe')
+                  v=frame.locator('video').first
+                  v.wait_for(timeout=15000); v.evaluate('(v)=>{v.muted=true;v.play().catch(()=>{});}')
+                  for _ in range(15):
+                    page.wait_for_timeout(1000)
+                    if v.evaluate('(v)=>v.currentTime')>1: break
+                  d=v.evaluate('(v)=>({time:v.currentTime,ready:v.readyState,audio:v.webkitAudioDecodedByteCount||0,error:v.error?.message||"",src:v.currentSrc})')
+                  ok=d['time']>1 and d['ready']>=2 and d['audio']>0 and not page.evaluate('document.documentElement.scrollWidth>innerWidth')
+                except Exception as ex: d={'error':str(ex)}; ok=False
+                print('BV_PLAYBACK',json.dumps(dict(id=i,width=w,ok=ok,**d)),flush=True); results.append(ok); page.close()
+              b.close()
+              return all(results)
+          with concurrent.futures.ThreadPoolExecutor(max_workers=2) as ex: result=list(ex.map(test,items))
+          assert all(result), 'Playback gate not passed'
+          PY
