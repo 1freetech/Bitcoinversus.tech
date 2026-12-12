@@ -1,0 +1,47 @@
+name: Sports live responsive QA 49535-49539
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/bv-49535-49539-live-responsive.yml']
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    strategy:
+      fail-fast: false
+      matrix:
+        post: [49535, 49536, 49537, 49538, 49539]
+    env:
+      POST: ${{ matrix.post }}
+      URLS: '{"49535":"warriors-nuggets-142-117-box-score-recap-december-10-2026","49536":"heat-cavaliers-139-89-box-score-recap-december-10-2026","49537":"nfl-week-14-2026-power-rankings-top-10-contenders-december-11","49538":"top-seven-nfl-quarterbacks-week-14-2026-december","49539":"top-seven-mlb-players-heading-into-2027-season-december-2026"}'
+    steps:
+      - run: pip install playwright && python -m playwright install --with-deps chromium
+      - run: |
+          python - <<'PY'
+          import os,json
+          from playwright.sync_api import sync_playwright
+          i=os.environ["POST"];url="https://bitcoinversus.tech/2026/12/11/"+json.loads(os.environ["URLS"])[i]+"/"
+          with sync_playwright() as p:
+           b=p.chromium.launch(headless=True,args=["--no-sandbox"])
+           for w,h in [(390,844),(1440,900)]:
+            page=b.new_page(viewport={"width":w,"height":h},device_scale_factor=1)
+            try:
+             r=page.goto(url,wait_until="domcontentloaded",timeout=45000)
+             page.wait_for_timeout(2000)
+             page.evaluate("async()=>{for(let y=0;y<document.body.scrollHeight;y+=650){window.scrollTo(0,y);await new Promise(r=>setTimeout(r,110));}window.scrollTo(0,0)}")
+             page.wait_for_timeout(1000)
+             result=page.evaluate("""()=>{const a=document.querySelector('main article, article, main')||document.body;const imgs=[...a.querySelectorAll('img')].filter(x=>/bv-4953[5-9]-/.test(x.currentSrc||x.src));return {viewport:innerWidth,documentWidth:document.documentElement.scrollWidth,bodyWidth:document.body.scrollWidth,title:document.querySelector('h1')?.textContent.trim(),images:imgs.map(x=>({src:x.currentSrc||x.src,loaded:x.complete&&x.naturalWidth>0,width:Math.round(x.getBoundingClientRect().width)})),tables:[...a.querySelectorAll('table')].map(x=>({width:Math.round(x.getBoundingClientRect().width),parentWidth:x.parentElement.clientWidth,parentScroll:x.parentElement.scrollWidth,parentOverflow:getComputedStyle(x.parentElement).overflowX})),iframes:[...a.querySelectorAll('iframe')].map(x=>({src:x.src,width:Math.round(x.getBoundingClientRect().width)}))}}""")
+             print("BV_LIVE "+json.dumps({"post":i,"http":r.status,"url":page.url,**result}),flush=True)
+             page.screenshot(path=f"{i}-{w}.png",full_page=True)
+            except Exception as e: print("BV_LIVE "+json.dumps({"post":i,"viewport":w,"error":str(e)}),flush=True)
+            finally: page.close()
+           b.close()
+          
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sports-live-${{ matrix.post }}
+          path: '*.png'
