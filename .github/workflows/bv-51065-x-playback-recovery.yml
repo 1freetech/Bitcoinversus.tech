@@ -1,0 +1,70 @@
+name: BV 51065 hosted cover and X playback recovery
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/bv-51065-x-playback-recovery.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  retest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests pillow playwright
+      - run: python -m playwright install --with-deps chromium
+      - run: |
+          python - <<'PY'
+          import requests,hashlib,io,json
+          from PIL import Image
+          from playwright.sync_api import sync_playwright
+          from concurrent.futures import ThreadPoolExecutor
+          root='https://bitcoinversus.tech/wp-content/uploads/'
+          def get(u):
+              r=requests.get(u,timeout=25);r.raise_for_status();return r.content
+          raw=get(root+'2026/11/bitcoinversus-neon-green-black-watermark.png')
+          assert hashlib.sha256(raw).hexdigest()=='2bcd079133f8132731679e12769a855759e117be268fb8e6153f7ee888827248'
+          b=get(root+'2026/12/arvell-reese-giants-defense-canonical-51065.webp')
+          mark=Image.open(io.BytesIO(raw)).convert('RGB').resize((180,60),Image.Resampling.LANCZOS)
+          im=Image.open(io.BytesIO(b))
+          assert hashlib.sha256(b).hexdigest()=='374a39d7f4090be90b7c0d27c54416ed6d1eed4bb04bbfc32e19deb48b823831'
+          assert im.format=='WEBP' and im.size==(1200,630) and im.convert('RGB').crop((16,554,196,614)).tobytes()==mark.tobytes()
+          print('BV_HOSTED_COVER PASS',flush=True)
+          ids=['2127114640677330957','2119504517955817593','2104275621161693436','2126059317589926116','2104287438059258081','2099214001498726716','2119544056560930832']
+          def test(pair):
+              id,width=pair
+              result={'id':id,'width':width,'pass':False}
+              with sync_playwright() as p:
+                  browser=p.chromium.launch(headless=True,args=['--no-sandbox','--autoplay-policy=no-user-gesture-required'])
+                  page=browser.new_page(viewport={'width':width,'height':900})
+                  try:
+                      page.goto('https://platform.twitter.com/embed/Tweet.html?id='+id,wait_until='domcontentloaded',timeout=25000)
+                      page.wait_for_timeout(4000)
+                      for attempt in range(3):
+                          for f in page.frames:
+                              for sel in ['[data-testid="videoPlayer"]','[data-testid="playButton"]','[aria-label*="Play" i]','[title*="Play" i]','[role="button"]:has(svg)','button:has(svg)']:
+                                  for loc in f.locator(sel).all()[:6]:
+                                      try:
+                                          if loc.is_visible():loc.click(timeout=1000)
+                                      except Exception:pass
+                              loc=f.locator('video').first
+                              if loc.count():
+                                  before=loc.evaluate("(v)=>{v.muted=true;v.play().catch(()=>{});return v.currentTime}")
+                                  page.wait_for_timeout(2300)
+                                  after=loc.evaluate("(v)=>({time:v.currentTime,ready:v.readyState,paused:v.paused})")
+                                  result.update({'before':before,'after':after,'pass':after['time']>before+0.5 and after['ready']>=2})
+                                  if result['pass']:break
+                          if result['pass']:break
+                          page.wait_for_timeout(1500)
+                      if not result['pass']:
+                          result['controls']=page.locator('button,[role=button]').evaluate_all("(els)=>els.map(e=>({label:e.getAttribute('aria-label'),test:e.getAttribute('data-testid'),text:e.innerText})).slice(0,30)")
+                          result['body']=page.locator('body').inner_text(timeout=3000)[:500]
+                  except Exception as e:result['error']=str(e)[:350]
+                  finally:browser.close()
+              print('BV_X_RETEST '+json.dumps(result),flush=True)
+          with ThreadPoolExecutor(max_workers=3) as pool:
+              list(pool.map(test,[(i,w) for i in ids for w in (1280,390)]))
+          PY
