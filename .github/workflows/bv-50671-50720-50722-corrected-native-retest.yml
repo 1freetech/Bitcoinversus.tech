@@ -1,0 +1,63 @@
+name: BV corrected native playback and public verification
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/bv-50671-50720-50722-corrected-native-retest.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests pillow playwright && python -m playwright install chromium
+      - run: |
+          python - <<'PY'
+          import requests,io,hashlib,json
+          from PIL import Image
+          from playwright.sync_api import sync_playwright
+          rows=json.loads("[{\"id\":50671,\"status\":\"draft\",\"link\":\"https://bitcoinversus.tech/?p=50671\",\"cover\":\"https://bitcoinversus.tech/wp-content/uploads/2026/12/bv-50671-canonical-cover.webp\",\"photos\":[\"https://bitcoinversus.tech/wp-content/uploads/2026/12/bv-48610-photo-canonical.webp\"],\"video\":[\"https://upload.wikimedia.org/wikipedia/commons/6/6a/What_Is_the_Smart_Grid-.webm\"],\"social\":[\"https://www.reddit.com/r/Rep_Moldova/comments/1xr4bjt/linia_electrică_vulcăneștichișinău_inaugurată_în/\"],\"links\":[\"https://bitcoinversus.tech/2026/12/12/orsted-sunrise-wind-924mw-first-electricity-hvdc-december-2026/\",\"https://bitcoinversus.tech/2026/12/07/pakistan-145-million-scada-iii-national-grid-upgrade-december-2026/\",\"https://bitcoinversus.tech/2026/12/12/telekom-malaysia-gentari-43-mwp-six-facilities-solar-december-2026/\",\"https://bitcoinversus.tech/2026/12/12/texas-advanced-nuclear-development-345-million-14-projects-december-2026/\"]},{\"id\":50720,\"status\":\"publish\",\"link\":\"https://bitcoinversus.tech/2026/12/12/axiom-space-sortie-suit-short-artemis-moonwalks-december-2026/\",\"cover\":\"https://bitcoinversus.tech/wp-content/uploads/2026/12/bv-50720-cover-canonical.webp\",\"photos\":[\"https://bitcoinversus.tech/wp-content/uploads/2026/12/bv-50720-photo-canonical.webp\"],\"video\":[\"https://ntrs.nasa.gov/api/citations/20240007508/downloads/TVAC_Final.mp4\"],\"social\":[\"https://www.reddit.com/r/IAmA/comments/1v0xpgn/were_developing_the_nextgeneration_spacesuit_to/\"],\"links\":[\"https://bitcoinversus.tech/2026/11/16/axiom-axemu-spacesuit-critical-design-review-2026-nasa-artemis/\",\"https://bitcoinversus.tech/2026/11/08/nasa-max-power-eight-firms-10-billion-moon-base-clps2-november-2026/\",\"https://bitcoinversus.tech/2026/11/30/nasa-sr1-freedom-nuclear-electric-propulsion-mars-design-review-november-2026/\",\"https://bitcoinversus.tech/2026/11/21/zeno-power-20-watt-seabed-stirling-generator-nonradioactive-2026/\"]},{\"id\":50722,\"status\":\"draft\",\"link\":\"https://bitcoinversus.tech/?p=50722\",\"cover\":\"https://bitcoinversus.tech/wp-content/uploads/2026/12/bv-50722-cover-exact-canonical.webp\",\"photos\":[\"https://bitcoinversus.tech/wp-content/uploads/2026/12/bv-50722-photo-exact-canonical.webp\"],\"video\":[\"https://upload.wikimedia.org/wikipedia/commons/5/52/What%E2%80%99s_Next_in_Semiconductors.webm\"],\"social\":[\"https://www.reddit.com/r/HPC/comments/1x2bows/how_bad_is_the_memory_shortage_finance_guy_asking/\"],\"links\":[\"https://bitcoinversus.tech/2026/12/12/gmi-cloud-dedicated-inference-reserved-b300-gpus-december-2026/\",\"https://bitcoinversus.tech/2026/11/13/nebius-q3-2026-revenue-571-percent-ai-infrastructure-73-billion/\",\"https://bitcoinversus.tech/2026/11/28/apple-us-smartphone-shipments-57-percent-q3-2026-memory-costs/\",\"https://bitcoinversus.tech/2026/11/08/global-smartphone-shipments-drop-22-percent-q3-2026-idc-memory-shortage/\"]}]")
+          def get(u): return requests.get(u,timeout=30,headers={'User-Agent':'BitcoinVersus editorial QA contact'})
+          mark=Image.open(io.BytesIO(get('https://bitcoinversus.tech/wp-content/uploads/2026/11/bitcoinversus-neon-green-black-watermark.png').content)).convert('RGB').resize((180,60),Image.Resampling.LANCZOS)
+          for r in rows:
+           o={'id':r['id'],'assets':[],'links':[],'social':[]}
+           for url in [r['cover']]+r['photos']:
+            try:
+             x=get(url);im=Image.open(io.BytesIO(x.content)).convert('RGB');w,h=im.size
+             exact=im.crop((16,h-76,196,h-16)).tobytes()==mark.tobytes()
+             o['assets'].append({'url':url,'http':x.status_code,'size':[w,h],'exact':exact,'sha256':hashlib.sha256(x.content).hexdigest()})
+            except Exception as e:o['assets'].append({'url':url,'error':str(e)})
+           for url in r['links']:
+            try:o['links'].append({'url':url,'http':get(url).status_code})
+            except Exception as e:o['links'].append({'url':url,'error':str(e)})
+           for url in r['social']:
+            try:
+             x=requests.get('https://www.reddit.com/oembed',params={'url':url},timeout=20);o['social'].append({'http':x.status_code,'title':x.json().get('title')})
+            except Exception as e:o['social'].append({'error':str(e)})
+           print('BV_FINAL_ASSET '+json.dumps(o),flush=True)
+          with sync_playwright() as p:
+           b=p.chromium.launch(headless=True,args=['--autoplay-policy=no-user-gesture-required'])
+           for r in rows:
+            for width in ([390,1280] if r['status']=='publish' else [390]):
+             page=b.new_page(viewport={'width':width,'height':900})
+             o={'id':r['id'],'width':width,'public':r['status']=='publish','playback':False}
+             try:
+              if r['status']=='publish':
+               resp=page.goto(r['link'],wait_until='domcontentloaded',timeout=30000)
+               o.update(http=resp.status,heading=page.locator('h1').first.inner_text(),scrollWidth=page.evaluate('document.documentElement.scrollWidth'))
+              else:
+               u='https://bitcoinversus.tech/qa-local-native-video/'
+               page.route(u,lambda x:x.fulfill(status=200,content_type='text/html',body='<video controls autoplay muted src="'+r['video'][0]+'"></video>'))
+               page.goto(u,wait_until='domcontentloaded',timeout=30000)
+              v=page.locator('video').first
+              if v.count():
+               v.scroll_into_view_if_needed();v.evaluate('(v)=>{v.muted=true;v.play().catch(()=>{})}');page.wait_for_timeout(3000);start=v.evaluate('(v)=>v.currentTime');page.wait_for_timeout(3000);end=v.evaluate('(v)=>v.currentTime')
+               o.update(start=start,end=end,ready=v.evaluate('(v)=>v.readyState'),playback=end>start,src=v.evaluate('(v)=>v.currentSrc'),audioBytes=v.evaluate('(v)=>v.webkitAudioDecodedByteCount'))
+             except Exception as e:o['error']=str(e)
+             print('BV_FINAL_PLAYER '+json.dumps(o),flush=True);page.close()
+           b.close()
+          PY
