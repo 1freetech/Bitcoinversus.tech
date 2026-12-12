@@ -9,6 +9,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
       - run: pip install playwright requests && python -m playwright install chromium
       - run: |
           python -u - <<'PY'
@@ -30,8 +31,8 @@ jobs:
                           origin='https://bitcoinversus.tech/qa-lesson-native-recovery/'
                           p.route(origin,lambda r:r.fulfill(status=200,content_type='text/html',body='<html><head><meta name="viewport" content="width=device-width,initial-scale=1"></head><body><video controls muted playsinline style="width:100%;height:auto;aspect-ratio:16/9" src="'+u+'"></video></body></html>'))
                           p.goto(origin,wait_until='domcontentloaded',timeout=20000)
-                          v=p.locator('video');v.evaluate('(v)=>{v.muted=true;v.play().catch(()=>{})}');p.wait_for_timeout(2500)
-                          t=v.evaluate('(v)=>v.currentTime');p.wait_for_timeout(3000);end=v.evaluate('(v)=>v.currentTime')
+                          v=p.locator('video');v.evaluate('(v)=>{v.muted=true;v.play().catch(()=>{})}');p.wait_for_timeout(6500)
+                          t=v.evaluate('(v)=>v.currentTime');p.wait_for_timeout(5000);end=v.evaluate('(v)=>v.currentTime')
                           out.update(start=t,end=end,playback=end>t,overflow=p.evaluate('document.documentElement.scrollWidth>innerWidth'))
                       except Exception as e:out['error']=str(e)[:300]
                       print('NATIVEQA '+json.dumps(out),flush=True);p.close()
