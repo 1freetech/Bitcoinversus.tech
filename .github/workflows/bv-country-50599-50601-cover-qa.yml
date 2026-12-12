@@ -1,0 +1,39 @@
+name: Country pair canonical cover and preflight
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/bv-country-50599-50601-cover-qa.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pillow requests
+      - run: |
+          python - <<'PY'
+          import hashlib,io,base64,json,requests,urllib.parse
+          from PIL import Image,ImageOps
+          def get(u):
+              r=requests.get(u,timeout=35,headers={'User-Agent':'BitcoinVersus.tech editorial QA/1.0 (https://bitcoinversus.tech/)'});r.raise_for_status();return r.content
+          raw=get('https://bitcoinversus.tech/wp-content/uploads/2026/11/bitcoinversus-neon-green-black-watermark.png')
+          assert hashlib.sha256(raw).hexdigest()=='2bcd079133f8132731679e12769a855759e117be268fb8e6153f7ee888827248'
+          mark=Image.open(io.BytesIO(raw)).convert('RGB').resize((180,60),Image.Resampling.LANCZOS)
+          for k,n in {50599:'Village_antenna.jpg',50601:'WEW_Walenstadt_Grossbatteriespeicher.jpg'}.items():
+              h=hashlib.md5(n.encode()).hexdigest();u='https://upload.wikimedia.org/wikipedia/commons/'+h[0]+'/'+h[:2]+'/'+urllib.parse.quote(n)
+              im=ImageOps.exif_transpose(Image.open(io.BytesIO(get(u)))).convert('RGB')
+              canvas=Image.new('RGB',(1200,630),'black');fit=ImageOps.contain(im,(1200,550),Image.Resampling.LANCZOS)
+              canvas.paste(fit,((1200-fit.width)//2,(550-fit.height)//2));canvas.paste(mark,(16,554))
+              f=io.BytesIO();canvas.save(f,'WEBP',quality=85,method=6);b=f.getvalue()
+              print('BV_META '+json.dumps({'id':k,'sha256':hashlib.sha256(b).hexdigest(),'size':canvas.size,'source':u}),flush=True)
+              enc=base64.b64encode(b).decode()
+              for i in range(0,len(enc),3000):print('BV_B64 '+str(k)+' '+str(i//3000)+' '+enc[i:i+3000],flush=True)
+          for v in ['6bFS_AIjrAo','bWdZiop9A5A']:
+              r=requests.get('https://www.youtube.com/oembed',params={'url':'https://www.youtube.com/watch?v='+v,'format':'json'},timeout=20)
+              print('OEMBED',v,r.status_code,flush=True)
+          PY
