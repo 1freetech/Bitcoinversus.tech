@@ -1,0 +1,50 @@
+name: Verify seven hosted lesson media and final links
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/lessons-50461-50469-hosted-qa.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    strategy:
+      fail-fast: false
+      matrix:
+        id: [50461,50463,50465,50466,50467,50468,50469]
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install Pillow
+      - name: Verify hosted assets and final links
+        env:
+          PID: ${{ matrix.id }}
+        run: |
+          python - <<'PY'
+          import json,os,urllib.request,concurrent.futures,hashlib,io,pathlib,subprocess
+          from PIL import Image
+          rows=json.loads("[{\"id\":50461,\"title\":\"OSC.015: C memmove — Overlapping Buffers and Byte-Range Boundaries\",\"status\":\"draft\",\"featured\":50517,\"category\":[44329,2509703,6],\"slug\":\"osc-015-memmove-overlapping-buffers-byte-range-boundaries\",\"cover\":\"https://bitcoinversus.tech/wp-content/uploads/2026/12/50461-v15-cover.webp\",\"images\":[\"https://bitcoinversus.tech/wp-content/uploads/2026/12/49656-photo-v149.webp\"],\"video\":[],\"links\":[\"https://bitcoinversus.tech/wp-content/uploads/2026/12/44836-context-photo-1.jpg\",\"https://www.man7.org/linux/man-pages/man3/memmove.3.html\",\"https://bitcoinversus.tech/2026/12/11/osc-014-bsearch-sorted-arrays-comparator-missing-keys/\",\"https://bitcoinversus.tech/2026/12/10/osfec-021-dma-cache-coherency-buffer-ownership/\",\"https://bitcoinversus.tech/2026/12/03/osfec-020-spsc-ring-buffers-atomic-indices-memory-ordering-backpressure/\",\"https://bitcoinversus.tech/2026/12/11/osfec-023-q15-saturating-addition-fixed-point-overflow/\"],\"captions\":true,\"dup\":false,\"words\":553},{\"id\":50463,\"title\":\"OSRust.018: Iterator map_while — Prefix Parsing and Fused Termination\",\"status\":\"draft\",\"featured\":50521,\"category\":[44329,2509703,6],\"slug\":\"osrust-018-map-while-prefix-parsing-fused-termination\",\"cover\":\"https://bitcoinversus.tech/wp-content/uploads/2026/12/50463-v15-cover.webp\",\"images\":[\"https://bitcoinversus.tech/wp-content/uploads/2026/12/49648-photo2-v149.webp\"],\"video\":[],\"links\":[\"https://commons.wikimedia.org/wiki/File:Laptop_Programmcode.jpg\",\"https://doc.rust-lang.org/std/iter/trait.Iterator.html#method.map_while\",\"https://bitcoinversus.tech/2026/12/12/osrust-017-iterator-scan-stateful-transformations/\",\"https://bitcoinversus.tech/2026/12/12/osrust-016-slice-windows-overlapping-samples-adjacent-comparisons/\",\"https://bitcoinversus.tech/2026/12/11/osrust-015-exact-slice-chunks-fixed-width-remainder-validation/\",\"https://bitcoinversus.tech/2026/12/10/osrust-013-fallible-iteration-try-fold-result-early-error/\"],\"captions\":true,\"dup\":false,\"words\":544},{\"id\":50465,\"title\":\"OSGo.016: context.WithCancelCause — Cancellation Reasons and First-Cause Semantics\",\"status\":\"draft\",\"featured\":50524,\"category\":[44329,2509703,6],\"slug\":\"osgo-016-context-withcancelcause-cancellation-first-cause\",\"cover\":\"https://bitcoinversus.tech/wp-content/uploads/2026/12/50465-v15-cover.webp\",\"images\":[\"https://bitcoinversus.tech/wp-content/uploads/2026/12/49648-cover-v149.webp\"],\"video\":[],\"links\":[\"https://bitcoinversus.tech/wp-content/uploads/2026/11/rgb_desktop_computer_setup_with_keyboard_and_monitor.jpg\",\"https://pkg.go.dev/context#WithCancelCause\",\"https://bitcoinversus.tech/2026/12/12/osgo-015-context-withoutcancel-detached-values-bounded-cleanup/\",\"https://bitcoinversus.tech/2026/12/12/osgo-014-context-afterfunc-cancellation-callbacks-and-stop-semantics/\",\"https://bitcoinversus.tech/2026/12/11/osgo-012-errors-join-multiple-failure-causes/\",\"https://bitcoinversus.tech/2026/12/08/osgo-010-context-cancellation-deadlines-goroutines/\"],\"captions\":true,\"dup\":false,\"words\":525},{\"id\":50466,\"title\":\"OSJava.020: CompletableFuture handle — Transforming Success and Failure Outcomes\",\"status\":\"draft\",\"featured\":50527,\"category\":[44329,2509703,6],\"slug\":\"osjava-020-completablefuture-handle-success-failure-outcomes\",\"cover\":\"https://bitcoinversus.tech/wp-content/uploads/2026/12/50466-v15-cover.webp\",\"images\":[\"https://bitcoinversus.tech/wp-content/uploads/2026/12/49652-cover-v149.webp\"],\"video\":[],\"links\":[\"https://commons.wikimedia.org/wiki/File:Computer_keyboard_placed_on_a_black_desk_in_a_modern_workspace.jpg\",\"https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/CompletableFuture.html\",\"https://bitcoinversus.tech/2026/12/12/osjava-019-completablefuture-allof-completion-barriers/\",\"https://bitcoinversus.tech/2026/12/12/osjava-018-completablefuture-thencombine-joining-independent-results-and-handling-failures/\",\"https://bitcoinversus.tech/2026/12/11/osjava-017-map-computeifabsent-lazy-initialization-collection-grouping/\",\"https://bitcoinversus.tech/2026/12/11/osjava-016-optional-map-flatmap-lazy-defaults/\"],\"captions\":true,\"dup\":false,\"words\":526},{\"id\":50467,\"title\":\"OSJavaScript.015: Promise.any — First Fulfillment and AggregateError\",\"status\":\"draft\",\"featured\":50531,\"category\":[44329,2509703,6],\"slug\":\"osjavascript-015-promise-any-first-fulfillment-aggregateerror\",\"cover\":\"https://bitcoinversus.tech/wp-content/uploads/2026/12/50467-v15-cover.webp\",\"images\":[\"https://bitcoinversus.tech/wp-content/uploads/2026/12/49102-photo-v149.webp\"],\"video\":[\"https://videos.files.wordpress.com/6IN8vJYs/50467-v15-review.mp4\"],\"links\":[\"https://bitcoinversus.tech/wp-content/uploads/2026/12/windows059-hp-probook-keyboard.jpg\",\"https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/any\",\"https://bitcoinversus.tech/2026/12/12/osjavascript-014-object-groupby-null-prototype-shared-references/\",\"https://bitcoinversus.tech/2026/12/10/osjavascript-011-promise-allsettled-ordered-outcomes/\",\"https://bitcoinversus.tech/2026/12/08/osjavascript-010-abortcontroller-cancel-fetch-aborterror/\",\"https://bitcoinversus.tech/2026/12/05/osjavascript-009-promises-async-await-rejection-concurrent-results/\"],\"captions\":true,\"dup\":false,\"words\":503},{\"id\":50468,\"title\":\"OSHTML.012: HTML meter and progress — Measurements, Task Completion and Accessible Labels\",\"status\":\"draft\",\"featured\":50536,\"category\":[44329,2509703,6],\"slug\":\"oshtml-012-meter-progress-measurements-task-completion\",\"cover\":\"https://bitcoinversus.tech/wp-content/uploads/2026/12/50468-v15-cover.webp\",\"images\":[\"https://bitcoinversus.tech/wp-content/uploads/2026/12/49648-photo2-v149.webp\"],\"video\":[\"https://videos.files.wordpress.com/DUzcqH37/50468-v15-review.mp4\"],\"links\":[\"https://bitcoinversus.tech/wp-content/uploads/2026/12/osbash010-keyboard.jpg\",\"https://developer.mozilla.org/en-US/docs/Web/HTML/Element/meter\",\"https://bitcoinversus.tech/2026/12/12/oshtml-011-datalist-suggestions-validation-accessibility/\",\"https://bitcoinversus.tech/2026/12/08/oshtml-010-details-summary-native-disclosure-exclusive-groups/\",\"https://bitcoinversus.tech/2026/12/01/oshtml-008-audio-video-native-players-webvtt-captions-accessibility/\",\"https://bitcoinversus.tech/2026/11/18/oshtml-006-semantic-html-headers-navigation-main-articles-landmarks/\"],\"captions\":true,\"dup\":false,\"words\":525},{\"id\":50469,\"title\":\"OSPHP.016: array_key_first and array_key_last — Ordered Keys and Empty Arrays\",\"status\":\"draft\",\"featured\":50546,\"category\":[44329,2509703,6],\"slug\":\"osphp-016-array-key-first-last-ordered-keys-empty-arrays\",\"cover\":\"https://bitcoinversus.tech/wp-content/uploads/2026/12/50469-v15-cover.webp\",\"images\":[\"https://bitcoinversus.tech/wp-content/uploads/2026/12/49656-photo-v149.webp\"],\"video\":[\"https://videos.files.wordpress.com/ACuvx96r/50469-v15-review.mp4\"],\"links\":[\"https://bitcoinversus.tech/wp-content/uploads/2026/12/44836-context-photo-1.jpg\",\"https://www.php.net/manual/en/function.array-key-first.php\",\"https://bitcoinversus.tech/2026/12/12/osphp-015-array-is-list-sequential-keys-json-shape/\",\"https://bitcoinversus.tech/2026/12/10/osphp-014-weakmap-object-lifetime-cache-eviction/\",\"https://bitcoinversus.tech/2026/12/10/osphp-013-backed-enums-validated-state-tryfrom/\",\"https://bitcoinversus.tech/2026/12/08/osphp-012-readonly-properties-interior-mutability/\"],\"captions\":true,\"dup\":false,\"words\":521}]")
+          r=next(x for x in rows if x['id']==int(os.environ['PID']))
+          def get(u):
+              with urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':'Mozilla/5.0'}),timeout=20) as x:return x.status,x.read(30000000)
+          def check(u):
+              try:
+                  status,_=get(u);return dict(url=u,http=status)
+              except Exception as e:return dict(url=u,error=str(e))
+          with concurrent.futures.ThreadPoolExecutor(max_workers=6) as pool:
+              for x in pool.map(check,r['links']):print('LINKQA '+json.dumps(x),flush=True)
+          for u in [r['cover']]+r['images']:
+              try:
+                  status,b=get(u);im=Image.open(io.BytesIO(b));im.load()
+                  print('IMAGEQA '+json.dumps(dict(url=u,http=status,size=im.size,format=im.format,sha=hashlib.sha256(b).hexdigest())),flush=True)
+              except Exception as e:print('IMAGEQA '+json.dumps(dict(url=u,error=str(e))),flush=True)
+          for u in r['video']:
+              try:
+                  status,b=get(u);pathlib.Path('review.mp4').write_bytes(b)
+                  subprocess.run(['ffmpeg','-v','error','-i','review.mp4','-f','null','-'],check=True)
+                  print('VIDEOQA '+json.dumps(dict(url=u,http=status,sha=hashlib.sha256(b).hexdigest(),decode=True)),flush=True)
+              except Exception as e:print('VIDEOQA '+json.dumps(dict(url=u,error=str(e))),flush=True)
+          PY
