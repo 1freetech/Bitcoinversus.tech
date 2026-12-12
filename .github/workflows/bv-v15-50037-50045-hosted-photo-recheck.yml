@@ -1,0 +1,36 @@
+name: V15 hosted photo recovery recheck
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/bv-v15-50037-50045-hosted-photo-recheck.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests pillow
+      - run: |
+          python - <<'PY'
+          import requests,io,json,hashlib,concurrent.futures
+          from PIL import Image
+          expected={50037:"fb81318cf1b01721eb31b1e0d42db797af491b714981719dd503c4a29263d057",50038:"befb116039b8a63a39516e841dfa50cb1764281485f2c5ed13183e8a249104b6",50039:"4e32503a1896b5e06fade57b3fce62569be8b2f57231eb3bd7e5d697aec7ec3e",50040:"7c5a32d4e22e0b9fc7f7e9756bede0b858514db95748ae6d7819a0e023ebaccd",50042:"4f2b6bf25a28b6d6045f5745931f4c7a7b2ffdea8ad389e94fc5ab5036ebb714",50044:"79523a60d740a0ff0b7eee8da2b2a1e01fc448a7bca84e0a5f09ab62e7497b63",50045:"cfc2eb0178975ddb7e40b6be32b3d738b751075b06052517c9cb74721ccbdc0d"}
+          mark=requests.get("https://bitcoinversus.tech/wp-content/uploads/2026/11/bitcoinversus-neon-green-black-watermark.png",timeout=20).content
+          assert hashlib.sha256(mark).hexdigest()=="2bcd079133f8132731679e12769a855759e117be268fb8e6153f7ee888827248"
+          logo=Image.open(io.BytesIO(mark)).convert("RGB").resize((180,60),Image.Resampling.LANCZOS)
+          def check(pid):
+              url=f"https://bitcoinversus.tech/wp-content/uploads/2026/12/{pid}-v15-photo-recovered.webp"
+              o={"id":pid,"url":url}
+              try:
+                  r=requests.get(url,timeout=20);im=Image.open(io.BytesIO(r.content));v=im.convert("RGB")
+                  o.update(http=r.status_code,format=im.format,size=im.size,sha256_match=hashlib.sha256(r.content).hexdigest()==expected[pid],watermark_pixel_exact=v.crop((16,v.height-70,196,v.height-10)).tobytes()==logo.tobytes())
+              except Exception as e:o["error"]=str(e)
+              return o
+          with concurrent.futures.ThreadPoolExecutor(max_workers=7) as ex:
+              for o in ex.map(check,expected):print("BV_HOSTED "+json.dumps(o),flush=True)
+          PY
