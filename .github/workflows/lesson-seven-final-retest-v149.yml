@@ -1,0 +1,53 @@
+name: Seven lesson final media retest
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/lesson-seven-final-retest-v149.yml']
+permissions:
+  contents: read
+jobs:
+  retest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests playwright && playwright install chromium
+      - name: Verify hosted covers, links and playback
+        run: |
+          python - <<'PY'
+          import requests, hashlib, json, concurrent.futures, asyncio
+          from playwright.async_api import async_playwright
+          cfg=json.loads("{\"links\":[\"https://bitcoinversus.tech/2026/12/10/osphp-014-weakmap-object-lifetime-cache-eviction/\",\"https://bitcoinversus.tech/2026/12/10/osphp-013-backed-enums-validated-state-tryfrom/\",\"https://bitcoinversus.tech/2026/12/08/osphp-012-readonly-properties-interior-mutability/\",\"https://bitcoinversus.tech/2026/12/08/osphp-011-pdo-prepared-statements-bound-values/\",\"https://bitcoinversus.tech/2026/12/11/ossql-014-sqlite-partial-indexes-predicate-selective-uniqueness/\",\"https://bitcoinversus.tech/2026/12/08/ossql-013-deferred-foreign-keys-referential-integrity-commit/\",\"https://bitcoinversus.tech/2026/12/08/ossql-012-sqlite-query-plans-composite-covering-indexes/\",\"https://bitcoinversus.tech/2026/12/07/ossql-011-sql-transactions-savepoints-rollback-commit/\",\"https://bitcoinversus.tech/2026/12/11/oshre-015-hashboard-power-contact-heating-resistance-current-loss/\",\"https://bitcoinversus.tech/2026/12/07/oshre-014-intermittent-hashboard-faults-repeatability-diagnostic-records/\",\"https://bitcoinversus.tech/2026/12/04/oshre-013-hashboard-tester-validation-reference-board/\",\"https://bitcoinversus.tech/2026/11/22/oshre-011-hashboard-bench-test-vs-full-miner-load-acceptance/\",\"https://bitcoinversus.tech/2026/12/11/osbash-014-read-literal-lines-ifs-unterminated-records/\",\"https://bitcoinversus.tech/2026/12/08/osbash-013-process-substitution-loop-scope-streams/\",\"https://bitcoinversus.tech/2026/12/07/osbash-011-null-delimited-filenames-safe-file-traversal/\",\"https://bitcoinversus.tech/2026/12/08/osbash-012-decimal-parsing-leading-zeros-arithmetic-bases/\",\"https://bitcoinversus.tech/2026/12/11/osrust-015-exact-slice-chunks-fixed-width-remainder-validation/\",\"https://bitcoinversus.tech/2026/12/11/osrust-014-disjoint-mutable-slices-split-at-mut/\",\"https://bitcoinversus.tech/2026/12/10/osrust-012-iterators-lazy-adaptors-borrowed-inputs/\",\"https://bitcoinversus.tech/2026/12/10/osrust-013-fallible-iteration-try-fold-result-early-error/\",\"https://bitcoinversus.tech/2026/12/11/osnec-017-ospf-demand-circuits-donotage-neighbor-verification/\",\"https://bitcoinversus.tech/2026/12/11/osnec-016-ospf-area-summarization-prefix-boundaries/\",\"https://bitcoinversus.tech/2026/12/08/osnec-015-ospf-external-metrics-e1-e2/\",\"https://bitcoinversus.tech/2026/12/06/osnec-014-ospf-stub-router-advertisement-maximum-metrics-maintenance-drain/\",\"https://bitcoinversus.tech/2026/12/11/osjavascript-013-object-hasown-own-properties-inherited-keys/\",\"https://bitcoinversus.tech/2026/12/10/osjavascript-012-structured-clone-cycles-buffer-transfer/\",\"https://bitcoinversus.tech/2026/12/10/osjavascript-011-promise-allsettled-ordered-outcomes/\",\"https://bitcoinversus.tech/2026/12/05/osjavascript-009-promises-async-await-rejection-concurrent-results/\"],\"videos\":[\"C8ZFLq24g_A\",\"E4FUeWa3WQk\",\"1ZVcgg0GWJs\",\"toMnTvQNlHU\",\"HQQpscCFEts\",\"vnSX34YLjCo\",\"PQ0umTqpQtQ\",\"Sx9zG7wa4FA\",\"HiFx_yWFbeM\",\"Dtkv5i2nelk\",\"9gFQAGjw1KY\",\"Wf755546JhA\",\"DQ2Ahs3RgnA\",\"ykwF5IRlGyA\"],\"socials\":[\"https://www.reddit.com/r/PHP/comments/lqdz09/what_will_be_new_in_php_81/\",\"https://www.reddit.com/r/sqlite/comments/1i0ppw7\",\"https://www.reddit.com/r/BitcoinMining/comments/1nwby4r\",\"https://www.reddit.com/r/bash/comments/197qss0\",\"https://www.reddit.com/r/rust/comments/c1ib1l\",\"https://www.reddit.com/r/networking/comments/192o5wj\",\"https://www.reddit.com/r/learnjavascript/comments/18ct3ri\"],\"covers\":[{\"id\":49201,\"url\":\"https://bitcoinversus.tech/wp-content/uploads/2026/12/49201-topic-cover-v149.webp\",\"sha\":\"1912e1bb3a54e50ef3a280327e653830962f4bb54a6f93f859c3a53906076678\"},{\"id\":49204,\"url\":\"https://bitcoinversus.tech/wp-content/uploads/2026/12/49204-topic-cover-v149.webp\",\"sha\":\"db645c6a5c20c020cbf89b7051a600c07eccbb4ecc1d176ac7e6b36eea323e93\"},{\"id\":49313,\"url\":\"https://bitcoinversus.tech/wp-content/uploads/2026/12/49313-topic-cover-v149.webp\",\"sha\":\"565eed09254b6bd4fabe666bf980a39496c11b1eece7c5b35e1d885b212ab6e4\"},{\"id\":49314,\"url\":\"https://bitcoinversus.tech/wp-content/uploads/2026/12/49314-topic-cover-v149.webp\",\"sha\":\"054d19ee82c903e45f7e5dd65b7ce674088c241388e2ae25ca9d46121c80a6f6\"},{\"id\":49315,\"url\":\"https://bitcoinversus.tech/wp-content/uploads/2026/12/49315-topic-cover-v149.webp\",\"sha\":\"5d1c27b95fd7ec25e1f79239c117c01ce5a8d894ac1dede421d179e76eaad74a\"},{\"id\":49316,\"url\":\"https://bitcoinversus.tech/wp-content/uploads/2026/12/49316-topic-cover-v149.webp\",\"sha\":\"2786cece42ed7cecbb347c21b8a463e6d6403f69d0cda28a0e4ebc3df144e3d5\"},{\"id\":49317,\"url\":\"https://bitcoinversus.tech/wp-content/uploads/2026/12/49317-topic-cover-v149.webp\",\"sha\":\"e9c3637a4ec0d2cd41c3cb0657b7429ec4a51c6a202f23c13af5c20e20437aa8\"}]}")
+          def check(item):
+           try:
+            r=requests.get(item['url'],headers={'User-Agent':'Mozilla/5.0'},timeout=18)
+            print('HTTPQA '+json.dumps({**item,'http':r.status_code,'hashMatch':hashlib.sha256(r.content).hexdigest()==item['sha'] if 'sha' in item else None}),flush=True)
+           except Exception as e:print('HTTPQA '+json.dumps({**item,'error':str(e)}),flush=True)
+          items=cfg['covers']+[{'kind':'link','url':v} for v in cfg['links']]+[{'kind':'social','url':v} for v in cfg['socials']]
+          with concurrent.futures.ThreadPoolExecutor(max_workers=6) as e:list(e.map(check,items))
+          async def main():
+           async with async_playwright() as p:
+            b=await p.chromium.launch(headless=True,args=['--autoplay-policy=no-user-gesture-required'])
+            sem=asyncio.Semaphore(4)
+            async def test(v):
+             async with sem:
+              page=await b.new_page()
+              try:
+               await page.goto('https://www.youtube.com/embed/'+v+'?autoplay=1&mute=1',wait_until='domcontentloaded',timeout=18000)
+               await page.wait_for_timeout(1500)
+               get="() => ({t:document.querySelector('video')?.currentTime||0,ready:document.querySelector('video')?.readyState||0,body:document.body.innerText.slice(0,240)})"
+               before=await page.evaluate(get)
+               await page.evaluate("() => {let v=document.querySelector('video');if(v){v.muted=true;v.play().catch(()=>{})}}")
+               await page.wait_for_timeout(2200)
+               after=await page.evaluate(get)
+               print('VIDEOQA '+json.dumps({'id':v,'advanced':after['t']>before['t'],'before':before,'after':after}),flush=True)
+              except Exception as e:print('VIDEOQA '+json.dumps({'id':v,'error':str(e)}),flush=True)
+              finally:await page.close()
+            await asyncio.gather(*(test(v) for v in cfg['videos']))
+            await b.close()
+          asyncio.run(main())
+          
+          PY
