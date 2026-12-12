@@ -1,0 +1,78 @@
+name: BV 51065 alternative X video candidate preflight
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/bv-51065-alternative-x.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests beautifulsoup4 playwright
+      - run: python -m playwright install --with-deps chromium
+      - run: |
+          python - <<'PY'
+          import json,re,requests
+          from bs4 import BeautifulSoup
+          from playwright.sync_api import sync_playwright
+          from concurrent.futures import ThreadPoolExecutor
+          candidates={
+            'Reese':{'2119803244746867103','2119557742822351229'},
+            'Trotter':{'2099214145631527119','2099214717029884094','2099210730138435978'},
+            'Downs':{'2092413939002863616'},
+          }
+          sources={
+            'Bailey':['https://nypost.com/2026/12/11/sports/david-baileys-standout-jets-output-goes-well-beyond-the-obvious/','https://sports.yahoo.com/nfl/articles/why-david-bailey-sack-total-214013514.html'],
+            'Reese':['https://www.giants.com/news/social-reaction-week-9-philadelphia-eagles-nfc-east-victory-jermaine-eluemunor-dj-reader','https://www.si.com/nfl/giants/onsi/giants-snap-philly-losing-streak-hold-on-to-defeat-eagles-19-11-01m6y5b5f10t'],
+            'Rodriguez':['https://www.miamidolphins.com/news/practice-14-2026-miami-dolphins-training-camp-notebook','https://www.miamidolphins.com/news/inside-the-numbers-chop-rookies-hit-landmark-numbers'],
+            'Thieneman':['https://www.chicagobears.com/news/i-wanted-to-take-my-shot-t-j-edwards-redeems-himself-with-crucial-late-game-tackles-to-help-fuel-bears-thanksgiving-comeback','https://www.chicagobears.com/news/dillon-thieneman-malik-muhammad-ii-showcase-playmaking-ability-in-nfl-debuts','https://sports.yahoo.com/articles/five-bears-whose-stock-went-031111156.html'],
+            'Downs':['https://www.si.com/nfl/cowboys/onsi/good-not-so-good-dallas-cowboys-first-practice-at-the-star','https://sports.yahoo.com/articles/watch-cowboys-rookie-caleb-downs-012443484.html']
+          }
+          for name,urls in sources.items():
+              ids=candidates.setdefault(name,set())
+              for u in urls:
+                  try:
+                      r=requests.get(u,timeout=18);r.raise_for_status()
+                      soup=BeautifulSoup(r.text,'html.parser')
+                      for block in soup.select('blockquote'):
+                          if name.lower() in block.get_text(' ',strip=True).lower():
+                              for a in block.select('a[href]'):
+                                  m=re.search(r'(?:twitter|x)\.com/[^/]+/status/(\d+)',a['href'])
+                                  if m:ids.add(m.group(1))
+                  except Exception as e:print('DISCOVERY_ERROR',name,str(e)[:160],flush=True)
+          print('CANDIDATES '+json.dumps({n:sorted(i) for n,i in candidates.items()}),flush=True)
+          def test(item):
+              name,id=item
+              with sync_playwright() as p:
+                  browser=p.chromium.launch(headless=True,args=['--no-sandbox','--autoplay-policy=no-user-gesture-required'])
+                  for width in (1280,390):
+                      page=browser.new_page(viewport={'width':width,'height':900})
+                      result={'player':name,'id':id,'width':width,'pass':False}
+                      try:
+                          page.goto('https://platform.twitter.com/embed/Tweet.html?id='+id,wait_until='domcontentloaded',timeout=20000)
+                          page.wait_for_timeout(3000)
+                          result['body']=page.locator('body').inner_text(timeout=3000)[:600]
+                          for f in page.frames:
+                              for sel in ['[data-testid="playButton"]','button[aria-label="Play"]','[role="button"][aria-label="Play video"]']:
+                                  for loc in f.locator(sel).all():
+                                      try:loc.click(timeout=1500)
+                                      except Exception:pass
+                              loc=f.locator('video').first
+                              if loc.count():
+                                  before=loc.evaluate("(v)=>{v.muted=true;v.play().catch(()=>{});return v.currentTime}")
+                                  page.wait_for_timeout(2300)
+                                  after=loc.evaluate("(v)=>({time:v.currentTime,ready:v.readyState,paused:v.paused})")
+                                  result.update({'before':before,'after':after,'pass':after['time']>before+0.5 and after['ready']>=2})
+                                  if result['pass']:break
+                      except Exception as e:result['error']=str(e)[:300]
+                      print('BV_ALT '+json.dumps(result),flush=True)
+                      page.close()
+                  browser.close()
+          with ThreadPoolExecutor(max_workers=3) as pool:list(pool.map(test,[(n,i) for n,ids in candidates.items() for i in sorted(ids)[:5]]))
+          PY
