@@ -1,0 +1,68 @@
+name: Verify five lesson draft assets and third-party video playback
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/lessons-50725-50729-prepublish-qa.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pillow beautifulsoup4 playwright && python -m playwright install chromium
+      - name: Hosted assets and native player checks
+        run: |
+          python - <<'PY'
+          import json,re,urllib.request,urllib.parse,io,hashlib,concurrent.futures
+          from PIL import Image
+          from bs4 import BeautifulSoup
+          from playwright.sync_api import sync_playwright
+          rows=json.load(open('editorial/drafts/2026-12-12-50725-50729-lessons-v15-qa-retest.json'))['posts']
+          covers=['47514-nongraph-cover.webp','42189-canonical-cover-sweep005.webp','49823-nongraph-cover.webp','47518-nongraph-cover.webp','49825-cover-canonical.webp']
+          def get(u):
+              with urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':'Mozilla/5.0'}),timeout=15) as r:return r.status,r.read(30000000)
+          def check(u,kind):
+              try:
+                  code,b=get(u);out={'url':u,'http':code,'kind':kind}
+                  if kind=='image':
+                      im=Image.open(io.BytesIO(b));im.load();out.update(size=im.size,format=im.format,sha256=hashlib.sha256(b).hexdigest())
+                  if kind=='oembed':
+                      j=json.loads(b);out.update(title=j.get('title'),author=j.get('author_name'))
+                  return out
+              except Exception as e:return {'url':u,'kind':kind,'error':str(e)}
+          for d,cover in zip(rows,covers):
+              raw=d['content'];raw=raw.get('raw','') if isinstance(raw,dict) else raw
+              soup=BeautifulSoup(raw,'html.parser')
+              vid=re.search(r'youtube.com/watch\?v=([\w-]+)',raw).group(1)
+              yt='https://www.youtube.com/watch?v='+vid
+              urls=[('https://bitcoinversus.tech/wp-content/uploads/2026/12/'+cover,'image')]+[(im['src'],'image') for im in soup.select('img[src]')]+[(a['href'],'link') for a in soup.select('a[href]') if '/2026/' in a['href'] and 'bitcoinversus.tech' in a['href']]+[('https://www.youtube.com/oembed?'+urllib.parse.urlencode({'url':yt,'format':'json'}),'oembed')]
+              with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
+                  for x in pool.map(lambda t:check(*t),urls):print('ASSETQA '+json.dumps({'id':d['id'],**x}),flush=True)
+          with sync_playwright() as p:
+              browser=p.chromium.launch(headless=True,args=['--autoplay-policy=no-user-gesture-required'])
+              for d in rows:
+                  raw=d['content'];raw=raw.get('raw','') if isinstance(raw,dict) else raw
+                  vid=re.search(r'youtube.com/watch\?v=([\w-]+)',raw).group(1)
+                  page=browser.new_page(viewport={'width':390,'height':844})
+                  result={'id':d['id'],'video':vid,'playback':False}
+                  try:
+                      page.goto('https://www.youtube.com/embed/'+vid+'?autoplay=1&mute=1',wait_until='domcontentloaded',timeout=20000)
+                      page.wait_for_timeout(3000)
+                      v=page.locator('video').first
+                      if v.count():
+                          start=v.evaluate('(v)=>v.currentTime')
+                          page.wait_for_timeout(2500)
+                          end=v.evaluate('(v)=>v.currentTime')
+                          result.update(start=start,end=end,playback=end>start)
+                      result['body']=page.locator('body').inner_text()[:500]
+                  except Exception as e:result['error']=str(e)
+                  finally:page.close()
+                  print('PLAYERQA '+json.dumps(result),flush=True)
+              browser.close()
+          PY
