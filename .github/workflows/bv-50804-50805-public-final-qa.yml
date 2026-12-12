@@ -1,0 +1,53 @@
+name: Malawi Bosnia public article final QA
+on:
+  push:
+    paths: ['.github/workflows/bv-50804-50805-public-final-qa.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      matrix:
+        id: [50804,50805]
+    steps:
+      - run: pip install requests pillow playwright && python -m playwright install chromium
+      - env:
+          POST: ${{ matrix.id }}
+        run: |
+          timeout -k 5s 150s python -u - <<'PY'
+          import requests,io,json,os,hashlib,concurrent.futures
+          from PIL import Image,ImageChops,ImageStat
+          from playwright.sync_api import sync_playwright
+          rows=json.loads("[{\"id\":50804,\"link\":\"https://bitcoinversus.tech/2026/12/12/malawi-tnm-ai-summit-local-data-centers-december-2026/\",\"cover\":\"https://bitcoinversus.tech/wp-content/uploads/2026/12/bv-48615-cover-canonical.webp\",\"photos\":[\"https://bitcoinversus.tech/wp-content/uploads/2026/12/50044-v15-photo-recovered.webp\"],\"video\":[\"https://upload.wikimedia.org/wikipedia/commons/transcoded/c/c3/Data_Center_Tour_%26_Technical_Deep_Dive_into_the_Power%2C_Data_and_Cooling_Infrastructure%21.webm/Data_Center_Tour_%26_Technical_Deep_Dive_into_the_Power%2C_Data_and_Cooling_Infrastructure%21.webm.480p.vp9.webm\"],\"links\":[\"https://bitcoinversus.tech/2026/12/12/gmi-cloud-dedicated-inference-reserved-b300-gpus-december-2026/\",\"https://bitcoinversus.tech/2026/12/12/vietnam-viettel-two-ai-data-centers-60-mw-december-2026/\",\"https://bitcoinversus.tech/2026/12/12/burkina-faso-pactdigital-1000-rural-localities-broadband-december-2026/\",\"https://bitcoinversus.tech/2026/12/01/global-technology-007-malawi-mobile-network-competition-rural-connectivity/\"]},{\"id\":50805,\"link\":\"https://bitcoinversus.tech/2026/12/12/bosnia-herzegovina-sarajevo-distribution-grid-charges-december-2026/\",\"cover\":\"https://bitcoinversus.tech/wp-content/uploads/2026/12/bv-49579-cover-canonical.webp\",\"photos\":[\"https://bitcoinversus.tech/wp-content/uploads/2026/12/bv-49579-photo-canonical.webp\"],\"video\":[\"https://upload.wikimedia.org/wikipedia/commons/6/6a/What_Is_the_Smart_Grid-.webm\"],\"links\":[\"https://bitcoinversus.tech/2026/12/12/sri-lanka-grid-battery-storage-1245-mw-tender-december-2026/\",\"https://bitcoinversus.tech/2026/12/12/armenia-800-mw-energy-storage-solar-capacity-december-2026/\",\"https://bitcoinversus.tech/2026/12/12/gambia-sesco-solar-battery-schools-health-facilities-december-2026/\",\"https://bitcoinversus.tech/2026/12/12/burkina-faso-pactdigital-1000-rural-localities-broadband-december-2026/\"]}]")
+          r=next(x for x in rows if x['id']==int(os.environ['POST']))
+          def get(u):return requests.get(u,timeout=(5,10))
+          mark=Image.open(io.BytesIO(get('https://bitcoinversus.tech/wp-content/uploads/2026/11/bitcoinversus-neon-green-black-watermark.png').content)).convert('RGB').resize((180,60),Image.Resampling.LANCZOS)
+          def asset(u):
+              try:
+                  x=get(u); im=Image.open(io.BytesIO(x.content)).convert('RGB');w,h=im.size
+                  diff=ImageChops.difference(im.crop((16,h-76,196,h-16)),mark)
+                  print('ASSET',r['id'],u,x.status_code,im.size,'exact',not diff.getbbox(),'mean_error',ImageStat.Stat(diff).mean,'sha256',hashlib.sha256(x.content).hexdigest(),flush=True)
+              except Exception as e:print('ASSET_ERROR',str(e),flush=True)
+          def link(u):
+              try: print('LINK',r['id'],u,get(u).status_code,flush=True)
+              except Exception as e:print('LINK_ERROR',u,str(e),flush=True)
+          with concurrent.futures.ThreadPoolExecutor(max_workers=6) as e: list(e.map(asset,[r['cover']]+r['photos'])); list(e.map(link,r['links']))
+          with sync_playwright() as p:
+              b=p.chromium.launch(headless=True,args=['--autoplay-policy=no-user-gesture-required'])
+              for w in [390,1280]:
+                  page=b.new_page(viewport={'width':w,'height':900});page.set_default_timeout(6000)
+                  o={'id':r['id'],'width':w}
+                  try:
+                      resp=page.goto(r['link'],wait_until='domcontentloaded',timeout=15000)
+                      o.update(http=resp.status,heading=page.locator('h1').first.inner_text(),scrollWidth=page.evaluate('document.documentElement.scrollWidth'),videoCount=page.locator('article video').count())
+                      v=page.locator('article video').first
+                      if v.count():
+                          v.scroll_into_view_if_needed();v.evaluate("(v)=>{v.muted=true;v.play().catch(()=>{})}");page.wait_for_timeout(2500);a=v.evaluate("(v)=>v.currentTime");page.wait_for_timeout(2500);z=v.evaluate("(v)=>({time:v.currentTime,ready:v.readyState,src:v.currentSrc,audioBytes:v.webkitAudioDecodedByteCount,error:v.error?.message})");o.update(start=a,end=z['time'],ready=z['ready'],src=z['src'],audioBytes=z['audioBytes'],playback=z['time']>a,error=z.get('error'))
+                      o['images']=page.evaluate("()=>[...document.querySelectorAll('article img')].map(i=>({src:i.currentSrc||i.src,loaded:i.complete&&i.naturalWidth>0}))")
+                  except Exception as e:o['error']=str(e)
+                  print('PUBLIC_FINAL',json.dumps(o),flush=True);page.close()
+              b.close()
+          PY
