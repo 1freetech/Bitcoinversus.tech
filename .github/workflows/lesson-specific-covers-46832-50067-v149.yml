@@ -1,0 +1,53 @@
+name: Topic-specific educational covers 46832-50067
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/lesson-specific-covers-46832-50067-v149.yml']
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install Pillow
+      - name: Render seven topic-specific editorial illustrations
+        run: |
+          python - <<'PY'
+          import urllib.request, io, hashlib, base64, json
+          from PIL import Image, ImageDraw, ImageFont
+          raw=urllib.request.urlopen(urllib.request.Request('https://bitcoinversus.tech/wp-content/uploads/2026/11/bitcoinversus-neon-green-black-watermark.png',headers={'User-Agent':'BitcoinVersus editorial QA'}),timeout=30).read()
+          assert hashlib.sha256(raw).hexdigest()=='2bcd079133f8132731679e12769a855759e117be268fb8e6153f7ee888827248'
+          mark=Image.open(io.BytesIO(raw)).convert('RGB').resize((180,60),Image.Resampling.LANCZOS)
+          font='/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf'
+          bold='/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf'
+          mono='/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf'
+          def f(size,kind=font):return ImageFont.truetype(kind,size)
+          rows=[[46832,"HTML  /  011","Datalist","Suggestions are not validation",[["SUGGESTIONS","rack-12  /  rack-34","Input may accept other values"],["CONSTRAINT","pattern: rack-[0-9]{2}","Validate separately; test accessibility"]]],[50060,"JAVA  /  019","CompletableFuture allOf","Wait for all independent completions",[["INPUTS","A: R12   B: 24   C: true","Barrier waits for all three"],["RESULT","CompletableFuture<Void>","Retrieve values from original futures"]]],[50062,"GO  /  015","context.WithoutCancel","Preserve values, detach cancellation",[["PARENT","Canceled  |  value: R12","Original state stays canceled"],["CHILD","Done: nil  |  value: R12","Add a new timeout to bound work"]]],[50063,"BASH  /  016","printf -v","Assign formatted output directly",[["FORMAT","rack-%02d  +  7","Result: rack-07"],["NEWLINES","Direct: 2   Capture: 1","Command substitution strips trailing LF"]]],[50065,"LINUX  /  080","join","Merge sorted records by matching key",[["MATCH","r01,west  +  r01,24","Key: r01"],["OUTPUT","r01,west,24  /  r02,east,NA","Optional unmatched records"]]],[50066,"SQLITE  /  016","RETURNING","Statement output is not commit",[["UPDATE","r01 | 24","Returned inside the transaction"],["ROLLBACK","r01 | 12","Original value restored"]]],[50067,"RUST  /  017","Iterator scan","Emit intermediate state values",[["CHANGES","3    -1    4","Start state: 0"],["BALANCES","3     2    6","scan emits each running total"]]]]
+          for pid,tag,title,sub,panels in rows:
+           im=Image.new('RGB',(1200,630),'#101817');d=ImageDraw.Draw(im)
+           d.rectangle((0,0,1199,8),fill='#39ff14')
+           d.text((64,43),tag,font=f(23,bold),fill='#39ff14')
+           d.text((64,86),title,font=f(48,bold),fill='#f1f5f2')
+           d.text((66,160),sub,font=f(27),fill='#a6bfb5')
+           for i,(label,main,detail) in enumerate(panels):
+            y=228+i*137
+            d.rounded_rectangle((64,y,1136,y+117),radius=12,fill='#192926',outline='#35564a',width=2)
+            d.text((88,y+12),label,font=f(18,bold),fill='#39ff14')
+            d.text((88,y+39),main,font=f(29,mono),fill='#f1f5f2')
+            d.text((88,y+79),detail,font=f(21),fill='#b9cdc4')
+           d.rectangle((0,557,1199,629),fill='black')
+           im.paste(mark,(12,558))
+           d.text((1136,586),'EDITORIAL ILLUSTRATION',font=f(17,bold),fill='#a6bfb5',anchor='ra')
+           assert im.size==(1200,630)
+           b=io.BytesIO();im.save(b,format='WEBP',quality=86,method=6);data=b.getvalue()
+           print('ASSET '+json.dumps({'id':pid,'filename':f'{pid}-topic-cover-v149.webp','sha256':hashlib.sha256(data).hexdigest(),'size':[1200,630],'bytes':len(data)}),flush=True)
+           s=base64.b64encode(data).decode()
+           for i in range(0,len(s),8000):print(f'B64 {pid} {i//8000} '+s[i:i+8000],flush=True)
+           print(f'END {pid}',flush=True)
+          
+          PY
