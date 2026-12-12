@@ -1,0 +1,37 @@
+name: QA 50037-50045 public browser
+on:
+  push:
+    paths:
+      - '.github/workflows/qa-50037-50045-public-browser.yml'
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: pip install playwright requests
+      - run: python -m playwright install chromium
+      - run: |
+          python - <<'PY'
+          import requests,json
+          from playwright.sync_api import sync_playwright
+          specs=[{"id":50037,"url":"https://bitcoinversus.tech/2026/12/12/michigan-nature-autonomous-driving-safety-scalability-december-2026/"},{"id":50038,"url":"https://bitcoinversus.tech/2026/12/12/google-gemini-transcribe-live-batch-eight-hour-audio-december-2026/"},{"id":50039,"url":"https://bitcoinversus.tech/2026/12/12/cloudflare-belgium-public-dns-withdrawal-january-2-2027/"},{"id":50040,"url":"https://bitcoinversus.tech/2026/12/12/gradiant-270-million-water-infrastructure-orders-december-2026/"},{"id":50042,"url":"https://bitcoinversus.tech/2026/12/12/baseten-armadin-zero-data-retention-model-api-audit-december-2026/"},{"id":50044,"url":"https://bitcoinversus.tech/2026/12/12/warpbuild-persistent-github-actions-runners-build-disk-december-2026/"},{"id":50045,"url":"https://bitcoinversus.tech/2026/12/12/gmi-cloud-dedicated-inference-reserved-b300-gpus-december-2026/"}]
+          with sync_playwright() as pw:
+              browser=pw.chromium.launch(headless=True)
+              for s in specs:
+                  try:
+                      r=requests.get(s['url'],timeout=20)
+                      print('PUBLIC',s['id'],r.status_code,r.url)
+                  except Exception as e: print('PUBLIC_ERROR',s['id'],str(e))
+                  for w in (390,1200):
+                      page=browser.new_page(viewport={'width':w,'height':900})
+                      try:
+                          r=page.goto(s['url'],wait_until='domcontentloaded',timeout=20000)
+                          page.evaluate("async()=>{for(const i of document.querySelectorAll('img[loading=lazy]'))i.loading='eager'; await Promise.allSettled([...document.querySelectorAll('img')].map(i=>i.decode()));}")
+                          data=page.evaluate("""()=>{const root=document.documentElement;const a=document.querySelector('article')||document.querySelector('main')||document.body;return {viewport:root.clientWidth,scrollWidth:root.scrollWidth,h1:document.querySelector('h1')?.innerText,images:[...a.querySelectorAll('img')].map(x=>({src:x.currentSrc,loaded:x.complete&&x.naturalWidth>0})),frames:[...a.querySelectorAll('iframe')].map(x=>x.src),overflows:[...a.querySelectorAll('figure,iframe,img')].filter(x=>x.getBoundingClientRect().right>root.clientWidth+1).length}}""")
+                          print('BROWSER',s['id'],w,r.status if r else None,json.dumps(data))
+                      except Exception as e: print('BROWSER_ERROR',s['id'],w,str(e)[:200])
+                      finally: page.close()
+              browser.close()
+          PY
