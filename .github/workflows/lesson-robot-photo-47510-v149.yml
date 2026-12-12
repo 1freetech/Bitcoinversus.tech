@@ -1,0 +1,33 @@
+name: Robot lesson contextual photo 47510
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/lesson-robot-photo-47510-v149.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  photo:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pillow
+      - run: |
+          python - <<'PY'
+          import urllib.request,io,hashlib,base64
+          from PIL import Image,ImageOps
+          def get(url):
+              return urllib.request.urlopen(urllib.request.Request(url,headers={'User-Agent':'BitcoinVersus.tech editorial QA'}),timeout=30).read()
+          raw=get('https://bitcoinversus.tech/wp-content/uploads/2026/11/bitcoinversus-neon-green-black-watermark.png')
+          assert hashlib.sha256(raw).hexdigest()=='2bcd079133f8132731679e12769a855759e117be268fb8e6153f7ee888827248'
+          mark=Image.open(io.BytesIO(raw)).convert('RGB').resize((180,60),Image.Resampling.LANCZOS)
+          im=ImageOps.exif_transpose(Image.open(io.BytesIO(get('https://bitcoinversus.tech/wp-content/uploads/2026/12/45785-mobile-robot.jpg')))).convert('RGB')
+          im=ImageOps.contain(im,(1200,728))
+          c=Image.new('RGB',(1200,800),'black');c.paste(im,((1200-im.width)//2,(728-im.height)//2));c.paste(mark,(12,728))
+          b=io.BytesIO();c.save(b,'WEBP',quality=82);data=b.getvalue()
+          print('SHA '+hashlib.sha256(data).hexdigest())
+          enc=base64.b64encode(data).decode()
+          for i in range(0,len(enc),8000):print('ROBOTB64 '+str(i//8000)+' '+enc[i:i+8000])
+          PY
