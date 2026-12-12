@@ -1,0 +1,33 @@
+name: Malawi video actual user gesture retest
+on:
+  push:
+    paths: ['.github/workflows/bv-50804-native-video-gesture-retest.yml']
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - run: pip install playwright && python -m playwright install chromium
+      - run: |
+          timeout -k 5s 100s python -u - <<'PY'
+          import json
+          from playwright.sync_api import sync_playwright
+          with sync_playwright() as p:
+              b=p.chromium.launch(headless=True)
+              for width in [390,1280]:
+                  page=b.new_page(viewport={'width':width,'height':900});page.set_default_timeout(7000)
+                  try:
+                      r=page.goto('https://bitcoinversus.tech/2026/12/12/malawi-tnm-ai-summit-local-data-centers-december-2026/',wait_until='domcontentloaded',timeout=15000)
+                      v=page.locator('video').first
+                      v.scroll_into_view_if_needed()
+                      v.evaluate("(v)=>{v.muted=true;v.addEventListener('click',()=>v.play().catch(e=>console.log(e.name)),{once:true})}")
+                      v.click()
+                      for i in range(3):
+                          page.wait_for_timeout(2500)
+                          print('MALAWI_PLAYBACK',width,i,json.dumps(v.evaluate("(v)=>({time:v.currentTime,ready:v.readyState,paused:v.paused,src:v.currentSrc,audio:v.webkitAudioDecodedByteCount,error:v.error?.message})")),flush=True)
+                  except Exception as e:print('ERROR',width,str(e),flush=True)
+                  finally:page.close()
+              b.close()
+          PY
