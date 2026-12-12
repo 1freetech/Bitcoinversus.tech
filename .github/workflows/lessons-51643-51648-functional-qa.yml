@@ -1,0 +1,106 @@
+name: Five formal lessons runtime and multimedia QA
+on:
+  push:
+    paths: ['.github/workflows/lessons-51643-51648-functional-qa.yml']
+permissions:
+  contents: read
+jobs:
+  qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    strategy:
+      fail-fast: false
+      matrix:
+        id: [51643,51644,51645,51647,51648]
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install requests pillow beautifulsoup4 playwright shakespearelang && python -m playwright install chromium
+      - env:
+          PID: ${{ matrix.id }}
+        run: |
+          python -u - <<'PY'
+          import requests,os,json,hashlib,io,re,subprocess,pathlib
+          from PIL import Image
+          from bs4 import BeautifulSoup
+          from playwright.sync_api import sync_playwright
+          pid=int(os.environ['PID'])
+          d=json.load(open('editorial/drafts/2026-12-12-51643-51648-formal-five-v15.2.json'))
+          post=next(p for p in d['posts'] if p['id']==pid)
+          soup=BeautifulSoup(post['content'],'html.parser');code=soup.select_one('p>code').get_text()
+          pathlib.Path('/tmp/sample').write_text(code)
+          for a in soup.find_all('a',href=True):
+              try:r=requests.get(a['href'],timeout=15);print('LINKQA '+json.dumps(dict(id=pid,url=a['href'],http=r.status_code)),flush=True)
+              except Exception as e:print('LINKERR '+str(e),flush=True)
+          u='https://bitcoinversus.tech/wp-content/uploads/2026/12/'+str(pid)+'-original-canonical-cover.webp'
+          r=requests.get(u,timeout=25);im=Image.open(io.BytesIO(r.content));im.load()
+          print('COVERLIVE '+json.dumps(dict(id=pid,http=r.status_code,size=im.size,format=im.format,sha256=hashlib.sha256(r.content).hexdigest())),flush=True)
+          if pid==51644:
+              p=subprocess.run(['shakespearelang','/tmp/sample'],capture_output=True,text=True,timeout=30)
+              print('CODEQA '+json.dumps(dict(id=pid,output=p.stdout,error=p.stderr,passed=p.returncode==0 and p.stdout.strip()=='2')),flush=True)
+          if pid==51645:
+              subprocess.run(['dotnet','new','console','-o','/tmp/timerlab','--no-restore'],check=True,capture_output=True)
+              pathlib.Path('/tmp/timerlab/Program.cs').write_text(code)
+              p=subprocess.run(['dotnet','run','--project','/tmp/timerlab'],capture_output=True,text=True,timeout=100)
+              print('CODEQA '+json.dumps(dict(id=pid,output=p.stdout,error=p.stderr,passed=p.returncode==0 and p.stdout.strip().endswith('1\n2\n3\nStopped'))),flush=True)
+          if pid==51647:
+              try:
+                  j=requests.get('https://api.github.com/repos/emojicode/emojicode/releases/tags/v1.0-beta.2',timeout=15).json()
+                  url=next(a['browser_download_url'] for a in j['assets'] if 'Linux-x86_64.tar.gz' in a['name'])
+                  data=requests.get(url,timeout=45);data.raise_for_status();pathlib.Path('/tmp/emojicode.tar.gz').write_bytes(data.content)
+                  subprocess.run(['tar','-xzf','/tmp/emojicode.tar.gz','-C','/tmp'],check=True)
+                  exe=next(pathlib.Path('/tmp').glob('Emojicode*/emojicodec'))
+                  folder=exe.parent
+                  pathlib.Path('/tmp/sample.emojic').write_text(code)
+                  env=os.environ.copy();env['EMOJICODE_PACKAGES_PATH']=str(folder/'packages')
+                  p=subprocess.run([str(exe),'/tmp/sample.emojic'],cwd=folder,env=env,capture_output=True,text=True,timeout=45)
+                  if p.returncode==0:
+                      p=subprocess.run(['/tmp/sample'],capture_output=True,text=True,timeout=15)
+                  print('CODEQA '+json.dumps(dict(id=pid,output=p.stdout,error=p.stderr,passed=p.returncode==0 and p.stdout.strip()=='Rack A\nRack B')),flush=True)
+              except Exception as e:print('CODEERROR '+str(e),flush=True)
+          if pid==51648:
+              try:
+                  subprocess.run(['pip','install','ziglang==0.15.2'],check=True,capture_output=True,timeout=90)
+                  pathlib.Path('/tmp/larger.zig').write_text(code)
+                  p=subprocess.run(['python','-m','ziglang','test','/tmp/larger.zig'],capture_output=True,text=True,timeout=90)
+                  print('CODEQA '+json.dumps(dict(id=pid,output=p.stdout,error=p.stderr,passed=p.returncode==0)),flush=True)
+              except Exception as e:print('CODEERROR '+str(e),flush=True)
+          videos={51643:[('video','https://cdn.cs50.net/web/2020/spring/lectures/0/lecture0-360p.mp4'),('iframe','https://www.youtube.com/embed/oj9uVsdJ-8Q')],51644:[('iframe','https://www.youtube.com/embed/nO6rvqxj5kY')],51645:[('iframe','https://learn.microsoft.com/_themes/docs.theme/master/en-us/_themes/global/video-embed-one-stream.html?show=on-dotnet&ep=writing-async-await-from-scratch-in-csharp-with-stephen-toub'),('iframe','https://www.youtube.com/embed/h1GvSPaRQ-U')],51647:[('iframe','https://www.youtube.com/embed/jutpPycBQX0')],51648:[('iframe','https://www.youtube.com/embed/WCXOqUnk9Qw'),('iframe','https://www.youtube.com/embed/eIPDljfBLQo')]}[pid]
+          with sync_playwright() as pw:
+              b=pw.chromium.launch(headless=True,args=['--autoplay-policy=no-user-gesture-required'])
+              if pid==51643:
+                  p=b.new_page(viewport={'width':390,'height':900});p.set_content(code)
+                  q=p.locator('input[type=checkbox]').first
+                  before=q.is_checked();q.focus();p.keyboard.press('Space')
+                  color=q.evaluate("(e)=>getComputedStyle(e).accentColor")
+                  print('CODEQA '+json.dumps(dict(id=pid,before=before,after=q.is_checked(),color=color,passed=before and not q.is_checked() and color=='rgb(23, 107, 66)')),flush=True);p.close()
+              for kind,u in videos:
+                  results=[]
+                  for w in (390,1200):
+                      p=b.new_page(viewport={'width':w,'height':900})
+                      out=dict(id=pid,width=w,kind=kind,url=u,playback=False)
+                      try:
+                          origin='https://bitcoinversus.tech/qa-new-lesson/'
+                          el='<video controls playsinline preload="auto" style="width:100%" src="'+u+'"></video>' if kind=='video' else '<iframe style="width:100%;height:240px" allow="autoplay;fullscreen;encrypted-media" allowfullscreen src="'+u.replace('&','&amp;')+'"></iframe>'
+                          p.route(origin,lambda r:r.fulfill(status=200,content_type='text/html',body='<html><head><meta name="viewport" content="width=device-width,initial-scale=1"></head><body>'+el+'</body></html>'))
+                          p.goto(origin,wait_until='domcontentloaded',timeout=20000);p.wait_for_timeout(3000)
+                          for f in p.frames:
+                              for sel in ['.ytp-large-play-button','.vjs-big-play-button','button[aria-label*="Play"]','button[title*="Play"]','video']:
+                                  try:
+                                      el=f.locator(sel).first
+                                      if el.count() and el.is_visible():el.click(timeout=1000)
+                                  except:pass
+                              try:
+                                  v=f.locator('video').first
+                                  if not v.count():continue
+                                  v.evaluate('(v)=>{v.muted=true;v.play().catch(()=>{})}')
+                                  v.evaluate('(v)=>new Promise(resolve=>{let n=0;let i=setInterval(()=>{if(v.currentTime>0 || ++n>24){clearInterval(i);resolve(v.currentTime)}},500)})')
+                                  t=v.evaluate('(v)=>v.currentTime');p.wait_for_timeout(3500)
+                                  d=v.evaluate('(v)=>({end:v.currentTime,audioBytes:v.webkitAudioDecodedByteCount,videoBytes:v.webkitVideoDecodedByteCount,error:v.error?.message})')
+                                  out.update(start=t,**d);out['playback']=d['end']>t
+                                  if out['playback']:break
+                              except Exception as e:out['playerError']=str(e)[:200]
+                      except Exception as e:out['error']=str(e)[:200]
+                      print('MEDIAQA '+json.dumps(out),flush=True);results.append(out['playback'] and (out.get('audioBytes') or 0)>0);p.close()
+                  if all(results):break
+              b.close()
+          PY
