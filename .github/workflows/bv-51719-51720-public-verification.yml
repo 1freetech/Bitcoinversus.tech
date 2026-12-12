@@ -37,8 +37,10 @@ jobs:
                   if v.evaluate('(v)=>v.currentTime')>1: break
                 data=v.evaluate('(v)=>({src:v.currentSrc,time:v.currentTime,ready:v.readyState,audio:v.webkitAudioDecodedByteCount||0,error:v.error?.message||""})')
                 info=page.evaluate("""()=>({canonical:document.querySelector('link[rel=canonical]')?.href,h1:document.querySelectorAll('h1').length,article:!!document.querySelector('article'),overflow:document.documentElement.scrollWidth>innerWidth,images:[...document.images].map(i=>({src:i.currentSrc,loaded:i.complete&&i.naturalWidth>0,alt:i.alt})),internal:[...document.querySelectorAll('article a[href]')].map(a=>a.href).filter(a=>a.startsWith('https://bitcoinversus.tech/'))})""")
-                covers=[x for x in info['images'] if cover in x['src']]
-                ok=r.status==200 and info['canonical']==url and info['h1']==1 and info['article'] and not info['overflow'] and len(covers)==1 and covers[0]['loaded'] and data['time']>1 and data['audio']>0 and data['ready']>=2
+                covers=page.evaluate("""(name)=>[...document.images].filter(i=>(i.currentSrc||i.src).includes(name)).map(i=>({src:i.currentSrc,loaded:i.complete&&i.naturalWidth>0,article:!!i.closest('article'),link:i.closest('a')?.href||'',ancestors:[i.parentElement,i.parentElement?.parentElement,i.parentElement?.parentElement?.parentElement,i.parentElement?.parentElement?.parentElement?.parentElement].map(e=>e?e.tagName+'.'+e.className:'')}))""",cover)
+                bodycovers=page.evaluate("""(name)=>[...document.querySelectorAll('.entry-content img,.wp-block-post-content img')].filter(i=>(i.currentSrc||i.src).includes(name)).length""",cover)
+                print('BV_COVER_SCOPE',json.dumps(dict(id=i,width=w,covers=covers,bodycovers=bodycovers)),flush=True)
+                ok=r.status==200 and info['canonical']==url and info['h1']==1 and info['article'] and not info['overflow'] and bodycovers==0 and len(covers)>=1 and covers[0]['loaded'] and data['time']>1 and data['audio']>0 and data['ready']>=2
                 print('BV_PUBLIC '+json.dumps(dict(id=i,width=w,status=r.status,ok=ok,video=data,**info)),flush=True)
                 results.append(ok); page.close()
               b.close()
