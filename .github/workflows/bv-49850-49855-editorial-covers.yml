@@ -170,3 +170,5 @@ jobs:
           name: bv-${{ matrix.post }}-cover-review
           path: review/
           if-no-files-found: error
+
+# Nonpublishing review only; verify visual output before assignment.
