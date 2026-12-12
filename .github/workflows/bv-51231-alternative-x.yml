@@ -1,0 +1,79 @@
+name: BV 51231 hosted cover and alternate native X QA
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/bv-51231-alternative-x.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests pillow playwright beautifulsoup4
+      - run: python -m playwright install --with-deps chromium
+      - run: |
+          python - <<'PY'
+          import requests,io,hashlib,json,re
+          from PIL import Image
+          from bs4 import BeautifulSoup
+          from playwright.sync_api import sync_playwright
+          root='https://bitcoinversus.tech/wp-content/uploads/'
+          def get(url):
+              r=requests.get(url,timeout=30,headers={'User-Agent':'Mozilla/5.0'});r.raise_for_status();return r.content
+          cover=get(root+'2026/12/lebron-james-point-guards-canonical-1200x630-1.webp')
+          mark=get(root+'2026/11/bitcoinversus-neon-green-black-watermark.png')
+          im=Image.open(io.BytesIO(cover)).convert('RGB')
+          wm=Image.open(io.BytesIO(mark)).convert('RGB').resize((180,60),Image.Resampling.LANCZOS)
+          print('BV_HOSTED '+json.dumps({'sha256':hashlib.sha256(cover).hexdigest(),'size':im.size,'exact_cover':hashlib.sha256(cover).hexdigest()=='c805711c86ef6009d4e0fb4bdaa796bad1af79b8ed3574f837d99b56e62ca70c','exact_watermark':im.crop((16,554,196,614)).tobytes()==wm.tobytes()}),flush=True)
+          candidates={'LeBron':['1160974840888725507','2122081046858539270'],'Magic':['1137737813376606210'],'Isiah':['1388183869480783873','1558111578788184066','1795918420510155052'],'Stockton':['1712919691185013152']}
+          sources={'LeBron':['https://www.cbssports.com/nba/news/lakers-lebron-james-passes-magic-johnson-to-rise-to-sixth-place-on-nbas-all-time-assists-list/','https://cdn-uat.nba.com/news/live-updates-2026-nba-playoffs-celtic-76ers-spurs-trailblazers-rockets-lakers'],'Magic':['https://www.nba.com/news/nba-twitter-reacts-second-25-nba-75-players','https://prosportsoutlook.com/magic-johnson-was-the-most-flashy-basketball-player-to-ever-grace-the-court/','https://prosportsoutlook.com/otd-in-1979-los-angeles-lakers-drafted-pg-magic-johnson-1st-overall/'],'Stockton':['https://sports.ksl.com/sports/was-1997-the-greatest-year-in-utah-sports-history/502209','https://sports.ksl.com/nba/utah-jazz/the-13-best-draft-picks-in-utah-jazz-history/436338','https://twsn.net/2022/04/18/top-ten-buzzer-beaters-in-nba-playoff-history']}
+          for name,urls in sources.items():
+              for url in urls:
+                  try:
+                      soup=BeautifulSoup(get(url),'html.parser')
+                      for block in soup.select('blockquote'):
+                          t=block.get_text(' ',strip=True)
+                          if name.lower() not in t.lower() and not (name=='LeBron' and 'BRON ASSIST' in t):continue
+                          for a in block.select('a[href]'):
+                              m=re.search(r'(?:twitter|x)\.com/[^/]+/status(?:es)?/(\d+)',a['href'])
+                              if m and m[1] not in candidates[name]:
+                                  candidates[name].append(m[1]);print('BV_CANDIDATE '+json.dumps({'player':name,'id':m[1],'source':url,'text':t[:350]}),flush=True)
+                  except Exception as e:print('BV_SOURCE_ERROR '+str(e)[:180],flush=True)
+          with sync_playwright() as p:
+              browser=p.chromium.launch(headless=True,args=['--no-sandbox','--autoplay-policy=no-user-gesture-required'])
+              for name,ids in candidates.items():
+                  for id in ids[:8]:
+                      passed=[]
+                      for width in (1280,390):
+                          result={'player':name,'id':id,'width':width,'pass':False}
+                          for attempt in range(2):
+                              page=browser.new_page(viewport={'width':width,'height':900})
+                              try:
+                                  page.goto('https://platform.twitter.com/embed/Tweet.html?id='+id,wait_until='domcontentloaded',timeout=20000)
+                                  page.wait_for_timeout(3500)
+                                  result['body']=page.locator('body').inner_text(timeout=4000)[:550]
+                                  for f in page.frames:
+                                      for loc in f.locator('button[aria-label*="Play"], button[data-testid*="play"]').all():
+                                          try:loc.click(timeout=1500)
+                                          except Exception:pass
+                                  for f in page.frames:
+                                      loc=f.locator('video').first
+                                      if loc.count():
+                                          before=loc.evaluate("(v)=>{v.muted=true;v.play().catch(()=>{});return v.currentTime}")
+                                          page.wait_for_timeout(3500)
+                                          after=loc.evaluate("(v)=>({time:v.currentTime,ready:v.readyState,paused:v.paused})")
+                                          result.update({'before':before,'after':after,'pass':after['time']>before+0.5 and after['ready']>=2})
+                                          if result['pass']:break
+                              except Exception as e:result['error']=str(e)[:250]
+                              finally:page.close()
+                              if result['pass']:break
+                          print('BV_X '+json.dumps(result),flush=True)
+                          passed.append(result['pass'])
+                      if all(passed):break
+              browser.close()
+          PY
