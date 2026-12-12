@@ -35,37 +35,39 @@
   ],
   "reconciliation_note": "New standalone primary-news ledger created because no existing canonical primary-news cursor file was located. Previous cursor inferred from WordPress #38250 (semiconductors); historical independent-series assignment not confirmed. Other series untouched.",
   "last_confirmed_publication": {
-    "category_number": 15,
-    "category": "Renewable Energy",
-    "wordpress_id": 51584,
-    "title": "South Africa Announces Commercial Close of 1,040 MW Solar and 200 MW Battery Storage Projects",
-    "url": "https://bitcoinversus.tech/2026/12/12/south-africa-1040mw-solar-200mw-battery-commercial-close-gas-rfp-december-2026/",
-    "archive": "archive/2026/12/2026-12-12-v15.2-51582-51586-published.json",
-    "archive_blob": "c7fa278131442bbf1df6ad902b44c8bfd01f3ffd",
+    "category_number": 13,
+    "category": "Robotics & Automation",
+    "wordpress_id": 51720,
+    "title": "Allegheny Health Network Invests $80 Million in 24 New da Vinci 5 Surgical Robots",
+    "url": "https://bitcoinversus.tech/2026/12/12/allegheny-health-network-80-million-da-vinci-5-surgical-robots-december-2026/",
+    "archive": "archive/2026/12/2026-12-12-v15.2-51719-51720-published.json",
+    "archive_blob": "3540daff426ddd304e903557826b8c2fb7205ca5",
     "archive_exact_readback": true,
-    "status": "Already published by concurrent editorial workflow; reconciled without duplicate publication",
+    "status": "Published; independent signed-out browser functional QA passed",
     "verification": {
       "wordpress_status": "publish",
       "signed_out_http": 200,
       "canonical_match": true,
-      "featured_media": 51641,
+      "featured_media": 51783,
       "three_repository_archives_verified": true,
-      "public_playback_run": 49029855714,
-      "public_playback_job": 150810995069,
+      "public_playback_run": 49032802499,
+      "public_playback_job": 150820543911,
       "viewports": [
         390,
         1280
-      ]
+      ],
+      "article_hero_count": 1,
+      "inline_cover_count": 0
     },
     "exceptions": [
-      "Independent listening and full manual visual review not established",
-      "Prior checkpoint flagged body photo 47923 canonical watermark comparison; repair not verified"
+      "Manual visual inspection and independent listening not established",
+      "Full rendered SmartChart catalog review not established; no chart/table used"
     ],
-    "editor_authorization": "Publish the next two descending category rotation stories beginning with #15 Renewable Energy under Content Engineer v15.2 FULL."
+    "editor_authorization": "Complete outstanding functional Super QA, publish, independently verify, synchronize archives and advance to #12."
   },
   "next_category": {
-    "number": 14,
-    "name": "Energy & Power"
+    "number": 12,
+    "name": "Cybersecurity"
   },
   "history": [
     {
@@ -4717,6 +4719,68 @@
         "Prior checkpoint flagged body photo 47923 canonical watermark comparison; repair not verified"
       ],
       "editor_authorization": "Publish the next two descending category rotation stories beginning with #15 Renewable Energy under Content Engineer v15.2 FULL."
+    },
+    {
+      "category_number": 14,
+      "category": "Energy & Power",
+      "wordpress_id": 51719,
+      "title": "Hallador Approves 460 MW Turtle Creek Gas Generation Project in Indiana",
+      "url": "https://bitcoinversus.tech/2026/12/12/hallador-turtle-creek-460-mw-gas-generation-final-investment-decision-december-2026/",
+      "archive": "archive/2026/12/2026-12-12-v15.2-51719-51720-published.json",
+      "archive_blob": "3540daff426ddd304e903557826b8c2fb7205ca5",
+      "archive_exact_readback": true,
+      "status": "Published; independent signed-out browser functional QA passed",
+      "verification": {
+        "wordpress_status": "publish",
+        "signed_out_http": 200,
+        "canonical_match": true,
+        "featured_media": 51781,
+        "three_repository_archives_verified": true,
+        "public_playback_run": 49032802499,
+        "public_playback_job": 150820543911,
+        "viewports": [
+          390,
+          1280
+        ],
+        "article_hero_count": 1,
+        "inline_cover_count": 0
+      },
+      "exceptions": [
+        "Manual visual inspection and independent listening not established",
+        "Full rendered SmartChart catalog review not established; no chart/table used"
+      ],
+      "editor_authorization": "Complete outstanding functional Super QA, publish, independently verify, synchronize archives and advance to #12."
+    },
+    {
+      "category_number": 13,
+      "category": "Robotics & Automation",
+      "wordpress_id": 51720,
+      "title": "Allegheny Health Network Invests $80 Million in 24 New da Vinci 5 Surgical Robots",
+      "url": "https://bitcoinversus.tech/2026/12/12/allegheny-health-network-80-million-da-vinci-5-surgical-robots-december-2026/",
+      "archive": "archive/2026/12/2026-12-12-v15.2-51719-51720-published.json",
+      "archive_blob": "3540daff426ddd304e903557826b8c2fb7205ca5",
+      "archive_exact_readback": true,
+      "status": "Published; independent signed-out browser functional QA passed",
+      "verification": {
+        "wordpress_status": "publish",
+        "signed_out_http": 200,
+        "canonical_match": true,
+        "featured_media": 51783,
+        "three_repository_archives_verified": true,
+        "public_playback_run": 49032802499,
+        "public_playback_job": 150820543911,
+        "viewports": [
+          390,
+          1280
+        ],
+        "article_hero_count": 1,
+        "inline_cover_count": 0
+      },
+      "exceptions": [
+        "Manual visual inspection and independent listening not established",
+        "Full rendered SmartChart catalog review not established; no chart/table used"
+      ],
+      "editor_authorization": "Complete outstanding functional Super QA, publish, independently verify, synchronize archives and advance to #12."
     }
   ],
   "supplemental_publications": [
@@ -6766,5 +6830,5 @@
     "rule": "No company is categorically excluded, including AWS and Amazon. Historical exclusion records remain factual."
   },
   "direction": "descending",
-  "rotation_status": "Reconciled already published #15, signed-out public and native playback verification and exact three-repository archive. #14 remains pending functional QA."
+  "rotation_status": "Descending #17–#13 published; #14 and #13 independently verified in signed-out browser at 390 and 1280 px, native playback and exact three-repository archives confirmed. Next #12 Cybersecurity."
 }
