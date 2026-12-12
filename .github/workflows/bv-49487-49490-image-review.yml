@@ -1,0 +1,80 @@
+name: PEI 49487-49490 image review (nonpublishing)
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/bv-49487-49490-image-review.yml'
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    strategy:
+      fail-fast: false
+      matrix:
+        post: [49487, 49488, 49489, 49490]
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install Pillow
+      - name: Produce review assets only
+        env:
+          POST: ${{ matrix.post }}
+        run: |
+          python - <<'PY'
+          import base64, hashlib, io, json, os, pathlib, urllib.request, urllib.parse
+          from PIL import Image, ImageOps, ImageDraw, ImageFont
+          post=int(os.environ["POST"])
+          pairs={49487:("Astrobotic CubeRover Testing (KSC-20201210-PH-KLS01 0043).jpg","CADRE Mini Rover Drives Over a Rock (PIA25667).jpg"),49488:("CVD Reaction Chamber - GPN-2000-001466.jpg","Chemical Vapor Deposition Setup.jpg"),49489:("Perovskite solar cell.jpg","Solar panels and sky - Smaack - 201206.jpg"),49490:("Quantum Dots (5885546148).jpg","Quantum Dots.jpg")}
+          out=pathlib.Path("review");out.mkdir(exist_ok=True)
+          def get(url):
+              req=urllib.request.Request(url,headers={"User-Agent":"BitcoinVersus.tech editorial image QA/1.0 (https://bitcoinversus.tech/)"})
+              with urllib.request.urlopen(req,timeout=25) as r:
+                  data=r.read(30000000)
+              return data
+          watermark=get("https://bitcoinversus.tech/wp-content/uploads/2026/11/bitcoinversus-neon-green-black-watermark.png")
+          assert hashlib.sha256(watermark).hexdigest()=="2bcd079133f8132731679e12769a855759e117be268fb8e6153f7ee888827248"
+          mark=Image.open(io.BytesIO(watermark)).convert("RGB")
+          assert mark.size==(2172,724)
+          def source(file):
+              name=file.replace(" ","_")
+              hash=hashlib.md5(name.encode()).hexdigest()
+              url="https://upload.wikimedia.org/wikipedia/commons/"+hash[0]+"/"+hash[:2]+"/"+urllib.parse.quote(name)
+              data=get(url)
+              im=ImageOps.exif_transpose(Image.open(io.BytesIO(data))).convert("RGB")
+              return im,hashlib.sha256(data).hexdigest(),url
+          def emit(im,kind,metadata):
+              path=out/f"{post}-{kind}.webp"
+              # Preserve the underlying photo aspect ratio; add the mark only once, on the lower black strip.
+              im.save(path,"WEBP",quality=82 if kind!="chart" else 95,method=6,lossless=(kind=="chart"))
+              b=path.read_bytes()
+              assert Image.open(io.BytesIO(b)).format=="WEBP"
+              print("BV_META "+json.dumps({"post":post,"kind":kind,"size":im.size,"bytes":len(b),"sha256":hashlib.sha256(b).hexdigest(),**metadata}),flush=True)
+              enc=base64.b64encode(b).decode()
+              for i in range(0,len(enc),3000):
+                  print("BV_B64 "+kind+" "+str(i//3000)+" "+enc[i:i+3000],flush=True)
+              print("BV_END "+kind,flush=True)
+          for idx,kind in enumerate(("cover","photo")):
+              file=pairs[post][idx]
+              original,sha,url=source(file)
+              if kind=="cover":
+                  canvas=Image.new("RGB",(1200,630),"black")
+                  fitted=ImageOps.contain(original,(1200,550),Image.Resampling.LANCZOS)
+                  canvas.paste(fitted,((1200-fitted.width)//2,(550-fitted.height)//2))
+                  canvas.paste(mark.resize((180,60),Image.Resampling.LANCZOS),(16,554))
+              else:
+                  fitted=ImageOps.contain(original,(1400,1200),Image.Resampling.LANCZOS)
+                  canvas=Image.new("RGB",(max(400,fitted.width),fitted.height+80),"black")
+                  canvas.paste(fitted,((canvas.width-fitted.width)//2,0))
+                  canvas.paste(mark.resize((180,60),Image.Resampling.LANCZOS),(16,canvas.height-70))
+              emit(canvas,kind,{"source":url,"source_sha256":sha,"file":file,"watermark_count_applied":1})
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: bv-${{ matrix.post }}-review
+          path: review/
+          if-no-files-found: error
