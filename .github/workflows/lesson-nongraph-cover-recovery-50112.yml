@@ -1,0 +1,60 @@
+name: Non-graph lesson covers and historical media
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/lesson-nongraph-cover-recovery-50112.yml']
+permissions:
+  contents: read
+jobs:
+  cover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    strategy:
+      fail-fast: false
+      matrix:
+        post: [47514,49823,47518,50112,50114,50116,50117,50119]
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install Pillow
+      - name: Compose non-graph covers with original canonical mark
+        env:
+          POST: ${{ matrix.post }}
+        run: |
+          python - <<'PY'
+          import base64, hashlib, io, json, os, urllib.request, urllib.parse
+          from PIL import Image, ImageOps
+          post=int(os.environ['POST'])
+          sources=json.loads("{\"47514\":{\"cover\":\"https://bitcoinversus.tech/wp-content/uploads/2026/12/45688-crac-cooling-context.jpg\"},\"47518\":{\"cover\":\"https://bitcoinversus.tech/wp-content/uploads/2026/11/panda_fiber2.jpg\"},\"49823\":{\"cover\":\"Bobine Fibres optiques.jpg\"},\"50112\":{\"cover\":\"https://bitcoinversus.tech/wp-content/uploads/2026/11/osfec014-stm32-microcontroller-microstm32-golonlutoj-cc-by-sa-3-0.jpg\",\"photo\":\"Microcontroller Boards.jpg\"},\"50114\":{\"cover\":\"De oude beurs in Amsterdam.png\",\"photo\":\"Engraving depicting the Amsterdam Stock Exchange, built by Hendrik de Keyser c. 1612.jpg\"},\"50116\":{\"cover\":\"BrooklynBridgeCaisson1.jpg\",\"photo\":\"ExteriorViewOfBrooklynBridgeCaisson HarpersWeekly 1870.jpg\"},\"50117\":{\"cover\":\"Ladle of molten iron is poured into an open hearth furnace for conversion into steel, Allegheny Ludlum Steele Corp, Brackenridge, Pa Note the safety latch on the crane hook.jpg\",\"photo\":\"DH SiemensMartin 1900.jpg\"},\"50119\":{\"cover\":\"Laptop computer.jpeg\",\"photo\":\"https://bitcoinversus.tech/wp-content/uploads/2026/11/rgb_desktop_computer_setup_with_keyboard_and_monitor.jpg\"}}")[str(post)]
+          def get(url):
+              req=urllib.request.Request(url,headers={'User-Agent':'BitcoinVersus.tech editorial QA/1.0 (https://bitcoinversus.tech/)'})
+              with urllib.request.urlopen(req,timeout=40) as r:return r.read(30000000)
+          raw=get('https://bitcoinversus.tech/wp-content/uploads/2026/11/bitcoinversus-neon-green-black-watermark.png')
+          assert hashlib.sha256(raw).hexdigest()=='2bcd079133f8132731679e12769a855759e117be268fb8e6153f7ee888827248'
+          mark=Image.open(io.BytesIO(raw)).convert('RGB')
+          for kind,name in sources.items():
+              try:
+                  if name.startswith('https://'):url=name
+                  else:
+                      name=name.replace(' ','_');h=hashlib.md5(name.encode()).hexdigest()
+                      url='https://upload.wikimedia.org/wikipedia/commons/'+h[0]+'/'+h[:2]+'/'+urllib.parse.quote(name)
+                  b=get(url);im=ImageOps.exif_transpose(Image.open(io.BytesIO(b))).convert('RGB')
+                  if kind=='cover':
+                      canvas=Image.new('RGB',(1200,630),'black')
+                      fit=ImageOps.contain(im,(1200,550),Image.Resampling.LANCZOS)
+                      canvas.paste(fit,((1200-fit.width)//2,(550-fit.height)//2))
+                      canvas.paste(mark.resize((180,60),Image.Resampling.LANCZOS),(16,554))
+                  else:
+                      fit=ImageOps.contain(im,(1200,900),Image.Resampling.LANCZOS)
+                      canvas=Image.new('RGB',(max(400,fit.width),fit.height+70),'black')
+                      canvas.paste(fit,((canvas.width-fit.width)//2,0))
+                      canvas.paste(mark.resize((180,60),Image.Resampling.LANCZOS),(16,fit.height+5))
+                  out=io.BytesIO();canvas.save(out,'WEBP',quality=85,method=6);b=out.getvalue()
+                  print('BV_META '+json.dumps({'post':post,'kind':kind,'size':canvas.size,'bytes':len(b),'sha256':hashlib.sha256(b).hexdigest(),'source':url,'watermark_count_applied':1}),flush=True)
+                  enc=base64.b64encode(b).decode()
+                  for i in range(0,len(enc),3000):print('BV_B64 '+kind+' '+str(i//3000)+' '+enc[i:i+3000],flush=True)
+                  print('BV_END '+kind,flush=True)
+              except Exception as e:print('BV_ERROR '+kind+' '+str(e),flush=True)
+          PY
