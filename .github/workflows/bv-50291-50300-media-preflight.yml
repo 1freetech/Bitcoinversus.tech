@@ -1,0 +1,61 @@
+name: BV five story media preflight
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/bv-50291-50300-media-preflight.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install Pillow requests playwright
+      - run: python -m playwright install chromium
+      - run: |
+          python - <<'PY'
+          import requests,hashlib,io,base64,json,urllib.parse,concurrent.futures
+          from PIL import Image,ImageOps
+          def get(u):
+              r=requests.get(u,headers={'User-Agent':'BitcoinVersus.tech editorial QA/1.0 (https://bitcoinversus.tech/)'},timeout=25);r.raise_for_status();return r.content
+          mark=get('https://bitcoinversus.tech/wp-content/uploads/2026/11/bitcoinversus-neon-green-black-watermark.png')
+          assert hashlib.sha256(mark).hexdigest()=='2bcd079133f8132731679e12769a855759e117be268fb8e6153f7ee888827248'
+          mark=Image.open(io.BytesIO(mark)).convert('RGB').resize((180,60),Image.Resampling.LANCZOS)
+          n='EKG_sensor.jpg';h=hashlib.md5(n.encode()).hexdigest()
+          src={50298:'https://images-assets.nasa.gov/image/iss075e0250028/iss075e0250028~orig.jpg',50300:'https://upload.wikimedia.org/wikipedia/commons/'+h[0]+'/'+h[:2]+'/'+n}
+          for k,u in src.items():
+              im=ImageOps.exif_transpose(Image.open(io.BytesIO(get(u)))).convert('RGB');fit=ImageOps.contain(im,(1200,550))
+              canvas=Image.new('RGB',(1200,630),'black');canvas.paste(fit,((1200-fit.width)//2,(550-fit.height)//2));canvas.paste(mark,(16,554))
+              f=io.BytesIO();canvas.save(f,'WEBP',quality=83,method=6);b=f.getvalue()
+              print('BV_META '+json.dumps({'id':k,'sha256':hashlib.sha256(b).hexdigest(),'size':canvas.size}),flush=True)
+              enc=base64.b64encode(b).decode()
+              for i in range(0,len(enc),3000):print('BV_B64 '+str(k)+' '+str(i//3000)+' '+enc[i:i+3000],flush=True)
+          urls=json.loads("[\"https://bitcoinversus.tech/2026/12/10/malaysia-data-center-power-allocation-phantom-demand-december-2026/\",\"https://bitcoinversus.tech/2026/12/11/epfl-pure-fapbi3-perovskite-rooftop-98-percent-december-2026/\",\"https://bitcoinversus.tech/2026/12/07/pakistan-145-million-scada-iii-national-grid-upgrade-december-2026/\",\"https://bitcoinversus.tech/wp-content/uploads/2026/12/bv-sprint-story-03-photo.webp\",\"https://bitcoinversus.tech/2026/11/29/malaysia-salam-5500km-rm2-7-billion-submarine-fiber-cable-2030-2026/\",\"https://bitcoinversus.tech/2026/12/09/mauritius-africa-asia-submarine-fiber-cable-agreement-december-2026/\",\"https://bitcoinversus.tech/2026/12/12/internet2-learn-tacc-horizon-supercomputer-400gbps-december-2026/\",\"https://bitcoinversus.tech/wp-content/uploads/2026/12/50039-v15-photo-recovered.webp\",\"https://bitcoinversus.tech/2026/12/12/pasqal-light4q-neutral-atom-quantum-lasers-december-2026/\",\"https://bitcoinversus.tech/2026/12/12/tennessee-qubit-43-million-four-quantum-infrastructure-grants-december-2026/\",\"https://bitcoinversus.tech/wp-content/uploads/2026/12/bv-48223-cover-canonical.webp\",\"https://bitcoinversus.tech/2026/12/12/gmi-cloud-dedicated-inference-reserved-b300-gpus-december-2026/\",\"https://bitcoinversus.tech/2026/12/12/baseten-armadin-zero-data-retention-model-api-audit-december-2026/\",\"https://bitcoinversus.tech/2026/12/12/nasa-rocket-lab-impulse-space-geospace-dynamics-constellation-december-2026/\",\"https://bitcoinversus.tech/2026/12/12/nasa-perseverance-primary-uhf-radio-restored-december-2026/\",\"https://bitcoinversus.tech/2026/12/12/micron-automotive-lpddr6-memory-sampling-2tbps-december-2026/\"]")
+          def probe(u):
+              try:
+                  r=requests.get(u,timeout=25,headers={'User-Agent':'Mozilla/5.0'});return (u,r.status_code)
+              except Exception as e:return(u,str(e))
+          for result in concurrent.futures.ThreadPoolExecutor(max_workers=8).map(probe,urls):print('LINK',json.dumps(result),flush=True)
+          b=get('https://bitcoinversus.tech/wp-content/uploads/2026/12/bv-50298-canonical-cover.webp');print('COVER_50298',Image.open(io.BytesIO(b)).size,hashlib.sha256(b).hexdigest()=='c9ed7436a2b8fabe62dffedae0fc11c100b1aeee71b6d5079f06e55b40fd1400')
+          videos=['62Xdk5MJh1I','zuddvuj2mlg','U_MlRtpeKJ8','uhIaAVuWTHo']
+          for v in videos:
+              r=requests.get('https://www.youtube.com/oembed',params={'url':'https://www.youtube.com/watch?v='+v,'format':'json'},timeout=20);print('OEMBED',v,r.status_code,flush=True)
+          r=requests.get('https://vimeo.com/api/oembed.json',params={'url':'https://vimeo.com/822138916'},timeout=20);print('OEMBED vimeo',r.status_code,flush=True)
+          from playwright.sync_api import sync_playwright
+          with sync_playwright() as p:
+              browser=p.chromium.launch(args=['--autoplay-policy=no-user-gesture-required'])
+              for v in videos+['vimeo']:
+                  page=browser.new_page()
+                  try:
+                      page.goto('https://player.vimeo.com/video/822138916?autoplay=1&muted=1' if v=='vimeo' else 'https://www.youtube.com/embed/'+v+'?autoplay=1&mute=1',wait_until='domcontentloaded',timeout=20000)
+                      page.wait_for_timeout(4500)
+                      t=page.locator('video').first.evaluate('(v)=>({time:v.currentTime,paused:v.paused,ready:v.readyState})',timeout=3000)
+                      print('PLAYBACK',v,json.dumps(t),flush=True)
+                  except Exception as e: print('PLAYBACK',v,'UNVERIFIED',str(e)[:180],flush=True)
+                  finally:page.close()
+              browser.close()
+          PY
