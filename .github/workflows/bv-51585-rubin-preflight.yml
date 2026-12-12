@@ -24,7 +24,7 @@ jobs:
           mark=get('https://bitcoinversus.tech/wp-content/uploads/2026/11/bitcoinversus-neon-green-black-watermark.png')
           assert hashlib.sha256(mark).hexdigest()=='2bcd079133f8132731679e12769a855759e117be268fb8e6153f7ee888827248'
           m=Image.open(io.BytesIO(mark)).convert('RGB').resize((180,60),Image.Resampling.LANCZOS)
-          photo=get('https://upload.wikimedia.org/wikipedia/commons/thumb/9/96/Clear_Skies_at_Cerro_Pach%C3%B3n.jpg/1280px-Clear_Skies_at_Cerro_Pach%C3%B3n.jpg')
+          photo=get('https://bitcoinversus.tech/wp-content/uploads/2026/12/rubin-cerro-pachon-archive-source.jpg')
           im=ImageOps.fit(Image.open(io.BytesIO(photo)).convert('RGB'),(1200,630),method=Image.Resampling.LANCZOS)
           b=io.BytesIO();im.save(b,'WEBP',quality=65);im=Image.open(io.BytesIO(b.getvalue())).convert('RGB');im.paste(m,(16,554))
           b=io.BytesIO();im.save(b,'WEBP',lossless=True,method=6);data=b.getvalue()
