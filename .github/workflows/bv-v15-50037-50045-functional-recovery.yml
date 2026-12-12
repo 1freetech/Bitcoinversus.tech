@@ -1,0 +1,112 @@
+name: V15 functional QA recovery 50037–50045
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/bv-v15-50037-50045-functional-recovery.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  photos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests pillow
+      - name: Rebuild body photos from original credited Commons images
+        run: |
+          python - <<'PY'
+          import hashlib,io,json,base64,requests,concurrent.futures
+          from urllib.parse import quote
+          from PIL import Image,ImageOps
+          rows=json.loads("[[50037,\"Waymo_Jaguar_I-Pace_-_Side_View_01.jpg\",\"NPuqXnagtCw\",\"https://www.reddit.com/r/SelfDrivingCars/comments/1yb96ww/tesla_completes_10m_autonomous_miles/\"],[50038,\"NASA_Tests_Microphone_Array_for_Quiet_Supersonic_X-59_(AFRC2019-0181-18).jpg\",\"2Qb-km4yklg\",\"https://www.reddit.com/r/u_NewsFromGoogle/comments/1yho1xl/introducing_gemini_transcribe_live_1_and_gemini/\"],[50039,\"Optical-fiber-distribution-frame-0a.jpg\",\"mpQZVYPuDGU\",\"https://www.reddit.com/r/dns/comments/1yhhtws/cloudflares_forced_withdrawal_of_1111_from_belgium/\"],[50040,\"Water_samples_from_a_treatment_plant.jpg\",\"zmlBnG8kbUk\",\"https://www.reddit.com/r/MEPEngineering/comments/1v7jzo9/data_center_heat_reuse/\"],[50042,\"Wikimedia_racks_ULSFO_2013_06_06_11.jpg\",\"7PSXtru6mmY\",\"https://www.reddit.com/r/LLMDevs/comments/1xo5ird/how_to_verify_a_llm_providers_zero_data_retention/\"],[50044,\"CITIB-servers.jpg\",\"tw9e61Bct-E\",\"https://twitter.com/WarpBuilds/status/2131056545165418919\"],[50045,\"NVidia_GRID_K1_PCB.jpg\",\"Q1Y-vkXqCKM\",\"https://twitter.com/gmi_cloud/status/2131070454291165683\"]]")
+          h={"User-Agent":"BitcoinVersus.tech editorial QA (https://bitcoinversus.tech/; publication source verification)"}
+          mark=requests.get("https://bitcoinversus.tech/wp-content/uploads/2026/11/bitcoinversus-neon-green-black-watermark.png",headers=h,timeout=25).content
+          assert hashlib.sha256(mark).hexdigest()=="2bcd079133f8132731679e12769a855759e117be268fb8e6153f7ee888827248"
+          logo=Image.open(io.BytesIO(mark)).convert("RGB").resize((180,60),Image.Resampling.LANCZOS)
+          def work(row):
+              pid,name,_,_=row
+              try:
+                  md5=hashlib.md5(name.encode()).hexdigest();base="https://upload.wikimedia.org/wikipedia/commons/"
+                  original=base+md5[0]+"/"+md5[:2]+"/"+quote(name)
+                  thumb=base+"thumb/"+md5[0]+"/"+md5[:2]+"/"+quote(name)+"/960px-"+quote(name)
+                  r=requests.get(thumb,headers=h,timeout=25)
+                  if not r.ok:r=requests.get(original,headers=h,timeout=25)
+                  r.raise_for_status()
+                  src=ImageOps.exif_transpose(Image.open(io.BytesIO(r.content))).convert("RGB");src.thumbnail((900,760),Image.Resampling.LANCZOS)
+                  # Preserve original photographic aspect ratio; add distinct black publisher strip.
+                  im=Image.new("RGB",(max(src.width,400),src.height+82),"black");im.paste(src,((im.width-src.width)//2,0))
+                  im.paste(logo,(16,im.height-70))
+                  f=io.BytesIO();im.save(f,"WEBP",lossless=True,method=4);b=f.getvalue();v=Image.open(io.BytesIO(b)).convert("RGB")
+                  assert v.crop((16,v.height-70,196,v.height-10)).tobytes()==logo.tobytes()
+                  meta={"id":pid,"source":r.url,"original":original,"width":v.width,"height":v.height,"bytes":len(b),"sha256":hashlib.sha256(b).hexdigest(),"exact_mark":True,"marks_applied":1}
+                  return meta,base64.b64encode(b).decode()
+              except Exception as e:return {"id":pid,"error":str(e)},None
+          with concurrent.futures.ThreadPoolExecutor(max_workers=4) as ex:
+              for meta,b in ex.map(work,rows):
+                  print("BV_PHOTO "+json.dumps(meta),flush=True)
+                  if b:
+                      for i in range(0,len(b),6000):print("BV_B64 "+str(meta["id"])+" "+str(i//6000)+" "+b[i:i+6000],flush=True)
+          u="https://techxplore.com/news/2026-12-qa-cars.html"
+          try:
+              r=requests.get(u,headers=h,timeout=20);print("BV_SOURCE "+json.dumps({"http":r.status_code,"url":r.url}),flush=True)
+          except Exception as e:print("BV_SOURCE "+json.dumps({"error":str(e)}),flush=True)
+          PY
+  playback:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    strategy:
+      fail-fast: false
+      matrix:
+        index: [0,1,2,3,4,5,6]
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright requests
+      - run: python -m playwright install chromium
+      - name: Ordinary player and social page verification
+        env:
+          ROW: ${{ matrix.index }}
+        run: |
+          python - <<'PY'
+          import os,json,requests
+          from playwright.sync_api import sync_playwright
+          row=json.loads("[[50037,\"Waymo_Jaguar_I-Pace_-_Side_View_01.jpg\",\"NPuqXnagtCw\",\"https://www.reddit.com/r/SelfDrivingCars/comments/1yb96ww/tesla_completes_10m_autonomous_miles/\"],[50038,\"NASA_Tests_Microphone_Array_for_Quiet_Supersonic_X-59_(AFRC2019-0181-18).jpg\",\"2Qb-km4yklg\",\"https://www.reddit.com/r/u_NewsFromGoogle/comments/1yho1xl/introducing_gemini_transcribe_live_1_and_gemini/\"],[50039,\"Optical-fiber-distribution-frame-0a.jpg\",\"mpQZVYPuDGU\",\"https://www.reddit.com/r/dns/comments/1yhhtws/cloudflares_forced_withdrawal_of_1111_from_belgium/\"],[50040,\"Water_samples_from_a_treatment_plant.jpg\",\"zmlBnG8kbUk\",\"https://www.reddit.com/r/MEPEngineering/comments/1v7jzo9/data_center_heat_reuse/\"],[50042,\"Wikimedia_racks_ULSFO_2013_06_06_11.jpg\",\"7PSXtru6mmY\",\"https://www.reddit.com/r/LLMDevs/comments/1xo5ird/how_to_verify_a_llm_providers_zero_data_retention/\"],[50044,\"CITIB-servers.jpg\",\"tw9e61Bct-E\",\"https://twitter.com/WarpBuilds/status/2131056545165418919\"],[50045,\"NVidia_GRID_K1_PCB.jpg\",\"Q1Y-vkXqCKM\",\"https://twitter.com/gmi_cloud/status/2131070454291165683\"]]")[int(os.environ["ROW"])]
+          pid,_,vid,social=row
+          def play(page,url):
+              o={"url":url,"time_advanced":False}
+              try:
+                  r=page.goto(url,wait_until="domcontentloaded",timeout=20000);o["http"]=r.status if r else None
+                  page.wait_for_timeout(1500)
+                  for selector in ['button:has-text("Accept all")','button:has-text("Reject all")','.ytp-large-play-button','.ytp-play-button']:
+                      x=page.locator(selector).first
+                      if x.is_visible():
+                          try:x.click(timeout=2000)
+                          except:pass
+                  v=page.locator("video").first;v.wait_for(state="attached",timeout=7000)
+                  v.evaluate("(v)=>{v.muted=true;if(v.paused)v.play().catch(()=>{})}")
+                  before=v.evaluate("v=>v.currentTime")
+                  page.wait_for_function("(t)=>{let v=document.querySelector('video');return v&&v.readyState>=2&&!v.paused&&v.currentTime>t+1}",arg=before,timeout=13000)
+                  o.update(time_advanced=True,before=before,after=v.evaluate("v=>v.currentTime"))
+              except Exception as e:o["error"]=str(e)[:350]
+              try:
+                  o["player_error"]=page.locator(".ytp-error-content-wrap").inner_text(timeout=1000)[:300] if page.locator(".ytp-error-content-wrap").count() else None
+                  o["player_data"]=page.evaluate("""()=>{let a=window.ytInitialPlayerResponse||document.querySelector('#movie_player')?.getPlayerResponse?.();return {playability:a?.playabilityStatus?.status,reason:a?.playabilityStatus?.reason,captionLanguages:a?.captions?.playerCaptionsTracklistRenderer?.captionTracks?.map(t=>({language:t.languageCode,kind:t.kind}))||[]}}""")
+              except Exception:pass
+              return o
+          with sync_playwright() as pw:
+              b=pw.chromium.launch(headless=True,args=["--no-sandbox"]);p=b.new_page(viewport={"width":1100,"height":800},locale="en-US")
+              a=play(p,"https://www.youtube.com/watch?v="+vid);e=play(p,"https://www.youtube.com/embed/"+vid)
+              so={"url":social}
+              try:
+                  ep="https://www.reddit.com/oembed" if "reddit.com" in social else "https://publish.twitter.com/oembed"
+                  res=requests.get(ep,params={"url":social,"format":"json"},timeout=15);so["oembed_http"]=res.status_code
+                  j=res.json();so["title"]=j.get("title");so["author"]=j.get("author_name");so["html_present"]=bool(j.get("html"))
+                  r=p.goto(social,wait_until="domcontentloaded",timeout=15000);so["public_http"]=r.status if r else None;so["page_title"]=p.title()
+              except Exception as x:so["error"]=str(x)[:300]
+              b.close()
+          print("BV_PLAYBACK "+json.dumps({"id":pid,"watch":a,"embed":e,"social":so,"spoken_english_audited":False}),flush=True)
+          PY
