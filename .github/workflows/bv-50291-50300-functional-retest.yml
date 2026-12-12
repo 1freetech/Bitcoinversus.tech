@@ -1,0 +1,53 @@
+name: BV five story direct playback retest
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/bv-50291-50300-functional-retest.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests playwright Pillow
+      - run: python -m playwright install chromium
+      - run: |
+          python - <<'PY'
+          import requests,hashlib,io,json
+          from PIL import Image
+          from playwright.sync_api import sync_playwright
+          for k,h in {50298:'6aabddeee948331b77c5b78a648c86e9c52f323f6c8ed72941158878620b2f4f',50300:'d0cd251fdb9e040d77fe26ea9e214f13e2db2b404bd47388c5a0f7ee5571b60f'}.items():
+              r=requests.get(f'https://bitcoinversus.tech/wp-content/uploads/2026/12/bv-{k}-body-photo.webp',timeout=20);r.raise_for_status()
+              im=Image.open(io.BytesIO(r.content));print('PHOTO',k,im.format,im.size,hashlib.sha256(r.content).hexdigest()==h,flush=True)
+          u='https://www.reddit.com/r/QBTSstock/comments/1yfx0as/dwave_announces_agreement_to_acquire_davidson/'
+          try:
+              r=requests.get('https://www.reddit.com/oembed',params={'url':u},timeout=15,headers={'User-Agent':'Mozilla/5.0'});print('REDDIT OEMBED',r.status_code,flush=True)
+          except Exception as e: print('REDDIT OEMBED',str(e),flush=True)
+          with sync_playwright() as p:
+              browser=p.chromium.launch(args=['--autoplay-policy=no-user-gesture-required'])
+              for v in ['62Xdk5MJh1I','zuddvuj2mlg','U_MlRtpeKJ8','uhIaAVuWTHo','vimeo']:
+                  page=browser.new_page(viewport={'width':1024,'height':768})
+                  try:
+                      if v=='vimeo':url='https://player.vimeo.com/video/822138916'
+                      else:url='https://www.youtube.com/embed/'+v+'?enablejsapi=1'
+                      response=page.goto(url,wait_until='domcontentloaded',timeout=20000)
+                      page.wait_for_timeout(2500)
+                      try:
+                          if v=='vimeo':page.get_by_role('button',name='Play').first.click(timeout=3000)
+                          else:page.locator('.ytp-large-play-button').first.click(timeout=3000)
+                      except Exception:pass
+                      page.wait_for_timeout(4500)
+                      state=page.locator('video').first.evaluate('(v)=>({time:v.currentTime,paused:v.paused,ready:v.readyState,error:v.error?.message})',timeout=3000)
+                      print('DIRECT',v,json.dumps(state),flush=True)
+                  except Exception as e:print('DIRECT',v,'UNVERIFIED',str(e)[:160],flush=True)
+                  finally:
+                      try:print('VISIBLE',v,page.locator('body').inner_text(timeout=2500)[:300].replace('\n',' '),flush=True)
+                      except Exception:pass
+                      page.close()
+              browser.close()
+          PY
