@@ -1,0 +1,68 @@
+name: V15 seven-story independent QA
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/bv-v15-50037-50045-preflight.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests pillow playwright
+      - run: python -m playwright install chromium
+      - name: Verify source links, hosted WebP and embed routes
+        run: |
+          python - <<'PY'
+          import requests,hashlib,io,json,concurrent.futures
+          from PIL import Image
+          from playwright.sync_api import sync_playwright
+          rows=json.loads("[{\"id\":50037,\"cover\":\"https://bitcoinversus.tech/wp-content/uploads/2026/12/50037-v15-cover.webp\",\"images\":[\"https://bitcoinversus.tech/wp-content/uploads/2026/12/waymo-i-pace-san-francisco-9yz-bitcoinversus.webp\"],\"internal\":[\"https://bitcoinversus.tech/2026/12/12/singapore-lta-autonomous-vehicle-pulse-report-189300-km-december-2026/\",\"https://bitcoinversus.tech/2026/12/10/waymo-230-square-miles-texas-florida-december-2026/\",\"https://bitcoinversus.tech/2026/12/11/spain-dgt-97-robotaxi-test-slots-waymo-avomo-december-2026/\",\"https://bitcoinversus.tech/2026/12/09/rivian-d2-uber-robotaxi-2028-point-to-point-supervised-driving-december-2026/\"],\"video\":\"https://www.youtube.com/watch?v=NPuqXnagtCw\",\"social\":\"https://www.reddit.com/r/SelfDrivingCars/comments/1yb96ww/tesla_completes_10m_autonomous_miles/\",\"source\":[\"https://www.nature.com/articles/s41586-026-11374-x\",\"https://news.engin.umich.edu/2026/12/why-self-driving-cars-arent-everywhere-yet/\"]},{\"id\":50038,\"cover\":\"https://bitcoinversus.tech/wp-content/uploads/2026/12/50038-v15-cover.webp\",\"images\":[\"https://bitcoinversus.tech/wp-content/uploads/2026/12/bv-48603-photo-canonical.webp\",\"https://bitcoinversus.tech/wp-content/uploads/2026/12/50038-v15-chart.webp\"],\"internal\":[\"https://bitcoinversus.tech/2026/08/10/model-routing/\",\"https://bitcoinversus.tech/2026/12/10/thinking-machines-tinker-serving-public-beta-seven-models-december-2026/\",\"https://bitcoinversus.tech/2026/12/11/mit-algopilot-llm-solver-strategy-selection-december-2026/\",\"https://bitcoinversus.tech/2026/12/09/ai2-specter3-scientific-patent-retrieval-december-2026/\"],\"video\":\"https://www.youtube.com/watch?v=2Qb-km4yklg\",\"social\":\"https://www.reddit.com/r/u_NewsFromGoogle/comments/1yho1xl/introducing_gemini_transcribe_live_1_and_gemini/\",\"source\":[\"https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/\"]},{\"id\":50039,\"cover\":\"https://bitcoinversus.tech/wp-content/uploads/2026/12/50039-v15-cover.webp\",\"images\":[\"https://bitcoinversus.tech/wp-content/uploads/2026/12/48750-photo-canonical.webp\"],\"internal\":[\"https://bitcoinversus.tech/2026/12/10/cloudflare-security-audit-skill-451-case-benchmark-december-2026/\",\"https://bitcoinversus.tech/2026/12/10/cloudflare-cloud-workload-security-inline-api-policy-december-2026/\",\"https://bitcoinversus.tech/2026/12/11/openwrt-single-stable-security-support-policy-december-2026/\",\"https://bitcoinversus.tech/2026/12/05/cloudflare-ceo-rsa-2048-elliptic-curve-warning-post-quantum-2027/\"],\"video\":\"https://www.youtube.com/watch?v=mpQZVYPuDGU\",\"social\":\"https://www.reddit.com/r/dns/comments/1yhhtws/cloudflares_forced_withdrawal_of_1111_from_belgium/\",\"source\":[\"https://blog.cloudflare.com/1111-withdrawal-from-belgium?ref=updatenight\"]},{\"id\":50040,\"cover\":\"https://bitcoinversus.tech/wp-content/uploads/2026/12/50040-v15-cover.webp\",\"images\":[\"https://bitcoinversus.tech/wp-content/uploads/2026/12/bv-sprint-story-06-photo-REVIEW.webp\"],\"internal\":[\"https://bitcoinversus.tech/2026/12/11/cumi-infineon-200mm-sic-substrate-india-december-2026/\",\"https://bitcoinversus.tech/2026/12/11/nexstrom-itri-wafer-scale-wse2-cwcvd-december-2026/\",\"https://bitcoinversus.tech/2026/12/11/data4-airjoule-marcoussis-waste-heat-to-water-commissioning-december-2026/\",\"https://bitcoinversus.tech/2026/12/12/karman-industries-320-million-10mw-co2-cooling-december-2026/\"],\"video\":\"https://www.youtube.com/watch?v=zmlBnG8kbUk\",\"social\":\"https://www.reddit.com/r/MEPEngineering/comments/1v7jzo9/data_center_heat_reuse/\",\"source\":[\"https://gradiant.com/press-release/gradiant-wins-270-million-semiconductor-data-center-solar-orders/\"]},{\"id\":50042,\"cover\":\"https://bitcoinversus.tech/wp-content/uploads/2026/12/50042-v15-cover.webp\",\"images\":[\"https://bitcoinversus.tech/wp-content/uploads/2026/12/bv-49653-photo-canonical.webp\"],\"internal\":[\"https://bitcoinversus.tech/2026/12/11/bitgo-managed-security-ai-assisted-assessments-december-2026/\",\"https://bitcoinversus.tech/2026/12/10/cloudflare-security-audit-skill-451-case-benchmark-december-2026/\",\"https://bitcoinversus.tech/2026/12/10/thinking-machines-tinker-serving-public-beta-seven-models-december-2026/\",\"https://bitcoinversus.tech/2026/12/09/hugging-face-post-quantum-ssh-host-key-rotation-three-endpoints-december-2026/\"],\"video\":\"https://www.youtube.com/watch?v=7PSXtru6mmY\",\"social\":\"https://www.reddit.com/r/LLMDevs/comments/1xo5ird/how_to_verify_a_llm_providers_zero_data_retention/\",\"source\":[\"https://www.baseten.co/blog/audited-zero-data-retention-for-inference/\",\"https://www.baseten.co/zdr-policy/\"]},{\"id\":50044,\"cover\":\"https://bitcoinversus.tech/wp-content/uploads/2026/12/50044-v15-cover.webp\",\"images\":[\"https://bitcoinversus.tech/wp-content/uploads/2026/12/49652-photo2-v149.webp\",\"https://bitcoinversus.tech/wp-content/uploads/2026/12/50044-v15-chart.webp\"],\"internal\":[\"https://bitcoinversus.tech/2026/12/11/openwrt-single-stable-security-support-policy-december-2026/\",\"https://bitcoinversus.tech/2026/12/10/ark-core-3140-nodejs-24-new-installer-december-2026/\",\"https://bitcoinversus.tech/2026/12/11/kfc-compiler-hbm-hbf-gpu-memory-scheduling-december-2026/\",\"https://bitcoinversus.tech/2026/12/10/cloudflare-security-audit-skill-451-case-benchmark-december-2026/\"],\"video\":\"https://www.youtube.com/watch?v=tw9e61Bct-E\",\"social\":\"https://twitter.com/WarpBuilds/status/2131056545165418919\",\"source\":[\"https://www.warpbuild.com/products/ci/persistent-runners\",\"https://www.warpbuild.com/docs/ci/features/persistent-runners\"]},{\"id\":50045,\"cover\":\"https://bitcoinversus.tech/wp-content/uploads/2026/12/50045-v15-cover.webp\",\"images\":[\"https://bitcoinversus.tech/wp-content/uploads/2026/12/bv-49581-photo-canonical.webp\"],\"internal\":[\"https://bitcoinversus.tech/2026/10/02/gmi-cloud-668-million-global-ai-compute-expansion/\",\"https://bitcoinversus.tech/2026/12/10/thinking-machines-tinker-serving-public-beta-seven-models-december-2026/\",\"https://bitcoinversus.tech/2026/12/11/kfc-compiler-hbm-hbf-gpu-memory-scheduling-december-2026/\",\"https://bitcoinversus.tech/2026/12/11/soluna-applied-digital-dorothy-3-chronoscale-52-8mw-lease-december-2026/\"],\"video\":\"https://www.youtube.com/watch?v=Q1Y-vkXqCKM\",\"social\":\"https://twitter.com/gmi_cloud/status/2131070454291165683\",\"source\":[\"https://www.gmicloud.ai/en/blog/run-open-models-on-reserved-nvidia-b300-gpus-with-dedicated-inference\",\"https://www.gmicloud.ai/en/blog/dedicated-inference-replies-that-start-at-once-and-stay-fast-a-look-inside-the-engine\"]}]")
+          mark=requests.get("https://bitcoinversus.tech/wp-content/uploads/2026/11/bitcoinversus-neon-green-black-watermark.png",timeout=25).content
+          assert hashlib.sha256(mark).hexdigest()=="2bcd079133f8132731679e12769a855759e117be268fb8e6153f7ee888827248"
+          logo=Image.open(io.BytesIO(mark)).convert("RGB").resize((180,60),Image.Resampling.LANCZOS)
+          def get(url,params=None):
+              try:
+                  r=requests.get(url,params=params,timeout=20,headers={"User-Agent":"Mozilla/5.0 BitcoinVersus editorial QA"});return {"http":r.status_code,"url":r.url},r
+              except Exception as e:return {"error":str(e)},None
+          def img(url,exact=False):
+              m,r=get(url)
+              if r:
+                  try:
+                      im=Image.open(io.BytesIO(r.content));m.update(size=im.size,format=im.format,sha256=hashlib.sha256(r.content).hexdigest())
+                      if exact:m["watermark_exact"]=im.convert("RGB").crop((16,554,196,614)).tobytes()==logo.tobytes()
+                  except Exception as e:m["decode_error"]=str(e)
+              return m
+          def embed(url,ep):
+              m,r=get(ep,{"url":url,"format":"json"})
+              if r:
+                  try:
+                      j=r.json();m.update(title=j.get("title"),author=j.get("author_name"),html_present=bool(j.get("html")))
+                  except:pass
+              return m
+          def check(row):
+              return {"id":row["id"],"cover":img(row["cover"],True),"images":[img(u,"-v15-chart.webp" in u) for u in row["images"]],"internal":[get(u)[0] for u in row["internal"]],"source":[get(u)[0] for u in row["source"]],"video":embed(row["video"],"https://www.youtube.com/oembed"),"social":embed(row["social"],"https://www.reddit.com/oembed" if "reddit.com" in row["social"] else "https://publish.twitter.com/oembed")}
+          with concurrent.futures.ThreadPoolExecutor(max_workers=7) as ex:
+              for p in ex.map(check,rows):print("BV_QA "+json.dumps(p),flush=True)
+          with sync_playwright() as pw:
+              b=pw.chromium.launch(headless=True,args=["--no-sandbox"])
+              for row in rows:
+                  p=b.new_page()
+                  try:
+                      p.goto("https://www.youtube.com/embed/"+row["video"].split("v=")[-1]+"?autoplay=1&mute=1",wait_until="domcontentloaded",timeout=18000)
+                      p.wait_for_timeout(2500)
+                      v=p.locator("video").first
+                      if v.count():
+                          v.evaluate("(v)=>{v.muted=true;v.play().catch(()=>{})}");p.wait_for_timeout(3000)
+                          o=v.evaluate("(v)=>({time:v.currentTime,ready:v.readyState,paused:v.paused})")
+                      else:o={"video_element":False}
+                      print("BV_PLAYER "+json.dumps({"id":row["id"],"player":o}),flush=True)
+                  except Exception as e:print("BV_PLAYER "+json.dumps({"id":row["id"],"error":str(e)}),flush=True)
+                  finally:p.close()
+              b.close()
+          PY
