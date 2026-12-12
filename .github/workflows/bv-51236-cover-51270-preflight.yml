@@ -1,0 +1,37 @@
+name: BV 51236 cover and 51270 preflight
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/bv-51236-cover-51270-preflight.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests pillow
+      - run: |
+          python - <<'PY'
+          import requests,hashlib,io,base64
+          from PIL import Image,ImageOps
+          def get(u):
+              r=requests.get(u,timeout=25,headers={'User-Agent':'BitcoinVersus editorial photo attribution/1.0'});r.raise_for_status();return r.content
+          mark=get('https://bitcoinversus.tech/wp-content/uploads/2026/11/bitcoinversus-neon-green-black-watermark.png')
+          assert hashlib.sha256(mark).hexdigest()=='2bcd079133f8132731679e12769a855759e117be268fb8e6153f7ee888827248'
+          im=ImageOps.fit(Image.open(io.BytesIO(get('https://upload.wikimedia.org/wikipedia/commons/4/45/Maracan%C3%A3_stadium.jpg'))).convert('RGB'),(1200,630),method=Image.Resampling.LANCZOS)
+          # Lossy photo base, then lossless canonical watermark composition.
+          b=io.BytesIO();im.save(b,'WEBP',quality=70);b.seek(0);im=Image.open(b).convert('RGB')
+          m=Image.open(io.BytesIO(mark)).convert('RGB').resize((180,60),Image.Resampling.LANCZOS)
+          im.paste(m,(16,554));b=io.BytesIO();im.save(b,'WEBP',lossless=True,method=6);data=b.getvalue()
+          assert Image.open(io.BytesIO(data)).convert('RGB').crop((16,554,196,614)).tobytes()==m.tobytes()
+          print('COVER_SHA',hashlib.sha256(data).hexdigest(),len(data))
+          enc=base64.b64encode(data).decode()
+          for n,i in enumerate(range(0,len(enc),16000)):print('COVER_DATA_'+str(n).zfill(4)+' '+enc[i:i+16000])
+          for v in ['BxFcijRlHW8','pl1uIAtl2bQ','fzwgLY37Eq0']:
+              r=requests.get('https://www.youtube.com/oembed',params={'url':'https://www.youtube.com/watch?v='+v,'format':'json'},timeout=25);print('OEMBED',v,r.status_code,r.text[:350])
+          PY
