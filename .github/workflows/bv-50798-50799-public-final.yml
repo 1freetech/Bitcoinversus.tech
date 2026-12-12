@@ -1,0 +1,66 @@
+name: BV 50798-50799 final public QA
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/bv-50798-50799-public-final.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests pillow playwright
+      - run: python -m playwright install --with-deps chromium
+      - run: |
+          python - <<'PY'
+          import requests,io,hashlib,json
+          from PIL import Image
+          from playwright.sync_api import sync_playwright
+          base='https://bitcoinversus.tech/'
+          media=base+'wp-content/uploads/2026/12/'
+          markraw=requests.get(base+'wp-content/uploads/2026/11/bitcoinversus-neon-green-black-watermark.png',timeout=20).content
+          assert hashlib.sha256(markraw).hexdigest()=='2bcd079133f8132731679e12769a855759e117be268fb8e6153f7ee888827248'
+          mark=Image.open(io.BytesIO(markraw)).convert('RGB')
+          rows=[(50798,'ocean-stratum-v2-datum-gateway-encryption-december-2026','bv-50798-cover-canonical-rebuilt.webp','bv-50798-photo-canonical-repair.webp'),(50799,'eu-electricity-network-charges-grid-connection-ready-projects-december-2026','bv-50799-cover-canonical-rebuilt.webp','bv-sprint-story-17-photo-FINAL.webp')]
+          for ident,slug,cover,photo in rows:
+              for kind,fn in [('cover',cover),('photo',photo)]:
+                  try:
+                      r=requests.get(media+fn,timeout=25);r.raise_for_status();im=Image.open(io.BytesIO(r.content));rgb=im.convert('RGB');matches=[]
+                      for w in (180,216,240):
+                          h=w//3;ref=mark.resize((w,h),Image.Resampling.LANCZOS).tobytes()
+                          for x in (0,12,16,20,24):
+                              for dy in (0,12,16,20,24):
+                                  y=im.height-h-dy
+                                  if y>=0 and rgb.crop((x,y,x+w,y+h)).tobytes()==ref:matches.append([x,y,w,h])
+                      print('BV_ASSET '+json.dumps(dict(id=ident,kind=kind,size=im.size,format=im.format,matches=matches)),flush=True)
+                  except Exception as e:print('BV_ASSET_ERROR',ident,str(e),flush=True)
+          with sync_playwright() as pw:
+              browser=pw.chromium.launch(headless=True,args=['--no-sandbox','--autoplay-policy=no-user-gesture-required'])
+              for ident,slug,cover,photo in rows:
+                  for width in (390,1280):
+                      p=browser.new_page(viewport={'width':width,'height':900})
+                      try:
+                          u=base+'2026/12/12/'+slug+'/'
+                          res=p.goto(u,wait_until='domcontentloaded',timeout=30000)
+                          p.wait_for_timeout(3000)
+                          d=p.evaluate("()=>({title:document.title,headings:[...document.querySelectorAll('h1')].map(x=>x.innerText),width:innerWidth,scrollWidth:document.documentElement.scrollWidth,images:[...document.images].map(x=>x.currentSrc||x.src),videos:[...document.querySelectorAll('video')].map(x=>x.currentSrc||x.src),frames:[...document.querySelectorAll('iframe')].map(x=>x.src),captions:[...document.querySelectorAll('figcaption')].map(x=>({text:x.innerText,italic:!!x.querySelector('em')}))})")
+                          print('BV_PUBLIC '+json.dumps(dict(id=ident,http=res.status,**d)),flush=True)
+                          loc=p.locator('video').first
+                          if loc.count():
+                              loc.scroll_into_view_if_needed()
+                              loc.evaluate("(v)=>{v.muted=true;v.play().catch(()=>{})}")
+                              p.wait_for_timeout(3000)
+                              t0=loc.evaluate("(v)=>v.currentTime")
+                              p.wait_for_timeout(3000)
+                              d=loc.evaluate("(v)=>({time:v.currentTime,ready:v.readyState,paused:v.paused,error:v.error?.message})")
+                              print('BV_PLAY '+json.dumps(dict(id=ident,width=width,t0=t0,**d)),flush=True)
+                          else:print('BV_NO_VIDEO',ident,width,flush=True)
+                      except Exception as e:print('BV_ERROR',ident,width,str(e),flush=True)
+                      finally:p.close()
+              browser.close()
+          PY
