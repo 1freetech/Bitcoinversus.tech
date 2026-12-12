@@ -1,0 +1,66 @@
+name: Niche lesson runtime and official video recovery
+on:
+  push:
+    paths: ['.github/workflows/lessons-51644-51647-51648-recovery.yml']
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    strategy:
+      fail-fast: false
+      matrix:
+        id: [51644,51647,51648]
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install requests beautifulsoup4 playwright shakespearelang && python -m playwright install chromium
+      - env:
+          PID: ${{ matrix.id }}
+        run: |
+          python -u - <<'PY'
+          import os,json,requests,subprocess,pathlib,io,contextlib
+          from bs4 import BeautifulSoup
+          from playwright.sync_api import sync_playwright
+          pid=int(os.environ['PID'])
+          d=json.load(open('editorial/drafts/2026-12-12-51643-51648-formal-five-v15.2.json'))
+          post=next(p for p in d['posts'] if p['id']==pid)
+          code=BeautifulSoup(post['content'],'html.parser').select_one('p>code').get_text()
+          if pid==51644:
+              try:
+                  from shakespearelang.shakespeare import Shakespeare
+                  result=io.StringIO()
+                  with contextlib.redirect_stdout(result):Shakespeare(code).run()
+                  print('SPLQA '+json.dumps(dict(output=result.getvalue(),passed=result.getvalue().strip()=='2')),flush=True)
+              except Exception as e:print('SPLERROR '+str(e),flush=True)
+          srcs={51644:['https://archive.fosdem.org/2026/schedule/event/KX9P7J-art-of-esoteric-code/'],51647:['https://cs50.harvard.edu/python/weeks/8/'],51648:['https://archive.fosdem.org/2021/schedule/event/zig_wayland/']}[pid]
+          candidates=[]
+          for source in srcs:
+              r=requests.get(source,timeout=20);s=BeautifulSoup(r.text,'html.parser')
+              from urllib.parse import urljoin
+              for a in s.find_all('a',href=True):
+                  u=urljoin(source,a['href'])
+                  if '.mp4' in u and ('360p' in u or 'fosdem' in u):
+                      candidates.append((source,u.replace('.mp4.download','.mp4')))
+          print('CANDIDATES '+json.dumps(candidates),flush=True)
+          with sync_playwright() as pw:
+              b=pw.chromium.launch(headless=True,args=['--autoplay-policy=no-user-gesture-required'])
+              for source,u in candidates[:3]:
+                  wins=[]
+                  for w in (390,1200):
+                      p=b.new_page(viewport={'width':w,'height':900})
+                      out=dict(id=pid,width=w,source=source,url=u,playback=False)
+                      try:
+                          origin='https://bitcoinversus.tech/qa-niche-video/'
+                          p.route(origin,lambda r:r.fulfill(status=200,content_type='text/html',body='<html><head><meta name="viewport" content="width=device-width,initial-scale=1"></head><body><video controls playsinline preload="auto" style="width:100%" src="'+u+'"></video></body></html>'))
+                          p.goto(origin,wait_until='domcontentloaded',timeout=25000)
+                          v=p.locator('video');v.evaluate('(v)=>{v.muted=true;v.play().catch(()=>{})}')
+                          v.evaluate('(v)=>new Promise(resolve=>{let n=0;let i=setInterval(()=>{if(v.currentTime>0 || ++n>40){clearInterval(i);resolve(v.currentTime)}},500)})')
+                          t=v.evaluate('(v)=>v.currentTime');p.wait_for_timeout(4000)
+                          x=v.evaluate('(v)=>({end:v.currentTime,audioBytes:v.webkitAudioDecodedByteCount,videoBytes:v.webkitVideoDecodedByteCount,error:v.error?.message})')
+                          out.update(start=t,**x);out['playback']=x['end']>t
+                      except Exception as e:out['error']=str(e)[:250]
+                      print('ALTQA '+json.dumps(out),flush=True);wins.append(out['playback'] and (out.get('audioBytes') or 0)>0);p.close()
+                  if all(wins):break
+              b.close()
+          PY
