@@ -1,0 +1,119 @@
+name: V15 seven-story canonical cover and chart render
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/bv-v15-50037-50045-media.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install Pillow
+      - name: Render original schematic editorial artwork and benchmark charts
+        run: |
+          python - <<'PY'
+          import urllib.request,hashlib,io,base64,json
+          from PIL import Image,ImageDraw,ImageFont
+          mark=urllib.request.urlopen(urllib.request.Request("https://bitcoinversus.tech/wp-content/uploads/2026/11/bitcoinversus-neon-green-black-watermark.png",headers={"User-Agent":"BitcoinVersus editorial QA"}),timeout=25).read()
+          assert hashlib.sha256(mark).hexdigest()=="2bcd079133f8132731679e12769a855759e117be268fb8e6153f7ee888827248"
+          logo=Image.open(io.BytesIO(mark)).convert("RGB").resize((180,60),Image.Resampling.LANCZOS)
+          def font(n,b=False):return ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans"+("-Bold" if b else "")+".ttf",n)
+          entries=[
+          (50037,"AUTONOMOUS DRIVING",["Safety and","scalability"],"Operating domain and validation"),
+          (50038,"SPEECH RECOGNITION",["Gemini","Transcribe"],"Streaming and batch audio"),
+          (50039,"NETWORKING",["Belgium","DNS cutoff"],"Public resolver withdrawal"),
+          (50040,"WATER INFRASTRUCTURE",["$270 million","in orders"],"Industrial water treatment"),
+          (50042,"AI DATA PRIVACY",["Inference","retention audit"],"Model API data boundary"),
+          (50044,"SOFTWARE ENGINEERING",["Persistent","CI runners"],"Reuse build disk state"),
+          (50045,"GPU INFRASTRUCTURE",["Dedicated","GPU inference"],"Reserved Blackwell Ultra capacity")]
+          white="#eff5f6";cyan="#58d8e5";grey="#78909c";dark="#1a2d37";green="#79d29d";gold="#ffc77b"
+          def base():
+              im=Image.new("RGB",(1200,630),"#101820");d=ImageDraw.Draw(im);d.rectangle((0,0,1200,9),fill=cyan)
+              return im,d
+          def send(im,pid,kind):
+              d=ImageDraw.Draw(im);d.rectangle((0,545,1200,630),fill="black");im.paste(logo,(16,554))
+              f=io.BytesIO();im.save(f,"WEBP",lossless=True,method=6);b=f.getvalue()
+              verify=Image.open(io.BytesIO(b)).convert("RGB")
+              assert verify.size==(1200,630)
+              assert verify.crop((16,554,196,614)).tobytes()==logo.tobytes()
+              key=str(pid)+"-"+kind
+              print("BV_META "+json.dumps({"key":key,"bytes":len(b),"sha256":hashlib.sha256(b).hexdigest(),"watermark_pixel_exact":True,"size":[1200,630]}),flush=True)
+              e=base64.b64encode(b).decode()
+              for i in range(0,len(e),3000):print("BV_B64 "+key+" "+str(i//3000)+" "+e[i:i+3000],flush=True)
+          for pid,kicker,lines,sub in entries:
+              im,d=base()
+              def rect(b,fill=dark,outline=grey,r=10):d.rounded_rectangle(b,radius=r,fill=fill,outline=outline,width=3)
+              def line(points,c=cyan,w=5):d.line(points,fill=c,width=w,joint="curve")
+              def circ(x,y,r,c=cyan):d.ellipse((x-r,y-r,x+r,y+r),fill=c)
+              def label(x,y,t,n=20,c=white):d.text((x,y),t,font=font(n,True),fill=c)
+              label(48,46,kicker,24,cyan)
+              for i,t in enumerate(lines):label(48,145+i*65,t,53)
+              d.text((48,315),sub,font=font(22),fill="#c0d0d7")
+              label(48,480,"CONCEPTUAL EDITORIAL ILLUSTRATION",17,grey)
+              line([(555,100),(555,480)],grey,2)
+              if pid==50037:
+                  d.polygon([(610,480),(775,105),(960,105),(1145,480)],fill="#34424a")
+                  line([(690,480),(823,105)],white,4);line([(1060,480),(912,105)],white,4)
+                  for y in range(140,460,70):line([(866,y),(866,y+30)],gold,4)
+                  rect((790,300,935,410),"#c6dce1",cyan,20);rect((817,312,908,345),"#142633",grey,5)
+                  for x in (806,919):rect((x-10,328,x+10,390),"#101820",grey,3)
+                  for r in (80,120,160):d.arc((862-r,320-r,862+r,320+r),205,335,fill=cyan,width=4)
+                  label(780,445,"OPERATING DOMAIN",18,cyan)
+              elif pid==50038:
+                  rect((630,140,730,340),"#263b47",white,40);line([(680,340),(680,410)],grey,7);line([(630,410),(730,410)],grey,7)
+                  for i,h in enumerate([14,40,73,30,95,60,24,84,48,16]):
+                      x=755+32*i;line([(x,260-h),(x,260+h)],cyan,7)
+                  rect((790,380,1125,458));label(810,402,"AUDIO → TEXT",26)
+              elif pid==50039:
+                  for x,y in [(665,180),(665,380),(1080,280)]:
+                      rect((x-60,y-40,x+60,y+40));label(x-45,y-13,"CLIENT" if x<800 else "DNS",18)
+                  rect((820,225,945,335),"#203945",cyan);label(839,246,"1.1.1.1",23)
+                  line([(725,180),(785,180),(785,280),(820,280)]);line([(725,380),(785,380),(785,280)])
+                  line([(945,280),(1020,280)],gold);line([(971,257),(1000,303)],gold,6);line([(971,303),(1000,257)],gold,6)
+                  label(810,425,"RESOLVER WITHDRAWAL",18,grey)
+              elif pid==50040:
+                  for x,name in [(620,"FEED"),(795,"FILTER"),(970,"RECOVERY")]:
+                      rect((x,160,x+140,405),"#1e3640",cyan,24);label(x+12,425,name,19,white)
+                      for yy in range(200,380,30):line([(x+18,yy),(x+122,yy)],grey,3)
+                  for x in (760,935):line([(x,280),(x+35,280)],cyan,8)
+                  line([(1040,160),(1040,120),(690,120),(690,160)],green,5)
+              elif pid==50042:
+                  rect((600,210,740,350));label(618,265,"PROMPT",23)
+                  rect((810,180,990,380),"#203945",green);label(839,226,"MODEL",28);label(835,280,"RAM / KV",21,cyan)
+                  rect((1040,210,1150,350));label(1048,265,"OUTPUT",19)
+                  line([(740,280),(810,280)]);line([(990,280),(1040,280)])
+                  d.rectangle((820,415,980,465),outline=grey,width=3);label(839,427,"DISK",23,grey)
+                  line([(900,380),(900,410)],gold);line([(877,391),(923,414)],gold,5);line([(877,414),(923,391)],gold,5)
+              elif pid==50044:
+                  for x,name in [(620,"JOB A"),(980,"JOB B")]:
+                      rect((x,135,x+145,245));label(x+25,173,name,25)
+                  rect((790,300,960,460),"#203945",green,24);label(811,350,"DISK",32)
+                  for x in (690,1050):line([(x,245),(x,285),(875,285),(875,300)],cyan,5)
+                  label(760,480,"PERSISTENT STATE",19,grey)
+              elif pid==50045:
+                  for x in (620,890):
+                      rect((x,125,x+220,455),"#20323d",grey)
+                      for y in (150,225,300,375):
+                          rect((x+18,y,x+202,y+52),"#14212b",cyan,5);label(x+32,y+10,"GPU",22)
+                  line([(730,125),(730,100),(1000,100),(1000,125)],gold,4)
+                  label(660,475,"RESERVED COMPUTE CAPACITY",20,cyan)
+              send(im,pid,"cover")
+          for pid,kicker,subtitle,vals,labels,unit,maxval in [
+              (50038,"Batch speech recognition error","Artificial Analysis results reported by Google", [2.6,2.2],["Previous batch model","Gemini Transcribe 1"],"%",3),
+              (50044,"Signal Android build duration","Vendor benchmark: GitHub-hosted versus persistent", [502,104],["GitHub-hosted runner","WarpBuild persistent runner"],"s",540)]:
+              im,d=base()
+              d.text((48,40),kicker,font=font(42,True),fill=white)
+              d.text((48,100),subtitle,font=font(23),fill=grey)
+              for i,(v,labeltext) in enumerate(zip(vals,labels)):
+                  y=180+i*130;d.text((55,y),labeltext,font=font(24,True),fill=white)
+                  d.rounded_rectangle((55,y+36,55+int(940*v/maxval),y+90),radius=8,fill=grey if i==0 else green)
+                  d.text((65+int(940*v/maxval),y+42),str(v)+unit,font=font(30,True),fill=white)
+              d.text((55,485),"Lower is better • Reported measurements, not independently replicated",font=font(20),fill=grey)
+              send(im,pid,"chart")
+          PY
