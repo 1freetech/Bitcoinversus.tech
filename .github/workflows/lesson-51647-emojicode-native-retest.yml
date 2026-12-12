@@ -1,0 +1,37 @@
+name: Emojicode 1.0 beta 2 exact compiler retest
+on:
+  push:
+    paths: ['.github/workflows/lesson-51647-emojicode-native-retest.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq libtinfo5 && pip install requests beautifulsoup4
+      - run: |
+          python -u - <<'PY'
+          import requests,json,pathlib,subprocess,os
+          from bs4 import BeautifulSoup
+          d=json.load(open('editorial/drafts/2026-12-12-51643-51648-formal-five-v15.2.json'))
+          p=next(x for x in d['posts'] if x['id']==51647)
+          code=BeautifulSoup(p['content'],'html.parser').select_one('p>code').get_text()
+          j=requests.get('https://api.github.com/repos/emojicode/emojicode/releases/tags/v1.0-beta.2',timeout=20).json()
+          u=next(x['browser_download_url'] for x in j['assets'] if 'Linux-x86_64.tar.gz' in x['name'])
+          r=requests.get(u,timeout=45);r.raise_for_status();pathlib.Path('/tmp/emoji.tar.gz').write_bytes(r.content)
+          subprocess.run(['tar','-xzf','/tmp/emoji.tar.gz','-C','/tmp'],check=True)
+          exe=next(pathlib.Path('/tmp').glob('Emojicode*/emojicodec'));folder=exe.parent
+          f=pathlib.Path('/tmp/sample.emojic');f.write_text(code)
+          env=os.environ.copy();env['EMOJICODE_PACKAGES_PATH']=str(folder/'packages')
+          print('COMPILER '+str(exe),flush=True)
+          print('FILES '+str(list(folder.iterdir())),flush=True)
+          p=subprocess.run([str(exe),str(f)],cwd=folder,env=env,capture_output=True,text=True,timeout=60)
+          print('COMPILE '+json.dumps(dict(returncode=p.returncode,stdout=p.stdout,stderr=p.stderr)),flush=True)
+          if p.returncode==0:
+              for q in [pathlib.Path('/tmp/sample'),folder/'sample']:
+                  if q.exists():
+                      p=subprocess.run([str(q)],capture_output=True,text=True,timeout=15)
+                      print('CODEQA '+json.dumps(dict(output=p.stdout,error=p.stderr,passed=p.returncode==0 and p.stdout.strip()=='Rack A\nRack B')),flush=True);break
+          PY
