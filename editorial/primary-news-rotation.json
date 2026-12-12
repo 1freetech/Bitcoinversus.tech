@@ -35,33 +35,37 @@
   ],
   "reconciliation_note": "New standalone primary-news ledger created because no existing canonical primary-news cursor file was located. Previous cursor inferred from WordPress #38250 (semiconductors); historical independent-series assignment not confirmed. Other series untouched.",
   "last_confirmed_publication": {
-    "category_number": 16,
-    "category": "Electrical Engineering",
-    "wordpress_id": 51718,
-    "title": "TerraFlow Plans 250 MWh Flow Battery and Solid-State Transformer Testbed for AI Infrastructure",
-    "url": "https://bitcoinversus.tech/2026/12/12/terraflow-250-mwh-flow-battery-solid-state-transformer-ai-december-2026/",
-    "archive": "archive/2026/12/2026-12-12-v15.2-51717-51718-published.json",
-    "archive_blob": "476b2d73f4b8ac2be3f2c87a2e3e78b7eaf5c94d",
+    "category_number": 15,
+    "category": "Renewable Energy",
+    "wordpress_id": 51584,
+    "title": "South Africa Announces Commercial Close of 1,040 MW Solar and 200 MW Battery Storage Projects",
+    "url": "https://bitcoinversus.tech/2026/12/12/south-africa-1040mw-solar-200mw-battery-commercial-close-gas-rfp-december-2026/",
+    "archive": "archive/2026/12/2026-12-12-v15.2-51582-51586-published.json",
+    "archive_blob": "c7fa278131442bbf1df6ad902b44c8bfd01f3ffd",
     "archive_exact_readback": true,
-    "status": "Published with explicitly authorized outstanding QA exceptions",
+    "status": "Already published by concurrent editorial workflow; reconciled without duplicate publication",
     "verification": {
       "wordpress_status": "publish",
       "signed_out_http": 200,
       "canonical_match": true,
-      "featured_media": 51777,
+      "featured_media": 51641,
       "three_repository_archives_verified": true,
-      "preflight_run": 49029591294
+      "public_playback_run": 49029855714,
+      "public_playback_job": 150810995069,
+      "viewports": [
+        390,
+        1280
+      ]
     },
     "exceptions": [
-      "Actual video playback and English audio verification incomplete",
-      "Single-watermark visual inspection and desktop/mobile responsive visual QA incomplete",
-      "Full rendered SmartChart catalog review not established"
+      "Independent listening and full manual visual review not established",
+      "Prior checkpoint flagged body photo 47923 canonical watermark comparison; repair not verified"
     ],
-    "editor_authorization": "Publish posts #51717 and #51718 now with explicitly authorized outstanding QA exceptions, independently verify and synchronize all three repositories and LieTracker."
+    "editor_authorization": "Publish the next two descending category rotation stories beginning with #15 Renewable Energy under Content Engineer v15.2 FULL."
   },
   "next_category": {
-    "number": 15,
-    "name": "Renewable Energy"
+    "number": 14,
+    "name": "Energy & Power"
   },
   "history": [
     {
@@ -4684,6 +4688,35 @@
         "Full rendered SmartChart catalog review not established"
       ],
       "editor_authorization": "Publish posts #51717 and #51718 now with explicitly authorized outstanding QA exceptions, independently verify and synchronize all three repositories and LieTracker."
+    },
+    {
+      "category_number": 15,
+      "category": "Renewable Energy",
+      "wordpress_id": 51584,
+      "title": "South Africa Announces Commercial Close of 1,040 MW Solar and 200 MW Battery Storage Projects",
+      "url": "https://bitcoinversus.tech/2026/12/12/south-africa-1040mw-solar-200mw-battery-commercial-close-gas-rfp-december-2026/",
+      "archive": "archive/2026/12/2026-12-12-v15.2-51582-51586-published.json",
+      "archive_blob": "c7fa278131442bbf1df6ad902b44c8bfd01f3ffd",
+      "archive_exact_readback": true,
+      "status": "Already published by concurrent editorial workflow; reconciled without duplicate publication",
+      "verification": {
+        "wordpress_status": "publish",
+        "signed_out_http": 200,
+        "canonical_match": true,
+        "featured_media": 51641,
+        "three_repository_archives_verified": true,
+        "public_playback_run": 49029855714,
+        "public_playback_job": 150810995069,
+        "viewports": [
+          390,
+          1280
+        ]
+      },
+      "exceptions": [
+        "Independent listening and full manual visual review not established",
+        "Prior checkpoint flagged body photo 47923 canonical watermark comparison; repair not verified"
+      ],
+      "editor_authorization": "Publish the next two descending category rotation stories beginning with #15 Renewable Energy under Content Engineer v15.2 FULL."
     }
   ],
   "supplemental_publications": [
@@ -6706,5 +6739,5 @@
     "rule": "No company is categorically excluded, including AWS and Amazon. Historical exclusion records remain factual."
   },
   "direction": "descending",
-  "rotation_status": "Descending #17 and #16 published, signed-out HTTP 200 and exact three-repository archives verified; authorized outstanding QA exceptions remain. Next #15."
+  "rotation_status": "Reconciled already published #15, signed-out public and native playback verification and exact three-repository archive. #14 remains pending functional QA."
 }
