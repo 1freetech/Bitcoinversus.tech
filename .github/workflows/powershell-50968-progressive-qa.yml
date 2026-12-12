@@ -1,0 +1,41 @@
+name: Microsoft published progressive MP4 audio QA
+on:
+  push:
+    paths: ['.github/workflows/powershell-50968-progressive-qa.yml']
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      matrix:
+        quality: [mediumQualityVideoUrl,lowQualityVideoUrl]
+    steps:
+      - run: pip install requests playwright && python -m playwright install chromium
+      - env:
+          QUALITY: ${{ matrix.quality }}
+        run: |
+          python -u - <<'PY'
+          import requests,json,os
+          from playwright.sync_api import sync_playwright
+          meta=requests.get('https://learn.microsoft.com/api/video/public/v1/entries/2f2161bb-4281-4304-9062-e62d42442f37?isAMS=false',timeout=20).json()
+          u=meta['publicVideo'][os.environ['QUALITY']]
+          with sync_playwright() as pw:
+              b=pw.chromium.launch(headless=True,args=['--autoplay-policy=no-user-gesture-required'])
+              for w in (390,1200):
+                  p=b.new_page(viewport={'width':w,'height':900})
+                  out=dict(url=u,width=w,playback=False)
+                  try:
+                      origin='https://bitcoinversus.tech/qa-powershell-progressive/'
+                      p.route(origin,lambda r:r.fulfill(status=200,content_type='text/html',body='<html><head><meta name="viewport" content="width=device-width,initial-scale=1"></head><body><video controls playsinline preload="auto" style="width:100%" src="'+u+'"></video></body></html>'))
+                      p.goto(origin,wait_until='domcontentloaded',timeout=20000)
+                      v=p.locator('video');v.evaluate('(v)=>{v.muted=true;v.play().catch(()=>{})}')
+                      v.evaluate('(v)=>new Promise(resolve=>{let n=0;let i=setInterval(()=>{if(v.currentTime>0 || ++n>30){clearInterval(i);resolve(v.currentTime)}},500)})')
+                      t=v.evaluate('(v)=>v.currentTime');p.wait_for_timeout(4000)
+                      d=v.evaluate('(v)=>({end:v.currentTime,audioBytes:v.webkitAudioDecodedByteCount,videoBytes:v.webkitVideoDecodedByteCount,error:v.error?.message})')
+                      out.update(start=t,**d);out['playback']=d['end']>t
+                  except Exception as e:out['error']=str(e)[:300]
+                  print('PSPROGRESSIVE '+json.dumps(out),flush=True);p.close()
+              b.close()
+          PY
