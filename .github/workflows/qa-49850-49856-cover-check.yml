@@ -1,0 +1,40 @@
+name: QA 49850-49856 cover check
+on:
+  push:
+    paths:
+      - '.github/workflows/qa-49850-49856-cover-check.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - run: pip install pillow requests
+      - name: Fetch cover pixels and report
+        run: |
+          python - <<'PY'
+          from PIL import Image, ImageDraw
+          from io import BytesIO
+          import requests, hashlib, base64
+          ids=range(49850,49857)
+          sheet=Image.new('RGB',(960, 4*272),'#222222')
+          draw=ImageDraw.Draw(sheet)
+          for i,p in enumerate(ids):
+              url=f'https://bitcoinversus.tech/wp-content/uploads/2026/12/bv-{p}-cover-canonical.webp'
+              x=(i%2)*480; y=(i//2)*272
+              try:
+                  r=requests.get(url,timeout=30); r.raise_for_status()
+                  im=Image.open(BytesIO(r.content)); im.load()
+                  print('COVER', p, r.status_code, im.format, im.size, hashlib.sha256(r.content).hexdigest())
+                  im.thumbnail((480,252))
+                  sheet.paste(im.convert('RGB'),(x,y))
+                  draw.text((x+10,y+254),str(p),fill='white')
+              except Exception as e:
+                  print('COVER_ERROR',p,str(e))
+                  draw.text((x+10,y+30),f'{p} unavailable',fill='white')
+          buf=BytesIO(); sheet.save(buf,format='JPEG',quality=77)
+          encoded=base64.b64encode(buf.getvalue()).decode()
+          for i in range(0,len(encoded),2400):
+              print('QA_IMAGE_CHUNK:'+encoded[i:i+2400])
+          PY
