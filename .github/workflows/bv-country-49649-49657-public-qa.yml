@@ -1,0 +1,49 @@
+name: Country public audit 49649-49657
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/bv-country-49649-49657-public-qa.yml']
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests beautifulsoup4 playwright
+      - run: playwright install --with-deps chromium
+      - name: Signed-out HTTP and browser audit
+        run: |
+          python - <<'PY'
+          import requests,json,concurrent.futures
+          from bs4 import BeautifulSoup
+          from playwright.sync_api import sync_playwright
+          items=json.loads("[{\"id\":49649,\"url\":\"https://bitcoinversus.tech/2026/12/12/north-korea-waterplum-fake-interview-cybersecurity-december-2026/\",\"slug\":\"north-korea-waterplum-fake-interview-cybersecurity-december-2026\"},{\"id\":49651,\"url\":\"https://bitcoinversus.tech/2026/12/12/syria-turkiye-500mw-aleppo-electricity-interconnection-december-2026/\",\"slug\":\"syria-turkiye-500mw-aleppo-electricity-interconnection-december-2026\"},{\"id\":49653,\"url\":\"https://bitcoinversus.tech/2026/12/12/jamaica-ai-data-campus-dedicated-energy-mou-december-2026/\",\"slug\":\"jamaica-ai-data-campus-dedicated-energy-mou-december-2026\"},{\"id\":49655,\"url\":\"https://bitcoinversus.tech/2026/12/12/gambia-sesco-solar-battery-schools-health-facilities-december-2026/\",\"slug\":\"gambia-sesco-solar-battery-schools-health-facilities-december-2026\"},{\"id\":49657,\"url\":\"https://bitcoinversus.tech/2026/12/12/mali-edm-grid-protection-stability-study-december-2026/\",\"slug\":\"mali-edm-grid-protection-stability-study-december-2026\"}]")
+          def http(d):
+              try:
+                  r=requests.get(d['url'],timeout=25,headers={'User-Agent':'Mozilla/5.0 BitcoinVersus-public-QA'})
+                  s=BeautifulSoup(r.content,'html.parser')
+                  h=s.find('h1')
+                  a=s.find('article')
+                  print('BV_PUBLIC '+json.dumps({'id':d['id'],'http':r.status_code,'url':r.url,'h1':h.get_text(strip=True) if h else None,'article':bool(a),'bodyTextLength':len(a.get_text(strip=True)) if a else 0,'permalinkMatch':d['slug'] in r.url}),flush=True)
+              except Exception as e: print('BV_PUBLIC '+json.dumps({'id':d['id'],'error':str(e)}),flush=True)
+          with concurrent.futures.ThreadPoolExecutor(max_workers=5) as e:list(e.map(http,items))
+          with sync_playwright() as p:
+              b=p.chromium.launch(headless=True,args=['--no-sandbox'])
+              for d in items:
+                  for w in [390,1440]:
+                      ctx=b.new_context(viewport={'width':w,'height':900})
+                      page=ctx.new_page()
+                      try:
+                          res=page.goto(d['url'],wait_until='domcontentloaded',timeout=25000)
+                          page.evaluate("window.scrollTo(0,document.body.scrollHeight/2)")
+                          page.wait_for_timeout(1200)
+                          info=page.evaluate("""() => ({h1:document.querySelector('h1')?.innerText,overflow:document.documentElement.scrollWidth>document.documentElement.clientWidth,article:!!document.querySelector('article'),search:!!document.querySelector('form[role=search],input[type=search]'),images:[...document.querySelectorAll('article img,main img')].filter(x=>/canonical|country-chart|webp/i.test(x.src)).map(x=>({src:x.src,loaded:x.complete&&x.naturalWidth>0,width:x.getBoundingClientRect().width})),frames:[...document.querySelectorAll('iframe')].map(x=>x.src)})""")
+                          print('BV_BROWSER '+json.dumps({'id':d['id'],'viewport':w,'http':res.status,'url':page.url,**info}),flush=True)
+                      except Exception as e:print('BV_BROWSER '+json.dumps({'id':d['id'],'viewport':w,'error':str(e)}),flush=True)
+                      finally:ctx.close()
+              b.close()
+          PY
