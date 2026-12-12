@@ -1,0 +1,24 @@
+name: Public fallback link verification
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/bv-50599-50673-50674-fallback-verify.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - run: |
+          python - <<'PY'
+          import urllib.request,json,concurrent.futures
+          rows=[(50599,'burkina-faso-pactdigital-1000-rural-localities-broadband-december-2026','6bFS_AIjrAo'),(50673,'runtime-agentic-robotics-simulation-planning-december-2026','FgQBFk13k6M'),(50674,'bitcoin-bip377-hardware-signer-message-encoding-december-2026','Ja3ETXLmklI')]
+          def test(row):
+              i,s,v=row
+              u='https://bitcoinversus.tech/2026/12/12/'+s+'/'
+              with urllib.request.urlopen(u,timeout=20) as r:
+                  t=r.read().decode('utf-8')
+                  print('BV_FALLBACK '+json.dumps({'id':i,'http':r.status,'watch_link':('href="https://www.youtube.com/watch?v='+v+'"') in t,'caption_text':'Watch on YouTube.' in t,'embed':('youtube.com/embed/'+v) in t}),flush=True)
+          with concurrent.futures.ThreadPoolExecutor(max_workers=3) as e:list(e.map(test,rows))
+          PY
