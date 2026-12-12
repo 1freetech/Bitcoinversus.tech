@@ -1,0 +1,57 @@
+name: Prepare electrical lesson replacement cover and resolve training players
+on:
+  push:
+    paths: ['.github/workflows/lesson-52209-52210-final-media.yml']
+permissions:
+  contents: write
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install requests pillow beautifulsoup4
+      - run: |
+          python -u - <<'PY'
+          import requests,io,hashlib,os,json,re
+          from urllib.parse import quote
+          from PIL import Image,ImageOps
+          from bs4 import BeautifulSoup
+          root='editorial/assets/2026-12-12-52209-52210'
+          os.makedirs(root,exist_ok=True)
+          s=requests.Session();s.headers['User-Agent']='BitcoinVersus.tech editorial image preparation (contact: https://bitcoinversus.tech/)'
+          def get(u):
+              r=s.get(u,timeout=25);r.raise_for_status();return r.content
+          raw=get('https://bitcoinversus.tech/wp-content/uploads/2026/11/bitcoinversus-neon-green-black-watermark.png')
+          assert hashlib.sha256(raw).hexdigest()=='2bcd079133f8132731679e12769a855759e117be268fb8e6153f7ee888827248'
+          mark=Image.open(io.BytesIO(raw)).convert('RGB').resize((300,100),Image.Resampling.LANCZOS)
+          photos=[(52209,'Power Transformer 03.jpg','Sonia Budini','https://creativecommons.org/licenses/by-sa/4.0/','replacement-cover'),(52209,'Transformer at substation.jpg','Wikideas1','https://creativecommons.org/publicdomain/zero/1.0/','context-photo'),(52210,'Klingeltransformator und Fernschalter.JPG','Alupus','https://creativecommons.org/licenses/by-sa/3.0/','context-photo')]
+          manifest=[]
+          for pid,name,author,license,role in photos:
+              title=name.replace(' ','_');h=hashlib.md5(title.encode()).hexdigest();q=quote(title)
+              source=None
+              for u in ['https://upload.wikimedia.org/wikipedia/commons/thumb/'+h[0]+'/'+h[:2]+'/'+q+'/1280px-'+q,'https://upload.wikimedia.org/wikipedia/commons/'+h[0]+'/'+h[:2]+'/'+q]:
+                  try:source=get(u);break
+                  except Exception as e:print('SOURCE RETRY '+str(e),flush=True)
+              if source is None:raise RuntimeError('Unable to retrieve '+title)
+              im=ImageOps.exif_transpose(Image.open(io.BytesIO(source))).convert('RGB')
+              cover=ImageOps.fit(im,(1200,630),method=Image.Resampling.LANCZOS);cover.paste(mark,(0,530))
+              fn=f'{root}/{pid}-{role}.webp';cover.save(fn,format='WEBP',quality=89,method=6)
+              b=open(fn,'rb').read();record=dict(id=pid,role=role,file=fn,source='https://commons.wikimedia.org/wiki/File:'+q,author=author,license=license,sha256=hashlib.sha256(b).hexdigest(),size=[1200,630]);manifest.append(record);print('MEDIA '+json.dumps(record),flush=True)
+          json.dump(manifest,open(root+'/additional-manifest.json','w'),indent=2)
+          for vid in ['6287795177001','6373479901112','5487817971001','5345726610001','5457900548001','6177796499001','6396297117112']:
+              try:
+                  page=s.get('https://videos.eaton.com/detail/video/'+vid,timeout=20)
+                  h=BeautifulSoup(page.text,'html.parser')
+                  account=re.findall(r'(?:data-account=["\']|accountId["\']?\s*[:=]\s*["\'])(\d+)',page.text)
+                  players=re.findall(r'https?://players\.brightcove\.net/[^"\s<>]+',page.text)
+                  print('PLAYER '+json.dumps(dict(id=vid,http=page.status_code,account=account[:4],players=players[:4],video_tags=[str(x)[:800] for x in h.select('video,video-js')][:2])),flush=True)
+              except Exception as e:print('PLAYERERROR '+str(e),flush=True)
+          PY
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add editorial/assets/2026-12-12-52209-52210
+          git commit -m "Add fresh transformer cover and contextual photos"
+          git pull --rebase
+          git push
