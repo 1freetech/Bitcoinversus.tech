@@ -35,34 +35,34 @@
   ],
   "reconciliation_note": "New standalone primary-news ledger created because no existing canonical primary-news cursor file was located. Previous cursor inferred from WordPress #38250 (semiconductors); historical independent-series assignment not confirmed. Other series untouched.",
   "last_confirmed_publication": {
-    "category_number": 25,
-    "category": "Sports & Technology",
-    "wordpress_id": 51236,
-    "title": "FIFA Names TikTok Preferred Platform for the 2027 Women’s World Cup",
-    "url": "https://bitcoinversus.tech/2026/12/12/fifa-tiktok-womens-world-cup-brazil-2027-preferred-platform-december-2026/",
-    "archive": "archive/2026/12/2026-12-12-v15.2-51270-51236-published.json",
-    "archive_blob": "e2d6e149fb91df793e3db2e618fcd930a8a1d7f7",
+    "category_number": 23,
+    "category": "Finance & Markets",
+    "wordpress_id": 51529,
+    "title": "Chip Stocks Rebound 4.2% as Nasdaq Rises 1.09% but Ends the Week Lower",
+    "url": "https://bitcoinversus.tech/2026/12/12/semiconductor-stocks-rebound-nasdaq-weekly-loss-december-11-2026/",
+    "archive": "archive/2026/12/2026-12-12-v15.2-51237-51529-published.json",
+    "archive_blob": "6be2491b1fa4299c69abe71b4721cf77e57947ac",
     "archive_exact_readback": true,
-    "status": "Published with explicitly authorized remaining QA exceptions",
+    "status": "Published with explicitly authorized outstanding QA exceptions",
     "verification": {
       "wordpress_status": "publish",
       "signed_out_http": 200,
       "canonical_match": true,
-      "featured_media": 51422,
+      "featured_media": 51564,
       "three_repository_archives_verified": true,
-      "exact_canonical_hosted_watermark": true,
-      "preflight_run": 49019513824,
-      "hosted_photo_run": 49020066274
+      "preflight_run": 49021314859
     },
     "exceptions": [
-      "Actual YouTube playback and English audio verification not established; X playback passed in muted test, audio not established",
-      "Full desktop/mobile visual inspection and interactive accessibility QA not completed"
+      "Exact canonical watermark of replacement hosted cover pixels and single watermark not independently verified in this turn",
+      "Actual YouTube playback and English audio not established",
+      "Full desktop/mobile visual and interactive accessibility QA not completed",
+      "Exhaustive repository duplicate and rendered SmartChart catalog review not completed; targeted duplicate and catalog names reviewed"
     ],
-    "editor_authorization": "Publish posts #51270 and #51236 now with explicitly authorized remaining QA exceptions. Independently verify publication, synchronize all three final archives, update LieTracker and advance the rotation to #24."
+    "editor_authorization": "Correct the recorded execution error. Publish posts #51237 and #51529 with previously authorized QA exceptions, independently verify, synchronize all three archives, update LieTracker and advance the rotation to #22."
   },
   "next_category": {
-    "number": 24,
-    "name": "Business & Industry"
+    "number": 22,
+    "name": "Space & Science"
   },
   "history": [
     {
@@ -4433,6 +4433,58 @@
         "Full desktop/mobile visual inspection and interactive accessibility QA not completed"
       ],
       "editor_authorization": "Publish posts #51270 and #51236 now with explicitly authorized remaining QA exceptions. Independently verify publication, synchronize all three final archives, update LieTracker and advance the rotation to #24."
+    },
+    {
+      "category_number": 24,
+      "category": "Business & Industry",
+      "wordpress_id": 51237,
+      "title": "Czech Ministry Says Hyundai Plans €820 Million Nošovice Plant Modernization",
+      "url": "https://bitcoinversus.tech/2026/12/12/hyundai-nosovice-czech-manufacturing-modernization-820-million-december-2026/",
+      "archive": "archive/2026/12/2026-12-12-v15.2-51237-51529-published.json",
+      "archive_blob": "6be2491b1fa4299c69abe71b4721cf77e57947ac",
+      "archive_exact_readback": true,
+      "status": "Published with explicitly authorized outstanding QA exceptions",
+      "verification": {
+        "wordpress_status": "publish",
+        "signed_out_http": 200,
+        "canonical_match": true,
+        "featured_media": 51562,
+        "three_repository_archives_verified": true,
+        "preflight_run": 49021314859
+      },
+      "exceptions": [
+        "Exact canonical watermark of replacement hosted cover pixels and single watermark not independently verified in this turn",
+        "Actual YouTube playback and English audio not established",
+        "Full desktop/mobile visual and interactive accessibility QA not completed",
+        "Exhaustive repository duplicate and rendered SmartChart catalog review not completed; targeted duplicate and catalog names reviewed"
+      ],
+      "editor_authorization": "Correct the recorded execution error. Publish posts #51237 and #51529 with previously authorized QA exceptions, independently verify, synchronize all three archives, update LieTracker and advance the rotation to #22."
+    },
+    {
+      "category_number": 23,
+      "category": "Finance & Markets",
+      "wordpress_id": 51529,
+      "title": "Chip Stocks Rebound 4.2% as Nasdaq Rises 1.09% but Ends the Week Lower",
+      "url": "https://bitcoinversus.tech/2026/12/12/semiconductor-stocks-rebound-nasdaq-weekly-loss-december-11-2026/",
+      "archive": "archive/2026/12/2026-12-12-v15.2-51237-51529-published.json",
+      "archive_blob": "6be2491b1fa4299c69abe71b4721cf77e57947ac",
+      "archive_exact_readback": true,
+      "status": "Published with explicitly authorized outstanding QA exceptions",
+      "verification": {
+        "wordpress_status": "publish",
+        "signed_out_http": 200,
+        "canonical_match": true,
+        "featured_media": 51564,
+        "three_repository_archives_verified": true,
+        "preflight_run": 49021314859
+      },
+      "exceptions": [
+        "Exact canonical watermark of replacement hosted cover pixels and single watermark not independently verified in this turn",
+        "Actual YouTube playback and English audio not established",
+        "Full desktop/mobile visual and interactive accessibility QA not completed",
+        "Exhaustive repository duplicate and rendered SmartChart catalog review not completed; targeted duplicate and catalog names reviewed"
+      ],
+      "editor_authorization": "Correct the recorded execution error. Publish posts #51237 and #51529 with previously authorized QA exceptions, independently verify, synchronize all three archives, update LieTracker and advance the rotation to #22."
     }
   ],
   "supplemental_publications": [
@@ -6426,5 +6478,5 @@
     "rule": "No company is categorically excluded, including AWS and Amazon. Historical exclusion records remain factual."
   },
   "direction": "descending",
-  "rotation_status": "Descending #26 and #25 published, public HTTP 200 verified, exact three-repository archives verified; editor authorized remaining QA exceptions and advancement to #24."
+  "rotation_status": "Descending #24 and #23 published, public HTTP 200 verified, exact three-repository archives verified; editor authorized outstanding QA exceptions and advancement to #22."
 }
