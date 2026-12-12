@@ -1,0 +1,84 @@
+name: Next five formal lesson preflight
+on:
+  push:
+    paths: ['.github/workflows/lessons-51784-51790-preflight.yml']
+permissions:
+  contents: read
+jobs:
+  qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    strategy:
+      fail-fast: false
+      matrix:
+        id: [51784,51787,51788,51789,51790]
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install requests beautifulsoup4 pillow playwright && python -m playwright install chromium
+      - env:
+          PID: ${{ matrix.id }}
+        run: |
+          python -u - <<'PY'
+          import os,io,json,subprocess,tempfile,requests,pathlib,hashlib,base64
+          from bs4 import BeautifulSoup
+          from PIL import Image,ImageOps
+          from playwright.sync_api import sync_playwright
+          from urllib.parse import urljoin
+          pid=int(os.environ['PID']);data=json.load(open('editorial/drafts/2026-12-12-51784-51790-formal-five-v15.2.json'))
+          post=next(p for p in data['posts'] if p['id']==pid);s=BeautifulSoup(post['content'],'html.parser')
+          for a in s.find_all('a',href=True):
+              try:r=requests.get(a['href'],timeout=20);print('LINKQA '+json.dumps(dict(id=pid,url=a['href'],http=r.status_code)),flush=True)
+              except Exception as e:print('LINKERROR '+str(e),flush=True)
+          if pid==51784:
+              root='https://bitcoinversus.tech/wp-content/uploads/'
+              mark=requests.get(root+'2026/11/bitcoinversus-neon-green-black-watermark.png',timeout=20).content
+              assert hashlib.sha256(mark).hexdigest()=='2bcd079133f8132731679e12769a855759e117be268fb8e6153f7ee888827248'
+              m=Image.open(io.BytesIO(mark)).convert('RGBA').resize((180,60),Image.Resampling.LANCZOS)
+              src=requests.get(root+'2026/12/a_realistic_cinematic_photo_style_scene_in_a_mode.png',timeout=25).content
+              im=ImageOps.fit(Image.open(io.BytesIO(src)).convert('RGB'),(1200,630),Image.Resampling.LANCZOS).convert('RGBA')
+              im.paste((0,0,0,255),(12,558,192,618));im.alpha_composite(m,(12,558))
+              out=io.BytesIO();im.convert('RGB').save(out,'WEBP',quality=86,method=6)
+              d=out.getvalue();print('COVERQA '+json.dumps(dict(id=pid,bytes=len(d),sha256=hashlib.sha256(d).hexdigest(),sourceSha256=hashlib.sha256(src).hexdigest(),size=[1200,630],watermark=[12,558])),flush=True)
+              enc=base64.b64encode(d).decode()
+              for i in range(0,len(enc),4000):print('COVERB64 '+enc[i:i+4000],flush=True)
+          code=s.select_one('p>code')
+          if code:
+              expected={51787:'True\nFalse',51788:'ASBR\n192.0.2.8\nineligible',51789:'port=eth0\nTrue',51790:'eth0,up\neth1,down'}[pid]
+              with tempfile.TemporaryDirectory() as d:
+                  p=subprocess.run(['bash','-c',code.get_text()] if pid==51790 else ['python','-c',code.get_text()],cwd=d,capture_output=True,text=True,timeout=20)
+                  print('CODEQA '+json.dumps(dict(id=pid,output=p.stdout,stderr=p.stderr,passed=p.returncode==0 and p.stdout.strip()==expected)),flush=True)
+          pages={51784:['https://trauma.reach.vic.gov.au/videos/retrieval-handover/'],51787:['https://archive.fosdem.org/2026/schedule/event/EYAYCF-scaling-gobgp/','https://archive.fosdem.org/2023/schedule/event/network_metallb_and_frr/'],51788:['https://nptel.ac.in/courses/106105183/lesson/32896','https://archive.fosdem.org/2024/schedule/event/fosdem-2024-1919-vpp-100mpps-of-mpls-on-a-linux-pc/','https://archive.fosdem.org/2023/schedule/event/network_metallb_and_frr/'],51789:['https://archive.fosdem.org/2023/schedule/event/python_logging/'],51790:['https://archive.fosdem.org/2017/schedule/event/dgsh/']}[pid]
+          candidates=[]
+          for page in pages:
+              try:
+                  r=requests.get(page,timeout=20);r.raise_for_status();html=BeautifulSoup(r.text,'html.parser')
+                  for a in html.select('a[href], video[src], source[src]'):
+                      u=urljoin(page,a.get('href') or a.get('src'))
+                      if '.mp4' in u:candidates.append((page,u))
+              except Exception as e:print('SOURCEERROR '+str(e),flush=True)
+          if pid==51784:candidates.insert(0,(pages[0],'https://trauma.reach.vic.gov.au/wp-content/uploads/2024/08/RetrievalHandover.mp4'))
+          candidates=list(dict.fromkeys(candidates))
+          print('CANDIDATES '+json.dumps(candidates),flush=True)
+          with sync_playwright() as pw:
+              b=pw.chromium.launch(headless=True,args=['--autoplay-policy=no-user-gesture-required'])
+              for source,u in candidates[:3]:
+                  wins=[]
+                  for w in (390,1200):
+                      p=b.new_page(viewport={'width':w,'height':900})
+                      out=dict(id=pid,width=w,source=source,url=u,playback=False)
+                      try:
+                          origin='https://bitcoinversus.tech/qa-new-lesson/'
+                          p.route(origin,lambda r:r.fulfill(status=200,content_type='text/html',body='<html><head><meta name="viewport" content="width=device-width,initial-scale=1"></head><body><video controls preload="auto" playsinline style="width:100%" src="'+u+'"></video></body></html>'))
+                          p.goto(origin,wait_until='domcontentloaded',timeout=25000);v=p.locator('video')
+                          v.evaluate('(v)=>{v.muted=true;v.play().catch(()=>{})}')
+                          v.evaluate('(v)=>new Promise(resolve=>{let n=0;let i=setInterval(()=>{if(v.currentTime>0 || ++n>30){clearInterval(i);resolve(v.currentTime)}},500)})')
+                          if pid!=51784:
+                              v.evaluate('(v)=>{if(v.duration>65)v.currentTime=60;v.play().catch(()=>{})}');p.wait_for_timeout(2500)
+                          t=v.evaluate('(v)=>v.currentTime');p.wait_for_timeout(4000)
+                          z=v.evaluate('(v)=>({end:v.currentTime,audioBytes:v.webkitAudioDecodedByteCount,videoBytes:v.webkitVideoDecodedByteCount,error:v.error?.message})')
+                          out.update(start=t,**z);out['playback']=z['end']>t
+                      except Exception as e:out['error']=str(e)[:200]
+                      print('MEDIAQA '+json.dumps(out),flush=True);wins.append(out['playback'] and (out.get('audioBytes') or 0)>0);p.close()
+                  if all(wins):break
+              b.close()
+          PY
