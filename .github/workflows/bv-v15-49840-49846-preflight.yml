@@ -1,0 +1,70 @@
+name: V15 seven-story independent preflight
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/bv-v15-49840-49846-preflight.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  preflight:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests pillow playwright
+      - run: python -m playwright install --with-deps chromium
+      - name: Verify hosted covers, photos, links and media routes
+        run: |
+          python - <<'PY'
+          import requests,io,json,hashlib,concurrent.futures
+          from PIL import Image
+          from playwright.sync_api import sync_playwright
+          rows=json.loads("[{\"id\":49840,\"slug\":\"micron-automotive-grade-lpddr6-edge-ai-december-2026\",\"cover\":\"https://bitcoinversus.tech/wp-content/uploads/2026/12/49840-v15-cover.webp\",\"photo\":\"https://bitcoinversus.tech/wp-content/uploads/2026/12/bv-49850-photo-canonical.webp\",\"video\":\"https://www.youtube.com/watch?v=Vd5FIWUvgf0\",\"social\":\"https://www.reddit.com/r/Netlist_/comments/1yiaiqv/micron_ships_qualified_samples_of_automotive/\",\"internal\":[\"https://bitcoinversus.tech/2026/10/02/semifive-and-mobilint-build-robotics-ai-chip-around-lpddr6-and-ucie-s/\",\"https://bitcoinversus.tech/2026/11/18/preferred-networks-semifive-mn-core-l2000-stacked-dram-ai-inference-2026/\",\"https://bitcoinversus.tech/2026/09/29/teradyne-magnum-e2-targets-ddr6-and-gddr7-ai-memory-testing/\",\"https://bitcoinversus.tech/2026/10/13/ubitium-14-million-physical-ai-processor/\"]},{\"id\":49841,\"slug\":\"serve-robotics-t-mobile-1700-delivery-robots-5g-december-2026\",\"cover\":\"https://bitcoinversus.tech/wp-content/uploads/2026/12/49841-v15-cover.webp\",\"photo\":\"https://bitcoinversus.tech/wp-content/uploads/2026/12/bv-49852-photo-canonical.webp\",\"video\":\"https://www.youtube.com/watch?v=cANWcCQZb8I\",\"social\":\"https://www.reddit.com/r/robotics/comments/1tr435v/delivery_robots_dont_just_navigate_sidewalks_they/\",\"internal\":[\"https://bitcoinversus.tech/2026/12/11/ntt-toshiba-cloud-plc-900km-optical-control-december-2026/\",\"https://bitcoinversus.tech/2026/12/11/fujitsu-kozuchi-physical-os-v1-multi-robot-coordination-december-2026/\",\"https://bitcoinversus.tech/2026/12/10/samsung-kt-skt-ai-ran-industrial-robot-shipyard-petrochemical-december-2026/\",\"https://bitcoinversus.tech/2026/12/11/deepx-dx-newton-gpu-npu-robotics-software-ces-2027-december-2026/\"]},{\"id\":49842,\"slug\":\"internet2-learn-tacc-horizon-supercomputer-400gbps-december-2026\",\"cover\":\"https://bitcoinversus.tech/wp-content/uploads/2026/12/49842-v15-cover.webp\",\"photo\":\"https://bitcoinversus.tech/wp-content/uploads/2026/12/48750-photo-canonical.webp\",\"video\":\"https://www.youtube.com/watch?v=15CXETgxLNs\",\"social\":\"https://www.reddit.com/r/networking/comments/1swfnp6/data_center_4100g_connection/\",\"internal\":[\"https://bitcoinversus.tech/2026/12/05/south-korea-kreonet-11-1tbps-backbone-1-6tbps-wavelength-december-2026/\",\"https://bitcoinversus.tech/2026/12/11/ciena-q4-2026-optical-network-demand-revenue-december-2026/\",\"https://bitcoinversus.tech/2026/12/10/marvell-active-electrical-cable-product-line/\",\"https://bitcoinversus.tech/2026/12/11/meta-nvidia-vera-rubin-torchtitan-muse-spark-training-benchmark-december-2026/\"]},{\"id\":49843,\"slug\":\"karman-industries-320-million-10mw-co2-cooling-december-2026\",\"cover\":\"https://bitcoinversus.tech/wp-content/uploads/2026/12/49843-v15-cover.webp\",\"photo\":\"https://bitcoinversus.tech/wp-content/uploads/2026/12/bv-49208-photo2-canonical.webp\",\"video\":\"https://www.youtube.com/watch?v=Ufnqq_BakPU\",\"social\":\"https://www.reddit.com/r/MEPEngineering/comments/1v7jzo9/data_center_heat_reuse/\",\"internal\":[\"https://bitcoinversus.tech/2026/12/11/data4-airjoule-marcoussis-waste-heat-to-water-commissioning-december-2026/\",\"https://bitcoinversus.tech/2026/12/11/soluna-applied-digital-dorothy-3-chronoscale-52-8mw-lease-december-2026/\",\"https://bitcoinversus.tech/2026/12/05/iea-data-center-electricity-485-twh-950-twh-2030-power-demand-analysis/\",\"https://bitcoinversus.tech/2026/12/10/giga-energy-465-million-modular-ai-data-centers-december-2026/\"]},{\"id\":49844,\"slug\":\"pasqal-light4q-neutral-atom-quantum-lasers-december-2026\",\"cover\":\"https://bitcoinversus.tech/wp-content/uploads/2026/12/49844-v15-cover.webp\",\"photo\":\"https://bitcoinversus.tech/wp-content/uploads/2026/12/bv-49436-photo-canonical.webp\",\"video\":\"https://www.youtube.com/watch?v=lfoxGYzdI0s\",\"social\":\"https://www.reddit.com/r/QuantumComputing/comments/1tw24kg/quantum_error_correction_with_toric_code_at_atom/\",\"internal\":[\"https://bitcoinversus.tech/2026/12/11/uk-proqure-planqc-neutral-atom-testbed-december-2026/\",\"https://bitcoinversus.tech/2026/12/11/beacon-photonics-20-million-chip-scale-lasers-december-2026/\",\"https://bitcoinversus.tech/2026/12/11/horizon-quantum-carbon-500-error-correction-codes-december-2026/\",\"https://bitcoinversus.tech/2026/12/12/fermilab-entangled-photons-50-km-fiber-quantum-networking-december-2026/\"]},{\"id\":49845,\"slug\":\"orsted-sunrise-wind-924mw-first-electricity-hvdc-december-2026\",\"cover\":\"https://bitcoinversus.tech/wp-content/uploads/2026/12/49845-v15-cover.webp\",\"photo\":\"https://bitcoinversus.tech/wp-content/uploads/2026/12/48466-photo.webp\",\"video\":\"https://www.youtube.com/watch?v=tsZITSeQFR0\",\"social\":\"https://www.reddit.com/r/ukpolitics/comments/1erfztu/electricity_super_cable_to_link_scotland_and/\",\"internal\":[\"https://bitcoinversus.tech/2026/12/06/eastern-green-link-4-2gw-hvdc-converter-station-contract-december-2026/\",\"https://bitcoinversus.tech/2026/12/11/uc-san-diego-230kv-transformer-seismic-shake-table-december-2026/\",\"https://bitcoinversus.tech/2026/12/12/syria-turkiye-500mw-aleppo-electricity-interconnection-december-2026/\",\"https://bitcoinversus.tech/2026/12/10/uzbekistan-wind-generation-22-3-gwh-december-2026/\"]},{\"id\":49846,\"slug\":\"nasa-rocket-lab-impulse-space-geospace-dynamics-constellation-december-2026\",\"cover\":\"https://bitcoinversus.tech/wp-content/uploads/2026/12/49846-v15-cover.webp\",\"photo\":\"https://bitcoinversus.tech/wp-content/uploads/2026/12/bv-sprint-story-19-cover.webp\",\"video\":\"https://www.youtube.com/watch?v=gEVUknr-Pfw\",\"social\":\"https://www.reddit.com/r/RKLB/comments/1yg9zqj/nasa_selects_rocket_lab_to_build_launch_and/\",\"internal\":[\"https://bitcoinversus.tech/2026/11/29/nasa-tsis-2-solar-irradiance-satellite-vacuum-vibration-tests-2027-launch-november-2026/\",\"https://bitcoinversus.tech/2026/11/30/nasa-escapade-earth-visible-infrared-imagery-mars-november-2026/\",\"https://bitcoinversus.tech/2026/12/05/mda-chorus-radar-satellites-700km-swath-25cm-spotlight-december-2026/\",\"https://bitcoinversus.tech/2026/12/10/nasa-mars-odyssey-end-mission-reaction-wheel-fuel-december-2026/\"]}]")
+          mark=requests.get("https://bitcoinversus.tech/wp-content/uploads/2026/11/bitcoinversus-neon-green-black-watermark.png",timeout=25).content
+          assert hashlib.sha256(mark).hexdigest()=="2bcd079133f8132731679e12769a855759e117be268fb8e6153f7ee888827248"
+          logo=Image.open(io.BytesIO(mark)).convert("RGB").resize((180,60),Image.Resampling.LANCZOS)
+          def get(url):
+              try:
+                  r=requests.get(url,timeout=18,headers={"User-Agent":"Mozilla/5.0 BitcoinVersus editorial QA"})
+                  return {"http":r.status_code,"url":r.url,"mime":r.headers.get("content-type"),"bytes":len(r.content)},r.content
+              except Exception as e:return {"error":str(e)},b""
+          def check(row):
+              out={"id":row["id"]}
+              for k in ("cover","photo"):
+                  meta,b=get(row[k]);out[k]=meta
+                  try:
+                      im=Image.open(io.BytesIO(b));meta.update(size=im.size,format=im.format,sha256=hashlib.sha256(b).hexdigest())
+                      if k=="cover":meta["watermark_pixel_exact"]=im.convert("RGB").crop((16,554,196,614)).tobytes()==logo.tobytes()
+                  except Exception as e:meta["decode_error"]=str(e)
+              out["internal"]=[get(u)[0] for u in row["internal"]]
+              for k,ep in [("video","https://www.youtube.com/oembed"),("social","https://www.reddit.com/oembed")]:
+                  try:
+                      r=requests.get(ep,params={"url":row[k],"format":"json"},timeout=18);o={"http":r.status_code}
+                      if r.ok:
+                          z=r.json();o.update(title=z.get("title"),author=z.get("author_name"),html_present=bool(z.get("html")))
+                      out[k]=o
+                  except Exception as e:out[k]={"error":str(e)}
+              return out
+          with concurrent.futures.ThreadPoolExecutor(max_workers=7) as pool:
+              for out in pool.map(check,rows):print("BV_PREFLIGHT "+json.dumps(out),flush=True)
+          with sync_playwright() as pw:
+              browser=pw.chromium.launch(headless=True,args=["--no-sandbox"])
+              for row in rows:
+                  p=browser.new_page()
+                  try:
+                      vid=row["video"].split("v=")[-1];p.goto("https://www.youtube.com/embed/"+vid+"?autoplay=1&mute=1",wait_until="domcontentloaded",timeout=20000)
+                      p.wait_for_timeout(2500)
+                      v=p.locator("video").first
+                      if v.count():
+                          v.evaluate("(v)=>{v.muted=true;v.play().catch(()=>{})}")
+                          p.wait_for_timeout(3500)
+                          info=v.evaluate("(v)=>({time:v.currentTime,ready:v.readyState,paused:v.paused})")
+                      else:info={"video_element":False}
+                      print("BV_PLAYER "+json.dumps({"id":row["id"],"player":info}),flush=True)
+                  except Exception as e:print("BV_PLAYER "+json.dumps({"id":row["id"],"error":str(e)}),flush=True)
+                  finally:p.close()
+              browser.close()
+          PY
