@@ -35,38 +35,38 @@
   ],
   "reconciliation_note": "New standalone primary-news ledger created because no existing canonical primary-news cursor file was located. Previous cursor inferred from WordPress #38250 (semiconductors); historical independent-series assignment not confirmed. Other series untouched.",
   "last_confirmed_publication": {
-    "category_number": 23,
-    "category": "Finance & Markets",
-    "wordpress_id": 51529,
-    "title": "Chip Stocks Rebound 4.2% as Nasdaq Rises 1.09% but Ends the Week Lower",
-    "url": "https://bitcoinversus.tech/2026/12/12/semiconductor-stocks-rebound-nasdaq-weekly-loss-december-11-2026/",
-    "archive": "archive/2026/12/2026-12-12-v15.2-51237-51529-published.json",
-    "archive_blob": "bfe025856b47960f9a3c9e9afcb532ff136bb95b",
+    "category_number": 22,
+    "category": "Space & Science",
+    "wordpress_id": 51585,
+    "title": "Vera C. Rubin Observatory Formally Inaugurated After Nearly 50,000 Asteroid Discoveries",
+    "url": "https://bitcoinversus.tech/2026/12/12/rubin-observatory-chile-inauguration-50000-asteroid-discoveries-december-2026/",
+    "archive": "archive/2026/12/2026-12-12-v15.2-51585-published.json",
+    "archive_blob": "e30113d5dd6f9bf42e0f6f095ffba157d43e2d64",
     "archive_exact_readback": true,
-    "status": "Published with explicitly authorized outstanding QA exceptions",
+    "status": "Published with explicitly authorized remaining QA exceptions",
     "verification": {
       "wordpress_status": "publish",
       "signed_out_http": 200,
       "canonical_match": true,
-      "featured_media": 51564,
+      "featured_media": 51637,
+      "hosted_canonical_exact": true,
+      "direct_video_fixture_playback": true,
       "three_repository_archives_verified": true,
-      "preflight_run": 49021314859,
-      "final_archive_reverified": true,
-      "recovery_preflight_run": 49021531029,
-      "lieTracker_synchronized": true
+      "lieTracker_synchronized": true,
+      "preflight_run": 49022399580,
+      "hosted_cover_run": 49022627455,
+      "direct_playback_run": 49022746598
     },
     "exceptions": [
-      "Exact canonical watermark of replacement hosted cover pixels and single watermark not independently verified in this turn",
-      "Actual YouTube playback and English audio not established",
-      "Full desktop/mobile visual and interactive accessibility QA not completed",
-      "Exhaustive repository duplicate and rendered SmartChart catalog review not completed; targeted duplicate and catalog names reviewed"
+      "Inauguration ceremony YouTube actual playback and English audio not established",
+      "Full rendered article desktop/mobile visual inspection and interactive accessibility not established",
+      "Full SmartChart fixture review not established; no chart/table selected"
     ],
-    "editor_authorization": "Correct the recorded execution error. Publish posts #51237 and #51529 with previously authorized QA exceptions, independently verify, synchronize all three archives, update LieTracker and advance the rotation to #22.",
-    "previous_archive_blob": "6be2491b1fa4299c69abe71b4721cf77e57947ac"
+    "editor_authorization": "Publish draft #51585 now with explicitly authorized remaining QA exceptions. Independently verify publication, synchronize all three final archives and LieTracker, and advance to #21 Automotive & Electric Vehicles."
   },
   "next_category": {
-    "number": 22,
-    "name": "Space & Science"
+    "number": 21,
+    "name": "Automotive & Electric Vehicles"
   },
   "history": [
     {
@@ -4497,6 +4497,36 @@
       ],
       "editor_authorization": "Correct the recorded execution error. Publish posts #51237 and #51529 with previously authorized QA exceptions, independently verify, synchronize all three archives, update LieTracker and advance the rotation to #22.",
       "previous_archive_blob": "6be2491b1fa4299c69abe71b4721cf77e57947ac"
+    },
+    {
+      "category_number": 22,
+      "category": "Space & Science",
+      "wordpress_id": 51585,
+      "title": "Vera C. Rubin Observatory Formally Inaugurated After Nearly 50,000 Asteroid Discoveries",
+      "url": "https://bitcoinversus.tech/2026/12/12/rubin-observatory-chile-inauguration-50000-asteroid-discoveries-december-2026/",
+      "archive": "archive/2026/12/2026-12-12-v15.2-51585-published.json",
+      "archive_blob": "e30113d5dd6f9bf42e0f6f095ffba157d43e2d64",
+      "archive_exact_readback": true,
+      "status": "Published with explicitly authorized remaining QA exceptions",
+      "verification": {
+        "wordpress_status": "publish",
+        "signed_out_http": 200,
+        "canonical_match": true,
+        "featured_media": 51637,
+        "hosted_canonical_exact": true,
+        "direct_video_fixture_playback": true,
+        "three_repository_archives_verified": true,
+        "lieTracker_synchronized": true,
+        "preflight_run": 49022399580,
+        "hosted_cover_run": 49022627455,
+        "direct_playback_run": 49022746598
+      },
+      "exceptions": [
+        "Inauguration ceremony YouTube actual playback and English audio not established",
+        "Full rendered article desktop/mobile visual inspection and interactive accessibility not established",
+        "Full SmartChart fixture review not established; no chart/table selected"
+      ],
+      "editor_authorization": "Publish draft #51585 now with explicitly authorized remaining QA exceptions. Independently verify publication, synchronize all three final archives and LieTracker, and advance to #21 Automotive & Electric Vehicles."
     }
   ],
   "supplemental_publications": [
@@ -6490,5 +6520,5 @@
     "rule": "No company is categorically excluded, including AWS and Amazon. Historical exclusion records remain factual."
   },
   "direction": "descending",
-  "rotation_status": "Descending #24 and #23 published, public HTTP 200 verified, exact three-repository archives verified; editor authorized outstanding QA exceptions and advancement to #22."
+  "rotation_status": "Descending #22 published and independently verified public HTTP 200 and matching canonical; three exact final publication archives and LieTracker synchronized; explicitly authorized remaining QA exceptions; advance to #21."
 }
