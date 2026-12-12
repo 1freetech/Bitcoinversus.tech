@@ -1,0 +1,36 @@
+name: BV native video retest 51426-51428
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/bv-51426-51428-native-video-retest.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright
+      - run: python -m playwright install --with-deps chromium
+      - run: |
+          python - <<'PY'
+          from playwright.sync_api import sync_playwright
+          items=[[51426,"https://upload.wikimedia.org/wikipedia/commons/7/70/What_is_Bitcoin%3F.webm"],[51427,"https://upload.wikimedia.org/wikipedia/commons/c/c3/Data_Center_Tour_%26_Technical_Deep_Dive_into_the_Power%2C_Data_and_Cooling_Infrastructure%21.webm"],[51428,"https://upload.wikimedia.org/wikipedia/commons/5/5e/What%27s_Inside_This_Decommissioned_Data_Center-.webm"]]
+          with sync_playwright() as p:
+              b=p.chromium.launch(headless=True,args=['--no-sandbox','--autoplay-policy=no-user-gesture-required'])
+              for id,url in items:
+                  for width in [390,1280]:
+                      page=b.new_page(viewport={'width':width,'height':800})
+                      try:
+                          page.set_content('<meta name="viewport" content="width=device-width, initial-scale=1"><video muted controls style="width:100%;max-width:800px" src="'+url+'"></video>')
+                          loc=page.locator('video')
+                          loc.evaluate("(v)=>{v.play().catch(()=>{})}")
+                          page.wait_for_function("document.querySelector('video').currentTime>0.5",timeout=20000)
+                          print('NATIVE_PASS',id,width,loc.evaluate("(v)=>({time:v.currentTime,ready:v.readyState,width:v.getBoundingClientRect().width})"),flush=True)
+                      except Exception as e: print('NATIVE_FAIL',id,width,str(e),flush=True)
+                      page.close()
+              b.close()
+          PY
