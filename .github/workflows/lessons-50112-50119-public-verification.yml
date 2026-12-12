@@ -1,0 +1,43 @@
+name: Independent published lesson browser verification
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/lessons-50112-50119-public-verification.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright && playwright install chromium
+      - run: |
+          python - <<'PY'
+          import json,concurrent.futures
+          from playwright.sync_api import sync_playwright
+          targets=json.loads("[{\"id\":50112,\"url\":\"https://bitcoinversus.tech/2026/12/12/osfec-024-q15-multiplication-product-scaling-quantization-saturation/\",\"heading\":\"OSFEC.024\",\"cover\":50168},{\"id\":50114,\"url\":\"https://bitcoinversus.tech/2026/12/12/oshistory-023-credit-crisis-1763-bills-of-exchange-liquidity-contagion/\",\"heading\":\"OSHistory.023\",\"cover\":50144},{\"id\":50116,\"url\":\"https://bitcoinversus.tech/2026/12/12/oshe-013-brooklyn-bridge-pneumatic-caissons-foundations-worker-safety/\",\"heading\":\"OSHE.013\",\"cover\":50264},{\"id\":50117,\"url\":\"https://bitcoinversus.tech/2026/12/12/oshms-010-siemens-martin-open-hearth-furnace-regenerative-heating-steel-scrap/\",\"heading\":\"OSHMS.010\",\"cover\":50146},{\"id\":50119,\"url\":\"https://bitcoinversus.tech/2026/12/12/ositc-023-windows-reliability-monitor-application-failures-change-history/\",\"heading\":\"OSITC.023\",\"cover\":50147}]")
+          def check(t):
+              with sync_playwright() as p:
+                  b=p.chromium.launch(headless=True,args=['--autoplay-policy=no-user-gesture-required'])
+                  out=[]
+                  for width in (390,1440):
+                      page=b.new_page(viewport={'width':width,'height':900},device_scale_factor=1)
+                      try:
+                          response=page.goto(t['url'],wait_until='domcontentloaded',timeout=30000)
+                          page.wait_for_timeout(900)
+                          data=page.evaluate("""() => { const main=document.querySelector('main')||document.querySelector('article')||document.body; return {heading:document.querySelector('h1')?.innerText||'',width:innerWidth,scroll:document.documentElement.scrollWidth,images:[...main.querySelectorAll('img')].map(x=>({src:x.currentSrc||x.src,loaded:x.complete&&x.naturalWidth>0})),videos:[...main.querySelectorAll('video')].map(v=>v.currentSrc||v.src),iframes:[...main.querySelectorAll('iframe')].map(x=>x.src),cover:document.querySelector('meta[property="og:image"]')?.content||''}; }""")
+                          data['status']=response.status
+                          data['headingMatch']=t['heading'] in data['heading']
+                          data['noOverflow']=data['scroll']<=width+2
+                          out.append(data)
+                      except Exception as e:out.append(dict(width=width,error=str(e)))
+                      finally:page.close()
+                  b.close()
+                  return dict(id=t['id'],url=t['url'],views=out)
+          with concurrent.futures.ThreadPoolExecutor(max_workers=3) as pool:
+              for r in pool.map(check,targets):print('PUBLICQA '+json.dumps(r),flush=True)
+          PY
