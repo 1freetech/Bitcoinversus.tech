@@ -35,34 +35,35 @@
   ],
   "reconciliation_note": "New standalone primary-news ledger created because no existing canonical primary-news cursor file was located. Previous cursor inferred from WordPress #38250 (semiconductors); historical independent-series assignment not confirmed. Other series untouched.",
   "last_confirmed_publication": {
-    "category_number": 29,
-    "category": "Quantum Computing & Technology",
-    "wordpress_id": 43300,
-    "title": "MIT and Northeastern Quantum Decoder Cuts Simulated Logical Error Rates by More Than 100-Fold",
-    "url": "https://bitcoinversus.tech/2026/12/07/mit-northeastern-sogrand-quantum-tanner-decoding-december-2026/",
-    "archive": "archive/2026/12/07/43300-quantum-primary-public-reverification.json",
-    "qa": "archive/2026/12/07/43300-quantum-primary-public-reverification.json",
-    "archive_blob": "945b8b1b37e797a7644df6399529dc2c6c794be8",
+    "category_number": 27,
+    "category": "Evergreen Technical Explainers",
+    "wordpress_id": 51235,
+    "title": "PTP Clock Holdover Explained: What Happens When a Timing Network Loses Its Reference?",
+    "url": "https://bitcoinversus.tech/2026/12/12/ptp-clock-holdover-reference-loss-oscillator-drift-explained/",
+    "archive": "archive/2026/12/2026-12-12-v15.2-51234-51235-published.json",
+    "archive_blob": "d64f66657b2e683624b8511212f5687bec85c78d",
     "archive_exact_readback": true,
-    "status": "Published with prior editor-authorized exceptions; independently reverified public HTTP 200 and three-repository archives",
+    "status": "Published with explicitly authorized outstanding QA exceptions",
     "verification": {
       "wordpress_status": "publish",
       "signed_out_http": 200,
-      "featured_media": 43371,
-      "three_repository_archives_verified": true
+      "canonical_match": true,
+      "featured_media": 46526,
+      "three_repository_archives_verified": true,
+      "preflight_run": 49018070289
     },
     "exceptions": [
-      "Actual multimedia playback and English audio",
-      "Native social interaction",
-      "Hosted image and exact watermark pixels",
-      "Documentary photograph WebP conversion",
-      "Responsive visual inspection"
+      "Exact canonical single watermark and hosted cover visual inspection not established",
+      "Actual YouTube playback and English audio not verified; both tested players elapsed time zero",
+      "Full desktop/mobile visual inspection and accessibility interaction not established",
+      "Full ITU recommendation text and exhaustive repository duplicate audit not completed; targeted checks performed",
+      "SmartChart format names reviewed, not every rendered fixture; no chart/table needed"
     ],
-    "authorization_record": "qa/ledger/2026-12-07-43300-40683-43301-43302-43303-publication.md"
+    "editor_authorization": "Publish drafts #51234 and #51235 now with explicitly authorized outstanding QA exceptions. Independently verify publication, synchronize all three final archives and advance the rotation to #26."
   },
   "next_category": {
-    "number": 28,
-    "name": "Autonomous Driving"
+    "number": 26,
+    "name": "Culture & Technology"
   },
   "history": [
     {
@@ -4327,6 +4328,60 @@
         "Responsive visual inspection"
       ],
       "authorization_record": "qa/ledger/2026-12-07-43300-40683-43301-43302-43303-publication.md"
+    },
+    {
+      "category_number": 28,
+      "category": "Autonomous Driving",
+      "wordpress_id": 51234,
+      "title": "USF Builds a Hurricane-Hazard Digital Twin to Test Autonomous Vehicle Decisions",
+      "url": "https://bitcoinversus.tech/2026/12/12/usf-autonomous-vehicle-hurricane-digital-twin-weather-hazards-december-2026/",
+      "archive": "archive/2026/12/2026-12-12-v15.2-51234-51235-published.json",
+      "archive_blob": "d64f66657b2e683624b8511212f5687bec85c78d",
+      "archive_exact_readback": true,
+      "status": "Published with explicitly authorized outstanding QA exceptions",
+      "verification": {
+        "wordpress_status": "publish",
+        "signed_out_http": 200,
+        "canonical_match": true,
+        "featured_media": 47886,
+        "three_repository_archives_verified": true,
+        "preflight_run": 49018070289
+      },
+      "exceptions": [
+        "Exact canonical single watermark and hosted cover visual inspection not established",
+        "Actual YouTube playback and English audio not verified; both tested players elapsed time zero",
+        "Full desktop/mobile visual inspection and accessibility interaction not established",
+        "Full ITU recommendation text and exhaustive repository duplicate audit not completed; targeted checks performed",
+        "SmartChart format names reviewed, not every rendered fixture; no chart/table needed"
+      ],
+      "editor_authorization": "Publish drafts #51234 and #51235 now with explicitly authorized outstanding QA exceptions. Independently verify publication, synchronize all three final archives and advance the rotation to #26."
+    },
+    {
+      "category_number": 27,
+      "category": "Evergreen Technical Explainers",
+      "wordpress_id": 51235,
+      "title": "PTP Clock Holdover Explained: What Happens When a Timing Network Loses Its Reference?",
+      "url": "https://bitcoinversus.tech/2026/12/12/ptp-clock-holdover-reference-loss-oscillator-drift-explained/",
+      "archive": "archive/2026/12/2026-12-12-v15.2-51234-51235-published.json",
+      "archive_blob": "d64f66657b2e683624b8511212f5687bec85c78d",
+      "archive_exact_readback": true,
+      "status": "Published with explicitly authorized outstanding QA exceptions",
+      "verification": {
+        "wordpress_status": "publish",
+        "signed_out_http": 200,
+        "canonical_match": true,
+        "featured_media": 46526,
+        "three_repository_archives_verified": true,
+        "preflight_run": 49018070289
+      },
+      "exceptions": [
+        "Exact canonical single watermark and hosted cover visual inspection not established",
+        "Actual YouTube playback and English audio not verified; both tested players elapsed time zero",
+        "Full desktop/mobile visual inspection and accessibility interaction not established",
+        "Full ITU recommendation text and exhaustive repository duplicate audit not completed; targeted checks performed",
+        "SmartChart format names reviewed, not every rendered fixture; no chart/table needed"
+      ],
+      "editor_authorization": "Publish drafts #51234 and #51235 now with explicitly authorized outstanding QA exceptions. Independently verify publication, synchronize all three final archives and advance the rotation to #26."
     }
   ],
   "supplemental_publications": [
@@ -6320,5 +6375,5 @@
     "rule": "No company is categorically excluded, including AWS and Amazon. Historical exclusion records remain factual."
   },
   "direction": "descending",
-  "rotation_status": "Descending wraps to #29 after verified publication and three-repository batch archival of #3 through #0, with editor-authorized QA exceptions."
+  "rotation_status": "Descending #28 and #27 published, public HTTP 200 verified, exact three-repository archives verified; editor authorized outstanding QA exceptions and advancement to #26."
 }
