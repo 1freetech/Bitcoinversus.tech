@@ -1,0 +1,36 @@
+name: BV Moldova exact canonical watermark recovery
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/bv-50671-exact-watermark-repair.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests pillow
+      - run: |
+          python - <<'PY'
+          import requests,io,hashlib,base64,json
+          from PIL import Image,ImageOps
+          def get(u):
+           r=requests.get(u,timeout=40,headers={'User-Agent':'BitcoinVersus editorial image QA'});r.raise_for_status();return r.content
+          markraw=get('https://bitcoinversus.tech/wp-content/uploads/2026/11/bitcoinversus-neon-green-black-watermark.png')
+          assert hashlib.sha256(markraw).hexdigest()=='2bcd079133f8132731679e12769a855759e117be268fb8e6153f7ee888827248'
+          mark=Image.open(io.BytesIO(markraw)).convert('RGB').resize((180,60),Image.Resampling.LANCZOS)
+          for kind,src,size in [('cover','https://upload.wikimedia.org/wikipedia/commons/8/89/High-voltage_transmission_line_pylon_near_Kyjov%2C_Czech_Republic.jpg',(1200,630)),('photo','https://upload.wikimedia.org/wikipedia/commons/2/24/FEMA_-_39262_-_Utility_crews_working_on_power_lines_in_Texas.jpg',(1200,800))]:
+           original=ImageOps.exif_transpose(Image.open(io.BytesIO(get(src)))).convert('RGB')
+           pic=ImageOps.contain(original,(size[0],size[1]-92))
+           canvas=Image.new('RGB',size,'black');canvas.paste(pic,((size[0]-pic.width)//2,(size[1]-92-pic.height)//2));canvas.paste(mark,(16,size[1]-76))
+           out=io.BytesIO();canvas.save(out,'WEBP',lossless=True);raw=out.getvalue()
+           assert Image.open(io.BytesIO(raw)).convert('RGB').crop((16,size[1]-76,196,size[1]-16)).tobytes()==mark.tobytes()
+           print('BV_ASSET '+json.dumps({'kind':kind,'sha256':hashlib.sha256(raw).hexdigest(),'size':size}),flush=True)
+           b64=base64.b64encode(raw).decode()
+           for i in range(0,len(b64),8000):print('BV_B64 '+kind+' '+str(i//8000)+' '+b64[i:i+8000],flush=True)
+          PY
