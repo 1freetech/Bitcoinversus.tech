@@ -23,7 +23,7 @@ jobs:
               r=requests.get(u,timeout=25,headers={'User-Agent':'BitcoinVersus editorial photo attribution/1.0'});r.raise_for_status();return r.content
           mark=get('https://bitcoinversus.tech/wp-content/uploads/2026/11/bitcoinversus-neon-green-black-watermark.png')
           assert hashlib.sha256(mark).hexdigest()=='2bcd079133f8132731679e12769a855759e117be268fb8e6153f7ee888827248'
-          im=ImageOps.fit(Image.open(io.BytesIO(get('https://upload.wikimedia.org/wikipedia/commons/4/45/Maracan%C3%A3_stadium.jpg'))).convert('RGB'),(1200,630),method=Image.Resampling.LANCZOS)
+          im=ImageOps.fit(Image.open(io.BytesIO(get('https://bitcoinversus.tech/wp-content/uploads/2026/12/maracana-2013-context-photo.jpg'))).convert('RGB'),(1200,630),method=Image.Resampling.LANCZOS)
           # Lossy photo base, then lossless canonical watermark composition.
           b=io.BytesIO();im.save(b,'WEBP',quality=70);b.seek(0);im=Image.open(b).convert('RGB')
           m=Image.open(io.BytesIO(mark)).convert('RGB').resize((180,60),Image.Resampling.LANCZOS)
