@@ -31,7 +31,7 @@ jobs:
           print('BV_DVIDS_STATUS',r.status_code,e.status_code,flush=True)
           for x in (r,e):
             print('BV_DVIDS_MEDIA',re.findall(r'https?[^"\s<>]+?\\?\.(?:mp4|m3u8)',x.text)[:15],flush=True)
-          items=[(51719,'https://upload.wikimedia.org/wikipedia/commons/2/28/Combined_cycle_animation.webm','native'),(51720,'https://www.dvidshub.net/video/embed/736197','iframe')]
+          items=[(51719,'https://upload.wikimedia.org/wikipedia/commons/2/28/Combined_cycle_animation.webm','native'),(51720,'https://d34w7g4gy10iej.cloudfront.net/video/2001/DOD_107615493/DOD_107615493-1024x576-1769k.mp4','native')]
           def test(item):
             i,u,kind=item
             with sync_playwright() as p:
