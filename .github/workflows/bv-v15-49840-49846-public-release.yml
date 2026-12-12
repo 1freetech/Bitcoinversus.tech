@@ -1,0 +1,53 @@
+name: V15 seven-story public release verification
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/bv-v15-49840-49846-public-release.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests beautifulsoup4 pillow playwright
+      - run: python -m playwright install chromium
+      - name: Public HTTP and responsive browser checks
+        run: |
+          python - <<'PY'
+          import requests,json,concurrent.futures,io
+          from bs4 import BeautifulSoup
+          from PIL import Image
+          from playwright.sync_api import sync_playwright
+          rows=json.loads("[{\"id\":49840,\"url\":\"https://bitcoinversus.tech/2026/12/12/micron-automotive-grade-lpddr6-edge-ai-december-2026/\",\"cover\":\"https://bitcoinversus.tech/wp-content/uploads/2026/12/49840-v15-cover.webp\"},{\"id\":49841,\"url\":\"https://bitcoinversus.tech/2026/12/12/serve-robotics-t-mobile-1700-delivery-robots-5g-december-2026/\",\"cover\":\"https://bitcoinversus.tech/wp-content/uploads/2026/12/49841-v15-cover.webp\"},{\"id\":49842,\"url\":\"https://bitcoinversus.tech/2026/12/12/internet2-learn-tacc-horizon-supercomputer-400gbps-december-2026/\",\"cover\":\"https://bitcoinversus.tech/wp-content/uploads/2026/12/49842-v15-cover.webp\"},{\"id\":49843,\"url\":\"https://bitcoinversus.tech/2026/12/12/karman-industries-320-million-10mw-co2-cooling-december-2026/\",\"cover\":\"https://bitcoinversus.tech/wp-content/uploads/2026/12/49843-v15-cover.webp\"},{\"id\":49844,\"url\":\"https://bitcoinversus.tech/2026/12/12/pasqal-light4q-neutral-atom-quantum-lasers-december-2026/\",\"cover\":\"https://bitcoinversus.tech/wp-content/uploads/2026/12/49844-v15-cover.webp\"},{\"id\":49845,\"url\":\"https://bitcoinversus.tech/2026/12/12/orsted-sunrise-wind-924mw-first-electricity-hvdc-december-2026/\",\"cover\":\"https://bitcoinversus.tech/wp-content/uploads/2026/12/49845-v15-cover.webp\"},{\"id\":49846,\"url\":\"https://bitcoinversus.tech/2026/12/12/nasa-rocket-lab-impulse-space-geospace-dynamics-constellation-december-2026/\",\"cover\":\"https://bitcoinversus.tech/wp-content/uploads/2026/12/49846-v15-cover.webp\"}]")
+          def check(p):
+              o={'id':p['id']}
+              try:
+                  r=requests.get(p['url'],timeout=25,headers={'User-Agent':'Mozilla/5.0 BitcoinVersus editorial QA'})
+                  s=BeautifulSoup(r.text,'html.parser')
+                  c=s.find('link',rel='canonical')
+                  o.update(http=r.status_code,url=r.url,canonical=c.get('href') if c else None,title=s.title.get_text(strip=True) if s.title else None,cover_present=p['cover'].split('/')[-1] in r.text,iframes=[i.get('src') for i in s.find_all('iframe')],missing_alt=sum(1 for i in s.find_all('img') if not i.has_attr('alt')))
+                  q=requests.get(p['cover'],timeout=20);im=Image.open(io.BytesIO(q.content))
+                  o.update(cover_http=q.status_code,cover_size=im.size,cover_format=im.format)
+              except Exception as e:o['error']=str(e)
+              return o
+          with concurrent.futures.ThreadPoolExecutor(max_workers=7) as e:
+              for o in e.map(check,rows):print('BV_PUBLIC '+json.dumps(o),flush=True)
+          with sync_playwright() as pw:
+              b=pw.chromium.launch(headless=True,args=['--no-sandbox'])
+              for p in rows:
+                  for width,height in [(390,844),(1440,900)]:
+                      page=b.new_page(viewport={'width':width,'height':height})
+                      try:
+                          r=page.goto(p['url'],wait_until='domcontentloaded',timeout=20000)
+                          page.wait_for_timeout(800)
+                          d=page.evaluate("""()=>({viewport:innerWidth,document:document.documentElement.scrollWidth,body:document.body.scrollWidth,h1:document.querySelector('h1')?.innerText,coverImages:[...document.images].filter(i=>i.src.includes('-v15-cover.webp')).map(i=>({loaded:i.complete&&i.naturalWidth>0,width:i.getBoundingClientRect().width})),articleImages:[...document.querySelectorAll('article img')].length,frames:document.querySelectorAll('iframe').length})""")
+                          print('BV_BROWSER '+json.dumps({'id':p['id'],'width':width,'http':r.status if r else None,**d}),flush=True)
+                      except Exception as e:print('BV_BROWSER '+json.dumps({'id':p['id'],'width':width,'error':str(e)}),flush=True)
+                      finally:page.close()
+              b.close()
+          PY
