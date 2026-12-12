@@ -1,0 +1,71 @@
+name: Country media bounded retest
+on:
+  push:
+    paths:
+      - '.github/workflows/qa-country-50671-50804-50805-bounded.yml'
+permissions:
+  contents: read
+jobs:
+  assets:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - run: pip install requests pillow
+      - run: |
+          python -u - <<'PY'
+          import requests,io,concurrent.futures
+          from PIL import Image
+          urls=["https://bitcoinversus.tech/wp-content/uploads/2026/12/bv-50671-cover-exact-canonical.webp","https://bitcoinversus.tech/wp-content/uploads/2026/12/bv-48615-cover-canonical.webp","https://bitcoinversus.tech/wp-content/uploads/2026/12/bv-49579-cover-canonical.webp","https://bitcoinversus.tech/wp-content/uploads/2026/12/bv-48610-photo-canonical.webp","https://bitcoinversus.tech/wp-content/uploads/2026/12/50044-v15-photo-recovered.webp","https://bitcoinversus.tech/wp-content/uploads/2026/12/bv-49579-photo-canonical.webp"]
+          def check(url):
+              try:
+                  r=requests.get(url,timeout=(5,8));r.raise_for_status()
+                  im=Image.open(io.BytesIO(r.content));im.load()
+                  print('IMAGE',url,r.status_code,im.size,im.format,flush=True)
+              except Exception as e: print('IMAGE_ERROR',url,str(e),flush=True)
+          with concurrent.futures.ThreadPoolExecutor(max_workers=6) as e: list(e.map(check,urls))
+          PY
+  playback:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    strategy:
+      fail-fast: false
+      matrix:
+        url:
+          - 'https://www.youtube.com/embed/zDAYZU4A3w0'
+          - 'https://www.youtube.com/embed/v1BMWczn7JM'
+          - 'https://upload.wikimedia.org/wikipedia/commons/6/6a/What_Is_the_Smart_Grid-.webm'
+          - 'https://upload.wikimedia.org/wikipedia/commons/transcoded/c/c3/Data_Center_Tour_%26_Technical_Deep_Dive_into_the_Power%2C_Data_and_Cooling_Infrastructure%21.webm/Data_Center_Tour_%26_Technical_Deep_Dive_into_the_Power%2C_Data_and_Cooling_Infrastructure%21.webm.480p.vp9.webm'
+    steps:
+      - run: pip install playwright
+      - run: python -m playwright install chromium
+      - env:
+          TEST_URL: ${{ matrix.url }}
+        run: |
+          timeout -k 5s 45s python -u - <<'PY'
+          import os,json
+          from playwright.sync_api import sync_playwright
+          url=os.environ['TEST_URL']
+          print('TEST_START',url,flush=True)
+          with sync_playwright() as pw:
+              b=pw.chromium.launch(headless=True,args=['--autoplay-policy=no-user-gesture-required'])
+              p=b.new_page(extra_http_headers={'Referer':'https://bitcoinversus.tech/'})
+              p.set_default_timeout(4000)
+              try:
+                  r=p.goto(url,wait_until='domcontentloaded',timeout=12000)
+                  print('HTTP',r.status if r else None,flush=True)
+                  p.wait_for_timeout(1500)
+                  try: p.locator('.ytp-large-play-button').first.click(timeout=2000)
+                  except Exception: pass
+                  p.evaluate("()=>{for(const v of document.querySelectorAll('video')){v.muted=true;v.play().catch(()=>{})}}")
+                  for i in range(3):
+                      p.wait_for_timeout(2000)
+                      print('PLAYBACK_SAMPLE',i,json.dumps(p.evaluate("""()=>({text:document.body.innerText.slice(0,450),video:[...document.querySelectorAll('video')].map(v=>({time:v.currentTime,ready:v.readyState,paused:v.paused,error:v.error?.message}))})""")),flush=True)
+              except Exception as e: print('PLAYBACK_ERROR',str(e),flush=True)
+              finally: b.close()
+          PY
+  public:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - run: |
+          curl --max-time 15 --location --silent --show-error -o /dev/null -w 'MOLDOVA_PUBLIC %{http_code} %{url_effective}\n' 'https://bitcoinversus.tech/2026/12/12/moldova-vulcanesti-chisinau-400kv-grid-resilience-december-2026/'
