@@ -1,0 +1,48 @@
+name: BV live official IDC publisher player QA
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/bv-50722-live-publisher-player-qa.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright && python -m playwright install chromium
+      - run: |
+          python - <<'PY'
+          import json
+          from playwright.sync_api import sync_playwright
+          with sync_playwright() as p:
+           b=p.chromium.launch(headless=True,args=['--autoplay-policy=no-user-gesture-required'])
+           for width in [390,1280]:
+            page=b.new_page(viewport={'width':width,'height':900})
+            o={'width':width,'playback':False}
+            try:
+             resp=page.goto('https://bitcoinversus.tech/2026/12/12/idc-2027-semiconductor-market-2-9-trillion-forecast-december-2026/',wait_until='domcontentloaded',timeout=30000)
+             o.update(http=resp.status,heading=page.locator('h1').first.inner_text(),scrollWidth=page.evaluate('document.documentElement.scrollWidth'))
+             iframe=page.locator('iframe[src*="players.brightcove.net"]').first
+             if iframe.count():
+              iframe.scroll_into_view_if_needed()
+              page.wait_for_timeout(5000)
+              for f in page.frames:
+               if 'players.brightcove.net' not in f.url:continue
+               o['frame']=f.url
+               v=f.locator('video').first
+               if v.count():
+                v.evaluate('(v)=>{v.muted=true;v.play().catch(()=>{})}')
+                page.wait_for_timeout(3000);start=v.evaluate('(v)=>v.currentTime');page.wait_for_timeout(3000);end=v.evaluate('(v)=>v.currentTime')
+                o.update(start=start,end=end,ready=v.evaluate('(v)=>v.readyState'),playback=end>start,audioBytes=v.evaluate('(v)=>v.webkitAudioDecodedByteCount'))
+                if o['playback']:break
+             o['frames']=[f.url for f in page.frames]
+             o['publisherLink']=page.locator('a[href="https://www.ti.com/video/6370601542112"]').count()
+            except Exception as e:o['error']=str(e)
+            print('BV_TI_LIVE '+json.dumps(o),flush=True);page.close()
+           b.close()
+          PY
