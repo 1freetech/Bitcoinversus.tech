@@ -1,0 +1,45 @@
+name: Country pair independent functional QA
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/bv-country-50599-50601-preflight.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests Pillow playwright
+      - run: python -m playwright install chromium
+      - run: |
+          python - <<'PY'
+          import requests,hashlib,io,json,concurrent.futures
+          from PIL import Image
+          from playwright.sync_api import sync_playwright
+          for k,h in {50599:'26f6bbc4d4aada38f749e7448e4fc184772cc711f73125039dbbfef5dbefec1c',50601:'93d469f27e523b5232a8e7445aeb3a0d14c93635002bf452f703077fc3746ef1'}.items():
+              r=requests.get(f'https://bitcoinversus.tech/wp-content/uploads/2026/12/bv-{k}-canonical-cover.webp',timeout=20);r.raise_for_status();im=Image.open(io.BytesIO(r.content));print('COVER',k,im.format,im.size,hashlib.sha256(r.content).hexdigest()==h,flush=True)
+          urls=json.loads("[\"https://bitcoinversus.tech/2026/12/07/nigeria-project-bridge-90000-km-fiber-network-katsina-december-2026/\",\"https://bitcoinversus.tech/wp-content/uploads/2026/12/50039-v15-photo-recovered.webp\",\"https://bitcoinversus.tech/2026/12/12/pakistan-tw1-submarine-cable-maintenance-december-2026/\",\"https://bitcoinversus.tech/2026/12/12/gambia-sesco-solar-battery-schools-health-facilities-december-2026/\",\"https://bitcoinversus.tech/2026/12/09/mauritius-africa-asia-submarine-fiber-cable-agreement-december-2026/\",\"https://bitcoinversus.tech/wp-content/uploads/2026/12/49149-photo-canonical.webp\",\"https://bitcoinversus.tech/2026/12/12/telekom-malaysia-gentari-43-mwp-six-facilities-solar-december-2026/\",\"https://bitcoinversus.tech/2026/12/07/pakistan-145-million-scada-iii-national-grid-upgrade-december-2026/\",\"https://bitcoinversus.tech/2026/09/27/armenia-builds-300-mw-nvidia-ai-hub-with-70000-chips-planned/\",\"https://bitcoinversus.tech/2026/12/12/orsted-sunrise-wind-924mw-first-electricity-hvdc-december-2026/\"]")
+          def probe(u):
+              try:return u,requests.get(u,timeout=20,headers={'User-Agent':'Mozilla/5.0'}).status_code
+              except Exception as e:return u,str(e)
+          for result in concurrent.futures.ThreadPoolExecutor(max_workers=8).map(probe,urls):print('LINK',json.dumps(result),flush=True)
+          with sync_playwright() as p:
+              browser=p.chromium.launch()
+              for v in ['6bFS_AIjrAo','bWdZiop9A5A']:
+                  page=browser.new_page()
+                  try:
+                      page.goto('https://www.youtube.com/embed/'+v,wait_until='domcontentloaded',timeout=20000)
+                      try:page.locator('.ytp-large-play-button').click(timeout=4000)
+                      except Exception:pass
+                      page.wait_for_timeout(4000)
+                      print('PLAYBACK',v,page.locator('video').first.evaluate('(v)=>({time:v.currentTime,paused:v.paused,ready:v.readyState})',timeout=3000),flush=True)
+                      print('VISIBLE',v,page.locator('body').inner_text(timeout=2500)[:240],flush=True)
+                  except Exception as e: print('PLAYBACK',v,'UNVERIFIED',str(e)[:160],flush=True)
+                  finally:page.close()
+              browser.close()
+          PY
