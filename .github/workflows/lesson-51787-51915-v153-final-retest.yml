@@ -1,0 +1,117 @@
+name: Five lesson final Super QA retest
+on:
+  push:
+    paths: ['.github/workflows/lesson-51787-51915-v153-final-retest.yml']
+permissions:
+  contents: read
+jobs:
+  qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    strategy:
+      fail-fast: false
+      matrix:
+        id: [51787,51788,51789,51790,51915]
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install requests beautifulsoup4 pillow playwright numpy opencv-python-headless && python -m playwright install chromium
+      - env:
+          PID: ${{ matrix.id }}
+        run: |
+          python -u - <<'PY'
+          import os,json,requests,io,hashlib,cv2,numpy as np,re,concurrent.futures
+          from bs4 import BeautifulSoup
+          from PIL import Image
+          from playwright.sync_api import sync_playwright
+          pid=int(os.environ['PID'])
+          d=json.load(open('editorial/drafts/2026-12-12-51787-51915-v15.3-final-retest-snapshot.json'))
+          t=next(x for x in d['posts'] if x['id']==pid);m=next(x for x in d['manifest'] if x['id']==pid)
+          s=BeautifulSoup(t['content'],'html.parser')
+          def emit(event,**kw):print(event+' '+json.dumps(dict(id=pid,**kw),ensure_ascii=False),flush=True)
+          session=requests.Session();session.headers['User-Agent']='Mozilla/5.0 BitcoinVersus.tech editorial QA'
+          cover='https://bitcoinversus.tech/wp-content/uploads/2026/12/bv-'+str(pid)+'-v153-licensed-cover.webp'
+          raw=session.get(cover,timeout=25);raw.raise_for_status()
+          im=Image.open(io.BytesIO(raw.content))
+          mark_raw=session.get('https://bitcoinversus.tech/wp-content/uploads/2026/11/bitcoinversus-neon-green-black-watermark.png',timeout=25).content
+          assert hashlib.sha256(mark_raw).hexdigest()=='2bcd079133f8132731679e12769a855759e117be268fb8e6153f7ee888827248'
+          mark=Image.open(io.BytesIO(mark_raw)).convert('RGB')
+          def green(im):
+              a=np.array(im.convert('RGB')).astype(float)
+              return np.clip(a[:,:,1]-np.maximum(a[:,:,0],a[:,:,2]),0,255).astype('uint8')
+          a=green(im);tpl=green(mark.resize((300,100),Image.Resampling.LANCZOS))
+          _,score,_,(x,y)=cv2.minMaxLoc(cv2.matchTemplate(a,tpl,cv2.TM_CCOEFF_NORMED))
+          a[max(0,y-15):y+115,max(0,x-15):x+315]=0
+          second=max(cv2.minMaxLoc(cv2.matchTemplate(a,green(mark.resize((w,round(w/3)),Image.Resampling.LANCZOS)),cv2.TM_CCOEFF_NORMED))[1] for w in range(90,391,10))
+          emit('COVERQA',http=raw.status_code,format=im.format,size=list(im.size),sha256=hashlib.sha256(raw.content).hexdigest(),exact=hashlib.sha256(raw.content).hexdigest()==m['sha256'],watermarkScore=score,secondScore=second,position=[x,y],bottomLeft=x<30 and y>500)
+          for img in s.find_all('img'):
+              try:
+                  rr=session.get(img['src'],timeout=20);rr.raise_for_status();ii=Image.open(io.BytesIO(rr.content));emit('PHOTOQA',url=img['src'],http=rr.status_code,format=ii.format,size=list(ii.size),sameAsCover=hashlib.sha256(rr.content).hexdigest()==m['sha256'])
+              except Exception as e:emit('PHOTOERROR',error=str(e))
+          def check(url):
+              try:
+                  r=requests.get(url,timeout=15,headers={'User-Agent':'Mozilla/5.0'},stream=True)
+                  if r.status_code==429:
+                      import time;time.sleep(3);r=requests.get(url,timeout=15,headers={'User-Agent':'Mozilla/5.0'},stream=True)
+                  return dict(url=url,http=r.status_code)
+              except Exception as e:return dict(url=url,error=str(e)[:180])
+          with concurrent.futures.ThreadPoolExecutor(max_workers=2) as e:
+              for result in e.map(check,sorted(set(a['href'] for a in s.find_all('a',href=True)))):emit('LINKQA',**result)
+          urls=list(dict.fromkeys(re.findall(r'https://www.youtube.com/watch\?v=([\w-]{11})',t['raw'])))
+          social=list(dict.fromkeys(re.findall(r'https://www.reddit.com/r/[^"<\s]+',t['raw'])))
+          for url in social:
+              try:
+                  r=session.get('https://www.reddit.com/oembed',params={'url':url},timeout=15);emit('SOCIALQA',url=url,http=r.status_code,oembed=bool(r.ok and r.json().get('html')))
+              except Exception as e:emit('SOCIALQA',url=url,error=str(e)[:180],oembed=False)
+          for f in []:
+              match=re.search(r'v=([\w-]{11})',f.get_text())
+              if match:
+                  w=f.select_one('.wp-block-embed__wrapper')
+                  w.clear()
+                  frame=s.new_tag('iframe',src='https://www.youtube.com/embed/'+match.group(1)+'?enablejsapi=1&autoplay=0&mute=1',title='YouTube educational video',allow='autoplay; encrypted-media',allowfullscreen='')
+                  frame['style']='width:100%;aspect-ratio:16/9;border:0'
+                  w.append(frame)
+          origin='https://bitcoinversus.tech/qa-v153-lesson/'
+          html='<html><head><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{font:16px Arial;margin:8px}main{max-width:750px;margin:auto}img,iframe,video{max-width:100%;height:auto}iframe{aspect-ratio:16/9}figure{margin:1em 0;max-width:100%;min-width:0} .wp-block-embed__wrapper{max-width:100%;overflow-wrap:anywhere} iframe{width:100%;height:auto} a,p,blockquote{overflow-wrap:anywhere} code{white-space:pre-wrap;overflow-wrap:anywhere}</style></head><body><main><img src="'+cover+'">'+str(s)+'</main></body></html>'
+          with sync_playwright() as pw:
+              b=pw.chromium.launch(headless=True,args=['--autoplay-policy=no-user-gesture-required'])
+              for w in (390,1200):
+                  p=b.new_page(viewport={'width':w,'height':900})
+                  p.route(origin,lambda r:r.fulfill(status=200,content_type='text/html',body=html))
+                  p.goto(origin,wait_until='domcontentloaded',timeout=30000)
+                  emit('GEOMETRY',width=w,**p.evaluate("() => ({overflow:document.documentElement.scrollWidth>innerWidth,tables:document.querySelectorAll('table').length,images:document.querySelectorAll('img').length})"))
+                  for j in range(p.locator('video').count()):
+                      v=p.locator('video').nth(j)
+                      try:
+                          v.scroll_into_view_if_needed(timeout=5000)
+                          v.evaluate('(v)=>{v.muted=true;v.play().catch(()=>{})}')
+                          v.evaluate('(v)=>new Promise(resolve=>{let n=0;let i=setInterval(()=>{if(v.currentTime>0 || ++n>20){clearInterval(i);resolve(v.currentTime)}},500)})')
+                          start=v.evaluate('(v)=>v.currentTime')
+                          p.wait_for_timeout(2000)
+                          q=v.evaluate('(v)=>({end:v.currentTime,audioBytes:v.webkitAudioDecodedByteCount,videoBytes:v.webkitVideoDecodedByteCount,error:v.error?.message,src:v.currentSrc})')
+                          emit('PLAYBACK',width=w,kind='native',start=start,playback=q['end']>start,**q)
+                      except Exception as e:emit('PLAYBACK',width=w,kind='native',playback=False,error=str(e)[:200])
+                  for j in range(p.locator('iframe').count()):
+                      fr=p.locator('iframe').nth(j)
+                      url=fr.get_attribute('src')
+                      try:
+                          fr.scroll_into_view_if_needed(timeout=5000)
+                          if 'reddit.com' in url: continue
+                          frame=fr.content_frame
+                          if 'youtube.com' in url:
+                              try: frame.locator('button.ytp-large-play-button').first.click(timeout=6000)
+                              except Exception: pass
+                          else:
+                              try: frame.get_by_role('button',name=re.compile('play',re.I)).first.click(timeout=6000)
+                              except Exception: pass
+                          v=frame.locator('video').first
+                          v.wait_for(state='attached',timeout=10000)
+                          v.evaluate('(v)=>{v.muted=true;v.play().catch(()=>{})}')
+                          p.wait_for_timeout(2500)
+                          start=v.evaluate('(v)=>v.currentTime')
+                          p.wait_for_timeout(2000)
+                          q=v.evaluate('(v)=>({end:v.currentTime,audioBytes:v.webkitAudioDecodedByteCount,videoBytes:v.webkitVideoDecodedByteCount,error:v.error?.message})')
+                          emit('PLAYBACK',width=w,kind='iframe',url=url,start=start,playback=q['end']>start,**q)
+                      except Exception as e:emit('PLAYBACK',width=w,kind='iframe',url=url,playback=False,error=str(e)[:200])
+                  p.close()
+              b.close()
+          PY
