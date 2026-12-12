@@ -1,0 +1,54 @@
+name: Four story media and internal link preflight
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/bv-49579-49582-preflight-qa.yml']
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests beautifulsoup4 playwright
+      - run: playwright install --with-deps chromium
+      - run: |
+          python - <<'PY'
+          import requests,json,hashlib,concurrent.futures
+          from playwright.sync_api import sync_playwright
+          base="https://bitcoinversus.tech"
+          data={49579:("jcY4QN7awEc","https://www.reddit.com/r/SubstationTechnician/comments/1ujpjtb/transformer_inspectionmaintenance_covers/","b62a6c9dd879b910b66d0d5587cb5ca4841fba4765abf24315775a7b4f2c49b8","013b7e7515d02a19eb6251de22cd04beaa32f7f085cf241bc19e41aafe4c2422"),49580:("QzDa3f3v1ec","https://www.reddit.com/r/Semiconductors/comments/1xtkx16/infineon_produces_working_silicon_carbide_power/","260f3cc62656a2f33e839f1b1f650fbd666d9a051723936755a3ad99a95f03bd","07196891f8b6746f4d2f2812f8440f15b1a43d37b6d7edbc786619e20ed435ee"),49581:("Q1Y-vkXqCKM","https://www.reddit.com/r/LocalLLaMA/comments/1r70ft2/could_high_bandwidth_flash_be_local_inferences/","16fe069ed69cbcdfbccace7f4f33a7dc293532ce453b7868397386109e22676d","d7ab31ab858c90e3e6b9cdb3d64de178eaf00aa625d9567b0aa282bd8e27fae9"),49582:("UAUMsNCyqQY","https://www.reddit.com/r/EVCanada/comments/1yhxx4d/geelys_e5_inventory_sitting_in_vancouver_awaiting/","5f673f9ae7538fb0f43e02f68b5189d8c50e6856fde38b7ddebe9a43c0288f33","af573c9a595243524af949c1faacff1847ac6d6b574b4c5a59e969b063d71645")}
+          def check(i):
+              v,s,*hs=data[i]
+              for k,expected in list(zip(("cover-canonical","photo-canonical"),hs))+([("wafer-area-chart","66dbf2c9d157389d468b91455c057fc0808efc1f869bd8f6097becfa2fee3500")] if i==49580 else []):
+                  a=requests.get(base+f"/wp-content/uploads/2026/12/bv-{i}-{k}.webp",timeout=20)
+                  print("BV_ASSET "+json.dumps({"post":i,"kind":k,"http":a.status_code,"hash_match":hashlib.sha256(a.content).hexdigest()==expected}),flush=True)
+              try:
+                  a=requests.get("https://www.youtube.com/oembed",params={"url":"https://www.youtube.com/watch?v="+v,"format":"json"},timeout=15);print("BV_VIDEO "+json.dumps({"post":i,"status":a.status_code,"title":a.json().get("title") if a.ok else None}),flush=True)
+              except Exception as e:print("BV_VIDEO "+json.dumps({"post":i,"error":str(e)}),flush=True)
+              try:
+                  a=requests.get(s,timeout=15);print("BV_SOCIAL "+json.dumps({"post":i,"status":a.status_code}),flush=True)
+              except Exception as e:print("BV_SOCIAL "+json.dumps({"post":i,"error":str(e)}),flush=True)
+          with concurrent.futures.ThreadPoolExecutor(max_workers=4) as ex:list(ex.map(check,data))
+          with sync_playwright() as p:
+              b=p.chromium.launch(headless=True,args=["--no-sandbox","--autoplay-policy=no-user-gesture-required"])
+              for i,(v,*_) in data.items():
+                  for host in ["www.youtube.com","www.youtube-nocookie.com"]:
+                      page=b.new_page()
+                      try:
+                          page.goto("https://"+host+"/embed/"+v+"?autoplay=1&mute=1",wait_until="domcontentloaded",timeout=18000)
+                          page.wait_for_timeout(1500)
+                          try:page.locator(".ytp-large-play-button").click(timeout=2000)
+                          except:pass
+                          a=page.evaluate("()=>document.querySelector('video')?.currentTime ?? null")
+                          page.wait_for_timeout(4000)
+                          z=page.evaluate("()=>document.querySelector('video')?.currentTime ?? null")
+                          print("BV_PLAY "+json.dumps({"post":i,"host":host,"start":a,"end":z,"advanced":a is not None and z is not None and z>a+0.5}),flush=True)
+                          if a is not None and z is not None and z>a+0.5:break
+                      except Exception as e:print("BV_PLAY "+json.dumps({"post":i,"host":host,"error":str(e)}),flush=True)
+                      finally:page.close()
+              b.close()
+          PY
