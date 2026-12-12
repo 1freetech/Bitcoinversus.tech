@@ -51,7 +51,7 @@ jobs:
                   for u in row[typ]:
                       try:
                           endpoint='https://publish.twitter.com/oembed' if 'x.com/' in u else ep
-                              r=requests.get(endpoint,params={'url':u,'format':'json'},headers=ua,timeout=20);o={'url':u,'http':r.status_code}
+                          r=requests.get(endpoint,params={'url':u,'format':'json'},headers=ua,timeout=20);o={'url':u,'http':r.status_code}
                           if r.ok:
                               z=r.json();o.update(title=z.get('title'),html=bool(z.get('html')),author=z.get('author_name'))
                           out[typ].append(o)
