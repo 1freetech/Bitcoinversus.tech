@@ -35,35 +35,34 @@
   ],
   "reconciliation_note": "New standalone primary-news ledger created because no existing canonical primary-news cursor file was located. Previous cursor inferred from WordPress #38250 (semiconductors); historical independent-series assignment not confirmed. Other series untouched.",
   "last_confirmed_publication": {
-    "category_number": 27,
-    "category": "Evergreen Technical Explainers",
-    "wordpress_id": 51235,
-    "title": "PTP Clock Holdover Explained: What Happens When a Timing Network Loses Its Reference?",
-    "url": "https://bitcoinversus.tech/2026/12/12/ptp-clock-holdover-reference-loss-oscillator-drift-explained/",
-    "archive": "archive/2026/12/2026-12-12-v15.2-51234-51235-published.json",
-    "archive_blob": "d64f66657b2e683624b8511212f5687bec85c78d",
+    "category_number": 25,
+    "category": "Sports & Technology",
+    "wordpress_id": 51236,
+    "title": "FIFA Names TikTok Preferred Platform for the 2027 Women’s World Cup",
+    "url": "https://bitcoinversus.tech/2026/12/12/fifa-tiktok-womens-world-cup-brazil-2027-preferred-platform-december-2026/",
+    "archive": "archive/2026/12/2026-12-12-v15.2-51270-51236-published.json",
+    "archive_blob": "e2d6e149fb91df793e3db2e618fcd930a8a1d7f7",
     "archive_exact_readback": true,
-    "status": "Published with explicitly authorized outstanding QA exceptions",
+    "status": "Published with explicitly authorized remaining QA exceptions",
     "verification": {
       "wordpress_status": "publish",
       "signed_out_http": 200,
       "canonical_match": true,
-      "featured_media": 46526,
+      "featured_media": 51422,
       "three_repository_archives_verified": true,
-      "preflight_run": 49018070289
+      "exact_canonical_hosted_watermark": true,
+      "preflight_run": 49019513824,
+      "hosted_photo_run": 49020066274
     },
     "exceptions": [
-      "Exact canonical single watermark and hosted cover visual inspection not established",
-      "Actual YouTube playback and English audio not verified; both tested players elapsed time zero",
-      "Full desktop/mobile visual inspection and accessibility interaction not established",
-      "Full ITU recommendation text and exhaustive repository duplicate audit not completed; targeted checks performed",
-      "SmartChart format names reviewed, not every rendered fixture; no chart/table needed"
+      "Actual YouTube playback and English audio verification not established; X playback passed in muted test, audio not established",
+      "Full desktop/mobile visual inspection and interactive accessibility QA not completed"
     ],
-    "editor_authorization": "Publish drafts #51234 and #51235 now with explicitly authorized outstanding QA exceptions. Independently verify publication, synchronize all three final archives and advance the rotation to #26."
+    "editor_authorization": "Publish posts #51270 and #51236 now with explicitly authorized remaining QA exceptions. Independently verify publication, synchronize all three final archives, update LieTracker and advance the rotation to #24."
   },
   "next_category": {
-    "number": 26,
-    "name": "Culture & Technology"
+    "number": 24,
+    "name": "Business & Industry"
   },
   "history": [
     {
@@ -4382,6 +4381,58 @@
         "SmartChart format names reviewed, not every rendered fixture; no chart/table needed"
       ],
       "editor_authorization": "Publish drafts #51234 and #51235 now with explicitly authorized outstanding QA exceptions. Independently verify publication, synchronize all three final archives and advance the rotation to #26."
+    },
+    {
+      "category_number": 26,
+      "category": "Culture & Technology",
+      "wordpress_id": 51270,
+      "title": "UCLA Preserves Gina Kim’s Work Across Film, Videotape and Virtual Reality",
+      "url": "https://bitcoinversus.tech/2026/12/12/ucla-gina-kim-film-videotape-vr-preservation-december-2026/",
+      "archive": "archive/2026/12/2026-12-12-v15.2-51270-51236-published.json",
+      "archive_blob": "e2d6e149fb91df793e3db2e618fcd930a8a1d7f7",
+      "archive_exact_readback": true,
+      "status": "Published with explicitly authorized remaining QA exceptions",
+      "verification": {
+        "wordpress_status": "publish",
+        "signed_out_http": 200,
+        "canonical_match": true,
+        "featured_media": 51468,
+        "three_repository_archives_verified": true,
+        "exact_canonical_hosted_watermark": true,
+        "preflight_run": 49019513824,
+        "hosted_photo_run": 49020066274
+      },
+      "exceptions": [
+        "Actual YouTube playback and English audio verification not established; X playback passed in muted test, audio not established",
+        "Full desktop/mobile visual inspection and interactive accessibility QA not completed"
+      ],
+      "editor_authorization": "Publish posts #51270 and #51236 now with explicitly authorized remaining QA exceptions. Independently verify publication, synchronize all three final archives, update LieTracker and advance the rotation to #24."
+    },
+    {
+      "category_number": 25,
+      "category": "Sports & Technology",
+      "wordpress_id": 51236,
+      "title": "FIFA Names TikTok Preferred Platform for the 2027 Women’s World Cup",
+      "url": "https://bitcoinversus.tech/2026/12/12/fifa-tiktok-womens-world-cup-brazil-2027-preferred-platform-december-2026/",
+      "archive": "archive/2026/12/2026-12-12-v15.2-51270-51236-published.json",
+      "archive_blob": "e2d6e149fb91df793e3db2e618fcd930a8a1d7f7",
+      "archive_exact_readback": true,
+      "status": "Published with explicitly authorized remaining QA exceptions",
+      "verification": {
+        "wordpress_status": "publish",
+        "signed_out_http": 200,
+        "canonical_match": true,
+        "featured_media": 51422,
+        "three_repository_archives_verified": true,
+        "exact_canonical_hosted_watermark": true,
+        "preflight_run": 49019513824,
+        "hosted_photo_run": 49020066274
+      },
+      "exceptions": [
+        "Actual YouTube playback and English audio verification not established; X playback passed in muted test, audio not established",
+        "Full desktop/mobile visual inspection and interactive accessibility QA not completed"
+      ],
+      "editor_authorization": "Publish posts #51270 and #51236 now with explicitly authorized remaining QA exceptions. Independently verify publication, synchronize all three final archives, update LieTracker and advance the rotation to #24."
     }
   ],
   "supplemental_publications": [
@@ -6375,5 +6426,5 @@
     "rule": "No company is categorically excluded, including AWS and Amazon. Historical exclusion records remain factual."
   },
   "direction": "descending",
-  "rotation_status": "Descending #28 and #27 published, public HTTP 200 verified, exact three-repository archives verified; editor authorized outstanding QA exceptions and advancement to #26."
+  "rotation_status": "Descending #26 and #25 published, public HTTP 200 verified, exact three-repository archives verified; editor authorized remaining QA exceptions and advancement to #24."
 }
