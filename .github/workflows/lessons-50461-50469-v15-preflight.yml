@@ -1,0 +1,73 @@
+name: Seven v15 lessons native language tests and branded photographic covers
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/lessons-50461-50469-v15-preflight.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        id: [50461,50463,50465,50466,50467,50468,50469]
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install Pillow playwright
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg espeak-ng
+      - if: matrix.id == 50468
+        run: python -m playwright install chromium
+      - name: Test code, links and render cover plus English narration
+        env:
+          PID: ${{ matrix.id }}
+        run: |
+          python - <<'PY'
+          import json,os,urllib.request,subprocess,concurrent.futures,base64,hashlib,pathlib,io
+          from PIL import Image,ImageOps
+          rows=json.loads("[{\"id\":50461,\"lang\":\"c\",\"cover\":\"https://bitcoinversus.tech/wp-content/uploads/2026/12/44836-context-photo-1.jpg\",\"body\":49723,\"narration\":\"C memmove supports overlapping byte ranges. Check both source and destination bounds and remember that the byte count does not automatically include a string terminator.\",\"code\":\"#include <assert.h>\\n#include <stdio.h>\\n#include <string.h>\\nint main(void) {\\n    char buf[] = \\\"abcdef\\\";\\n    memmove(buf + 2, buf, 4);\\n    assert(strcmp(buf, \\\"ababcd\\\") == 0);\\n    puts(buf);\\n    memmove(buf, buf + 2, 4);\\n    assert(strcmp(buf, \\\"abcdcd\\\") == 0);\\n    puts(buf);\\n    return 0;\\n}\",\"expected\":\"ababcd\\nabcdcd\",\"links\":[\"https://en.cppreference.com/w/c/string/byte/memmove\",\"https://bitcoinversus.tech/2026/12/11/osc-014-bsearch-sorted-arrays-comparator-missing-keys/\",\"https://bitcoinversus.tech/2026/12/10/osfec-021-dma-cache-coherency-buffer-ownership/\",\"https://bitcoinversus.tech/2026/12/03/osfec-020-spsc-ring-buffers-atomic-indices-memory-ordering-backpressure/\",\"https://bitcoinversus.tech/2026/12/11/osfec-023-q15-saturating-addition-fixed-point-overflow/\"]},{\"id\":50463,\"lang\":\"rust\",\"cover\":\"https://bitcoinversus.tech/wp-content/uploads/2026/12/47227-programming-original.jpg\",\"body\":49730,\"narration\":\"Rust map while transforms a prefix until the closure returns None. Add fuse when repeated polling must stay terminated. Preserve parsing errors separately when needed.\",\"code\":\"fn main() {\\n    let fields = [\\\"12\\\", \\\"7\\\", \\\"stop\\\", \\\"99\\\"];\\n    let mut values = fields.iter()\\n        .map_while(|s| s.parse::<i32>().ok())\\n        .fuse();\\n    assert_eq!(values.next(), Some(12));\\n    assert_eq!(values.next(), Some(7));\\n    assert_eq!(values.next(), None);\\n    assert_eq!(values.next(), None);\\n    let prefix: Vec<i32> = fields.iter()\\n        .map_while(|s| s.parse().ok()).collect();\\n    println!(\\\"{:?}\\\", prefix);\\n}\",\"expected\":\"[12, 7]\",\"links\":[\"https://doc.rust-lang.org/std/iter/trait.Iterator.html#method.map_while\",\"https://bitcoinversus.tech/2026/12/12/osrust-017-iterator-scan-stateful-transformations/\",\"https://bitcoinversus.tech/2026/12/12/osrust-016-slice-windows-overlapping-samples-adjacent-comparisons/\",\"https://bitcoinversus.tech/2026/12/11/osrust-015-exact-slice-chunks-fixed-width-remainder-validation/\",\"https://bitcoinversus.tech/2026/12/10/osrust-013-fallible-iteration-try-fold-result-early-error/\"]},{\"id\":50465,\"lang\":\"go\",\"cover\":\"https://bitcoinversus.tech/wp-content/uploads/2026/11/rgb_desktop_computer_setup_with_keyboard_and_monitor.jpg\",\"body\":49714,\"narration\":\"Go context with cancel cause preserves the first cancellation reason. Context Err reports ordinary cancellation, while context Cause retrieves the recorded error.\",\"code\":\"package main\\nimport (\\\"context\\\"; \\\"errors\\\"; \\\"fmt\\\")\\nfunc main() {\\n    ctx, cancel := context.WithCancelCause(context.Background())\\n    first := errors.New(\\\"inventory timeout\\\")\\n    cancel(first)\\n    cancel(errors.New(\\\"later failure\\\"))\\n    if !errors.Is(context.Cause(ctx), first) { panic(\\\"cause\\\") }\\n    fmt.Println(ctx.Err())\\n    fmt.Println(context.Cause(ctx))\\n}\",\"expected\":\"context canceled\\ninventory timeout\",\"links\":[\"https://pkg.go.dev/context#WithCancelCause\",\"https://bitcoinversus.tech/2026/12/12/osgo-015-context-withoutcancel-detached-values-bounded-cleanup/\",\"https://bitcoinversus.tech/2026/12/12/osgo-014-context-afterfunc-cancellation-callbacks-and-stop-semantics/\",\"https://bitcoinversus.tech/2026/12/11/osgo-012-errors-join-multiple-failure-causes/\",\"https://bitcoinversus.tech/2026/12/08/osgo-010-context-cancellation-deadlines-goroutines/\"]},{\"id\":50466,\"lang\":\"java\",\"cover\":\"https://bitcoinversus.tech/wp-content/uploads/2026/12/47552-desktop-source-photo.jpg\",\"body\":49718,\"narration\":\"Java Completable Future handle transforms either successful or exceptional completion. Inspect the exception rather than assuming a null result means failure.\",\"code\":\"import java.util.concurrent.CompletableFuture;\\nclass Lesson {\\n    public static void main(String[] args) {\\n        var ok = CompletableFuture.completedFuture(7);\\n        var bad = CompletableFuture.<Integer>failedFuture(\\n            new IllegalStateException(\\\"offline\\\"));\\n        var a = ok.handle((v, e) -> e == null ? v * 2 : -1);\\n        var b = bad.handle((v, e) -> e == null ? v * 2 : -1);\\n        if (a.join() != 14 || b.join() != -1) throw new AssertionError();\\n        System.out.println(a.join());\\n        System.out.println(b.join());\\n    }\\n}\",\"expected\":\"14\\n-1\",\"links\":[\"https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/CompletableFuture.html\",\"https://bitcoinversus.tech/2026/12/12/osjava-019-completablefuture-allof-completion-barriers/\",\"https://bitcoinversus.tech/2026/12/12/osjava-018-completablefuture-thencombine-joining-independent-results-and-handling-failures/\",\"https://bitcoinversus.tech/2026/12/11/osjava-017-map-computeifabsent-lazy-initialization-collection-grouping/\",\"https://bitcoinversus.tech/2026/12/11/osjava-016-optional-map-flatmap-lazy-defaults/\"]},{\"id\":50467,\"lang\":\"js\",\"cover\":\"https://bitcoinversus.tech/wp-content/uploads/2026/12/windows059-hp-probook-keyboard.jpg\",\"body\":49121,\"narration\":\"JavaScript Promise any fulfills with the first successful input. If every input rejects, Aggregate Error contains the rejection reasons in input order. Other operations do not stop automatically.\",\"code\":\"const assert = require(\\\"node:assert/strict\\\");\\n(async () => {\\n    const value = await Promise.any([\\n        Promise.reject(new Error(\\\"offline\\\")),\\n        Promise.resolve(\\\"ready\\\")\\n    ]);\\n    assert.equal(value, \\\"ready\\\");\\n    console.log(value);\\n    try {\\n        await Promise.any([Promise.reject(\\\"a\\\"), Promise.reject(\\\"b\\\")]);\\n    } catch (e) {\\n        assert(e instanceof AggregateError);\\n        assert.deepEqual(e.errors, [\\\"a\\\", \\\"b\\\"]);\\n        console.log(e.errors.join(\\\",\\\"));\\n    }\\n})().catch(e => { console.error(e); process.exitCode = 1; });\",\"expected\":\"ready\\na,b\",\"links\":[\"https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/any\",\"https://bitcoinversus.tech/2026/12/12/osjavascript-014-object-groupby-null-prototype-shared-references/\",\"https://bitcoinversus.tech/2026/12/10/osjavascript-011-promise-allsettled-ordered-outcomes/\",\"https://bitcoinversus.tech/2026/12/08/osjavascript-010-abortcontroller-cancel-fetch-aborterror/\",\"https://bitcoinversus.tech/2026/12/05/osjavascript-009-promises-async-await-rejection-concurrent-results/\"]},{\"id\":50468,\"lang\":\"html\",\"cover\":\"https://bitcoinversus.tech/wp-content/uploads/2026/12/osbash010-keyboard.jpg\",\"body\":49730,\"narration\":\"HTML meter represents a bounded measurement. Progress represents task completion. Omit the progress value for an indeterminate task, and give both indicators accessible labels.\",\"code\":\"<!doctype html>\\n<html lang=\\\"en\\\">\\n<head><meta charset=\\\"utf-8\\\"><title>Indicators</title></head>\\n<body>\\n<label for=\\\"disk\\\">Disk use</label>\\n<meter id=\\\"disk\\\" min=\\\"0\\\" max=\\\"100\\\" value=\\\"72\\\">72%</meter>\\n<p>72 percent used</p>\\n<label for=\\\"upload\\\">Upload completion</label>\\n<progress id=\\\"upload\\\" max=\\\"100\\\" value=\\\"40\\\">40%</progress>\\n<p>40 percent complete</p>\\n<label for=\\\"scan\\\">Scanning files</label>\\n<progress id=\\\"scan\\\"></progress>\\n</body></html>\",\"expected\":\"Expected: disk meter 72/100; upload progress 40/100; scan is indeterminate.\",\"links\":[\"https://developer.mozilla.org/en-US/docs/Web/HTML/Element/meter\",\"https://bitcoinversus.tech/2026/12/12/oshtml-011-datalist-suggestions-validation-accessibility/\",\"https://bitcoinversus.tech/2026/12/08/oshtml-010-details-summary-native-disclosure-exclusive-groups/\",\"https://bitcoinversus.tech/2026/12/01/oshtml-008-audio-video-native-players-webvtt-captions-accessibility/\",\"https://bitcoinversus.tech/2026/11/18/oshtml-006-semantic-html-headers-navigation-main-articles-landmarks/\"]},{\"id\":50469,\"lang\":\"php\",\"cover\":\"https://bitcoinversus.tech/wp-content/uploads/2026/12/44836-context-photo-1.jpg\",\"body\":49723,\"narration\":\"PHP array key first and array key last return the first and last keys in iteration order without changing the internal pointer. Check for null strictly because zero is a valid key.\",\"code\":\"<?php\\n$a = [20 => 'alpha', 0 => 'beta', 7 => 'gamma'];\\nnext($a);\\nif (array_key_first($a) !== 20) throw new Exception('first');\\nif (array_key_last($a) !== 7) throw new Exception('last');\\nif (key($a) !== 0) throw new Exception('pointer');\\nif (array_key_first([]) !== null) throw new Exception('empty');\\necho array_key_first($a), \\\"\\\\n\\\";\\necho array_key_last($a), \\\"\\\\n\\\";\\necho key($a), \\\"\\\\n\\\";\",\"expected\":\"20\\n7\\n0\",\"links\":[\"https://www.php.net/manual/en/function.array-key-first.php\",\"https://bitcoinversus.tech/2026/12/12/osphp-015-array-is-list-sequential-keys-json-shape/\",\"https://bitcoinversus.tech/2026/12/10/osphp-014-weakmap-object-lifetime-cache-eviction/\",\"https://bitcoinversus.tech/2026/12/10/osphp-013-backed-enums-validated-state-tryfrom/\",\"https://bitcoinversus.tech/2026/12/08/osphp-012-readonly-properties-interior-mutability/\"]}]")
+          r=next(x for x in rows if x['id']==int(os.environ['PID']))
+          def get(u):
+              with urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':'BitcoinVersus.tech editorial QA/1.0 (https://bitcoinversus.tech/)'}),timeout=25) as x:return x.status,x.read(30000000)
+          def check(u):
+              try:
+                  status,_=get(u);return dict(url=u,http=status)
+              except Exception as e:return dict(url=u,error=str(e))
+          with concurrent.futures.ThreadPoolExecutor(max_workers=5) as pool:
+              for x in pool.map(check,r['links']):print('LINKQA '+json.dumps(x),flush=True)
+          lang=r['lang']
+          cmds={'c':('lesson.c','cc -std=c17 -Wall -Wextra -Werror -fsanitize=undefined lesson.c -o lesson && ./lesson'),'rust':('lesson.rs','rustc --edition=2021 lesson.rs -o lesson && ./lesson'),'go':('lesson.go','go run lesson.go'),'java':('Lesson.java','javac Lesson.java && java Lesson'),'js':('lesson.js','node lesson.js'),'php':('lesson.php','php lesson.php'),'html':('lesson.html','')}
+          name,cmd=cmds[lang];pathlib.Path(name).write_text(r['code'])
+          try:
+              if lang=='html':
+                  from playwright.sync_api import sync_playwright
+                  with sync_playwright() as pw:
+                      b=pw.chromium.launch(headless=True);p=b.new_page();p.set_content(r['code'])
+                      assert p.get_by_label('Disk use').evaluate('(e)=>e.value===72 && e.max===100')
+                      assert p.get_by_label('Upload completion').evaluate('(e)=>e.value===40 && e.max===100')
+                      assert p.get_by_label('Scanning files').evaluate('(e)=>e.position===-1')
+                      b.close()
+                  out=r['expected']
+              else:out=subprocess.check_output(cmd,shell=True,text=True,stderr=subprocess.STDOUT).strip()
+              assert out==r['expected'],(out,r['expected'])
+              print('LABQA '+json.dumps(dict(passed=True,output=out)),flush=True)
+          except Exception as e:print('LABQA '+json.dumps(dict(passed=False,error=str(e))),flush=True)
+          _,raw=get(r['cover']);im=ImageOps.exif_transpose(Image.open(io.BytesIO(raw))).convert('RGB')
+          if r['id']==50469:im=ImageOps.fit(im,(1100,650),centering=(0.8,0.5))
+          _,wm=get('https://bitcoinversus.tech/wp-content/uploads/2026/11/bitcoinversus-neon-green-black-watermark.png')
+          assert hashlib.sha256(wm).hexdigest()=='2bcd079133f8132731679e12769a855759e117be268fb8e6153f7ee888827248'
+          canvas=Image.new('RGB',(1200,630),'black');fit=ImageOps.contain(im,(1200,550),Image.Resampling.LANCZOS)
+          canvas.paste(fit,((1200-fit.width)//2,(550-fit.height)//2));canvas.paste(Image.open(io.BytesIO(wm)).convert('RGB').resize((180,60),Image.Resampling.LANCZOS),(16,554))
+          canvas.save('cover.webp',quality=85,method=6)
+          subprocess.run(['espeak-ng','-v','en-us','-s','155','-w','voice.wav',r['narration']],check=True)
+          subprocess.run(['ffmpeg','-v','error','-y','-loop','1','-i','cover.webp','-i','voice.wav','-vf','scale=480:252,pad=480:270:0:9,format=yuv420p','-r','6','-c:v','libx264','-crf','32','-c:a','aac','-b:a','32k','-shortest','-movflags','+faststart','clip.mp4'],check=True)
+          subprocess.run(['ffmpeg','-v','error','-i','clip.mp4','-f','null','-'],check=True)
+          for k,f in [('COVER','cover.webp'),('CLIP','clip.mp4')]:
+              b=pathlib.Path(f).read_bytes();print(k+'QA '+json.dumps(dict(bytes=len(b),sha256=hashlib.sha256(b).hexdigest())),flush=True)
+              e=base64.b64encode(b).decode()
+              for i in range(0,len(e),4000):print(k+'_B64 '+str(i//4000)+' '+e[i:i+4000],flush=True)
+          PY
