@@ -1,0 +1,37 @@
+name: Malawi live native player click retest
+on:
+  push:
+    paths: ['.github/workflows/bv-malawi-50804-click-playback.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - run: pip install playwright
+      - run: playwright install chromium
+      - run: |
+          timeout -k 5 80 python -u - <<'PY'
+          import json
+          from playwright.sync_api import sync_playwright
+          url='https://bitcoinversus.tech/2026/12/12/malawi-tnm-ai-summit-local-data-centers-december-2026/'
+          with sync_playwright() as pw:
+              b=pw.chromium.launch(headless=True,args=['--autoplay-policy=no-user-gesture-required'])
+              for width in [390,1280]:
+                  p=b.new_page(viewport={'width':width,'height':900});p.set_default_timeout(5000)
+                  try:
+                      r=p.goto(url,wait_until='domcontentloaded',timeout=15000);p.wait_for_timeout(1500)
+                      v=p.locator('video[src*="wikimedia"]').first
+                      v.evaluate("(v)=>{v.scrollIntoView({block:'center'});v.muted=true;v.addEventListener('play',()=>console.log('VIDEO_EVENT_PLAY'));}")
+                      p.wait_for_timeout(500)
+                      box=v.bounding_box();p.mouse.click(box['x']+box['width']/2,box['y']+box['height']/2)
+                      p.wait_for_timeout(1500)
+                      print('PLAY_PROMISE',width,v.evaluate("""v=>{v.muted=true;return Promise.race([v.play().then(()=>({ok:true})).catch(e=>({error:String(e)})),new Promise(r=>setTimeout(()=>r({timeout:true}),3000))])}"""),flush=True)
+                      for i in range(3):
+                          p.wait_for_timeout(2500)
+                          print('LIVE_SAMPLE',width,i,json.dumps(v.evaluate("v=>({time:v.currentTime,ready:v.readyState,paused:v.paused,seeking:v.seeking,network:v.networkState,audio:v.webkitAudioDecodedByteCount,error:v.error?.message,src:v.currentSrc})")),flush=True)
+                  except Exception as e:print('LIVE_ERROR',width,str(e),flush=True)
+                  finally:p.close()
+              b.close()
+          PY
