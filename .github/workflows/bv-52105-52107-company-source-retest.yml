@@ -1,0 +1,53 @@
+name: BV company video source discovery and retest
+on:
+  push:
+    paths: ['.github/workflows/bv-52105-52107-company-source-retest.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - run: pip install requests beautifulsoup4 playwright pillow
+      - run: python -m playwright install --with-deps chromium
+      - run: |
+          python -u - <<'PY'
+          import requests,re,concurrent.futures,html
+          from bs4 import BeautifulSoup
+          from urllib.parse import urljoin
+          from playwright.sync_api import sync_playwright
+          urls=['https://soarai.com/','https://ir.soarai.com/','https://ir.soarai.com/news-events/events','https://ir.soarai.com/news-events/ir-calendar','https://www.aligned.co/','https://www.aligned.co/press-releases','https://www.hyperscaledata.com/','https://www.hyperscaledata.com/company-events','https://www.hyperscaledata.com/solutions/ai-technology','https://www.capgemini.com/solutions/digital-assets/','https://www.capgemini.com/solutions/data-powered-financial-services/','https://bastion.com/']
+          def scan(u):
+              try:
+                  r=requests.get(u,timeout=15);soup=BeautifulSoup(r.text,'html.parser')
+                  print('SOURCE',u,r.status_code,flush=True)
+                  for tag in soup.find_all(['a','video','source','iframe']):
+                      v=tag.get('href') or tag.get('src') or tag.get('data-src') or ''
+                      if v and re.search(r'youtube|youtu.be|vimeo|brightcove|wistia|webcast|\.mp4|\.webm|/event/|/events/detail|ir-calendar/detail',v,re.I):print('VIDEO_SOURCE',u,urljoin(u,v),tag.get_text(' ',strip=True)[:100],flush=True)
+                  for v in set(re.findall(r'https?[^"\s<>]{1,500}(?:\.mp4|\.webm|youtube\.com/embed/[^"\s<>]+|youtu\.be/[^"\s<>]+)',html.unescape(r.text))):print('VIDEO_RAW',u,v[:500],flush=True)
+              except Exception as e:print('SCAN_FAIL',u,str(e),flush=True)
+          with concurrent.futures.ThreadPoolExecutor(max_workers=8) as ex:list(ex.map(scan,urls))
+          with sync_playwright() as p:
+              b=p.chromium.launch(headless=True,args=['--no-sandbox','--autoplay-policy=no-user-gesture-required'])
+              for id,vid in [(52105,'AjS4kx_d3oo'),(52107,'S2SQT32L5-0')]:
+                  for width in [390,1280]:
+                      page=b.new_page(viewport={'width':width,'height':800})
+                      try:
+                          url='https://bitcoinversus.tech/qa-retest-'+str(id)+'/'
+                          page.route(url,lambda route:route.fulfill(status=200,content_type='text/html',body='<html><body><iframe style="width:95%;height:320px" src="https://www.youtube-nocookie.com/embed/'+vid+'?enablejsapi=1" allow="autoplay; encrypted-media; fullscreen"></iframe></body></html>'))
+                          page.goto(url,wait_until='domcontentloaded',timeout=20000)
+                          f=page.frame_locator('iframe')
+                          try:f.locator('.ytp-large-play-button').click(timeout=6000)
+                          except Exception:pass
+                          loc=f.locator('video').first
+                          loc.wait_for(timeout=10000)
+                          loc.evaluate("(v)=>{v.muted=true;v.play().catch(()=>{})}")
+                          page.wait_for_timeout(7000)
+                          state=loc.evaluate("(v)=>({time:v.currentTime,ready:v.readyState,error:v.error?.message})")
+                          print('RETEST',id,width,state,'pass',state['time']>0.5,flush=True)
+                          print('PLAYER_TEXT',id,width,f.locator('body').inner_text(timeout=4000)[:500],flush=True)
+                      except Exception as e:print('RETEST_FAIL',id,width,str(e),flush=True)
+                      page.close()
+              b.close()
+          PY
