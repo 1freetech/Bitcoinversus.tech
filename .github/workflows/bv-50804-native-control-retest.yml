@@ -1,0 +1,40 @@
+name: Malawi native play control retest
+on:
+  push:
+    paths: ['.github/workflows/bv-50804-native-control-retest.yml']
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    strategy:
+      matrix:
+        width: [390,1280]
+    steps:
+      - run: pip install playwright && python -m playwright install chromium
+      - env:
+          WIDTH: ${{ matrix.width }}
+        run: |
+          timeout -k 5s 80s python -u - <<'PY'
+          import json,os
+          from playwright.sync_api import sync_playwright
+          width=int(os.environ['WIDTH'])
+          with sync_playwright() as p:
+              b=p.chromium.launch(headless=True)
+              page=b.new_page(viewport={'width':width,'height':900})
+              page.set_default_timeout(8000)
+              r=page.goto('https://bitcoinversus.tech/2026/12/12/malawi-tnm-ai-summit-local-data-centers-december-2026/',wait_until='domcontentloaded',timeout=15000)
+              v=page.locator('video').first
+              v.scroll_into_view_if_needed()
+              page.wait_for_timeout(1500)
+              v.hover()
+              pos=v.bounding_box()
+              print('VIDEO_BOX',width,pos,flush=True)
+              # Click the native play control once; no injected handler to double-toggle it.
+              page.mouse.click(pos['x']+23,pos['y']+pos['height']-22)
+              for i in range(4):
+                  page.wait_for_timeout(2000)
+                  print('NATIVE_CONTROL',width,i,json.dumps(v.evaluate("(v)=>({time:v.currentTime,ready:v.readyState,paused:v.paused,audio:v.webkitAudioDecodedByteCount,error:v.error?.message})")),flush=True)
+              b.close()
+          PY
