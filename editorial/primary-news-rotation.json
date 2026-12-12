@@ -35,36 +35,33 @@
   ],
   "reconciliation_note": "New standalone primary-news ledger created because no existing canonical primary-news cursor file was located. Previous cursor inferred from WordPress #38250 (semiconductors); historical independent-series assignment not confirmed. Other series untouched.",
   "last_confirmed_publication": {
-    "category_number": 18,
-    "category": "Consumer Technology",
-    "wordpress_id": 51592,
-    "title": "Huawei Unveils 6.9 mm Watch Air With Titanium Case and Five-Day Battery Target",
-    "url": "https://bitcoinversus.tech/2026/12/12/huawei-watch-air-6-9mm-titanium-five-day-battery-december-2026/",
-    "archive": "archive/2026/12/2026-12-12-v15.2-51570-51571-51572-51032-51592-published.json",
-    "archive_blob": "d97c277b2750b70563fb69f4633f80d7bc0dac95",
+    "category_number": 16,
+    "category": "Electrical Engineering",
+    "wordpress_id": 51718,
+    "title": "TerraFlow Plans 250 MWh Flow Battery and Solid-State Transformer Testbed for AI Infrastructure",
+    "url": "https://bitcoinversus.tech/2026/12/12/terraflow-250-mwh-flow-battery-solid-state-transformer-ai-december-2026/",
+    "archive": "archive/2026/12/2026-12-12-v15.2-51717-51718-published.json",
+    "archive_blob": "476b2d73f4b8ac2be3f2c87a2e3e78b7eaf5c94d",
     "archive_exact_readback": true,
-    "status": "Published on immediate editor instruction after outstanding functional checks disclosed; full Super QA not claimed",
+    "status": "Published with explicitly authorized outstanding QA exceptions",
     "verification": {
       "wordpress_status": "publish",
       "signed_out_http": 200,
       "canonical_match": true,
-      "featured_media": 51709,
+      "featured_media": 51777,
       "three_repository_archives_verified": true,
-      "preflight_run": 49022589851,
-      "cover_finalization_run": 49027754717
+      "preflight_run": 49029591294
     },
     "exceptions": [
-      "Actual multimedia playback and English audio not established",
-      "Exact hosted canonical comparison failed for first three replacement covers; new Siri and Huawei source render exact, hosted verification outstanding; single watermark visual QA not completed",
-      "Apple body photograph exact watermark comparison failed",
-      "Full responsive visual and interactive accessibility QA incomplete",
-      "Exhaustive duplicate and rendered SmartChart catalog review incomplete"
+      "Actual video playback and English audio verification incomplete",
+      "Single-watermark visual inspection and desktop/mobile responsive visual QA incomplete",
+      "Full rendered SmartChart catalog review not established"
     ],
-    "editor_authorization": "Publish now"
+    "editor_authorization": "Publish posts #51717 and #51718 now with explicitly authorized outstanding QA exceptions, independently verify and synchronize all three repositories and LieTracker."
   },
   "next_category": {
-    "number": 17,
-    "name": "Mechanical & Industrial Engineering"
+    "number": 15,
+    "name": "Renewable Energy"
   },
   "history": [
     {
@@ -4637,6 +4634,56 @@
         "Exhaustive duplicate and rendered SmartChart catalog review incomplete"
       ],
       "editor_authorization": "Publish now"
+    },
+    {
+      "category_number": 17,
+      "category": "Mechanical & Industrial Engineering",
+      "wordpress_id": 51717,
+      "title": "Foundation Alloy Launches Mocor15 Molybdenum Alloy for High-Temperature Forging Tools",
+      "url": "https://bitcoinversus.tech/2026/12/12/foundation-alloy-mocor15-high-temperature-forging-tooling-december-2026/",
+      "archive": "archive/2026/12/2026-12-12-v15.2-51717-51718-published.json",
+      "archive_blob": "476b2d73f4b8ac2be3f2c87a2e3e78b7eaf5c94d",
+      "archive_exact_readback": true,
+      "status": "Published with explicitly authorized outstanding QA exceptions",
+      "verification": {
+        "wordpress_status": "publish",
+        "signed_out_http": 200,
+        "canonical_match": true,
+        "featured_media": 51772,
+        "three_repository_archives_verified": true,
+        "preflight_run": 49029591294
+      },
+      "exceptions": [
+        "Actual video playback and English audio verification incomplete",
+        "Single-watermark visual inspection and desktop/mobile responsive visual QA incomplete",
+        "Full rendered SmartChart catalog review not established"
+      ],
+      "editor_authorization": "Publish posts #51717 and #51718 now with explicitly authorized outstanding QA exceptions, independently verify and synchronize all three repositories and LieTracker."
+    },
+    {
+      "category_number": 16,
+      "category": "Electrical Engineering",
+      "wordpress_id": 51718,
+      "title": "TerraFlow Plans 250 MWh Flow Battery and Solid-State Transformer Testbed for AI Infrastructure",
+      "url": "https://bitcoinversus.tech/2026/12/12/terraflow-250-mwh-flow-battery-solid-state-transformer-ai-december-2026/",
+      "archive": "archive/2026/12/2026-12-12-v15.2-51717-51718-published.json",
+      "archive_blob": "476b2d73f4b8ac2be3f2c87a2e3e78b7eaf5c94d",
+      "archive_exact_readback": true,
+      "status": "Published with explicitly authorized outstanding QA exceptions",
+      "verification": {
+        "wordpress_status": "publish",
+        "signed_out_http": 200,
+        "canonical_match": true,
+        "featured_media": 51777,
+        "three_repository_archives_verified": true,
+        "preflight_run": 49029591294
+      },
+      "exceptions": [
+        "Actual video playback and English audio verification incomplete",
+        "Single-watermark visual inspection and desktop/mobile responsive visual QA incomplete",
+        "Full rendered SmartChart catalog review not established"
+      ],
+      "editor_authorization": "Publish posts #51717 and #51718 now with explicitly authorized outstanding QA exceptions, independently verify and synchronize all three repositories and LieTracker."
     }
   ],
   "supplemental_publications": [
@@ -6659,5 +6706,5 @@
     "rule": "No company is categorically excluded, including AWS and Amazon. Historical exclusion records remain factual."
   },
   "direction": "descending",
-  "rotation_status": "Five verified publications; #22 supplemental because #51585 already fulfilled #22 in concurrent run; descending primary #21 through #18 verified with three exact archives. Next #17."
+  "rotation_status": "Descending #17 and #16 published, signed-out HTTP 200 and exact three-repository archives verified; authorized outstanding QA exceptions remain. Next #15."
 }
