@@ -1,0 +1,53 @@
+name: Topic-specific educational covers 47510-49825
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/lesson-specific-covers-47510-49825-v149.yml']
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install Pillow
+      - name: Render seven topic-specific editorial illustrations
+        run: |
+          python - <<'PY'
+          import urllib.request, io, hashlib, base64, json
+          from PIL import Image, ImageDraw, ImageFont
+          raw=urllib.request.urlopen(urllib.request.Request('https://bitcoinversus.tech/wp-content/uploads/2026/11/bitcoinversus-neon-green-black-watermark.png',headers={'User-Agent':'BitcoinVersus editorial QA'}),timeout=30).read()
+          assert hashlib.sha256(raw).hexdigest()=='2bcd079133f8132731679e12769a855759e117be268fb8e6153f7ee888827248'
+          mark=Image.open(io.BytesIO(raw)).convert('RGB').resize((180,60),Image.Resampling.LANCZOS)
+          font='/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf'
+          bold='/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf'
+          mono='/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf'
+          def f(size,kind=font):return ImageFont.truetype(kind,size)
+          rows=[[47514,"DATA CENTER  /  026","Telemetry freshness","Recent does not always mean valid",[["SUPPLY","4 s  |  GOOD","Fresh in this example"],["RETURN / FLOW","20 s stale  |  2 s invalid","Quality and age are separate checks"]]],[49822,"COOLING  /  025","Coil approach temperature","Leaving air minus entering water",[["BASELINE","15 °C − 7 °C = 8 K","Define the measurement boundary"],["LATER","17 °C − 7 °C = 10 K","Compare flow, load and sensors"]]],[49823,"FIBER OPTICS  /  027","OTDR test leads","Measure the first and last connections",[["LAUNCH / LINK / RECEIVE","150 m  +  800 m  +  150 m","Illustrative distance axis"],["CONNECTIONS","150 m  →  950 m","Installed link: 800 m"]]],[47518,"OPTICAL ENGINEERING  /  022","Statistical PMD","Combine independent span contributions",[["SPAN A / SPAN B","1 ps  +  1 ps","Characteristic delay magnitudes"],["QUADRATURE","√(1² + 1²) = 1.414 ps","Statistical estimate, not a maximum"]]],[49825,"FIRMWARE  /  026","MCU reset-cause flags","Capture evidence before clearing status",[["RAW MASK","12 = 0b1100","Illustrative mask, not device register"],["DECODE","Software  +  Watchdog","Two flags do not encode event order"]]],[47510,"ROBOTICS  /  023","Innovation gating","Normalize the residual by uncertainty",[["NEAR MEASUREMENT","NIS = 0.692","Below illustrative gate 3.841"],["DISTANT MEASUREMENT","NIS = 69.231","Reject; investigate before diagnosis"]]],[47516,"CSS  /  012","Color schemes","Native controls and author theme tokens",[["LIGHT","--bg: #fff   --fg: #171717","System light preference"],["DARK","--bg: #121212   --fg: #f5f5f5","System dark preference"]]]]
+          for pid,tag,title,sub,panels in rows:
+           im=Image.new('RGB',(1200,630),'#101817');d=ImageDraw.Draw(im)
+           d.rectangle((0,0,1199,8),fill='#39ff14')
+           d.text((64,43),tag,font=f(23,bold),fill='#39ff14')
+           d.text((64,86),title,font=f(48,bold),fill='#f1f5f2')
+           d.text((66,160),sub,font=f(27),fill='#a6bfb5')
+           for i,(label,main,detail) in enumerate(panels):
+            y=228+i*137
+            d.rounded_rectangle((64,y,1136,y+117),radius=12,fill='#192926',outline='#35564a',width=2)
+            d.text((88,y+12),label,font=f(18,bold),fill='#39ff14')
+            d.text((88,y+39),main,font=f(29,mono),fill='#f1f5f2')
+            d.text((88,y+79),detail,font=f(21),fill='#b9cdc4')
+           d.rectangle((0,557,1199,629),fill='black')
+           im.paste(mark,(12,558))
+           d.text((1136,586),'EDITORIAL ILLUSTRATION',font=f(17,bold),fill='#a6bfb5',anchor='ra')
+           assert im.size==(1200,630)
+           b=io.BytesIO();im.save(b,format='WEBP',quality=86,method=6);data=b.getvalue()
+           print('ASSET '+json.dumps({'id':pid,'filename':f'{pid}-topic-cover-v149.webp','sha256':hashlib.sha256(data).hexdigest(),'size':[1200,630],'bytes':len(data)}),flush=True)
+           s=base64.b64encode(data).decode()
+           for i in range(0,len(s),8000):print(f'B64 {pid} {i//8000} '+s[i:i+8000],flush=True)
+           print(f'END {pid}',flush=True)
+          
+          PY
