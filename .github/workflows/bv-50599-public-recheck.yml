@@ -1,0 +1,26 @@
+name: Burkina Faso 50599 independent public QA
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/bv-50599-public-recheck.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests beautifulsoup4
+      - run: |
+          python - <<'PY'
+          import requests,json
+          from bs4 import BeautifulSoup
+          u='https://bitcoinversus.tech/2026/12/12/burkina-faso-pactdigital-1000-rural-localities-broadband-december-2026/'
+          r=requests.get(u,timeout=25)
+          s=BeautifulSoup(r.text,'html.parser')
+          c=s.select_one('link[rel=canonical]')
+          print('BV_PUBLIC '+json.dumps({'id':50599,'http':r.status_code,'url':r.url,'canonical':c.get('href') if c else None,'title':s.title.get_text(strip=True) if s.title else None,'cover_present':'bv-50599-canonical-cover.webp' in r.text,'body_photo_present':'50039-v15-photo-recovered.webp' in r.text,'iframe_present':'6bFS_AIjrAo' in r.text}),flush=True)
+          PY
