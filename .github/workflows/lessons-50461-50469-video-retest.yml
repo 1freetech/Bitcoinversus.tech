@@ -1,0 +1,31 @@
+name: Retest seven hosted English native lesson videos
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/lessons-50461-50469-video-retest.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - run: |
+          python - <<'PY'
+          import json,urllib.request,hashlib,pathlib,subprocess,concurrent.futures
+          rows=json.loads("[{\"id\":50461,\"video\":[\"https://videos.files.wordpress.com/PXdvNz0p/50461-v15-review.mp4\"],\"status\":\"draft\",\"cover\":50517,\"caption\":true},{\"id\":50463,\"video\":[\"https://videos.files.wordpress.com/x508uHC9/50463-v15-review.mp4\"],\"status\":\"draft\",\"cover\":50521,\"caption\":true},{\"id\":50465,\"video\":[\"https://videos.files.wordpress.com/lhVPUukg/50465-v15-review.mp4\"],\"status\":\"draft\",\"cover\":50524,\"caption\":true},{\"id\":50466,\"video\":[\"https://videos.files.wordpress.com/eFPYo5yb/50466-v15-review.mp4\"],\"status\":\"draft\",\"cover\":50527,\"caption\":true},{\"id\":50467,\"video\":[],\"status\":\"draft\",\"cover\":50531,\"caption\":true},{\"id\":50468,\"video\":[\"https://videos.files.wordpress.com/DUzcqH37/50468-v15-review.mp4\"],\"status\":\"draft\",\"cover\":50536,\"caption\":true},{\"id\":50469,\"video\":[\"https://videos.files.wordpress.com/ACuvx96r/50469-v15-review.mp4\"],\"status\":\"draft\",\"cover\":50546,\"caption\":true}]")
+          def run(r):
+              try:
+                  assert len(r['video'])==1
+                  u=r['video'][0]
+                  with urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':'Mozilla/5.0'}),timeout=20) as x:status=x.status;b=x.read(20000000)
+                  p=pathlib.Path(str(r['id'])+'.mp4');p.write_bytes(b)
+                  subprocess.run(['ffmpeg','-v','error','-i',str(p),'-f','null','-'],check=True)
+                  probe=json.loads(subprocess.check_output(['ffprobe','-v','error','-show_entries','stream=codec_type,codec_name,duration','-of','json',str(p)]))
+                  return dict(id=r['id'],url=u,http=status,decode=True,sha=hashlib.sha256(b).hexdigest(),streams=probe['streams'])
+              except Exception as e:return dict(id=r['id'],error=str(e))
+          with concurrent.futures.ThreadPoolExecutor(max_workers=7) as pool:
+              for x in pool.map(run,rows):print('VIDEOQA '+json.dumps(x),flush=True)
+          PY
