@@ -1,0 +1,61 @@
+name: BV 53537 photo and media QA
+on:
+  push:
+    paths:
+      - '.github/workflows/bv-53537-photo-and-media-qa.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: pip install requests pillow playwright
+      - run: |
+          python - <<'PY'
+          import io,hashlib,base64,requests
+          from PIL import Image
+          def get(url):
+              r=requests.get(url,timeout=20,headers={'User-Agent':'BitcoinVersus editorial QA/1.0 (https://bitcoinversus.tech/)'});r.raise_for_status();return r.content
+          base='https://bitcoinversus.tech/wp-content/uploads/'
+          mark=get(base+'2026/11/bitcoinversus-neon-green-black-watermark.png')
+          assert hashlib.sha256(mark).hexdigest()=='2bcd079133f8132731679e12769a855759e117be268fb8e6153f7ee888827248'
+          cover=get(base+'2026/12/bv-53537-ftx-canonical-cover.webp')
+          assert hashlib.sha256(cover).hexdigest()=='928a0cf2512d042961e0fb8935129128ec60584cbb894f08a88996594ec75c67'
+          im=Image.open(io.BytesIO(cover));assert im.size==(1200,630) and im.format=='WEBP'
+          print('COVER_HOSTED_EXACT_BYTES_PASS',flush=True)
+          raw=get(base+'2026/12/bv-53537-ftx-arena-phillip-pessar.jpg')
+          assert hashlib.sha1(raw).hexdigest()=='a02f0572b99018783fe2e1c76a589a3e12b32711'
+          photo=Image.open(io.BytesIO(raw)).convert('RGB')
+          photo.thumbnail((1600,1200),Image.Resampling.LANCZOS)
+          wm=Image.open(io.BytesIO(mark)).convert('RGB').resize((240,80),Image.Resampling.LANCZOS)
+          photo.paste(wm,(16,photo.height-96))
+          out=io.BytesIO();photo.save(out,'WEBP',quality=86)
+          final=out.getvalue(); test=Image.open(io.BytesIO(final));test.load()
+          print('PHOTO_FINAL',test.size,len(final),hashlib.sha256(final).hexdigest(),flush=True)
+          enc=base64.b64encode(final).decode()
+          for i in range(0,len(enc),4096): print('BVPHOTO64:'+enc[i:i+4096],flush=True)
+          PY
+      - run: playwright install chromium
+      - run: |
+          python - <<'PY'
+          from playwright.sync_api import sync_playwright
+          with sync_playwright() as p:
+              browser=p.chromium.launch(headless=True,args=['--autoplay-policy=no-user-gesture-required'])
+              for width in [1280,390]:
+                  for vid in ['KW3yrT1VmMI','WKr2Sw7796U']:
+                      page=browser.new_page(viewport={'width':width,'height':850})
+                      try:
+                          page.goto('https://www.youtube.com/embed/'+vid,wait_until='domcontentloaded',timeout=25000)
+                          page.wait_for_timeout(2000)
+                          play=page.locator('.ytp-large-play-button')
+                          if play.count(): play.first.click(timeout=5000)
+                          page.wait_for_timeout(2000)
+                          before=page.locator('video').first.evaluate('(v)=>v.currentTime',timeout=3000)
+                          page.wait_for_timeout(3500)
+                          after=page.locator('video').first.evaluate('(v)=>v.currentTime',timeout=3000)
+                          print('VIDEO',width,vid,before,after,'PASS' if after>before+1 else 'FAIL',flush=True)
+                      except Exception as exc: print('VIDEO',width,vid,'FAIL',str(exc)[:300],flush=True)
+                      finally: page.close()
+              browser.close()
+          PY
