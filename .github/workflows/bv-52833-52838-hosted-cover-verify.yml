@@ -1,0 +1,31 @@
+name: BV five infrastructure stories hosted cover integrity
+on:
+  push:
+    paths: ['.github/workflows/bv-52833-52838-hosted-cover-verify.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - run: pip install requests pillow
+      - run: |
+          python -u - <<'PY'
+          import requests,io,hashlib
+          from PIL import Image
+          def get(u):
+              r=requests.get(u,timeout=25);r.raise_for_status();return r.content
+          hashes=set()
+          base='https://bitcoinversus.tech/wp-content/uploads/2026/'
+          wm=Image.open(io.BytesIO(get(base+'11/bitcoinversus-neon-green-black-watermark.png'))).convert('RGB').resize((180,60),Image.Resampling.LANCZOS)
+          for ident in [52833,52834,52835,52836,52838]:
+              name=f'bv-{ident}-unique-canonical-cover.webp'
+              hosted=get(base+'12/'+name)
+              original=get('https://raw.githubusercontent.com/1freetech/Bitcoinversus.tech/main/archive/2026/12/13/'+name)
+              im=Image.open(io.BytesIO(hosted));h=hashlib.sha256(hosted).hexdigest()
+              patch=im.convert('RGB').crop((16,554,196,614)).tobytes()==wm.tobytes()
+              print('HOSTED',ident,im.size,im.format,h,hosted==original,patch,flush=True)
+              assert im.size==(1200,630) and im.format=='WEBP' and hosted==original and patch and h not in hashes
+              hashes.add(h)
+          PY
