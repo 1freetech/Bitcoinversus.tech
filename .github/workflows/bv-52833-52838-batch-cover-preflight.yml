@@ -1,0 +1,86 @@
+name: BV five infrastructure stories cover and functional preflight
+on:
+  push:
+    paths: ['.github/workflows/bv-52833-52838-batch-cover-preflight.yml']
+permissions:
+  contents: write
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 9
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: pip install requests pillow playwright beautifulsoup4
+      - run: |
+          python -u - <<'PY'
+          import requests,io,hashlib,pathlib
+          from PIL import Image,ImageOps
+          base='https://bitcoinversus.tech/wp-content/uploads/2026/'
+          def get(u):
+              r=requests.get(u,timeout=25);r.raise_for_status();return r.content
+          wm=Image.open(io.BytesIO(get(base+'11/bitcoinversus-neon-green-black-watermark.png'))).convert('RGB').resize((180,60),Image.Resampling.LANCZOS)
+          assets={52833:'12/bv-52833-original-cover-source.png',52834:'12/bv-52834-original-cover-source.png',52835:'12/44646-context-photo.jpg',52836:'12/iea-global-data-center-power-server-racks-carl-lender.jpg',52838:'12/siemens-stulz-blueprint-reference-apc-heat-rejection.jpg'}
+          hashes=set()
+          for ident,source in assets.items():
+              orig=Image.open(io.BytesIO(get(base+source))).convert('RGB')
+              cover=ImageOps.fit(orig,(1200,630),method=Image.Resampling.LANCZOS)
+              cover.paste(wm,(16,554))
+              path=pathlib.Path(f'archive/2026/12/13/bv-{ident}-unique-canonical-cover.webp')
+              path.parent.mkdir(parents=True,exist_ok=True)
+              cover.save(path,'WEBP',lossless=True,method=6)
+              im=Image.open(path);h=hashlib.sha256(path.read_bytes()).hexdigest()
+              assert im.size==(1200,630) and im.format=='WEBP' and im.convert('RGB').crop((16,554,196,614)).tobytes()==wm.tobytes() and h not in hashes
+              hashes.add(h);print('COVER',ident,orig.size,h)
+          videos={52833:'haivNFqh_jE',52834:'Selw_wnk_Sk',52835:'PKR5QYOtqOQ',52836:'8M3MciEmC5c',52838:'GhIJs4zbH0o'}
+          for ident,vid in videos.items():
+              try:
+                  r=requests.get('https://www.youtube.com/oembed',params={'url':'https://www.youtube.com/watch?v='+vid,'format':'json'},timeout=15)
+                  print('OEMBED',ident,vid,r.status_code,r.text[:220])
+              except Exception as e:print('OEMBED_FAIL',ident,str(e))
+          PY
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add archive/2026/12/13/bv-528{33,34,35,36,38}-unique-canonical-cover.webp
+          git commit -m "Archive five individually relevant canonical covers"
+          for attempt in 1 2 3 4 5; do
+            git fetch origin main
+            git rebase origin/main
+            if git push origin HEAD:main; then exit 0; fi
+            sleep 2
+          done
+          exit 1
+      - run: python -m playwright install --with-deps chromium
+      - run: |
+          python -u - <<'PY'
+          from playwright.sync_api import sync_playwright
+          from concurrent.futures import ThreadPoolExecutor
+          videos={52833:'haivNFqh_jE',52834:'Selw_wnk_Sk',52835:'PKR5QYOtqOQ',52836:'8M3MciEmC5c',52838:'GhIJs4zbH0o'}
+          def check(task):
+              ident,vid,width=task
+              with sync_playwright() as p:
+                  b=p.chromium.launch(headless=True,args=['--no-sandbox','--autoplay-policy=no-user-gesture-required'])
+                  page=b.new_page(viewport={'width':width,'height':850})
+                  try:
+                      url=f'https://bitcoinversus.tech/bv-fixture-{ident}/'
+                      html='<html><head><meta name="viewport" content="width=device-width, initial-scale=1"></head><body><iframe style="width:100%;aspect-ratio:16/9" src="https://www.youtube.com/embed/'+vid+'?enablejsapi=1" allow="autoplay; encrypted-media; fullscreen"></iframe></body></html>'
+                      page.route(url,lambda r:r.fulfill(status=200,content_type='text/html',body=html))
+                      page.goto(url,wait_until='domcontentloaded',timeout=20000)
+                      f=page.frame_locator('iframe')
+                      try:f.locator('.ytp-large-play-button').click(timeout=5000)
+                      except Exception:pass
+                      v=f.locator('video').first;v.wait_for(timeout=10000)
+                      v.evaluate("(v)=>{v.muted=true;v.play().catch(()=>{})}")
+                      page.wait_for_timeout(5000)
+                      s=v.evaluate("(v)=>({time:v.currentTime,ready:v.readyState,frames:v.webkitDecodedFrameCount,audio:v.webkitAudioDecodedByteCount})")
+                      print('PLAYBACK',ident,width,vid,s,flush=True)
+                      return s['time']>0.5 and s['frames']>0
+                  except Exception as e:print('PLAYBACK_FAIL',ident,width,vid,str(e)[:300],flush=True);return False
+                  finally:b.close()
+          tasks=[(ident,v,w) for ident,v in videos.items() for w in [390,1280]]
+          with ThreadPoolExecutor(max_workers=3) as ex:results=list(ex.map(check,tasks))
+          print('PLAYBACK_TOTAL',sum(results),len(results))
+          if not all(results):raise SystemExit(1)
+          PY
