@@ -1,0 +1,116 @@
+name: BV 52368 52369 final preflight and data graphics
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/bv-52368-52369-final-preflight.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  charts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: pip install matplotlib pillow requests
+      - run: |
+          python - <<'PY'
+          import io,requests,hashlib,base64,json
+          import matplotlib
+          matplotlib.use('Agg')
+          import matplotlib.pyplot as plt
+          from PIL import Image
+          raw=requests.get('https://bitcoinversus.tech/wp-content/uploads/2026/11/bitcoinversus-neon-green-black-watermark.png',timeout=30).content
+          assert hashlib.sha256(raw).hexdigest()=='2bcd079133f8132731679e12769a855759e117be268fb8e6153f7ee888827248'
+          mark=Image.open(io.BytesIO(raw)).convert('RGB').resize((180,60),Image.Resampling.LANCZOS)
+          plt.rcParams.update({'font.size':13,'text.color':'#E6E6E6','axes.labelcolor':'#E6E6E6','xtick.color':'#E6E6E6','ytick.color':'#E6E6E6','axes.edgecolor':'#555555','figure.facecolor':'#000000','axes.facecolor':'#000000'})
+          def save(id,fig):
+            fig.subplots_adjust(left=.23,right=.92,top=.82,bottom=.21)
+            buf=io.BytesIO();fig.savefig(buf,format='png',dpi=100);plt.close(fig)
+            im=Image.open(buf).convert('RGB');assert im.size==(1200,700)
+            im.paste(mark,(16,624));out=io.BytesIO();im.save(out,'WEBP',lossless=True,method=6);data=out.getvalue()
+            check=Image.open(io.BytesIO(data)).convert('RGB');assert check.crop((16,624,196,684)).tobytes()==mark.tobytes()
+            print('BV_CHART_META '+json.dumps({'id':id,'size':len(data),'sha256':hashlib.sha256(data).hexdigest()}),flush=True)
+            b64=base64.b64encode(data).decode()
+            for i in range(0,len(b64),8000):print('BV_CHART_B64 '+str(id)+' '+str(i//8000)+' '+b64[i:i+8000],flush=True)
+          fig,ax=plt.subplots(figsize=(12,7));fig.suptitle('EdenLive 5B: single-H100 inference throughput',fontsize=20,fontweight='bold',y=.95)
+          ax.barh(['1280 × 704','832 × 480'],[29.80,73.52],color=['#FF941F','#39FF14'],height=.48)
+          ax.set_xlim(0,85);ax.set_xlabel('Frames per second (FPS)');ax.grid(axis='x',color='#292929');ax.set_axisbelow(True)
+          for y,v in enumerate([29.80,73.52]):ax.text(v+1.4,y,f'{v:.2f}',va='center',fontweight='bold')
+          save(52368,fig)
+          fig,ax=plt.subplots(figsize=(12,7));fig.suptitle('Measured AC charging response times',fontsize=20,fontweight='bold',y=.95)
+          ax.hlines(1,3.4,32.6,color='#39FF14',lw=7);ax.scatter([3.4,32.6],[1,1],c='#39FF14',s=70,zorder=3)
+          ax.text(3.4,1.13,'3.4',ha='center',fontweight='bold');ax.text(32.6,1.13,'32.6',ha='center',fontweight='bold')
+          ax.scatter([5.2],[0],c='#FF941F',marker='D',s=85,zorder=3);ax.text(5.2,.13,'≤ 5.2',ha='center',fontweight='bold')
+          ax.set_yticks([0,1],['Active setpoint\nchange (maximum)','Start from rest\n(observed range)'])
+          ax.set_ylim(-.5,1.5);ax.set_xlim(0,37);ax.set_xlabel('Seconds');ax.grid(axis='x',color='#292929');ax.set_axisbelow(True)
+          save(52369,fig)
+          PY
+  pdf:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - run: pip install playwright pypdf requests
+      - run: python -m playwright install chromium
+      - run: |
+          python - <<'PY'
+          import requests,io,json,urllib.parse
+          from pypdf import PdfReader
+          from playwright.sync_api import sync_playwright
+          u='https://bitcoinversus.tech/wp-content/uploads/2026/12/edenlive-arxiv-2612-11880v1-optimized-preview.pdf'
+          row={'id':52368,'pass':False}
+          try:
+            r=requests.get(u,timeout=30);r.raise_for_status();row['pages']=len(PdfReader(io.BytesIO(r.content)).pages)
+            with sync_playwright() as p:
+              b=p.chromium.launch(args=['--no-sandbox']);ctx=b.new_context(viewport={'width':390,'height':844},is_mobile=True,has_touch=True,device_scale_factor=1);page=ctx.new_page()
+              page.set_content('<meta name="viewport" content="width=device-width, initial-scale=1"><iframe width="100%" height="720" src="https://docs.google.com/viewer?url='+urllib.parse.quote(u,safe='')+'&embedded=true"></iframe>')
+              loc=page.locator('iframe');f=loc.content_frame;page.wait_for_timeout(18000);row['text']=f.locator('body').inner_text(timeout=15000)[:300]
+              expr="""() => {const e=[...document.querySelectorAll('*')].filter(e=>e.clientHeight>100&&e.scrollHeight>e.clientHeight+100&&['auto','scroll'].includes(getComputedStyle(e).overflowY)).sort((a,b)=>(b.scrollHeight-b.clientHeight)-(a.scrollHeight-a.clientHeight))[0];if(!e)return null;let r=e.getBoundingClientRect();return {top:e.scrollTop,height:e.clientHeight,total:e.scrollHeight,x:r.x+r.width/2,y:r.y+r.height/2}}"""
+              a=f.locator('body').evaluate('(e)=>('+expr+')()');row['before']=a
+              if a:
+                rect=loc.bounding_box();x=rect['x']+a['x'];y=min(750,rect['y']+a['y']+160);cdp=ctx.new_cdp_session(page)
+                for swipe in range(4):
+                  cdp.send('Input.dispatchTouchEvent',{'type':'touchStart','touchPoints':[{'x':x,'y':y}]})
+                  for k in range(1,13):
+                    cdp.send('Input.dispatchTouchEvent',{'type':'touchMove','touchPoints':[{'x':x,'y':y-k*25}]});page.wait_for_timeout(25)
+                  cdp.send('Input.dispatchTouchEvent',{'type':'touchEnd','touchPoints':[]});page.wait_for_timeout(500)
+                z=f.locator('body').evaluate('(e)=>('+expr+')()');row['after']=z;row['pass']=bool(z and z['top']-a['top']>=720 and row['pages']==35 and '35' in row['text'])
+              b.close()
+          except Exception as e:row['error']=str(e)[:500]
+          print('BV_PDF_RETEST '+json.dumps(row),flush=True)
+          PY
+  video:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: pip install requests beautifulsoup4 playwright
+      - run: python -m playwright install chromium
+      - run: |
+          python - <<'PY'
+          import requests,json,re,html,urllib.parse
+          from bs4 import BeautifulSoup
+          from playwright.sync_api import sync_playwright
+          src='https://www.tripo3d.ai/research/edenlive'
+          r=requests.get(src,timeout=30);r.raise_for_status()
+          soup=BeautifulSoup(r.text,'html.parser')
+          urls=[]
+          for el in soup.select('video,video source'):
+            u=el.get('src')
+            if u:urls.append(urllib.parse.urljoin(src,u))
+          for u in re.findall(r'https?[^"<>\s]+?\.mp4(?:\?[^"<>\s]*)?',html.unescape(r.text)):
+            if 'eden' in u.lower():urls.append(u)
+          urls=list(dict.fromkeys(urls));print('BV_EDEN_CANDIDATES '+json.dumps(urls[:15]),flush=True)
+          # The first video in the publisher's article is its introduction.
+          candidates=[(52368,u) for u in urls[:3]]+[(52369,'https://upload.wikimedia.org/wikipedia/commons/6/6a/What_Is_the_Smart_Grid-.webm')]
+          for id,u in candidates:
+            row={'id':id,'url':u,'pass':False}
+            try:
+              res=requests.get(u,headers={'Range':'bytes=0-1023','User-Agent':'BitcoinVersus.tech QA'},stream=True,timeout=20);row['http']=res.status_code;row['type']=res.headers.get('Content-Type');res.close()
+              with sync_playwright() as p:
+                b=p.chromium.launch(args=['--no-sandbox','--autoplay-policy=no-user-gesture-required']);page=b.new_page(viewport={'width':390,'height':844},is_mobile=True,has_touch=True)
+                page.set_content('<video controls preload="metadata" src="'+html.escape(u,quote=True)+'"></video>');v=page.locator('video');v.evaluate("(v)=>{v.muted=true;v.play().catch(()=>{})}");page.wait_for_timeout(8000)
+                a=v.evaluate('(v)=>({t:v.currentTime,ready:v.readyState,duration:v.duration,audio:v.webkitAudioDecodedByteCount,video:v.webkitVideoDecodedByteCount,error:v.error?.message})');page.wait_for_timeout(2500)
+                z=v.evaluate('(v)=>({t:v.currentTime,ready:v.readyState,audio:v.webkitAudioDecodedByteCount,video:v.webkitVideoDecodedByteCount,error:v.error?.message})');row.update({'start':a,'end':z,'pass':z['t']-a['t']>.5 and z['ready']>=2 and z['video']>0});b.close()
+            except Exception as e:row['error']=str(e)[:300]
+            print('BV_VIDEO '+json.dumps(row),flush=True)
+            if id==52368 and row['pass'] and row['end']['audio']>0:break
+          PY
