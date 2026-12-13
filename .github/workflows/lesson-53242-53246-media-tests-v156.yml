@@ -1,0 +1,64 @@
+name: Test educational media candidates and hosted photographs
+on:
+  push:
+    paths: ['.github/workflows/lesson-53242-53246-media-tests-v156.yml']
+permissions:
+  contents: read
+jobs:
+  qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    strategy:
+      fail-fast: false
+      matrix:
+        id: [53242,53243,53244,53245,53246]
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install requests playwright pillow && python -m playwright install chromium
+      - env:
+          PID: ${{ matrix.id }}
+        run: |
+          python -u - <<'PY'
+          import requests,json,hashlib,io,os,html,re
+          from PIL import Image
+          from playwright.sync_api import sync_playwright
+          pid=int(os.environ['PID'])
+          root='editorial/assets/2026-12-13-53242-53246/'
+          t=json.load(open(root+'media-candidates.json'))[str(pid)]
+          def emit(e,**kw):print(e+' '+json.dumps(dict(id=pid,**kw)),flush=True)
+          for m in json.load(open(root+'exact-photo-manifest.json')):
+              if m['id']!=pid:continue
+              try:
+                  r=requests.get(m['url'],timeout=20);im=Image.open(io.BytesIO(r.content));emit('IMAGE',role=m['role'],status=r.status_code,exact=hashlib.sha256(r.content).hexdigest()==m['sha256'],size=list(im.size),format=im.format)
+              except Exception as e:emit('IMAGE',role=m['role'],error=str(e))
+          with sync_playwright() as pw:
+              b=pw.chromium.launch(headless=True,args=['--autoplay-policy=no-user-gesture-required'])
+              for width in [390,1200]:
+                  for kind,u,title,cap,src in t['videos']:
+                      p=b.new_page(viewport={'width':width,'height':900})
+                      url='https://www.youtube.com/embed/'+u+'?autoplay=1&mute=1' if kind=='youtube' else u
+                      tag='<video controls playsinline preload="auto" src="'+html.escape(url,quote=True)+'"></video>' if kind=='video' else '<iframe src="'+html.escape(url,quote=True)+'" allow="autoplay; fullscreen; encrypted-media" allowfullscreen></iframe>'
+                      origin='https://bitcoinversus.tech/qa-v156-media/'
+                      body='<html><meta name="viewport" content="width=device-width,initial-scale=1"><style>video,iframe{width:100%;aspect-ratio:16/9;border:0}</style><body>'+tag+'</body></html>'
+                      p.route(origin,lambda r:r.fulfill(status=200,content_type='text/html',body=body))
+                      try:
+                          p.goto(origin,wait_until='domcontentloaded',timeout=20000)
+                          if kind=='video':v=p.locator('video').first
+                          else:
+                              f=p.locator('iframe').first.content_frame
+                              try:f.get_by_role('button',name=re.compile('play',re.I)).first.click(timeout=4000)
+                              except Exception:pass
+                              v=f.locator('video').first
+                          v.wait_for(state='attached',timeout=10000);v.evaluate('(v)=>{v.muted=true;v.play().catch(()=>{})}');p.wait_for_timeout(3000);start=v.evaluate('(v)=>v.currentTime');p.wait_for_timeout(2500);end=v.evaluate('(v)=>({t:v.currentTime,audio:v.webkitAudioDecodedByteCount,video:v.webkitVideoDecodedByteCount})')
+                          emit('VIDEO',title=title,url=url,width=width,start=start,end=end,playback=end['t']>start)
+                      except Exception as e:emit('VIDEO',title=title,url=url,width=width,playback=False,error=str(e)[:200])
+                      p.close()
+                  p=b.new_page(viewport={'width':width,'height':900});u=t['social'].replace('www.reddit.com','embed.reddit.com').rstrip('/')+'/?embed=true&ref_source=embed&ref=share'
+                  body='<html><meta name="viewport" content="width=device-width,initial-scale=1"><body><iframe style="width:100%;height:600px;border:0" src="'+html.escape(u,quote=True)+'"></iframe></body></html>'
+                  p.route(origin,lambda r:r.fulfill(status=200,content_type='text/html',body=body))
+                  try:
+                      p.goto(origin,wait_until='domcontentloaded',timeout=20000);p.wait_for_timeout(2500);txt=p.locator('iframe').first.content_frame.locator('body').inner_text(timeout=8000);emit('SOCIAL',width=width,text=txt[:500])
+                  except Exception as e:emit('SOCIAL',width=width,error=str(e)[:200])
+                  p.close()
+              b.close()
+          PY
