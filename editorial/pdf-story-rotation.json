@@ -36,7 +36,7 @@
     "last_verified_publication": 52284,
     "next_slot": 20,
     "next_category": "Gaming",
-    "status": "Slots 18–19 completed; live video and PDF regression QA passed on both desktop and mobile; three archives synchronized. Next slot 20 Gaming."
+    "status": "Slots 20 and 21 reserved as drafts #52368 and #52369; do not duplicate. PDF scrolling fixture and native video source preflights passed; functional social embed blocked. No publication or formal advancement."
   },
   "rules": [
     "Before every PDF story review current WordPress features, LieTracker and all current editorial rules; reconcile the saved PDF cursor with actual verified publications. Never reset other rotations.",
@@ -363,5 +363,25 @@
       "qa_run": 49049682139
     }
   ],
-  "pending_publications": []
+  "pending_publications": [
+    {
+      "slot": 20,
+      "category": "Gaming",
+      "post_id": 52368,
+      "source": "https://arxiv.org/abs/2612.11880",
+      "pdf_media": 52359,
+      "optimized_preview": 52378,
+      "cover_media": 52370,
+      "status": "draft; full PDF touch-scroll preflight passed; social rendering blocked"
+    },
+    {
+      "slot": 21,
+      "category": "Automotive & Electric Vehicles",
+      "post_id": 52369,
+      "source": "https://doi.org/10.1016/j.est.2026.126082",
+      "pdf_media": 52360,
+      "cover_media": 52373,
+      "status": "draft; full PDF touch-scroll preflight passed; social rendering blocked"
+    }
+  ]
 }
