@@ -1,0 +1,39 @@
+name: BV 52341-52342 public publication verification
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/bv-52341-52342-public-verification.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python - <<'PY'
+          import urllib.request,re,json,hashlib,html,concurrent.futures
+          specs=[
+          (52341,'ucf-nsf-450000-salt-binder-jet-ceramic-3d-printing-december-2026','na4Xz1iHifI','ce7731fd760bf9d4e9381d17447f9555bee73152536d15094ebfd5ffdecc7ac6'),
+          (52342,'nasa-vcu-1-million-mars-propulsion-materials-research-december-2026','bkIr9C4DzEA','761d3fcab43ef2ea6fb71ed86feeb15cce81738cc854aa75ae71e51beb2a87f6')]
+          def get(url):
+              req=urllib.request.Request(url,headers={'User-Agent':'BitcoinVersus.tech editorial QA/1.0 (https://bitcoinversus.tech/)'})
+              with urllib.request.urlopen(req,timeout=25) as r:return r.status,r.geturl(),r.read()
+          def check(s):
+              k,slug,vid,sha=s
+              url='https://bitcoinversus.tech/2026/12/12/'+slug+'/'
+              try:
+                  status,final,body=get(url)
+                  text=body.decode('utf-8',errors='replace')
+                  canonical=re.search(r'<link\b[^>]*rel=["\']canonical["\'][^>]*href=["\']([^"\']+)["\']',text,re.I)
+                  if not canonical:canonical=re.search(r'<link\b[^>]*href=["\']([^"\']+)["\'][^>]*rel=["\']canonical["\']',text,re.I)
+                  canon=html.unescape(canonical.group(1)) if canonical else None
+                  cs,cf,cb=get('https://bitcoinversus.tech/wp-content/uploads/2026/12/'+str(k)+'-canonical-cover.webp')
+                  return dict(id=k,http=status,final_url=final,canonical=canon,canonical_match=canon==url,cover_http=cs,cover_hash_match=hashlib.sha256(cb).hexdigest()==sha,cover_reference=str(k)+'-canonical-cover.webp' in text,video_reference=vid in text,html_bytes=len(body))
+              except Exception as e:return dict(id=k,error=str(e))
+          for r in concurrent.futures.ThreadPoolExecutor(max_workers=2).map(check,specs):print('BV_PUBLIC '+json.dumps(r),flush=True)
+          PY
