@@ -1,0 +1,56 @@
+name: Country 53490-53613 hosted media QA
+on:
+  push:
+    paths: ['.github/workflows/bv-53490-53613-hosted-media-qa.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: pip install requests pillow playwright && python -m playwright install chromium
+      - run: |
+          python -u - <<'PY'
+          import requests,io,json,hashlib,concurrent.futures
+          from PIL import Image,ImageChops
+          from playwright.sync_api import sync_playwright
+          rows=json.loads('[{"id":53490,"cover":"https://bitcoinversus.tech/wp-content/uploads/2026/12/bv-country-53490-canonical-cover.webp","photos":["https://bitcoinversus.tech/wp-content/uploads/2026/12/bv-country-53490-body-canonical.webp"],"links":["https://bitcoinversus.tech/2026/12/12/burkina-faso-pactdigital-1000-rural-localities-broadband-december-2026/","https://bitcoinversus.tech/2026/12/01/kenya-eu-digital-roadmap-3000-km-aerial-fibre-ai-compute-november-2026/","https://bitcoinversus.tech/2026/12/02/cameroon-art-camtel-ftth-wholesale-access-november-2026/","https://bitcoinversus.tech/2026/11/28/solaria-uruguay-500mw-data-center-350mw-solar-2026/"],"videos":["https://upload.wikimedia.org/wikipedia/commons/b/b3/Fiber_optic_cables_%E2%80%94_How_they_work.webm"]},{"id":53491,"cover":"https://bitcoinversus.tech/wp-content/uploads/2026/12/bv-country-53491-canonical-cover.webp","photos":["https://bitcoinversus.tech/wp-content/uploads/2026/12/bv-country-53491-body-canonical.webp"],"links":["https://bitcoinversus.tech/2026/12/01/iran-turkmenistan-kazakhstan-digital-corridor-persian-gulf-november-2026/","https://bitcoinversus.tech/2026/12/01/global-technology-009-somalia-sofia-digital-aviation-licensing/","https://bitcoinversus.tech/2026/12/01/kenya-eu-digital-roadmap-3000-km-aerial-fibre-ai-compute-november-2026/","https://bitcoinversus.tech/2026/12/01/mali-agefau-2027-digital-access-budget-162-localities/"],"videos":["https://www.youtube.com/watch?v=6nX7s68xM-k"]},{"id":53492,"cover":"https://bitcoinversus.tech/wp-content/uploads/2026/12/bv-country-53492-dedup-cover.webp","photos":["https://bitcoinversus.tech/wp-content/uploads/2026/12/bv-country-53492-body-canonical.webp"],"links":["https://bitcoinversus.tech/2026/12/01/kazakhstan-kazakhtelecom-al-farabium-ii-b300-supercomputer-december-2026/","https://bitcoinversus.tech/2026/11/25/syntys-qatar-20mw-ai-data-center-groundbreaking-2026/","https://bitcoinversus.tech/2026/11/28/solaria-uruguay-500mw-data-center-350mw-solar-2026/","https://bitcoinversus.tech/2026/12/01/iran-turkmenistan-kazakhstan-digital-corridor-persian-gulf-november-2026/"],"videos":["https://www.youtube.com/watch?v=VaBVovGHc7A"]},{"id":53493,"cover":"https://bitcoinversus.tech/wp-content/uploads/2026/12/bv-country-53493-dedup-cover.webp","photos":["https://bitcoinversus.tech/wp-content/uploads/2026/12/bv-country-53493-body-canonical.webp"],"links":["https://bitcoinversus.tech/2026/12/12/sri-lanka-grid-battery-storage-1245-mw-tender-december-2026/","https://bitcoinversus.tech/2026/12/12/moldova-vulcanesti-chisinau-400kv-grid-resilience-december-2026/","https://bitcoinversus.tech/2026/12/07/dr-congo-zambia-copperbelt-330kv-interconnector-groundbreaking-december-2026/","https://bitcoinversus.tech/2026/11/28/solaria-uruguay-500mw-data-center-350mw-solar-2026/"],"videos":["https://www.youtube.com/watch?v=hMI7SGr80QY"]},{"id":53613,"cover":"https://bitcoinversus.tech/wp-content/uploads/2026/12/bv-country-53613-canonical-cover.webp","photos":["https://bitcoinversus.tech/wp-content/uploads/2026/12/bv-country-53613-body-canonical.webp"],"links":["https://bitcoinversus.tech/2026/11/29/eritrea-dekemhare-30mw-solar-21mw-october-grid-power-november-2026/","https://bitcoinversus.tech/2026/12/13/zambia-kafue-solar-56-mwp-construction-financial-close-december-2026/","https://bitcoinversus.tech/2026/11/29/eritrea-bitcoin-internet-access-20-percent-esaamlg-november-2026/","https://bitcoinversus.tech/2026/12/12/burkina-faso-pactdigital-1000-rural-localities-broadband-december-2026/"],"videos":["https://upload.wikimedia.org/wikipedia/commons/a/a5/Empowering_Africa-_Solar_Energy.webm"]}]')
+          def get(u):return requests.get(u,timeout=(8,20))
+          mark=Image.open(io.BytesIO(get('https://bitcoinversus.tech/wp-content/uploads/2026/11/bitcoinversus-neon-green-black-watermark.png').content)).convert('RGB').resize((180,60),Image.Resampling.LANCZOS)
+          def asset(p):
+              i,u,kind=p
+              try:
+                  x=get(u); x.raise_for_status();im=Image.open(io.BytesIO(x.content)).convert('RGB');w,h=im.size
+                  d=ImageChops.difference(im.crop((16,h-76,196,h-16)),mark)
+                  print('ASSET '+json.dumps(dict(id=i,kind=kind,url=u,status=x.status_code,size=[w,h],exactWatermark=d.getbbox() is None,sha256=hashlib.sha256(x.content).hexdigest())),flush=True)
+              except Exception as e: print('ASSET_ERROR',i,str(e),flush=True)
+          def link(p):
+              i,u=p
+              try: print('LINK '+json.dumps(dict(id=i,url=u,status=get(u).status_code)),flush=True)
+              except Exception as e: print('LINK_ERROR',i,u,str(e),flush=True)
+          with concurrent.futures.ThreadPoolExecutor(max_workers=10) as e:
+              list(e.map(asset,[(r['id'],r['cover'],'cover') for r in rows]+[(r['id'],u,'photo') for r in rows for u in r['photos']]))
+              list(e.map(link,[(r['id'],u) for r in rows for u in r['links']]))
+          with sync_playwright() as p:
+              b=p.chromium.launch(headless=True,args=['--autoplay-policy=no-user-gesture-required'])
+              for r in rows:
+                  for v in r['videos']:
+                      page=b.new_page(viewport={'width':800,'height':600})
+                      try:
+                          yt='youtube.com' in v
+                          url='https://www.youtube.com/embed/'+v.split('v=')[-1]+'?autoplay=1&mute=1' if yt else v
+                          html='<iframe allow="autoplay; encrypted-media" src="'+url+'" width="720" height="405"></iframe>' if yt else '<video muted controls autoplay width="720" src="'+url+'"></video>'
+                          page.route('https://bitcoinversus.tech/__country_media_qa__',lambda route:route.fulfill(content_type='text/html',body=html))
+                          page.goto('https://bitcoinversus.tech/__country_media_qa__',wait_until='domcontentloaded',timeout=15000)
+                          page.wait_for_timeout(2000); fr=page.frames[-1] if yt else page.main_frame
+                          def state():
+                              return fr.evaluate("()=>{let v=document.querySelector('video');return {time:v?.currentTime||0,ready:v?.readyState||0,paused:v?.paused,text:document.body.innerText.slice(0,200)}}")
+                          try:fr.evaluate("()=>{let v=document.querySelector('video');if(v){v.muted=true;v.play().catch(()=>{})}}")
+                          except:pass
+                          first=state();page.wait_for_timeout(3500);last=state()
+                          print('VIDEO '+json.dumps(dict(id=r['id'],url=v,first=first,last=last,advanced=last['time']>first['time'])),flush=True)
+                      except Exception as e:print('VIDEO_ERROR',r['id'],v,str(e),flush=True)
+                      finally:page.close()
+              b.close()
+          PY
