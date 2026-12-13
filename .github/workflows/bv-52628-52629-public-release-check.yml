@@ -1,0 +1,41 @@
+name: BV 52628 52629 public release check
+on:
+  push:
+    paths:
+      - '.github/workflows/bv-52628-52629-public-release-check.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests beautifulsoup4 pillow
+      - run: |
+          python - <<'PY'
+          import requests, hashlib, io
+          from bs4 import BeautifulSoup
+          from PIL import Image
+          base='https://bitcoinversus.tech/'
+          def get(url):
+              r=requests.get(url, timeout=25, headers={'User-Agent':'BitcoinVersus editorial QA/1.0'})
+              r.raise_for_status()
+              return r
+          mark=Image.open(io.BytesIO(get(base+'wp-content/uploads/2026/11/bitcoinversus-neon-green-black-watermark.png').content)).convert('RGB').resize((180,60),Image.Resampling.LANCZOS)
+          for id,slug,body,title in [
+              (52628,'cloudflare-infire-rust-inference-engine-open-source-december-2026','bv-52628-cloudflarebody-20261213.webp','Cloudflare Open-Sources Infire'),
+              (52629,'silvaco-powerveris-vertical-power-device-layout-simulation-december-2026','bv-52629-silvacobody-20261213.webp','Silvaco Launches PowerVeris')]:
+              u=base+'2026/12/13/'+slug+'/'
+              r=get(u);s=BeautifulSoup(r.text,'html.parser')
+              canonical=s.select_one('link[rel=canonical]')
+              h1=[h.get_text(' ',strip=True) for h in s.select('h1')]
+              print('PUBLIC',id,r.status_code,r.url,canonical.get('href') if canonical else None,any(title in h for h in h1),flush=True)
+              assert r.url==u and canonical and canonical.get('href')==u and any(title in h for h in h1)
+              for name in ['bv-'+str(id)+'-exact-canonical.webp',body]:
+                  raw=get(base+'wp-content/uploads/2026/12/'+name).content
+                  im=Image.open(io.BytesIO(raw)).convert('RGB')
+                  print('ASSET',id,name,im.size,hashlib.sha256(raw).hexdigest(),'CANONICAL_CROP',im.crop((16,im.height-76,196,im.height-16)).tobytes()==mark.tobytes(),flush=True)
+          PY
