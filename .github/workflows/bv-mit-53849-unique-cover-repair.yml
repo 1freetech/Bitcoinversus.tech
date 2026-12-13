@@ -1,0 +1,38 @@
+name: MIT 53849 unique cover repair
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/bv-mit-53849-unique-cover-repair.yml']
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: pip install requests pillow opencv-python-headless
+      - run: |
+          python -u - <<'PY'
+          import requests,io,hashlib,urllib.parse,base64,json,cv2,numpy as np
+          from PIL import Image,ImageOps
+          n='Stacks_(front)_and_cooling_tower_(behind)_of_a_combined_cycle_power_plant.jpg'
+          h=hashlib.md5(n.encode()).hexdigest()
+          def get(u):
+              r=requests.get(u,timeout=35,headers={'User-Agent':'BitcoinVersus.tech editorial QA (https://bitcoinversus.tech/)'});r.raise_for_status();return r.content
+          raw=get('https://bitcoinversus.tech/wp-content/uploads/2026/11/bitcoinversus-neon-green-black-watermark.png')
+          assert hashlib.sha256(raw).hexdigest()=='2bcd079133f8132731679e12769a855759e117be268fb8e6153f7ee888827248'
+          mark=Image.open(io.BytesIO(raw)).convert('RGB').resize((180,60),Image.Resampling.LANCZOS)
+          u='https://upload.wikimedia.org/wikipedia/commons/'+h[0]+'/'+h[:2]+'/'+urllib.parse.quote(n)
+          src=get(u);im=ImageOps.exif_transpose(Image.open(io.BytesIO(src))).convert('RGB')
+          fit=ImageOps.fit(im,(1200,542),Image.Resampling.LANCZOS).quantize(colors=112).convert('RGB')
+          canvas=Image.new('RGB',(1200,630),'black');canvas.paste(fit,(0,0));canvas.paste(mark,(16,554))
+          f=io.BytesIO();canvas.save(f,'WEBP',lossless=True,method=6);b=f.getvalue()
+          a=np.array(Image.open(io.BytesIO(b)).convert('RGB'));m=np.array(mark);scores=cv2.matchTemplate(a,m,cv2.TM_SQDIFF_NORMED);ys,xs=np.where(scores<.00001);pos=[(int(x),int(y)) for x,y in zip(xs,ys) if np.array_equal(a[y:y+60,x:x+180],m)];assert pos==[(16,554)]
+          old=get('https://bitcoinversus.tech/wp-content/uploads/2026/12/bv-53849-research-cover.webp')
+          other=get('https://bitcoinversus.tech/wp-content/uploads/2026/12/bv-52969-licensed-cover.webp')
+          body=get('https://bitcoinversus.tech/wp-content/uploads/2026/12/bv-53849-research-body.webp')
+          assert hashlib.sha256(b).digest() not in [hashlib.sha256(x).digest() for x in [old,other,body]]
+          print('BV_META '+json.dumps(dict(id=53849,sha256=hashlib.sha256(b).hexdigest(),source_sha256=hashlib.sha256(src).hexdigest(),size=len(b),url=u,positions=pos,dimensions=[1200,630],distinct_from_collision=True)))
+          enc=base64.b64encode(b).decode()
+          for k in range(0,len(enc),5000):print('BV_B64 '+str(k//5000)+' '+enc[k:k+5000])
+          PY
