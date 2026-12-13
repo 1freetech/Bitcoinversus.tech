@@ -36,39 +36,41 @@
   ],
   "reconciliation_note": "New standalone primary-news ledger created because no existing canonical primary-news cursor file was located. Previous cursor inferred from WordPress #38250 (semiconductors); historical independent-series assignment not confirmed. Other series untouched.",
   "last_confirmed_publication": {
-    "category_number": 12,
-    "category": "Cybersecurity",
-    "wordpress_id": 53899,
-    "title": "Cybersecurity Agencies Expand Agentic AI Security Guidance With Sandbox Escape Case Study",
-    "url": "https://bitcoinversus.tech/2026/12/13/agentic-ai-security-guidance-harness-sandbox-escape-december-2026/",
+    "category_number": 8,
+    "category": "Data Centers",
+    "wordpress_id": 53903,
+    "title": "Exascale Contracts 1 MW of U.S. Data Center Capacity Across Three Sites for Early 2027",
+    "url": "https://bitcoinversus.tech/2026/12/13/exascale-one-megawatt-three-us-data-center-sites-december-2026/",
     "status": "Published and independently verified with explicit editor-authorized QA exceptions",
-    "archive": "archive/2026/12/2026-12-13-v15.8-primary-12-53899-final-verification.json",
-    "archive_blob": "0af25c8139b246a3bff6b09203fa5d28e18070b1",
+    "archive": "archive/2026/12/2026-12-13-v15.9-rotation12-8-comau-final-verification.json",
+    "archive_blob": "888f0785bd7dc267cde353f52f447007c6a1aa4f",
     "archive_exact_readback": true,
     "verification": {
       "wordpress_status": "publish",
       "signed_out_http": 200,
       "canonical_match": true,
       "headline_match": true,
-      "featured_media": 53931,
-      "body_media": 53955,
+      "featured_media": 53934,
       "three_repository_archives_verified": true,
       "canonical_watermark_exact": true,
-      "public_run": 49181569368,
-      "public_job": 151295453633,
+      "public_run": 49181654854,
+      "public_job": 151295723199,
       "internal_links_http_200": 4
     },
     "limitations": [
-      "Actual playback and English audio not verified; YouTube direct player error 153; official Stanford metadata verified",
-      "Story-specific social multimedia outstanding",
-      "Full responsive QA outstanding",
-      "Exhaustive historical cover comparison incomplete",
-      "Actual delivery to individual social networks not confirmed"
+      "Actual video playback",
+      "English audio",
+      "Story-specific social multimedia",
+      "FiberCop official company video",
+      "Responsive functional QA",
+      "Exhaustive historical cover visual comparison not completed; six covers and six body assets distinct in retest.",
+      "No independently confirmed social network delivery.",
+      "Some external links returned runner 403/timeout; not interpreted as confirmed broken."
     ]
   },
   "next_category": {
-    "number": 11,
-    "name": "Programming"
+    "number": 7,
+    "name": "AI Hardware & GPUs"
   },
   "history": [
     {
@@ -5740,6 +5742,138 @@
         "Exhaustive historical cover comparison incomplete",
         "Actual delivery to individual social networks not confirmed"
       ]
+    },
+    {
+      "category_number": 11,
+      "category": "Programming",
+      "wordpress_id": 53526,
+      "title": "Rust Project Proposes Funding Up to Four Additional Maintainers in Residence for 2027",
+      "url": "https://bitcoinversus.tech/2026/12/13/rust-project-2027-maintainers-in-residence-funding-proposal-december-2026/",
+      "status": "Published and independently verified with explicit editor-authorized QA exceptions",
+      "archive": "archive/2026/12/2026-12-13-v15.9-rotation12-8-comau-final-verification.json",
+      "archive_blob": "888f0785bd7dc267cde353f52f447007c6a1aa4f",
+      "archive_exact_readback": true,
+      "verification": {
+        "wordpress_status": "publish",
+        "signed_out_http": 200,
+        "canonical_match": true,
+        "headline_match": true,
+        "featured_media": 53962,
+        "three_repository_archives_verified": true,
+        "canonical_watermark_exact": true,
+        "public_run": 49181654854,
+        "public_job": 151295723199,
+        "internal_links_http_200": 4
+      },
+      "limitations": [
+        "Actual video playback",
+        "English audio",
+        "Story-specific social multimedia",
+        "FiberCop official company video",
+        "Responsive functional QA",
+        "Exhaustive historical cover visual comparison not completed; six covers and six body assets distinct in retest.",
+        "No independently confirmed social network delivery.",
+        "Some external links returned runner 403/timeout; not interpreted as confirmed broken."
+      ]
+    },
+    {
+      "category_number": 10,
+      "category": "Linux, Windows & Software",
+      "wordpress_id": 53901,
+      "title": "Microsoft’s WSL 3.1 Pre-Release Adds Azure Linux 4 and Expands Container Networking",
+      "url": "https://bitcoinversus.tech/2026/12/13/microsoft-wsl-310-prerelease-azure-linux-4-container-networking-december-2026/",
+      "status": "Published and independently verified with explicit editor-authorized QA exceptions",
+      "archive": "archive/2026/12/2026-12-13-v15.9-rotation12-8-comau-final-verification.json",
+      "archive_blob": "888f0785bd7dc267cde353f52f447007c6a1aa4f",
+      "archive_exact_readback": true,
+      "verification": {
+        "wordpress_status": "publish",
+        "signed_out_http": 200,
+        "canonical_match": true,
+        "headline_match": true,
+        "featured_media": 53928,
+        "three_repository_archives_verified": true,
+        "canonical_watermark_exact": true,
+        "public_run": 49181654854,
+        "public_job": 151295723199,
+        "internal_links_http_200": 4
+      },
+      "limitations": [
+        "Actual video playback",
+        "English audio",
+        "Story-specific social multimedia",
+        "FiberCop official company video",
+        "Responsive functional QA",
+        "Exhaustive historical cover visual comparison not completed; six covers and six body assets distinct in retest.",
+        "No independently confirmed social network delivery.",
+        "Some external links returned runner 403/timeout; not interpreted as confirmed broken."
+      ]
+    },
+    {
+      "category_number": 9,
+      "category": "Networking & Fiber Optics",
+      "wordpress_id": 52616,
+      "title": "FiberCop Passes 15.9 Million Italian Premises With Full Fiber",
+      "url": "https://bitcoinversus.tech/2026/12/13/fibercop-italy-15-9-million-ftth-premises-netbook-december-2026/",
+      "status": "Published and independently verified with explicit editor-authorized QA exceptions",
+      "archive": "archive/2026/12/2026-12-13-v15.9-rotation12-8-comau-final-verification.json",
+      "archive_blob": "888f0785bd7dc267cde353f52f447007c6a1aa4f",
+      "archive_exact_readback": true,
+      "verification": {
+        "wordpress_status": "publish",
+        "signed_out_http": 200,
+        "canonical_match": true,
+        "headline_match": true,
+        "featured_media": 53929,
+        "three_repository_archives_verified": true,
+        "canonical_watermark_exact": true,
+        "public_run": 49181654854,
+        "public_job": 151295723199,
+        "internal_links_http_200": 4
+      },
+      "limitations": [
+        "Actual video playback",
+        "English audio",
+        "Story-specific social multimedia",
+        "FiberCop official company video",
+        "Responsive functional QA",
+        "Exhaustive historical cover visual comparison not completed; six covers and six body assets distinct in retest.",
+        "No independently confirmed social network delivery.",
+        "Some external links returned runner 403/timeout; not interpreted as confirmed broken."
+      ]
+    },
+    {
+      "category_number": 8,
+      "category": "Data Centers",
+      "wordpress_id": 53903,
+      "title": "Exascale Contracts 1 MW of U.S. Data Center Capacity Across Three Sites for Early 2027",
+      "url": "https://bitcoinversus.tech/2026/12/13/exascale-one-megawatt-three-us-data-center-sites-december-2026/",
+      "status": "Published and independently verified with explicit editor-authorized QA exceptions",
+      "archive": "archive/2026/12/2026-12-13-v15.9-rotation12-8-comau-final-verification.json",
+      "archive_blob": "888f0785bd7dc267cde353f52f447007c6a1aa4f",
+      "archive_exact_readback": true,
+      "verification": {
+        "wordpress_status": "publish",
+        "signed_out_http": 200,
+        "canonical_match": true,
+        "headline_match": true,
+        "featured_media": 53934,
+        "three_repository_archives_verified": true,
+        "canonical_watermark_exact": true,
+        "public_run": 49181654854,
+        "public_job": 151295723199,
+        "internal_links_http_200": 4
+      },
+      "limitations": [
+        "Actual video playback",
+        "English audio",
+        "Story-specific social multimedia",
+        "FiberCop official company video",
+        "Responsive functional QA",
+        "Exhaustive historical cover visual comparison not completed; six covers and six body assets distinct in retest.",
+        "No independently confirmed social network delivery.",
+        "Some external links returned runner 403/timeout; not interpreted as confirmed broken."
+      ]
     }
   ],
   "supplemental_publications": [
@@ -7026,6 +7160,40 @@
       ],
       "editor_authorization": "Publish now",
       "rotation_role": "Supplemental; #22 primary already fulfilled by 51585"
+    },
+    {
+      "category_number": 13,
+      "category": "Robotics & Automation",
+      "wordpress_id": 53785,
+      "title": "Comau Plans AI Trials for Battery Busbar Welding and Factory Parts Picking",
+      "url": "https://bitcoinversus.tech/2026/12/13/comau-battery-busbar-welding-robot-kitting-eurofmx-grail-december-2026/",
+      "status": "Published and independently verified with explicit editor-authorized QA exceptions",
+      "archive": "archive/2026/12/2026-12-13-v15.9-rotation12-8-comau-final-verification.json",
+      "archive_blob": "888f0785bd7dc267cde353f52f447007c6a1aa4f",
+      "archive_exact_readback": true,
+      "verification": {
+        "wordpress_status": "publish",
+        "signed_out_http": 200,
+        "canonical_match": true,
+        "headline_match": true,
+        "featured_media": 53930,
+        "three_repository_archives_verified": true,
+        "canonical_watermark_exact": true,
+        "public_run": 49181654854,
+        "public_job": 151295723199,
+        "internal_links_http_200": 4
+      },
+      "limitations": [
+        "Actual video playback",
+        "English audio",
+        "Story-specific social multimedia",
+        "FiberCop official company video",
+        "Responsive functional QA",
+        "Exhaustive historical cover visual comparison not completed; six covers and six body assets distinct in retest.",
+        "No independently confirmed social network delivery.",
+        "Some external links returned runner 403/timeout; not interpreted as confirmed broken."
+      ],
+      "rotation_effect": "Supplemental only; primary #13 fulfilled by 53896; no cursor advancement."
     }
   ],
   "authorized_skips": [
@@ -7855,5 +8023,5 @@
     "rule": "No company is categorically excluded, including AWS and Amazon. Historical exclusion records remain factual."
   },
   "direction": "descending",
-  "rotation_status": "Reconciled verified contiguous #19–#15 publication, exact source and final verification archives in three repositories. Solar desktop retry passed; scoped exceptions retained. Next #14 Energy & Power."
+  "rotation_status": "v15.9 verified contiguous #12–#8; concurrent #12 preserved, #11–#8 independently verified and archived; supplemental Comau no cursor effect. Next #7 AI Hardware & GPUs."
 }
