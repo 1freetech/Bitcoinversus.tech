@@ -1,0 +1,88 @@
+name: BV 52368 52369 final live native video QA
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/bv-52368-52369-live-super-qa.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - run: pip install requests playwright pillow
+      - run: python -m playwright install chromium
+      - run: |
+          python - <<'PY'
+          import json,requests,io,hashlib
+          from PIL import Image
+          from concurrent.futures import ThreadPoolExecutor
+          base='https://bitcoinversus.tech/wp-content/uploads/2026/12/'
+          mark=Image.open(io.BytesIO(requests.get('https://bitcoinversus.tech/wp-content/uploads/2026/11/bitcoinversus-neon-green-black-watermark.png',timeout=25).content)).convert('RGB').resize((180,60),Image.Resampling.LANCZOS)
+          for id in (52368,52369):
+            for suffix in ('pdf-research-cover-canonical','context-photo-canonical','smartchart-research'):
+              asset=base+f'bv-{id}-{suffix}.webp'
+              try:
+                r=requests.get(asset,timeout=20);r.raise_for_status();im=Image.open(io.BytesIO(r.content)).convert('RGB');w,h=im.size
+                crop=im.crop((16,h-76,196,h-16));eq=crop.tobytes()==mark.tobytes()
+                print('BV_VISUAL '+json.dumps({'id':id,'asset':asset,'width':w,'height':h,'sha256':hashlib.sha256(r.content).hexdigest(),'watermark_exact_at_16':eq}),flush=True)
+              except Exception as e:print('BV_VISUAL_ERROR '+str(e),flush=True)
+          from playwright.sync_api import sync_playwright
+          from concurrent.futures import ThreadPoolExecutor
+          rows=[(52368,'https://bitcoinversus.tech/?p=52368',35,'assets.vast-eden.ai'),(52369,'https://bitcoinversus.tech/?p=52369',16,'upload.wikimedia.org')]
+          def test(pair):
+            (id,url,pages,host),width=pair
+            row={'id':id,'width':width,'pass':False}
+            try:
+              with sync_playwright() as p:
+                b=p.chromium.launch(args=['--no-sandbox','--autoplay-policy=no-user-gesture-required'])
+                ctx=b.new_context(viewport={'width':width,'height':844 if width==390 else 900},is_mobile=width==390,has_touch=width==390,device_scale_factor=1)
+                page=ctx.new_page();r=page.goto(url,wait_until='domcontentloaded',timeout=45000);row['http']=r.status
+                row['final_url']=page.url;row['canonical']=page.locator('link[rel=canonical]').get_attribute('href');row['overflow']=page.evaluate('document.documentElement.scrollWidth>innerWidth')
+                v=page.locator('figure.wp-block-video video[src*="'+host+'"]').first;v.scroll_into_view_if_needed(timeout=15000);row['source']=v.get_attribute('src')
+                v.evaluate("(v)=>{v.muted=true;v.play().catch(()=>{})}")
+                page.wait_for_timeout(8500)
+                a=v.evaluate('(v)=>({t:v.currentTime,ready:v.readyState,paused:v.paused,duration:v.duration,audio:v.webkitAudioDecodedByteCount,video:v.webkitVideoDecodedByteCount,error:v.error?.message})')
+                page.wait_for_timeout(3000)
+                z=v.evaluate('(v)=>({t:v.currentTime,ready:v.readyState,paused:v.paused,audio:v.webkitAudioDecodedByteCount,video:v.webkitVideoDecodedByteCount,error:v.error?.message})')
+                row.update({'start':a,'end':z,'video_pass':z['t']-a['t']>1 and z['ready']>=2 and z['audio']>0 and z['video']>0})
+                page.screenshot(path=f'{id}-{width}-native-video.png');v.evaluate('(v)=>v.pause()')
+                loc=page.locator('iframe[src*="docs.google.com/viewer"]').first;loc.scroll_into_view_if_needed(timeout=15000);page.wait_for_timeout(13000);f=loc.content_frame
+                row['pdf_text']=f.locator('body').inner_text(timeout=15000)[:180]
+                expr="""() => {const e=[...document.querySelectorAll('*')].filter(e=>e.clientHeight>100&&e.scrollHeight>e.clientHeight+100&&['auto','scroll'].includes(getComputedStyle(e).overflowY)).sort((a,b)=>(b.scrollHeight-b.clientHeight)-(a.scrollHeight-a.clientHeight))[0];if(!e)return null;let r=e.getBoundingClientRect();return {top:e.scrollTop,height:e.clientHeight,total:e.scrollHeight,x:r.x+r.width/2,y:r.y+r.height/2}}"""
+                before=f.locator('body').evaluate('(e)=>('+expr+')()');row['pdf_before']=before
+                if before and width==390:
+                  rect=loc.bounding_box();x=rect['x']+before['x'];y=min(750,rect['y']+before['y']+160)
+                  cdp=ctx.new_cdp_session(page)
+                  for swipe in range(4):
+                    cdp.send('Input.dispatchTouchEvent',{'type':'touchStart','touchPoints':[{'x':x,'y':y}]})
+                    for k in range(1,13):
+                      cdp.send('Input.dispatchTouchEvent',{'type':'touchMove','touchPoints':[{'x':x,'y':y-k*25}]});page.wait_for_timeout(25)
+                    cdp.send('Input.dispatchTouchEvent',{'type':'touchEnd','touchPoints':[]});page.wait_for_timeout(500)
+                elif before:
+                  rect=loc.bounding_box();page.mouse.move(rect['x']+before['x'],rect['y']+before['y']);page.mouse.wheel(0,1100);page.wait_for_timeout(1500)
+                after=f.locator('body').evaluate('(e)=>('+expr+')()');row['pdf_after']=after
+                row['pdf_pass']=bool(before and after and after['top']-before['top']>=500 and str(pages) in row['pdf_text'])
+                row['pass']=row['http']==200 and row['canonical']==row['final_url'] and not row['overflow'] and row['video_pass'] and row['pdf_pass']
+                page.screenshot(path=f'{id}-{width}-pdf.png')
+                social=page.locator('iframe[src*="platform.twitter.com"],iframe[src*="platform.x.com"],iframe[src*="embed.bsky.app"],iframe[id*="twitter-widget"]').first
+                try:
+                  social.scroll_into_view_if_needed(timeout=18000);page.wait_for_timeout(4000)
+                  box=social.bounding_box();body=social.content_frame.locator('body').inner_text(timeout=10000)
+                  row['social']={'src':social.get_attribute('src'),'box':box,'text':body[:500]}
+                  row['social_pass']=bool(box and box['height']>100 and ('EdenLive' in body if id==52368 else 'Shaffer' in body or 'charging' in body.lower()))
+                  page.screenshot(path=f'{id}-{width}-social.png')
+                except Exception as e:row['social_pass']=False;row['social_error']=str(e)[:300]
+                row['images']=page.locator('article img').evaluate_all("(xs)=>xs.map(x=>({src:x.currentSrc,complete:x.complete,w:x.naturalWidth,h:x.naturalHeight})).filter(x=>x.src.includes('bv-523'))")
+                row['pass']=row['pass'] and row['social_pass']
+                b.close()
+            except Exception as e:row['error']=str(e)[:500]
+            print('BV_FINAL '+json.dumps(row),flush=True)
+          with ThreadPoolExecutor(max_workers=4) as pool:list(pool.map(test,[(r,w) for r in rows for w in [390,1280]]))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: native-video-and-pdf-live-screenshots
+          path: '*.png'
