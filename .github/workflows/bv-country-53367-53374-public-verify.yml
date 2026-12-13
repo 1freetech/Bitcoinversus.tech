@@ -1,0 +1,36 @@
+name: Verify five published country stories
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/bv-country-53367-53374-public-verify.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests beautifulsoup4 pillow
+      - run: |
+          python - <<'PY'
+          import requests,json,concurrent.futures,hashlib,io
+          from bs4 import BeautifulSoup
+          from PIL import Image
+          base='https://bitcoinversus.tech/2026/12/13/'
+          posts=[(53367,'zambia-kafue-solar-56-mwp-construction-financial-close-december-2026','831801500','zambia-university-solar-context-53367-cover-recovered.webp'),(53369,'namibia-oryx-fibre-swakopmund-windhoek-railway-backbone-december-2026','3153ChHeOMg','namibia-oryx-fibre-53369-cover-recovered.webp'),(53371,'chad-95-technology-specialists-government-digital-administration-december-2026','-jgOTqBOdwk','chad-computer-lab-53371-cover-recovered.webp'),(53372,'qatar-kahramaa-data-center-hardware-support-renewal-tender-december-2026','Q47rGg8P4F8','country-53372-replacement-cover.webp'),(53374,'kazakhstan-germany-data-center-energy-efficiency-pue-water-december-2026','8M3MciEmC5c','country-53374-replacement-cover.webp')]
+          def check(row):
+              id,slug,vid,cover=row
+              url=base+slug+'/'
+              try:
+                  r=requests.get(url,timeout=20,headers={'User-Agent':'Mozilla/5.0'})
+                  s=BeautifulSoup(r.text,'html.parser')
+                  c=s.find('link',rel='canonical')
+                  h=s.find('h1')
+                  return dict(id=id,http=r.status_code,url=r.url,canonical=c.get('href') if c else None,headline=h.get_text(' ',strip=True) if h else None,video_reference=vid in r.text,cover_reference=cover in r.text,scope='signed-out HTTP HTML only')
+              except Exception as e:return dict(id=id,error=str(e))
+          for row in concurrent.futures.ThreadPoolExecutor(max_workers=5).map(check,posts):print('PUBLIC '+json.dumps(row),flush=True)
+          PY
