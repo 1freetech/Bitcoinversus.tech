@@ -1,0 +1,4 @@
+# GODLAW — Wikimedia Commons first for sports photography
+Effective 2026-12-13; applies to Content Engineer v15.4 FULL and all successors.
+
+Search Wikimedia Commons first for all sports story and ranking covers and photographic body assets. Verify each individual file's license permits intended commercial use and modifications, and record photographer, source page, license link, date, subject and edits. Prefer authentic respectful action photographs, accurate team uniforms and historical context. Do not use humiliating frames of ranked athletes. If Commons has no suitable licensed image, use other verified appropriately licensed authentic sources. Do not infer image rights from availability. Maintain unique 1200×630 WebP covers, exactly one canonical bottom-left watermark, no duplicate cover within article, and italicized attribution captions.
