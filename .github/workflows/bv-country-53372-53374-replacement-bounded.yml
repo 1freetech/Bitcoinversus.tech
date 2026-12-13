@@ -1,0 +1,41 @@
+name: Country replacement cover bounded transfer
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/bv-country-53372-53374-replacement-bounded.yml']
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install Pillow requests
+      - run: |
+          python - <<'PY'
+          import hashlib,urllib.parse,io,base64,json,requests
+          from PIL import Image,ImageOps
+          def get(u):
+              r=requests.get(u,headers={'User-Agent':'BitcoinVersus.tech editorial QA/1.0 (https://bitcoinversus.tech/)'},timeout=20);r.raise_for_status();return r.content
+          raw=get('https://bitcoinversus.tech/wp-content/uploads/2026/11/bitcoinversus-neon-green-black-watermark.png')
+          assert hashlib.sha256(raw).hexdigest()=='2bcd079133f8132731679e12769a855759e117be268fb8e6153f7ee888827248'
+          mark=Image.open(io.BytesIO(raw)).convert('RGB').resize((180,60),Image.Resampling.LANCZOS)
+          for k,n in [('53372','Datacenter Rack.jpg'),('53374','Data center roof.jpg')]:
+              n=n.replace(' ','_');h=hashlib.md5(n.encode()).hexdigest()
+              original=get('https://upload.wikimedia.org/wikipedia/commons/'+h[0]+'/'+h[:2]+'/'+urllib.parse.quote(n))
+              im=ImageOps.exif_transpose(Image.open(io.BytesIO(original))).convert('RGB')
+              fit=ImageOps.contain(im,(1200,538),Image.Resampling.LANCZOS)
+              canvas=Image.new('RGB',(1200,630),'black')
+              canvas.paste(fit.quantize(colors=192).convert('RGB'),((1200-fit.width)//2,(538-fit.height)//2))
+              canvas.paste(mark,(16,554))
+              f=io.BytesIO();canvas.save(f,'WEBP',lossless=True);b=f.getvalue()
+              dec=Image.open(io.BytesIO(b)).convert('RGB')
+              assert dec.size==(1200,630) and dec.crop((16,554,196,614)).tobytes()==mark.tobytes()
+              assert len(b)<650000
+              print('BV_META '+json.dumps(dict(id=k,sha256=hashlib.sha256(b).hexdigest(),size=len(b),source_sha256=hashlib.sha256(original).hexdigest())),flush=True)
+              enc=base64.b64encode(b).decode()
+              for i in range(0,len(enc),6000):print('BV_B64 '+k+' '+str(i//6000)+' '+enc[i:i+6000],flush=True)
+          PY
