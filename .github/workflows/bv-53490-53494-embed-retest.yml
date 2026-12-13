@@ -18,8 +18,9 @@ jobs:
       - run: |
           python - <<'PY'
           import json,concurrent.futures
+          from urllib.parse import urlparse,parse_qs
           from playwright.sync_api import sync_playwright
-          videos={'53490':'FbICd62NM50','53491':'9WsjRx-QkMk','53492':'VaBVovGHc7A','53493':'Z7eAKn0MUnA','53494':'QyWhH_HVfVo'}
+          videos={'53492':'xc3ls52'}
           social={'53490':'2131064937589899376','53491':'2129577675656167483'}
           def test(kind,key,id):
               out={'type':kind,'post':key,'id':id}
@@ -29,22 +30,31 @@ jobs:
                       p=b.new_page(viewport={'width':1000,'height':800})
                       u='https://bitcoinversus.tech/__qa_country_embed_harness__'
                       if kind=='video':
-                          html='<iframe width="800" height="450" allow="autoplay; encrypted-media" src="https://www.youtube.com/embed/'+id+'?autoplay=1&mute=1&origin=https%3A%2F%2Fbitcoinversus.tech"></iframe>'
+                          html='<iframe width="800" height="450" allow="autoplay; encrypted-media" src="https://www.dailymotion.com/embed/video/'+id+'?autoplay=1&mute=1"></iframe>'
                       else:
                           html='<blockquote class="twitter-tweet"><a href="https://twitter.com/i/status/'+id+'">View post</a></blockquote><script async src="https://platform.twitter.com/widgets.js"></script>'
                       p.route(u,lambda r:r.fulfill(status=200,content_type='text/html',body=html))
                       p.goto(u,wait_until='domcontentloaded',timeout=15000)
                       p.wait_for_timeout(7000)
                       if kind=='video':
-                          f=next(x for x in p.frames if 'youtube.com/embed/' in x.url)
+                          f=next(x for x in p.frames if 'dailymotion.com/embed/' in x.url)
                           state=lambda:f.evaluate("()=>{let v=document.querySelector('video');return {t:v?.currentTime||0,ready:v?.readyState||0,paused:v?.paused,text:document.body.innerText.slice(0,250)}}")
                           a=state();f.evaluate("()=>{let v=document.querySelector('video');if(v){v.muted=true;v.play().catch(()=>{})}}");p.wait_for_timeout(4500);z=state()
                           out.update(before=a,after=z,advanced=z['t']>a['t'])
                       else:
                           frames=[f.url for f in p.frames];out['frames']=frames
-                          f=next((f for f in p.frames if 'twitter.com' in f.url and 'tweet' in f.url),None)
-                          if f: out['text']=f.locator('body').inner_text(timeout=4000)[:500]
-                          out['native_rendered']=bool(f and len(out.get('text',''))>40)
+                          f=None
+                          for _ in range(8):
+                              f=next((f for f in p.frames if urlparse(f.url).hostname=='platform.twitter.com' and urlparse(f.url).path.lower().endswith('/embed/tweet.html') and parse_qs(urlparse(f.url).query).get('id')==[id]),None)
+                              if f:
+                                  out['text']=f.locator('body').inner_text(timeout=4000)[:1500]
+                                  low=out['text'].casefold()
+                                  expected=('antel' in low and ('fibra' in low or '500' in low)) if key=='53490' else ('igad' in low and ('digital' in low or 'eardip' in low))
+                                  if expected: break
+                              p.wait_for_timeout(2000)
+                          out['exact_frame']=bool(f)
+                          out['native_rendered']=bool(f and expected)
+                          if f: out['status_links']=f.locator('a').evaluate_all("(els)=>els.map(a=>a.href).filter(u=>u.includes('/status/')).slice(0,6)")
                       b.close()
               except Exception as e:out['error']=str(e)
               return out
