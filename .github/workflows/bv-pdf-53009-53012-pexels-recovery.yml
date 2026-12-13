@@ -1,0 +1,79 @@
+name: PDF batch licensed photo recovery
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/bv-pdf-53009-53012-pexels-recovery.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests pillow
+      - run: |
+          python - <<'PY'
+          import requests, io, hashlib, base64, json, concurrent.futures
+          from PIL import Image,ImageOps,ImageDraw,ImageFont
+          def get(u):
+              r=requests.get(u,headers={'User-Agent':'Mozilla/5.0'},timeout=30);r.raise_for_status();return r.content
+          raw=get('https://bitcoinversus.tech/wp-content/uploads/2026/11/bitcoinversus-neon-green-black-watermark.png')
+          assert hashlib.sha256(raw).hexdigest()=='2bcd079133f8132731679e12769a855759e117be268fb8e6153f7ee888827248'
+          mark=Image.open(io.BytesIO(raw)).convert('RGB').resize((180,60),Image.Resampling.LANCZOS)
+          inputs=[(53009,'cover',12903273),(53009,'photo',8296985),(53010,'cover',29439338),(53010,'photo',13699258),(53011,'cover',34936063),(53011,'photo',10674608),(53012,'cover',37605911),(53012,'photo',6466141)]
+          def output(post,key,canvas,source):
+              size=canvas.size;xy=(16,size[1]-76)
+              canvas=canvas.quantize(colors=256).convert('RGB');canvas.paste(mark,xy)
+              buf=io.BytesIO();canvas.save(buf,'WEBP',lossless=True,method=6);data=buf.getvalue()
+              check=Image.open(io.BytesIO(data)).convert('RGB')
+              assert check.crop((xy[0],xy[1],xy[0]+180,xy[1]+60)).tobytes()==mark.tobytes()
+              open(f'{post}-{key}.webp','wb').write(data)
+              return post,key,{'post':post,'key':key,'source':source,'size':size,'bytes':len(data),'sha256':hashlib.sha256(data).hexdigest()},data
+          def render(item):
+              post,key,i=item
+              try:
+                  u=f'https://images.pexels.com/photos/{i}/pexels-photo-{i}.jpeg?auto=compress&cs=tinysrgb&w=1600'
+                  im=ImageOps.exif_transpose(Image.open(io.BytesIO(get(u)))).convert('RGB')
+                  size=(1200,630) if key=='cover' else (1200,760)
+                  canvas=Image.new('RGB',size,'black')
+                  pic=ImageOps.fit(im,(1200,size[1]-80),method=Image.Resampling.LANCZOS)
+                  canvas.paste(pic,(0,0))
+                  return output(post,key,canvas,f'https://www.pexels.com/photo/{i}/')
+              except Exception as e:
+                  return post,key,{'post':post,'key':key,'error':str(e)},None
+          def emit(result):
+              post,key,meta,data=result
+              print('BV_META '+json.dumps(meta),flush=True)
+              if data:
+                  b64=base64.b64encode(data).decode()
+                  for i in range(0,len(b64),8000):print(f'BV_B64 {post} {key} {i//8000} '+b64[i:i+8000],flush=True)
+          with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
+              for res in pool.map(render,inputs):emit(res)
+          font='/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf'
+          bold='/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf'
+          def chart(post,title,subtitle,labels,vals,maximum,suffix,source):
+              im=Image.new('RGB',(1200,700),'black');d=ImageDraw.Draw(im)
+              d.text((48,35),title,font=ImageFont.truetype(bold,40),fill='white')
+              d.text((48,96),subtitle,font=ImageFont.truetype(font,23),fill='#E6E6E6')
+              x0,x1=345,1060; top=180; gap=min(100,350//len(vals));f=ImageFont.truetype(font,27)
+              for idx,(label,value) in enumerate(zip(labels,vals)):
+                  y=top+idx*gap
+                  d.text((48,y+8),label,font=f,fill='white')
+                  w=round((x1-x0)*value/maximum)
+                  if w:d.rectangle((x0,y,x0+w,y+48),fill='#39FF14' if idx==0 else '#FF941F')
+                  d.text((min(x0+w+12,1085),y+8),f'{value:g}{suffix}',font=f,fill='white')
+              d.line((x0,top-12,x0,top+gap*len(vals)-15),fill='#E6E6E6',width=2)
+              d.text((48,580),source,font=ImageFont.truetype(font,21),fill='#E6E6E6')
+              return output(post,'chart',im,source)
+          emit(chart(53009,'Strict enterprise task success','Frontier-model trials, by difficulty tier',['Tier 1','Tier 2','Tier 3','Tier 4'],[94.4,83.3,44.4,0],100,'%', 'Source: DeepWork, arXiv:2612.08483v1'))
+          emit(chart(53010,'RallyTT motion sequences','Dataset composition; number of recorded sequences',['Single-player','Paired-player'],[424,1089],1200,'','Source: RallyTT, arXiv:2612.14158v1, Figure 3'))
+          emit(chart(53011,'Cultural heritage retrieval','Mean recall over four cutoffs; in-distribution split',['Refined text','Original text'],[45.68,12.26],100,'%', 'Source: Xu & Leiva, arXiv:2612.11049v1, Table 5'))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pdf-licensed-media
+          path: '*.webp'
