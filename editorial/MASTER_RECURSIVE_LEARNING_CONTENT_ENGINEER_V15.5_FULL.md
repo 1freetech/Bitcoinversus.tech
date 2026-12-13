@@ -635,6 +635,11 @@ Retrieve canonical footer assets and wording rather than reconstructing them fro
 
 Avoid unnecessary duplicated footer components.
 
+### 24A. Template-owned social rows — LT-0231 prevention GODLAW (2026-12-13)
+
+Before creating, editing, or publishing any story or lesson, retrieve the effective single-post template and its current branded social-row ownership. When the template provides the five-platform follow rows, do not insert additional branded follow rows into article-body Gutenberg markup. The default `bsoj//single` template owns one `bv-social-under-cover` row and one `bv-social-after-story` row. Preserve exactly one visible row below the cover and one after the story, in X → LinkedIn → Facebook → Instagram → YouTube order, using the current verified template destinations. Do not duplicate shared header/footer follow rows, hard-code stale profile URLs, or confuse branded follow links with legitimate story-specific social-media embeds. Retain the canonical editorial footer, donation material, and all relevant native story embeds. For templates without those rows, establish ownership before inserting anything; do not assume the default. Super QA must inspect both saved body and effective template, then count and check actual rendered visible rows on desktop and mobile, including header/footer visibility and placement. If rendering cannot be verified, disclose it as outstanding, not passed. Repair only redundant branded rows, not legitimate embedded social posts. Applies to every future story, lesson, category, and prompt version; supersedes conflicting instructions to add branded rows to individual post bodies. Reference: https://github.com/1freetech/LieTracker/blob/main/incidents/2026-12-13-LT-0231-52752-duplicate-social-row.md.
+
+
 ## 25. Buttons and interaction law
 
 Distinguish article buttons from execution buttons.
