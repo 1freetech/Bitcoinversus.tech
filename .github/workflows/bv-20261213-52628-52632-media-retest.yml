@@ -1,0 +1,67 @@
+name: BV 52628-52632 unique cover retest
+on:
+  push:
+    paths:
+      - '.github/workflows/bv-20261213-52628-52632-media-retest.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests pillow beautifulsoup4 playwright matplotlib
+      - run: playwright install --with-deps chromium
+      - run: |
+          python - <<'PY'
+          import requests,io,hashlib,base64,json,re,urllib.parse
+          from PIL import Image,ImageOps
+          import matplotlib
+          matplotlib.use('Agg')
+          import matplotlib.pyplot as plt
+          from bs4 import BeautifulSoup
+          from playwright.sync_api import sync_playwright
+          from concurrent.futures import ThreadPoolExecutor
+          base='https://bitcoinversus.tech/'
+          def get(u):
+              r=requests.get(u,timeout=25,headers={'User-Agent':'BitcoinVersus editorial QA/1.0 (contact: https://bitcoinversus.tech/)'});r.raise_for_status();return r
+          mark=Image.open(io.BytesIO(get(base+'wp-content/uploads/2026/11/bitcoinversus-neon-green-black-watermark.png').content)).convert('RGB').resize((180,60),Image.Resampling.LANCZOS)
+          def emit(id,im):
+              im.paste(mark,(16,im.height-76));b=io.BytesIO();im.save(b,format='WEBP',lossless=True,method=5);raw=b.getvalue();assert Image.open(io.BytesIO(raw)).convert('RGB').crop((16,im.height-76,196,im.height-16)).tobytes()==mark.tobytes()
+              print('COVER',id,hashlib.sha256(raw).hexdigest(),im.size,len(raw),flush=True)
+              s=base64.b64encode(raw).decode()
+              for i in range(0,len(s),3000):print('B64',id,i,s[i:i+3000],flush=True)
+          for id,f in [(52628,'NVIDIA GPU workstation.webp'),(52630,'Avalon ASIC A3255 chip.jpg')]:
+              try:
+                  f=f.replace(' ','_');m=hashlib.md5(f.encode()).hexdigest();u='https://upload.wikimedia.org/wikipedia/commons/'+m[0]+'/'+m[:2]+'/'+urllib.parse.quote(f)
+                  j=get('https://commons.wikimedia.org/w/api.php?action=query&titles='+urllib.parse.quote('File:'+f)+'&prop=imageinfo&iiprop=extmetadata&format=json').json();meta=next(iter(j['query']['pages'].values()))['imageinfo'][0]['extmetadata'];print('LICENSE',id,json.dumps({k:meta.get(k,{}).get('value','') for k in ['Artist','LicenseShortName','LicenseUrl','ImageDescription']})[:3000],flush=True)
+                  src=Image.open(io.BytesIO(get(u).content)).convert('RGB');emit(id,ImageOps.fit(src,(1200,630),method=Image.Resampling.LANCZOS))
+              except Exception as e:print('COVER_FAIL',id,str(e),flush=True)
+          try:
+              fig,ax=plt.subplots(figsize=(12,7.2),dpi=100);fig.patch.set_facecolor('#080808');ax.set_facecolor('#080808')
+              days=['Dec 7','Dec 8','Dec 9','Dec 10','Dec 11'];values=[214,418.2,177.1,-40.8,-197.2]
+              ax.bar(days,values,color=['#39ff14' if x>=0 else '#ff6565' for x in values],width=.6);ax.axhline(0,color='#8d8d8d',lw=1)
+              ax.set_title('US spot Bitcoin ETF daily net flows',color='white',fontsize=21,pad=22);ax.set_ylabel('USD millions',color='white',fontsize=13);ax.tick_params(colors='white',labelsize=12)
+              for x,y in enumerate(values):ax.text(x,y+(15 if y>0 else -15),f'{y:+.1f}',ha='center',va='bottom' if y>0 else 'top',color='white',fontsize=12)
+              ax.set_ylim(-260,490);ax.grid(axis='y',alpha=.18,color='white');ax.set_axisbelow(True)
+              for sp in ax.spines.values():sp.set_visible(False)
+              fig.text(.5,.075,'Dec 7–11, 2026 | Weekly net +$571.3M | Source: Farside Investors',ha='center',color='white',fontsize=13)
+              fig.subplots_adjust(left=.12,right=.95,top=.85,bottom=.2);b=io.BytesIO();fig.savefig(b,format='png',dpi=100);emit(526320,Image.open(io.BytesIO(b.getvalue())).convert('RGB'))
+          except Exception as e:print('CHART_FAIL',str(e),flush=True)
+          candidates={52628:('iframe','https://iframe.cloudflarestream.com/9c5ee26758f02a91399febde1a2b64d4?autoplay=true&muted=true&controls=true'),52629:('native','https://silvaco.com/dynamicweb/jsp/downloads/DownloadDocStepsAction.do?req=silen-download&nm=2026_Accelerating_Next_Gen_Power_Technologies_recording_v2.mp4'),52631:('iframe','https://www.youtube-nocookie.com/embed/HM4Hp3SxI7s?autoplay=1&mute=1'),52632:('native','https://dwu7l6as21h3p.cloudfront.net/iSharesBitcoinEducationalVideo-642.720p.wide.mp4')}
+          def test(item):
+              id,w=item;typ,url=candidates[id]
+              try:
+                  with sync_playwright() as p:
+                      browser=p.chromium.launch(headless=True,args=['--no-sandbox','--autoplay-policy=no-user-gesture-required'])
+                      page=browser.new_page(viewport={'width':w,'height':800})
+                      if typ=='native':page.set_content('<video controls muted preload="auto" style="width:100%" src="'+url.replace('&','&amp;')+'"></video>')
+                      else:page.goto(url,wait_until='domcontentloaded',timeout=30000)
+                      v=page.locator('video').first;v.wait_for(state='attached',timeout=15000);v.evaluate('(v)=>{v.muted=true;v.play().catch(()=>{})}');page.wait_for_timeout(7000)
+                      print('PLAY',id,w,v.evaluate('(v)=>({time:v.currentTime,ready:v.readyState,audio:v.webkitAudioDecodedByteCount,src:v.currentSrc})'),flush=True);browser.close()
+              except Exception as e:print('PLAY_FAIL',id,w,str(e),flush=True)
+          with ThreadPoolExecutor(max_workers=4) as pool:list(pool.map(test,[(id,w) for id in candidates for w in (390,1280)]))
+          PY
