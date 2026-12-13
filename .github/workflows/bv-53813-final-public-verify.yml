@@ -1,0 +1,42 @@
+name: BV 53813 independent public release verification
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/bv-53813-final-public-verify.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests beautifulsoup4 pillow
+      - run: |
+          python - <<'PY'
+          import requests,hashlib,io,json
+          from bs4 import BeautifulSoup
+          from PIL import Image
+          root='https://bitcoinversus.tech'
+          url=root+'/2026/12/13/martin-bakole-deontay-wilder-third-round-tko-compubox-december-2026/'
+          headers={'User-Agent':'BitcoinVersus.tech independent release verification'}
+          r=requests.get(root+'/wp-json/wp/v2/posts/53813',headers=headers,timeout=25);r.raise_for_status();p=r.json()
+          assert p['id']==53813 and p['status']=='publish' and p['featured_media']==53831 and 67 in p['categories'] and not p['sticky']
+          print('PUBLIC_API',r.status_code,json.dumps({k:p[k] for k in ['id','status','link','featured_media','categories','sticky']}),flush=True)
+          r=requests.get(url,headers=headers,timeout=25);r.raise_for_status();s=BeautifulSoup(r.text,'html.parser')
+          canon=s.find('link',rel='canonical');assert canon and canon.get('href')==url
+          assert any('Martin Bakole Stops Deontay Wilder' in h.get_text() for h in s.select('h1'))
+          for token in ['53813-wilder-2018-licensed-archival-cover','53813-bakole-wilder-cumulative-punch-smartchart','d_JIPhIXIi0','2131557944210620480','CC BY-SA 2.0']:assert token in r.text,token
+          print('PUBLIC_PAGE',r.status_code,'canonical headline cover chart YouTube X and credit present',flush=True)
+          raw=requests.get(root+'/wp-content/uploads/2026/11/bitcoinversus-neon-green-black-watermark.png',headers=headers,timeout=25);raw.raise_for_status()
+          assert hashlib.sha256(raw.content).hexdigest()=='2bcd079133f8132731679e12769a855759e117be268fb8e6153f7ee888827248'
+          mark=Image.open(io.BytesIO(raw.content)).convert('RGB').resize((180,60),Image.Resampling.LANCZOS)
+          for name,expected in [('53813-wilder-2018-licensed-archival-cover.webp','1d30117fa25b8a3cb8f53d27558047fce85fb718cf3b7605d1c2d551b9e00873'),('53813-bakole-wilder-cumulative-punch-smartchart.webp','ab53acc81a4b44f23d506f02d1084f215bca9f91973af32eb47ce53107cd49f2')]:
+              a=requests.get(root+'/wp-content/uploads/2026/12/'+name,headers=headers,timeout=25);a.raise_for_status()
+              im=Image.open(io.BytesIO(a.content));h=hashlib.sha256(a.content).hexdigest()
+              assert h==expected and im.size==(1200,630) and im.format=='WEBP' and im.convert('RGB').crop((16,554,196,614)).tobytes()==mark.tobytes()
+              print('PUBLIC_MEDIA',a.status_code,name,h,im.size,flush=True)
+          PY
