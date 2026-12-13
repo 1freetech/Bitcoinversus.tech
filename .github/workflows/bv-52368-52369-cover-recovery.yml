@@ -1,0 +1,37 @@
+name: BV 52368 52369 licensed cover recovery
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/bv-52368-52369-cover-recovery.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  covers:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: pip install requests pillow
+      - run: |
+          python - <<'PY'
+          import requests,io,hashlib,base64,json,urllib.parse
+          from PIL import Image,ImageOps
+          def get(u):
+            r=requests.get(u,headers={'User-Agent':'BitcoinVersus.tech editorial QA (https://bitcoinversus.tech/)'},timeout=35);r.raise_for_status();return r.content
+          mark=get('https://bitcoinversus.tech/wp-content/uploads/2026/11/bitcoinversus-neon-green-black-watermark.png')
+          assert hashlib.sha256(mark).hexdigest()=='2bcd079133f8132731679e12769a855759e117be268fb8e6153f7ee888827248'
+          mark=Image.open(io.BytesIO(mark)).convert('RGB').resize((180,60),Image.Resampling.LANCZOS)
+          for id,name in [(52368,'NVIDIA H100 (极客湾Geekerwan) 025.png'),(52369,'Person charging an electric vehicle at a charging station on a busy street.jpg')]:
+            try:
+              n=name.replace(' ','_');h=hashlib.md5(n.encode()).hexdigest()
+              u='https://upload.wikimedia.org/wikipedia/commons/'+h[0]+'/'+h[:2]+'/'+urllib.parse.quote(n)
+              img=ImageOps.exif_transpose(Image.open(io.BytesIO(get(u)))).convert('RGB')
+              im=ImageOps.fit(img,(1200,630),Image.Resampling.LANCZOS)
+              im.paste(mark,(16,554));out=io.BytesIO();im.save(out,'WEBP',lossless=True,method=6);data=out.getvalue()
+              check=Image.open(io.BytesIO(data)).convert('RGB')
+              assert check.size==(1200,630) and check.crop((16,554,196,614)).tobytes()==mark.tobytes()
+              print('BV_META '+json.dumps({'id':id,'source':u,'sha256':hashlib.sha256(data).hexdigest(),'size':len(data)}),flush=True)
+              b64=base64.b64encode(data).decode()
+              for i in range(0,len(b64),8000):print('BV_B64 '+str(id)+' '+str(i//8000)+' '+b64[i:i+8000],flush=True)
+            except Exception as e:print('BV_ERROR '+json.dumps({'id':id,'error':str(e)}),flush=True)
+          PY
