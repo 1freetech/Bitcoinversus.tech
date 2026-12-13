@@ -1,0 +1,55 @@
+name: Diagnose YouTube playback 52690 52691
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/bv-52690-52691-playback-diagnostics.yml']
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright
+      - run: python -m playwright install --with-deps chromium
+      - name: Verify actual playback and player diagnostics
+        shell: python
+        run: |
+          import concurrent.futures,json
+          from playwright.sync_api import sync_playwright
+          def check(item):
+              id,width=item
+              with sync_playwright() as p:
+                  b=p.chromium.launch()
+                  page=b.new_page(viewport={"width":width,"height":850})
+                  errors=[]
+                  page.on("requestfailed",lambda r: errors.append({"url":r.url.split("?")[0][:150],"error":r.failure}) if "youtube" in r.url or "googlevideo" in r.url else None)
+                  route="https://bitcoinversus.tech/qa-media-diagnostic-"+id
+                  html='<html><body><iframe width="360" height="203" src="https://www.youtube.com/embed/'+id+'?enablejsapi=1&origin=https%3A%2F%2Fbitcoinversus.tech" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></body></html>'
+                  page.route(route,lambda r:r.fulfill(status=200,content_type="text/html",body=html))
+                  page.goto(route,wait_until="domcontentloaded")
+                  frame=page.frame_locator("iframe")
+                  result={"video":id,"width":width,"passed":False}
+                  try:
+                      play=frame.locator(".ytp-large-play-button,.ytp-play-button").first
+                      play.wait_for(timeout=15000,state="visible")
+                      play.click(timeout=5000)
+                      page.wait_for_timeout(5000)
+                      video=frame.locator("video").first
+                      if video.count():
+                          result["initial"]=video.evaluate("(v)=>({time:v.currentTime,paused:v.paused,ready:v.readyState,error:v.error?.message||null})")
+                          page.wait_for_timeout(7000)
+                          result["final"]=video.evaluate("(v)=>({time:v.currentTime,paused:v.paused,ready:v.readyState,error:v.error?.message||null})")
+                          result["passed"]=result["final"]["time"]-result["initial"]["time"]>1
+                      result["player_text"]=frame.locator("body").inner_text(timeout=2000)[:400]
+                  except Exception as e:result["error"]=str(e)[:350]
+                  result["network_errors"]=errors[:10]
+                  b.close()
+                  return result
+          tasks=[(v,w) for v in ["37Ge6ha9I0I","RI5zCEeAtl0","i8o0zg_oZYU"] for w in [390,1280]]
+          with concurrent.futures.ThreadPoolExecutor(max_workers=6) as pool:
+              print("PLAYBACK_DIAGNOSTICS",json.dumps(list(pool.map(check,tasks))))
