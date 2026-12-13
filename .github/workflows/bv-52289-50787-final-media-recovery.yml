@@ -1,0 +1,53 @@
+name: BV final culture and gaming media recovery
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/bv-52289-50787-final-media-recovery.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests pillow beautifulsoup4 playwright
+      - run: python -m playwright install chromium
+      - run: |
+          python - <<'PY'
+          import requests,io,hashlib,re,json
+          from PIL import Image
+          from playwright.sync_api import sync_playwright
+          from bs4 import BeautifulSoup
+          root='https://bitcoinversus.tech/wp-content/uploads/'
+          def get(u):
+              r=requests.get(u,timeout=20);r.raise_for_status();return r.content
+          mark=Image.open(io.BytesIO(get(root+'2026/11/bitcoinversus-neon-green-black-watermark.png'))).convert('RGB').resize((180,60),Image.Resampling.LANCZOS)
+          for name,h in [('culture-cover','3a7124d73c89ba159859225d1d8535c10b2282d9137f9a85a66a8a851545dcba'),('culture-photo','881503b7af8c4aa13d22316f580e9c8d11333728742681e138e9ec4d483da1a5')]:
+              d=get(root+'2026/12/sunrise-52289-canonical-'+name+'.webp');im=Image.open(io.BytesIO(d))
+              print('BV_HOSTED',name,im.size,im.format,hashlib.sha256(d).hexdigest()==h,im.convert('RGB').crop((16,554,196,614)).tobytes()==mark.tobytes(),flush=True)
+          tests=[('forza','https://www.youtube.com/embed/1faXShmiQ8w?autoplay=1&mute=1'),('bfi-partner','https://player.vimeo.com/video/144344340?autoplay=1&muted=1'),('bfi-film','https://player.vimeo.com/video/142672113?autoplay=1&muted=1')]
+          with sync_playwright() as p:
+              b=p.chromium.launch(headless=True,args=['--no-sandbox','--autoplay-policy=no-user-gesture-required'])
+              for name,url in tests:
+                  page=b.new_page()
+                  try:
+                      page.goto(url,wait_until='domcontentloaded',timeout=20000);page.wait_for_timeout(2500)
+                      v=page.locator('video').first
+                      if v.count():
+                          v.evaluate('(v)=>{v.muted=true;v.play().catch(()=>{})}');a=v.evaluate('(v)=>v.currentTime');page.wait_for_timeout(4000);z=v.evaluate('(v)=>({time:v.currentTime,ready:v.readyState,paused:v.paused})');print('BV_PLAY',name,a,z,flush=True)
+                      else:print('BV_PLAY_BLOCKED',name,page.locator('body').inner_text(timeout=3000)[:250],flush=True)
+                  except Exception as e:print('BV_PLAY_BLOCKED',name,str(e)[:200],flush=True)
+                  page.close()
+              b.close()
+          # Source attribution of exact HLS asset, not an arbitrary trailer.
+          url='https://www.xbox.com/en-US/games/store/forza-horizon-6-racers-paradise/9mtfzdthb0zq'
+          try:
+              s=get(url).decode(errors='ignore').replace('\\u002F','/').replace('\\u0022','"')
+              for m in re.finditer(r'https://cdn\.trailers\.xboxservices\.com/[^"\s<>]+?\.m3u8',s):
+                  print('BV_HLS_CONTEXT',s[max(0,m.start()-500):m.end()+500],flush=True)
+          except Exception as e:print('BV_HLS_BLOCKED',str(e),flush=True)
+          PY
