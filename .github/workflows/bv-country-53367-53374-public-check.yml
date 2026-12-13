@@ -1,0 +1,35 @@
+name: Country 53367–53374 signed-out publication check
+on:
+  push:
+    paths: ['.github/workflows/bv-country-53367-53374-public-check.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - run: |
+          python -u - <<'PY'
+          import urllib.request, json, concurrent.futures
+          from html.parser import HTMLParser
+          rows = {53367:'zambia-kafue-solar-56-mwp-construction-financial-close-december-2026',53369:'namibia-oryx-fibre-swakopmund-windhoek-railway-backbone-december-2026',53371:'chad-95-technology-specialists-government-digital-administration-december-2026',53372:'qatar-kahramaa-data-center-hardware-support-renewal-tender-december-2026',53374:'kazakhstan-germany-data-center-energy-efficiency-pue-water-december-2026'}
+          class Page(HTMLParser):
+              def __init__(self): super().__init__(); self.canonical=None; self.inh=False; self.head=[]
+              def handle_starttag(self,t,attrs):
+                  a=dict(attrs)
+                  if t=='link' and a.get('rel')=='canonical': self.canonical=a.get('href')
+                  if t=='h1': self.inh=True
+              def handle_endtag(self,t):
+                  if t=='h1': self.inh=False
+              def handle_data(self,d):
+                  if self.inh: self.head.append(d)
+          def check(pair):
+              i,s=pair; url='https://bitcoinversus.tech/2026/12/13/'+s+'/'
+              try:
+                  with urllib.request.urlopen(urllib.request.Request(url,headers={'User-Agent':'BitcoinVersus public QA/1.0'}),timeout=20) as r:
+                      p=Page(); p.feed(r.read().decode('utf-8','replace'))
+                      print('PUBLIC_VERIFY',json.dumps(dict(id=i,status=r.status,canonical=p.canonical,expected=url,final=r.url,h1=' '.join(p.head).strip())),flush=True)
+              except Exception as e: print('PUBLIC_ERROR',i,str(e),flush=True)
+          with concurrent.futures.ThreadPoolExecutor(max_workers=5) as e: list(e.map(check,rows.items()))
+          PY
