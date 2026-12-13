@@ -1,0 +1,53 @@
+name: Five lesson publisher playback and social alternate tests
+on:
+  push:
+    paths: ['.github/workflows/lesson-52404-53123-publisher-alternate-v156.yml']
+permissions:
+  contents: read
+jobs:
+  qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    strategy:
+      fail-fast: false
+      matrix:
+        id: [52404,52405,53121,53122,53123]
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install requests playwright && python -m playwright install chromium
+      - env:
+          PID: ${{ matrix.id }}
+        run: |
+          python -u - <<'PY'
+          import json,os,requests,html
+          from playwright.sync_api import sync_playwright
+          pid=int(os.environ['PID']);t=next(x for x in json.load(open('editorial/assets/2026-12-13-52404-53123/publisher-video-candidates.json')) if x['id']==pid)
+          def emit(event,**kw):print(event+' '+json.dumps(dict(id=pid,**kw),ensure_ascii=False),flush=True)
+          try:
+              r=requests.get('https://www.reddit.com/oembed',params={'url':t['social']},headers={'User-Agent':'Mozilla/5.0'},timeout=20);emit('SOCIAL',http=r.status_code,url=t['social'],oembed=bool(r.ok and r.json().get('html')))
+          except Exception as e:emit('SOCIAL',url=t['social'],error=str(e))
+          origin='https://bitcoinversus.tech/qa-v156-publisher/'
+          with sync_playwright() as pw:
+              b=pw.chromium.launch(headless=True,args=['--autoplay-policy=no-user-gesture-required'])
+              for w in (390,1200):
+                  for url,title,caption,source,kind in t['alts']:
+                      page=b.new_page(viewport={'width':w,'height':900})
+                      escaped=html.escape(url,quote=True)
+                      tag=('<video controls playsinline preload="auto" src="'+escaped+'"></video>') if kind=='video' else ('<iframe src="'+escaped+'" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" allowfullscreen></iframe>')
+                      body='<html><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{margin:8px}video,iframe{width:100%;aspect-ratio:16/9;border:0}</style><body>'+tag+'</body></html>'
+                      page.route(origin,lambda r:r.fulfill(status=200,content_type='text/html',body=body))
+                      try:
+                          page.goto(origin,wait_until='domcontentloaded',timeout=25000)
+                          if kind=='video':v=page.locator('video').first
+                          else:
+                              fr=page.locator('iframe').first.content_frame
+                              try:fr.get_by_role('button',name=__import__('re').compile('play',__import__('re').I)).first.click(timeout=7000)
+                              except Exception:pass
+                              v=fr.locator('video').first
+                          v.wait_for(state='attached',timeout=12000);v.evaluate('(v)=>{v.muted=true;v.play().catch(()=>{})}')
+                          page.wait_for_timeout(3000);start=v.evaluate('(v)=>v.currentTime');page.wait_for_timeout(2500);q=v.evaluate('(v)=>({end:v.currentTime,audioBytes:v.webkitAudioDecodedByteCount,videoBytes:v.webkitVideoDecodedByteCount,error:v.error?.message})')
+                          emit('ALTERNATE',width=w,title=title,url=url,source=source,start=start,playback=q['end']>start,**q)
+                      except Exception as e:emit('ALTERNATE',width=w,title=title,url=url,source=source,playback=False,error=str(e)[:300])
+                      page.close()
+              b.close()
+          PY
