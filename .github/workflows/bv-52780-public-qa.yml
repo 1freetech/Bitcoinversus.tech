@@ -1,0 +1,39 @@
+name: BV 52780 signed-out publication QA
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/bv-52780-public-qa.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests beautifulsoup4 pillow
+      - run: |
+          python - <<'PY'
+          import requests,json,hashlib,io
+          from bs4 import BeautifulSoup
+          from PIL import Image
+          url='https://bitcoinversus.tech/2026/12/13/top-7-universities-technology-world-2026-countdown/'
+          ids=['iBcARjTy2DE','GxukR2zHL84','ZuvEkyuYaNE','bwRM8yJPbs8','VfDqLOU-TlI','2ZopVhw6t3Y','jQy1kEuji9o']
+          s=requests.Session()
+          s.headers['User-Agent']='Mozilla/5.0 (compatible; BitcoinVersus.tech editorial QA)'
+          r=s.get(url,timeout=30)
+          soup=BeautifulSoup(r.content,'html.parser')
+          body=soup.select_one('.wp-block-post-content') or soup
+          canon=soup.select_one('link[rel=canonical]')
+          frames=[str(x.get('src','')) for x in body.select('iframe')]
+          imgs=[str(x.get('src','')) for x in soup.select('.bv-article .wp-block-post-featured-image img')]
+          cover='https://bitcoinversus.tech/wp-content/uploads/2026/12/bv-52780-mit-great-dome-technology-universities.webp'
+          c=s.get(cover,timeout=30)
+          m=s.get('https://bitcoinversus.tech/wp-content/uploads/2026/11/bitcoinversus-neon-green-black-watermark.png',timeout=30)
+          im=Image.open(io.BytesIO(c.content)).convert('RGB')
+          mark=Image.open(io.BytesIO(m.content)).convert('RGB').resize((180,60),Image.Resampling.LANCZOS)
+          print('BV_PUBLIC',json.dumps(dict(http=r.status_code,final_url=r.url,canonical=canon.get('href') if canon else None,title=soup.title.get_text(strip=True) if soup.title else None,matched_ids=[v for v in ids if any(v in f for f in frames)],iframe_count=len(frames),rank_headings=[h.get_text(strip=True) for h in body.select('h2')],featured_images=imgs,under_cover_rows=len(soup.select('ul.bv-social-under-cover')),after_story_rows=len(soup.select('ul.bv-social-after-story')),cover_http=c.status_code,cover_sha256=hashlib.sha256(c.content).hexdigest(),cover_dimensions=im.size,canonical_mark=im.crop((16,554,196,614)).tobytes()==mark.tobytes())),flush=True)
+          PY
