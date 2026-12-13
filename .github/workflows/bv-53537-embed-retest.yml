@@ -1,0 +1,50 @@
+name: BV 53537 embed retest
+on:
+  push:
+    paths:
+      - '.github/workflows/bv-53537-embed-retest.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: pip install playwright requests
+      - run: playwright install chromium
+      - run: |
+          python - <<'PY'
+          import hashlib,requests
+          url='https://bitcoinversus.tech/wp-content/uploads/2026/12/bv-53537-ftx-arena-canonical.webp'
+          r=requests.get(url,timeout=15);r.raise_for_status()
+          assert hashlib.sha256(r.content).hexdigest()=='7cec18c98dc67382e61e5894fb8070307a00bf786be6764053eee9973688f681'
+          print('PHOTO_HOSTED_EXACT_BYTES_PASS',flush=True)
+          PY
+      - run: |
+          python - <<'PY'
+          from playwright.sync_api import sync_playwright
+          from concurrent.futures import ThreadPoolExecutor
+          def test(item):
+              width,vid=item
+              with sync_playwright() as p:
+                  browser=p.chromium.launch(headless=True,args=['--autoplay-policy=no-user-gesture-required'])
+                  context=browser.new_context(viewport={'width':width,'height':850})
+                  page=context.new_page()
+                  fixture='https://bitcoinversus.tech/qa-fixture-53537/'
+                  html=f'<html><head><meta name="referrer" content="strict-origin-when-cross-origin"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body style="margin:0"><iframe id="player" width="100%" height="450" src="https://www.youtube.com/embed/{vid}?rel=0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></body></html>'
+                  page.route(fixture,lambda route:route.fulfill(status=200,content_type='text/html',body=html))
+                  try:
+                      page.goto(fixture,wait_until='domcontentloaded',timeout=20000)
+                      f=page.frame_locator('#player')
+                      f.locator('.ytp-large-play-button').first.click(timeout=12000)
+                      page.wait_for_timeout(2500)
+                      v=f.locator('video').first
+                      a=v.evaluate('(v)=>({time:v.currentTime,state:v.readyState,paused:v.paused})',timeout=5000)
+                      page.wait_for_timeout(4000)
+                      b=v.evaluate('(v)=>({time:v.currentTime,state:v.readyState,paused:v.paused})',timeout=5000)
+                      print('EMBED',width,vid,a,b,'PASS' if b['time']>a['time']+1 else 'FAIL',flush=True)
+                  except Exception as e: print('EMBED',width,vid,'FAIL',str(e)[:400],flush=True)
+                  finally: browser.close()
+          with ThreadPoolExecutor(max_workers=4) as pool:
+              list(pool.map(test,[(w,v) for w in [1280,390] for v in ['KW3yrT1VmMI','yAa71QrUYZM']]))
+          PY
