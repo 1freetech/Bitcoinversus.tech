@@ -1,0 +1,74 @@
+name: BV rotation 19 to 15 photo and playback preflight
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/bv-53786-51928-v158-rotation19-preflight.yml']
+permissions:
+  contents: read
+jobs:
+  assets:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      matrix:
+        key: [53786-cover,53786-body,53787-cover,53787-body,53788-cover,53788-body]
+    steps:
+      - run: pip install pillow requests opencv-python-headless
+      - env:
+          KEY: ${{ matrix.key }}
+        run: |
+          python -u - <<'PY'
+          import requests,io,json,hashlib,urllib.parse,base64,os,cv2,numpy as np
+          from PIL import Image,ImageOps
+          assets=json.loads('[{"key":"53786-cover","name":"Apple_smartphone.jpg"},{"key":"53786-body","name":"IPhone_13.jpg"},{"key":"53787-cover","name":"Home-theater-tysto.jpg"},{"key":"53787-body","name":"EPSON_CH-TW5400_LCD_PROJECTOR.jpg"},{"key":"53788-cover","name":"Templestowe_Synchronous_Condenser_1.jpg"},{"key":"53788-body","name":"Gordon_Power_Station_Stator_and_Rotor.jpg"}]')
+          key=os.environ['KEY'];n=next(x['name'] for x in assets if x['key']==key);h=hashlib.md5(n.encode()).hexdigest()
+          def get(u):
+              r=requests.get(u,timeout=25,headers={'User-Agent':'BitcoinVersus.tech editorial QA (https://bitcoinversus.tech/)'});r.raise_for_status();return r.content
+          raw=get('https://bitcoinversus.tech/wp-content/uploads/2026/11/bitcoinversus-neon-green-black-watermark.png')
+          assert hashlib.sha256(raw).hexdigest()=='2bcd079133f8132731679e12769a855759e117be268fb8e6153f7ee888827248'
+          mark=Image.open(io.BytesIO(raw)).convert('RGB').resize((180,60),Image.Resampling.LANCZOS)
+          u='https://upload.wikimedia.org/wikipedia/commons/'+h[0]+'/'+h[:2]+'/'+urllib.parse.quote(n)
+          src=get(u);im=ImageOps.exif_transpose(Image.open(io.BytesIO(src))).convert('RGB')
+          w,hh=(1200,630) if key.endswith('cover') else (1000,700);xy=(16,hh-76)
+          fit=ImageOps.contain(im,(w,hh-88),Image.Resampling.LANCZOS).quantize(colors=96).convert('RGB')
+          canvas=Image.new('RGB',(w,hh),'black');canvas.paste(fit,((w-fit.width)//2,(hh-88-fit.height)//2));canvas.paste(mark,xy)
+          f=io.BytesIO();canvas.save(f,'WEBP',lossless=True,method=6);b=f.getvalue()
+          a=np.array(Image.open(io.BytesIO(b)).convert('RGB'));m=np.array(mark);scores=cv2.matchTemplate(a,m,cv2.TM_SQDIFF_NORMED);ys,xs=np.where(scores<0.00001);positions=[(int(x),int(y)) for x,y in zip(xs,ys) if np.array_equal(a[y:y+60,x:x+180],m)];assert positions==[xy]
+          print('BV_META '+json.dumps(dict(key=key,sha256=hashlib.sha256(b).hexdigest(),source_sha256=hashlib.sha256(src).hexdigest(),size=len(b),url=u,positions=positions)))
+          enc=base64.b64encode(b).decode()
+          for k in range(0,len(enc),5000):print('BV_B64 '+str(k//5000)+' '+enc[k:k+5000])
+          PY
+  links-players:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: pip install requests playwright
+      - run: python -m playwright install chromium
+      - run: |
+          python -u - <<'PY'
+          import requests,asyncio,json,concurrent.futures
+          from playwright.async_api import async_playwright
+          rows=json.loads('[{"id":53786,"links":["https://bitcoinversus.tech/2026/12/10/firefox-esr-153-9-security-update/","https://bitcoinversus.tech/2026/12/13/firefox-enterprise-162-dlp-proxy-december-2026/","https://bitcoinversus.tech/2026/12/12/apple-siri-ai-tool-intents-app-shortcuts-ios-27-3-december-2026/","https://bitcoinversus.tech/2026/12/12/apple-coreml-1137-artifacts-on-device-ai-robustness-research-2026/"],"videos":["WqnAMVcx7o0"]},{"id":53787,"links":["https://bitcoinversus.tech/2026/12/12/michigan-tree-of-eternity-interactive-projection-mapping-december-2026/","https://bitcoinversus.tech/2026/12/13/virginia-tech-taubman-museum-immersive-art-layout-engine-spatial-audio-december-2026/","https://bitcoinversus.tech/2026/12/10/cellid-ar-waveguides-ces-2027/","https://bitcoinversus.tech/2026/12/12/smart-glasses-143-platforms-persistent-spatial-ar-sensors-december-2026/"],"videos":["Y3tfrurGsOk"]},{"id":52965,"links":["https://bitcoinversus.tech/2026/12/11/michigan-phononic-mechanical-memory-pattern-recognition-december-2026/","https://bitcoinversus.tech/2026/12/13/nmsu-crown-9-8-million-water-reuse-energy-security-december-2026/","https://bitcoinversus.tech/2026/12/13/syracuse-casm-10-million-semiconductor-automation-workforce-december-2026/","https://bitcoinversus.tech/2026/11/16/epfl-organic-semiconductor-photocatalyst-water-splitting-hydrogen-2026/"],"videos":["0IM_svJYmi0"]},{"id":53788,"links":["https://bitcoinversus.tech/2026/12/08/ge-vernova-avalon-newfoundland-150mw-lm6000velox-december-2026/","https://bitcoinversus.tech/2026/10/06/energy-origin-eraring-battery-1-2gw-8-6gwh-expansion/","https://bitcoinversus.tech/2026/12/12/moldova-vulcanesti-chisinau-400kv-grid-resilience-december-2026/","https://bitcoinversus.tech/2026/12/12/vaneck-6-3gw-bitcoin-mining-ai-texas-grid-capacity-risk-december-2026/"],"videos":["RYWGAyaAKDk"]},{"id":51928,"links":["https://bitcoinversus.tech/category/energy/","https://bitcoinversus.tech/category/electrical-engineering/","https://bitcoinversus.tech/category/solar-energy/","https://bitcoinversus.tech/category/infrastructure/"],"videos":["DjtM3O5POxE"]}]')
+          def link(x):
+              i,u=x
+              try:r=requests.get(u,timeout=15);print('LINK',i,r.status_code,r.url,flush=True)
+              except Exception as e:print('LINK_FAIL',i,u,str(e),flush=True)
+          with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:list(pool.map(link,[(p['id'],u) for p in rows for u in p['links']]))
+          async def check(b,i,v,w):
+              p=await b.new_page(viewport={'width':w,'height':800})
+              try:
+                  await p.goto('https://www.youtube.com/embed/'+v+'?autoplay=1&mute=1&playsinline=1',wait_until='domcontentloaded',timeout=18000,referer='https://bitcoinversus.tech/')
+                  try:await p.locator('.ytp-large-play-button').click(timeout=1000)
+                  except:pass
+                  await p.wait_for_timeout(2500);f=p.locator('video').first
+                  a=await f.evaluate('(v)=>({t:v.currentTime,a:v.webkitAudioDecodedByteCount,f:v.webkitVideoDecodedByteCount})',timeout=2500);await p.wait_for_timeout(3500);c=await f.evaluate('(v)=>({t:v.currentTime,a:v.webkitAudioDecodedByteCount,f:v.webkitVideoDecodedByteCount})',timeout=2500)
+                  print('PLAYER',i,v,w,a,c,'advanced',c['t']>a['t']+1,flush=True)
+              except Exception as e:print('PLAYER_FAIL',i,v,w,str(e)[:200],flush=True)
+              finally:await p.close()
+          async def main():
+              async with async_playwright() as pw:
+                  b=await pw.chromium.launch(args=['--autoplay-policy=no-user-gesture-required'])
+                  await asyncio.gather(*(check(b,p['id'],v,w) for p in rows for v in p['videos'] for w in [390,1280]));await b.close()
+          asyncio.run(main())
+          PY
