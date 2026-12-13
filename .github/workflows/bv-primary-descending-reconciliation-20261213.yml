@@ -1,0 +1,27 @@
+name: BV primary descending reconciliation 20261213
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/bv-primary-descending-reconciliation-20261213.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - run: pip install requests beautifulsoup4
+      - run: |
+          python - <<'PY'
+          import requests,concurrent.futures
+          from bs4 import BeautifulSoup
+          items=[[52628,"https://bitcoinversus.tech/2026/12/13/cloudflare-infire-rust-inference-engine-open-source-december-2026/"],[52629,"https://bitcoinversus.tech/2026/12/13/silvaco-powerveris-vertical-power-device-layout-simulation-december-2026/"],[52630,"https://bitcoinversus.tech/2026/12/13/nexus-s1-1-s1-2-bm1373-chip-power-measurements-december-2026/"],[52631,"https://bitcoinversus.tech/2026/12/13/cardano-foundation-x402-mainnet-api-payment-facilitator-december-2026/"],[52632,"https://bitcoinversus.tech/2026/12/13/bitcoin-etf-weekly-net-inflows-571-million-december-11-2026/"],[53119,"https://bitcoinversus.tech/2026/12/13/carbon-country-smallwood-solar-flexible-bitcoin-mining-maryland-december-2026/"],[53120,"https://bitcoinversus.tech/2026/12/13/bitronics-nerdaxe-gaia-pro-4-ths-ethernet-december-2026/"],[53363,"https://bitcoinversus.tech/2026/12/13/mit-quantum-purity-amplification-ibm-fidelity-december-2026/"],[53364,"https://bitcoinversus.tech/2026/12/13/virginia-frontier-ai-emergency-compute-restrictions-december-2026/"],[53365,"https://bitcoinversus.tech/2026/12/13/infleqtion-sqale-30-logical-qubit-iqp-circuit-december-2026/"],[53456,"https://bitcoinversus.tech/2026/12/13/germany-autonomous-driving-supervised-commercial-operation-104-test-permits-december-2026/"]]
+          def verify(item):
+              i,u=item
+              try:
+                  r=requests.get(u,headers={'User-Agent':'Mozilla/5.0 BitcoinVersus editorial QA'},timeout=20)
+                  s=BeautifulSoup(r.text,'html.parser');c=s.find('link',rel='canonical')
+                  print('PUBLIC',i,r.status_code,r.url,c.get('href') if c else None, bool(s.find('h1')))
+              except Exception as e:print('FAIL',i,str(e))
+          list(concurrent.futures.ThreadPoolExecutor(max_workers=4).map(verify,items))
+          PY
