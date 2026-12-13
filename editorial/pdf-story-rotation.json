@@ -33,10 +33,10 @@
     "Autonomous Driving"
   ],
   "cursor": {
-    "last_verified_publication": 41549,
-    "next_slot": 18,
-    "next_category": "Consumer Technology",
-    "status": "Slots 18–19 published and archived across three repositories; verified public pages and actual mobile PDF scroll. Hold formal advancement pending video playback QA or explicit exception; do not generate duplicate stories for slots 18–19. Next unoccupied slot 20 Gaming."
+    "last_verified_publication": 52284,
+    "next_slot": 20,
+    "next_category": "Gaming",
+    "status": "Slots 18–19 completed; live video and PDF regression QA passed on both desktop and mobile; three archives synchronized. Next slot 20 Gaming."
   },
   "rules": [
     "Before every PDF story review current WordPress features, LieTracker and all current editorial rules; reconcile the saved PDF cursor with actual verified publications. Never reset other rotations.",
@@ -329,9 +329,7 @@
       "archive_commit": "3f87154c7af1559041861b94578c958c4fd876ec",
       "qa_archive": "archive/2026/12/41549-porous-triangle-vortex-shedding.qa.json",
       "status": "PUBLISHED WITH OPEN DEFECTS; explicit editor exception includes missing featured cover. WordPress edit/view, signed-out HTTP 200, all five media markup elements and exact source/QA archives verified; cover, watermark, chart and photo pixels, PDF scrolling, video/social widget playback and responsive visual verification remain open."
-    }
-  ],
-  "pending_publications": [
+    },
     {
       "slot": 18,
       "category": "Consumer Technology",
@@ -340,7 +338,13 @@
       "source": "https://doi.org/10.3390/s26247805",
       "pdf_media": 52281,
       "cover_media": 52305,
-      "status": "published; live PDF scroll passed; video playback failed to advance; reserved, do not duplicate"
+      "status": "Published and independently verified; native video replacement playback, decoded audio/video, mobile and desktop PDF scrolling, public canonical URL and no overflow passed; three exact archives synchronized. Remaining scope limits documented in archive.",
+      "date": "2026-12-12",
+      "pdf_embed": "Google viewer; live touch and wheel scrolling verified",
+      "archive": "archive/2026/12/2026-12-12-pdf-rotation-18-19-52283-52284.json",
+      "archive_commit": "a09de7c2b6bd2832f4cae71a546881f7aa071983",
+      "qa_archive": "archive/2026/12/2026-12-12-pdf-rotation-18-19-52283-52284.json",
+      "qa_run": 49049682139
     },
     {
       "slot": 19,
@@ -350,7 +354,14 @@
       "source": "https://arxiv.org/abs/2611.31688",
       "pdf_media": 52282,
       "cover_media": 52309,
-      "status": "published; live PDF scroll passed; video playback failed to advance; reserved, do not duplicate"
+      "status": "Published and independently verified; native video replacement playback, decoded audio/video, mobile and desktop PDF scrolling, public canonical URL and no overflow passed; three exact archives synchronized. Remaining scope limits documented in archive.",
+      "date": "2026-12-12",
+      "pdf_embed": "Google viewer; live touch and wheel scrolling verified",
+      "archive": "archive/2026/12/2026-12-12-pdf-rotation-18-19-52283-52284.json",
+      "archive_commit": "a09de7c2b6bd2832f4cae71a546881f7aa071983",
+      "qa_archive": "archive/2026/12/2026-12-12-pdf-rotation-18-19-52283-52284.json",
+      "qa_run": 49049682139
     }
-  ]
+  ],
+  "pending_publications": []
 }
