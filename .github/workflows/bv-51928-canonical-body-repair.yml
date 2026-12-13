@@ -1,0 +1,33 @@
+name: BV 51928 replacement body photograph
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/bv-51928-canonical-body-repair.yml']
+permissions:
+  contents: read
+jobs:
+  repair:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - run: pip install pillow requests opencv-python-headless
+      - run: |
+          python -u - <<'PY'
+          import requests,io,hashlib,urllib.parse,base64,json,cv2,numpy as np
+          from PIL import Image,ImageOps
+          def get(u):
+              r=requests.get(u,timeout=30,headers={'User-Agent':'BitcoinVersus.tech editorial QA (https://bitcoinversus.tech/)'});r.raise_for_status();return r.content
+          raw=get('https://bitcoinversus.tech/wp-content/uploads/2026/11/bitcoinversus-neon-green-black-watermark.png')
+          assert hashlib.sha256(raw).hexdigest()=='2bcd079133f8132731679e12769a855759e117be268fb8e6153f7ee888827248'
+          mark=Image.open(io.BytesIO(raw)).convert('RGB').resize((180,60),Image.Resampling.LANCZOS)
+          n='Solar panels on the edge of farm.jpg'.replace(' ','_');h=hashlib.md5(n.encode()).hexdigest()
+          u='https://upload.wikimedia.org/wikipedia/commons/'+h[0]+'/'+h[:2]+'/'+urllib.parse.quote(n)
+          src=get(u);im=ImageOps.exif_transpose(Image.open(io.BytesIO(src))).convert('RGB')
+          fit=ImageOps.contain(im,(1000,612),Image.Resampling.LANCZOS).quantize(colors=96).convert('RGB')
+          canvas=Image.new('RGB',(1000,700),'black');canvas.paste(fit,((1000-fit.width)//2,(612-fit.height)//2));canvas.paste(mark,(16,624))
+          f=io.BytesIO();canvas.save(f,'WEBP',lossless=True,method=6);b=f.getvalue()
+          a=np.array(Image.open(io.BytesIO(b)).convert('RGB'));m=np.array(mark);s=cv2.matchTemplate(a,m,cv2.TM_SQDIFF_NORMED);ys,xs=np.where(s<.00001);positions=[(int(x),int(y)) for x,y in zip(xs,ys) if np.array_equal(a[y:y+60,x:x+180],m)];assert positions==[(16,624)]
+          print('BV_META '+json.dumps(dict(sha256=hashlib.sha256(b).hexdigest(),source_sha256=hashlib.sha256(src).hexdigest(),size=len(b),url=u,positions=positions)))
+          enc=base64.b64encode(b).decode()
+          for k in range(0,len(enc),5000):print('BV_B64 '+str(k//5000)+' '+enc[k:k+5000])
+          PY
