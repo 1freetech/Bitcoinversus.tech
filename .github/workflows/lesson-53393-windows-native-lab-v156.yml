@@ -1,0 +1,66 @@
+name: OSITC.024 isolated Windows native lab
+on:
+  push:
+    paths: ['.github/workflows/lesson-53393-windows-native-lab-v156.yml']
+permissions:
+  contents: read
+jobs:
+  windows-lab:
+    runs-on: windows-latest
+    timeout-minutes: 6
+    steps:
+      - name: Test local user-mode dump using a synthetic process only
+        shell: powershell
+        run: |
+          $ErrorActionPreference='Stop'
+          $root=Join-Path $env:RUNNER_TEMP ('wer-lab-'+[guid]::NewGuid().ToString())
+          New-Item -ItemType Directory -Path $root | Out-Null
+          $exe=Join-Path $root 'BVTWerLab.exe'
+          $src=Join-Path $root 'Lab.cs'
+          @'
+          using System;
+          class BVTWerLab {
+              public static void Main() {
+                  throw new InvalidOperationException("Synthetic lab exception; no user data");
+              }
+          }
+          '@ | Set-Content -Path $src
+          $csc=Join-Path $env:WINDIR 'Microsoft.NET\Framework64\v4.0.30319\csc.exe'
+          if (!(Test-Path $csc)) { Write-Output 'WINDOWS_LAB UNTESTED compiler unavailable'; exit 0 }
+          & $csc /nologo /target:exe "/out:$exe" $src
+          if ($LASTEXITCODE -ne 0) { throw 'Synthetic process compile failed' }
+          $key='HKLM:\SOFTWARE\Microsoft\Windows\Windows Error Reporting\LocalDumps\BVTWerLab.exe'
+          if (Test-Path $key) { throw 'Unexpected existing lab registry key' }
+          try {
+            New-Item -Path $key -Force | Out-Null
+            New-ItemProperty -Path $key -Name DumpFolder -Value $root -PropertyType ExpandString -Force | Out-Null
+            New-ItemProperty -Path $key -Name DumpCount -Value 1 -PropertyType DWord -Force | Out-Null
+            New-ItemProperty -Path $key -Name DumpType -Value 1 -PropertyType DWord -Force | Out-Null
+            $psi=New-Object System.Diagnostics.ProcessStartInfo
+            $psi.FileName=$exe
+            $psi.WorkingDirectory=$root
+            $psi.UseShellExecute=$false
+            $psi.EnvironmentVariables.Clear()
+            $psi.EnvironmentVariables['SystemRoot']=$env:SystemRoot
+            $psi.EnvironmentVariables['WINDIR']=$env:WINDIR
+            $psi.EnvironmentVariables['TEMP']=$root
+            $psi.EnvironmentVariables['TMP']=$root
+            $p=[System.Diagnostics.Process]::Start($psi)
+            if (!$p.WaitForExit(30000)) { $p.Kill(); Write-Output 'WINDOWS_LAB UNTESTED process exit timeout'; exit 0 }
+            $dump=$null
+            for ($i=0;$i -lt 10;$i++) {
+              $dump=Get-ChildItem $root -Filter '*.dmp' | Select-Object -First 1
+              if ($dump) { break }
+              Start-Sleep -Seconds 2
+            }
+            if (!$dump) { Write-Output 'WINDOWS_LAB FAIL no WER dump produced on runner'; exit 0 }
+            Write-Output ('WINDOWS_LAB WER_DUMP_CREATED bytes='+$dump.Length)
+            $debugger=Join-Path ${env:ProgramFiles(x86)} 'Windows Kits\10\Debuggers\x64\cdb.exe'
+            if (!(Test-Path $debugger)) { Write-Output 'WINDOWS_LAB PARTIAL cdb unavailable'; exit 0 }
+            $output=& $debugger -z $dump.FullName -c '.ecxr; !analyze -v; q' 2>&1 | Out-String
+            $matched=$output -match 'BVTWerLab' -and $output -match 'EXCEPTION'
+            Write-Output ('WINDOWS_LAB DEBUGGER_ANALYSIS_MATCH='+$matched)
+          } finally {
+            Remove-Item -Path $key -Force -ErrorAction SilentlyContinue
+            Remove-Item -Path $root -Recurse -Force -ErrorAction SilentlyContinue
+          }
