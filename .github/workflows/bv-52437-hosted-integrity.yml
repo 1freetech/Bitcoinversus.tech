@@ -1,0 +1,65 @@
+name: BV 52437 hosted cover integrity and video diagnostics
+on:
+  push:
+    paths: ['.github/workflows/bv-52437-hosted-integrity.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - run: pip install requests pillow playwright
+      - run: |
+          python -u - <<'PY'
+          import requests,io,hashlib
+          from PIL import Image
+          base='https://bitcoinversus.tech/wp-content/uploads/2026/'
+          def get(url):
+              r=requests.get(url,timeout=25);r.raise_for_status();return r.content
+          hosted=get(base+'12/bv-52437-unique-canonical-cover.webp')
+          original=get('https://raw.githubusercontent.com/1freetech/Bitcoinversus.tech/main/archive/2026/12/13/bv-52437-unique-canonical-cover.webp')
+          wm=Image.open(io.BytesIO(get(base+'11/bitcoinversus-neon-green-black-watermark.png'))).convert('RGB').resize((180,60),Image.Resampling.LANCZOS)
+          im=Image.open(io.BytesIO(hosted))
+          h=hashlib.sha256(hosted).hexdigest()
+          same=hosted==original
+          patch=im.convert('RGB').crop((16,554,196,614)).tobytes()==wm.tobytes()
+          print('HOSTED_INTEGRITY',im.format,im.size,h,'byte_equal',same,'watermark_pixel_equal',patch)
+          assert im.format=='WEBP' and im.size==(1200,630) and same and patch and h=='c66bfd72b10fc196da5205e6a3e457c0d3209e28493d5c0c656973f8e83101f3'
+          PY
+      - run: python -m playwright install --with-deps chromium
+      - run: |
+          python -u - <<'PY'
+          from playwright.sync_api import sync_playwright
+          url='https://bitcoinversus.tech/2026/12/13/bit-digital-galaxy-100-million-repayment-whitefiber-ai-infrastructure-december-2026/'
+          failed=False
+          with sync_playwright() as p:
+              browser=p.chromium.launch(headless=True,args=['--no-sandbox','--autoplay-policy=no-user-gesture-required'])
+              for width in [390,1280]:
+                  page=browser.new_page(viewport={'width':width,'height':850})
+                  try:
+                      r=page.goto(url,wait_until='domcontentloaded',timeout=30000)
+                      print('ARTICLE',width,r.status)
+                      imgs=page.locator('img').evaluate_all("(els)=>els.filter(e=>[e.currentSrc,e.src,e.srcset].join(' ').includes('bv-52437-unique-canonical-cover')).map(e=>({src:e.currentSrc,visible:!!e.getBoundingClientRect().width,w:e.naturalWidth,h:e.naturalHeight}))")
+                      print('VISIBLE_COVER',width,imgs)
+                      for vid in ['xECLTlCgrRY','lTvXJ07WyGY']:
+                          try:
+                              sel='iframe[src*="'+vid+'"]'
+                              iframe=page.locator(sel).first
+                              iframe.scroll_into_view_if_needed(timeout=10000)
+                              frame=iframe.content_frame
+                              try:frame.locator('.ytp-large-play-button').click(timeout=6000)
+                              except Exception:pass
+                              try:frame.locator('video').first.evaluate("(v)=>{v.muted=true;v.play().catch(()=>{})}",timeout=8000)
+                              except Exception:pass
+                              page.wait_for_timeout(7000)
+                              state=frame.locator('body').evaluate("""e=>{let v=e.querySelector('video');return {time:v?.currentTime,ready:v?.readyState,text:e.innerText.slice(0,700),error:v?.error?.message}}""")
+                              ok=(state.get('time') or 0)>0.5
+                              print('PLAYBACK_DIAGNOSTIC',width,vid,state,'pass',ok)
+                              failed|=not ok
+                          except Exception as e:print('PLAYBACK_FAIL',width,vid,str(e));failed=True
+                  except Exception as e:print('ARTICLE_FAIL',width,str(e));failed=True
+                  page.close()
+              browser.close()
+          if failed:raise SystemExit(1)
+          PY
