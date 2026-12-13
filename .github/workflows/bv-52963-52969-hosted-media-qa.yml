@@ -1,0 +1,62 @@
+name: BV 52963-52969 hosted cover and playback preflight
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/bv-52963-52969-hosted-media-qa.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  qa:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pillow requests playwright
+      - run: python -m playwright install chromium
+      - run: |
+          python - <<'PY'
+          import json,requests,hashlib,io,concurrent.futures,asyncio
+          from PIL import Image,ImageChops
+          from playwright.async_api import async_playwright
+          specs=json.loads("[[52963,\"bv-52963-licensed-cover.webp\",\"7f354a9a8cda7402513ff0fc4f2ef039b753cdf464937e18677a0eeb9907e931\",\"g6OZmKb_tIU\"],[52964,\"bv-52964-licensed-cover.webp\",\"174c19351a35be03e3e64531a8c86fc243f77363017841d3967a323489609586\",\"4jinl9ykvg8\"],[52965,\"bv-52965-licensed-cover.webp\",\"bd855e89181fcecd541ba99e90adc441009560d90194f096aaf9d543d4ee657e\",\"0IM_svJYmi0\"],[52966,\"bv-52966-licensed-cover.webp\",\"88f15a4eb783ea6bb225a6c4d0fdd26e24c9b09775ce2ba5efd00e98785893fd\",\"DsE3CXa5Ov8\"],[52967,\"bv-52967-licensed-cover-1.webp\",\"ab854afdee749138f33df50f720838fa44d4fe3dc8ece31b651a97424f97bcbd\",\"Fx5XK23UlSg\"],[52968,\"bv-52968-licensed-cover.webp\",\"1b3589f9bd59e752cf6b693882187a9af5736b9010d2ec490fc5e7111b29b60b\",\"T1kuNXn7-Uw\"],[52969,\"bv-52969-licensed-cover.webp\",\"6ffcd5d8fb2992d2e321c43327419ca01d94218c0c2885f471f80edf7522f9ed\",\"qloX87Apz2o\"]]")
+          root='https://bitcoinversus.tech/wp-content/uploads/2026/12/'
+          ua={'User-Agent':'BitcoinVersus.tech editorial QA/1.0'}
+          mark_bytes=requests.get('https://bitcoinversus.tech/wp-content/uploads/2026/11/bitcoinversus-neon-green-black-watermark.png',headers=ua,timeout=30).content
+          assert hashlib.sha256(mark_bytes).hexdigest()=='2bcd079133f8132731679e12769a855759e117be268fb8e6153f7ee888827248'
+          mark=Image.open(io.BytesIO(mark_bytes)).convert('RGB').resize((180,60),Image.Resampling.LANCZOS)
+          def check(spec):
+           id,filename,expected,vid=spec
+           try:
+            r=requests.get(root+filename,headers=ua,timeout=30);r.raise_for_status()
+            im=Image.open(io.BytesIO(r.content));same=hashlib.sha256(r.content).hexdigest()==expected
+            print('BV_HOSTED '+json.dumps(dict(id=id,http=r.status_code,sha_match=same,size=im.size,format=im.format,watermark=not ImageChops.difference(im.convert('RGB').crop((0,570,180,630)),mark).getbbox())),flush=True)
+           except Exception as e: print('BV_HOSTED '+json.dumps(dict(id=id,error=str(e))),flush=True)
+           try:
+            r=requests.get('https://www.youtube.com/oembed',params={'url':'https://www.youtube.com/watch?v='+vid,'format':'json'},timeout=30);j=r.json() if r.ok else {}
+            print('BV_OEMBED '+json.dumps(dict(id=id,http=r.status_code,title=j.get('title'),author=j.get('author_name'))),flush=True)
+           except Exception as e: print('BV_OEMBED '+json.dumps(dict(id=id,error=str(e))),flush=True)
+          with concurrent.futures.ThreadPoolExecutor(max_workers=7) as ex: list(ex.map(check,specs))
+          async def playback(browser,spec):
+           id,_,_,vid=spec
+           p=await browser.new_page(viewport={'width':1280,'height':800})
+           try:
+            await p.goto('https://www.youtube.com/embed/'+vid+'?autoplay=1&mute=1',wait_until='domcontentloaded',timeout=30000)
+            await p.wait_for_timeout(5000)
+            v=p.locator('video').first
+            if await v.count():
+             await v.evaluate('(v)=>{v.muted=true;v.play().catch(()=>{})}')
+             t1=await v.evaluate('(v)=>v.currentTime');await p.wait_for_timeout(5000);t2=await v.evaluate('(v)=>v.currentTime')
+             print('BV_PLAY '+json.dumps(dict(id=id,t1=t1,t2=t2,advance=t2-t1,ready=await v.evaluate('(v)=>v.readyState'))),flush=True)
+            else: print('BV_PLAY '+json.dumps(dict(id=id,error='no video element')),flush=True)
+           except Exception as e: print('BV_PLAY '+json.dumps(dict(id=id,error=str(e)[:200])),flush=True)
+           finally: await p.close()
+          async def main():
+           async with async_playwright() as p:
+            browser=await p.chromium.launch(headless=True,args=['--no-sandbox','--autoplay-policy=no-user-gesture-required'])
+            for i in range(0,len(specs),3): await asyncio.gather(*(playback(browser,x) for x in specs[i:i+3]))
+            await browser.close()
+          asyncio.run(main())
+          
+          PY
