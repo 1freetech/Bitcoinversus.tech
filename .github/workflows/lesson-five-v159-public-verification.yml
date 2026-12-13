@@ -1,0 +1,37 @@
+name: Five v15.9 lessons signed-out public verification
+on:
+  push:
+    paths: ['.github/workflows/lesson-five-v159-public-verification.yml']
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install requests pillow beautifulsoup4
+      - run: |
+          python -u - <<'PY'
+          import requests, hashlib, io, json
+          from PIL import Image
+          from bs4 import BeautifulSoup
+          ids=[53393,53397,53394,53396,53399]
+          sources={}
+          for p in ['editorial/assets/2026-12-13-53393-53402/manifest.json','editorial/assets/2026-12-13-53393-53402-recovery/manifest.json']:
+              for x in json.load(open(p)):
+                  if x['role']=='cover': sources[x['id']]=x
+          s=requests.Session()
+          results=[]
+          for i in ids:
+              try:
+                  r=s.get(f'https://bitcoinversus.tech/wp-json/wp/v2/posts/{i}',timeout=20);r.raise_for_status();d=r.json()
+                  p=s.get(d['link'],timeout=20);p.raise_for_status();h=BeautifulSoup(p.content,'html.parser')
+                  canonical=h.find('link',rel='canonical')
+                  m=s.get(f"https://bitcoinversus.tech/wp-json/wp/v2/media/{d['featured_media']}",timeout=20);m.raise_for_status()
+                  u=m.json()['source_url'];a=s.get(u,timeout=20);a.raise_for_status();im=Image.open(io.BytesIO(a.content));im.load()
+                  digest=hashlib.sha256(a.content).hexdigest()
+                  out=dict(id=i,api=r.status_code,page=p.status_code,status=d['status'],url=d['link'],canonical=canonical.get('href') if canonical else None,cover=d['featured_media'],hash=digest,exact=digest==sources[i]['sha256'],size=im.size,format=im.format,cover_ref=u in p.text,headline=h.find('h1').get_text(' ',strip=True) if h.find('h1') else None)
+                  print('PUBLIC',json.dumps(out),flush=True);results.append(out)
+              except Exception as e: print('ERROR',i,repr(e),flush=True)
+          print('DISTINCT_COVER_HASHES',len(set(x['hash'] for x in results)),flush=True)
+          assert len(results)==5 and all(x['status']=='publish' and x['exact'] and x['size']==(1200,630) and x['format']=='WEBP' and x['canonical']==x['url'] for x in results)
+          assert len(set(x['hash'] for x in results))==5
+          PY
