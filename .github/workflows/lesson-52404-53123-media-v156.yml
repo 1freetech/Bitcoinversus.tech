@@ -1,0 +1,57 @@
+name: Five lesson photographic asset preparation v15.6
+on:
+  push:
+    paths: ['.github/workflows/lesson-52404-53123-media-v156.yml']
+permissions:
+  contents: write
+jobs:
+  assets:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install requests pillow beautifulsoup4
+      - run: |
+          python -u - <<'PY'
+          import requests,io,hashlib,json,os,re
+          from PIL import Image,ImageOps
+          from bs4 import BeautifulSoup
+          from urllib.parse import quote
+          root='editorial/assets/2026-12-13-52404-53123'
+          os.makedirs(root,exist_ok=True)
+          s=requests.Session();s.headers['User-Agent']='BitcoinVersus.tech educational editorial assets (https://bitcoinversus.tech/)'
+          def get(u):
+              r=s.get(u,timeout=25);r.raise_for_status();return r.content
+          raw=get('https://bitcoinversus.tech/wp-content/uploads/2026/11/bitcoinversus-neon-green-black-watermark.png')
+          assert hashlib.sha256(raw).hexdigest()=='2bcd079133f8132731679e12769a855759e117be268fb8e6153f7ee888827248'
+          mark=Image.open(io.BytesIO(raw)).convert('RGB').resize((300,100),Image.Resampling.LANCZOS)
+          items=[(52404,'cover','LIDAR equipped mobile robot.jpg'),(52404,'context','K10 robot.jpg'),(52405,'cover','UPS Power Management Module, racks with network cabling in NERSC data center.jpg'),(52405,'context','500kVA-UPS.jpg'),(53121,'cover','Chiller.jpg'),(53121,'context','Cool-water-Compressor-Chiller.jpg'),(53122,'cover','OTDR - Yokogawa AQ7270 - 6.jpg'),(53122,'context','Otdr.jpg'),(53123,'cover','Optical communications system testbed.jpg'),(53123,'context','Working at an optical communications system testbed.jpg')]
+          manifest=[]
+          for pid,role,name in items:
+              try:
+                  title=name.replace(' ','_');h=hashlib.md5(title.encode()).hexdigest();q=quote(title)
+                  api=s.get('https://commons.wikimedia.org/w/api.php',params={'action':'query','titles':'File:'+name,'prop':'imageinfo','iiprop':'url|extmetadata','format':'json'},timeout=25);api.raise_for_status()
+                  info=next(iter(api.json()['query']['pages'].values()))['imageinfo'][0];meta=info['extmetadata']
+                  clean=lambda k:BeautifulSoup(meta.get(k,{}).get('value',''),'html.parser').get_text(' ',strip=True)
+                  author=clean('Artist');license=clean('LicenseShortName');licenseurl=clean('LicenseUrl')
+                  assert author and license and ('CC BY' in license or 'Public domain' in license or 'CC0' in license), (author,license)
+                  src=None
+                  for url in ['https://upload.wikimedia.org/wikipedia/commons/thumb/'+h[0]+'/'+h[:2]+'/'+q+'/1280px-'+q,info['url']]:
+                      try:src=get(url);break
+                      except Exception as e:print('RETRY',str(e))
+                  assert src
+                  im=ImageOps.fit(ImageOps.exif_transpose(Image.open(io.BytesIO(src))).convert('RGB'),(1200,630),method=Image.Resampling.LANCZOS)
+                  im.paste(mark,(0,530))
+                  fn=f'{root}/{pid}-{role}.webp';im.save(fn,'WEBP',quality=89,method=6)
+                  record=dict(id=pid,role=role,file=fn,source='https://commons.wikimedia.org/wiki/File:'+q,author=author,license=license,license_url=licenseurl,sha256=hashlib.sha256(open(fn,'rb').read()).hexdigest(),size=[1200,630],source_size=list(Image.open(io.BytesIO(src)).size));manifest.append(record);print('MEDIA '+json.dumps(record),flush=True)
+              except Exception as e:print('FAIL',pid,role,name,str(e),flush=True)
+          assert len({x['sha256'] for x in manifest})==len(manifest)
+          json.dump(manifest,open(root+'/manifest.json','w'),indent=2)
+          PY
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add editorial/assets/2026-12-13-52404-53123
+          git commit -m "Prepare licensed photographic assets for five lessons v15.6"
+          git pull --rebase
+          git push
