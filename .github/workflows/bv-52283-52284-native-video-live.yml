@@ -1,0 +1,65 @@
+name: BV 52283 52284 final live native video QA
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/bv-52283-52284-native-video-live.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - run: pip install requests playwright
+      - run: python -m playwright install chromium
+      - run: |
+          python - <<'PY'
+          import json
+          from playwright.sync_api import sync_playwright
+          from concurrent.futures import ThreadPoolExecutor
+          rows=[(52283,'https://bitcoinversus.tech/2026/12/12/smart-glasses-143-platforms-persistent-spatial-ar-sensors-december-2026/',38,'upload.wikimedia.org'),(52284,'https://bitcoinversus.tech/2026/12/12/apple-coreml-1137-artifacts-on-device-ai-robustness-research-2026/',15,'devstreaming-cdn.apple.com')]
+          def test(pair):
+            (id,url,pages,host),width=pair
+            row={'id':id,'width':width,'pass':False}
+            try:
+              with sync_playwright() as p:
+                b=p.chromium.launch(args=['--no-sandbox','--autoplay-policy=no-user-gesture-required'])
+                ctx=b.new_context(viewport={'width':width,'height':844 if width==390 else 900},is_mobile=width==390,has_touch=width==390,device_scale_factor=1)
+                page=ctx.new_page();r=page.goto(url,wait_until='domcontentloaded',timeout=45000);row['http']=r.status
+                row['canonical']=page.locator('link[rel=canonical]').get_attribute('href');row['overflow']=page.evaluate('document.documentElement.scrollWidth>innerWidth')
+                v=page.locator('figure.wp-block-video video[src*="'+host+'"]').first;v.scroll_into_view_if_needed(timeout=15000);row['source']=v.get_attribute('src')
+                v.evaluate("(v)=>{v.muted=true;v.play().catch(()=>{})}")
+                page.wait_for_timeout(8500)
+                a=v.evaluate('(v)=>({t:v.currentTime,ready:v.readyState,paused:v.paused,duration:v.duration,audio:v.webkitAudioDecodedByteCount,video:v.webkitVideoDecodedByteCount,error:v.error?.message})')
+                page.wait_for_timeout(3000)
+                z=v.evaluate('(v)=>({t:v.currentTime,ready:v.readyState,paused:v.paused,audio:v.webkitAudioDecodedByteCount,video:v.webkitVideoDecodedByteCount,error:v.error?.message})')
+                row.update({'start':a,'end':z,'video_pass':z['t']-a['t']>1 and z['ready']>=2 and z['audio']>0 and z['video']>0})
+                page.screenshot(path=f'{id}-{width}-native-video.png');v.evaluate('(v)=>v.pause()')
+                loc=page.locator('iframe[src*="docs.google.com/viewer"]').first;loc.scroll_into_view_if_needed(timeout=15000);page.wait_for_timeout(13000);f=loc.content_frame
+                row['pdf_text']=f.locator('body').inner_text(timeout=15000)[:180]
+                expr="""() => {const e=[...document.querySelectorAll('*')].filter(e=>e.clientHeight>100&&e.scrollHeight>e.clientHeight+100&&['auto','scroll'].includes(getComputedStyle(e).overflowY)).sort((a,b)=>(b.scrollHeight-b.clientHeight)-(a.scrollHeight-a.clientHeight))[0];if(!e)return null;let r=e.getBoundingClientRect();return {top:e.scrollTop,height:e.clientHeight,total:e.scrollHeight,x:r.x+r.width/2,y:r.y+r.height/2}}"""
+                before=f.locator('body').evaluate('(e)=>('+expr+')()');row['pdf_before']=before
+                if before and width==390:
+                  rect=loc.bounding_box();x=rect['x']+before['x'];y=min(750,rect['y']+before['y']+160)
+                  cdp=ctx.new_cdp_session(page)
+                  for swipe in range(4):
+                    cdp.send('Input.dispatchTouchEvent',{'type':'touchStart','touchPoints':[{'x':x,'y':y}]})
+                    for k in range(1,13):
+                      cdp.send('Input.dispatchTouchEvent',{'type':'touchMove','touchPoints':[{'x':x,'y':y-k*25}]});page.wait_for_timeout(25)
+                    cdp.send('Input.dispatchTouchEvent',{'type':'touchEnd','touchPoints':[]});page.wait_for_timeout(500)
+                elif before:
+                  rect=loc.bounding_box();page.mouse.move(rect['x']+before['x'],rect['y']+before['y']);page.mouse.wheel(0,1100);page.wait_for_timeout(1500)
+                after=f.locator('body').evaluate('(e)=>('+expr+')()');row['pdf_after']=after
+                row['pdf_pass']=bool(before and after and after['top']-before['top']>=500 and str(pages) in row['pdf_text'])
+                row['pass']=row['http']==200 and row['canonical']==url and not row['overflow'] and row['video_pass'] and row['pdf_pass']
+                page.screenshot(path=f'{id}-{width}-pdf.png');b.close()
+            except Exception as e:row['error']=str(e)[:500]
+            print('BV_FINAL '+json.dumps(row),flush=True)
+          with ThreadPoolExecutor(max_workers=4) as pool:list(pool.map(test,[(r,w) for r in rows for w in [390,1280]]))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: native-video-and-pdf-live-screenshots
+          path: '*.png'
