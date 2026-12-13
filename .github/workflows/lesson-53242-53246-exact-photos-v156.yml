@@ -1,0 +1,50 @@
+name: Prepare exact selected licensed lesson photos without branch writes
+on:
+  push:
+    paths: ['.github/workflows/lesson-53242-53246-exact-photos-v156.yml']
+permissions:
+  contents: read
+jobs:
+  photos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      matrix:
+        id: [53242,53243,53244,53245,53246]
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install requests pillow beautifulsoup4
+      - env:
+          PID: ${{ matrix.id }}
+        run: |
+          python -u - <<'PY'
+          import requests,io,hashlib,json,os,base64
+          from PIL import Image,ImageOps
+          from bs4 import BeautifulSoup
+          pid=int(os.environ['PID'])
+          items={53242:['Saleae Logic8 IMG 2876.jpg','Nucleo-board.jpg'],53243:['Core Learning Board module Arduino STM32 F103 C8T6.jpg','GEM DRAKE processors (Dsp Risc Advanced Keyboard Engine) on Promega 2 board.jpg'],53244:['London MMB »2P1 Bank of England.jpg','A memorial to John Lapraik - geograph.org.uk - 982157.jpg'],53245:['Forth Bridge - Fife cantilever from the east side.jpg','Forth Bridge - Queensferry cantilever at rail level.jpg'],53246:['Alcan Arvida 1943.jpg','Boguchansk Aluminium Smelter.png']}
+          s=requests.Session();s.headers['User-Agent']='BitcoinVersus.tech editorial educational media (https://bitcoinversus.tech/)'
+          def get(url):
+              r=s.get(url,timeout=25);r.raise_for_status();return r.content
+          markraw=get('https://bitcoinversus.tech/wp-content/uploads/2026/11/bitcoinversus-neon-green-black-watermark.png')
+          assert hashlib.sha256(markraw).hexdigest()=='2bcd079133f8132731679e12769a855759e117be268fb8e6153f7ee888827248'
+          mark=Image.open(io.BytesIO(markraw)).convert('RGB').resize((300,100),Image.Resampling.LANCZOS)
+          for role,name in zip(('cover','context'),items[pid]):
+              try:
+                  r=s.get('https://commons.wikimedia.org/w/api.php',params={'action':'query','titles':'File:'+name,'prop':'imageinfo','iiprop':'url|extmetadata','iiurlwidth':1280,'format':'json'},timeout=25);r.raise_for_status()
+                  info=next(iter(r.json()['query']['pages'].values()))['imageinfo'][0];meta=info['extmetadata']
+                  clean=lambda k:BeautifulSoup(meta.get(k,{}).get('value',''),'html.parser').get_text(' ',strip=True)
+                  author=clean('Artist');lic=clean('LicenseShortName');licurl=clean('LicenseUrl')
+                  assert author and any(x in lic for x in ['CC BY','CC0','Public domain']), (author,lic)
+                  im=Image.open(io.BytesIO(get(info.get('thumburl',info['url']))));source_size=im.size
+                  assert min(im.size)>=350
+                  im=ImageOps.fit(ImageOps.exif_transpose(im).convert('RGB'),(1200,630),method=Image.Resampling.LANCZOS);im.paste(mark,(0,530))
+                  out=io.BytesIO();im.save(out,format='WEBP',quality=86,method=6);data=out.getvalue()
+                  record=dict(id=pid,role=role,title=name,source=info['descriptionurl'],author=author,license=lic,license_url=licurl,description=clean('ImageDescription')[:500],sha256=hashlib.sha256(data).hexdigest(),source_size=list(source_size),size=[1200,630])
+                  print('PHOTO '+json.dumps(record),flush=True)
+                  # Keep data in bounded chunks for log transport, no repository writes.
+                  b64=base64.b64encode(data).decode()
+                  for i in range(0,len(b64),12000):print('PHOTO_BYTES '+role+' '+str(i//12000)+' '+b64[i:i+12000],flush=True)
+              except Exception as e:print('PHOTO_FAILURE '+str(pid)+' '+role+' '+repr(e),flush=True)
+          PY
