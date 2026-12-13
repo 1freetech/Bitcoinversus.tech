@@ -1,0 +1,32 @@
+name: BV 52631 52632 public cover QA
+on:
+  push:
+    paths:
+      - '.github/workflows/bv-52631-52632-public-qa.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests pillow beautifulsoup4
+      - run: |
+          python - <<'PY'
+          import requests,io,hashlib
+          from PIL import Image
+          from bs4 import BeautifulSoup
+          base='https://bitcoinversus.tech/'
+          def get(u):
+              r=requests.get(u,timeout=25,headers={'User-Agent':'BitcoinVersus editorial QA/1.0'});r.raise_for_status();return r
+          mark=Image.open(io.BytesIO(get(base+'wp-content/uploads/2026/11/bitcoinversus-neon-green-black-watermark.png').content)).convert('RGB').resize((180,60),Image.Resampling.LANCZOS)
+          for id,slug in [(52631,'cardano-foundation-x402-mainnet-api-payment-facilitator-december-2026'),(52632,'bitcoin-etf-weekly-net-inflows-571-million-december-11-2026')]:
+              u=base+'2026/12/13/'+slug+'/'
+              a=base+'wp-content/uploads/2026/12/bv-'+str(id)+'-exact-canonical.webp'
+              r=get(u);s=BeautifulSoup(r.text,'html.parser');print('PUBLIC',id,r.status_code,r.url,s.select_one('link[rel=canonical]')['href'],a in r.text,flush=True)
+              raw=get(a).content;im=Image.open(io.BytesIO(raw)).convert('RGB');print('COVER',id,hashlib.sha256(raw).hexdigest(),im.size,im.crop((16,im.height-76,196,im.height-16)).tobytes()==mark.tobytes(),flush=True)
+          raw=get(base+'wp-content/uploads/2026/12/bitcoin-etf-daily-flows-dec-7-11-2026-smartchart.webp').content;im=Image.open(io.BytesIO(raw)).convert('RGB');print('CHART',hashlib.sha256(raw).hexdigest(),im.size,im.crop((16,im.height-76,196,im.height-16)).tobytes()==mark.tobytes(),flush=True)
+          PY
