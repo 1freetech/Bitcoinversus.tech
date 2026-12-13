@@ -1,0 +1,67 @@
+name: Top five universities body photos and hosted QA
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/bv-top-five-universities-53849-53853-body-links.yml']
+permissions:
+  contents: read
+jobs:
+  photo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      matrix:
+        post: [53849,53850,53851,53852,53853]
+    steps:
+      - run: pip install requests pillow opencv-python-headless
+      - env:
+          POST: ${{ matrix.post }}
+        run: |
+          python -u - <<'PY'
+          import requests,io,hashlib,urllib.parse,base64,json,os,cv2,numpy as np
+          from PIL import Image,ImageOps
+          names=json.loads('{"53849":"TEMPO_Briefing_(NHQ202303140021).jpeg","53850":"First_diamond_anvil_cell.jpg","53851":"Table_GWMorley.jpg","53852":"Lagos_Television_POWER_PLANT.jpg","53853":"Optical_instruments.jpg"}')
+          i=os.environ['POST'];n=names[i];h=hashlib.md5(n.encode()).hexdigest()
+          def get(u):
+              r=requests.get(u,timeout=35,headers={'User-Agent':'BitcoinVersus.tech editorial QA (https://bitcoinversus.tech/)'});r.raise_for_status();return r.content
+          raw=get('https://bitcoinversus.tech/wp-content/uploads/2026/11/bitcoinversus-neon-green-black-watermark.png')
+          assert hashlib.sha256(raw).hexdigest()=='2bcd079133f8132731679e12769a855759e117be268fb8e6153f7ee888827248'
+          mark=Image.open(io.BytesIO(raw)).convert('RGB').resize((180,60),Image.Resampling.LANCZOS)
+          u='https://upload.wikimedia.org/wikipedia/commons/'+h[0]+'/'+h[:2]+'/'+urllib.parse.quote(n)
+          src=get(u);im=ImageOps.exif_transpose(Image.open(io.BytesIO(src))).convert('RGB')
+          fit=ImageOps.contain(im,(1000,612),Image.Resampling.LANCZOS).quantize(colors=96).convert('RGB')
+          canvas=Image.new('RGB',(1000,700),'black');canvas.paste(fit,((1000-fit.width)//2,(612-fit.height)//2));canvas.paste(mark,(16,624))
+          f=io.BytesIO();canvas.save(f,'WEBP',lossless=True,method=6);b=f.getvalue()
+          a=np.array(Image.open(io.BytesIO(b)).convert('RGB'));m=np.array(mark);scores=cv2.matchTemplate(a,m,cv2.TM_SQDIFF_NORMED);ys,xs=np.where(scores<.00001);pos=[(int(x),int(y)) for x,y in zip(xs,ys) if np.array_equal(a[y:y+60,x:x+180],m)];assert pos==[(16,624)]
+          print('BV_META '+json.dumps(dict(id=i,sha256=hashlib.sha256(b).hexdigest(),source_sha256=hashlib.sha256(src).hexdigest(),size=len(b),url=u,positions=pos)))
+          enc=base64.b64encode(b).decode()
+          for k in range(0,len(enc),5000):print('BV_B64 '+str(k//5000)+' '+enc[k:k+5000])
+          PY
+  links-covers:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - run: pip install requests pillow opencv-python-headless
+      - run: |
+          python -u - <<'PY'
+          import requests,json,time,hashlib,io,cv2,numpy as np
+          from PIL import Image
+          rows=json.loads('[{"id":53849,"links":["https://bitcoinversus.tech/2026/12/12/vaneck-6-3gw-bitcoin-mining-ai-texas-grid-capacity-risk-december-2026/","https://bitcoinversus.tech/2026/12/13/kazakhstan-germany-data-center-energy-efficiency-pue-water-december-2026/","https://bitcoinversus.tech/2026/12/10/netl-ultralab-five-partners-distributed-energy-testing-december-2026/","https://bitcoinversus.tech/2026/12/13/top-7-universities-technology-world-2026-countdown/"]},{"id":53850,"links":["https://bitcoinversus.tech/2026/12/12/ossec-026-mos-interface-trap-conductance-frequency-sweeps/","https://bitcoinversus.tech/2026/11/08/superconducting-cable-vs-copper-eight-times-capacity-bloomberg-fact-check/","https://bitcoinversus.tech/2026/12/13/glasgow-superconducting-terahertz-emitter-470-520ghz-december-2026/","https://bitcoinversus.tech/2026/12/13/top-7-universities-technology-world-2026-countdown/"]},{"id":53851,"links":["https://bitcoinversus.tech/2026/12/09/electrodynamics-maxwells-equations-electromagnetic-waves/","https://bitcoinversus.tech/2026/11/22/osfoec-017-distributed-acoustic-sensing-rayleigh-fiber-vibration/","https://bitcoinversus.tech/2026/12/13/glasgow-superconducting-terahertz-emitter-470-520ghz-december-2026/","https://bitcoinversus.tech/2026/12/13/top-7-universities-technology-world-2026-countdown/"]},{"id":53852,"links":["https://bitcoinversus.tech/2026/12/13/zambia-kafue-solar-56-mwp-construction-financial-close-december-2026/","https://bitcoinversus.tech/2026/12/12/papua-new-guinea-adb-20-million-energy-project-readiness-december-2026/","https://bitcoinversus.tech/2026/12/11/germany-renewable-energy-grid-connection-reform-december-2026/","https://bitcoinversus.tech/2026/12/13/top-7-universities-technology-world-2026-countdown/"]},{"id":53853,"links":["https://bitcoinversus.tech/2026/12/12/cambridge-titan-federated-telecoms-hubs-28-million-december-2026/","https://bitcoinversus.tech/2026/11/22/osfoec-017-distributed-acoustic-sensing-rayleigh-fiber-vibration/","https://bitcoinversus.tech/2026/12/12/power-efficiency-theory-the-total-cost-quantum-bitcoin-network-attack/","https://bitcoinversus.tech/2026/12/13/top-7-universities-technology-world-2026-countdown/"]}]')
+          s=requests.Session()
+          def get(u):
+              for k in range(2):
+                  r=s.get(u,timeout=20)
+                  if r.status_code!=429:return r
+                  time.sleep(3)
+              return r
+          m=np.array(Image.open(io.BytesIO(get('https://bitcoinversus.tech/wp-content/uploads/2026/11/bitcoinversus-neon-green-black-watermark.png').content)).convert('RGB').resize((180,60),Image.Resampling.LANCZOS))
+          for p in rows:
+              r=get('https://bitcoinversus.tech/wp-content/uploads/2026/12/bv-'+str(p['id'])+'-research-cover.webp')
+              a=np.array(Image.open(io.BytesIO(r.content)).convert('RGB'));scores=cv2.matchTemplate(a,m,cv2.TM_SQDIFF_NORMED);ys,xs=np.where(scores<.00001);pos=[(int(x),int(y)) for x,y in zip(xs,ys) if np.array_equal(a[y:y+60,x:x+180],m)]
+              print('COVER',p['id'],r.status_code,a.shape[:2],hashlib.sha256(r.content).hexdigest(),pos,flush=True)
+              for u in p['links']:
+                  try:print('LINK',p['id'],get(u).status_code,u,flush=True)
+                  except Exception as e:print('LINK_FAIL',p['id'],u,str(e),flush=True)
+                  time.sleep(.5)
+          PY
