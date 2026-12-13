@@ -1,0 +1,45 @@
+name: BV Bitcoin and XRP media preflight
+on:
+  push:
+    paths:
+      - '.github/workflows/bv-52857-52860-media.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests pillow playwright
+      - run: playwright install --with-deps chromium
+      - run: |
+          python - <<'PY'
+          import requests,io,hashlib,base64,json,urllib.parse
+          from PIL import Image,ImageOps
+          from playwright.sync_api import sync_playwright
+          from concurrent.futures import ThreadPoolExecutor
+          def get(u):
+              r=requests.get(u,timeout=25,headers={'User-Agent':'BitcoinVersus editorial QA/1.0 (contact: https://bitcoinversus.tech/)'});r.raise_for_status();return r
+          mark=Image.open(io.BytesIO(get('https://bitcoinversus.tech/wp-content/uploads/2026/11/bitcoinversus-neon-green-black-watermark.png').content)).convert('RGB').resize((180,60),Image.Resampling.LANCZOS)
+          for id,f in [(52857,'Bitcoin Point Of Sale.jpg'),(52860,'TechCrunch Disrupt San Francisco 2018 - day 1 (43784201564).jpg')]:
+              try:
+                  f=f.replace(' ','_');m=hashlib.md5(f.encode()).hexdigest();u='https://upload.wikimedia.org/wikipedia/commons/'+m[0]+'/'+m[:2]+'/'+urllib.parse.quote(f)
+                  j=get('https://commons.wikimedia.org/w/api.php?action=query&titles='+urllib.parse.quote('File:'+f)+'&prop=imageinfo&iiprop=extmetadata&format=json').json();meta=next(iter(j['query']['pages'].values()))['imageinfo'][0]['extmetadata'];print('LICENSE',id,json.dumps({k:meta.get(k,{}).get('value','') for k in ['Artist','LicenseShortName','LicenseUrl','ImageDescription']})[:3000],flush=True)
+                  im=ImageOps.fit(Image.open(io.BytesIO(get(u).content)).convert('RGB'),(1200,630),method=Image.Resampling.LANCZOS);im.paste(mark,(16,554));b=io.BytesIO();im.save(b,format='WEBP',lossless=True,method=5);raw=b.getvalue();assert Image.open(io.BytesIO(raw)).convert('RGB').crop((16,554,196,614)).tobytes()==mark.tobytes()
+                  print('ASSET',id,hashlib.sha256(raw).hexdigest(),len(raw),flush=True);v=base64.b64encode(raw).decode()
+                  for i in range(0,len(v),3000):print('B64',id,i,v[i:i+3000],flush=True)
+              except Exception as e:print('ASSET_FAIL',id,str(e),flush=True)
+          def test(item):
+              id,vid,w=item
+              try:
+                  with sync_playwright() as p:
+                      b=p.chromium.launch(headless=True,args=['--no-sandbox','--autoplay-policy=no-user-gesture-required'])
+                      page=b.new_page(viewport={'width':w,'height':800});page.goto('https://www.youtube-nocookie.com/embed/'+vid+'?autoplay=1&mute=1',wait_until='domcontentloaded',timeout=30000)
+                      v=page.locator('video').first;v.wait_for(state='attached',timeout=15000);v.evaluate('(v)=>{v.muted=true;v.play().catch(()=>{})}');page.wait_for_timeout(7000)
+                      print('PLAY',id,w,v.evaluate('(v)=>({time:v.currentTime,ready:v.readyState,audio:v.webkitAudioDecodedByteCount})'),flush=True);b.close()
+              except Exception as e:print('PLAY_FAIL',id,w,str(e),flush=True)
+          with ThreadPoolExecutor(max_workers=4) as pool:list(pool.map(test,[(id,v,w) for id,v in [(52857,'vwjW-cnie1A'),(52860,'VX--YZdgM-4')] for w in (390,1280)]))
+          PY
