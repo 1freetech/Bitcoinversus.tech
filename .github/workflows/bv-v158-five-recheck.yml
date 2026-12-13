@@ -1,0 +1,61 @@
+name: BV v15.8 five-story playback and public verification
+on:
+  push:
+    paths:
+      - '.github/workflows/bv-v158-five-recheck.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests playwright && python -m playwright install --with-deps chromium
+      - run: |
+          python -u - <<'PY'
+          import requests, html, json, concurrent.futures
+          from playwright.sync_api import sync_playwright
+          videos={50358:['75m_nxlOYxo','y3TxkfvWxdM'],53694:['IlqeOIUhFu8'],53695:['5XcI1qd9w5I'],53697:['jvXfCf2GrWM'],53698:['D6AscPCk5Fw']}
+          url='https://bitcoinversus.tech/2026/12/13/chiara-passa-object-re-oriented-debris-digital-sculpture-december-2026/'
+          headers={'User-Agent':'Mozilla/5.0'}
+          try:
+              r=requests.get('https://bitcoinversus.tech/wp-json/wp/v2/posts/50358',headers=headers,timeout=20)
+              p=r.json();page=requests.get(url,headers=headers,timeout=20)
+              print('PUBLIC '+json.dumps(dict(api=r.status_code,page=page.status_code,status=p.get('status'),canonical=p.get('link'),featured_media=p.get('featured_media'),title_in_page=html.unescape(p['title']['rendered']) in html.unescape(page.text))),flush=True)
+          except Exception as e: print('PUBLIC_ERROR',str(e),flush=True)
+          with sync_playwright() as pw:
+              b=pw.chromium.launch(headless=True,args=['--no-sandbox','--autoplay-policy=no-user-gesture-required'])
+              for width in [390,1440]:
+                  page=b.new_page(viewport={'width':width,'height':900})
+                  try:
+                      res=page.goto(url,wait_until='domcontentloaded',timeout=25000)
+                      page.wait_for_timeout(2000)
+                      print('RESPONSIVE '+json.dumps(dict(width=width,http=res.status,scroll=page.evaluate('document.documentElement.scrollWidth'),viewport=page.evaluate('innerWidth'),title=page.title(),iframes=page.locator('iframe').count())),flush=True)
+                  except Exception as e:print('RESPONSIVE_ERROR',width,str(e),flush=True)
+                  page.close()
+              for id,vs in videos.items():
+                  for v in vs:
+                      try:
+                          r=requests.get('https://www.youtube.com/oembed',params={'url':'https://www.youtube.com/watch?v='+v,'format':'json'},timeout=15)
+                          print('OEMBED',id,v,r.status_code,r.json().get('title'),r.json().get('author_name'),flush=True)
+                      except Exception as e:print('OEMBED_ERROR',id,v,str(e),flush=True)
+                      for width in [390,1440]:
+                          page=b.new_page(viewport={'width':width,'height':900})
+                          try:
+                              page.goto('https://www.youtube.com/embed/'+v+'?autoplay=1&mute=1',wait_until='domcontentloaded',timeout=15000)
+                              page.wait_for_timeout(1800)
+                              loc=page.locator('video').first
+                              a=z=0
+                              if loc.count():
+                                  loc.evaluate('(v)=>{v.muted=true;v.play().catch(()=>{})}')
+                                  a=loc.evaluate('(v)=>v.currentTime')
+                                  page.wait_for_timeout(2200)
+                                  z=loc.evaluate('(v)=>v.currentTime')
+                              print('PLAYER',id,v,width,json.dumps(dict(start=a,end=z,advancing=z>a)),flush=True)
+                          except Exception as e:print('PLAYER_ERROR',id,v,width,str(e),flush=True)
+                          page.close()
+              b.close()
+          PY
