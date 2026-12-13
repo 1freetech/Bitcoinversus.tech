@@ -1,0 +1,30 @@
+name: BV 52711 hosted integrity and links
+on:
+  push:
+    paths: ['.github/workflows/bv-52711-hosted-integrity.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - run: pip install requests pillow
+      - run: |
+          python -u - <<'PY'
+          import requests,io,hashlib
+          from PIL import Image
+          def get(u):
+              r=requests.get(u,timeout=20);r.raise_for_status();return r.content
+          base='https://bitcoinversus.tech/wp-content/uploads/2026/'
+          hosted=get(base+'12/bv-52711-unique-canonical-cover.webp')
+          original=get('https://raw.githubusercontent.com/1freetech/Bitcoinversus.tech/main/archive/2026/12/13/bv-52711-unique-canonical-cover.webp')
+          wm=Image.open(io.BytesIO(get(base+'11/bitcoinversus-neon-green-black-watermark.png'))).convert('RGB').resize((180,60),Image.Resampling.LANCZOS)
+          im=Image.open(io.BytesIO(hosted));patch=im.convert('RGB').crop((16,554,196,614)).tobytes()==wm.tobytes()
+          print('HOSTED',im.size,im.format,hashlib.sha256(hosted).hexdigest(),hosted==original,patch)
+          assert im.size==(1200,630) and im.format=='WEBP' and hosted==original and patch
+          for u in ['https://spectrum.ieee.org/aurora-energy-flexible-data-center','https://www.emeraldai.co/blog/launching-the-first-power-flexible-ai-factory-with-nvidia','https://www.nvidia.com/en-us/data-center/products/dsx/flex/','https://www.nationalgrid.com/uk-first-trial-ai-grid-technology-successfully-demonstrates-ability-data-centres-adjust-power-needs','https://bitcoinversus.tech/2026/12/13/ai-data-center-lease-revenue-per-megawatt-bitcoin-mining-coinshares-2027-outlook/','https://bitcoinversus.tech/2026/12/13/ercot-nprr1188-nodal-power-pricing-bitcoin-mining-ai-january-2027/','https://bitcoinversus.tech/2026/12/13/pjm-10gw-computational-load-ride-through-ferc-er27-522-december-2026/','https://bitcoinversus.tech/2026/12/12/vaneck-6-3gw-bitcoin-mining-ai-texas-grid-capacity-risk-december-2026/']:
+              try:
+                  r=requests.get(u,timeout=15);print('LINK',r.status_code,u)
+              except Exception as e:print('LINK_FAIL',u,str(e))
+          PY
