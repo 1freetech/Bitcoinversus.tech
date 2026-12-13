@@ -1,0 +1,47 @@
+name: BV 53363–53365 hosted verification and alternate media
+on:
+  push:
+    paths:
+      - '.github/workflows/bv-53363-53365-hosted-media-recovery.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: pip install requests pillow beautifulsoup4
+      - run: |
+          python - <<'PY'
+          import requests,hashlib,io,base64,re
+          from PIL import Image,ImageOps
+          from bs4 import BeautifulSoup
+          from concurrent.futures import ThreadPoolExecutor
+          h={'User-Agent':'BitcoinVersus editorial QA (bitcoinversus.tech)'}
+          def get(u):
+              r=requests.get(u,headers=h,timeout=20);r.raise_for_status();return r
+          base='https://bitcoinversus.tech/wp-content/uploads/'
+          mark=Image.open(io.BytesIO(get(base+'2026/11/bitcoinversus-neon-green-black-watermark.png').content)).convert('RGB').resize((180,60),Image.Resampling.LANCZOS)
+          expected={'53363-cover':'3d3c26693c959c3672d50797cc4d1528f80974100a3b251e58586510c23987e7','53364-cover':'ab522b287c6873fa66ce48e55d1d30d1785fbe9d01cdfa08c79b7fd7410c2f8c','53364-body':'9281fa94ed3e2167a3f32bf4f628316357101b6d3fbdb55002bd485e082bed92','53365-cover':'c972955e8fe42c2280d650b09411149b1458f81c76390dd00a275d44923086ab','53363-body':'51c4f060ddc2ed5c5ee25af1c06c754eddfeb2ba0e5a11dfa522aecdbe17cd06'}
+          def verify(k):
+              try:
+                  r=get(base+'2026/12/bv-'+k+'-20261213.webp'); im=Image.open(io.BytesIO(r.content));im.load()
+                  print('HOSTED',k,r.status_code,im.format,im.size,'hash_match',hashlib.sha256(r.content).hexdigest()==expected[k],'mark_match',im.convert('RGB').crop((16,554,196,614)).tobytes()==mark.tobytes(),flush=True)
+              except Exception as e:print('HOSTED_FAIL',k,e,flush=True)
+          with ThreadPoolExecutor(max_workers=5) as pool:list(pool.map(verify,expected))
+          try:
+              raw=get('https://upload.wikimedia.org/wikipedia/commons/3/3d/DEFENSE_%2854395306584%29.jpg').content
+              im=ImageOps.fit(ImageOps.exif_transpose(Image.open(io.BytesIO(raw))).convert('RGB'),(1200,630),method=Image.Resampling.LANCZOS)
+              im.paste(mark,(16,554));b=io.BytesIO();im.save(b,'WEBP',lossless=True,method=6);data=b.getvalue()
+              print('BODY_META',len(data),hashlib.sha256(data).hexdigest())
+              a=base64.b64encode(data).decode()
+              for i in range(0,len(a),2400):print('BODY_53365:'+a[i:i+2400])
+          except Exception as e: print('BODY_FAIL',e)
+          sources={'MIT':'https://news.mit.edu/2026/new-protocol-purifies-qubits-to-preserve-their-fragile-states-1209','Virginia':'https://www.governor.virginia.gov/newsroom/news-releases/2026/december-releases/name-1131019-en.html','Infleqtion':'https://infleqtion.com/blog/demonstration-of-30-logical-qubits-on-sqale/','VirginiaNews':'https://www.wdbj7.com/2026/12/10/gov-spanberger-reveals-ai-regulation-legislation-package/','VirginiaPressVideo':'https://bluevirginia.us/2026/12/video-gov-abigail-spanberger-announces-what-she-touts-as-nation-leading-package-of-a-i-regulation-and-safety-proposals/'}
+          for k,u in sources.items():
+              try:
+                  r=get(u);s=BeautifulSoup(r.text,'html.parser')
+                  vals=[(t.name,t.get('src'),t.get('data-src')) for t in s.find_all(['video','source','iframe']) if t.get('src') or t.get('data-src')]
+                  print('ALTERNATES',k,str(vals)[:3000])
+              except Exception as e:print('ALTERNATES_FAIL',k,str(e)[:200])
+          PY
