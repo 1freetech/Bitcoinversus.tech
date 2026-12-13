@@ -1,0 +1,39 @@
+name: Replace hashboard cover with actual ASIC hardware
+on:
+  push:
+    paths: ['.github/workflows/lesson-52366-replacement-cover.yml']
+permissions:
+  contents: write
+jobs:
+  cover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install requests pillow
+      - run: |
+          python -u - <<'PY'
+          import requests,io,hashlib,json
+          from PIL import Image,ImageOps
+          from urllib.parse import quote
+          root='editorial/assets/2026-12-12-52366-52367'
+          name='Avalon3_3module.jpg';h=hashlib.md5(name.encode()).hexdigest();q=quote(name)
+          s=requests.Session();s.headers['User-Agent']='BitcoinVersus.tech editorial image preparation (contact: https://bitcoinversus.tech/)'
+          def get(u):
+              r=s.get(u,timeout=25);r.raise_for_status();return r.content
+          mark=get('https://bitcoinversus.tech/wp-content/uploads/2026/11/bitcoinversus-neon-green-black-watermark.png')
+          assert hashlib.sha256(mark).hexdigest()=='2bcd079133f8132731679e12769a855759e117be268fb8e6153f7ee888827248'
+          raw=get('https://upload.wikimedia.org/wikipedia/commons/'+h[0]+'/'+h[:2]+'/'+q)
+          im=ImageOps.fit(ImageOps.exif_transpose(Image.open(io.BytesIO(raw))).convert('RGB'),(1200,630),method=Image.Resampling.LANCZOS)
+          im.paste(Image.open(io.BytesIO(mark)).convert('RGB').resize((300,100),Image.Resampling.LANCZOS),(0,530))
+          fn=root+'/52366-final-cover.webp';im.save(fn,format='WEBP',quality=89,method=6)
+          m=dict(id=52366,role='final-cover',file=fn,source='https://commons.wikimedia.org/wiki/File:'+name,author='ngzhang',license='https://creativecommons.org/licenses/by-sa/3.0/',sha256=hashlib.sha256(open(fn,'rb').read()).hexdigest(),size=[1200,630])
+          json.dump(m,open(root+'/52366-final-cover.json','w'),indent=2);print('COVER '+json.dumps(m),flush=True)
+          PY
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add editorial/assets/2026-12-12-52366-52367/52366-final-cover.*
+          git commit -m "Prepare actual ASIC miner cover"
+          git pull --rebase
+          git push
