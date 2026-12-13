@@ -1,0 +1,56 @@
+name: BV 52368 52369 PDF functional preflight
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/bv-52368-52369-pdf-preflight.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - run: pip install requests pypdf playwright
+      - run: python -m playwright install chromium
+      - run: |
+          python - <<'PY'
+          import requests,io,json,urllib.parse,hashlib
+          from pypdf import PdfReader
+          from playwright.sync_api import sync_playwright
+          from concurrent.futures import ThreadPoolExecutor
+          rows=[(52368,'https://bitcoinversus.tech/wp-content/uploads/2026/12/edenlive-arxiv-2612-11880v1.pdf'),(52369,'https://bitcoinversus.tech/wp-content/uploads/2026/12/kit-ev-charging-beichter-126082.pdf')]
+          def test(pair):
+            id,u=pair
+            row={'id':id,'scope':'isolated exact iframe preflight','pass':False}
+            try:
+              r=requests.get(u,timeout=50);r.raise_for_status();reader=PdfReader(io.BytesIO(r.content))
+              row.update({'http':r.status_code,'pages':len(reader.pages),'sha256':hashlib.sha256(r.content).hexdigest(),'first_page':(reader.pages[0].extract_text() or '')[:500]})
+              with sync_playwright() as p:
+                b=p.chromium.launch(args=['--no-sandbox'])
+                ctx=b.new_context(viewport={'width':390,'height':844},is_mobile=True,has_touch=True,device_scale_factor=1)
+                page=ctx.new_page()
+                viewer='https://docs.google.com/viewer?url='+urllib.parse.quote(u,safe='')+'&embedded=true'
+                page.set_content('<meta name="viewport" content="width=device-width,initial-scale=1"><iframe width="100%" height="720" src="'+viewer+'"></iframe>')
+                loc=page.locator('iframe');f=loc.content_frame;page.wait_for_timeout(24000)
+                row['viewer_text']=f.locator('body').inner_text(timeout=15000)[:400]
+                expr="""() => {const e=[...document.querySelectorAll('*')].filter(e=>e.clientHeight>100&&e.scrollHeight>e.clientHeight+100&&['auto','scroll'].includes(getComputedStyle(e).overflowY)).sort((a,b)=>(b.scrollHeight-b.clientHeight)-(a.scrollHeight-a.clientHeight))[0];if(!e)return null;let r=e.getBoundingClientRect();return {top:e.scrollTop,height:e.clientHeight,total:e.scrollHeight,x:r.x+r.width/2,y:r.y+r.height/2}}"""
+                a=f.locator('body').evaluate('(e)=>('+expr+')()');row['before']=a
+                if a:
+                  rect=loc.bounding_box();x=rect['x']+a['x'];y=min(750,rect['y']+a['y']+160);cdp=ctx.new_cdp_session(page)
+                  for swipe in range(4):
+                    cdp.send('Input.dispatchTouchEvent',{'type':'touchStart','touchPoints':[{'x':x,'y':y}]})
+                    for k in range(1,13):
+                      cdp.send('Input.dispatchTouchEvent',{'type':'touchMove','touchPoints':[{'x':x,'y':y-k*25}]});page.wait_for_timeout(25)
+                    cdp.send('Input.dispatchTouchEvent',{'type':'touchEnd','touchPoints':[]});page.wait_for_timeout(500)
+                  z=f.locator('body').evaluate('(e)=>('+expr+')()');row['after']=z;row['pass']=bool(z and z['top']-a['top']>=720 and str(len(reader.pages)) in row['viewer_text'])
+                page.screenshot(path=f'{id}-pdf-preflight.png');b.close()
+            except Exception as e:row['error']=str(e)[:500]
+            print('BV_PDF '+json.dumps(row),flush=True)
+          with ThreadPoolExecutor(max_workers=2) as pool:list(pool.map(test,rows))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pdf-preflight
+          path: '*-pdf-preflight.png'
