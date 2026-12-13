@@ -1,0 +1,42 @@
+name: BV seven news hosted QA
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/bv-52781-52789-hosted-qa.yml']
+  workflow_dispatch:
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: pip install pillow requests playwright
+      - run: playwright install chromium
+      - run: |
+          python - <<'PY'
+          import requests,hashlib,io,json,concurrent.futures
+          from PIL import Image
+          from playwright.sync_api import sync_playwright
+          specs=json.loads("[{\"id\":52781,\"url\":\"https://bitcoinversus.tech/wp-content/uploads/2026/12/bv-52781-canonical-cover.webp\",\"links\":[\"https://bitcoinversus.tech/2026/12/12/johns-hopkins-36-dollar-flexible-quantum-dot-optical-temperature-sensor-2026/\",\"https://bitcoinversus.tech/2026/12/11/synopsys-sentaurus-ii-tcad-multiphysics-semiconductor-simulation-december-2026/\",\"https://bitcoinversus.tech/2026/12/12/fermilab-entangled-photons-50-km-fiber-quantum-networking-december-2026/\",\"https://bitcoinversus.tech/2026/12/12/princeton-stellar-si-fusion-supercomputer-160-b200-gpus-december-2026/\"],\"videos\":[\"WRANzZG8B3g\"]},{\"id\":52782,\"url\":\"https://bitcoinversus.tech/wp-content/uploads/2026/12/bv-52782-canonical-cover.webp\",\"links\":[\"https://bitcoinversus.tech/2026/12/11/synopsys-sentaurus-ii-tcad-multiphysics-semiconductor-simulation-december-2026/\",\"https://bitcoinversus.tech/2026/12/13/epfl-spider-web-robot-tactile-sensors-92-percent-accuracy-december-2026/\",\"https://bitcoinversus.tech/2026/12/11/lam-research-uc-berkeley-25-million-semiconductor-training-december-2026/\",\"https://bitcoinversus.tech/2026/12/12/princeton-stellar-si-fusion-supercomputer-160-b200-gpus-december-2026/\"],\"videos\":[\"ca7XlWUVDb0\"]},{\"id\":52783,\"url\":\"https://bitcoinversus.tech/wp-content/uploads/2026/12/bv-52783-canonical-cover.webp\",\"links\":[\"https://bitcoinversus.tech/2026/12/08/sparrow-quantum-spin-photon-bell-fidelity-december-2026/\",\"https://bitcoinversus.tech/2026/12/11/horizon-quantum-carbon-500-error-correction-codes-december-2026/\",\"https://bitcoinversus.tech/2026/12/01/quandela-130-million-semiconductor-quantum-photon-source-manufacturing-december-2026/\",\"https://bitcoinversus.tech/2026/12/12/fermilab-entangled-photons-50-km-fiber-quantum-networking-december-2026/\"],\"videos\":[\"4OYbeX1pRxM\"]},{\"id\":52786,\"url\":\"https://bitcoinversus.tech/wp-content/uploads/2026/12/bv-52786-canonical-cover.webp\",\"links\":[\"https://bitcoinversus.tech/2026/12/11/synopsys-sentaurus-ii-tcad-multiphysics-semiconductor-simulation-december-2026/\",\"https://bitcoinversus.tech/2026/12/12/fermilab-entangled-photons-50-km-fiber-quantum-networking-december-2026/\",\"https://bitcoinversus.tech/2026/12/11/beacon-photonics-20-million-chip-scale-lasers-december-2026/\",\"https://bitcoinversus.tech/2026/12/11/horizon-quantum-carbon-500-error-correction-codes-december-2026/\"],\"videos\":[\"P4iKxBNXEXA\"]},{\"id\":52787,\"url\":\"https://bitcoinversus.tech/wp-content/uploads/2026/12/bv-52787-canonical-cover.webp\",\"links\":[\"https://bitcoinversus.tech/2026/11/19/nasa-openet-landsat-farm-water-use-30-meter-mississippi-2026/\",\"https://bitcoinversus.tech/2026/12/12/senegal-ases-space-data-ai-dakar-saltis-december-2026/\",\"https://bitcoinversus.tech/2026/12/12/princeton-stellar-si-fusion-supercomputer-160-b200-gpus-december-2026/\",\"https://bitcoinversus.tech/2026/12/13/uc-santa-cruz-materials-innovation-center-ai-energy-quantum-research-december-2026/\"],\"videos\":[]},{\"id\":52788,\"url\":\"https://bitcoinversus.tech/wp-content/uploads/2026/12/bv-52788-canonical-cover.webp\",\"links\":[\"https://bitcoinversus.tech/2026/12/13/epfl-spider-web-robot-tactile-sensors-92-percent-accuracy-december-2026/\",\"https://bitcoinversus.tech/2026/12/12/uwf-nsf-150443-adaptive-marine-robotic-grippers-december-2026/\",\"https://bitcoinversus.tech/2026/12/12/uc-riverside-nsf-jst-1-5-million-cooperative-drone-networks-december-2026/\",\"https://bitcoinversus.tech/2026/12/12/princeton-stellar-si-fusion-supercomputer-160-b200-gpus-december-2026/\"],\"videos\":[\"kQSjhzfoqVk\"]},{\"id\":52789,\"url\":\"https://bitcoinversus.tech/wp-content/uploads/2026/12/bv-52789-canonical-cover-1.webp\",\"links\":[\"https://bitcoinversus.tech/2026/12/12/princeton-stellar-si-fusion-supercomputer-160-b200-gpus-december-2026/\",\"https://bitcoinversus.tech/2026/12/13/uc-santa-cruz-materials-innovation-center-ai-energy-quantum-research-december-2026/\",\"https://bitcoinversus.tech/2026/12/10/argonne-manganese-full-cell-battery-study/\",\"https://bitcoinversus.tech/2026/12/12/nsf-31-million-six-energy-water-security-consortia-december-2026/\"],\"videos\":[]}]")
+          mark=Image.open(io.BytesIO(requests.get('https://bitcoinversus.tech/wp-content/uploads/2026/11/bitcoinversus-neon-green-black-watermark.png',timeout=25).content)).convert('RGB').resize((180,60),Image.Resampling.LANCZOS)
+          def check(s):
+              try:
+                  r=requests.get(s['url'],timeout=25);im=Image.open(io.BytesIO(r.content)).convert('RGB')
+                  print('BV_HOSTED',s['id'],r.status_code,im.size,hashlib.sha256(r.content).hexdigest(),im.crop((16,554,196,614)).tobytes()==mark.tobytes(),flush=True)
+              except Exception as e:print('BV_HOSTED_ERROR',s['id'],str(e),flush=True)
+          list(concurrent.futures.ThreadPoolExecutor(max_workers=7).map(check,specs))
+          def link(u):
+              try: print('BV_LINK',requests.get(u,timeout=20).status_code,u,flush=True)
+              except Exception as e: print('BV_LINK_ERROR',u,str(e),flush=True)
+          list(concurrent.futures.ThreadPoolExecutor(max_workers=8).map(link,sorted({u for s in specs for u in s['links']})))
+          with sync_playwright() as p:
+              b=p.chromium.launch(args=['--autoplay-policy=no-user-gesture-required'])
+              for s in specs:
+                  for v in s['videos']:
+                      try:
+                          r=requests.get('https://www.youtube.com/oembed',params={'url':'https://www.youtube.com/watch?v='+v,'format':'json'},timeout=20)
+                          pg=b.new_page();pg.goto('https://www.youtube.com/embed/'+v+'?autoplay=1&mute=1',wait_until='domcontentloaded',timeout=25000);pg.wait_for_timeout(12000)
+                          val=pg.locator('video').evaluate_all('(vs)=>vs.map(v=>({t:v.currentTime,paused:v.paused,ready:v.readyState}))')
+                          print('BV_VIDEO',s['id'],v,r.status_code,val,flush=True);pg.close()
+                      except Exception as e:print('BV_VIDEO_ERROR',s['id'],v,str(e),flush=True)
+              b.close()
+          PY
