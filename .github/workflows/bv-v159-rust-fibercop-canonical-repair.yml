@@ -1,0 +1,36 @@
+name: v15.9 Rust and FiberCop exact watermark repair
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/bv-v159-rust-fibercop-canonical-repair.yml']
+permissions:
+  contents: read
+jobs:
+  repair:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: pip install requests pillow opencv-python-headless
+      - run: |
+          python -u - <<'PY'
+          import requests,io,hashlib,urllib.parse,base64,json,cv2,numpy as np
+          from PIL import Image,ImageOps
+          headers={'User-Agent':'BitcoinVersus.tech editorial QA (https://bitcoinversus.tech/)'}
+          def get(u):
+              r=requests.get(u,timeout=35,headers=headers);r.raise_for_status();return r.content
+          raw=get('https://bitcoinversus.tech/wp-content/uploads/2026/11/bitcoinversus-neon-green-black-watermark.png')
+          assert hashlib.sha256(raw).hexdigest()=='2bcd079133f8132731679e12769a855759e117be268fb8e6153f7ee888827248'
+          mark=Image.open(io.BytesIO(raw)).convert('RGB').resize((180,60),Image.Resampling.LANCZOS)
+          n='Centrale_Fibercop_Beato_Sante_(Pesaro_e_Urbino).jpg';h=hashlib.md5(n.encode()).hexdigest()
+          source='https://upload.wikimedia.org/wikipedia/commons/'+h[0]+'/'+h[:2]+'/'+urllib.parse.quote(n)
+          for id,role,u,w,height in [(53526,'cover','https://bitcoinversus.tech/wp-content/uploads/2026/12/rust-maintainer-funding-cover.webp',1200,630),(52616,'body',source,1000,700)]:
+              src=get(u);im=ImageOps.exif_transpose(Image.open(io.BytesIO(src))).convert('RGB')
+              if id==53526: im=im.crop((0,0,im.width,542))
+              fit=ImageOps.fit(im,(w,height-88),Image.Resampling.LANCZOS).quantize(colors=112).convert('RGB')
+              canvas=Image.new('RGB',(w,height),'black');canvas.paste(fit,(0,0));canvas.paste(mark,(16,height-76))
+              buf=io.BytesIO();canvas.save(buf,'WEBP',lossless=True,method=6);b=buf.getvalue()
+              a=np.array(Image.open(io.BytesIO(b)).convert('RGB'));m=np.array(mark);scores=cv2.matchTemplate(a,m,cv2.TM_SQDIFF_NORMED);ys,xs=np.where(scores<.00001);pos=[(int(x),int(y)) for x,y in zip(xs,ys) if np.array_equal(a[y:y+60,x:x+180],m)];assert pos==[(16,height-76)]
+              print('BV_META '+json.dumps(dict(id=id,role=role,sha256=hashlib.sha256(b).hexdigest(),size=len(b),positions=pos,dimensions=[w,height],source=u)))
+              enc=base64.b64encode(b).decode()
+              for k in range(0,len(enc),5000):print('BV_B64 '+str(k//5000)+' '+enc[k:k+5000])
+          PY
