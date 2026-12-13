@@ -1,0 +1,61 @@
+name: BV 52711 official media repair
+on:
+  push:
+    paths: ['.github/workflows/bv-52711-official-media-repair.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: pip install requests beautifulsoup4 playwright
+      - run: |
+          python -u - <<'PY'
+          import requests,re
+          from bs4 import BeautifulSoup
+          for u in ['https://www.emeraldai.co/','https://www.nvidia.com/en-us/on-demand/session/gtc26-s81685/','https://resources.nvidia.com/en-us-energy-surface/ai-factories-flexible','https://blogs.nvidia.com/blog/power-flexible-ai-factories-energy-grid/','https://vimeo.com/1161475631']:
+              try:
+                  r=requests.get(u,timeout=15);print('SOURCE',r.status_code,u)
+                  s=BeautifulSoup(r.text,'html.parser')
+                  for t in s.find_all(['video','source','iframe','meta','a']):
+                      v=t.get('src') or t.get('content') or t.get('href') or ''
+                      if any(k in v.lower() for k in ['.mp4','.m3u8','youtube','youtu.be','vimeo','brightcove','kaltura']):print('MEDIA',v[:500])
+              except Exception as e:print('SOURCE_ERROR',str(e))
+          PY
+      - run: python -m playwright install --with-deps chromium
+      - run: |
+          python -u - <<'PY'
+          from playwright.sync_api import sync_playwright
+          video='https://blogs.nvidia.com/wp-content/uploads/2026/02/Grid-Responsive-AI-Infrastructure-Chart_v4.mp4'
+          with sync_playwright() as p:
+              b=p.chromium.launch(headless=True,args=['--no-sandbox','--autoplay-policy=no-user-gesture-required'])
+              for width in [390,1280]:
+                  page=b.new_page(viewport={'width':width,'height':850})
+                  try:
+                      url='https://bitcoinversus.tech/bv-52711-native-video-fixture/'
+                      page.route(url,lambda r:r.fulfill(status=200,content_type='text/html',body='<html><body><video controls muted autoplay style="width:95%" src="'+video+'"></video></body></html>'))
+                      page.goto(url,wait_until='domcontentloaded')
+                      v=page.locator('video')
+                      page.wait_for_timeout(6000)
+                      print('NVIDIA_NATIVE',width,v.evaluate('(v)=>({time:v.currentTime,ready:v.readyState,decodedVideo:v.webkitDecodedFrameCount,audioBytes:v.webkitAudioDecodedByteCount,error:v.error?.message})'))
+                  except Exception as e:print('NVIDIA_NATIVE_ERROR',width,str(e))
+                  page.close()
+              for u in ['https://www.nvidia.com/en-us/on-demand/session/gtc26-s81685/','https://resources.nvidia.com/en-us-energy-surface/ai-factories-flexible','https://player.vimeo.com/video/1161475631?autoplay=1&muted=1']:
+                  page=b.new_page()
+                  try:
+                      page.on('response',lambda r:print('PLAYER_RESOURCE',r.status,r.url[:400]) if any(k in r.url.lower() for k in ['.m3u8','.mp4','brightcove','kaltura']) else None)
+                      page.goto(u,wait_until='domcontentloaded',timeout=20000)
+                      page.wait_for_timeout(6000)
+                      print('SESSION',u,'FRAMES',[f.url for f in page.frames])
+                      for f in page.frames:
+                          for v in f.locator('video').all():
+                              try:
+                                  v.evaluate('(v)=>{v.muted=true;v.play().catch(()=>{})}')
+                                  page.wait_for_timeout(4000)
+                                  print('SESSION_VIDEO',v.evaluate('(v)=>({src:v.currentSrc,time:v.currentTime,ready:v.readyState,audioBytes:v.webkitAudioDecodedByteCount})'))
+                              except Exception as e:print('SESSION_ERROR',str(e))
+                  except Exception as e:print('SESSION_ERROR',str(e))
+                  page.close()
+              b.close()
+          PY
