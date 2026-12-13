@@ -1,0 +1,49 @@
+name: BV native official video source QA
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/bv-52289-50787-native-source-qa.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests beautifulsoup4 playwright
+      - run: python -m playwright install chromium
+      - run: |
+          python - <<'PY'
+          import requests,re,json
+          from bs4 import BeautifulSoup
+          from playwright.sync_api import sync_playwright
+          stream='https://cdn.trailers.xboxservices.com/trailers/00000000-0000-0000-0000-000000000000/xbox/prod/videos/mainprofile/13813498703608859/f73d5115-3873-4037-9ce3-f7ad2caf056f/manifest.m3u8'
+          loc='https://www.loc.gov/item/video-9994/'
+          r=requests.get(loc,timeout=20);print('BV_LOC_HTTP',r.status_code,flush=True)
+          for m in list(dict.fromkeys(re.findall(r'https?[^"\s<>]+?\.mp4(?:\?[^"\s<>]*)?',r.text.replace('\\/','/'))))[:12]:print('BV_LOC_MP4',m,flush=True)
+          with sync_playwright() as p:
+              b=p.chromium.launch(headless=True,args=['--no-sandbox','--autoplay-policy=no-user-gesture-required'])
+              page=b.new_page()
+              try:
+                  page.goto('https://www.xbox.com/en-US/games/store/forza-horizon-6-racers-paradise/9mtfzdthb0zq',wait_until='domcontentloaded',timeout=25000)
+                  page.wait_for_timeout(4000)
+                  print('BV_XBOX_VIDEO',page.locator('video').count(),flush=True)
+                  if page.locator('video').count():
+                      v=page.locator('video').first;v.evaluate('(v)=>{v.muted=true;v.play().catch(()=>{})}');a=v.evaluate('(v)=>v.currentTime');page.wait_for_timeout(4000);z=v.evaluate('(v)=>({time:v.currentTime,ready:v.readyState,src:v.currentSrc})');print('BV_XBOX_PLAY',a,z,flush=True)
+                  else:print('BV_XBOX_BLOCKED','no video element',flush=True)
+              except Exception as e:print('BV_XBOX_BLOCKED',str(e)[:250],flush=True)
+              page.close()
+              page=b.new_page()
+              try:
+                  page.goto(loc,wait_until='domcontentloaded',timeout=20000);page.wait_for_timeout(2500)
+                  v=page.locator('video').first
+                  if v.count():
+                      v.evaluate('(v)=>{v.muted=true;v.play().catch(()=>{})}');a=v.evaluate('(v)=>v.currentTime');page.wait_for_timeout(4000);z=v.evaluate('(v)=>({time:v.currentTime,ready:v.readyState,src:v.currentSrc})');print('BV_LOC_PLAY',a,z,flush=True)
+                  else:print('BV_LOC_BLOCKED','no video element',flush=True)
+              except Exception as e:print('BV_LOC_BLOCKED',str(e)[:250],flush=True)
+              b.close()
+          PY
