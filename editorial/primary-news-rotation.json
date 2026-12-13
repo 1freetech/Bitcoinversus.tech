@@ -36,31 +36,33 @@
   ],
   "reconciliation_note": "New standalone primary-news ledger created because no existing canonical primary-news cursor file was located. Previous cursor inferred from WordPress #38250 (semiconductors); historical independent-series assignment not confirmed. Other series untouched.",
   "last_confirmed_publication": {
-    "category_number": 28,
-    "category": "Autonomous Driving",
-    "wordpress_id": 53456,
-    "title": "Germany Proposes Supervised Commercial Autonomous Driving After 104 Test Permits",
-    "url": "https://bitcoinversus.tech/2026/12/13/germany-autonomous-driving-supervised-commercial-operation-104-test-permits-december-2026/",
-    "archive": "archive/2026/12/2026-12-13-v15.7-primary-descending-reconciliation.json",
-    "archive_blob": "6f1ff88af713d866b1dde6ffc2682c00314c0977",
+    "category_number": 27,
+    "category": "Evergreen Technical Explainers",
+    "wordpress_id": 53579,
+    "title": "Why Clock Domain Crossing Can Corrupt Digital Signals and How FPGA Designers Prevent It",
+    "url": "https://bitcoinversus.tech/2026/12/13/clock-domain-crossing-metastability-synchronizers-asynchronous-fifo-fpga/",
+    "archive": "archive/2026/12/2026-12-13-v15.7-53579-final-publication.json",
+    "archive_blob": "697fd1c67eedd532a49c4f9e7a3266fbab9f2cb8",
     "archive_exact_readback": true,
-    "status": "Existing publication reconciled with independent public verification; original QA exceptions retained",
+    "status": "Published and independently verified with explicitly authorized playback, multimedia and responsive functional QA exceptions",
     "verification": {
       "wordpress_status": "publish",
       "signed_out_http": 200,
       "canonical_match": true,
-      "featured_media": 53483,
+      "featured_media": 53583,
       "three_repository_archives_verified": true,
-      "public_run": 49149113873,
-      "public_job": 151191651659
+      "hosted_images_exact": true,
+      "public_run": 49149901636,
+      "public_job": 151194162057
     },
     "limitations": [
-      "Reconciliation is not new publication or full functional Super QA; retain original exceptions; no retroactive waiver inferred."
+      "Actual playback and English audio not certified; 0/8 advancing player tests.",
+      "Outstanding multimedia and complete responsive functional/visual QA explicitly authorized for #53579 only."
     ]
   },
   "next_category": {
-    "number": 27,
-    "name": "Evergreen Technical Explainers"
+    "number": 26,
+    "name": "Culture & Technology"
   },
   "history": [
     {
@@ -5186,6 +5188,31 @@
       "limitations": [
         "Reconciliation is not new publication or full functional Super QA; retain original exceptions; no retroactive waiver inferred."
       ]
+    },
+    {
+      "category_number": 27,
+      "category": "Evergreen Technical Explainers",
+      "wordpress_id": 53579,
+      "title": "Why Clock Domain Crossing Can Corrupt Digital Signals and How FPGA Designers Prevent It",
+      "url": "https://bitcoinversus.tech/2026/12/13/clock-domain-crossing-metastability-synchronizers-asynchronous-fifo-fpga/",
+      "archive": "archive/2026/12/2026-12-13-v15.7-53579-final-publication.json",
+      "archive_blob": "697fd1c67eedd532a49c4f9e7a3266fbab9f2cb8",
+      "archive_exact_readback": true,
+      "status": "Published and independently verified with explicitly authorized playback, multimedia and responsive functional QA exceptions",
+      "verification": {
+        "wordpress_status": "publish",
+        "signed_out_http": 200,
+        "canonical_match": true,
+        "featured_media": 53583,
+        "three_repository_archives_verified": true,
+        "hosted_images_exact": true,
+        "public_run": 49149901636,
+        "public_job": 151194162057
+      },
+      "limitations": [
+        "Actual playback and English audio not certified; 0/8 advancing player tests.",
+        "Outstanding multimedia and complete responsive functional/visual QA explicitly authorized for #53579 only."
+      ]
     }
   ],
   "supplemental_publications": [
@@ -7301,5 +7328,5 @@
     "rule": "No company is categorically excluded, including AWS and Amazon. Historical exclusion records remain factual."
   },
   "direction": "descending",
-  "rotation_status": "Eleven existing descending publications #6–#0 and #31–#28 confirmed signed-out HTTP 200 and matching canonical; current exact sources archived and three matching archives verified. Historical QA exceptions remain. Next #27 Evergreen Technical Explainers."
+  "rotation_status": "Primary #27 FPGA clock domain crossing published, independently verified HTTP 200 and canonical match, both hosted image hashes exact, three matching final archives. Named editor-authorized QA exceptions retained. Next #26 Culture & Technology."
 }
