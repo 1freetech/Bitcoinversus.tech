@@ -1,0 +1,61 @@
+name: BV primary five QA
+on:
+  push:
+    paths:
+      - '.github/workflows/bv-20261213-primary-five-qa.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests pillow beautifulsoup4 playwright
+      - run: playwright install --with-deps chromium
+      - run: |
+          python - <<'PY'
+          import requests,io,hashlib,base64,json
+          from PIL import Image,ImageOps
+          from bs4 import BeautifulSoup
+          from playwright.sync_api import sync_playwright
+          from concurrent.futures import ThreadPoolExecutor
+          base='https://bitcoinversus.tech/'
+          def get(url):
+              r=requests.get(url,timeout=25,headers={'User-Agent':'BitcoinVersus editorial QA/1.0 (contact: bitcoinversus.tech)'});r.raise_for_status();return r.content
+          mark=Image.open(io.BytesIO(get(base+'wp-content/uploads/2026/11/bitcoinversus-neon-green-black-watermark.png'))).convert('RGB').resize((180,60),Image.Resampling.LANCZOS)
+          for id,name in [(52082,'bv-52082-canonical.webp'),(51936,'bv-51936-licensed-canonical-cover.webp'),(52106,'bv-52106-unique-canonical-cover.webp'),(51256,'vllm-rubin-editorial-cover.webp')]:
+              try:
+                  raw=get(base+'wp-content/uploads/2026/12/'+name);im=Image.open(io.BytesIO(raw));print('COVER',id,im.format,im.size,im.convert('RGB').crop((16,554,196,614)).tobytes()==mark.tobytes(),hashlib.sha256(raw).hexdigest(),flush=True)
+              except Exception as e: print('COVER_FAIL',id,str(e),flush=True)
+          try:
+              src=Image.open(io.BytesIO(get('https://upload.wikimedia.org/wikipedia/commons/9/94/Ile_de_Batz_cable-laying_ship.jpg'))).convert('RGB')
+              im=ImageOps.fit(src,(1200,630),method=Image.Resampling.LANCZOS);im.paste(mark,(16,554));b=io.BytesIO();im.save(b,format='WEBP',lossless=True,method=6);raw=b.getvalue();check=Image.open(io.BytesIO(raw));assert check.crop((16,554,196,614)).convert('RGB').tobytes()==mark.tobytes()
+              print('NEW_COVER_SHA',hashlib.sha256(raw).hexdigest(),flush=True)
+              s=base64.b64encode(raw).decode()
+              for i in range(0,len(s),4000):print('COVER52516_B64',i,s[i:i+4000],flush=True)
+          except Exception as e:print('NEW_COVER_FAIL',str(e),flush=True)
+          go=base+'2026/12/13/go-1-27-5-1-26-12-security-maintenance-december-2026/'
+          try:
+              r=requests.get(go,timeout=20);s=BeautifulSoup(r.text,'html.parser');print('PUBLIC_GO',r.status_code,r.url,s.find('link',rel='canonical'),flush=True)
+          except Exception as e: print('PUBLIC_GO_FAIL',str(e),flush=True)
+          candidates={'go-live':go,'firefox-native':'https://cdn.media.ccc.de/events/rc3/h264-sd/rc3-cwtv-43-eng-The_Elephant_In_The_Background_Empowering_Users_Against_Browser_Fingerprinting_sd.mp4','firefox-official':'https://www.youtube-nocookie.com/embed/l7tQ1v4TCeY?autoplay=1&mute=1','hifl-hearing':'https://www.youtube-nocookie.com/embed/Z4fnObg2c0I?autoplay=1&mute=1','nvidia-official':'https://www.youtube-nocookie.com/embed/_UDJy_5_Czw?autoplay=1&mute=1','nvidia-alt':'https://www.youtube-nocookie.com/embed/26mn5RmoE-M?autoplay=1&mute=1'}
+          def test(item):
+              label,w=item;u=candidates[label]
+              try:
+                  with sync_playwright() as p:
+                      browser=p.chromium.launch(headless=True,args=['--no-sandbox','--autoplay-policy=no-user-gesture-required'])
+                      page=browser.new_page(viewport={'width':w,'height':800})
+                      if label.endswith('native'):page.set_content('<video controls preload="auto" style="max-width:100%" src="'+u+'"></video>')
+                      else:page.goto(u,wait_until='domcontentloaded',timeout=30000)
+                      v=page.locator('video').first
+                      v.wait_for(state='attached',timeout=15000)
+                      v.evaluate('(v)=>{v.scrollIntoView();v.muted=true;v.play().catch(()=>{})}')
+                      page.wait_for_timeout(7000)
+                      print('PLAY',label,w,v.evaluate('(v)=>({time:v.currentTime,ready:v.readyState,audio:v.webkitAudioDecodedByteCount})'), 'OVERFLOW',page.evaluate('document.documentElement.scrollWidth>innerWidth'),flush=True)
+                      browser.close()
+              except Exception as e:print('PLAY_FAIL',label,w,str(e),flush=True)
+          with ThreadPoolExecutor(max_workers=4) as pool:list(pool.map(test,[(k,w) for k in candidates for w in (390,1280)]))
+          PY
