@@ -1,0 +1,42 @@
+name: BV SOAR and vLLM live verification
+on:
+  push:
+    paths: ['.github/workflows/bv-20261213-soar-vllm-live.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests beautifulsoup4 pillow playwright
+      - run: playwright install --with-deps chromium
+      - run: |
+          python - <<'PY'
+          import requests,hashlib,io,concurrent.futures
+          from PIL import Image
+          from bs4 import BeautifulSoup
+          from playwright.sync_api import sync_playwright
+          cases={52106:('https://bitcoinversus.tech/2026/12/13/soar-ai-38mw-ohio-117-billion-contracted-orders-december-2026/','9022007862dcc90735cd35e85efdbff341afa6948be6def9f3ca8dcddcc36bb8'),51256:('https://bitcoinversus.tech/2026/12/13/vllm-kimi-k31-pro-vera-rubin-prefill-cache-december-2026/','d82f20a59c0696307d0cb2101b51555ffb21c8ee0f328f898cc9c4ef7febf1b9')}
+          for id,(u,h) in cases.items():
+            r=requests.get(u,timeout=25); s=BeautifulSoup(r.text,'html.parser'); print('PUBLIC',id,r.status_code,r.url,s.select_one('link[rel=canonical]')['href'],flush=True)
+            a=requests.get(f'https://bitcoinversus.tech/wp-content/uploads/2026/12/bv-{id}-exact-canonical-20261213.webp',timeout=25); im=Image.open(io.BytesIO(a.content)); im.load(); print('COVER',id,a.status_code,im.size,im.format,hashlib.sha256(a.content).hexdigest()==h,flush=True)
+            article=s.select_one('.entry-content') or s.select_one('article') or s
+            for tag in article.select('img[src]'):
+              src=tag['src']
+              if 'wp-content/uploads' in src:
+                try:
+                  a=requests.get(src,timeout=15); im=Image.open(io.BytesIO(a.content)); im.load(); print('IMG',id,a.status_code,im.size,src,flush=True)
+                except Exception as e: print('IMG_ERROR',id,str(e),flush=True)
+            for url in list(dict.fromkeys(a['href'] for a in article.select('a[href]') if a['href'].startswith('https://bitcoinversus.tech/') and a['href']!=u))[:12]:
+              try: print('LINK',id,requests.get(url,timeout=15).status_code,url,flush=True)
+              except Exception as e: print('LINK_ERROR',id,str(e),flush=True)
+          def check(pair):
+            id,w=pair
+            with sync_playwright() as p:
+              b=p.chromium.launch(headless=True); page=b.new_page(viewport={'width':w,'height':900}); page.goto(cases[id][0],wait_until='domcontentloaded',timeout=45000); page.wait_for_timeout(5000); print('BROWSER',id,w,'overflow',page.evaluate('document.documentElement.scrollWidth>innerWidth+1'),'videos',page.locator('video').count(),'frames',[f.url for f in page.frames],flush=True); b.close()
+          with concurrent.futures.ThreadPoolExecutor(4) as ex: list(ex.map(check,[(id,w) for id in cases for w in (390,1280)]))
+          PY
