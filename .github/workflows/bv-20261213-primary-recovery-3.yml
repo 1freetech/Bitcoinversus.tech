@@ -1,0 +1,78 @@
+name: BV primary recovery 3
+on:
+  push:
+    paths:
+      - '.github/workflows/bv-20261213-primary-recovery-3.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests pillow beautifulsoup4 playwright numpy opencv-python-headless
+      - run: playwright install --with-deps chromium
+      - run: |
+          python - <<'PY'
+          import requests,io,hashlib,base64,re,json,numpy as np,cv2
+          from PIL import Image,ImageOps
+          from playwright.sync_api import sync_playwright
+          from concurrent.futures import ThreadPoolExecutor
+          base='https://bitcoinversus.tech/'
+          def get(u):
+              r=requests.get(u,timeout=25,headers={'User-Agent':'Mozilla/5.0'});r.raise_for_status();return r.content
+          mark=Image.open(io.BytesIO(get(base+'wp-content/uploads/2026/11/bitcoinversus-neon-green-black-watermark.png'))).convert('RGB').resize((180,60),Image.Resampling.LANCZOS)
+          for id in (52516,52106):
+              try:
+                  raw=get(base+'wp-content/uploads/2026/12/bv-'+str(id)+'-exact-canonical-20261213.webp');im=Image.open(io.BytesIO(raw));print('HOSTED',id,im.format,im.size,im.convert('RGB').crop((16,554,196,614)).tobytes()==mark.tobytes(),hashlib.sha256(raw).hexdigest(),flush=True)
+              except Exception as e:print('HOSTED_FAIL',id,str(e),flush=True)
+          try:
+              raw=get(base+'wp-content/uploads/2026/12/vllm-rubin-editorial-cover.webp');im=Image.open(io.BytesIO(raw)).convert('RGB');thumb=im.copy();thumb.thumbnail((600,315));b=io.BytesIO();thumb.save(b,format='JPEG',quality=65);s=base64.b64encode(b.getvalue()).decode()
+              for i in range(0,len(s),3000): print('ORIG_THUMB',i,s[i:i+3000],flush=True)
+              rgb=np.array(im);gray=cv2.cvtColor(rgb,cv2.COLOR_RGB2GRAY);mgray=cv2.cvtColor(np.array(mark),cv2.COLOR_RGB2GRAY)
+              best=(-1,None,None)
+              for width in range(100,301,5):
+                  height=round(width/3);t=cv2.resize(mgray,(width,height));res=cv2.matchTemplate(gray,t,cv2.TM_CCOEFF_NORMED);_,mx,_,xy=cv2.minMaxLoc(res)
+                  if mx>best[0]:best=(float(mx),xy,(width,height))
+              print('MARK_MATCH',best,flush=True)
+              score,xy,wh=best
+              if score>=0.65 and xy[1]>=500 and xy[0]<150:
+                  crop=ImageOps.fit(im.crop((0,0,1200,xy[1]-2)),(1200,630),method=Image.Resampling.LANCZOS);crop.paste(mark,(16,554));b=io.BytesIO();crop.save(b,format='WEBP',lossless=True,method=6);raw=b.getvalue();assert Image.open(io.BytesIO(raw)).convert('RGB').crop((16,554,196,614)).tobytes()==mark.tobytes();print('VLLM_FIXED',hashlib.sha256(raw).hexdigest(),len(raw),flush=True)
+                  s=base64.b64encode(raw).decode()
+                  for i in range(0,len(s),3000):print('VLLM_B64',i,s[i:i+3000],flush=True)
+              else:print('VLLM_HOLD','old mark not confidently located',flush=True)
+          except Exception as e:print('VLLM_FAIL',str(e),flush=True)
+          for u in ['https://www.nvidia.com/en-us/on-demand/session/gtc26-dlit82000/','https://www-submarinecablesystems-com.filesusr.com/html/28df69_85b1d26db12637d459de89549f7e7309.html','https://www-submarinecablesystems-com.filesusr.com/html/28df69_bd085bea95fa17938047c6950cf469d6.html']:
+              try:
+                  r=requests.get(u,timeout=15);print('HEADERS',r.url,r.status_code,r.headers.get('X-Frame-Options'),r.headers.get('Content-Security-Policy','')[:400],flush=True)
+                  for x in re.findall(r'https?[^"\s<>]+(?:\.m3u8|\.mp4|brightcove[^"\s<>]*|youtube[^"\s<>]*|vimeo[^"\s<>]*)[^"\s<>]*',r.text,re.I)[:20]:print('MEDIA_REF',x[:500],flush=True)
+              except Exception as e:print('HEADERS_FAIL',str(e),flush=True)
+          ccc='https://cdn.media.ccc.de/events/denog/denog16/h264-sd/denog16-54594-eng-Submarine_cables_-_lifelines_of_countries_and_continents_sd.mp4'
+          nvidia='https://www.nvidia.com/en-us/on-demand/session/gtc26-dlit82000/'
+          def test(item):
+              label,w=item
+              try:
+                  with sync_playwright() as p:
+                      browser=p.chromium.launch(headless=True,args=['--no-sandbox','--autoplay-policy=no-user-gesture-required']);page=browser.new_page(viewport={'width':w,'height':800})
+                      def response(r):
+                          if ('m3u8' in r.url or 'brightcove' in r.url or '.mp4' in r.url) and r.status<400:print('MEDIA_NETWORK',label,w,r.status,r.url[:500],flush=True)
+                      if label.startswith('nvidia'):page.on('response',response)
+                      if label=='ccc-native':page.set_content('<video controls preload="auto" style="max-width:100%" src="'+ccc+'"></video>')
+                      elif label=='nvidia-direct':page.goto(nvidia,wait_until='domcontentloaded',timeout=30000)
+                      else:
+                          page.goto(base,wait_until='domcontentloaded',timeout=30000);page.evaluate('(url)=>{document.body.innerHTML="";const f=document.createElement("iframe");f.src=url;f.style="width:100%;height:600px";f.allow="autoplay; fullscreen";document.body.append(f)}',nvidia)
+                      page.wait_for_timeout(5000)
+                      for frame in page.frames:
+                          try:
+                              v=frame.locator('video').first
+                              if not v.count():continue
+                              v.evaluate('(v)=>{v.scrollIntoView();v.muted=true;v.play().catch(()=>{})}');page.wait_for_timeout(7000)
+                              print('PLAY',label,w,v.evaluate('(v)=>({time:v.currentTime,ready:v.readyState,audio:v.webkitAudioDecodedByteCount,src:v.currentSrc})'),flush=True)
+                          except Exception as e:print('VIDEO_FAIL',label,w,str(e),flush=True)
+                      print('FRAMES',label,w,[f.url for f in page.frames],flush=True);browser.close()
+              except Exception as e:print('PLAY_FAIL',label,w,str(e),flush=True)
+          with ThreadPoolExecutor(max_workers=4) as pool:list(pool.map(test,[(k,w) for k in ('ccc-native','nvidia-direct','nvidia-frame') for w in (390,1280)]))
+          PY
