@@ -54,7 +54,7 @@ jobs:
                       page.wait_for_timeout(1200)
                       print('LIVE_PHOTO',width,img.evaluate('(e)=>({loaded:e.complete&&e.naturalWidth>0,width:e.getBoundingClientRect().width,natural:e.naturalWidth})'))
                       assert img.evaluate('(e)=>e.complete&&e.naturalWidth>0')
-                      geom=page.evaluate('({scroll:document.documentElement.scrollWidth,viewport:innerWidth,oldEmbeds:document.querySelectorAll("iframe[src*=8dk-Gbkrhr8],iframe[src*=WCkSgytm698]").length})')
+                      geom=page.evaluate('({scroll:document.documentElement.scrollWidth,viewport:innerWidth,oldEmbeds:Array.from(document.querySelectorAll("iframe")).filter(e=>e.src.includes("8dk-Gbkrhr8")||e.src.includes("WCkSgytm698")).length})')
                       print('GEOMETRY',width,geom)
                       assert geom['scroll']<=geom['viewport']+1 and geom['oldEmbeds']==0
                       print('HEADER_FOOTER',width,page.locator('header').count(),page.locator('footer').count())
