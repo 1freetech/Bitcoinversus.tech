@@ -1,0 +1,65 @@
+name: BV Nexus vendor and Cardano video metadata
+on:
+  push:
+    paths:
+      - '.github/workflows/bv-52630-52631-vendor-caption-recovery.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests beautifulsoup4 playwright
+      - run: playwright install --with-deps chromium
+      - run: |
+          python - <<'PY'
+          import requests,re,json,html
+          from bs4 import BeautifulSoup
+          from urllib.parse import urljoin
+          from concurrent.futures import ThreadPoolExecutor
+          from playwright.sync_api import sync_playwright
+          pages=['https://www.xcminer.com/','https://nexusminer.org/product/nexus-miner-s1-01/','https://www.punkhash.com/product/nexus-s1-5th-desktop-bitcoin-miner/','https://www.punkhash.com/product/nexus-s1-02-10th-bitcoin-miner/','https://docs.minerfixes.com/video?free=0&language=&pt=16','https://minerfixes.com/member/home?key=564749CC7FC2508F','https://www.masumi.network/x402','https://www.masumi.network/blogs/x402-machine-payments-on-cardano']
+          def find(u):
+              try:
+                  r=requests.get(u,timeout=16);r.raise_for_status();s=BeautifulSoup(r.text,'html.parser')
+                  found=set()
+                  for el in s.select('video[src],video source[src],iframe[src],mux-player[playback-id]'):
+                      v=el.get('src') or ('https://player.mux.com/'+el['playback-id'] if el.has_attr('playback-id') else '')
+                      if v and re.search(r'mux|vimeo|mp4|m3u8|cloudflarestream',v,re.I):found.add(urljoin(u,v))
+                  for v in re.findall(r'https?://[^"\s<>\\]+?\.mp4',html.unescape(r.text)):found.add(v)
+                  refs=[]
+                  for el in s.find_all('a',href=True):
+                      t=' '.join(el.stripped_strings)
+                      if re.search('nexus.*s1|s1.*nexus',t,re.I):refs.append((t[:160],urljoin(u,el['href'])))
+                  print('VENDOR',u,r.url,json.dumps(sorted(found)[:15]),json.dumps(refs[:15]),flush=True)
+                  return [(u,v) for v in sorted(found)[:3]]
+              except Exception as e:print('VENDOR_FAIL',u,str(e),flush=True);return []
+          with ThreadPoolExecutor(max_workers=5) as p: pairs=[v for vs in p.map(find,pages) for v in vs]
+          pid='LXrzS4CIrtNo01IBl9pWSSNr9sB3moUWssMIOxCCGorw'
+          try:
+              r=requests.get('https://stream.mux.com/'+pid+'.m3u8',timeout=12);print('MUX_MANIFEST',r.status_code,r.text[:5000],flush=True)
+              r=requests.get('https://player.mux.com/'+pid,timeout=12);s=BeautifulSoup(r.text,'html.parser');print('MUX_META',[(e.get('name') or e.get('property'),e.get('content')) for e in s.select('meta')],flush=True)
+          except Exception as e:print('MUX_FAIL',str(e),flush=True)
+          def play(t):
+              source,u,w=t
+              try:
+                  with sync_playwright() as p:
+                      b=p.chromium.launch(headless=True,args=['--no-sandbox','--autoplay-policy=no-user-gesture-required'])
+                      pg=b.new_page(viewport={'width':w,'height':850});pg.goto(u,wait_until='domcontentloaded',timeout=25000);pg.wait_for_timeout(2500)
+                      for f in pg.frames:
+                          for v in f.locator('video').all():
+                              try:v.evaluate('(v)=>{v.muted=true;v.play().catch(()=>{})}')
+                              except:pass
+                      pg.wait_for_timeout(7000);vals=[]
+                      for f in pg.frames:
+                          for v in f.locator('video').all():
+                              try:vals.append(v.evaluate('(v)=>({time:v.currentTime,ready:v.readyState,audio:v.webkitAudioDecodedByteCount||0})'))
+                              except:pass
+                      print('VENDOR_PLAY',source,u,w,json.dumps(vals),flush=True);b.close()
+              except Exception as e:print('VENDOR_PLAY_FAIL',source,u,w,str(e),flush=True)
+          with ThreadPoolExecutor(max_workers=4) as p:list(p.map(play,[(s,u,w) for s,u in pairs[:6] for w in (390,1280)]))
+          PY
