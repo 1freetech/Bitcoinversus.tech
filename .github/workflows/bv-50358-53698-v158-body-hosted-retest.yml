@@ -1,0 +1,49 @@
+name: BV five categorical hosted body and publisher player verification
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/bv-50358-53698-v158-body-hosted-retest.yml']
+permissions:
+  contents: read
+jobs:
+  hosted:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: pip install pillow requests playwright
+      - run: python -m playwright install chromium
+      - run: |
+          python -u - <<'PY'
+          import io,hashlib,json,requests,asyncio
+          from PIL import Image
+          from playwright.async_api import async_playwright
+          expected=json.loads('{"50358":"427e37eaa1b49953799a81a75747550d8d1c02423d83108f517ec86e069093a5","53694":"b2c3fe26036039fb3fd3a87130bc265a4a6783a0e883f0ab4e29822dad592f66","53695":"0f474dfa688d4f188a9fd3447942a584dc5d61bdfb396449d4a074e012594e75","53697":"d9029b7c935c3d7e356dc961dc55427e050f097c884d5767108b547c3bb6a13d","53698":"7adcf402200072ebd5f2926d33c9f02708df17fc96c9a67b8311417244e0686d"}')
+          mark=Image.open(io.BytesIO(requests.get('https://bitcoinversus.tech/wp-content/uploads/2026/11/bitcoinversus-neon-green-black-watermark.png',timeout=20).content)).convert('RGB').resize((180,60),Image.Resampling.LANCZOS)
+          for i,sha in expected.items():
+              try:
+                  r=requests.get('https://bitcoinversus.tech/wp-content/uploads/2026/12/bv-'+i+'-body-photo.webp',timeout=20);r.raise_for_status();im=Image.open(io.BytesIO(r.content)).convert('RGB')
+                  print('BODY',i,r.status_code,im.size,hashlib.sha256(r.content).hexdigest()==sha,im.crop((16,624,196,684)).tobytes()==mark.tobytes(),flush=True)
+              except Exception as e:print('BODY_FAIL',i,str(e),flush=True)
+          async def test(b,k,u,w):
+              p=await b.new_page(viewport={'width':w,'height':800})
+              try:
+                  await p.goto('https://bitcoinversus.tech/',wait_until='domcontentloaded',timeout=20000)
+                  await p.set_content('<html><body><iframe width="100%" height="450" src="'+u+'" allow="autoplay; fullscreen"></iframe></body></html>',wait_until='domcontentloaded')
+                  await p.wait_for_timeout(3000)
+                  for f in p.frames:
+                      v=f.locator('video').first
+                      if await v.count():
+                          try:
+                              await v.evaluate('(v)=>{v.muted=true;v.play().catch(()=>{})}')
+                              a=await v.evaluate('(v)=>({t:v.currentTime,a:v.webkitAudioDecodedByteCount,f:v.webkitVideoDecodedByteCount})');await p.wait_for_timeout(4000);c=await v.evaluate('(v)=>({t:v.currentTime,a:v.webkitAudioDecodedByteCount,f:v.webkitVideoDecodedByteCount})')
+                              print('EMBED',k,w,a,c,'advanced',c['t']>a['t']+1,flush=True);return
+                          except:pass
+                  print('EMBED_FAIL',k,w,'no video',flush=True)
+              except Exception as e:print('EMBED_FAIL',k,w,str(e)[:150],flush=True)
+              finally:await p.close()
+          async def main():
+              async with async_playwright() as pw:
+                  b=await pw.chromium.launch(args=['--autoplay-policy=no-user-gesture-required'])
+                  await asyncio.gather(*(test(b,'NYSE','https://embed.vhx.tv/videos/4335159?api=1&autoplay=0&playsinline=1&vimeo=1',w) for w in [390,1280]));await b.close()
+          asyncio.run(main())
+          PY
