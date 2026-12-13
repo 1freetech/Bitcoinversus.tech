@@ -1,0 +1,74 @@
+name: Qualify publisher-hosted education alternatives
+on:
+  push:
+    paths: ['.github/workflows/lesson-53244-53246-publisher-qa-v156.yml']
+permissions:
+  contents: read
+jobs:
+  qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    strategy:
+      fail-fast: false
+      matrix:
+        id: [53244,53245,53246]
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install requests beautifulsoup4 playwright pillow && python -m playwright install chromium
+      - env:
+          PID: ${{ matrix.id }}
+        run: |
+          python -u - <<'PY'
+          import requests, re, json, os, html, hashlib, io
+          from bs4 import BeautifulSoup
+          from PIL import Image
+          from playwright.sync_api import sync_playwright
+          pid=int(os.environ['PID'])
+          def emit(e,**kw): print(e+' '+json.dumps(dict(id=pid,**kw)),flush=True)
+          items={
+          53244:[('https://www.stlouisfed.org/the-great-depression/curriculum/economic-episodes-in-american-history-part-5','Federal Reserve: Causes of the Great Depression','Comparative banking history; not footage or evidence from 1772.'),
+          ('https://www.stlouisfed.org/the-great-depression/curriculum/economic-episodes-in-american-history-part-6','Federal Reserve: Banking crises during the Great Depression','Comparative analysis of banking distress and credit contraction.'),
+          ('https://www.stlouisfed.org/the-great-depression/curriculum/economic-episodes-in-american-history-part-7','Federal Reserve: Where Was the Fed?','A later historical comparison of central-bank policy and banking crises.')],
+          53245:[('https://nptel.ac.in/courses/105105216/lesson/361037','NPTEL: Balanced cantilever bridges','Engineering principles of balanced cantilevers; not historical footage of the Forth Bridge.'),
+          ('https://nptel.ac.in/courses/105105216/lesson/330414','NPTEL: Design of steel truss bridges','Structural design context for steel trusses.'),
+          ('https://nptel.ac.in/courses/105105216/lesson/369116','NPTEL: Bridge construction','General bridge construction methods.')],
+          53246:[('https://nptel.ac.in/courses/113105441/lesson/96680','NPTEL: Extraction of magnesium and aluminum','University lecture on extraction of magnesium and aluminum.'),
+          ('https://nptel.ac.in/courses/113105441/lesson/96679','NPTEL: Electrowinning and electrorefining','Current and energy efficiency in electrochemical extraction.'),
+          ('https://nptel.ac.in/courses/113105441/lesson/96626','NPTEL: Metal extraction process overview','University lecture on the wider metal extraction context.')]}
+          candidates=[]
+          for source,title,caption in items[pid]:
+              try:
+                  r=requests.get(source,timeout=25);r.raise_for_status();h=html.unescape(r.text)
+                  if pid==53244:
+                      urls=re.findall(r'https?://players\.brightcove\.net/[^"\s<>]+',h)
+                      urls=[u for u in urls if 'videoId=' in u]
+                  else:
+                      urls=re.findall(r'https://media\.dev\.nptel\.ac\.in/[^"\s<>]+\.mp4',h)
+                  if not urls: raise Exception('No publisher player found')
+                  url=urls[0];candidates.append((source,title,caption,url))
+                  emit('RESOLVED',source=source,title=title,url=url)
+              except Exception as e:emit('UNRESOLVED',source=source,title=title,error=str(e))
+          with sync_playwright() as pw:
+              b=pw.chromium.launch(headless=True,args=['--autoplay-policy=no-user-gesture-required'])
+              for source,title,caption,url in candidates:
+                  for width in [390,1200]:
+                      kind='iframe' if pid==53244 else 'video'
+                      p=b.new_page(viewport={'width':width,'height':900})
+                      tag='<'+kind+' src="'+html.escape(url,quote=True)+'" '+('controls playsinline preload="auto"' if kind=='video' else 'allow="autoplay; fullscreen; encrypted-media" allowfullscreen')+'></'+kind+'>'
+                      origin='https://bitcoinversus.tech/qa-v156-media/'
+                      body='<html><meta name="viewport" content="width=device-width,initial-scale=1"><style>video,iframe{width:100%;aspect-ratio:16/9;border:0}</style><body>'+tag+'</body></html>'
+                      p.route(origin,lambda r:r.fulfill(status=200,content_type='text/html',body=body))
+                      try:
+                          p.goto(origin,wait_until='domcontentloaded',timeout=20000)
+                          if kind=='video': v=p.locator('video').first
+                          else:
+                              f=p.locator('iframe').first.content_frame
+                              try:f.get_by_role('button',name=re.compile('play',re.I)).first.click(timeout=4000)
+                              except Exception:pass
+                              v=f.locator('video').first
+                          v.wait_for(state='attached',timeout=12000);v.evaluate('(v)=>{v.muted=true;v.play().catch(()=>{})}');p.wait_for_timeout(3000);start=v.evaluate('(v)=>v.currentTime');p.wait_for_timeout(2500);end=v.evaluate('(v)=>({t:v.currentTime,audio:v.webkitAudioDecodedByteCount,video:v.webkitVideoDecodedByteCount})')
+                          emit('ALT',source=source,title=title,caption=caption,url=url,kind=kind,width=width,start=start,end=end,playback=end['t']>start and end['audio']>0 and end['video']>0)
+                      except Exception as e:emit('ALT',source=source,title=title,caption=caption,url=url,kind=kind,width=width,playback=False,error=str(e)[:200])
+                      p.close()
+              b.close()
+          PY
