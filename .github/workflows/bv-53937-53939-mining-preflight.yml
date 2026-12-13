@@ -35,7 +35,7 @@ jobs:
               same=hashlib.sha256(raw).hexdigest()==expected
               print('COVER',post,same,im.format,im.size,flush=True)
               assert same and im.format=='WEBP' and im.size==(1200,630)
-              original=ImageOps.exif_transpose(Image.open(io.BytesIO(get(photos[post])))).convert('RGB')
+              original=ImageOps.exif_transpose(Image.open(io.BytesIO(get(base+f'12/{post}-documentary-source.jpg')))).convert('RGB')
               original.thumbnail((1600,1600),Image.Resampling.LANCZOS)
               wm=watermark.resize((180,60),Image.Resampling.LANCZOS)
               original.paste(wm,(0,original.height-60))
