@@ -1,0 +1,39 @@
+name: BV five science biographies photo preparation
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/bv-five-scientific-bios-20261213.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  assets:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - run: pip install requests pillow
+      - run: |
+          python -u - <<'PY'
+          import requests,io,hashlib,base64,json,urllib.parse
+          from PIL import Image,ImageOps
+          def get(u):
+            r=requests.get(u,timeout=20,headers={'User-Agent':'BitcoinVersus.tech editorial QA (https://bitcoinversus.tech/)'});r.raise_for_status();return r.content
+          def commons(n):
+            n=n.replace(' ','_');h=hashlib.md5(n.encode()).hexdigest();return 'https://upload.wikimedia.org/wikipedia/commons/'+h[0]+'/'+h[:2]+'/'+urllib.parse.quote(n)
+          raw=get('https://bitcoinversus.tech/wp-content/uploads/2026/11/bitcoinversus-neon-green-black-watermark.png')
+          assert hashlib.sha256(raw).hexdigest()=='2bcd079133f8132731679e12769a855759e117be268fb8e6153f7ee888827248'
+          mark=Image.open(io.BytesIO(raw)).convert('RGB').resize((180,60),Image.Resampling.LANCZOS)
+          for key,name in [["turing-cover","Alan Turing (1912-1954) in 1936 at Princeton University (cropped).jpg"],["turing-context","Bletchley Park Bombe.jpg"],["neumann-cover","JohnvonNeumann-LosAlamos.jpg"],["neumann-context","IAS machine at Smithsonian.jpg"],["feynman-cover","Richard Feynman 1939 MIT yearbook portrait.jpg"],["feynman-context","Feynman and Oppenheimer at Los Alamos.jpg"],["hopper-cover","Grace Hopper.jpg"],["hopper-context","Grace Hopper and UNIVAC.jpg"],["wiener-cover","Norbert Wiener.png"],["wiener-context","Gonzalo showing El Ajedrecista to Norbert Wiener.jpg"]]:
+            try:
+              u=commons(name);src=get(u);im=ImageOps.exif_transpose(Image.open(io.BytesIO(src))).convert('RGB')
+              size=(1200,630) if key.endswith('cover') else (900,600)
+              photo=ImageOps.contain(im,size,Image.Resampling.LANCZOS)
+              im=Image.new('RGB',size,(15,15,15));im.paste(photo,((size[0]-photo.width)//2,(size[1]-photo.height)//2))
+              b=io.BytesIO();im.save(b,'WEBP',quality=45);b.seek(0);im=Image.open(b).convert('RGB')
+              y=size[1]-76;im.paste(mark,(16,y));b=io.BytesIO();im.save(b,'WEBP',lossless=True,method=6);data=b.getvalue()
+              ck=Image.open(io.BytesIO(data));assert ck.size==size and ck.convert('RGB').crop((16,y,196,y+60)).tobytes()==mark.tobytes()
+              print('BV_META '+json.dumps(dict(key=key,name=name,url=u,sha256=hashlib.sha256(data).hexdigest(),size=len(data),dimensions=size)),flush=True)
+              enc=base64.b64encode(data).decode()
+              for i in range(0,len(enc),8000):print('BV_B64 '+key+' '+str(i//8000)+' '+enc[i:i+8000],flush=True)
+            except Exception as e:print('BV_ERROR',key,str(e),flush=True)
+          PY
