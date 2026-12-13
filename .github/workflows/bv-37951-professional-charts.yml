@@ -1,0 +1,67 @@
+name: Powercore professional SmartChart rerender
+on:
+  push:
+    paths:
+      - '.github/workflows/bv-37951-professional-charts.yml'
+permissions:
+  contents: read
+jobs:
+  charts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: pip install matplotlib pillow
+      - run: |
+          python -u - <<'PY'
+          import matplotlib
+          matplotlib.use('Agg')
+          import matplotlib.pyplot as plt
+          from matplotlib.ticker import MultipleLocator
+          import numpy as np, io, base64, hashlib
+          from PIL import Image
+          BG='#080808'; FG='#f3f5f3'; GREEN='#39ff14'; MUTED='#b9c2bc'; GRID='#303730'; ORANGE='#ff941f'
+          plt.rcParams.update({'font.family':'DejaVu Sans','font.size':15,'text.color':FG,'axes.labelcolor':FG,'xtick.color':MUTED,'ytick.color':FG,'axes.edgecolor':GRID,'axes.facecolor':BG,'figure.facecolor':BG,'savefig.facecolor':BG})
+          def base(title,subtitle,source='Tesla launch specifications, November 2026'):
+              f=plt.figure(figsize=(10,5.6),dpi=144)
+              f.text(.065,.90,title,fontsize=25,weight='bold')
+              f.text(.066,.84,subtitle,fontsize=13,color=MUTED)
+              f.text(.065,.087,source,fontsize=10,color=MUTED)
+              f.text(.065,.032,'BitcoinVersus.tech',fontsize=13,weight='bold',color=GREEN,bbox=dict(facecolor='black',edgecolor='none',pad=3))
+              return f
+          def ax(f,bounds=[.22,.23,.69,.48]):
+              a=f.add_axes(bounds); a.spines[['top','right','left']].set_visible(False);a.tick_params(axis='both',length=0,pad=8);a.set_axisbelow(True);return a
+          def emit(key,f):
+              buf=io.BytesIO();f.savefig(buf,format='png',dpi=144);plt.close(f)
+              im=Image.open(buf).convert('RGB');assert im.size==(1440,806)
+              out=io.BytesIO();im.save(out,'WEBP',quality=94,method=6)
+              data=out.getvalue();assert Image.open(io.BytesIO(data)).size==im.size
+              print('CHART_START:'+key+':'+hashlib.sha256(data).hexdigest())
+              enc=base64.b64encode(data).decode()
+              for i in range(0,len(enc),10000):print('CHART_DATA:'+enc[i:i+10000])
+              print('CHART_END:'+key)
+          f=base('Power capacity','Continuous and peak apparent power')
+          a=ax(f);a.barh([1,0],[9,10],color=[GREEN,ORANGE],height=.46);a.set_yticks([1,0],['Continuous','Peak grid-forming']);a.set_xlim(0,11);a.set_ylim(-.6,1.6);a.set_xticks([0,2,4,6,8,10]);a.set_xlabel('Apparent power (MVA)',fontsize=13);a.grid(axis='x',color=GRID,alpha=.8)
+          for y,v in [(1,9),(0,10)]:a.text(v+.14,y,f'{v} MVA',va='center',weight='bold',fontsize=15)
+          f.text(.22,.76,'7.4 MW continuous real power',color=GREEN,fontsize=15,weight='bold');emit('capacity',f)
+          f=base('Voltage architecture','AC and DC ratings shown on independent scales')
+          for y,low,high,maxv,ticks,label in [(.51,10,34.5,40,[0,10,20,30,40],'AC voltage (kV)'),(.23,800,2000,2200,[0,500,1000,1500,2000],'DC voltage (V)')]:
+              a=ax(f,[.15,y,.75,.18]);a.set_xlim(0,maxv);a.set_ylim(-.65,.9);a.set_yticks([]);a.set_xticks(ticks);a.set_xlabel(label,fontsize=12,labelpad=3);a.hlines(0,0,maxv,color=GRID,lw=5);a.hlines(0,low,high,color=GREEN,lw=9);a.scatter([low,high],[0,0],s=70,color=GREEN,zorder=3)
+              for x in [low,high]:a.text(x,.38,f'{x:g}',ha='center',weight='bold',color=FG,fontsize=14)
+          emit('voltage',f)
+          f=base('Conversion efficiency','Published peak conversion efficiency; not a full-load or annual average')
+          f.text(.065,.57,'98.86%',fontsize=60,weight='bold',color=GREEN);f.text(.69,.60,'1.14%',fontsize=31,weight='bold',color=ORANGE);f.text(.69,.54,'Complementary loss',fontsize=12,color=MUTED)
+          a=ax(f,[.07,.30,.86,.13]);a.barh([0],[98.86],color=GREEN,height=.6);a.barh([0],[1.14],left=[98.86],color=ORANGE,height=.6);a.set_xlim(0,100);a.set_ylim(-.6,.6);a.set_yticks([]);a.set_xticks([0,25,50,75,100]);a.set_xticklabels(['0%','25%','50%','75%','100%']);emit('efficiency',f)
+          f=base('System availability','Manufacturer guarantee; separate from electrical conversion efficiency')
+          f.text(.065,.57,'99.9%+',fontsize=60,weight='bold',color=GREEN);f.text(.067,.47,'Stated minimum system availability',fontsize=16,color=MUTED)
+          a=ax(f,[.07,.29,.86,.13]);a.barh([0],[99.9],color=GREEN,height=.6);a.barh([0],[.1],left=[99.9],color=GRID,height=.6);a.set_xlim(0,100);a.set_ylim(-.6,.6);a.set_yticks([]);a.set_xticks([0,25,50,75,100]);a.set_xticklabels(['0%','25%','50%','75%','100%']);emit('availability',f)
+          f=base('Fault interruption','Tesla claim; not an independently measured field result','Source: pv magazine, November 2026')
+          f.text(.065,.60,'100 μs',fontsize=50,weight='bold',color=GREEN);f.text(.49,.61,'= 0.1 ms',fontsize=29,weight='bold')
+          a=ax(f,[.07,.32,.86,.14]);a.barh([0],[1000],color=GRID,height=.6);a.barh([0],[100],color=GREEN,height=.6);a.set_xlim(0,1000);a.set_ylim(-.6,.6);a.set_yticks([]);a.set_xticks([0,200,400,600,800,1000]);a.set_xlabel('Time (microseconds)',fontsize=13);a.text(100,.4,'100',ha='center',color=GREEN,weight='bold');f.text(.07,.16,'1 ms reference axis only; not a competing breaker measurement.',fontsize=12,color=MUTED);emit('protection',f)
+          f=base('Operating temperature','Specified environmental range; not a power-derating curve')
+          f.text(.065,.58,'−40°C',fontsize=38,weight='bold');f.text(.70,.58,'55°C',fontsize=38,weight='bold',color=GREEN)
+          a=ax(f,[.07,.31,.86,.19]);a.set_xlim(-50,70);a.set_ylim(-.8,.8);a.set_yticks([]);a.set_xticks([-50,-30,-10,10,30,50,70]);a.set_xlabel('Ambient temperature (°C)',fontsize=13);a.hlines(0,-50,70,color=GRID,lw=5);a.hlines(0,-40,55,color=GREEN,lw=12);a.scatter([-40,55],[0,0],s=110,color=GREEN,zorder=3);a.text(7.5,.42,'95°C span',ha='center',color=FG,weight='bold');emit('temperature',f)
+          f=base('Deployment and warranty','Announced milestones; schedule and warranty are not operating history')
+          a=f.add_axes([.10,.35,.80,.36]);a.set_axis_off();a.set_xlim(0,1);a.set_ylim(0,1);a.plot([.13,.87],[.49,.49],color=GRID,lw=3);a.scatter([.13,.87],[.49,.49],s=220,color=[GREEN,ORANGE],zorder=3)
+          a.text(.13,.72,'November 2026',ha='center',fontsize=19,weight='bold');a.text(.13,.23,'Product unveiled',ha='center',fontsize=13,color=MUTED);a.text(.87,.72,'2027',ha='center',fontsize=19,weight='bold',color=ORANGE);a.text(.87,.23,'First operation target',ha='center',fontsize=13,color=MUTED)
+          f.text(.07,.21,'Up to 25 years',fontsize=27,weight='bold',color=GREEN);f.text(.55,.225,'Stated warranty ceiling',fontsize=13,color=MUTED);emit('deployment',f)
+          PY
