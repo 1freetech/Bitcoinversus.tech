@@ -36,7 +36,7 @@
     "last_verified_publication": 41549,
     "next_slot": 18,
     "next_category": "Consumer Technology",
-    "status": "Slot 17 published, public server response and exact archives verified under explicit editor QA exception; slot 18 next."
+    "status": "Slots 18–19 published and archived across three repositories; verified public pages and actual mobile PDF scroll. Hold formal advancement pending video playback QA or explicit exception; do not generate duplicate stories for slots 18–19. Next unoccupied slot 20 Gaming."
   },
   "rules": [
     "Before every PDF story review current WordPress features, LieTracker and all current editorial rules; reconcile the saved PDF cursor with actual verified publications. Never reset other rotations.",
@@ -329,6 +329,28 @@
       "archive_commit": "3f87154c7af1559041861b94578c958c4fd876ec",
       "qa_archive": "archive/2026/12/41549-porous-triangle-vortex-shedding.qa.json",
       "status": "PUBLISHED WITH OPEN DEFECTS; explicit editor exception includes missing featured cover. WordPress edit/view, signed-out HTTP 200, all five media markup elements and exact source/QA archives verified; cover, watermark, chart and photo pixels, PDF scrolling, video/social widget playback and responsive visual verification remain open."
+    }
+  ],
+  "pending_publications": [
+    {
+      "slot": 18,
+      "category": "Consumer Technology",
+      "post_id": 52283,
+      "url": "https://bitcoinversus.tech/2026/12/12/smart-glasses-143-platforms-persistent-spatial-ar-sensors-december-2026/",
+      "source": "https://doi.org/10.3390/s26247805",
+      "pdf_media": 52281,
+      "cover_media": 52305,
+      "status": "published; live PDF scroll passed; video playback failed to advance; reserved, do not duplicate"
+    },
+    {
+      "slot": 19,
+      "category": "Apple & Mobile Technology",
+      "post_id": 52284,
+      "url": "https://bitcoinversus.tech/2026/12/12/apple-coreml-1137-artifacts-on-device-ai-robustness-research-2026/",
+      "source": "https://arxiv.org/abs/2611.31688",
+      "pdf_media": 52282,
+      "cover_media": 52309,
+      "status": "published; live PDF scroll passed; video playback failed to advance; reserved, do not duplicate"
     }
   ]
 }
