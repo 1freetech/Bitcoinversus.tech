@@ -1,0 +1,72 @@
+name: BV 53456 media Super QA
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/bv-53456-media-super-qa.yml']
+permissions:
+  contents: read
+jobs:
+  assets:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - run: pip install requests pillow
+      - run: |
+          python - <<'PY'
+          import requests, hashlib, io, base64, json, urllib.parse
+          from PIL import Image, ImageOps
+          def get(u):
+              r=requests.get(u,headers={'User-Agent':'BitcoinVersus.tech editorial QA (https://bitcoinversus.tech/)'},timeout=20);r.raise_for_status();return r.content
+          markbytes=get('https://bitcoinversus.tech/wp-content/uploads/2026/11/bitcoinversus-neon-green-black-watermark.png')
+          assert hashlib.sha256(markbytes).hexdigest()=='2bcd079133f8132731679e12769a855759e117be268fb8e6153f7ee888827248'
+          mark=Image.open(io.BytesIO(markbytes)).convert('RGB').resize((180,60),Image.Resampling.LANCZOS)
+          for key,name,size in [('cover','Autonomes_Fahren_in_Bad_Birnbach.jpg',(1200,630)),('body','Autonomer_Bus_Bad_Birnbach_.jpg',(1200,800))]:
+              try:
+                  h=hashlib.md5(name.encode()).hexdigest()
+                  url='https://upload.wikimedia.org/wikipedia/commons/'+h[0]+'/'+h[:2]+'/'+urllib.parse.quote(name)
+                  raw=get(url)
+                  img=ImageOps.exif_transpose(Image.open(io.BytesIO(raw))).convert('RGB')
+                  img=ImageOps.contain(img,(size[0],size[1]-88),Image.Resampling.LANCZOS)
+                  canvas=Image.new('RGB',size,'black')
+                  canvas.paste(img,((size[0]-img.width)//2,(size[1]-88-img.height)//2))
+                  # Limit transfer size while preserving exact watermark pixels.
+                  canvas=canvas.quantize(colors=128).convert('RGB')
+                  xy=(16,size[1]-76);canvas.paste(mark,xy)
+                  buf=io.BytesIO();canvas.save(buf,'WEBP',lossless=True,method=6);b=buf.getvalue()
+                  decoded=Image.open(io.BytesIO(b)).convert('RGB')
+                  assert decoded.size==size and decoded.crop((xy[0],xy[1],xy[0]+180,xy[1]+60)).tobytes()==mark.tobytes()
+                  print('BV_META '+json.dumps(dict(key=key,url=url,source_sha256=hashlib.sha256(raw).hexdigest(),sha256=hashlib.sha256(b).hexdigest(),size=size,bytes=len(b),canonical_crop=True)),flush=True)
+                  enc=base64.b64encode(b).decode()
+                  for i in range(0,len(enc),4000):print('BV_B64 '+key+' '+str(i//4000)+' '+enc[i:i+4000],flush=True)
+              except Exception as e:print('BV_ERROR',key,str(e),flush=True)
+          PY
+  players:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: pip install requests playwright
+      - run: python -m playwright install chromium
+      - run: |
+          python - <<'PY'
+          import asyncio,requests
+          from playwright.async_api import async_playwright
+          videos=['r7t5MALno1U','6tmlamXhbzw','A1qNdHPyHu4']
+          async def test(browser,v,width):
+              p=await browser.new_page(viewport={'width':width,'height':800})
+              try:
+                  await p.goto('https://www.youtube.com/embed/'+v+'?autoplay=1&mute=1&playsinline=1',wait_until='domcontentloaded',timeout=18000,referer='https://bitcoinversus.tech/')
+                  try: await p.locator('.ytp-large-play-button').click(timeout=1500)
+                  except: pass
+                  await p.wait_for_timeout(3000)
+                  get=lambda: p.locator('video').first.evaluate('(v)=>({time:v.currentTime,audio:v.webkitAudioDecodedByteCount,video:v.webkitVideoDecodedByteCount})',timeout=3000)
+                  a=await get();await p.wait_for_timeout(4000);b=await get()
+                  print('PLAYER',v,width,a,b,'advanced',b['time']>a['time']+1)
+              except Exception as e:print('PLAYER_FAIL',v,width,str(e)[:300])
+              finally:await p.close()
+          async def main():
+              async with async_playwright() as pw:
+                  b=await pw.chromium.launch(args=['--autoplay-policy=no-user-gesture-required'])
+                  await asyncio.gather(*(test(b,v,w) for v in videos for w in [390,1280]))
+                  await b.close()
+          asyncio.run(main())
+          PY
