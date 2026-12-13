@@ -36,7 +36,7 @@
     "last_verified_publication": 52369,
     "next_slot": 22,
     "next_category": "Space & Science",
-    "status": "Slots 22–23 reserved as #52435 and #52436; preserve cursor until publication, functional checks and archive synchronization."
+    "status": "Slot 22 published; final live QA pending. Slot 23 draft held for video playback. Both archived; no cursor advancement without functional pass."
   },
   "rules": [
     "Before every PDF story review current WordPress features, LieTracker and all current editorial rules; reconcile the saved PDF cursor with actual verified publications. Never reset other rotations.",
@@ -403,7 +403,8 @@
       "post_id": 52435,
       "source": "https://arxiv.org/abs/2612.07962",
       "cover_media": 52449,
-      "status": "Draft; actual PDF fixture touch scrolling passed; video recovery and hosted visual QA pending."
+      "status": "Published; native video and PDF fixture passed; live QA run 49099220133 pending; archive synchronized.",
+      "archive": "archive/2026/12/2026-12-13-pdf-rotation-22-52435.json"
     },
     {
       "slot": 23,
@@ -411,7 +412,8 @@
       "post_id": 52436,
       "source": "https://www.bis.org/publications/working-paper-1405-ai-misalignment-and-limits-market-discipline",
       "cover_media": 52450,
-      "status": "Draft; actual PDF fixture touch scrolling passed; video recovery and hosted visual QA pending."
+      "status": "Draft; 83-page PDF fixture passed; two video sources failed playback; archive synchronized.",
+      "archive": "editorial/drafts/2026-12-13-pdf-slot-23-52436-super-qa.json"
     }
   ]
 }
