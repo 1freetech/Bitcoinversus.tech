@@ -22,7 +22,7 @@ jobs:
           mark=get('https://bitcoinversus.tech/wp-content/uploads/2026/11/bitcoinversus-neon-green-black-watermark.png')
           assert hashlib.sha256(mark).hexdigest()=='2bcd079133f8132731679e12769a855759e117be268fb8e6153f7ee888827248'
           wm=Image.open(io.BytesIO(mark)).convert('RGB').resize((300,100),Image.Resampling.LANCZOS)
-          canvas=ImageOps.fit(src,(1200,630),method=Image.Resampling.LANCZOS,centering=(0.5,0.20)).quantize(colors=256).convert('RGB')
+          canvas=ImageOps.fit(src,(1200,630),method=Image.Resampling.LANCZOS,centering=(0.5,0.0)).quantize(colors=256).convert('RGB')
           canvas.paste(wm,(0,530))
           out=io.BytesIO();canvas.save(out,'WEBP',lossless=True,method=4)
           data=out.getvalue()
