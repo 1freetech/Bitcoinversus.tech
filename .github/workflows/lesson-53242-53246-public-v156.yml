@@ -1,0 +1,36 @@
+name: Verify five published v15.6 lessons 53242–53246
+on:
+  push:
+    paths: ['.github/workflows/lesson-53242-53246-public-v156.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install requests beautifulsoup4 pillow
+      - run: |
+          python -u - <<'PY'
+          import requests,json,hashlib,io,concurrent.futures
+          from bs4 import BeautifulSoup
+          from PIL import Image
+          a=json.load(open('editorial/archives/2026/12/2026-12-13-53242-53246-v15.6-published-source.json'))
+          def verify(p):
+              s=requests.Session();s.headers['User-Agent']='Mozilla/5.0 BitcoinVersus.tech editorial public verification'
+              r=s.get(p['link'],timeout=25); soup=BeautifulSoup(r.text,'html.parser')
+              canonical=soup.select_one('link[rel=canonical]'); article=soup.select_one('.entry-content') or soup.select_one('article') or soup
+              raw=BeautifulSoup(p['content'],'html.parser')
+              expected=[x.get('src') for x in raw.select('video[src],iframe[src]')]
+              checks=[]
+              for m in [x for x in a['manifest'] if x['id']==p['id']]:
+                  u=m['url']; rr=s.get(u,timeout=20); im=Image.open(io.BytesIO(rr.content))
+                  checks.append(dict(role=m['role'],http=rr.status_code,exact=hashlib.sha256(rr.content).hexdigest()==m['sha256'],format=im.format,size=list(im.size),visible_ref=u in r.text or u.rsplit('/',1)[-1] in r.text))
+              social=raw.select_one('.wp-block-embed-reddit a[href]')
+              social_links=[x.get('href') for x in article.select('a[href]')]
+              result=dict(id=p['id'],http=r.status_code,url=r.url,canonical=canonical.get('href') if canonical else None,canonical_match=bool(canonical and canonical.get('href')==p['link']),title_present=p['title'].split(':')[0] in soup.get_text(' ',strip=True),players=sum(u in r.text or u.replace('&','&amp;') in r.text for u in expected),expected_players=len(expected),social_fallback_present=bool(social and (social['href'] in social_links or social['href'] in r.text)),exercise_heading=bool(article.find(string=lambda t:t and 'Practice and explained answers' in t)),images=checks)
+              print('PUBLIC '+json.dumps(result,ensure_ascii=False),flush=True)
+          with concurrent.futures.ThreadPoolExecutor(max_workers=5) as e:
+              list(e.map(verify,a['posts']))
+          PY
