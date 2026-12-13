@@ -1,0 +1,69 @@
+name: BV 53013 cornerback cover and X QA
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/bv-53013-cb-cover-x-qa.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests pillow playwright
+      - run: python -m playwright install --with-deps chromium
+      - run: |
+          python - <<'PY'
+          import requests,io,hashlib,base64,json,re
+          from PIL import Image,ImageOps
+          from playwright.sync_api import sync_playwright
+          root='https://bitcoinversus.tech/wp-content/uploads/'
+          def get(u):
+           r=requests.get(u,timeout=25);r.raise_for_status();return r.content
+          raw=get(root+'2026/11/bitcoinversus-neon-green-black-watermark.png')
+          assert hashlib.sha256(raw).hexdigest()=='2bcd079133f8132731679e12769a855759e117be268fb8e6153f7ee888827248'
+          mark=Image.open(io.BytesIO(raw)).convert('RGB').resize((180,60),Image.Resampling.LANCZOS)
+          source=get(root+'2026/12/bv-53013-denzel-ward-2018-source.jpg')
+          original=ImageOps.exif_transpose(Image.open(io.BytesIO(source))).convert('RGB')
+          pic=ImageOps.contain(original,(1200,538))
+          canvas=Image.new('RGB',(1200,630),'black');canvas.paste(pic,((1200-pic.width)//2,(538-pic.height)//2));canvas.paste(mark,(16,554))
+          out=io.BytesIO();canvas.save(out,'WEBP',lossless=True);data=out.getvalue()
+          decoded=Image.open(io.BytesIO(data));assert decoded.size==(1200,630) and decoded.format=='WEBP'
+          assert decoded.convert('RGB').crop((16,554,196,614)).tobytes()==mark.tobytes()
+          print('BV_ASSET '+json.dumps({'source_sha256':hashlib.sha256(source).hexdigest(),'sha256':hashlib.sha256(data).hexdigest(),'size':[1200,630],'watermark_pixel_match':True}),flush=True)
+          b64=base64.b64encode(data).decode()
+          for i in range(0,len(b64),8000):print('BV_B64 ward '+str(i//8000)+' '+b64[i:i+8000],flush=True)
+          candidates={'Murphy':['pJikc7Dtdj','HeAuwSD8GD','oIRmBQpcHN'],'Igbinosun':['SFOU3FjBdg','yIqq4ae2HX'],'McCreary':['5oIlZrmUuO','06UZOqxAAJ'],'Parrish':['lQ8S05TxUZ','qroGghyD6c'],'Banks':['6QB82ckreU'],'Williams':['9nlkJGOCSc'],'Ward':['0l2siFARTT','yBfU2MzMao']}
+          with sync_playwright() as p:
+           browser=p.chromium.launch(headless=True,args=['--autoplay-policy=no-user-gesture-required'])
+           for player,shorts in candidates.items():
+            for short in shorts:
+             result={'player':player,'short':short,'advancing':False}
+             page=browser.new_page(viewport={'width':390,'height':844})
+             try:
+              r=requests.get('https://pic.twitter.com/'+short,timeout=12);result['url']=r.url
+              m=re.search(r'(?:x.com|twitter.com)/[^/]+/status/(\d+)',r.url)
+              if m:
+               result['id']=m.group(1)
+               res=page.goto('https://platform.twitter.com/embed/Tweet.html?id='+m.group(1),wait_until='domcontentloaded',timeout=18000)
+               result['http']=res.status if res else None
+               page.wait_for_timeout(2500)
+               for frame in page.frames:
+                for button in frame.get_by_role('button',name=re.compile('play',re.I)).all()[:2]:
+                 try:button.click(timeout=800)
+                 except Exception:pass
+                for v in frame.locator('video').all():
+                 try:
+                  v.evaluate('(v)=>{v.muted=true;v.play().catch(()=>{});}')
+                  a=v.evaluate('(v)=>v.currentTime');page.wait_for_timeout(1300);b=v.evaluate('(v)=>v.currentTime')
+                  if b>a+0.2:result['advancing']=True
+                 except Exception:pass
+               result['text']=page.locator('body').inner_text()[:350]
+             except Exception as e:result['error']=str(e)[:180]
+             print('CB_X '+json.dumps(result),flush=True);page.close()
+           browser.close()
+          PY
