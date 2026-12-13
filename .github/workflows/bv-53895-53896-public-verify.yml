@@ -1,0 +1,33 @@
+name: Primary 14-13 public verification
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/bv-53895-53896-public-verify.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: pip install requests beautifulsoup4
+      - run: |
+          python -u - <<'PY'
+          import requests,hashlib,json
+          from bs4 import BeautifulSoup
+          base='https://bitcoinversus.tech'
+          items=[(53895,'studsvik-acculon-lfp-nuclear-station-backup-power-december-2026','Studsvik and Acculon Plan Lithium-Ion Backup Power for U.S. Nuclear Stations','be3e877068379ebacd866a4679aa7c944345fa217128d5aeb28149a81ae86480','f5c286f857fa08f3a77efde734a26ec56406d9053ae25e7c3dba47b57991c640','ubLH2hzlWNg'),(53896,'oxa-nexsys-autonomous-terminal-tractor-tuv-sud-december-2026','Oxa Announces TÜV SÜD Safety Certification for NexSys Autonomous Terminal Tractor','419eb48f9957ea8d3c57096f7f2d4372ba0abc16a750771a95281ee7d2c83b99','d3fef96a61ad57d162e4b4551c2863078f3768a1e6e0951a0c6545c74e357511','LnmYbVDC61U')]
+          for i,slug,title,coverhash,bodyhash,vid in items:
+              u=base+'/2026/12/13/'+slug+'/'
+              r=requests.get(u,timeout=30);r.raise_for_status()
+              s=BeautifulSoup(r.text,'html.parser')
+              can=s.find('link',rel='canonical');og=s.find('meta',property='og:image')
+              h=s.find('h1')
+              cover=base+'/wp-content/uploads/2026/12/bv-'+str(i)+'-cover-unique-canonical.webp'
+              body=base+'/wp-content/uploads/2026/12/bv-'+str(i)+'-body-unique-canonical.webp'
+              a=requests.get(cover,timeout=30);b=requests.get(body,timeout=30)
+              a.raise_for_status();b.raise_for_status()
+              out=dict(id=i,http=r.status_code,url=r.url,canonical=can.get('href') if can else None,headline=h.get_text(strip=True) if h else None,cover_hash=hashlib.sha256(a.content).hexdigest(),body_hash=hashlib.sha256(b.content).hexdigest(),og_image=og.get('content') if og else None,body_present='bv-'+str(i)+'-body-unique-canonical.webp' in r.text,cover_present='bv-'+str(i)+'-cover-unique-canonical.webp' in r.text,video_reference=vid in r.text)
+              print('BV_PUBLIC '+json.dumps(out,ensure_ascii=False),flush=True)
+              assert out['canonical']==u and out['headline']==title and out['cover_hash']==coverhash and out['body_hash']==bodyhash and out['body_present'] and out['cover_present']
+          PY
