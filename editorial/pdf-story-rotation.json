@@ -33,10 +33,10 @@
     "Autonomous Driving"
   ],
   "cursor": {
-    "last_verified_publication": 52284,
-    "next_slot": 20,
-    "next_category": "Gaming",
-    "status": "Slots 20 and 21 reserved as drafts #52368 and #52369; do not duplicate. PDF scrolling fixture and native video source preflights passed; functional social embed blocked. No publication or formal advancement."
+    "last_verified_publication": 52369,
+    "next_slot": 22,
+    "next_category": "Space & Science",
+    "status": "Slots 20–21 published, functional QA passed and all three archives verified; next eligible slot 22."
   },
   "rules": [
     "Before every PDF story review current WordPress features, LieTracker and all current editorial rules; reconcile the saved PDF cursor with actual verified publications. Never reset other rotations.",
@@ -361,27 +361,40 @@
       "archive_commit": "a09de7c2b6bd2832f4cae71a546881f7aa071983",
       "qa_archive": "archive/2026/12/2026-12-12-pdf-rotation-18-19-52283-52284.json",
       "qa_run": 49049682139
-    }
-  ],
-  "pending_publications": [
+    },
     {
       "slot": 20,
       "category": "Gaming",
       "post_id": 52368,
+      "url": "https://bitcoinversus.tech/2026/12/12/edenlive-generative-game-rendering-h100-73-52-fps-december-2026/",
       "source": "https://arxiv.org/abs/2612.11880",
       "pdf_media": 52359,
       "optimized_preview": 52378,
       "cover_media": 52370,
-      "status": "draft; full PDF touch-scroll preflight passed; social rendering blocked"
+      "date": "2026-12-12",
+      "status": "Published; signed-out HTTP 200, canonical URL, live touch/wheel PDF scrolling, decoded audio/video playback, rendered social widget, six hosted visual watermark pixel checks and no overflow verified; exact archives synchronized. Scope limitations recorded.",
+      "pdf_embed": "Google viewer; live touch and wheel scrolling verified",
+      "archive": "archive/2026/12/2026-12-12-pdf-rotation-20-21-52368-52369.json",
+      "qa_archive": "archive/2026/12/2026-12-12-pdf-rotation-20-21-52368-52369.json",
+      "archive_commit": "d58d2b3a6e22d4593a98bff833ea33637d0b77c8",
+      "qa_run": 49051674469
     },
     {
       "slot": 21,
       "category": "Automotive & Electric Vehicles",
       "post_id": 52369,
+      "url": "https://bitcoinversus.tech/2026/12/12/kit-16-electric-vehicles-ac-charging-startup-delay-december-2026/",
       "source": "https://doi.org/10.1016/j.est.2026.126082",
       "pdf_media": 52360,
       "cover_media": 52373,
-      "status": "draft; full PDF touch-scroll preflight passed; social rendering blocked"
+      "date": "2026-12-12",
+      "status": "Published; signed-out HTTP 200, canonical URL, live touch/wheel PDF scrolling, decoded audio/video playback, rendered social widget, six hosted visual watermark pixel checks and no overflow verified; exact archives synchronized. Scope limitations recorded.",
+      "pdf_embed": "Google viewer; live touch and wheel scrolling verified",
+      "archive": "archive/2026/12/2026-12-12-pdf-rotation-20-21-52368-52369.json",
+      "qa_archive": "archive/2026/12/2026-12-12-pdf-rotation-20-21-52368-52369.json",
+      "archive_commit": "d58d2b3a6e22d4593a98bff833ea33637d0b77c8",
+      "qa_run": 49051674469
     }
-  ]
+  ],
+  "pending_publications": []
 }
