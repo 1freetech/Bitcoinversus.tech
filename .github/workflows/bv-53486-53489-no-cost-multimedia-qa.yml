@@ -39,7 +39,7 @@ jobs:
                   return lines
               except Exception as e: return ['ASSET_FAIL '+k+' '+str(e)]
           with concurrent.futures.ThreadPoolExecutor(max_workers=6) as pool:
-              for lines in pool.map(prepare,candidates):
+              for lines in pool.map(prepare,candidates.items()):
                   for line in lines:print(line,flush=True)
           PY
   player:
