@@ -19,7 +19,7 @@ jobs:
           from PIL import Image,ImageOps
           def get(url):
               r=requests.get(url,timeout=25,headers={'User-Agent':'BitcoinVersusTech editorial photo attribution/1.0'});r.raise_for_status();return r.content
-          raw=get('https://live.staticflickr.com/65535/52117623798_84faf38201_o.jpg')
+          raw=get('https://upload.wikimedia.org/wikipedia/commons/9/91/Frontier_Supercomputer_%283%29.jpg')
           im=Image.open(io.BytesIO(raw))
           print('ORIGINAL',im.size,im.format,hashlib.sha1(raw).hexdigest())
           assert im.size==(3000,2001) and im.format=='JPEG'
