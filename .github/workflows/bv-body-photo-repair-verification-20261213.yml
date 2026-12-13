@@ -1,0 +1,36 @@
+name: Verify body photograph repair batch
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/bv-body-photo-repair-verification-20261213.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: pip install requests beautifulsoup4
+      - run: |
+          python - <<'PY'
+          import requests,json,concurrent.futures
+          from bs4 import BeautifulSoup
+          repaired=json.loads('{"46866":["48750-photo-canonical.webp|49203-photo-v149.webp","6EqW4Y8ZfTQ"],"47518":["49203-photo-v149.webp","eJc41RtX7g4"],"47971":["48750-photo-canonical.webp","15CXETgxLNs"],"49842":["48750-photo-canonical.webp","Ir-XaIT4w1E"],"50039":["50039-v15-photo-recovered.webp","cb3498b26b1b58709dee5f025550cb1e"],"50293":["50039-v15-photo-recovered.webp","62Xdk5MJh1I"],"50599":["50039-v15-photo-recovered.webp","6bFS_AIjrAo"],"50725":["osdctc-026-asperitas-context.webp","ULAnnAFDAzQ"],"50728":["49203-photo-v149.webp","3014935024"],"51371":["osdctc-026-asperitas-context.webp","uVfjsWlZw70"],"51379":["49203-photo-v149.webp","4bQSpq5MdTw"],"51428":["bv-48615-cover-canonical.webp","kwjI_RB1X6A"],"51467":["50039-v15-photo-recovered.webp|49203-photo-v149.webp","K1m8I7VzLF0"],"51470":["bv-50671-photo-exact-canonical.webp","rj-G_gmFWtE"],"51583":["bv-50671-photo-exact-canonical.webp","hnG_JiCkceM"],"51626":["bv-48615-cover-canonical.webp","5I5dCuFC2IA"],"51671":["bv-50798-cover-canonical-rebuilt.webp","8ZL-X_KWn64"],"51721":["bv-50798-cover-canonical-rebuilt.webp","CCAhWyNCnCg"],"51723":["bv-48615-cover-canonical.webp","Tp2FS6hJaJw"],"51763":["bv-48615-cover-canonical.webp","5doJzo8a7kU"],"51805":["bv-48615-cover-canonical.webp","DES5Jb9tTwQ"],"51892":["bv-48615-cover-canonical.webp","_lbpxA32ess"],"51925":["bv-48615-cover-canonical.webp","kBaETtph02Q"],"51974":["bv-48615-cover-canonical.webp","6kliQ7ljM0I"],"52036":["bv-48615-cover-canonical.webp","WN1tKDUSAds"],"52037":["bv-48615-cover-canonical.webp","OlZiEdh8EVQ"],"52835":["bv-50671-photo-exact-canonical.webp","PKR5QYOtqOQ"],"52836":["bv-49653-photo-canonical.webp","8M3MciEmC5c"],"52838":["osdctc-026-asperitas-context.webp","qxB2eeHud6Q"]}')
+          retained=json.loads('{"47514":"osdctc-026-asperitas-context.webp","48750":"48750-photo-canonical.webp","49203":"49203-photo-v149.webp","49653":"bv-49653-photo-canonical.webp","50671":"bv-50671-photo-exact-canonical.webp","52106":"bv-48615-cover-canonical.webp","52833":"bv-50798-cover-canonical-rebuilt.webp"}')
+          def test(item):
+           pid,expected=item
+           try:
+            r=requests.get('https://bitcoinversus.tech/?p='+pid,timeout=30,headers={'User-Agent':'Mozilla/5.0'})
+            soup=BeautifulSoup(r.text,'html.parser')
+            body=str(soup.select_one('.entry-content') or soup.select_one('.wp-block-post-content') or soup.select_one('article') or soup)
+            if pid in retained:
+             ok=retained[pid] in body
+             return {'id':pid,'http':r.status_code,'retained':ok,'pass':r.status_code==200 and ok}
+            removed=all(x.lower() not in body.lower() for x in expected[0].split('|'))
+            present=expected[1] in body
+            return {'id':pid,'http':r.status_code,'removed':removed,'video_reference':present,'pass':r.status_code==200 and removed and present}
+           except Exception as e:return {'id':pid,'error':str(e),'pass':False}
+          with concurrent.futures.ThreadPoolExecutor(max_workers=5) as pool:
+           for row in pool.map(test,list(repaired.items())+list(retained.items())):print('REPAIR_QA '+json.dumps(row),flush=True)
+          PY
