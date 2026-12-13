@@ -1,0 +1,75 @@
+name: BV 52764 recover three X highlights
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/bv-52764-x-recovery.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests beautifulsoup4 playwright
+      - run: python -m playwright install --with-deps chromium
+      - run: |
+          python - <<'PY'
+          import requests,re,json,html
+          from bs4 import BeautifulSoup
+          from playwright.sync_api import sync_playwright
+          pages={
+           'Gibbs':('https://sports.yahoo.com/nfl/articles/lions-battle-chicago-bears-thanksgiving-160109255.html',['JAHMYR GIBBS 70-YARD TOUCHDOWN','Gibbs powers it in','16th touchdown']),
+           'Irving':('https://staging-aws.sports.yahoo.com/nfl/articles/buccaneers-vs-panthers-live-updates-210226393.html',['BUCKY IRVING GOES THE DISTANCE','Bucky Irving\x27s 2nd TD']),
+           'Robinson':('https://sports.yahoo.com/nfl/articles/falcons-vs-vikings-live-updates-150144308.html',['Bijan Robinson breaks a tackle'])
+          }
+          shorts={'Gibbs':['https://pic.twitter.com/w7oihVzrsd','https://pic.twitter.com/P39yTcIe7v','https://pic.twitter.com/s96h1jvA3R'],'Irving':['https://t.co/r9KvTfETuD','https://t.co/t8J4104Wgt'],'Robinson':['https://pic.twitter.com/HFiOQ9xfjg']}
+          existing={'Gibbs':'2126029145482129428','Irving':'2127598883907998036','Robinson':'2127109761787424855'}
+          candidates={k:{v} for k,v in existing.items()}
+          for name,(url,phrases) in pages.items():
+           try:
+            r=requests.get(url,timeout=20,headers={'User-Agent':'Mozilla/5.0'});s=BeautifulSoup(r.text,'html.parser')
+            for block in s.select('blockquote'):
+             if any(p.lower() in block.get_text(' ',strip=True).lower() for p in phrases):
+              for a in block.select('a[href]'):
+               match=re.search(r'(?:twitter.com|x.com)/[^/]+/status/(\d+)',a['href'])
+               if match:candidates[name].add(match.group(1))
+            print('SOURCE '+json.dumps({'player':name,'status':r.status_code,'ids':sorted(candidates[name])}),flush=True)
+           except Exception as e: print('SOURCE_ERROR '+str(e)[:160],flush=True)
+           for short in shorts[name]:
+            try:
+             r=requests.get(short,timeout=10,allow_redirects=True)
+             match=re.search(r'(?:twitter.com|x.com)/[^/]+/status/(\d+)',r.url)
+             if match:candidates[name].add(match.group(1))
+             print('REDIRECT '+json.dumps({'player':name,'short':short,'url':r.url,'status':r.status_code}),flush=True)
+            except Exception as e:print('REDIRECT_ERROR '+str(e)[:160],flush=True)
+          with sync_playwright() as p:
+           browser=p.chromium.launch(headless=True,args=['--autoplay-policy=no-user-gesture-required'])
+           for name,ids in candidates.items():
+            for id in sorted(ids):
+             page=browser.new_page(viewport={'width':390,'height':844})
+             result={'player':name,'id':id,'advancing':False}
+             try:
+              response=page.goto('https://platform.twitter.com/embed/Tweet.html?id='+id,wait_until='domcontentloaded',timeout=20000)
+              result['status']=response.status if response else None
+              page.wait_for_timeout(4000)
+              for f in page.frames:
+               for button in f.get_by_role('button',name=re.compile('play',re.I)).all()[:3]:
+                try:button.click(timeout=800)
+                except Exception:pass
+              page.wait_for_timeout(1200)
+              for frame in page.frames:
+               for v in frame.locator('video').all():
+                try:
+                 v.evaluate('(v)=>{v.muted=true;v.play().catch(()=>{});}')
+                 a=v.evaluate('(v)=>v.currentTime');page.wait_for_timeout(1500);b=v.evaluate('(v)=>v.currentTime')
+                 if b>a+0.2:result['advancing']=True
+                except Exception:pass
+              result['text']=page.locator('body').inner_text()[:350]
+             except Exception as e:result['error']=str(e)[:200]
+             print('RECOVERY_X '+json.dumps(result),flush=True);page.close()
+           browser.close()
+          PY
