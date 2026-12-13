@@ -1,16 +1,19 @@
 {
   "rotation": "Bitcoin Mining v14.0 — dedicated 18-category rotation",
-  "date": "2026-12-07",
+  "date": "2026-12-13",
   "ascending": {
     "last_published": {
-      "category": 9,
-      "name": "Mining Facilities & Infrastructure",
-      "post": 43542,
-      "url": "https://bitcoinversus.tech/2026/12/07/sioux-city-cryptocurrency-mining-zoning-noise-setbacks-december-2026/"
+      "category": 10,
+      "name": "Electrical Infrastructure",
+      "post": 53877,
+      "url": "https://bitcoinversus.tech/2026/12/13/bitcoin-mining-transformer-mva-power-factor-grid-capacity/",
+      "archive": "archive/2026/12/2026-12-13-53877-bitcoin-mining-transformer-mva-published.json",
+      "archive_blob": "b4db451fbe36920399f16fdc158e5e65e7e9c4ff",
+      "status": "Published with authorized QA exceptions; independent WordPress readback confirmed, signed-out web fetch failed; three archive exact readbacks verified"
     },
     "next": {
-      "category": 10,
-      "name": "Electrical Infrastructure"
+      "category": 11,
+      "name": "Cooling & Thermal Management"
     }
   },
   "descending": {
@@ -50,7 +53,7 @@
   ],
   "preserve_other_rotations": true,
   "archive": "archive/2026/12/07/43542-sioux-city-cryptocurrency-mining-zoning-noise-setbacks-december-2026.json",
-  "ascending_archive": "archive/2026/12/07/43542-sioux-city-cryptocurrency-mining-zoning-noise-setbacks-december-2026.json",
+  "ascending_archive": "archive/2026/12/2026-12-13-53877-bitcoin-mining-transformer-mva-published.json",
   "descending_archive": "archive/2026/12/07/43543-hashflops-five-bitcoin-miners-cash-operating-cost-62224-q3-2026.json",
   "history": [
     {
@@ -309,6 +312,46 @@
         }
       },
       "historical_publications_preserved": true
+    },
+    {
+      "date": "2026-12-13",
+      "action": "Editor-authorized publication and ascending-only advancement",
+      "before": {
+        "last_published": {
+          "category": 9,
+          "name": "Mining Facilities & Infrastructure",
+          "post": 43542,
+          "url": "https://bitcoinversus.tech/2026/12/07/sioux-city-cryptocurrency-mining-zoning-noise-setbacks-december-2026/"
+        },
+        "next": {
+          "category": 10,
+          "name": "Electrical Infrastructure"
+        }
+      },
+      "after": {
+        "last_published": {
+          "category": 10,
+          "name": "Electrical Infrastructure",
+          "post": 53877,
+          "url": "https://bitcoinversus.tech/2026/12/13/bitcoin-mining-transformer-mva-power-factor-grid-capacity/",
+          "archive": "archive/2026/12/2026-12-13-53877-bitcoin-mining-transformer-mva-published.json",
+          "archive_blob": "b4db451fbe36920399f16fdc158e5e65e7e9c4ff",
+          "status": "Published with authorized QA exceptions; independent WordPress readback confirmed, signed-out web fetch failed; three archive exact readbacks verified"
+        },
+        "next": {
+          "category": 11,
+          "name": "Cooling & Thermal Management"
+        }
+      },
+      "descending_unchanged": true,
+      "other_rotations_unchanged": true,
+      "exceptions": [
+        "Hosted cover PNG instead of WebP",
+        "Exact canonical watermark unverified",
+        "Actual video playback and responsive QA unverified",
+        "Signed-out public retrieval unavailable",
+        "Comprehensive multimedia and exhaustive deduplication not certified"
+      ]
     }
   ],
   "supplemental_publications": [
