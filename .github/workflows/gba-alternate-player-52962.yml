@@ -1,0 +1,40 @@
+name: GBA alternate player QA 52962
+on:
+  push:
+    paths:
+      - '.github/workflows/gba-alternate-player-52962.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright
+      - run: python -m playwright install --with-deps chromium
+      - run: |
+          python - <<'PY'
+          from concurrent.futures import ThreadPoolExecutor
+          from playwright.sync_api import sync_playwright
+          ids=['WINinwf6_Yc','ZoVuzyngKps','aFctAym0zb8','suGt68lQ0r4','46oyc3f07ac','sNgrDCXE8AQ','2euDSlH-_VY']
+          def check(v):
+              with sync_playwright() as p:
+                  browser=p.chromium.launch(headless=True)
+                  page=browser.new_page(viewport={'width':390,'height':844})
+                  try:
+                      page.goto('https://www.youtube.com/embed/'+v,referer='https://bitcoinversus.tech/',wait_until='domcontentloaded',timeout=25000)
+                      page.wait_for_timeout(1500)
+                      print('PLAYER',v,page.title(),page.locator('body').inner_text(timeout=5000)[:250],flush=True)
+                      page.locator('.ytp-large-play-button').first.click(timeout=8000)
+                      page.wait_for_timeout(2500)
+                      a=page.locator('video').first.evaluate('(v)=>v.currentTime',timeout=5000)
+                      page.wait_for_timeout(2000)
+                      b=page.locator('video').first.evaluate('(v)=>v.currentTime',timeout=5000)
+                      print('ADVANCEMENT',v,a,b,b>a,flush=True)
+                  except Exception as e:
+                      print('UNVERIFIED',v,str(e)[:250],flush=True)
+                  finally: browser.close()
+          with ThreadPoolExecutor(max_workers=4) as pool: list(pool.map(check,ids))
+          PY
