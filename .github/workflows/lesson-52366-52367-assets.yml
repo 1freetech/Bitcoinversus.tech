@@ -1,0 +1,63 @@
+name: Prepare hashboard and robot lesson media
+on:
+  push:
+    paths: ['.github/workflows/lesson-52366-52367-assets.yml']
+permissions:
+  contents: write
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install requests pillow beautifulsoup4
+      - run: |
+          python -u - <<'PY'
+          import requests,io,hashlib,os,json,re
+          from urllib.parse import quote
+          from PIL import Image,ImageOps
+          from bs4 import BeautifulSoup
+          root='editorial/assets/2026-12-12-52366-52367'
+          os.makedirs(root,exist_ok=True)
+          s=requests.Session();s.headers['User-Agent']='BitcoinVersus.tech editorial image preparation (contact: https://bitcoinversus.tech/)'
+          def get(u):
+              r=s.get(u,timeout=25);r.raise_for_status();return r.content
+          raw=get('https://bitcoinversus.tech/wp-content/uploads/2026/11/bitcoinversus-neon-green-black-watermark.png')
+          assert hashlib.sha256(raw).hexdigest()=='2bcd079133f8132731679e12769a855759e117be268fb8e6153f7ee888827248'
+          mark=Image.open(io.BytesIO(raw)).convert('RGB').resize((300,100),Image.Resampling.LANCZOS)
+          items=[(52366,'Mining rig-a61ELON.jpg','Vysulo','https://creativecommons.org/licenses/by-sa/4.0/','cover'),(52366,'Pack3 - Antminer BM1387B - John McMaster.jpg','John McMaster','https://creativecommons.org/licenses/by/4.0/','context'),(52367,'Control panel of a robotic arm in a factory.jpg','Nenad Stojkovic (Shixart1985)','https://creativecommons.org/licenses/by/2.0/','cover'),(52367,"FANUC Robot's Control Unit 046.jpg",'Mixabest','https://creativecommons.org/licenses/by-sa/3.0/','context')]
+          manifest=[]
+          for pid,name,author,license,role in items:
+              title=name.replace(' ','_');h=hashlib.md5(title.encode()).hexdigest();q=quote(title)
+              source=None
+              for u in ['https://upload.wikimedia.org/wikipedia/commons/thumb/'+h[0]+'/'+h[:2]+'/'+q+'/1280px-'+q,'https://upload.wikimedia.org/wikipedia/commons/'+h[0]+'/'+h[:2]+'/'+q]:
+                  try:source=get(u);break
+                  except Exception as e:print('SOURCE RETRY '+str(e),flush=True)
+              assert source is not None,title
+              im=ImageOps.fit(ImageOps.exif_transpose(Image.open(io.BytesIO(source))).convert('RGB'),(1200,630),method=Image.Resampling.LANCZOS);im.paste(mark,(0,530))
+              fn=f'{root}/{pid}-{role}.webp';im.save(fn,format='WEBP',quality=89,method=6)
+              record=dict(id=pid,role=role,file=fn,source='https://commons.wikimedia.org/wiki/File:'+q,author=author,license=license,sha256=hashlib.sha256(open(fn,'rb').read()).hexdigest(),size=[1200,630]);manifest.append(record);print('MEDIA '+json.dumps(record),flush=True)
+          assert len({x['sha256'] for x in manifest})==4
+          json.dump(manifest,open(root+'/manifest.json','w'),indent=2)
+          assert 35-20==15 and (54-48)/(30-10)==0.3 and (56-50)/30==0.2 and 20-12==8
+          assert round((10.500-10.450)*1000)==50 and round((10.500-10.200)*1000)==300 and round((5.250-5.100)*1000)==150
+          print('LABS PASS',flush=True)
+          pages=['https://www.ti.com/video/6286819430001','https://www.ti.com/video/6031146414001','https://www.ti.com/video/6308333394112','https://archive.fosdem.org/2026/schedule/event/MNT7XJ-plotjuggler_the_log_visualization_tool_loved_by_roboticists/','https://archive.fosdem.org/2026/schedule/event/SK8EGJ-copper-rust-robotics-runtime/','https://archive.fosdem.org/2025/schedule/event/fosdem-2025-6384-infra-for-drones-lessons-learned-from-15-years-of-open-source-robotics-/']
+          records=[]
+          for page in pages:
+              try:
+                  r=s.get(page,timeout=20);soup=BeautifulSoup(r.text,'html.parser')
+                  links=[a['href'] for a in soup.select('a[href]') if 'video.fosdem.org' in a['href'] and '.mp4' in a['href']]
+                  players=re.findall(r'https?://players\.brightcove\.net/[^"\s<>]+',r.text)
+                  tags=[str(a)[:1800] for a in soup.select('video,video-js,[data-account]')][:4]
+                  data=dict(page=page,http=r.status_code,links=links,players=players[:6],tags=tags);records.append(data);print('VIDEO '+json.dumps(data),flush=True)
+              except Exception as e:print(str(e),flush=True)
+          json.dump(records,open(root+'/video-sources.json','w'),indent=2)
+          PY
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add editorial/assets/2026-12-12-52366-52367
+          git commit -m "Prepare licensed hashboard and robotics lesson media"
+          git pull --rebase
+          git push
