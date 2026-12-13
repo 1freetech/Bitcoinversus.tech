@@ -1,0 +1,51 @@
+name: BV 52433-52434 hosted functional QA
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/bv-52433-52434-functional-qa.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pillow requests playwright
+      - run: playwright install chromium
+      - run: |
+          python - <<'PY'
+          import requests,hashlib,io,json,concurrent.futures
+          from PIL import Image
+          from playwright.sync_api import sync_playwright
+          ua={'User-Agent':'BitcoinVersus.tech editorial QA/1.0 (https://bitcoinversus.tech/)'}
+          specs=[('52433','1da883e37478d2be5539f07337ca9474c3d788af680f6a96ebb4129055de2513','kUYsMHUVAXU'),('52434','40a91901c61fc47d1b98d4718cc5b3604b0faad63a3a9c0783d3915f3c2e50ad','topVA9fdw1A')]
+          def cover(s):
+              k,sha,vid=s
+              try:
+                  r=requests.get('https://bitcoinversus.tech/wp-content/uploads/2026/12/'+k+'-canonical-cover.webp',headers=ua,timeout=25);r.raise_for_status()
+                  im=Image.open(io.BytesIO(r.content));return dict(id=k,http=r.status_code,format=im.format,size=im.size,hash_match=hashlib.sha256(r.content).hexdigest()==sha)
+              except Exception as e:return dict(id=k,error=str(e))
+          for out in concurrent.futures.ThreadPoolExecutor(max_workers=2).map(cover,specs):print('BV_COVER '+json.dumps(out),flush=True)
+          links=["2026/12/12/segmented-thermoelectric-gete-bst-skd-12-7-percent-efficiency-2026/","2026/12/12/cmu-mit-lithium-supply-shock-17-4-billion-consumer-loss-december-2026/","2026/12/12/indiana-university-cook-medical-interventional-mri-center-december-2026/","2026/12/12/bristol-joiner-24-7-million-6g-satellite-connectivity-testbed-december-2026/","2026/12/12/johns-hopkins-36-dollar-flexible-quantum-dot-optical-temperature-sensor-2026/","2026/12/12/osfoec-023-polarization-dependent-loss-power-extremes-measurement-uncertainty/","2026/12/12/princeton-stellar-si-fusion-supercomputer-160-b200-gpus-december-2026/","2026/12/10/nasa-parker-solar-probe-30th-solar-encounter-december-2026/"]
+          def link(p):
+              try:return [p,requests.get('https://bitcoinversus.tech/'+p,headers=ua,timeout=25,stream=True).status_code]
+              except Exception as e:return [p,str(e)]
+          for out in concurrent.futures.ThreadPoolExecutor(max_workers=6).map(link,links):print('BV_LINK '+json.dumps(out),flush=True)
+          with sync_playwright() as p:
+              browser=p.chromium.launch(headless=True,args=['--autoplay-policy=no-user-gesture-required','--no-sandbox'])
+              for k,sha,vid in specs:
+                  page=browser.new_page()
+                  try:
+                      page.goto('https://www.youtube.com/embed/'+vid+'?autoplay=1&mute=1',wait_until='domcontentloaded',timeout=30000)
+                      page.wait_for_timeout(7000)
+                      read=lambda:page.locator('video').first.evaluate('(v)=>({time:v.currentTime,paused:v.paused,ready:v.readyState})',timeout=5000)
+                      x=read();page.wait_for_timeout(3000);y=read()
+                      print('BV_PLAY '+json.dumps(dict(id=k,before=x,after=y,advanced=y['time']>x['time']+0.5)),flush=True)
+                  except Exception as e:print('BV_PLAY '+json.dumps(dict(id=k,error=str(e)[:300])),flush=True)
+                  finally:page.close()
+              browser.close()
+          PY
