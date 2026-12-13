@@ -1,0 +1,34 @@
+name: BV v15.8 four public publication verification
+on:
+  push:
+    paths:
+      - '.github/workflows/bv-v158-four-public-verify.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - run: pip install requests pillow
+      - run: |
+          python -u - <<'PY'
+          import requests, json, concurrent.futures, html, hashlib, io
+          from PIL import Image
+          items={53694:(53736,'c63415929449e0e202f748ae6d1a7250efa367ef504b4bb25ad21443b532a0ae'),53695:(53738,'0b89b560d9b9e954ac085096ea1dfa67d912fb53862268606f26e690a2635a2c'),53697:(53740,'ccf0066a69d48941b2239155bcaeb34d9b7d9160bf98961c5676861e4f961822'),53698:(53742,'ef08372cf8b4f447e7efef73736df2a3f432c2290e906cf14985c04bda3c079b')}
+          def get(url): return requests.get(url,timeout=20,headers={'User-Agent':'Mozilla/5.0'})
+          def verify(id):
+              try:
+                  r=get(f'https://bitcoinversus.tech/wp-json/wp/v2/posts/{id}');r.raise_for_status();p=r.json()
+                  page=get(p['link']);title=html.unescape(p['title']['rendered'])
+                  m=get(f"https://bitcoinversus.tech/wp-json/wp/v2/media/{p['featured_media']}");m.raise_for_status()
+                  im=get(m.json()['source_url']);im.raise_for_status()
+                  pic=Image.open(io.BytesIO(im.content))
+                  row=dict(id=id,api_http=r.status_code,page_http=page.status_code,canonical=p['link'],status=p['status'],title_in_page=title in html.unescape(page.text),featured_media=p['featured_media'],cover_format=pic.format,cover_size=pic.size,cover_hash_match=hashlib.sha256(im.content).hexdigest()==items[id][1])
+                  row['passed']=row['api_http']==200 and row['page_http']==200 and row['status']=='publish' and row['title_in_page'] and row['featured_media']==items[id][0] and row['cover_hash_match'] and pic.size==(1200,630)
+                  return row
+              except Exception as e:return dict(id=id,error=str(e),passed=False)
+          with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:rows=list(pool.map(verify,items))
+          for row in rows:print('PUBLIC_VERIFY '+json.dumps(row),flush=True)
+          assert all(r['passed'] for r in rows)
+          PY
