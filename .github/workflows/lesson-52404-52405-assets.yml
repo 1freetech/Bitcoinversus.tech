@@ -1,0 +1,63 @@
+name: Prepare robotics and UPS lesson media
+on:
+  push:
+    paths: ['.github/workflows/lesson-52404-52405-assets.yml']
+permissions:
+  contents: write
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install requests pillow beautifulsoup4
+      - run: |
+          python -u - <<'PY'
+          import requests,io,hashlib,os,json,re
+          from urllib.parse import quote
+          from PIL import Image,ImageOps
+          from bs4 import BeautifulSoup
+          root='editorial/assets/2026-12-12-52404-52405'
+          os.makedirs(root,exist_ok=True)
+          s=requests.Session();s.headers['User-Agent']='BitcoinVersus.tech editorial image preparation (contact: https://bitcoinversus.tech/)'
+          def get(u):
+              r=s.get(u,timeout=25);r.raise_for_status();return r.content
+          raw=get('https://bitcoinversus.tech/wp-content/uploads/2026/11/bitcoinversus-neon-green-black-watermark.png')
+          assert hashlib.sha256(raw).hexdigest()=='2bcd079133f8132731679e12769a855759e117be268fb8e6153f7ee888827248'
+          mark=Image.open(io.BytesIO(raw)).convert('RGB').resize((300,100),Image.Resampling.LANCZOS)
+          items=[(52404,'TurtleBot 2.png','Auledas','https://creativecommons.org/licenses/by-sa/4.0/','cover'),(52404,'E-puck-mobile-robot-photo.jpg','Stéphane Magnenat','https://creativecommons.org/licenses/by-sa/3.0/','context'),(52405,'500kVA-UPS.jpg','Cgxke','https://commons.wikimedia.org/wiki/Template:PD-self','cover'),(52405,'MGE Uninterruptible Power Supply at NERSC.jpg','Derrick Coetzee','https://creativecommons.org/publicdomain/zero/1.0/','context')]
+          manifest=[]
+          for pid,name,author,license,role in items:
+              title=name.replace(' ','_');h=hashlib.md5(title.encode()).hexdigest();q=quote(title)
+              source=None
+              for u in ['https://upload.wikimedia.org/wikipedia/commons/thumb/'+h[0]+'/'+h[:2]+'/'+q+'/1280px-'+q,'https://upload.wikimedia.org/wikipedia/commons/'+h[0]+'/'+h[:2]+'/'+q]:
+                  try:source=get(u);break
+                  except Exception as e:print('SOURCE RETRY '+str(e),flush=True)
+              assert source is not None,title
+              im=ImageOps.fit(ImageOps.exif_transpose(Image.open(io.BytesIO(source))).convert('RGB'),(1200,630),method=Image.Resampling.LANCZOS);im.paste(mark,(0,530))
+              fn=f'{root}/{pid}-{role}.webp';im.save(fn,format='WEBP',quality=89,method=6)
+              record=dict(id=pid,role=role,file=fn,source='https://commons.wikimedia.org/wiki/File:'+q,author=author,license=license,sha256=hashlib.sha256(open(fn,'rb').read()).hexdigest(),size=[1200,630]);manifest.append(record);print('MEDIA '+json.dumps(record),flush=True)
+          assert len({x['sha256'] for x in manifest})==4
+          json.dump(manifest,open(root+'/manifest.json','w'),indent=2)
+          assert abs((0.2**2/0.01+(-0.1)**2/0.04)-4.25)<1e-12
+          assert abs(4*4.25-17)<1e-12 and 52-10==42 and 57-10==47 and 57-52==5
+          print('LABS PASS',flush=True)
+          pages=['https://archive.fosdem.org/2026/schedule/event/HCE8C9-lambkin_benchmarking_for_localization_ekumen/','https://archive.fosdem.org/2026/schedule/event/KCPTX7-just1/','https://archive.fosdem.org/2025/schedule/event/fosdem-2025-6448-whales-use-lighthouses-too-open-source-positioning-for-open-source-robots/','https://videos.eaton.com/detail/video/5276057650001/the-importance-of-ups-maintenance-and-service-plan-explained-by-ed-spears','https://videos.eaton.com/detail/video/3861554501001/data-center-solutions','https://videos.eaton.com/detail/video/6403395864112/introducing-the-eaton-93px-ups']
+          records=[]
+          for page in pages:
+              try:
+                  r=s.get(page,timeout=20);soup=BeautifulSoup(r.text,'html.parser')
+                  links=[a['href'] for a in soup.select('a[href]') if 'video.fosdem.org' in a['href'] and '.mp4' in a['href']]
+                  players=re.findall(r'https?://players\.brightcove\.net/[^"\s<>]+',r.text)
+                  tags=[str(a)[:1800] for a in soup.select('video,video-js,[data-account]')][:4]
+                  data=dict(page=page,http=r.status_code,links=links,players=players[:6],tags=tags);records.append(data);print('VIDEO '+json.dumps(data),flush=True)
+              except Exception as e:print(str(e),flush=True)
+          json.dump(records,open(root+'/video-sources.json','w'),indent=2)
+          PY
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add editorial/assets/2026-12-12-52404-52405
+          git commit -m "Prepare distinct licensed robotics and UPS lesson media"
+          git pull --rebase
+          git push
