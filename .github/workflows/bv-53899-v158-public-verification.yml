@@ -1,0 +1,31 @@
+name: 53899 independent publication verification
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/bv-53899-v158-public-verification.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: pip install requests beautifulsoup4 pillow
+      - run: |
+          python -u - <<'PY'
+          import requests,hashlib,json
+          from bs4 import BeautifulSoup
+          base='https://bitcoinversus.tech'
+          u=base+'/2026/12/13/agentic-ai-security-guidance-harness-sandbox-escape-december-2026/'
+          r=requests.get(u,timeout=30);r.raise_for_status()
+          s=BeautifulSoup(r.text,'html.parser');c=s.find('link',rel='canonical');h=s.find('h1');og=s.find('meta',property='og:image')
+          assets={}
+          for name,want in [('bv-53899-v159-cover-licensed-canonical.webp','c2313e616ddf3713884e9d86511c5d3f75b4e774da3fcde789bf136d268a9e2f'),('bv-53899-body-network-cables-unique.webp','92df810afb750fe0ea76ef62ebbeaba999ea98a345585ee89ef618f8c3d45113')]:
+              a=requests.get(base+'/wp-content/uploads/2026/12/'+name,timeout=30);a.raise_for_status()
+              sha=hashlib.sha256(a.content).hexdigest();assert sha==want
+              assets[name]={'http':a.status_code,'sha256':sha,'present':name in r.text};assert assets[name]['present']
+          links=['/2026/12/12/redwood-ai-on-premises-cryptographic-inventory-agent-december-2026/','/2026/12/12/ukaea-fusion-research-cyber-incident-contained-december-2026/','/2026/12/10/cloudflare-cloud-workload-security-inline-api-policy-december-2026/','/2026/12/12/palo-alto-pan-os-cve-2026-0342-saml-security-hotfix-december-2026/']
+          out=dict(http=r.status_code,url=r.url,canonical=c.get('href') if c else None,headline=h.get_text(strip=True) if h else None,og_image=og.get('content') if og else None,assets=assets,internal_links_present=[base+x in r.text for x in links],video_reference='svGRZtwuUs4' in r.text,old_body_absent='bv-53899-v159-body-licensed-canonical.webp' not in r.text)
+          print('BV_PUBLIC '+json.dumps(out),flush=True)
+          assert out['canonical']==u and out['headline']=='Cybersecurity Agencies Expand Agentic AI Security Guidance With Sandbox Escape Case Study' and all(out['internal_links_present']) and out['old_body_absent'] and out['video_reference']
+          PY
