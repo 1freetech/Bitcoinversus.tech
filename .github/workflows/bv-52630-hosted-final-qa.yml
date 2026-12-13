@@ -1,0 +1,33 @@
+name: BV Nexus hosted final verification
+on:
+  push:
+    paths:
+      - '.github/workflows/bv-52630-hosted-final-qa.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests pillow beautifulsoup4
+      - run: |
+          python - <<'PY'
+          import requests,io,hashlib
+          from PIL import Image
+          from bs4 import BeautifulSoup
+          base='https://bitcoinversus.tech/'
+          u=base+'2026/12/13/nexus-s1-1-s1-2-bm1373-chip-power-measurements-december-2026/'
+          a=base+'wp-content/uploads/2026/12/nexus-single-dual-asic-canonical-cover.webp'
+          h={'User-Agent':'BitcoinVersus editorial QA/1.0'}
+          def get(u):
+              r=requests.get(u,timeout=25,headers=h);r.raise_for_status();return r
+          r=get(u);s=BeautifulSoup(r.text,'html.parser');print('PUBLIC',r.status_code,r.url,s.select_one('link[rel=canonical]')['href'],flush=True)
+          raw=get(a).content;im=Image.open(io.BytesIO(raw)).convert('RGB');mark=Image.open(io.BytesIO(get(base+'wp-content/uploads/2026/11/bitcoinversus-neon-green-black-watermark.png').content)).convert('RGB').resize((180,60),Image.Resampling.LANCZOS)
+          print('HOSTED',hashlib.sha256(raw).hexdigest(),im.size,im.crop((16,554,196,614)).tobytes()==mark.tobytes(),'featured_url_in_html',a in r.text,flush=True)
+          assert hashlib.sha256(raw).hexdigest()=='58c0bcfedc85c3fd62f728c12afede6def0bdcc811574bc9a5b2e8c821abdc57'
+          assert im.size==(1200,630) and im.crop((16,554,196,614)).tobytes()==mark.tobytes()
+          PY
