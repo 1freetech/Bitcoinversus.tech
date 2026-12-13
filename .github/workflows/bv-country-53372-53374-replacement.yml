@@ -1,0 +1,44 @@
+name: Country replacement covers bounded recovery
+on:
+  push:
+    paths: ['.github/workflows/bv-country-53372-53374-replacement.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - run: python -m pip install Pillow requests
+      - shell: python
+        run: |
+          import requests, hashlib, io, base64, json
+          from PIL import Image, ImageOps
+          from urllib.parse import quote
+          def get(url):
+              with requests.get(url, headers={'User-Agent':'BitcoinVersus.tech editorial image QA/1.0 (https://bitcoinversus.tech/)'}, stream=True, timeout=(10,25)) as r:
+                  r.raise_for_status()
+                  data=bytearray()
+                  for chunk in r.iter_content(65536):
+                      data.extend(chunk)
+                      if len(data)>15000000: raise ValueError('size cap')
+                  return bytes(data)
+          mark_bytes=get('https://bitcoinversus.tech/wp-content/uploads/2026/11/bitcoinversus-neon-green-black-watermark.png')
+          assert hashlib.sha256(mark_bytes).hexdigest()=='2bcd079133f8132731679e12769a855759e117be268fb8e6153f7ee888827248'
+          mark=Image.open(io.BytesIO(mark_bytes)).convert('RGB').resize((180,60))
+          for key,name in [('qatar-cover','Wikimedia_racks_ULSFO_2013_06_06_03.jpg'),('kazakhstan-cover','IBMPortableModularDataCenter5.jpg')]:
+              h=hashlib.md5(name.encode()).hexdigest()
+              raw=get('https://upload.wikimedia.org/wikipedia/commons/'+h[0]+'/'+h[:2]+'/'+quote(name))
+              im=ImageOps.contain(ImageOps.exif_transpose(Image.open(io.BytesIO(raw))).convert('RGB'),(1200,538))
+              canvas=Image.new('RGB',(1200,630))
+              canvas.paste(im,((1200-im.width)//2,(538-im.height)//2))
+              canvas.paste(mark,(16,554))
+              out=io.BytesIO()
+              canvas.save(out,'WEBP',lossless=True)
+              b=out.getvalue()
+              assert Image.open(io.BytesIO(b)).crop((16,554,196,614)).tobytes()==mark.tobytes()
+              enc=base64.b64encode(b).decode()
+              assert len(enc)<=1300000
+              print('BV_META '+json.dumps({'key':key,'sha256':hashlib.sha256(b).hexdigest(),'source_sha256':hashlib.sha256(raw).hexdigest(),'bytes':len(b),'canonical_crop':True}))
+              for i in range(0,len(enc),6000): print('BV_B64',key,i//6000,enc[i:i+6000])
