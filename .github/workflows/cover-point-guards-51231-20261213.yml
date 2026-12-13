@@ -1,0 +1,36 @@
+name: Point guards cover 51231
+on:
+  push:
+    paths:
+      - '.github/workflows/cover-point-guards-51231-20261213.yml'
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - run: pip install pillow requests
+      - run: |
+          python -u - <<'PY'
+          import requests, io, base64, hashlib
+          from PIL import Image, ImageOps
+          s=requests.Session()
+          s.headers['User-Agent']='BitcoinVersus.tech editorial cover processing (https://bitcoinversus.tech/)'
+          url='https://upload.wikimedia.org/wikipedia/commons/5/5e/LeBron_James_vs._Steph_Curry_(27676810241).jpg'
+          r=s.get(url,timeout=30);r.raise_for_status()
+          src=Image.open(io.BytesIO(r.content)).convert('RGB')
+          mark=s.get('https://bitcoinversus.tech/wp-content/uploads/2026/11/bitcoinversus-neon-green-black-watermark.png',timeout=30);mark.raise_for_status()
+          wm=Image.open(io.BytesIO(mark.content)).convert('RGB')
+          canvas=ImageOps.fit(src,(1200,630),method=Image.Resampling.LANCZOS,centering=(0.5,0.35))
+          wm=wm.resize((300,100),Image.Resampling.LANCZOS)
+          canvas.paste(wm,(0,530))
+          out=io.BytesIO()
+          canvas.save(out,'WEBP',lossless=True,method=6)
+          data=out.getvalue()
+          im=Image.open(io.BytesIO(data)).convert('RGB')
+          assert im.size==(1200,630) and im.crop((0,530,300,630)).tobytes()==wm.tobytes()
+          print('COVER_SHA',hashlib.sha256(data).hexdigest(),len(data))
+          enc=base64.b64encode(data).decode()
+          for i in range(0,len(enc),12000): print('COVERCHUNK:'+enc[i:i+12000])
+          print('COVER_END')
+          PY
