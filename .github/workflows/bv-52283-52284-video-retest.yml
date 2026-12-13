@@ -1,0 +1,60 @@
+name: BV 52283 52284 explicit video playback retest
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/bv-52283-52284-video-retest.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  playback:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - run: pip install playwright requests
+      - run: python -m playwright install chromium
+      - run: |
+          python - <<'PY'
+          import json,requests
+          from playwright.sync_api import sync_playwright
+          from concurrent.futures import ThreadPoolExecutor
+          rows=[(52283,'https://bitcoinversus.tech/2026/12/12/smart-glasses-143-platforms-persistent-spatial-ar-sensors-december-2026/','iNXCP0HBqSE'),(52284,'https://bitcoinversus.tech/2026/12/12/apple-coreml-1137-artifacts-on-device-ai-robustness-research-2026/','XJFfCVW1UZ0')]
+          def test(pair):
+            (id,url,vid),width=pair
+            result={'id':id,'width':width,'video':vid,'pass':False}
+            try:
+              o=requests.get('https://www.youtube.com/oembed',params={'url':'https://www.youtube.com/watch?v='+vid,'format':'json'},timeout=20)
+              result['oembed_http']=o.status_code
+              if o.ok:result['metadata']={k:o.json().get(k) for k in ['title','author_name','author_url']}
+              with sync_playwright() as p:
+                b=p.chromium.launch(headless=True,args=['--no-sandbox','--autoplay-policy=no-user-gesture-required'])
+                ctx=b.new_context(viewport={'width':width,'height':844 if width==390 else 900},is_mobile=width==390,has_touch=width==390)
+                page=ctx.new_page();response=page.goto(url,wait_until='domcontentloaded',timeout=45000)
+                result['http']=response.status;result['canonical']=page.locator('link[rel=canonical]').get_attribute('href')
+                loc=page.locator('iframe[src*="'+vid+'"]').first;loc.scroll_into_view_if_needed(timeout=18000)
+                f=loc.content_frame;page.wait_for_timeout(5000)
+                result['before_text']=f.locator('body').inner_text(timeout=10000)[:600]
+                for sel in ['button.ytp-large-play-button','button.ytp-play-button','[aria-label="Play"]']:
+                  try:
+                    button=f.locator(sel).first
+                    if button.is_visible():button.click(timeout=3000);break
+                  except Exception:pass
+                page.wait_for_timeout(5000)
+                v=f.locator('video').first;v.wait_for(state='attached',timeout=12000)
+                start=v.evaluate('(v)=>({t:v.currentTime,ready:v.readyState,paused:v.paused,error:v.error?.message})')
+                if start['paused']:
+                  v.evaluate("(v)=>{v.muted=true;v.play().catch(()=>{})}")
+                page.wait_for_timeout(4500)
+                end=v.evaluate('(v)=>({t:v.currentTime,ready:v.readyState,paused:v.paused,error:v.error?.message,audio:v.webkitAudioDecodedByteCount,video:v.webkitVideoDecodedByteCount})')
+                result.update({'start':start,'end':end,'pass':end['t']-start['t']>0.5 and end['ready']>=2,'after_text':f.locator('body').inner_text(timeout=5000)[:600]})
+                page.screenshot(path=f'{id}-{width}-video.png')
+                b.close()
+            except Exception as e:result['error']=str(e)[:500]
+            print('BV_VIDEO_RETEST '+json.dumps(result),flush=True)
+          with ThreadPoolExecutor(max_workers=4) as pool:list(pool.map(test,[(row,width) for row in rows for width in [390,1280]]))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: video-retest-screenshots
+          path: '*-video.png'
