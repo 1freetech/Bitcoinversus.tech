@@ -1,0 +1,76 @@
+name: BV 52673 canonical cover and functional QA
+on:
+  push:
+    paths: ['.github/workflows/bv-52673-cover-preflight.yml']
+permissions:
+  contents: write
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: pip install requests pillow playwright
+      - run: |
+          python -u - <<'PY'
+          import requests,io,hashlib,pathlib
+          from PIL import Image,ImageOps
+          def get(u):
+              r=requests.get(u,timeout=25);r.raise_for_status();return r.content
+          base='https://bitcoinversus.tech/wp-content/uploads/2026/'
+          cover=ImageOps.fit(Image.open(io.BytesIO(get(base+'12/bv-52673-original-cover-source.png'))).convert('RGB'),(1200,630),method=Image.Resampling.LANCZOS)
+          wm=Image.open(io.BytesIO(get(base+'11/bitcoinversus-neon-green-black-watermark.png'))).convert('RGB').resize((180,60),Image.Resampling.LANCZOS)
+          cover.paste(wm,(16,554))
+          path=pathlib.Path('archive/2026/12/13/bv-52673-unique-canonical-cover.webp')
+          path.parent.mkdir(parents=True,exist_ok=True)
+          cover.save(path,'WEBP',lossless=True,method=6)
+          im=Image.open(path)
+          assert im.size==(1200,630) and im.format=='WEBP' and im.convert('RGB').crop((16,554,196,614)).tobytes()==wm.tobytes()
+          print('COVER VERIFIED',hashlib.sha256(path.read_bytes()).hexdigest())
+          for vid in ['2eU3BgrmzkY','C9tZQM-x_Ho']:
+              r=requests.get('https://www.youtube.com/oembed',params={'url':'https://www.youtube.com/watch?v='+vid,'format':'json'},timeout=15)
+              print('OEMBED',vid,r.status_code,r.text[:300])
+          PY
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add archive/2026/12/13/bv-52673-unique-canonical-cover.webp
+          git commit -m "Archive unique original canonical cover 52673"
+          for attempt in 1 2 3 4 5; do
+            git fetch origin main
+            git rebase origin/main
+            if git push origin HEAD:main; then exit 0; fi
+            sleep 2
+          done
+          exit 1
+      - run: python -m playwright install --with-deps chromium
+      - run: |
+          python -u - <<'PY'
+          from playwright.sync_api import sync_playwright
+          failed=False
+          with sync_playwright() as p:
+              b=p.chromium.launch(headless=True,args=['--no-sandbox','--autoplay-policy=no-user-gesture-required'])
+              for width in [390,1280]:
+                  for vid in ['2eU3BgrmzkY','C9tZQM-x_Ho']:
+                      page=b.new_page(viewport={'width':width,'height':800})
+                      try:
+                          url='https://bitcoinversus.tech/bv-preflight-52673/'
+                          page.route(url,lambda route:route.fulfill(status=200,content_type='text/html',body='<html><body><iframe style="width:95%;height:320px" src="https://www.youtube.com/embed/'+vid+'?enablejsapi=1" allow="autoplay; encrypted-media; fullscreen"></iframe></body></html>'))
+                          page.goto(url,wait_until='domcontentloaded',timeout=20000)
+                          f=page.frame_locator('iframe')
+                          try:f.locator('.ytp-large-play-button').click(timeout=5000)
+                          except Exception:pass
+                          v=f.locator('video').first
+                          v.wait_for(timeout=10000)
+                          v.evaluate("(v)=>{v.muted=true;v.play().catch(()=>{})}")
+                          page.wait_for_timeout(5000)
+                          s=v.evaluate("(v)=>({time:v.currentTime,ready:v.readyState})")
+                          print('PREFLIGHT',width,vid,s,flush=True)
+                          failed|=s['time']<=0.5
+                      except Exception as e:print('PREFLIGHT_FAIL',width,vid,str(e),flush=True);failed=True
+                      page.close()
+              b.close()
+          if failed:raise SystemExit(1)
+          PY
