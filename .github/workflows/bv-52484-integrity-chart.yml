@@ -1,0 +1,64 @@
+name: BV 52484 hosted integrity and revenue range visual
+on:
+  push:
+    paths: ['.github/workflows/bv-52484-integrity-chart.yml']
+permissions:
+  contents: write
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: pip install requests pillow
+      - run: |
+          python -u - <<'PY'
+          import requests,io,hashlib,pathlib
+          from PIL import Image,ImageDraw,ImageFont
+          def get(url):
+              r=requests.get(url,timeout=20);r.raise_for_status();return r.content
+          base='https://bitcoinversus.tech/wp-content/uploads/2026/'
+          hosted=get(base+'12/bv-52484-unique-canonical-cover.webp')
+          original=pathlib.Path('archive/2026/12/13/bv-52484-unique-canonical-cover.webp').read_bytes()
+          wm=Image.open(io.BytesIO(get(base+'11/bitcoinversus-neon-green-black-watermark.png'))).convert('RGB').resize((180,60),Image.Resampling.LANCZOS)
+          im=Image.open(io.BytesIO(hosted))
+          sha=hashlib.sha256(hosted).hexdigest()
+          patch=im.convert('RGB').crop((16,554,196,614)).tobytes()==wm.tobytes()
+          print('HOSTED',im.size,im.format,sha,hosted==original,patch)
+          assert im.size==(1200,630) and im.format=='WEBP' and hosted==original and patch and sha=='90f2d8153d9faa6ce700b23588f2e953abf3625d5617029172e35c0bc29aeb7c'
+          im=Image.new('RGB',(1200,630),'black');d=ImageDraw.Draw(im)
+          def font(n,b=False):return ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans'+('-Bold' if b else '')+'.ttf',n)
+          d.text((40,35),'Annual revenue per megawatt',font=font(43,True),fill='#39FF14')
+          d.text((40,95),'Contracted AI leases vs illustrative Bitcoin mining',font=font(27),fill='white')
+          left=280;right=1125
+          def x(v):return round(left+v/2.5*(right-left))
+          for v in [0,.5,1,1.5,2,2.5]:
+              xx=x(v);d.line((xx,170,xx,460),fill='#333333',width=2)
+              d.text((xx,473),f'{v:g}',font=font(25),fill='white',anchor='mt')
+          for y,label,lo,hi,color in [(245,'AI leases',1.8,2.4,'#39FF14'),(385,'Bitcoin mining',.6,.8,'#FF941F')]:
+              d.text((40,y),label,font=font(27,True),fill='white',anchor='lm')
+              d.line((x(lo),y,x(hi),y),fill=color,width=13)
+              for v in [lo,hi]:d.ellipse((x(v)-10,y-10,x(v)+10,y+10),fill=color)
+              d.text(((x(lo)+x(hi))//2,y-39),f'${lo:.1f}–${hi:.1f}M',font=font(28,True),fill=color,anchor='ms')
+          d.text((700,516),'USD millions / MW / year',font=font(25),fill='white',anchor='mt')
+          d.text((240,573),'Source: CoinShares, Dec. 2, 2026. Revenue, not profit.',font=font(23),fill='#E6E6E6')
+          im.paste(wm,(16,554))
+          path=pathlib.Path('archive/2026/12/13/bv-52484-revenue-range.webp')
+          im.save(path,'WEBP',lossless=True,method=6)
+          assert Image.open(path).crop((16,554,196,614)).convert('RGB').tobytes()==wm.tobytes()
+          print('CHART',hashlib.sha256(path.read_bytes()).hexdigest())
+          PY
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add archive/2026/12/13/bv-52484-revenue-range.webp
+          git commit -m "Archive source-attributed revenue range graphic 52484"
+          for attempt in 1 2 3 4 5; do
+            git fetch origin main
+            git rebase origin/main
+            if git push origin HEAD:main; then exit 0; fi
+            sleep 2
+          done
+          exit 1
