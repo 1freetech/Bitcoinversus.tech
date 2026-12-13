@@ -1,0 +1,62 @@
+name: BV 52435 52436 video recovery and photos
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/bv-52435-52436-video-photo-recovery.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  assets:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: pip install pillow requests
+      - run: |
+          python - <<'PY'
+          import io,requests,hashlib,base64,json
+          from PIL import Image,ImageOps
+          def dl(u):
+            r=requests.get(u,headers={'User-Agent':'BitcoinVersus.tech Editorial Research/1.0 (https://bitcoinversus.tech/)'},timeout=35);r.raise_for_status();return r.content
+          raw=dl('https://bitcoinversus.tech/wp-content/uploads/2026/11/bitcoinversus-neon-green-black-watermark.png')
+          assert hashlib.sha256(raw).hexdigest()=='2bcd079133f8132731679e12769a855759e117be268fb8e6153f7ee888827248'
+          mark=Image.open(io.BytesIO(raw)).convert('RGB').resize((180,60),Image.Resampling.LANCZOS)
+          for name,u in [('52435-photo','https://upload.wikimedia.org/wikipedia/commons/2/20/Uncrating_the_Webb%27s_MIRI_Instrument_%287611341486%29.jpg'),('52436-photo','https://upload.wikimedia.org/wikipedia/commons/5/51/Front_of_server_racks_at_NERSC.jpg')]:
+            im=ImageOps.fit(Image.open(io.BytesIO(dl(u))).convert('RGB'),(1200,750),Image.Resampling.LANCZOS).quantize(colors=256).convert('RGB');im.paste(mark,(16,674));buf=io.BytesIO();im.save(buf,'WEBP',lossless=True,method=6);data=buf.getvalue()
+            assert Image.open(io.BytesIO(data)).convert('RGB').crop((16,674,196,734)).tobytes()==mark.tobytes()
+            print('BV_ASSET_META '+json.dumps({'name':name,'size':len(data),'sha256':hashlib.sha256(data).hexdigest()}),flush=True)
+            b64=base64.b64encode(data).decode()
+            for i in range(0,len(b64),8000):print('BV_ASSET_B64 '+name+' '+str(i//8000)+' '+b64[i:i+8000],flush=True)
+          PY
+  video:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: pip install requests playwright beautifulsoup4
+      - run: python -m playwright install chromium
+      - run: |
+          python - <<'PY'
+          import json,html
+          from playwright.sync_api import sync_playwright
+          from concurrent.futures import ThreadPoolExecutor
+          rows=[('52435','https://svs.gsfc.nasa.gov/vis/a010000/a014100/a014136/WEBB_Instrument_Package.webm','native'),('52436','gaOGPJng2_s','youtube'),('52436','vAPAGIwK9-4','youtube')]
+          def test(row):
+            id,u,typ=row;out={'id':id,'url':u,'type':typ,'pass':False}
+            try:
+              with sync_playwright() as p:
+                b=p.chromium.launch(args=['--no-sandbox','--autoplay-policy=no-user-gesture-required']);page=b.new_page(viewport={'width':390,'height':844},is_mobile=True,has_touch=True)
+                fixture='https://bitcoinversus.tech/?bv_qa_fixture='+u.split('/')[-1]
+                if typ=='native':
+                  markup='<video controls preload="metadata" playsinline src="'+html.escape(u,quote=True)+'"></video>'
+                else:
+                  markup='<iframe width="360" height="250" allow="autoplay; encrypted-media" src="https://www.youtube.com/embed/'+u+'?autoplay=1&mute=1&enablejsapi=1&origin=https%3A%2F%2Fbitcoinversus.tech"></iframe>'
+                page.route(fixture,lambda route:route.fulfill(status=200,content_type='text/html',body='<meta name="viewport" content="width=device-width,initial-scale=1">'+markup));page.goto(fixture,wait_until='domcontentloaded',timeout=30000);page.wait_for_timeout(12000)
+                f=page if typ=='native' else page.frame_locator('iframe')
+                v=f.locator('video').first
+                v.evaluate("(v)=>{v.muted=true;v.play().catch(()=>{})}",timeout=10000);page.wait_for_timeout(5000)
+                a=v.evaluate('(v)=>({t:v.currentTime,ready:v.readyState,audio:v.webkitAudioDecodedByteCount,video:v.webkitVideoDecodedByteCount,error:v.error?.message})');page.wait_for_timeout(3000);z=v.evaluate('(v)=>({t:v.currentTime,ready:v.readyState,audio:v.webkitAudioDecodedByteCount,video:v.webkitVideoDecodedByteCount,error:v.error?.message})')
+                out.update({'start':a,'end':z,'pass':z['t']-a['t']>1 and z['ready']>=2 and z['audio']>0 and z['video']>0});b.close()
+            except Exception as e:out['error']=str(e)[:350]
+            print('BV_VIDEO '+json.dumps(out),flush=True)
+          with ThreadPoolExecutor(max_workers=3) as pool:list(pool.map(test,rows))
+          PY
