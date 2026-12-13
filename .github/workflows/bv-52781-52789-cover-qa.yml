@@ -1,0 +1,45 @@
+name: BV seven news covers v15.5
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/bv-52781-52789-cover-qa.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pillow requests
+      - run: |
+          python - <<'PY'
+          import hashlib,io,base64,json,concurrent.futures,requests,urllib.parse
+          from PIL import Image,ImageOps
+          ua={'User-Agent':'BitcoinVersus.tech editorial QA/1.0 (https://bitcoinversus.tech/)'}
+          def get(u):
+              r=requests.get(u,headers=ua,timeout=40);r.raise_for_status();return r.content
+          raw=get('https://bitcoinversus.tech/wp-content/uploads/2026/11/bitcoinversus-neon-green-black-watermark.png')
+          assert hashlib.sha256(raw).hexdigest()=='2bcd079133f8132731679e12769a855759e117be268fb8e6153f7ee888827248'
+          mark=Image.open(io.BytesIO(raw)).convert('RGB').resize((180,60),Image.Resampling.LANCZOS)
+          specs=json.loads("[[\"52781\",\"Owens Valley Radio Observatory.JPG\"],[\"52782\",\"A semiconductor wafer being removed from processing equipment.jpg\"],[\"52783\",\"Cryogenic Photon Number Resolving Detector.jpg\"],[\"52786\",\"Ionenfalle - Quantencomputer.jpg\"],[\"52787\",\"ISS-59 World Islands, Palm Jumeirah and Palm Jebel Ali, Dubai.jpg\"],[\"52788\",\"Brain-computer interface experiment.jpg\"],[\"52789\",\"Alpha-Gamma Hot Cell Facility 001.jpg\"]]")
+          def render(spec):
+              k,n=spec
+              n=n.replace(' ','_');h=hashlib.md5(n.encode()).hexdigest();u='https://upload.wikimedia.org/wikipedia/commons/'+h[0]+'/'+h[:2]+'/'+urllib.parse.quote(n)
+              try:
+                  original=get(u);im=ImageOps.exif_transpose(Image.open(io.BytesIO(original))).convert('RGB')
+                  canvas=Image.new('RGB',(1200,630),'black');fit=ImageOps.contain(im,(1200,550),Image.Resampling.LANCZOS);canvas.paste(fit,((1200-fit.width)//2,(550-fit.height)//2))
+                  pre=io.BytesIO();canvas.save(pre,'JPEG',quality=70);canvas=Image.open(io.BytesIO(pre.getvalue())).convert('RGB');canvas.paste(mark,(16,554))
+                  f=io.BytesIO();canvas.save(f,'WEBP',lossless=True,method=6);b=f.getvalue()
+                  out=Image.open(io.BytesIO(b)).convert('RGB');assert out.size==(1200,630) and out.crop((16,554,196,614)).tobytes()==mark.tobytes()
+                  return k,u,b,hashlib.sha256(original).hexdigest(),None
+              except Exception as e:return k,u,None,None,str(e)
+          for k,u,b,orig,err in concurrent.futures.ThreadPoolExecutor(max_workers=4).map(render,specs):
+              if err:print('BV_ERROR',k,err,flush=True);continue
+              print('BV_META '+json.dumps(dict(id=k,sha256=hashlib.sha256(b).hexdigest(),original_sha256=orig,source=u)),flush=True)
+              enc=base64.b64encode(b).decode()
+              for i in range(0,len(enc),3000):print('BV_B64 '+k+' '+str(i//3000)+' '+enc[i:i+3000],flush=True)
+          PY
