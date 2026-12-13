@@ -1,0 +1,32 @@
+name: BV 52673 independent public verification
+on:
+  push:
+    paths: ['.github/workflows/bv-52673-publication-verify.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - run: pip install requests pillow beautifulsoup4
+      - run: |
+          python -u - <<'PY'
+          import requests,hashlib,io
+          from PIL import Image
+          from bs4 import BeautifulSoup
+          url='https://bitcoinversus.tech/2026/12/13/pjm-10gw-computational-load-ride-through-ferc-er27-522-december-2026/'
+          r=requests.get(url,timeout=25)
+          s=BeautifulSoup(r.text,'html.parser')
+          canon=s.find('link',rel='canonical')
+          print('PUBLIC',r.status_code,r.url,canon.get('href') if canon else None)
+          assert r.status_code==200 and r.url.rstrip('/')==url.rstrip('/') and canon and canon.get('href','').rstrip('/')==url.rstrip('/')
+          assert '10 GW of Existing Compute Loads' in s.get_text()
+          x=requests.get('https://bitcoinversus.tech/wp-content/uploads/2026/12/bv-52673-unique-canonical-cover.webp',timeout=25)
+          x.raise_for_status();im=Image.open(io.BytesIO(x.content));h=hashlib.sha256(x.content).hexdigest()
+          print('HOSTED_ASSET',im.size,im.format,h)
+          assert h=='2d0cfcdd6e9050cd4e579b7c241be7f8b3ad8caca9c88b92c62170b991f2aa27' and im.size==(1200,630) and im.format=='WEBP'
+          for v in ['2eU3BgrmzkY','C9tZQM-x_Ho']:
+              present=any(v in str(t) for t in s.find_all('iframe'))
+              print('PUBLIC_IFRAME',v,present)
+          PY
