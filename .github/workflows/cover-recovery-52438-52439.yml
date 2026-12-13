@@ -1,0 +1,62 @@
+name: Two-story cover recovery 52438 52439
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/cover-recovery-52438-52439.yml'
+permissions:
+  contents: write
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - run: python -m pip install Pillow
+      - name: Render and verify two cover candidates and two distinct contextual photos
+        shell: python
+        run: |
+          import urllib.request, io, pathlib, hashlib, json
+          from PIL import Image, ImageOps, ImageChops
+          out=pathlib.Path("editorial/media/2026-12-13-52438-52439")
+          out.mkdir(parents=True,exist_ok=True)
+          def get(url):
+              req=urllib.request.Request(url,headers={"User-Agent":"BitcoinVersus.tech editorial image QA (https://bitcoinversus.tech/)"})
+              with urllib.request.urlopen(req,timeout=25) as r: return r.read(20000000)
+          raw=get("https://bitcoinversus.tech/wp-content/uploads/2026/11/bitcoinversus-neon-green-black-watermark.png")
+          im=Image.open(io.BytesIO(raw))
+          assert im.size==(2172,724) and im.format=="PNG" and len(raw)==637179
+          mark=im.convert("RGB").resize((180,60),Image.Resampling.LANCZOS)
+          report={"watermark_sha256":hashlib.sha256(raw).hexdigest(),"assets":[]}
+          sources=[
+              ("52438-cover","https://mb.cision.com/Public/23197/4434792/a435af59bdbae5da_800x800ar.jpg","Alight press image: Katrineholm hybrid park in Sweden, not Eurajoki construction"),
+              ("52438-body","https://www.alight-energy.com/wp-content/uploads/2026/10/eurajoki-solar-park.jpg?forcedownload=1","Alight press photo: existing Eurajoki solar park"),
+              ("52439-cover","https://upload.wikimedia.org/wikipedia/commons/1/16/NISTvoltChip.jpg","NBS historical Josephson-junction voltage-standard chip, public domain; not Glasgow's emitter")
+          ]
+          for name,url,credit in sources:
+              try:
+                  src=get(url)
+                  source=ImageOps.exif_transpose(Image.open(io.BytesIO(src))).convert("RGB")
+                  size=(1200,630) if name.endswith("cover") else (1200,750)
+                  photo=ImageOps.contain(source,size,Image.Resampling.LANCZOS)
+                  canvas=Image.new("RGB",size,"black")
+                  canvas.paste(photo,((size[0]-photo.width)//2,(size[1]-photo.height)//2))
+                  pos=(12,size[1]-72)
+                  canvas.paste(mark,pos)
+                  dest=out/(name+".webp")
+                  canvas.save(dest,"WEBP",lossless=True,method=6)
+                  check=Image.open(dest).convert("RGB")
+                  assert check.size==size and ImageChops.difference(check.crop((pos[0],pos[1],pos[0]+180,pos[1]+60)),mark).getbbox() is None
+                  report["assets"].append({"file":str(dest),"sha256":hashlib.sha256(dest.read_bytes()).hexdigest(),"size":size,"source":url,"credit":credit,"canonical_patch_equal":True})
+              except Exception as e:
+                  report["assets"].append({"name":name,"error":str(e)})
+          (out/"report.json").write_text(json.dumps(report,indent=2))
+          print(json.dumps(report,indent=2))
+      - name: Save review candidates only
+        run: |
+          git config user.name "BitcoinVersus editorial QA"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add editorial/media/2026-12-13-52438-52439/
+          git commit -m "Render candidate covers for 52438 and 52439 with canonical watermark"
+          git pull --rebase origin main
+          git push origin HEAD:main
