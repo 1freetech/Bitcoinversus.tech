@@ -1,0 +1,48 @@
+name: Discover official non-YouTube educational video alternatives
+on:
+  push:
+    paths: ['.github/workflows/lesson-53244-53246-publisher-discovery-v156.yml']
+permissions:
+  contents: read
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: pip install requests beautifulsoup4
+      - run: |
+          python -u - <<'PY'
+          import requests,re,json
+          from bs4 import BeautifulSoup
+          pages=[
+          ('fed','https://www.federalreserve.gov/aboutthefed/educational-tools/instructor-resources.htm'),
+          ('fedlecture','https://www.federalreserve.gov/aboutthefed/educational-tools/lecture-series.htm'),
+          ('wef','https://www.weforum.org/videos/bank-run-contagion-credit-risk-financial-buzzwords-explained'),
+          ('history','https://www.libraryofmistakes.com/lectures/dr-paul-kosmetatos-scottish-banking-and-the-1772-1773-banking-crisis/'),
+          ('bridge','https://ice-museum-scotland.hw.ac.uk/men-of-the-forth-bridge/'),
+          ('pbs','https://www.caeducatorstogether.org/resources/161937/building-big-firth-of-forth-cantilever-bridge'),
+          ('rsc','https://edu.rsc.org/download?ac=11006'),
+          ('nptel58','https://nptel.ac.in/courses/113105441/lesson/96680'),
+          ('nptel4','https://nptel.ac.in/courses/113105441/lesson/96626'),
+          ('alcoa','https://news.alcoa.com/media-center/video/default.aspx'),
+          ('rio','https://www.riotinto.com/products/aluminium')]
+          def check(row):
+              label,url=row
+              try:
+                  r=requests.get(url,headers={'User-Agent':'Mozilla/5.0'},timeout=20)
+                  soup=BeautifulSoup(r.text,'html.parser')
+                  values=[]
+                  for x in soup.select('video, source, iframe, a[href], script[src]'):
+                      u=x.get('src') or x.get('href') or ''
+                      if re.search(r'mp4|webm|m3u8|brightcove|vimeo|jwplayer|video|media.dev.nptel',u,re.I):values.append(u)
+                  for u in re.findall(r'https?[^"\s<>\\]{5,500}',r.text):
+                      if re.search(r'\.mp4|\.m3u8|\.webm|brightcove|vimeo|cdn.jwplayer|media.dev.nptel',u,re.I):values.append(u)
+                  print('SOURCE '+json.dumps(dict(label=label,status=r.status_code,url=r.url,values=list(dict.fromkeys(values))[:60])),flush=True)
+                  if label.startswith('nptel') or label in ['fed','rsc','wef']:
+                      for pat in ['videoUrl','video_url','mp4','mediaUrl','file:','videoId','jwplayer','lecture_']:
+                          hits=[m.start() for m in re.finditer(re.escape(pat),r.text,re.I)][:5]
+                          for i in hits:print('HINT '+json.dumps(dict(label=label,pat=pat,context=r.text[max(i-110,0):i+160])),flush=True)
+              except Exception as e:print('FAIL '+json.dumps(dict(label=label,error=str(e))),flush=True)
+          import concurrent.futures
+          with concurrent.futures.ThreadPoolExecutor(max_workers=6) as e:list(e.map(check,pages))
+          PY
