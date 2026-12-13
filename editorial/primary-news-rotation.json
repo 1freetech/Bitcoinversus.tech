@@ -35,35 +35,35 @@
   ],
   "reconciliation_note": "New standalone primary-news ledger created because no existing canonical primary-news cursor file was located. Previous cursor inferred from WordPress #38250 (semiconductors); historical independent-series assignment not confirmed. Other series untouched.",
   "last_confirmed_publication": {
-    "category_number": 11,
-    "category": "Programming",
-    "wordpress_id": 52082,
-    "title": "Go 1.27.5 and 1.26.12 Deliver Security Fixes for HTTP, JSON and MIME Processing",
-    "url": "https://bitcoinversus.tech/2026/12/13/go-1-27-5-1-26-12-security-maintenance-december-2026/",
-    "archive": "archive/2026/12/2026-12-13-v15.4-52082-published.json",
-    "archive_blob": "780f93f43b098a3b582e61facf520cab59a6ee55",
+    "category_number": 10,
+    "category": "Linux, Windows & Software",
+    "wordpress_id": 51936,
+    "title": "Firefox Enterprise 162 Raises Data Loss Prevention Analysis Limit and Repairs Proxy Handling",
+    "url": "https://bitcoinversus.tech/2026/12/13/firefox-enterprise-162-dlp-proxy-december-2026/",
+    "archive": "archive/2026/12/2026-12-13-v15.4-51936-published.json",
+    "archive_blob": "0c7e6b714aff160c89671fac802b8499d979e1cd",
     "archive_exact_readback": true,
-    "status": "Published and independently verified",
+    "status": "Published and independently functionally verified",
     "verification": {
       "wordpress_status": "publish",
       "signed_out_http": 200,
       "canonical_match": true,
-      "featured_media": 52083,
+      "featured_media": 51955,
       "three_repository_archives_verified": true,
       "hosted_watermark_exact": true,
       "native_video_playback_mobile_and_desktop": true,
       "horizontal_overflow": false,
-      "public_run": 49100862918,
-      "public_job": 151038418547
+      "public_run": 49101165855,
+      "public_job": 151039396282
     },
     "limitations": [
-      "Initial playback and decoded audio verified, not independent listening or full-duration viewing",
-      "Manual visual review and exhaustive historical image deduplication not established"
+      "Official Firefox YouTube player failed, product overview linked; native relevant third-party recording verified",
+      "No full-duration playback, independent listening, exhaustive historical image deduplication or manual pixel audit"
     ]
   },
   "next_category": {
-    "number": 10,
-    "name": "Linux, Windows & Software"
+    "number": 9,
+    "name": "Networking & Fiber Optics"
   },
   "history": [
     {
@@ -4832,6 +4832,33 @@
         "Initial playback and decoded audio verified, not independent listening or full-duration viewing",
         "Manual visual review and exhaustive historical image deduplication not established"
       ]
+    },
+    {
+      "category_number": 10,
+      "category": "Linux, Windows & Software",
+      "wordpress_id": 51936,
+      "title": "Firefox Enterprise 162 Raises Data Loss Prevention Analysis Limit and Repairs Proxy Handling",
+      "url": "https://bitcoinversus.tech/2026/12/13/firefox-enterprise-162-dlp-proxy-december-2026/",
+      "archive": "archive/2026/12/2026-12-13-v15.4-51936-published.json",
+      "archive_blob": "0c7e6b714aff160c89671fac802b8499d979e1cd",
+      "archive_exact_readback": true,
+      "status": "Published and independently functionally verified",
+      "verification": {
+        "wordpress_status": "publish",
+        "signed_out_http": 200,
+        "canonical_match": true,
+        "featured_media": 51955,
+        "three_repository_archives_verified": true,
+        "hosted_watermark_exact": true,
+        "native_video_playback_mobile_and_desktop": true,
+        "horizontal_overflow": false,
+        "public_run": 49101165855,
+        "public_job": 151039396282
+      },
+      "limitations": [
+        "Official Firefox YouTube player failed, product overview linked; native relevant third-party recording verified",
+        "No full-duration playback, independent listening, exhaustive historical image deduplication or manual pixel audit"
+      ]
     }
   ],
   "supplemental_publications": [
@@ -6909,5 +6936,5 @@
     "rule": "No company is categorically excluded, including AWS and Amazon. Historical exclusion records remain factual."
   },
   "direction": "descending",
-  "rotation_status": "Descending #11 Programming published and independently functionally verified; next #10 Linux, Windows & Software."
+  "rotation_status": "Descending #10 software release independently functionally verified; next #9 Networking & Fiber Optics."
 }
