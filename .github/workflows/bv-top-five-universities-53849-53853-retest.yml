@@ -1,0 +1,47 @@
+name: Top five universities final hosted and player preflight
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/bv-top-five-universities-53849-53853-retest.yml']
+jobs:
+  qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: pip install requests pillow opencv-python-headless playwright beautifulsoup4
+      - run: playwright install chromium
+      - run: |
+          python -u - <<'PY'
+          import requests,io,hashlib,cv2,numpy as np,asyncio,re
+          from PIL import Image
+          from bs4 import BeautifulSoup
+          from playwright.async_api import async_playwright
+          def get(u):
+              r=requests.get(u,timeout=20);r.raise_for_status();return r
+          raw=get('https://bitcoinversus.tech/wp-content/uploads/2026/11/bitcoinversus-neon-green-black-watermark.png').content
+          assert hashlib.sha256(raw).hexdigest()=='2bcd079133f8132731679e12769a855759e117be268fb8e6153f7ee888827248'
+          m=np.array(Image.open(io.BytesIO(raw)).convert('RGB').resize((180,60),Image.Resampling.LANCZOS))
+          hashes=set()
+          for i in [53849,53850,53851,53852,53853]:
+              for kind,xy in [('cover',(16,554)),('body',(16,624))]:
+                  r=get(f'https://bitcoinversus.tech/wp-content/uploads/2026/12/bv-{i}-research-{kind}.webp');a=np.array(Image.open(io.BytesIO(r.content)).convert('RGB'));h=hashlib.sha256(r.content).hexdigest();scores=cv2.matchTemplate(a,m,cv2.TM_SQDIFF_NORMED);ys,xs=np.where(scores<.00001);pos=[(int(x),int(y)) for x,y in zip(xs,ys) if np.array_equal(a[y:y+60,x:x+180],m)]
+                  print('IMAGE',i,kind,r.status_code,a.shape[:2],h,pos,flush=True);assert pos==[xy] and h not in hashes;hashes.add(h)
+          videos={53849:'meySKqVuVT0',53850:'COBs_0iv_gY',53851:'pZvhvj7he4U',53853:'BrxDg6TL6qg'}
+          try:
+              s=BeautifulSoup(get('https://www.oxfordsparks.ox.ac.uk/videos/electricity-access-for-all/').text,'html.parser')
+              for x in s.select('iframe, video, video source'):print('OXFORD_CANDIDATE',str(x)[:1000],flush=True)
+          except Exception as e:print('OXFORD_FAIL',str(e),flush=True)
+          async def check(b,i,v,w):
+              p=await b.new_page(viewport={'width':w,'height':800})
+              try:
+                  await p.goto('https://www.youtube.com/embed/'+v+'?autoplay=1&mute=1&playsinline=1',wait_until='domcontentloaded',timeout=18000,referer='https://bitcoinversus.tech/')
+                  try:await p.locator('.ytp-large-play-button').click(timeout=1000)
+                  except:pass
+                  x=p.locator('video').first;await p.wait_for_timeout(2500);a=await x.evaluate('(v)=>({t:v.currentTime,a:v.webkitAudioDecodedByteCount,f:v.webkitVideoDecodedByteCount})',timeout=3000);await p.wait_for_timeout(3500);c=await x.evaluate('(v)=>({t:v.currentTime,a:v.webkitAudioDecodedByteCount,f:v.webkitVideoDecodedByteCount})',timeout=3000);print('PLAYER',i,w,a,c,'advanced',c['t']>a['t']+1,flush=True)
+              except Exception as e:print('PLAYER_FAIL',i,w,str(e)[:200],flush=True)
+              finally:await p.close()
+          async def main():
+              async with async_playwright() as pw:
+                  b=await pw.chromium.launch(args=['--autoplay-policy=no-user-gesture-required']);await asyncio.gather(*(check(b,i,v,w) for i,v in videos.items() for w in [390,1280]));await b.close()
+          asyncio.run(main())
+          PY
