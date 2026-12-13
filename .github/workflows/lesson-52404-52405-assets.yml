@@ -25,7 +25,7 @@ jobs:
           raw=get('https://bitcoinversus.tech/wp-content/uploads/2026/11/bitcoinversus-neon-green-black-watermark.png')
           assert hashlib.sha256(raw).hexdigest()=='2bcd079133f8132731679e12769a855759e117be268fb8e6153f7ee888827248'
           mark=Image.open(io.BytesIO(raw)).convert('RGB').resize((300,100),Image.Resampling.LANCZOS)
-          items=[(52404,'TurtleBot 2.png','Auledas','https://creativecommons.org/licenses/by-sa/4.0/','cover'),(52404,'E-puck-mobile-robot-photo.jpg','Stéphane Magnenat','https://creativecommons.org/licenses/by-sa/3.0/','context'),(52405,'500kVA-UPS.jpg','Cgxke','https://commons.wikimedia.org/wiki/Template:PD-self','cover'),(52405,'MGE Uninterruptible Power Supply at NERSC.jpg','Derrick Coetzee','https://creativecommons.org/publicdomain/zero/1.0/','context')]
+          items=[(52404,'E-puck-mobile-robot-photo.jpg','Stéphane Magnenat','https://creativecommons.org/licenses/by-sa/3.0/','cover'),(52404,'LIDAR equipped mobile robot.jpg','S. Winkvist','https://commons.wikimedia.org/wiki/Template:PD-author','context'),(52405,'500kVA-UPS.jpg','Cgxke','https://commons.wikimedia.org/wiki/Template:PD-self','cover'),(52405,'MGE Uninterruptible Power Supply at NERSC.jpg','Derrick Coetzee','https://creativecommons.org/publicdomain/zero/1.0/','context')]
           manifest=[]
           for pid,name,author,license,role in items:
               title=name.replace(' ','_');h=hashlib.md5(title.encode()).hexdigest();q=quote(title)
