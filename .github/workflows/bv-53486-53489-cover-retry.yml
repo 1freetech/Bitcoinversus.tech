@@ -1,0 +1,49 @@
+name: BV 53486–53489 cover retry
+on:
+  push:
+    paths:
+      - '.github/workflows/bv-53486-53489-cover-retry.yml'
+permissions:
+  contents: read
+jobs:
+  covers:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - run: pip install pillow requests
+      - run: |
+          python - <<'PY'
+          import requests,io,time,hashlib,base64
+          from PIL import Image,ImageOps
+          s=requests.Session()
+          s.headers['User-Agent']='BitcoinVersus editorial QA (https://bitcoinversus.tech/)'
+          def get(url):
+              r=s.get(url,timeout=25)
+              if r.status_code==429:
+                  print('RATE_LIMIT',url,r.headers.get('Retry-After'),flush=True)
+              r.raise_for_status()
+              return r.content
+          mark=Image.open(io.BytesIO(get('https://bitcoinversus.tech/wp-content/uploads/2026/11/bitcoinversus-neon-green-black-watermark.png'))).convert('RGB').resize((180,60),Image.Resampling.LANCZOS)
+          files={
+            '53486':'https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/SBdrive-NAVYA1.jpg/1280px-SBdrive-NAVYA1.jpg',
+            '53487':'https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Phoenix_Contact_-_Ethernet_Switch.jpg/1280px-Phoenix_Contact_-_Ethernet_Switch.jpg',
+            '53489':'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/Taubmanmuseumt.jpg/1280px-Taubmanmuseumt.jpg'
+          }
+          for k,u in files.items():
+              try:
+                  raw=get(u)
+                  im=ImageOps.fit(ImageOps.exif_transpose(Image.open(io.BytesIO(raw))).convert('RGB'),(1200,630),method=Image.Resampling.LANCZOS)
+                  tmp=io.BytesIO();im.save(tmp,'WEBP',quality=75,method=6);im=Image.open(io.BytesIO(tmp.getvalue())).convert('RGB')
+                  im.paste(mark,(16,554))
+                  out=io.BytesIO();im.save(out,'WEBP',lossless=True,method=6);data=out.getvalue()
+                  check=Image.open(io.BytesIO(data)).convert('RGB')
+                  assert check.size==(1200,630) and check.crop((16,554,196,614)).tobytes()==mark.tobytes()
+                  print('COVER_META',k,len(data),hashlib.sha256(data).hexdigest(),flush=True)
+                  b=base64.b64encode(data).decode()
+                  for i in range(0,len(b),2400):print('COVER_DATA',k,i//2400,b[i:i+2400],flush=True)
+                  time.sleep(2)
+              except requests.HTTPError as e:
+                  print('COVER_FAIL',k,str(e),flush=True)
+                  if e.response.status_code==429:break
+              except Exception as e: print('COVER_FAIL',k,str(e),flush=True)
+          PY
