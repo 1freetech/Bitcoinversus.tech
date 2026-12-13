@@ -1,0 +1,49 @@
+name: BV 53456 hosted image and alternate player retest
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/bv-53456-hosted-retest.yml']
+permissions:
+  contents: read
+jobs:
+  integrity:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - run: pip install requests pillow playwright
+      - run: python -m playwright install chromium
+      - run: |
+          python - <<'PY'
+          import asyncio, requests, hashlib, io
+          from PIL import Image
+          from playwright.async_api import async_playwright
+          root='https://bitcoinversus.tech/'
+          assets=[('bv-53456-germany-bad-birnbach-2017-cover.webp','eaa15be883c43378eb282b84332eeef7855b62a79836b6f4fa12c494c987492d',(1200,630)),('bv-53456-germany-bad-birnbach-2020-body.webp','3ef4bd06c2a4cee37fb569b5a49378cbc7c6216773bbfe1b674187a27d6dde85',(1200,800))]
+          def get(url):
+              r=requests.get(url,headers={'User-Agent':'Mozilla/5.0 BitcoinVersus editorial QA'},timeout=15);r.raise_for_status();return r
+          for name,sha,size in assets:
+              try:
+                  r=get(root+'wp-content/uploads/2026/12/'+name);b=r.content;im=Image.open(io.BytesIO(b));print('HOSTED',name,r.status_code,r.headers.get('content-type'),im.size,im.format,hashlib.sha256(b).hexdigest(),hashlib.sha256(b).hexdigest()==sha and im.size==size)
+              except Exception as e:print('HOSTED_FAIL',name,str(e))
+          for slug in ['dhl-oxa-applied-ev-heathrow-autonomous-baggage-validation-december-2026','usf-autonomous-vehicle-hurricane-digital-twin-weather-hazards-december-2026','singapore-lta-autonomous-vehicle-pulse-report-189300-km-december-2026','michigan-nature-autonomous-driving-safety-scalability-december-2026']:
+              try:
+                  r=get(root+'2026/12/12/'+slug+'/');print('LINK',slug,r.status_code,r.url)
+              except Exception as e:print('LINK_FAIL',slug,str(e))
+          async def test(b,provider,url,width):
+              p=await b.new_page(viewport={'width':width,'height':800})
+              try:
+                  await p.goto(url,referer=root,wait_until='domcontentloaded',timeout=20000)
+                  try:await p.get_by_role('button',name='Play',exact=False).first.click(timeout=2000)
+                  except:pass
+                  await p.wait_for_timeout(3000)
+                  getv=lambda:p.locator('video').first.evaluate('(v)=>({time:v.currentTime,audio:v.webkitAudioDecodedByteCount,video:v.webkitVideoDecodedByteCount})',timeout=3500)
+                  a=await getv();await p.wait_for_timeout(3500);z=await getv();print('ALT_PLAYER',provider,width,a,z,'advanced',z['time']>a['time']+1)
+              except Exception as e:print('ALT_FAIL',provider,width,str(e)[:300])
+              finally:await p.close()
+          async def main():
+              async with async_playwright() as pw:
+                  b=await pw.chromium.launch(args=['--autoplay-policy=no-user-gesture-required'])
+                  await asyncio.gather(*(test(b,n,u,w) for n,u in [('Vimeo-Mobileye','https://player.vimeo.com/video/835755779?autoplay=1&muted=1'),('YouTube-Bosch','https://www.youtube-nocookie.com/embed/K8QbiSR347Q?autoplay=1&mute=1&playsinline=1'),('YouTube-AP','https://www.youtube-nocookie.com/embed/6tmlamXhbzw?autoplay=1&mute=1&playsinline=1')] for w in [390,1280]))
+                  await b.close()
+          asyncio.run(main())
+          PY
