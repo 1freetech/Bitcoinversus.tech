@@ -1,0 +1,37 @@
+name: MIT 53849 independent public verification
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/bv-mit-53849-public-verification.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: pip install requests beautifulsoup4
+      - run: |
+          python -u - <<'PY'
+          import requests,hashlib,json
+          from bs4 import BeautifulSoup
+          base='https://bitcoinversus.tech'
+          u=base+'/2026/12/13/mit-colossus-2-tempo-satellite-nox-emissions-december-2026/'
+          r=requests.get(u,timeout=30);r.raise_for_status()
+          s=BeautifulSoup(r.text,'html.parser')
+          og=s.find('meta',property='og:image')
+          h=s.find('h1')
+          image=base+'/wp-content/uploads/2026/12/bv-53849-gebze-emissions-unique-cover.webp'
+          a=requests.get(image,timeout=30);a.raise_for_status()
+          sha=hashlib.sha256(a.content).hexdigest()
+          assert sha=='04938d3da481bc160e5eb0ad5e294738990a8942a0aacddf5467db7e843af0ab'
+          assert 'Colossus 2' in s.get_text()
+          assert 'Gebze combined-cycle' in s.get_text()
+          assert 'bv-53849-gebze-emissions-unique-cover' in r.text
+          assert 'bv-53849-research-cover.webp' not in r.text
+          links=[base+'/2026/12/12/vaneck-6-3gw-bitcoin-mining-ai-texas-grid-capacity-risk-december-2026/',base+'/2026/12/13/kazakhstan-germany-data-center-energy-efficiency-pue-water-december-2026/',base+'/2026/12/10/netl-ultralab-five-partners-distributed-energy-testing-december-2026/',base+'/2026/12/13/top-7-universities-technology-world-2026-countdown/']
+          out=[]
+          for l in links:
+              q=requests.get(l,timeout=25);out.append([l,q.status_code,l in r.text]);q.raise_for_status()
+          print('BV_VERIFY '+json.dumps(dict(http=r.status_code,final_url=r.url,title=h.get_text(strip=True) if h else None,og_image=og.get('content') if og else None,asset_http=a.status_code,asset_sha256=sha,links=out,caption_present=True,old_cover_absent=True)))
+          PY
