@@ -1,0 +1,55 @@
+name: N64 iframe API and links QA 53078
+on:
+  push:
+    paths:
+      - '.github/workflows/n64-iframe-api-53078.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests playwright
+      - run: python -m playwright install --with-deps chromium
+      - run: |
+          python - <<'PY'
+          import requests,threading,http.server
+          from playwright.sync_api import sync_playwright
+          ids=['vPBqm1P4t4Q','NtK6VttAxqU','bBC6VzbeEB4','mQPE-fwnp-o','rxWkLdgdcPA','9y2FHdcxRZ8','UhBth2jKy5M']
+          links=['https://bitcoinversus.tech/2026/10/14/top-7-fps-games-all-time-code-engines/','https://bitcoinversus.tech/2026/12/13/top-7-best-game-boy-video-games-of-all-time/','https://bitcoinversus.tech/2026/12/13/top-7-best-game-boy-advance-games-of-all-time/','https://bitcoinversus.tech/2026/10/16/top-7-hardest-video-games-ever/']
+          for u in links:
+              try:
+                  r=requests.get(u,timeout=15);print('LINK',r.status_code,r.url,flush=True)
+              except Exception as e: print('LINK_UNVERIFIED',u,str(e)[:150],flush=True)
+          html='<!doctype html><meta name="viewport" content="width=device-width,initial-scale=1"><style>main{max-width:780px;margin:auto}iframe{width:100%;aspect-ratio:16/9;border:0}</style><main>'+''.join('<h2>'+v+'</h2><div id="p'+str(i)+'"></div>' for i,v in enumerate(ids))+'</main><script src="https://www.youtube.com/iframe_api"></script><script>window.players=[];window.errors={};window.ready={};function onYouTubeIframeAPIReady(){'+''.join('players['+str(i)+']=new YT.Player("p'+str(i)+'",{videoId:"'+v+'",playerVars:{origin:location.origin,playsinline:1},events:{onReady:function(){ready['+str(i)+']=true;},onError:function(e){errors['+str(i)+']=e.data;}}});' for i,v in enumerate(ids))+'}</script>'
+          class Handler(http.server.BaseHTTPRequestHandler):
+              def do_GET(self):
+                  self.send_response(200);self.send_header('Content-Type','text/html');self.end_headers();self.wfile.write(html.encode())
+          threading.Thread(target=http.server.ThreadingHTTPServer(('127.0.0.1',8765),Handler).serve_forever,daemon=True).start()
+          with sync_playwright() as p:
+              browser=p.chromium.launch(headless=True)
+              for width in [1280,390]:
+                  page=browser.new_page(viewport={'width':width,'height':900})
+                  try:
+                      page.goto('http://127.0.0.1:8765',wait_until='domcontentloaded',timeout=30000)
+                      page.wait_for_timeout(5000)
+                      print('FIXTURE',width,'overflow',page.evaluate('document.documentElement.scrollWidth>innerWidth'),'ready',page.evaluate('window.ready'),'errors',page.evaluate('window.errors'),flush=True)
+                      for i,v in enumerate(ids):
+                          try:
+                              if not page.evaluate('(i)=>!!window.ready[i]',i):
+                                  print('API_UNVERIFIED',width,v,'not ready',flush=True);continue
+                              page.evaluate('(i)=>{players[i].mute();players[i].playVideo()}',i)
+                              page.wait_for_timeout(3000)
+                              a=page.evaluate('(i)=>players[i].getCurrentTime()',i)
+                              page.wait_for_timeout(2000)
+                              b=page.evaluate('(i)=>players[i].getCurrentTime()',i)
+                              print('API_ADVANCEMENT',width,v,a,b,b>a,'state',page.evaluate('(i)=>players[i].getPlayerState()',i),flush=True)
+                              page.evaluate('(i)=>players[i].pauseVideo()',i)
+                          except Exception as e: print('API_UNVERIFIED',width,v,str(e)[:160],flush=True)
+                  except Exception as e: print('FIXTURE_UNVERIFIED',width,str(e)[:160],flush=True)
+                  finally: page.close()
+              browser.close()
+          PY
