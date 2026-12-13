@@ -1,0 +1,23 @@
+name: Verify final OSITC context photograph
+on:
+  push:
+    paths: ['.github/workflows/lesson-53393-final-context-check-v156.yml']
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - run: pip install requests pillow
+      - run: |
+          python - <<'PY'
+          import requests,hashlib,io
+          from PIL import Image
+          u='https://bitcoinversus.tech/wp-content/uploads/2026/12/53393-context-v156-workstation.webp'
+          r=requests.get(u,timeout=20);r.raise_for_status();im=Image.open(io.BytesIO(r.content));im.load()
+          h=hashlib.sha256(r.content).hexdigest()
+          print('CONTEXT',r.status_code,im.size,im.format,h,flush=True)
+          assert im.size==(1200,630) and im.format=='WEBP'
+          assert h=='6be5416b4dcf6e57468683671811134576cd566c214318f9664a599559363f43'
+          PY
