@@ -1,0 +1,37 @@
+name: Verify transformer photograph sweep
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/bv-transformer-photo-sweep-20261213.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests beautifulsoup4
+      - run: |
+          python - <<'PY'
+          import requests,json,concurrent.futures
+          from bs4 import BeautifulSoup
+          targets=json.loads('{"39481":"M0dM616lgbE","48401":"RmR1ZgnZlHE","48706":"fGUjJPHoxxU","49579":"Sl5fp0kQmPU","50799":"28819","50805":"j2L0_8KuqPc","51426":"yQZqiwdcCuc","51427":"0NBILspM4c4","51554":"pgVHZoZlJjw","51555":"Zf_Qq9Ljivg","51624":"EBRmbWllCEs","51625":"OfTE2qbIATw","51674":"KrbrYWNbCa8","51722":"1171820386","51759":"p8y4Yt6zY8k","51761":"VPCOZ3PhaY0","51804":"dsuJA5DtLYM","51891":"-q9TkS3jxyM","51923":"W0EwX8PQm6Q","51924":"w2LPr1Cc3a4","51972":"9E3EHeC6dQU","51975":"k-ElABZOfKQ","52035":"t63J4ER6wi4","52105":"elez5IG0FSQ","52209":"retained","52711":"8dk-Gbkrhr8","52834":"Ot9h_LbliLA"}')
+          old=['bv-50805-photo-exact-canonical.webp','bv-49579-photo-canonical.webp','bv-sprint-story-17-photo-final.webp','bv-52209-context-photo.webp','transformer_at_substation.jpg']
+          def check(pair):
+           id,video=pair
+           try:
+            r=requests.get('https://bitcoinversus.tech/?p='+id,timeout=25,headers={'User-Agent':'Mozilla/5.0'})
+            soup=BeautifulSoup(r.text,'html.parser')
+            article=soup.select_one('.entry-content') or soup.select_one('.wp-block-post-content') or soup.select_one('article') or soup
+            body=str(article).lower()
+            matches=[x for x in old if x in body]
+            canonical=soup.select_one('link[rel=canonical]')
+            return {'id':id,'http':r.status_code,'url':r.url,'canonical':canonical.get('href') if canonical else None,'old_matches':matches,'replacement_present':video in str(article) if video!='retained' else None,'pass':r.status_code==200 and (bool(matches) if video=='retained' else not matches and video in str(article))}
+           except Exception as e:return {'id':id,'error':str(e),'pass':False}
+          with concurrent.futures.ThreadPoolExecutor(max_workers=5) as pool:
+           for row in pool.map(check,targets.items()):print('SWEEP_QA '+json.dumps(row),flush=True)
+          PY
