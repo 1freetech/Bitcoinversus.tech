@@ -1,0 +1,38 @@
+name: GBA public verification 52962
+on:
+  push:
+    paths:
+      - '.github/workflows/gba-public-52962.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests beautifulsoup4 pillow
+      - run: |
+          python - <<'PY'
+          import requests,hashlib,io
+          from bs4 import BeautifulSoup
+          from PIL import Image
+          u='https://bitcoinversus.tech/2026/12/13/top-7-best-game-boy-advance-games-of-all-time/'
+          r=requests.get(u,timeout=30);r.raise_for_status()
+          s=BeautifulSoup(r.text,'html.parser')
+          canonical=s.select_one('link[rel=canonical]')
+          print('PUBLIC',r.status_code,r.url,'CANONICAL',canonical.get('href') if canonical else None,flush=True)
+          assert canonical and canonical.get('href')==u
+          ids=['WINinwf6_Yc','ZoVuzyngKps','aFctAym0zb8','suGt68lQ0r4','46oyc3f07ac','sNgrDCXE8AQ','2euDSlH-_VY']
+          h=[x.get_text(' ',strip=True) for x in s.select('h2') if x.get_text(strip=True)[:2] in [str(n)+'.' for n in range(1,8)]]
+          print('HEADINGS',h,flush=True)
+          print('VIDEO_IDS',[(v,v in r.text) for v in ids],flush=True)
+          assert len(h)==7 and all(v in r.text for v in ids)
+          f=requests.get('https://bitcoinversus.tech/wp-content/uploads/2026/12/gba-countdown-52962-canonical.webp',timeout=30);f.raise_for_status()
+          sha=hashlib.sha256(f.content).hexdigest()
+          print('COVER',f.status_code,Image.open(io.BytesIO(f.content)).size,sha,flush=True)
+          assert sha=='9f816fb3be8e307c54ac4dbbf613112fd66bfbca75ecd85170a366e65bd96087'
+          print('COVER_REFERENCED','gba-countdown-52962-canonical' in r.text,flush=True)
+          print('SOCIAL_ROWS',len(s.select('.bv-social-under-cover')),len(s.select('.bv-social-after-story')),flush=True)
+          PY
