@@ -1,0 +1,60 @@
+name: BV 53937-53939 mining asset and player preflight
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/bv-53937-53939-mining-preflight.yml']
+permissions:
+  contents: write
+jobs:
+  assets:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install pillow requests
+      - run: |
+          python -u - <<'PY'
+          import hashlib,io,json,pathlib,requests
+          from PIL import Image,ImageOps
+          def get(url):
+              r=requests.get(url,headers={'User-Agent':'BitcoinVersus.tech editorial QA (licensed Wikimedia image retrieval)'},timeout=40)
+              r.raise_for_status()
+              return r.content
+          base='https://bitcoinversus.tech/wp-content/uploads/2026/'
+          mark=get(base+'11/bitcoinversus-neon-green-black-watermark.png')
+          assert hashlib.sha256(mark).hexdigest()=='2bcd079133f8132731679e12769a855759e117be268fb8e6153f7ee888827248'
+          watermark=Image.open(io.BytesIO(mark)).convert('RGB')
+          covers={53937:'1be8ca7e3def2a1daf9a428ac98e52fc3a64e621325e995231d3bae8c6cb59e3',53938:'b4fb91324299109b3cfd10d0097f5bf4b6f11501d97a6ee9fa3f76bea08ab212',53939:'1c3184eb5ec1882b90f7346904358d5749818aa6a2c48d12b22b55095fa7dfa7'}
+          photos={53937:'https://upload.wikimedia.org/wikipedia/commons/4/49/Disassembled_chiller_heat_exchanger.jpg',53938:'https://upload.wikimedia.org/wikipedia/commons/f/f7/Bitcoin_mining_farm.jpg',53939:'https://upload.wikimedia.org/wikipedia/commons/e/e2/Transformer_at_substation.jpg'}
+          out=pathlib.Path('qa/assets/2026-12-13-53937-53939')
+          out.mkdir(parents=True,exist_ok=True)
+          records=[]
+          for post,expected in covers.items():
+              raw=get(base+f'12/{post}-final-canonical-cover.webp')
+              im=Image.open(io.BytesIO(raw))
+              same=hashlib.sha256(raw).hexdigest()==expected
+              print('COVER',post,same,im.format,im.size,flush=True)
+              assert same and im.format=='WEBP' and im.size==(1200,630)
+              original=ImageOps.exif_transpose(Image.open(io.BytesIO(get(photos[post])))).convert('RGB')
+              original.thumbnail((1600,1600),Image.Resampling.LANCZOS)
+              wm=watermark.resize((180,60),Image.Resampling.LANCZOS)
+              original.paste(wm,(0,original.height-60))
+              fn=out/f'{post}-licensed-photo.webp'
+              original.save(fn,'WEBP',lossless=True,method=6)
+              check=Image.open(fn).convert('RGB')
+              assert check.crop((0,check.height-60,180,check.height)).tobytes()==wm.tobytes()
+              record={'post':post,'path':str(fn),'source':photos[post],'sha256':hashlib.sha256(fn.read_bytes()).hexdigest(),'size':check.size}
+              records.append(record)
+              print('PHOTO',json.dumps(record),flush=True)
+          (out/'manifest.json').write_text(json.dumps(records,indent=2)+'\n')
+          for vid in ['arM1nmOf2lo','Yi8LJBnQ494','VlcN1TRIqg4']:
+              r=requests.get('https://www.youtube.com/oembed',params={'url':'https://www.youtube.com/watch?v='+vid,'format':'json'},timeout=25)
+              print('OEMBED',vid,r.status_code,r.text[:300],flush=True)
+          PY
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add qa/assets/2026-12-13-53937-53939
+          git commit -m "Archive licensed context photographs for mining drafts 53937-53939"
+          git pull --rebase origin main
+          git push origin HEAD:main
