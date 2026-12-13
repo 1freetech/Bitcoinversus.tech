@@ -1,0 +1,51 @@
+name: Primary 14-13 preflight
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/bv-53895-53896-preflight.yml']
+permissions:
+  contents: read
+jobs:
+  preflight:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: pip install requests beautifulsoup4 pillow opencv-python-headless playwright
+      - run: playwright install chromium
+      - run: |
+          python -u - <<'PY'
+          import requests,hashlib,json,io,cv2,numpy as np,asyncio
+          from PIL import Image
+          from playwright.async_api import async_playwright
+          base='https://bitcoinversus.tech'
+          assets={'53895-cover':'be3e877068379ebacd866a4679aa7c944345fa217128d5aeb28149a81ae86480','53895-body':'f5c286f857fa08f3a77efde734a26ec56406d9053ae25e7c3dba47b57991c640','53896-cover':'419eb48f9957ea8d3c57096f7f2d4372ba0abc16a750771a95281ee7d2c83b99','53896-body':'d3fef96a61ad57d162e4b4551c2863078f3768a1e6e0951a0c6545c74e357511'}
+          links=['/2026/12/12/doe-hawaiian-electric-3-billion-waiau-253-mw-waena-battery-december-2026/','/2026/12/13/hitachi-energy-fingrid-synchronous-condensers-100-million-december-2026/','/2026/12/13/alight-eurajoki-finland-30mw-60mwh-solar-battery-december-2026/','/2026/12/12/doe-centralia-unit-2-729-9-mw-emergency-order-december-2026/','/2026/12/12/dhl-oxa-applied-ev-heathrow-autonomous-baggage-validation-december-2026/','/2026/12/13/akkodis-provetech-global-ai-embedded-testing-validation-december-2026/','/2026/12/13/ethernet-frame-preemption-ieee-8021qbu-8023br-express-traffic-explained/','/2026/12/13/ishigaki-ntt-west-macnica-autonomous-ev-bus-remote-supervision-december-2026/']
+          mark=Image.open(io.BytesIO(requests.get(base+'/wp-content/uploads/2026/11/bitcoinversus-neon-green-black-watermark.png',timeout=20).content)).convert('RGB').resize((180,60),Image.Resampling.LANCZOS);m=np.array(mark)
+          for key,want in assets.items():
+              try:
+                  r=requests.get(base+'/wp-content/uploads/2026/12/bv-'+key+'-unique-canonical.webp',timeout=25);a=np.array(Image.open(io.BytesIO(r.content)).convert('RGB'));h,w=a.shape[:2];scores=cv2.matchTemplate(a,m,cv2.TM_SQDIFF_NORMED);ys,xs=np.where(scores<.00001);pos=[(int(x),int(y)) for x,y in zip(xs,ys) if np.array_equal(a[y:y+60,x:x+180],m)];print('BV_ASSET '+json.dumps({'key':key,'http':r.status_code,'hash_match':hashlib.sha256(r.content).hexdigest()==want,'dimensions':[w,h],'watermarks':pos}))
+              except Exception as e: print('BV_ASSET_ERROR',key,str(e))
+          for u in links:
+              try:
+                  r=requests.get(base+u,timeout=20);print('BV_LINK '+json.dumps({'path':u,'http':r.status_code}))
+              except Exception as e:print('BV_LINK_ERROR',u,str(e))
+          async def test(browser,key,video):
+              out={'key':key,'video':video}
+              try:
+                  r=requests.get('https://www.youtube.com/oembed',params={'url':'https://www.youtube.com/watch?v='+video,'format':'json'},timeout=20);out['oembed_http']=r.status_code
+                  if r.ok: out.update({k:r.json().get(k) for k in ('title','author_name')})
+              except Exception as e:out['oembed_error']=str(e)
+              page=await browser.new_page()
+              try:
+                  await page.goto('https://www.youtube.com/embed/'+video+'?autoplay=1&mute=1',wait_until='domcontentloaded',timeout=25000)
+                  await page.wait_for_timeout(7000)
+                  out['player']=await page.evaluate("""()=>{let v=document.querySelector('video');return {time:v?.currentTime||0,ready:v?.readyState||0,paused:v?.paused,body:document.body.innerText.slice(0,450)}}""")
+              except Exception as e:out['player_error']=str(e)
+              await page.close();print('BV_VIDEO '+json.dumps(out))
+          async def main():
+              async with async_playwright() as p:
+                  browser=await p.chromium.launch(headless=True)
+                  await asyncio.gather(test(browser,'53895','_OOX_VxKdYQ'),test(browser,'53896','LnmYbVDC61U'))
+                  await browser.close()
+          asyncio.run(main())
+          PY
