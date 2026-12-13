@@ -1,0 +1,52 @@
+name: BitcoinVersus body photograph duplicate inventory
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/bv-body-photo-inventory-20261213.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  inventory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - run: pip install requests beautifulsoup4
+      - run: |
+          python - <<'PY'
+          import requests,re,collections,json,concurrent.futures
+          from bs4 import BeautifulSoup
+          from urllib.parse import urlsplit,unquote
+          base='https://bitcoinversus.tech/wp-json/wp/v2/posts'
+          params={'per_page':100,'_fields':'id,title,link,content,featured_media','orderby':'id','order':'asc'}
+          def page(n):
+           r=requests.get(base,params={**params,'page':n},timeout=50,headers={'User-Agent':'BitcoinVersus editorial audit'});r.raise_for_status()
+           return r.json(),int(r.headers.get('X-WP-TotalPages','1'))
+          first,total=page(1)
+          print('INVENTORY_START '+json.dumps({'pages':total,'first_count':len(first)}),flush=True)
+          posts=list(first); errors=[]
+          with concurrent.futures.ThreadPoolExecutor(max_workers=4) as ex:
+           futures={ex.submit(page,n):n for n in range(2,total+1)}
+           for f in concurrent.futures.as_completed(futures):
+            try:posts.extend(f.result()[0])
+            except Exception as e:errors.append({'page':futures[f],'error':str(e)})
+          groups=collections.defaultdict(dict)
+          for p in posts:
+           soup=BeautifulSoup(p['content']['rendered'],'html.parser')
+           for img in soup.select('img'):
+            src=img.get('data-orig-file') or img.get('src') or ''
+            if not src:continue
+            path=unquote(urlsplit(src).path).lower()
+            if '/wp-content/uploads/' not in path:continue
+            name=path.split('/wp-content/uploads/',1)[1]
+            name=re.sub(r'-\d+x\d+(?=\.[a-z0-9]+$)','',name)
+            if re.search(r'donation|qr[-_]|watermark|logo|smartchart|chart|avatar|icon|badge|bitcoinversus.*banner',name):continue
+            if not re.search(r'\.(webp|jpg|jpeg|png)$',name):continue
+            caption=img.find_parent('figure')
+            cap=caption.find('figcaption') if caption else None
+            groups[name][p['id']]={'id':p['id'],'title':BeautifulSoup(p['title']['rendered'],'html.parser').get_text(),'url':p['link'],'caption':cap.get_text(' ',strip=True)[:150] if cap else '', 'alt':img.get('alt','')[:100]}
+          ranked=sorted([(key,list(v.values())) for key,v in groups.items() if len(v)>1],key=lambda x:-len(x[1]))
+          print('INVENTORY_SUMMARY '+json.dumps({'posts':len(posts),'expected_pages':total,'errors':errors,'duplicate_groups':len(ranked),'distinct_urls':len(groups)}),flush=True)
+          for key,values in ranked:
+           print('DUPLICATE_GROUP '+json.dumps({'file':key,'count':len(values),'posts':values}),flush=True)
+          PY
