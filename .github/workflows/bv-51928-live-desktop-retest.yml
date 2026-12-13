@@ -1,0 +1,28 @@
+name: BV EU solar article desktop retry
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/bv-51928-live-desktop-retest.yml']
+jobs:
+  retry:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - run: pip install playwright
+      - run: playwright install chromium
+      - run: |
+          python -u - <<'PY'
+          from playwright.sync_api import sync_playwright
+          url='https://bitcoinversus.tech/2026/12/13/eu-renewfm-finland-bulgaria-500mw-38-million-december-2026/'
+          with sync_playwright() as p:
+              b=p.chromium.launch(args=['--autoplay-policy=no-user-gesture-required'])
+              page=b.new_page(viewport={'width':1280,'height':850})
+              r=page.goto(url,wait_until='domcontentloaded',timeout=30000)
+              page.wait_for_timeout(2000)
+              print('DESKTOP',r.status,page.evaluate("""()=>({title:document.querySelector('h1')?.innerText,canonical:document.querySelector('link[rel=canonical]')?.href,overflow:document.documentElement.scrollWidth>innerWidth,visibleCover:[...document.images].filter(x=>x.src.includes('bv-51928-licensed-canonical-cover.webp')&&x.getClientRects().length).length,bodyLoaded:[...document.images].some(x=>x.src.includes('bv-51928-solar-farmland-body.webp')&&x.complete&&x.naturalWidth>0),socialRows:[...document.querySelectorAll('.bv-social-under-cover,.bv-social-after-story')].filter(x=>x.getClientRects().length).length})"""),flush=True)
+              v=page.locator('.wp-block-post-content video').first
+              if v.count():
+                  v.scroll_into_view_if_needed();v.evaluate('(v)=>{v.muted=true;v.play().catch(()=>{})}');page.wait_for_timeout(3000)
+                  a=v.evaluate('(v)=>({t:v.currentTime,a:v.webkitAudioDecodedByteCount,f:v.webkitVideoDecodedByteCount})');page.wait_for_timeout(3500);c=v.evaluate('(v)=>({t:v.currentTime,a:v.webkitAudioDecodedByteCount,f:v.webkitVideoDecodedByteCount})');print('NATIVE',a,c,'advanced',c['t']>a['t']+1,flush=True)
+              b.close()
+          PY
