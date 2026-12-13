@@ -1,0 +1,63 @@
+name: 52438 52439 functional preflight
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/bv-52438-52439-functional-qa.yml']
+permissions:
+  contents: read
+jobs:
+  preflight:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright Pillow
+      - run: python -m playwright install --with-deps chromium
+      - name: Test real embedded media in rendered draft fixtures and hosted pixels
+        shell: python
+        run: |
+          import json, pathlib, urllib.request, hashlib, io, re
+          from PIL import Image, ImageChops
+          from playwright.sync_api import sync_playwright
+          rows=json.loads(pathlib.Path("qa/drafts/2026-12-13-52438-52439-rendered-fixtures.json").read_text())
+          def fetch(url):
+              with urllib.request.urlopen(urllib.request.Request(url,headers={"User-Agent":"BitcoinVersus.tech editorial QA"}),timeout=20) as r: return r.read()
+          mark=Image.open(io.BytesIO(fetch("https://bitcoinversus.tech/wp-content/uploads/2026/11/bitcoinversus-neon-green-black-watermark.png"))).convert("RGB").resize((180,60),Image.Resampling.LANCZOS)
+          report=[]
+          with sync_playwright() as p:
+              browser=p.chromium.launch(args=["--autoplay-policy=no-user-gesture-required"])
+              for row in rows:
+                  record={"id":row["id"],"media":[],"viewport":[]}
+                  for url in [row["cover"],"https://bitcoinversus.tech/wp-content/uploads/2026/12/bv-"+str(row["id"])+"-body-20261213.webp"]:
+                      try:
+                          data=fetch(url); im=Image.open(io.BytesIO(data)).convert("RGB"); w,h=im.size
+                          eq=ImageChops.difference(im.crop((12,h-72,192,h-12)),mark).getbbox() is None
+                          record["media"].append({"url":url,"size":[w,h],"sha256":hashlib.sha256(data).hexdigest(),"patch_equal":eq})
+                      except Exception as e: record["media"].append({"url":url,"error":str(e)})
+                  for width in [390,1280]:
+                      page=browser.new_page(viewport={"width":width,"height":850})
+                      html="<html><head><meta name='viewport' content='width=device-width, initial-scale=1'><style>body{margin:12px;font:16px Arial}main{max-width:760px;margin:auto}figure{margin:12px 0}img,iframe{max-width:100%}img{height:auto}iframe{width:100%;aspect-ratio:16/9}ul{display:flex;flex-wrap:wrap}</style></head><body><main><img src='"+row["cover"]+"' alt='Featured cover'>"+row["html"]+"</main></body></html>"
+                      page.route("https://bitcoinversus.tech/qa-fixture-"+str(row["id"]),lambda route:route.fulfill(status=200,content_type="text/html",body=html))
+                      page.goto("https://bitcoinversus.tech/qa-fixture-"+str(row["id"]),wait_until="domcontentloaded")
+                      item={"width":width,"fixture_no_overflow":page.evaluate("document.documentElement.scrollWidth <= innerWidth")}
+                      try:
+                          loc=page.locator("iframe[src*='youtube.com/embed']").first; loc.scroll_into_view_if_needed(timeout=10000)
+                          frame=loc.content_frame
+                          frame.locator(".ytp-large-play-button").click(timeout=12000)
+                          v=frame.locator("video").first; v.wait_for(timeout=15000,state="attached")
+                          t1=v.evaluate("(v)=>v.currentTime");page.wait_for_timeout(4500);t2=v.evaluate("(v)=>v.currentTime")
+                          item["youtube_playback"]={"start":t1,"end":t2,"passed":t2-t1>1}
+                      except Exception as e: item["youtube_playback"]={"passed":False,"error":str(e)[:500]}
+                      try:
+                          b=page.locator(".reddit-embed-bq").first;b.scroll_into_view_if_needed(timeout=5000)
+                          page.wait_for_timeout(5000)
+                          item["reddit_iframe"]=page.locator("iframe[src*='reddit']").count()
+                          item["reddit_blockquote"]=page.locator(".reddit-embed-bq").count()
+                      except Exception as e: item["reddit_error"]=str(e)[:500]
+                      record["viewport"].append(item);page.close()
+                  report.append(record)
+              browser.close()
+          print("QA_RESULT",json.dumps(report))
