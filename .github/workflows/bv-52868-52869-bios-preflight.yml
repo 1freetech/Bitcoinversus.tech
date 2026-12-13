@@ -1,0 +1,55 @@
+name: BV Turing and von Neumann functional preflight
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/bv-52868-52869-bios-preflight.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - run: pip install requests pillow playwright
+      - run: python -m playwright install --with-deps chromium
+      - run: |
+          timeout 95 python -u - <<'PY'
+          import requests,io,hashlib,json
+          from PIL import Image
+          from playwright.sync_api import sync_playwright
+          base='https://bitcoinversus.tech/wp-content/uploads/'
+          def get(u):
+            r=requests.get(u,timeout=15);r.raise_for_status();return r.content
+          raw=get(base+'2026/11/bitcoinversus-neon-green-black-watermark.png')
+          assert hashlib.sha256(raw).hexdigest()=='2bcd079133f8132731679e12769a855759e117be268fb8e6153f7ee888827248'
+          mark=Image.open(io.BytesIO(raw)).convert('RGB').resize((180,60),Image.Resampling.LANCZOS)
+          for f,sha,size in [('52868-turing-cover-canonical.webp','7d7200f771bb8db53c842b04cdf4d28e90957d7527982b3244ccc52e0dc45193',(1200,630)),('52868-turing-context-canonical.webp','105522c857de90113c14eb7d9a96a3bc3db1b7704d7402b079abe275bbe040cd',(900,600)),('52869-neumann-cover-canonical.webp','3e5998a1dbb9a392a3a84493427bb83f9f66a2aa09e71d5d0b68bd70774505f2',(1200,630)),('52869-neumann-context-canonical.webp','e4a6d945c5498f2b18647cfe58d448bb061e20de9de450a5608f417ab8cf369b',(900,600))]:
+            d=get(base+'2026/12/'+f);im=Image.open(io.BytesIO(d));h=im.height
+            ok=hashlib.sha256(d).hexdigest()==sha and im.size==size and im.convert('RGB').crop((16,h-76,196,h-16)).tobytes()==mark.tobytes()
+            print('BV_ASSET',f,ok,flush=True);assert ok
+          with sync_playwright() as p:
+            b=p.chromium.launch(args=['--autoplay-policy=no-user-gesture-required'])
+            for w in (1280,390):
+              for vid in ('gtRLmL70TH0','Y2-ccvDq8wc'):
+                pg=b.new_page(viewport={'width':w,'height':800});pg.set_default_timeout(3500)
+                try:
+                  pg.goto('https://www.youtube.com/embed/'+vid+'?autoplay=1&mute=1&playsinline=1',wait_until='domcontentloaded',timeout=8000)
+                  pg.wait_for_timeout(3000)
+                  v=pg.locator('video').first
+                  if v.count():
+                    v.evaluate("(v)=>{v.play().catch(()=>{});return true}")
+                    pg.wait_for_timeout(1500)
+                    print('BV_VIDEO',w,vid,json.dumps(v.evaluate("(v)=>({time:v.currentTime,ready:v.readyState,width:v.videoWidth,height:v.videoHeight,decoded:v.webkitAudioDecodedByteCount})")),flush=True)
+                  else: print('BV_VIDEO',w,vid,'no video element',flush=True)
+                except Exception as e:print('BV_VIDEO_ERROR',w,vid,str(e)[:300],flush=True)
+                pg.close()
+              for sub,post in [('compsci','wt3xxq'),('IAmA','z30f7q')]:
+                pg=b.new_page(viewport={'width':w,'height':800});pg.set_default_timeout(3500)
+                try:
+                  pg.goto('https://www.redditmedia.com/r/'+sub+'/comments/'+post+'/?ref_source=embed&ref=share&embed=true',wait_until='domcontentloaded',timeout=8000)
+                  print('BV_SOCIAL',w,post,pg.locator('body').inner_text(timeout=3500)[:300].replace('\n',' '),flush=True)
+                except Exception as e:print('BV_SOCIAL_ERROR',w,post,str(e)[:300],flush=True)
+                pg.close()
+            b.close()
+          PY
