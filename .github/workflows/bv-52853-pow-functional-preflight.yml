@@ -1,0 +1,60 @@
+name: BV 52853 functional preflight
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/bv-52853-pow-functional-preflight.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests pillow playwright
+      - run: python -m playwright install --with-deps chromium
+      - run: |
+          python - <<'PY'
+          import requests,hashlib,io,json
+          from PIL import Image
+          from playwright.sync_api import sync_playwright
+          root='https://bitcoinversus.tech'
+          for path,sha in [('52853-proof-of-work-avalon-unique-cover.webp','ad875abafef79e7ac36f6e323b786dcb71445fffc07b5bf7baf62b765d021d82'),('52853-proof-of-work-mining-farm-context.webp','aa615d4f2fa09cb29c884a8f3a00d50285e0f0ab59f9e88f4bc49c97a81bd73f')]:
+              try:
+                  r=requests.get(root+'/wp-content/uploads/2026/12/'+path,timeout=30)
+                  im=Image.open(io.BytesIO(r.content))
+                  print('HOSTED',path,r.status_code,im.size,hashlib.sha256(r.content).hexdigest()==sha,flush=True)
+              except Exception as e: print('HOSTED_ERROR',path,str(e),flush=True)
+          links=['https://nakamotoinstitute.org/library/bitcoin/','https://www.microsoft.com/en-us/research/publication/pricing-via-processing-or-combatting-junk-mail/','https://nakamotoinstitute.org/library/hashcash/','https://developer.bitcoin.org/devguide/block_chain.html','https://blog.torproject.org/introducing-proof-of-work-defense-for-onion-services/','https://spec.torproject.org/hspow-spec/','https://en.wikipedia.org/wiki/Proof_of_work',root+'/2025/07/24/proof-of-work-landauers-principle-and-the-absolute-limits-of-bitcoin-mining-hardware-efficiency/',root+'/2026/09/06/understanding-proof-of-work-through-the-power-efficiency-model/',root+'/2026/12/10/bitcoin-vs-brute-force-physical-economics-network-attack/',root+'/2026/11/18/tor-cloudflare-proof-of-work-bot-defense-firewall-malware-2026/']
+          for u in links:
+              try:
+                  r=requests.get(u,timeout=20); print('LINK',r.status_code,u,flush=True)
+              except Exception as e: print('LINK_ERROR',u,str(e),flush=True)
+          y='https://www.youtube.com/embed/bBC-nXj3Ng4?autoplay=1&mute=1&playsinline=1'
+          reddit='https://www.redditmedia.com/r/Bitcoin/comments/15t1gip/?ref_source=embed&ref=share&embed=true'
+          with sync_playwright() as p:
+              b=p.chromium.launch(args=['--autoplay-policy=no-user-gesture-required'])
+              for width in [1280,390]:
+                  pg=b.new_page(viewport={'width':width,'height':900})
+                  pg.route('https://bitcoinversus.tech/bv-qa-52853-fixture',lambda r:r.fulfill(status=200,content_type='text/html',body='<meta name="viewport" content="width=device-width,initial-scale=1"><iframe width="100%" height="220" allow="autoplay; encrypted-media" src="'+y+'"></iframe><iframe width="100%" height="300" src="'+reddit+'"></iframe>'))
+                  try:
+                      pg.goto('https://bitcoinversus.tech/bv-qa-52853-fixture',wait_until='domcontentloaded',timeout=30000)
+                      pg.wait_for_timeout(5000)
+                      for f in pg.frames[1:]:
+                          try:
+                              if 'youtube' in f.url:
+                                  for sel in ['.ytp-large-play-button','.ytp-play-button']:
+                                      if f.locator(sel).count():
+                                          try: f.locator(sel).first.click(timeout=1500)
+                                          except: pass
+                                  pg.wait_for_timeout(3500)
+                                  print('VIDEO',width,f.locator('video').count(),f.evaluate("Array.from(document.querySelectorAll('video')).map(v=>({time:v.currentTime,ready:v.readyState,paused:v.paused}))"),f.locator('body').inner_text()[:250],flush=True)
+                              elif 'reddit' in f.url: print('REDDIT',width,f.url,f.locator('body').inner_text()[:300],flush=True)
+                          except Exception as e: print('FRAME_ERROR',width,str(e),flush=True)
+                  except Exception as e: print('FIXTURE_ERROR',width,str(e),flush=True)
+                  pg.close()
+              b.close()
+          PY
