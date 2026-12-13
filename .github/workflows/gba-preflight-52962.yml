@@ -1,0 +1,56 @@
+name: Game Boy Advance playback preflight 52962
+on:
+  push:
+    paths:
+      - '.github/workflows/gba-preflight-52962.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests pillow playwright
+      - run: python -m playwright install --with-deps chromium
+      - run: |
+          python - <<'PY'
+          import requests,hashlib,io,threading,http.server
+          from PIL import Image
+          from playwright.sync_api import sync_playwright
+          from urllib.parse import quote
+          ids=['WINinwf6_Yc','ZoVuzyngKps','aFctAym0zb8','suGt68lQ0r4','46oyc3f07ac','sNgrDCXE8AQ','2euDSlH-_VY']
+          f=requests.get('https://bitcoinversus.tech/wp-content/uploads/2026/12/gba-countdown-52962-canonical.webp',timeout=30);f.raise_for_status()
+          print('HOSTED COVER',Image.open(io.BytesIO(f.content)).size,hashlib.sha256(f.content).hexdigest(),flush=True)
+          assert hashlib.sha256(f.content).hexdigest()=='9f816fb3be8e307c54ac4dbbf613112fd66bfbca75ecd85170a366e65bd96087'
+          html='<!doctype html><meta name="viewport" content="width=device-width, initial-scale=1"><style>body{margin:16px}main{max-width:780px;margin:auto}iframe{width:100%;aspect-ratio:16/9;border:0}</style><main>'+''.join('<section><h2>'+v+'</h2><iframe src="https://www.youtube.com/embed/'+v+'" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></section>' for v in ids)+'</main>'
+          class Handler(http.server.BaseHTTPRequestHandler):
+              def do_GET(self):
+                  self.send_response(200);self.send_header('Content-Type','text/html');self.end_headers();self.wfile.write(html.encode())
+          server=http.server.ThreadingHTTPServer(('127.0.0.1',8765),Handler)
+          threading.Thread(target=server.serve_forever,daemon=True).start()
+          with sync_playwright() as p:
+              browser=p.chromium.launch(headless=True)
+              for width in (1280,390):
+                  page=browser.new_page(viewport={'width':width,'height':900})
+                  try:
+                      page.goto('http://127.0.0.1:8765',wait_until='domcontentloaded',timeout=45000)
+                      print('FIXTURE',width,'overflow',page.evaluate('document.documentElement.scrollWidth > innerWidth'),flush=True)
+                      for vid in ids:
+                          try:
+                              frame=page.locator('iframe[src*="'+vid+'"]').first
+                              frame.scroll_into_view_if_needed(timeout=10000)
+                              fr=frame.content_frame
+                              fr.locator('.ytp-large-play-button').first.click(timeout=10000)
+                              page.wait_for_timeout(3000)
+                              t1=fr.locator('video').first.evaluate('(v)=>v.currentTime',timeout=5000)
+                              page.wait_for_timeout(2000)
+                              t2=fr.locator('video').first.evaluate('(v)=>v.currentTime',timeout=5000)
+                              print('PLAYBACK',width,vid,t1,t2,t2>t1,flush=True)
+                              fr.locator('video').first.evaluate('(v)=>v.pause()',timeout=3000)
+                          except Exception as ex: print('PLAYBACK_UNVERIFIED',width,vid,str(ex)[:220],flush=True)
+                  except Exception as ex: print('FIXTURE_UNVERIFIED',width,str(ex)[:220],flush=True)
+                  finally: page.close()
+              browser.close()
+          PY
