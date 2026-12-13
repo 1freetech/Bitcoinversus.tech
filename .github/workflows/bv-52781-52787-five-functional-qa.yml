@@ -1,0 +1,61 @@
+name: BV five supplemental news draft functional QA
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/bv-52781-52787-five-functional-qa.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests pillow playwright
+      - run: playwright install chromium
+      - run: |
+          python - <<'PY'
+          import requests,hashlib,io,json,asyncio,concurrent.futures
+          from PIL import Image
+          from playwright.async_api import async_playwright
+          specs=json.loads(r'''[{"id":52781,"cover":"https://bitcoinversus.tech/wp-content/uploads/2026/12/bv-52781-canonical-cover.webp","video":"https://www.youtube.com/embed/WRANzZG8B3g","links":["https://bitcoinversus.tech/2026/12/12/johns-hopkins-36-dollar-flexible-quantum-dot-optical-temperature-sensor-2026/","https://bitcoinversus.tech/2026/12/11/synopsys-sentaurus-ii-tcad-multiphysics-semiconductor-simulation-december-2026/","https://bitcoinversus.tech/2026/12/12/fermilab-entangled-photons-50-km-fiber-quantum-networking-december-2026/","https://bitcoinversus.tech/2026/12/12/princeton-stellar-si-fusion-supercomputer-160-b200-gpus-december-2026/"]},{"id":52782,"cover":"https://bitcoinversus.tech/wp-content/uploads/2026/12/bv-52782-canonical-cover.webp","video":"https://www.youtube.com/embed/ca7XlWUVDb0","links":["https://bitcoinversus.tech/2026/12/11/synopsys-sentaurus-ii-tcad-multiphysics-semiconductor-simulation-december-2026/","https://bitcoinversus.tech/2026/12/13/epfl-spider-web-robot-tactile-sensors-92-percent-accuracy-december-2026/","https://bitcoinversus.tech/2026/12/11/lam-research-uc-berkeley-25-million-semiconductor-training-december-2026/","https://bitcoinversus.tech/2026/12/12/princeton-stellar-si-fusion-supercomputer-160-b200-gpus-december-2026/"]},{"id":52783,"cover":"https://bitcoinversus.tech/wp-content/uploads/2026/12/bv-52783-canonical-cover.webp","video":"https://www.youtube.com/embed/4OYbeX1pRxM","links":["https://bitcoinversus.tech/2026/12/08/sparrow-quantum-spin-photon-bell-fidelity-december-2026/","https://bitcoinversus.tech/2026/12/11/horizon-quantum-carbon-500-error-correction-codes-december-2026/","https://bitcoinversus.tech/2026/12/01/quandela-130-million-semiconductor-quantum-photon-source-manufacturing-december-2026/","https://bitcoinversus.tech/2026/12/12/fermilab-entangled-photons-50-km-fiber-quantum-networking-december-2026/"]},{"id":52786,"cover":"https://bitcoinversus.tech/wp-content/uploads/2026/12/bv-52786-canonical-cover.webp","video":"https://www.youtube.com/embed/y25Uh31Gxiw","links":["https://bitcoinversus.tech/2026/12/11/synopsys-sentaurus-ii-tcad-multiphysics-semiconductor-simulation-december-2026/","https://bitcoinversus.tech/2026/12/12/fermilab-entangled-photons-50-km-fiber-quantum-networking-december-2026/","https://bitcoinversus.tech/2026/12/11/beacon-photonics-20-million-chip-scale-lasers-december-2026/","https://bitcoinversus.tech/2026/12/11/horizon-quantum-carbon-500-error-correction-codes-december-2026/"]},{"id":52787,"cover":"https://bitcoinversus.tech/wp-content/uploads/2026/12/bv-52787-canonical-cover.webp","video":"https://cdnapisec.kaltura.com/p/520801/embedPlaykitJs/uiconf_id/54758402?config%5Bprovider%5D=%7B%22widgetId%22%3A%221_za1uvl6n%22%7D&entry_id=1_v3eveqzo&iframeembed=true","links":["https://bitcoinversus.tech/2026/11/19/nasa-openet-landsat-farm-water-use-30-meter-mississippi-2026/","https://bitcoinversus.tech/2026/12/12/senegal-ases-space-data-ai-dakar-saltis-december-2026/","https://bitcoinversus.tech/2026/12/12/princeton-stellar-si-fusion-supercomputer-160-b200-gpus-december-2026/","https://bitcoinversus.tech/2026/12/13/uc-santa-cruz-materials-innovation-center-ai-energy-quantum-research-december-2026/"]}]''')
+          ua={'User-Agent':'BitcoinVersus.tech editorial QA (https://bitcoinversus.tech/)'}
+          def get(u):return requests.get(u,headers=ua,timeout=20)
+          def check(x):
+              try:
+                  r=get(x['cover']);m=get('https://bitcoinversus.tech/wp-content/uploads/2026/11/bitcoinversus-neon-green-black-watermark.png')
+                  im=Image.open(io.BytesIO(r.content)).convert('RGB');mark=Image.open(io.BytesIO(m.content)).convert('RGB').resize((180,60),Image.Resampling.LANCZOS)
+                  print('BV_COVER',json.dumps(dict(id=x['id'],http=r.status_code,mime=r.headers.get('content-type'),size=im.size,sha256=hashlib.sha256(r.content).hexdigest(),mark=im.crop((16,554,196,614)).tobytes()==mark.tobytes())),flush=True)
+                  print('BV_LINKS',json.dumps(dict(id=x['id'],links=[(u,get(u).status_code) for u in x['links']])),flush=True)
+                  if 'youtube.com' in x['video']:
+                      v=x['video'].split('/')[-1];o=requests.get('https://www.youtube.com/oembed',params={'url':'https://www.youtube.com/watch?v='+v,'format':'json'},timeout=15);d=o.json() if o.ok else {};print('BV_OEMBED',json.dumps(dict(id=x['id'],http=o.status_code,author=d.get('author_name'),title=d.get('title'))),flush=True)
+              except Exception as e:print('BV_ERROR',x['id'],str(e),flush=True)
+          list(concurrent.futures.ThreadPoolExecutor(max_workers=5).map(check,specs))
+          async def main():
+              async with async_playwright() as p:
+                  browser=await p.chromium.launch(args=['--autoplay-policy=no-user-gesture-required','--no-sandbox'])
+                  async def test(x,w):
+                      page=await browser.new_page(viewport={'width':w,'height':900})
+                      result={'id':x['id'],'width':w}
+                      try:
+                          v=x['video']
+                          if 'youtube.com' in v:v+='?autoplay=1&mute=1&enablejsapi=1&origin=https%3A%2F%2Fbitcoinversus.tech'
+                          await page.route('https://bitcoinversus.tech/bv-five-qa-fixture',lambda route:route.fulfill(content_type='text/html',body='<html><iframe width="100%" height="350" allow="autoplay; encrypted-media" src="'+v+'"></iframe></html>'))
+                          await page.goto('https://bitcoinversus.tech/bv-five-qa-fixture',wait_until='domcontentloaded',timeout=20000)
+                          await page.wait_for_timeout(7000)
+                          f=next((f for f in page.frames if 'youtube.com/embed/' in f.url or 'kaltura.com' in f.url),None)
+                          if not f:raise Exception('no player frame')
+                          for sel in ['button.ytp-large-play-button','button.ytp-play-button','button[aria-label="Play"]','.playkit-play-button']:
+                              try:
+                                  if await f.locator(sel).first.is_visible():await f.locator(sel).first.click(timeout=1500);break
+                              except:pass
+                          js="()=>{const v=document.querySelector('video');return {t:v?.currentTime??null,ready:v?.readyState??null,video:v?.webkitDecodedFrameCount??null,audio:v?.webkitAudioDecodedByteCount??null}}"
+                          result['before']=await f.evaluate(js);await page.wait_for_timeout(4500);result['after']=await f.evaluate(js)
+                      except Exception as e:result['error']=str(e)[:300]
+                      finally:print('BV_PLAY',json.dumps(result),flush=True);await page.close()
+                  await asyncio.gather(*(test(x,w) for x in specs for w in [1280,390]));await browser.close()
+          asyncio.run(main())
+          PY
