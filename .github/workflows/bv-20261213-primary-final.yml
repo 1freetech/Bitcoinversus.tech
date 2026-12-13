@@ -1,0 +1,43 @@
+name: BV primary recovery live verification
+on:
+  push:
+    paths: ['.github/workflows/bv-20261213-primary-final.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests beautifulsoup4 pillow playwright
+      - run: playwright install --with-deps chromium
+      - run: |
+          python - <<'PY'
+          import requests, hashlib, io, concurrent.futures
+          from PIL import Image
+          from bs4 import BeautifulSoup
+          from playwright.sync_api import sync_playwright
+          u='https://bitcoinversus.tech/2026/12/13/hawaiian-islands-fiber-link-24-pair-subsea-cable-capacity-presale-december-2026/'
+          r=requests.get(u,timeout=25); s=BeautifulSoup(r.text,'html.parser')
+          print('PUBLIC',r.status_code,r.url,s.select_one('link[rel=canonical]')['href'],flush=True)
+          for id,expected in [(52516,'bb862fa324a762ab791941aabb5a0645b477e68a0200694b626183de8e17abee'),(51256,'d82f20a59c0696307d0cb2101b51555ffb21c8ee0f328f898cc9c4ef7febf1b9')]:
+            a=requests.get(f'https://bitcoinversus.tech/wp-content/uploads/2026/12/bv-{id}-exact-canonical-20261213.webp',timeout=25); im=Image.open(io.BytesIO(a.content)); im.load(); h=hashlib.sha256(a.content).hexdigest(); print('COVER',id,a.status_code,im.size,im.format,h==expected,h,flush=True)
+          article=s.select_one('.entry-content') or s.select_one('article') or s
+          for tag in article.select('img[src]'):
+            src=tag['src']
+            if 'wp-content/uploads' in src:
+              try:
+                a=requests.get(src,timeout=15); im=Image.open(io.BytesIO(a.content)); im.load(); print('IMG',a.status_code,im.size,src,flush=True)
+              except Exception as e: print('IMG_ERROR',str(e),flush=True)
+          def check(w):
+            with sync_playwright() as p:
+              b=p.chromium.launch(headless=True,args=['--autoplay-policy=no-user-gesture-required']); page=b.new_page(viewport={'width':w,'height':900}); page.goto(u,wait_until='domcontentloaded',timeout=45000); v=page.locator('video').first; v.scroll_into_view_if_needed(timeout=20000); v.evaluate('(v)=>{v.muted=true;return v.play()}'); page.wait_for_timeout(7000); d=v.evaluate('(v)=>({time:v.currentTime,ready:v.readyState,audio:v.webkitAudioDecodedByteCount,src:v.currentSrc})'); overflow=page.evaluate('document.documentElement.scrollWidth>innerWidth+1'); print('PLAY',w,d,'overflow',overflow,flush=True); b.close()
+          with concurrent.futures.ThreadPoolExecutor(2) as ex: list(ex.map(check,[390,1280]))
+          links=list(dict.fromkeys(a['href'] for a in article.select('a[href]') if a['href'].startswith('https://bitcoinversus.tech/') and a['href']!=u))
+          for url in links[:25]:
+            try: print('LINK',requests.get(url,timeout=15).status_code,url,flush=True)
+            except Exception as e: print('LINK_ERROR',str(e),url,flush=True)
+          PY
