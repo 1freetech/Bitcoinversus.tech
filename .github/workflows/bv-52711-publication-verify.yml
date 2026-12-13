@@ -1,0 +1,33 @@
+name: BV 52711 independent public verification
+on:
+  push:
+    paths: ['.github/workflows/bv-52711-publication-verify.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - run: pip install requests pillow beautifulsoup4
+      - run: |
+          python -u - <<'PY'
+          import requests,hashlib,io
+          from PIL import Image
+          from bs4 import BeautifulSoup
+          url='https://bitcoinversus.tech/2026/12/13/nvidia-emerald-ai-aurora-96mw-power-flexibility-bitcoin-mining-december-2026/'
+          r=requests.get(url,timeout=25)
+          s=BeautifulSoup(r.text,'html.parser')
+          canon=s.find('link',rel='canonical')
+          print('PUBLIC',r.status_code,r.url,canon.get('href') if canon else None)
+          assert r.status_code==200 and r.url.rstrip('/')==url.rstrip('/') and canon and canon.get('href','').rstrip('/')==url.rstrip('/')
+          assert '96 MW Aurora AI Factory' in s.get_text()
+          x=requests.get('https://bitcoinversus.tech/wp-content/uploads/2026/12/bv-52711-unique-canonical-cover.webp',timeout=25)
+          x.raise_for_status();im=Image.open(io.BytesIO(x.content));h=hashlib.sha256(x.content).hexdigest()
+          print('HOSTED_ASSET',im.size,im.format,h)
+          assert h=='a38afc4ef9bf0af11424568c890f7f1a7a5abaca2b3a7c6d0ca4d76866e7489f' and im.size==(1200,630) and im.format=='WEBP'
+          for v in ['8dk-Gbkrhr8','WCkSgytm698']:
+              present=any(v in str(t) for t in s.find_all('iframe'))
+              print('PUBLIC_IFRAME',v,present)
+              assert present
+          PY
