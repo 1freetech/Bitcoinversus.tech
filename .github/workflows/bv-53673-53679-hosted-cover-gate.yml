@@ -1,0 +1,37 @@
+name: BV seven hosted cover gate
+on:
+  push:
+    paths:
+      - '.github/workflows/bv-53673-53679-hosted-cover-gate.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - run: pip install requests pillow numpy
+      - run: |
+          python - <<'PY'
+          import requests,io,hashlib,numpy as np,json,concurrent.futures
+          from PIL import Image
+          def get(u):
+              r=requests.get(u,timeout=20,headers={'User-Agent':'Mozilla/5.0'});r.raise_for_status();return r.content
+          raw=get('https://bitcoinversus.tech/wp-content/uploads/2026/11/bitcoinversus-neon-green-black-watermark.png')
+          assert hashlib.sha256(raw).hexdigest()=='2bcd079133f8132731679e12769a855759e117be268fb8e6153f7ee888827248'
+          mark=np.array(Image.open(io.BytesIO(raw)).convert('RGB').resize((180,60),Image.Resampling.LANCZOS))
+          expected=['a3b71da9dd66cc4642891a6ebd1867a338ffe5c1fc75b09b2b4a2fb2f2223e74','cc4b493ab9978f31343324d3af42b353ddd11557373c0bd367923bb9f3f6a257','ce45e05e38d451c26c8ebfd9de13c0d23c2285b5ac7266d93f42414235b34136','161f5634dbbeea0216984f4ac8a2b3477aebc71e6fbf19a8d3fad4e43e416a9d','b792822a071145024de93ed78c330fccbb5f31ddbfc1923e4c7e268ea55eb2e5','f7d5ba0d30f3d650050c8eec51eb021e1069f6230c1ef0d02058c0ca9618ba23','74a91382288f262472758c68f46ba2ee468e21c1d95825c45b46fccb382d4ce6']
+          def check(i):
+              id=53673+i
+              try:
+                  b=get(f'https://bitcoinversus.tech/wp-content/uploads/2026/12/bv-{id}-unique-cover-20261213.webp')
+                  im=Image.open(io.BytesIO(b)); a=np.array(im.convert('RGB'))
+                  y,x=np.unravel_index(np.argmax(mark[:,:,1].astype(int)-mark[:,:,0].astype(int)),mark.shape[:2])
+                  ys,xs=np.where(np.all(a[y:y+571,x:x+1021]==mark[y,x],axis=2))
+                  hits=[(int(xx),int(yy)) for yy,xx in zip(ys,xs) if np.array_equal(a[yy:yy+60,xx:xx+180],mark)]
+                  return dict(id=id,size=im.size,format=im.format,sha256=hashlib.sha256(b).hexdigest(),hash_match=hashlib.sha256(b).hexdigest()==expected[i],exact_mark_positions=hits,passed=im.size==(1200,630) and im.format=='WEBP' and hits==[(16,554)] and hashlib.sha256(b).hexdigest()==expected[i])
+              except Exception as e:return dict(id=id,error=str(e),passed=False)
+          with concurrent.futures.ThreadPoolExecutor(max_workers=7) as ex: rows=list(ex.map(check,range(7)))
+          for row in rows:print('COVER_GATE '+json.dumps(row),flush=True)
+          assert all(r['passed'] for r in rows)
+          PY
