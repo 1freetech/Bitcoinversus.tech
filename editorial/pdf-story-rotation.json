@@ -36,7 +36,7 @@
     "last_verified_publication": 52369,
     "next_slot": 22,
     "next_category": "Space & Science",
-    "status": "Slots 20–21 published, functional QA passed and all three archives verified; next eligible slot 22."
+    "status": "Slots 22–23 reserved as #52435 and #52436; preserve cursor until publication, functional checks and archive synchronization."
   },
   "rules": [
     "Before every PDF story review current WordPress features, LieTracker and all current editorial rules; reconcile the saved PDF cursor with actual verified publications. Never reset other rotations.",
@@ -396,5 +396,22 @@
       "qa_run": 49051674469
     }
   ],
-  "pending_publications": []
+  "pending_publications": [
+    {
+      "slot": 22,
+      "category": "Space & Science",
+      "post_id": 52435,
+      "source": "https://arxiv.org/abs/2612.07962",
+      "cover_media": 52449,
+      "status": "Draft; actual PDF fixture touch scrolling passed; video recovery and hosted visual QA pending."
+    },
+    {
+      "slot": 23,
+      "category": "Finance & Markets",
+      "post_id": 52436,
+      "source": "https://www.bis.org/publications/working-paper-1405-ai-misalignment-and-limits-market-discipline",
+      "cover_media": 52450,
+      "status": "Draft; actual PDF fixture touch scrolling passed; video recovery and hosted visual QA pending."
+    }
+  ]
 }
