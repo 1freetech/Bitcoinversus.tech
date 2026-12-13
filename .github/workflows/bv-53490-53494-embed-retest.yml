@@ -1,0 +1,53 @@
+name: Country batch 53490–53494 embed retest
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/bv-53490-53494-embed-retest.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright && python -m playwright install chromium
+      - run: |
+          python - <<'PY'
+          import json,concurrent.futures
+          from playwright.sync_api import sync_playwright
+          videos={'53490':'FbICd62NM50','53491':'9WsjRx-QkMk','53492':'VaBVovGHc7A','53493':'Z7eAKn0MUnA','53494':'QyWhH_HVfVo'}
+          social={'53490':'2131064937589899376','53491':'2129577675656167483'}
+          def test(kind,key,id):
+              out={'type':kind,'post':key,'id':id}
+              try:
+                  with sync_playwright() as pw:
+                      b=pw.chromium.launch(headless=True)
+                      p=b.new_page(viewport={'width':1000,'height':800})
+                      u='https://bitcoinversus.tech/__qa_country_embed_harness__'
+                      if kind=='video':
+                          html='<iframe width="800" height="450" allow="autoplay; encrypted-media" src="https://www.youtube.com/embed/'+id+'?autoplay=1&mute=1&origin=https%3A%2F%2Fbitcoinversus.tech"></iframe>'
+                      else:
+                          html='<blockquote class="twitter-tweet"><a href="https://twitter.com/i/status/'+id+'">View post</a></blockquote><script async src="https://platform.twitter.com/widgets.js"></script>'
+                      p.route(u,lambda r:r.fulfill(status=200,content_type='text/html',body=html))
+                      p.goto(u,wait_until='domcontentloaded',timeout=15000)
+                      p.wait_for_timeout(7000)
+                      if kind=='video':
+                          f=next(x for x in p.frames if 'youtube.com/embed/' in x.url)
+                          state=lambda:f.evaluate("()=>{let v=document.querySelector('video');return {t:v?.currentTime||0,ready:v?.readyState||0,paused:v?.paused,text:document.body.innerText.slice(0,250)}}")
+                          a=state();f.evaluate("()=>{let v=document.querySelector('video');if(v){v.muted=true;v.play().catch(()=>{})}}");p.wait_for_timeout(4500);z=state()
+                          out.update(before=a,after=z,advanced=z['t']>a['t'])
+                      else:
+                          frames=[f.url for f in p.frames];out['frames']=frames
+                          f=next((f for f in p.frames if 'twitter.com' in f.url and 'tweet' in f.url),None)
+                          if f: out['text']=f.locator('body').inner_text(timeout=4000)[:500]
+                          out['native_rendered']=bool(f and len(out.get('text',''))>40)
+                      b.close()
+              except Exception as e:out['error']=str(e)
+              return out
+          items=[('video',k,v) for k,v in videos.items()]+[('social',k,v) for k,v in social.items()]
+          for r in concurrent.futures.ThreadPoolExecutor(max_workers=4).map(lambda x:test(*x),items):print('BVQA '+json.dumps(r),flush=True)
+          PY
