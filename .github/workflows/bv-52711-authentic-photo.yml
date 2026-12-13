@@ -1,0 +1,48 @@
+name: BV 52711 licensed authentic contextual photo
+on:
+  push:
+    paths: ['.github/workflows/bv-52711-authentic-photo.yml']
+permissions:
+  contents: write
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: pip install pillow requests
+      - run: |
+          python -u - <<'PY'
+          import requests,io,hashlib,pathlib
+          from PIL import Image,ImageOps
+          def get(url):
+              r=requests.get(url,timeout=25,headers={'User-Agent':'BitcoinVersusTech editorial photo attribution/1.0'});r.raise_for_status();return r.content
+          raw=get('https://live.staticflickr.com/65535/52117623798_84faf38201_o.jpg')
+          im=Image.open(io.BytesIO(raw))
+          print('ORIGINAL',im.size,im.format,hashlib.sha1(raw).hexdigest())
+          assert im.size==(3000,2001) and im.format=='JPEG'
+          photo=ImageOps.contain(im.convert('RGB'),(1200,900),method=Image.Resampling.LANCZOS)
+          wm=Image.open(io.BytesIO(get('https://bitcoinversus.tech/wp-content/uploads/2026/11/bitcoinversus-neon-green-black-watermark.png'))).convert('RGB').resize((180,60),Image.Resampling.LANCZOS)
+          xy=(16,photo.height-76)
+          photo.paste(wm,xy)
+          out=pathlib.Path('archive/2026/12/13/bv-52711-frontier-context.webp')
+          out.parent.mkdir(parents=True,exist_ok=True)
+          photo.save(out,'WEBP',lossless=True,method=6)
+          check=Image.open(out)
+          assert check.convert('RGB').crop((16,xy[1],196,xy[1]+60)).tobytes()==wm.tobytes()
+          print('PHOTO',check.size,hashlib.sha256(out.read_bytes()).hexdigest(),'canonical_patch',True)
+          PY
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add archive/2026/12/13/bv-52711-frontier-context.webp
+          git commit -m "Archive licensed OLCF Frontier contextual photograph 52711"
+          for attempt in 1 2 3 4 5; do
+            git fetch origin main
+            git rebase origin/main
+            if git push origin HEAD:main; then exit 0; fi
+            sleep 2
+          done
+          exit 1
