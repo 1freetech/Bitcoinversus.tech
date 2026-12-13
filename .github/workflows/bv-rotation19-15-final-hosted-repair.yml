@@ -1,0 +1,51 @@
+name: BV 19–15 repair and publisher media retest
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/bv-rotation19-15-final-hosted-repair.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: pip install requests pillow opencv-python-headless playwright beautifulsoup4
+      - run: playwright install chromium
+      - run: |
+          python -u - <<'PY'
+          import requests,hashlib,io,cv2,numpy as np,asyncio
+          from PIL import Image
+          from bs4 import BeautifulSoup
+          from playwright.async_api import async_playwright
+          def get(u):
+              r=requests.get(u,timeout=25,headers={'User-Agent':'BitcoinVersus.tech editorial QA (https://bitcoinversus.tech/)'});r.raise_for_status();return r
+          markraw=get('https://bitcoinversus.tech/wp-content/uploads/2026/11/bitcoinversus-neon-green-black-watermark.png').content
+          assert hashlib.sha256(markraw).hexdigest()=='2bcd079133f8132731679e12769a855759e117be268fb8e6153f7ee888827248'
+          mark=np.array(Image.open(io.BytesIO(markraw)).convert('RGB').resize((180,60),Image.Resampling.LANCZOS))
+          files=['bv-53786-cover-context.webp','bv-53786-body-context.webp','bv-53787-cover-context.webp','bv-53787-body-context.webp','bv-52965-licensed-cover.webp','bv-52965-context-photo.webp','bv-53788-cover-context.webp','bv-53788-body-context.webp','bv-51928-licensed-canonical-cover.webp','bv-51928-solar-farmland-body.webp']
+          hashes=set()
+          for f in files:
+              r=get('https://bitcoinversus.tech/wp-content/uploads/2026/12/'+f);a=np.array(Image.open(io.BytesIO(r.content)).convert('RGB'));h=hashlib.sha256(r.content).hexdigest()
+              scores=cv2.matchTemplate(a,mark,cv2.TM_SQDIFF_NORMED);ys,xs=np.where(scores<.00001);pos=[(int(x),int(y)) for x,y in zip(xs,ys) if np.array_equal(a[y:y+60,x:x+180],mark)]
+              print('IMAGE',f,r.status_code,a.shape[:2],h,pos,flush=True);assert len(pos)==1 and h not in hashes;hashes.add(h)
+              if 'solar-farmland' in f:assert h=='d9ebea22d85152781893f7f198d55259a7f30b2ed999373f4cac65a5eb06a5a3' and pos==[(16,624)]
+          sources={'yaber':'https://www.yaber.com/products/yaber-l3-projector','hitachi':'https://www.hitachienergy.com/products-and-solutions/facts/synchronous-condenser-system','mozilla':'https://www.firefox.com/en-US/blog/built-in-vpn/','cordoba':'https://www.uco.es/servicios/actualidad/ciencia/item/170015-video-impresion-3d-y-cascara-de-arroz-un-nuevo-prototipo-para-reducir-la-humedad-del-aire'}
+          for key,url in sources.items():
+              try:
+                  soup=BeautifulSoup(get(url).text,'html.parser')
+                  for v in soup.select('video, video source, iframe'):
+                      print('MEDIA_CANDIDATE',key,str(v)[:1200],flush=True)
+              except Exception as e:print('SOURCE_FAIL',key,str(e),flush=True)
+          async def check(b,width):
+              p=await b.new_page(viewport={'width':width,'height':800})
+              try:
+                  await p.set_content('<video controls muted playsinline src="https://upload.wikimedia.org/wikipedia/commons/a/a5/Empowering_Africa-_Solar_Energy.webm"></video>')
+                  v=p.locator('video');await v.evaluate('(v)=>{v.play().catch(()=>{})}');await p.wait_for_timeout(3000);a=await v.evaluate('(v)=>({time:v.currentTime,a:v.webkitAudioDecodedByteCount,f:v.webkitVideoDecodedByteCount})');await p.wait_for_timeout(3000);c=await v.evaluate('(v)=>({time:v.currentTime,a:v.webkitAudioDecodedByteCount,f:v.webkitVideoDecodedByteCount})');print('SOLAR',width,a,c,'advancing',c['time']>a['time']+1,flush=True)
+              except Exception as e:print('SOLAR_FAIL',width,str(e),flush=True)
+              finally:await p.close()
+          async def main():
+              async with async_playwright() as pw:
+                  b=await pw.chromium.launch(args=['--autoplay-policy=no-user-gesture-required']);await asyncio.gather(*(check(b,w) for w in [390,1280]));await b.close()
+          asyncio.run(main())
+          PY
