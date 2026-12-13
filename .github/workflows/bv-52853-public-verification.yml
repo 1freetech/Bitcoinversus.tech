@@ -1,0 +1,30 @@
+name: BV 52853 public verification
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/bv-52853-public-verification.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - run: |
+          python - <<'PY'
+          import urllib.request,re,hashlib
+          url='https://bitcoinversus.tech/2026/12/13/proof-of-work-history-cryptography-bitcoin-mining-network-security/'
+          def get(url):
+              with urllib.request.urlopen(urllib.request.Request(url,headers={'User-Agent':'Mozilla/5.0 BitcoinVersus editorial QA'}),timeout=30) as r: return r.status,r.geturl(),r.read()
+          status,final,raw=get(url)
+          html=raw.decode('utf-8','replace')
+          print('PUBLIC',status,final,flush=True)
+          canonical=re.findall(r'<link[^>]+rel=["\']canonical["\'][^>]*>',html,re.I)
+          print('CANONICAL',canonical,flush=True)
+          print('CONTENT',[(s,s in html) for s in ['Proof of Work: History','bBC-nXj3Ng4','15t1gip','52853-proof-of-work-avalon-unique-cover','52853-proof-of-work-mining-farm-context']],flush=True)
+          print('SOCIAL_ROWS',len(re.findall(r'class=["\'][^"\']*bv-social-under-cover[^"\']*["\']',html)),len(re.findall(r'class=["\'][^"\']*bv-social-after-story[^"\']*["\']',html)),flush=True)
+          for path,expected in [('52853-proof-of-work-avalon-unique-cover.webp','ad875abafef79e7ac36f6e323b786dcb71445fffc07b5bf7baf62b765d021d82'),('52853-proof-of-work-mining-farm-context.webp','aa615d4f2fa09cb29c884a8f3a00d50285e0f0ab59f9e88f4bc49c97a81bd73f')]:
+              status,final,data=get('https://bitcoinversus.tech/wp-content/uploads/2026/12/'+path)
+              print('HOSTED',status,path,hashlib.sha256(data).hexdigest()==expected,flush=True)
+          PY
