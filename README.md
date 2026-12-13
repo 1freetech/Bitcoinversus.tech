@@ -151,6 +151,6 @@ Apply [Master Rotation System v12.0](https://github.com/1freetech/Bitcoinversus.
 [Quantum Computing & Technology amendment](editorial/QUANTUM_ROTATION_AMENDMENT_V14.1.md): add #29 to the primary and reverse technology sequences, retaining existing category numbers, cursors, history and independent schedules. The primary sequence now wraps #29 → #0 in forward traversal. This amendment supersedes earlier wrap-at-28 instructions.
 
 
-## Current editorial governance — December 13, 2026 (v15.8 FULL)
+## Current editorial governance — December 13, 2026 (v15.9 FULL)
 
-Apply [Master Recursive Learning & Content Engineer v15.8 FULL](editorial/MASTER_RECURSIVE_LEARNING_CONTENT_ENGINEER_V15.8_FULL.md) as the current consolidated operating specification. It supersedes conflicting historical governance and rotation descriptions above; retain all compatible policies, independent live cursors, archives and schedules. Section 50 resolves the latest editor corrections and cumulative regression prevention. This documentation update does not change live site settings or deployment configuration.
+Apply [Master Recursive Learning & Content Engineer v15.9 FULL](editorial/MASTER_RECURSIVE_LEARNING_CONTENT_ENGINEER_V15.9_FULL.md) as the current consolidated operating specification. It supersedes conflicting historical governance and rotation descriptions above; retain all compatible policies, independent live cursors, archives and schedules. Section 51 governs LinkedIn professional content distribution; Section 50 preserves the previous editor corrections and cumulative regression prevention. This documentation update does not change live site settings or deployment configuration.
