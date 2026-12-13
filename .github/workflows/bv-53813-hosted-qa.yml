@@ -1,0 +1,45 @@
+name: BV 53813 hosted media and source verification
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/bv-53813-hosted-qa.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests pillow
+      - run: |
+          python - <<'PY'
+          import requests,hashlib,io,concurrent.futures
+          from PIL import Image
+          root='https://bitcoinversus.tech/wp-content/uploads/'
+          def get(url):
+              r=requests.get(url,headers={'User-Agent':'BitcoinVersus.tech editorial QA'},timeout=25);r.raise_for_status();return r.content
+          raw=get(root+'2026/11/bitcoinversus-neon-green-black-watermark.png')
+          assert hashlib.sha256(raw).hexdigest()=='2bcd079133f8132731679e12769a855759e117be268fb8e6153f7ee888827248'
+          mark=Image.open(io.BytesIO(raw)).convert('RGB').resize((180,60),Image.Resampling.LANCZOS)
+          for key,name,expected in [('cover','53813-wilder-2018-licensed-archival-cover.webp','1d30117fa25b8a3cb8f53d27558047fce85fb718cf3b7605d1c2d551b9e00873'),('chart','53813-bakole-wilder-cumulative-punch-smartchart.webp','ab53acc81a4b44f23d506f02d1084f215bca9f91973af32eb47ce53107cd49f2')]:
+              data=get(root+'2026/12/'+name);im=Image.open(io.BytesIO(data));h=hashlib.sha256(data).hexdigest();rgb=im.convert('RGB')
+              assert im.format=='WEBP' and im.size==(1200,630) and h==expected
+              assert rgb.crop((16,554,196,614)).tobytes()==mark.tobytes()
+              print('HOSTED_PASS',key,h,im.size,flush=True)
+              rgb.resize((600,315)).save(key+'.png')
+          urls=['https://www.bbbofc.com/results','https://api2.compuboxdata.com/round-stats/17093','https://www.skysports.com/boxing/news/13622811/fury-vs-joshua-undercard-martin-bakole-dismantles-former-champion-deontay-wilder-inside-three-rounds-in-cardiff','https://www.mmafighting.com/boxing/525565/fury-vs-joshua-results-live-updates-of-the-undercard-and-main-event','https://www.cbssports.com/boxing/news/martin-bakole-knockout-deontay-wilder-on-tyson-fury-vs-anthony-joshua-undercard/','https://bitcoinversus.tech/2026/12/13/nba-rebounding-leaders-towns-sabonis-december-10-2026/','https://bitcoinversus.tech/2026/12/13/nfl-sack-leaders-top-four-week-14-december-2026/','https://bitcoinversus.tech/2026/12/13/fbs-passing-yard-leaders-mensah-mestemaker-fifita-december-2026/','https://bitcoinversus.tech/2026/12/13/mlb-2026-home-run-leaders-crow-armstrong-schwarber-alonso/']
+          def check(u):
+              try:
+                  r=requests.get(u,timeout=20,stream=True);print('LINK',r.status_code,u,flush=True);r.close()
+              except Exception as e: print('LINK_ERROR',u,str(e),flush=True)
+          with concurrent.futures.ThreadPoolExecutor(max_workers=9) as ex:list(ex.map(check,urls))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: bv-53813-hosted-preview
+          path: '*.png'
