@@ -1,0 +1,74 @@
+name: Seven lesson alternate player and social retest v15.6
+on:
+  push:
+    paths: ['.github/workflows/lesson-53393-53402-player-social-retest-v156.yml']
+permissions:
+  contents: read
+jobs:
+  retest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    strategy:
+      fail-fast: false
+      matrix:
+        post: [53393,53397,53394,53396,53399,53400,53402]
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install playwright requests && python -m playwright install chromium
+      - env:
+          PID: ${{ matrix.post }}
+        run: |
+          python -u - <<'PY'
+          import json,os,re,html,requests
+          from playwright.sync_api import sync_playwright
+          pid=int(os.environ['PID'])
+          p=next(x for x in json.load(open('editorial/drafts/2026-12-13-53393-53402-v15.6-seven-forward-recovery.json'))['posts'] if x['id']==pid)
+          s=p['content'] if isinstance(p['content'],str) else p['content']['raw']
+          videos=list(dict.fromkeys(re.findall(r'watch\?v=([\w-]{11})',s)))
+          socials={53393:'https://www.reddit.com/r/Planetside/comments/1vs3ab3/help_me_investigate_the_flash_or_crash_bug_i_need/',53397:'https://www.reddit.com/r/C_Programming/comments/16w0118',53394:'https://www.reddit.com/r/rust/comments/ez64g2',53396:'https://www.reddit.com/r/golang/comments/o1xpxv',53399:'https://www.reddit.com/r/java/comments/1ef9jt9',53400:'https://www.reddit.com/r/node/comments/19fh08j',53402:'https://www.reddit.com/r/HTML/comments/h0glx9'}
+          origin='https://bitcoinversus.tech/qa-v156-media/'
+          def emit(k,**d):print(k+' '+json.dumps(dict(post=pid,**d)),flush=True)
+          with sync_playwright() as pw:
+              b=pw.chromium.launch(headless=True,args=['--autoplay-policy=no-user-gesture-required'])
+              for width in (390,1440):
+                  for v in videos:
+                      page=b.new_page(viewport={'width':width,'height':900})
+                      try:
+                          u='https://www.youtube-nocookie.com/embed/'+v+'?autoplay=1&mute=1&playsinline=1&enablejsapi=1&origin=https%3A%2F%2Fbitcoinversus.tech'
+                          body='<html><meta name="viewport" content="width=device-width,initial-scale=1"><iframe style="width:100%;aspect-ratio:16/9;border:0" allow="autoplay; encrypted-media; fullscreen" src="'+u+'"></iframe></html>'
+                          page.route(origin,lambda r:r.fulfill(status=200,content_type='text/html',body=body))
+                          page.goto(origin,wait_until='domcontentloaded',timeout=20000)
+                          frame=page.frame_locator('iframe')
+                          try:frame.locator('button.ytp-large-play-button').click(timeout=3500)
+                          except Exception:pass
+                          vid=frame.locator('video').first;vid.wait_for(state='attached',timeout=8000)
+                          vid.evaluate('(v)=>{v.muted=true;v.play().catch(()=>{})}')
+                          page.wait_for_timeout(3500)
+                          start=vid.evaluate('(v)=>({t:v.currentTime,ready:v.readyState,audio:v.webkitAudioDecodedByteCount||0,video:v.webkitVideoDecodedByteCount||0,error:v.error?.message||null})')
+                          page.wait_for_timeout(3500)
+                          end=vid.evaluate('(v)=>({t:v.currentTime,ready:v.readyState,audio:v.webkitAudioDecodedByteCount||0,video:v.webkitVideoDecodedByteCount||0,error:v.error?.message||null})')
+                          emit('RETEST',id=v,width=width,start=start,end=end,passed=end['t']>start['t'] and end['audio']>0 and end['video']>0)
+                      except Exception as e:emit('RETEST',id=v,width=width,passed=False,error=str(e)[:250])
+                      finally:page.close()
+                  page=b.new_page(viewport={'width':width,'height':900})
+                  try:
+                      u=socials[pid].replace('www.reddit.com','embed.reddit.com').rstrip('/')+'/?embed=true&ref_source=embed&ref=share'
+                      body='<html><meta name="viewport" content="width=device-width,initial-scale=1"><iframe style="width:100%;height:600px;border:0" src="'+html.escape(u,quote=True)+'"></iframe></html>'
+                      page.route(origin,lambda r:r.fulfill(status=200,content_type='text/html',body=body))
+                      page.goto(origin,wait_until='domcontentloaded',timeout=20000);page.wait_for_timeout(2500)
+                      txt=page.frame_locator('iframe').locator('body').inner_text(timeout=8000)
+                      emit('SOCIAL',width=width,text=txt[:550],blocked=any(x in txt.lower() for x in ['blocked','forbidden','403','try again']))
+                  except Exception as e:emit('SOCIAL',width=width,error=str(e)[:250])
+                  finally:page.close()
+                  if pid==53393:
+                      page=b.new_page(viewport={'width':width,'height':900})
+                      try:
+                          u='https://learn-video.azurefd.net/vod/player?show=defrag-tools&ep=defragtools-136-debugging-user-mode-crash-dumps-part-2'
+                          page.goto(u,wait_until='domcontentloaded',timeout=20000);v=page.locator('video').first
+                          v.wait_for(state='attached',timeout=8000);v.evaluate('(v)=>{v.muted=true;v.play().catch(()=>{})}');page.wait_for_timeout(3500)
+                          t=v.evaluate('(v)=>v.currentTime');page.wait_for_timeout(3500);a=v.evaluate('(v)=>({t:v.currentTime,audio:v.webkitAudioDecodedByteCount||0,video:v.webkitVideoDecodedByteCount||0})')
+                          emit('MSPLAYER',width=width,start=t,end=a,passed=a['t']>t and a['audio']>0 and a['video']>0)
+                      except Exception as e:emit('MSPLAYER',width=width,passed=False,error=str(e)[:250])
+                      finally:page.close()
+              b.close()
+          PY
