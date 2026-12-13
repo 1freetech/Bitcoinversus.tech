@@ -1,0 +1,65 @@
+name: BV 52628-52632 cover and multimedia preflight
+on:
+  push:
+    paths:
+      - '.github/workflows/bv-20261213-primary-52628-52632-media.yml'
+permissions:
+  contents: read
+jobs:
+  preflight:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests pillow beautifulsoup4 playwright
+      - run: playwright install --with-deps chromium
+      - run: |
+          python - <<'PY'
+          import requests,io,hashlib,base64,json,re,urllib.parse
+          from PIL import Image,ImageOps
+          from bs4 import BeautifulSoup
+          from playwright.sync_api import sync_playwright
+          from concurrent.futures import ThreadPoolExecutor
+          base='https://bitcoinversus.tech/'
+          headers={'User-Agent':'BitcoinVersus editorial research/1.0 (contact: https://bitcoinversus.tech/)'}
+          def get(u):
+              r=requests.get(u,timeout=25,headers=headers);r.raise_for_status();return r
+          mark=Image.open(io.BytesIO(get(base+'wp-content/uploads/2026/11/bitcoinversus-neon-green-black-watermark.png').content)).convert('RGB').resize((180,60),Image.Resampling.LANCZOS)
+          files={52628:'TSUBAME4.0 P5160984.jpg',52629:'MJ900 die.jpg',52630:'Raspberry Pi Bitcoin Mining - AntMiner U2 Bottom (14489187507).jpg',52631:'2022 - Crypto PO1 7525 (52475009129).jpg',52632:'$100 Bill with 25 BTC Gold Casascius coin on Ben Franklin\'s face by Gage Skidmore.jpg'}
+          for id,f in files.items():
+              try:
+                  f=f.replace(' ','_');m=hashlib.md5(f.encode()).hexdigest();u='https://upload.wikimedia.org/wikipedia/commons/'+m[0]+'/'+m[:2]+'/'+urllib.parse.quote(f)
+                  print('SOURCE',id,u,flush=True)
+                  try:
+                      j=get('https://commons.wikimedia.org/w/api.php?action=query&titles='+urllib.parse.quote('File:'+f)+'&prop=imageinfo&iiprop=extmetadata&format=json').json();meta=next(iter(j['query']['pages'].values()))['imageinfo'][0]['extmetadata'];print('LICENSE',id,json.dumps({k:meta.get(k,{}).get('value','') for k in ['Artist','LicenseShortName','LicenseUrl','ImageDescription']})[:3000],flush=True)
+                  except Exception as e: print('LICENSE_FAIL',id,str(e),flush=True)
+                  src=Image.open(io.BytesIO(get(u).content)).convert('RGB')
+                  im=ImageOps.fit(src,(1200,630),method=Image.Resampling.LANCZOS);im.paste(mark,(16,554));b=io.BytesIO();im.save(b,format='WEBP',lossless=True,method=5);raw=b.getvalue();assert Image.open(io.BytesIO(raw)).convert('RGB').crop((16,554,196,614)).tobytes()==mark.tobytes()
+                  print('COVER',id,hashlib.sha256(raw).hexdigest(),len(raw),flush=True)
+                  s=base64.b64encode(raw).decode()
+                  for i in range(0,len(s),3000):print('B64',id,i,s[i:i+3000],flush=True)
+              except Exception as e:print('COVER_FAIL',id,str(e),flush=True)
+          candidates={52628:'https://www.cloudflare.com/connect/2026/session/behind-the-scenes-challenges-of-running-ai-models-at-scale/',52629:'https://silvaco.com/webinar/accelerating-next-generation-power-technologies/',52630:'https://bitaxe.de/en/compare',52631:'https://developers.cardano.org/blog/2026-10-06-media-cardano-developer-office-hours/',52632:'https://www.blackrock.com/us/financial-professionals/investments/products/bitcoin-investing'}
+          def test(item):
+              id,url=item
+              try:
+                  r=get(url);s=BeautifulSoup(r.text,'html.parser')
+                  print('OFFICIAL',id,r.status_code,[(x.get('src'),x.get('data-src')) for x in s.select('iframe, video, video source')][:12],flush=True)
+                  print('PLAYER_CANDIDATES',id,re.findall(r'https?[^"\s<>]+(?:\.mp4|\.m3u8|\.webm|youtube\.com/embed/[^"\s<>]+|players\.brightcove\.net/[^"\s<>]+)',r.text)[:20],flush=True)
+                  with sync_playwright() as p:
+                      browser=p.chromium.launch(headless=True,args=['--no-sandbox','--autoplay-policy=no-user-gesture-required'])
+                      page=browser.new_page(viewport={'width':1280,'height':800})
+                      page.goto(url,wait_until='domcontentloaded',timeout=30000);page.wait_for_timeout(3500)
+                      print('FRAMES',id,[f.url for f in page.frames],flush=True)
+                      for f in page.frames:
+                          v=f.locator('video').first
+                          if v.count():
+                              v.evaluate('(v)=>{v.scrollIntoView();v.muted=true;v.play().catch(()=>{})}')
+                              page.wait_for_timeout(6000)
+                              print('PLAY',id,v.evaluate('(v)=>({time:v.currentTime,ready:v.readyState,audio:v.webkitAudioDecodedByteCount,src:v.currentSrc})'),flush=True)
+                      browser.close()
+              except Exception as e:print('MEDIA_FAIL',id,str(e),flush=True)
+          with ThreadPoolExecutor(max_workers=5) as pool:list(pool.map(test,candidates.items()))
+          PY
