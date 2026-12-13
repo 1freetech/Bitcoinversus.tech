@@ -1,0 +1,42 @@
+name: BV rotation 19–15 signed-out release verification
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/bv-rotation19-15-public-release-verify.yml']
+jobs:
+  public:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: pip install requests beautifulsoup4 playwright
+      - run: playwright install chromium
+      - run: |
+          python -u - <<'PY'
+          import requests,json,asyncio
+          from bs4 import BeautifulSoup
+          from playwright.async_api import async_playwright
+          records=json.loads("""[{"id":53786,"url":"https://bitcoinversus.tech/2026/12/13/firefox-ios-162-browser-only-vpn-december-2026/","title":"Firefox Begins Rolling Out Its Free Browser-Only VPN on iPhone and iPad","cover":53793},{"id":53787,"url":"https://bitcoinversus.tech/2026/12/13/yaber-l3-projector-1200-iso-lumens-side-projection-december-2026/","title":"Yaber Launches L3 Projector With 1,200 ISO Lumens and 30-Degree Side Projection","cover":53797},{"id":52965,"url":"https://bitcoinversus.tech/2026/12/13/cordoba-rice-husk-silica-3d-printed-dehumidifier-december-2026/","title":"Córdoba Researchers Report Rice-Husk Silica Dehumidifier Prototype Regenerating at 45°C","cover":53019},{"id":53788,"url":"https://bitcoinversus.tech/2026/12/13/hitachi-energy-fingrid-synchronous-condensers-100-million-december-2026/","title":"Hitachi Energy to Supply Two Synchronous Condensers for Finland’s Transmission Grid","cover":53801},{"id":51928,"url":"https://bitcoinversus.tech/2026/12/13/eu-renewfm-finland-bulgaria-500mw-38-million-december-2026/","title":"EU Selects 500 MW of Solar Projects in Finland and Bulgaria for €38.2 Million in Grants","cover":51946}]""")
+          covers={53786:'bv-53786-cover-context.webp',53787:'bv-53787-cover-context.webp',52965:'bv-52965-licensed-cover.webp',53788:'bv-53788-cover-context.webp',51928:'bv-51928-licensed-canonical-cover.webp'}
+          bodies={53786:'bv-53786-body-context.webp',53787:'bv-53787-body-context.webp',52965:'bv-52965-context-photo.webp',53788:'bv-53788-body-context.webp',51928:'bv-51928-solar-farmland-body.webp'}
+          for p in records:
+              r=requests.get(p['url'],timeout=25);s=BeautifulSoup(r.text,'html.parser');canon=s.select_one('link[rel=canonical]');h=s.select_one('h1');body=s.select_one('.wp-block-post-content')
+              print('PUBLIC',p['id'],r.status_code,canon.get('href')==p['url'] if canon else False,h.get_text(strip=True)==p['title'] if h else False,'cover',covers[p['id']] in r.text,'body',bodies[p['id']] in r.text,'cover_in_body',bool(body and covers[p['id']] in str(body)),flush=True)
+          async def test(b,p,w):
+              page=await b.new_page(viewport={'width':w,'height':850})
+              try:
+                  r=await page.goto(p['url'],wait_until='domcontentloaded',timeout=30000);await page.wait_for_timeout(1800)
+                  d=await page.evaluate("""(a)=>{let v=e=>!!(e.offsetWidth||e.offsetHeight||e.getClientRects().length);return {title:document.querySelector('h1')?.innerText,canonical:document.querySelector('link[rel=canonical]')?.href,overflow:document.documentElement.scrollWidth>innerWidth,coverVisible:[...document.images].filter(x=>x.src.includes(a.cover)&&v(x)).length,bodyPhotos:[...document.images].filter(x=>x.src.includes(a.body)).map(x=>({loaded:x.complete&&x.naturalWidth>0})),rows:[...document.querySelectorAll('.bv-social-under-cover,.bv-social-after-story')].filter(v).map(x=>x.className),nativeVideos:document.querySelectorAll('.wp-block-post-content video').length}}""",{'cover':covers[p['id']],'body':bodies[p['id']]})
+                  print('LIVE',p['id'],w,r.status,d,flush=True)
+                  if p['id'] in [53787,51928]:
+                      v=page.locator('.wp-block-post-content video').first
+                      if await v.count():
+                          await v.scroll_into_view_if_needed();await v.evaluate('(v)=>{v.muted=true;v.play().catch(()=>{})}');await page.wait_for_timeout(3000)
+                          a=await v.evaluate('(v)=>({t:v.currentTime,a:v.webkitAudioDecodedByteCount,f:v.webkitVideoDecodedByteCount})');await page.wait_for_timeout(3500);c=await v.evaluate('(v)=>({t:v.currentTime,a:v.webkitAudioDecodedByteCount,f:v.webkitVideoDecodedByteCount})');print('NATIVE',p['id'],w,a,c,'advanced',c['t']>a['t']+1,flush=True)
+              except Exception as e:print('LIVE_FAIL',p['id'],w,str(e)[:300],flush=True)
+              finally:await page.close()
+          async def main():
+              async with async_playwright() as pw:
+                  b=await pw.chromium.launch(args=['--autoplay-policy=no-user-gesture-required'])
+                  await asyncio.gather(*(test(b,p,w) for p in records for w in [390,1280]));await b.close()
+          asyncio.run(main())
+          PY
