@@ -1,0 +1,40 @@
+name: BV 52433-52434 public publication verification
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/bv-52433-52434-public-verification.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python - <<'PY'
+          import urllib.request,re,json,hashlib,html,concurrent.futures
+          specs=[
+          (52433,'nmsu-crown-9-8-million-water-reuse-energy-security-december-2026','kUYsMHUVAXU','1da883e37478d2be5539f07337ca9474c3d788af680f6a96ebb4129055de2513'),
+          (52434,'mit-stellar-plasma-astrophysics-nsf-research-december-2026','topVA9fdw1A','40a91901c61fc47d1b98d4718cc5b3604b0faad63a3a9c0783d3915f3c2e50ad')]
+          def get(url):
+              req=urllib.request.Request(url,headers={'User-Agent':'BitcoinVersus.tech editorial QA/1.0 (https://bitcoinversus.tech/)'})
+              with urllib.request.urlopen(req,timeout=25) as r:return r.status,r.geturl(),r.read()
+          def check(s):
+              k,slug,vid,sha=s
+              url='https://bitcoinversus.tech/2026/12/13/'+slug+'/'
+              try:
+                  status,final,body=get(url)
+                  text=body.decode('utf-8',errors='replace')
+                  canonical=re.search(r'<link\b[^>]*rel=["\']canonical["\'][^>]*href=["\']([^"\']+)["\']',text,re.I)
+                  if not canonical:canonical=re.search(r'<link\b[^>]*href=["\']([^"\']+)["\'][^>]*rel=["\']canonical["\']',text,re.I)
+                  canon=html.unescape(canonical.group(1)) if canonical else None
+                  cs,cf,cb=get('https://bitcoinversus.tech/wp-content/uploads/2026/12/'+str(k)+'-canonical-cover.webp')
+                  return dict(id=k,http=status,final_url=final,canonical=canon,canonical_match=canon==url,cover_http=cs,cover_hash_match=hashlib.sha256(cb).hexdigest()==sha,cover_reference=str(k)+'-canonical-cover.webp' in text,video_reference=vid in text,html_bytes=len(body),corrected_link_present=('osfoec-023-polarization-dependent-loss-power-extremes/' in text) if k==52434 else None)
+              except Exception as e:return dict(id=k,error=str(e))
+          print('BV_REPAIRED_LINK '+json.dumps(dict(http=get('https://bitcoinversus.tech/2026/12/12/osfoec-023-polarization-dependent-loss-power-extremes/')[0])),flush=True)
+          for r in concurrent.futures.ThreadPoolExecutor(max_workers=2).map(check,specs):print('BV_PUBLIC '+json.dumps(r),flush=True)
+          PY
