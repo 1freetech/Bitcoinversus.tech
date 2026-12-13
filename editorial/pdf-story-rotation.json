@@ -33,10 +33,10 @@
     "Autonomous Driving"
   ],
   "cursor": {
-    "last_verified_publication": 52369,
-    "next_slot": 22,
-    "next_category": "Space & Science",
-    "status": "Slot 22 published; final live QA pending. Slot 23 draft held for video playback. Both archived; no cursor advancement without functional pass."
+    "last_verified_publication": 52435,
+    "next_slot": 23,
+    "next_category": "Finance & Markets",
+    "status": "Slot 22 verified and archived; slot 23 reserved draft #52436 held for video playback."
   },
   "rules": [
     "Before every PDF story review current WordPress features, LieTracker and all current editorial rules; reconcile the saved PDF cursor with actual verified publications. Never reset other rotations.",
@@ -394,18 +394,24 @@
       "qa_archive": "archive/2026/12/2026-12-12-pdf-rotation-20-21-52368-52369.json",
       "archive_commit": "d58d2b3a6e22d4593a98bff833ea33637d0b77c8",
       "qa_run": 49051674469
-    }
-  ],
-  "pending_publications": [
+    },
     {
       "slot": 22,
       "category": "Space & Science",
       "post_id": 52435,
+      "url": "https://bitcoinversus.tech/2026/12/13/webb-miri-hd-181327-inner-debris-belt-37-au-december-2026/",
       "source": "https://arxiv.org/abs/2612.07962",
       "cover_media": 52449,
-      "status": "Published; native video and PDF fixture passed; live QA run 49099220133 pending; archive synchronized.",
-      "archive": "archive/2026/12/2026-12-13-pdf-rotation-22-52435.json"
-    },
+      "date": "2026-12-13",
+      "status": "Published; live mobile and desktop PDF scrolling, decoded audio/video, social widget, three hosted watermark pixel checks passed; synchronized archives.",
+      "pdf_embed": "Google viewer; live touch and wheel verified",
+      "archive": "archive/2026/12/2026-12-13-pdf-rotation-22-52435.json",
+      "qa_archive": "archive/2026/12/2026-12-13-pdf-rotation-22-52435.json",
+      "archive_commit": "75af186238fb38c2d87c3087f0d2b6b2e2064475",
+      "qa_run": 49099220133
+    }
+  ],
+  "pending_publications": [
     {
       "slot": 23,
       "category": "Finance & Markets",
