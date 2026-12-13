@@ -1,0 +1,74 @@
+name: Black Mamba 53273 cover and playback verification
+on:
+  push:
+    paths:
+      - '.github/workflows/bv-53273-super-qa.yml'
+permissions:
+  contents: read
+jobs:
+  cover:
+    runs-on: ubuntu-latest
+    steps:
+      - run: pip install pillow requests
+      - run: |
+          python -u - <<'PY'
+          import requests, io, base64, hashlib
+          from PIL import Image, ImageOps
+          s=requests.Session()
+          s.headers['User-Agent']='BitcoinVersus.tech editorial cover processing (https://bitcoinversus.tech/)'
+          def get(u):
+              r=s.get(u,timeout=35);r.raise_for_status();return r.content
+          src=ImageOps.exif_transpose(Image.open(io.BytesIO(get('https://bitcoinversus.tech/wp-content/uploads/2026/12/kobe-bryant-warming-up-2015-mamba-mentality-1.jpg')))).convert('RGB')
+          mark=get('https://bitcoinversus.tech/wp-content/uploads/2026/11/bitcoinversus-neon-green-black-watermark.png')
+          assert hashlib.sha256(mark).hexdigest()=='2bcd079133f8132731679e12769a855759e117be268fb8e6153f7ee888827248'
+          wm=Image.open(io.BytesIO(mark)).convert('RGB').resize((300,100),Image.Resampling.LANCZOS)
+          canvas=ImageOps.fit(src,(1200,630),method=Image.Resampling.LANCZOS,centering=(0.5,0.20)).quantize(colors=256).convert('RGB')
+          canvas.paste(wm,(0,530))
+          out=io.BytesIO();canvas.save(out,'WEBP',lossless=True,method=4)
+          data=out.getvalue()
+          im=Image.open(io.BytesIO(data)).convert('RGB')
+          assert im.size==(1200,630) and im.crop((0,530,300,630)).tobytes()==wm.tobytes()
+          print('COVER_SHA',hashlib.sha256(data).hexdigest(),len(data))
+          enc=base64.b64encode(data).decode()
+          for i in range(0,len(enc),12000): print('COVERCHUNK:'+enc[i:i+12000])
+          print('COVER_END')
+          PY
+  playback:
+    runs-on: ubuntu-latest
+    steps:
+      - run: pip install requests playwright
+      - run: playwright install --with-deps chromium
+      - run: |
+          python -u - <<'PY'
+          import requests
+          from playwright.sync_api import sync_playwright
+          url='https://bitcoinversus.tech/2026/12/13/black-mamba-theory-kobe-bryant-training-learning-skill-development/'
+          vids=['2EtHt6h_63o','hMqEAlRk-SY']
+          r=requests.get(url,timeout=30);print('PUBLIC',r.status_code,r.url,[(v,v in r.text) for v in vids])
+          for v in vids:
+              q=requests.get('https://www.youtube.com/oembed',params={'url':'https://www.youtube.com/watch?v='+v,'format':'json'},timeout=25)
+              print('OEMBED',v,q.status_code,q.json().get('title') if q.ok else '')
+          with sync_playwright() as p:
+              b=p.chromium.launch(headless=True,args=['--autoplay-policy=no-user-gesture-required'])
+              for width in [1280,390]:
+                  page=b.new_page(viewport={'width':width,'height':900})
+                  try:
+                      resp=page.goto(url,wait_until='domcontentloaded',timeout=45000)
+                      print('BROWSER',width,resp.status if resp else None,'overflow',page.evaluate('document.documentElement.scrollWidth > innerWidth'))
+                      for vid in vids:
+                          try:
+                              f=page.locator('iframe[src*="'+vid+'"]').first
+                              f.scroll_into_view_if_needed(timeout=10000)
+                              fr=f.content_frame
+                              fr.locator('.ytp-large-play-button').click(timeout=10000)
+                              page.wait_for_timeout(5000)
+                              v=fr.locator('video').first
+                              t0=v.evaluate('(v)=>v.currentTime',timeout=5000)
+                              page.wait_for_timeout(3000)
+                              t1=v.evaluate('(v)=>v.currentTime',timeout=5000)
+                              print('PLAYBACK',width,vid,t0,t1,t1-t0>1)
+                          except Exception as e: print('PLAYBACK_UNVERIFIED',width,vid,str(e)[:180])
+                  except Exception as e: print('BROWSER_ERROR',width,str(e)[:180])
+                  page.close()
+              b.close()
+          PY
