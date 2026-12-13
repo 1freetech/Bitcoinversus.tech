@@ -35,36 +35,35 @@
   ],
   "reconciliation_note": "New standalone primary-news ledger created because no existing canonical primary-news cursor file was located. Previous cursor inferred from WordPress #38250 (semiconductors); historical independent-series assignment not confirmed. Other series untouched.",
   "last_confirmed_publication": {
-    "category_number": 12,
-    "category": "Cybersecurity",
-    "wordpress_id": 52029,
-    "title": "Palo Alto Networks Warns of Active PAN-OS Exploit Attempts as More Security Hotfixes Target December 16",
-    "url": "https://bitcoinversus.tech/2026/12/12/palo-alto-pan-os-cve-2026-0342-saml-security-hotfix-december-2026/",
-    "archive": "archive/2026/12/2026-12-12-v15.2-52029-published.json",
-    "archive_blob": "053d79e8506ba4c9b6249f7be0744c9c98454352",
+    "category_number": 11,
+    "category": "Programming",
+    "wordpress_id": 52082,
+    "title": "Go 1.27.5 and 1.26.12 Deliver Security Fixes for HTTP, JSON and MIME Processing",
+    "url": "https://bitcoinversus.tech/2026/12/13/go-1-27-5-1-26-12-security-maintenance-december-2026/",
+    "archive": "archive/2026/12/2026-12-13-v15.4-52082-published.json",
+    "archive_blob": "780f93f43b098a3b582e61facf520cab59a6ee55",
     "archive_exact_readback": true,
     "status": "Published and independently verified",
     "verification": {
       "wordpress_status": "publish",
       "signed_out_http": 200,
       "canonical_match": true,
-      "featured_media": 52030,
+      "featured_media": 52083,
       "three_repository_archives_verified": true,
       "hosted_watermark_exact": true,
-      "official_brightcove_playback_mobile_and_desktop": true,
+      "native_video_playback_mobile_and_desktop": true,
       "horizontal_overflow": false,
-      "preflight_run": 49033801581,
-      "replacement_run": 49034213823,
-      "public_run": 49034362757
+      "public_run": 49100862918,
+      "public_job": 151038418547
     },
     "limitations": [
-      "Initial playback and audio decoding verified, not full-duration playback or independent listening",
-      "Full manual visual/accessibility audit and exhaustive historical duplicate search not established"
+      "Initial playback and decoded audio verified, not independent listening or full-duration viewing",
+      "Manual visual review and exhaustive historical image deduplication not established"
     ]
   },
   "next_category": {
-    "number": 11,
-    "name": "Programming"
+    "number": 10,
+    "name": "Linux, Windows & Software"
   },
   "history": [
     {
@@ -4806,6 +4805,33 @@
         "Initial playback and audio decoding verified, not full-duration playback or independent listening",
         "Full manual visual/accessibility audit and exhaustive historical duplicate search not established"
       ]
+    },
+    {
+      "category_number": 11,
+      "category": "Programming",
+      "wordpress_id": 52082,
+      "title": "Go 1.27.5 and 1.26.12 Deliver Security Fixes for HTTP, JSON and MIME Processing",
+      "url": "https://bitcoinversus.tech/2026/12/13/go-1-27-5-1-26-12-security-maintenance-december-2026/",
+      "archive": "archive/2026/12/2026-12-13-v15.4-52082-published.json",
+      "archive_blob": "780f93f43b098a3b582e61facf520cab59a6ee55",
+      "archive_exact_readback": true,
+      "status": "Published and independently verified",
+      "verification": {
+        "wordpress_status": "publish",
+        "signed_out_http": 200,
+        "canonical_match": true,
+        "featured_media": 52083,
+        "three_repository_archives_verified": true,
+        "hosted_watermark_exact": true,
+        "native_video_playback_mobile_and_desktop": true,
+        "horizontal_overflow": false,
+        "public_run": 49100862918,
+        "public_job": 151038418547
+      },
+      "limitations": [
+        "Initial playback and decoded audio verified, not independent listening or full-duration viewing",
+        "Manual visual review and exhaustive historical image deduplication not established"
+      ]
     }
   ],
   "supplemental_publications": [
@@ -6883,5 +6909,5 @@
     "rule": "No company is categorically excluded, including AWS and Amazon. Historical exclusion records remain factual."
   },
   "direction": "descending",
-  "rotation_status": "Descending #12 Cybersecurity published and independently verified; next #11 Programming."
+  "rotation_status": "Descending #11 Programming published and independently functionally verified; next #10 Linux, Windows & Software."
 }
