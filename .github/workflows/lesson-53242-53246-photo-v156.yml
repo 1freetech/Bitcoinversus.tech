@@ -1,0 +1,59 @@
+name: Prepare five lesson licensed photograph candidates
+on:
+  push:
+    paths: ['.github/workflows/lesson-53242-53246-photo-v156.yml']
+permissions:
+  contents: write
+jobs:
+  assets:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install requests pillow beautifulsoup4
+      - run: |
+          python -u - <<'PY'
+          import requests,io,hashlib,json,os
+          from PIL import Image,ImageOps
+          from bs4 import BeautifulSoup
+          from urllib.parse import quote
+          root='editorial/assets/2026-12-13-53242-53246'
+          os.makedirs(root,exist_ok=True)
+          s=requests.Session();s.headers['User-Agent']='BitcoinVersus.tech editorial educational media (https://bitcoinversus.tech/)'
+          def get(url):
+              r=s.get(url,timeout=20);r.raise_for_status();return r.content
+          markraw=get('https://bitcoinversus.tech/wp-content/uploads/2026/11/bitcoinversus-neon-green-black-watermark.png')
+          assert hashlib.sha256(markraw).hexdigest()=='2bcd079133f8132731679e12769a855759e117be268fb8e6153f7ee888827248'
+          mark=Image.open(io.BytesIO(markraw)).convert('RGB').resize((300,100),Image.Resampling.LANCZOS)
+          items={53242:['I2C logic analyzer','I2C bus oscilloscope'],53243:['STM32 development board','digital signal processor evaluation board'],53244:['Bank of England Threadneedle Street photograph','Ayr Scotland bank building photograph'],53245:['Forth Bridge cantilever railway bridge photograph','Forth Bridge steel cantilever closeup'],53246:['aluminium smelter potline photograph','Hall Heroult aluminum electrolysis cell photograph']}
+          manifest=[]
+          for pid,terms in items.items():
+              for role,term in zip(('cover','context'),terms):
+                  try:
+                      r=s.get('https://commons.wikimedia.org/w/api.php',params={'action':'query','generator':'search','gsrsearch':term+' filetype:bitmap','gsrnamespace':6,'gsrlimit':8,'prop':'imageinfo','iiprop':'url|extmetadata','iiurlwidth':1280,'format':'json'},timeout=25);r.raise_for_status()
+                      rows=sorted(r.json().get('query',{}).get('pages',{}).values(),key=lambda x:x.get('index',999))
+                      for row in rows:
+                          try:
+                              name=row['title'].removeprefix('File:')
+                              if any(x in name.lower() for x in ['diagram','schematic','chart','drawing','logo','map','plot','graph']):continue
+                              info=row['imageinfo'][0];meta=info['extmetadata']
+                              clean=lambda k:BeautifulSoup(meta.get(k,{}).get('value',''),'html.parser').get_text(' ',strip=True)
+                              author=clean('Artist');lic=clean('LicenseShortName');licurl=clean('LicenseUrl')
+                              if not author or not any(x in lic for x in ['CC BY','CC0','Public domain']):continue
+                              if any(x['source']==info['descriptionurl'] for x in manifest):continue
+                              src=get(info.get('thumburl',info['url']));im=Image.open(io.BytesIO(src))
+                              if min(im.size)<400:continue
+                              im=ImageOps.fit(ImageOps.exif_transpose(im).convert('RGB'),(1200,630),method=Image.Resampling.LANCZOS);im.paste(mark,(0,530))
+                              fn=f'{root}/{pid}-{role}.webp';im.save(fn,format='WEBP',quality=89,method=6)
+                              record=dict(id=pid,role=role,file=fn,title=name,source=info['descriptionurl'],author=author,license=lic,license_url=licurl,description=clean('ImageDescription')[:500],sha256=hashlib.sha256(open(fn,'rb').read()).hexdigest(),size=[1200,630]);manifest.append(record);print('MEDIA '+json.dumps(record),flush=True);break
+                          except Exception as e:print('CANDIDATE_FAIL',pid,role,str(e),flush=True)
+                  except Exception as e:print('SEARCH_FAIL',pid,role,str(e),flush=True)
+          json.dump(manifest,open(root+'/manifest.json','w'),indent=2)
+          PY
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add editorial/assets/2026-12-13-53242-53246
+          git commit -m "Prepare five lesson photo candidates for editorial review"
+          git pull --rebase
+          git push
