@@ -1,0 +1,64 @@
+name: BV seven infrastructure covers and source checks
+on:
+  push:
+    paths: ['.github/workflows/bv-52970-52976-covers.yml']
+permissions:
+  contents: write
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: pip install requests pillow beautifulsoup4
+      - run: |
+          python -u - <<'PY'
+          import requests,io,hashlib,pathlib
+          from PIL import Image,ImageOps
+          from bs4 import BeautifulSoup
+          def get(u):
+              r=requests.get(u,timeout=25);r.raise_for_status();return r.content
+          base='https://bitcoinversus.tech/wp-content/uploads/2026/'
+          wm=Image.open(io.BytesIO(get(base+'11/bitcoinversus-neon-green-black-watermark.png'))).convert('RGB').resize((180,60),Image.Resampling.LANCZOS)
+          sources={52970:'12/tesla-nvidia-gpu-cluster-chrisdag-2009.jpg',52971:'12/46221-context-photo.jpg',52972:'11/lf-energy-grid-planning-transmission-substation.jpg',52973:'12/43554-context-photo.jpg',52974:'10/chehalis-natural-gas-combined-cycle-steven-sandoval-2020-ccby-sa4.jpg',52975:'12/47543-data-center-source-photo.jpg',52976:'12/48305-context-photo.jpg'}
+          hashes=set()
+          for ident,src in sources.items():
+              im=Image.open(io.BytesIO(get(base+src))).convert('RGB')
+              # Reserve a separate black credit/branding margin rather than obscure the source photograph.
+              cover=Image.new('RGB',(1200,630),'black')
+              photo=ImageOps.fit(im,(1200,550),method=Image.Resampling.LANCZOS,centering=(.5,.45))
+              cover.paste(photo,(0,0));cover.paste(wm,(16,554))
+              out=pathlib.Path(f'archive/2026/12/13/bv-{ident}-unique-canonical-cover.webp')
+              out.parent.mkdir(parents=True,exist_ok=True);cover.save(out,'WEBP',lossless=True,method=6)
+              h=hashlib.sha256(out.read_bytes()).hexdigest()
+              chk=Image.open(out)
+              assert chk.size==(1200,630) and chk.format=='WEBP' and chk.convert('RGB').crop((16,554,196,614)).tobytes()==wm.tobytes() and h not in hashes
+              hashes.add(h);print('COVER',ident,im.size,h,flush=True)
+          urls=['https://arxiv.org/abs/2612.15332','https://arxiv.org/abs/2612.06812','https://loadfactornews.com/readings/2026/12/11/crusoe-spp-er27-577-er27-578-phased-campus-40-year-term-pals-bid-cap/','https://www.sec.gov/Archives/edgar/data/1004980/000100498026000056/q326earningspresentation.htm','https://ir.diamondbackenergy.com/news-releases/news-release-details/vistra-diamondback-energy-and-helix-digital-infrastructure','https://arxiv.org/abs/2611.24506','https://arxiv.org/abs/2611.26572']
+          for u in urls:
+              try:
+                  r=requests.get(u,timeout=15);print('SOURCE',r.status_code,u,flush=True)
+              except Exception as e:print('SOURCE_ERROR',u,str(e),flush=True)
+          for u in ['https://www.ll.mit.edu/impact/world-leader-interactive-supercomputing','https://www.cleanegroup.org/webinar/the-ai-power-problem/','https://www.pge.com/en/newsroom/currents/hometowns/your-energy-dollars-at-work--see-how-we-re-powering-what-s-next-.html','https://vistracorp.com/a-new-era-for-vistras-coleto-creek-power-plant/','https://www.caiso.com/stakeholder/training/western-energy-markets']:
+              try:
+                  r=requests.get(u,timeout=15);s=BeautifulSoup(r.text,'html.parser')
+                  print('VIDEO_SOURCE',r.status_code,u,flush=True)
+                  for t in s.find_all(['iframe','video','source','a']):
+                      v=t.get('src') or t.get('href') or t.get('data-src') or ''
+                      if any(k in v.lower() for k in ['youtube.com/watch','youtube.com/embed','youtu.be/','.mp4','player.vimeo','brightcove']):print('VIDEO_CANDIDATE',v[:350],flush=True)
+              except Exception as e:print('VIDEO_SOURCE_ERROR',u,str(e),flush=True)
+          PY
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add archive/2026/12/13/bv-5297{0,1,2,3,4,5,6}-unique-canonical-cover.webp
+          git commit -m "Archive seven contextual licensed canonical covers"
+          for attempt in 1 2 3 4 5; do
+            git fetch origin main
+            git rebase origin/main
+            if git push origin HEAD:main; then exit 0; fi
+            sleep 2
+          done
+          exit 1
