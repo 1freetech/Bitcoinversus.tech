@@ -11,6 +11,7 @@ jobs:
       - run: |
           python -u - <<'PY'
           import requests, hashlib, io, json, re
+          from urllib.parse import unquote, urlsplit
           from PIL import Image
           from bs4 import BeautifulSoup
           ids=[53400,53402,53970,53971,53973]
@@ -28,10 +29,12 @@ jobs:
                   m=s.get(f"https://bitcoinversus.tech/wp-json/wp/v2/media/{d['featured_media']}",timeout=20);m.raise_for_status()
                   u=m.json()['source_url'];body=BeautifulSoup(saved[i]['content'],'html.parser').find('figure',class_='wp-block-image').img['src']
                   assets=[]
+                  imgs=[str(t) for t in h.find_all('img')]
+                  print('IMAGE_MARKUP',i,[t[:1000] for t in imgs if 'context-v' in t or 'wp-image-' in t],flush=True)
                   for role,url in [('cover',u),('context',body)]:
                       a=s.get(url,timeout=20);a.raise_for_status();im=Image.open(io.BytesIO(a.content));im.load()
                       digest=hashlib.sha256(a.content).hexdigest()
-                      assets.append(dict(role=role,status=a.status_code,hash=digest,exact=digest==expected[(i,role)]['sha256'],size=im.size,format=im.format,ref=url in p.text))
+                      assets.append(dict(role=role,status=a.status_code,hash=digest,exact=digest==expected[(i,role)]['sha256'],size=im.size,format=im.format,ref=(url in p.text or urlsplit(url).path in unquote(p.text))))
                   vids=sorted(set(re.findall(r'youtube.com/watch\?v=([\w-]+)',saved[i]['content'])))
                   out=dict(id=i,api=r.status_code,page=p.status_code,status=d['status'],url=d['link'],canonical=canonical.get('href') if canonical else None,cover=d['featured_media'],assets=assets,headline=h.find('h1').get_text(' ',strip=True) if h.find('h1') else None,videos={v:v in p.text for v in vids})
                   print('PUBLIC',json.dumps(out),flush=True);results.append(out)
