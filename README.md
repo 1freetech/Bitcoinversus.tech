@@ -151,6 +151,10 @@ Apply [Master Rotation System v12.0](https://github.com/1freetech/Bitcoinversus.
 [Quantum Computing & Technology amendment](editorial/QUANTUM_ROTATION_AMENDMENT_V14.1.md): add #29 to the primary and reverse technology sequences, retaining existing category numbers, cursors, history and independent schedules. The primary sequence now wraps #29 → #0 in forward traversal. This amendment supersedes earlier wrap-at-28 instructions.
 
 
-## Current editorial governance — December 13, 2026 (v15.9 FULL)
+## Historical editorial governance — December 13, 2026 (v15.9 FULL)
 
-Apply [Master Recursive Learning & Content Engineer v15.9 FULL](editorial/MASTER_RECURSIVE_LEARNING_CONTENT_ENGINEER_V15.9_FULL.md) as the current consolidated operating specification. It supersedes conflicting historical governance and rotation descriptions above; retain all compatible policies, independent live cursors, archives and schedules. Section 51 governs LinkedIn professional content distribution; Section 50 preserves the previous editor corrections and cumulative regression prevention. This documentation update does not change live site settings or deployment configuration.
+Apply [Master Recursive Learning & Content Engineer v15.9 FULL](editorial/MASTER_RECURSIVE_LEARNING_CONTENT_ENGINEER_V15.9_FULL.md) as the previous consolidated operating specification. It supersedes conflicting historical governance and rotation descriptions above; retain all compatible policies, independent live cursors, archives and schedules. Section 51 governs LinkedIn professional content distribution; Section 50 preserves the previous editor corrections and cumulative regression prevention. This documentation update does not change live site settings or deployment configuration.
+
+## Current editorial governance — December 13, 2026 (v16.0 FULL)
+
+Apply [Master Recursive Learning & Content Engineer v16.0 FULL](editorial/MASTER_RECURSIVE_LEARNING_CONTENT_ENGINEER_V16.0_FULL.md) as the current consolidated operating specification. Section 52 controls the latest cumulative editorial corrections, Shakespeare lesson discontinuation, ranked multimedia, exact-revision verification and batch recovery; Section 51 preserves LinkedIn professional distribution. Retain all compatible earlier rules, historical versions, independent live cursors and schedules. Documentation update only; live publication, curriculum registry, automation and deployment settings are not changed by this commit.
