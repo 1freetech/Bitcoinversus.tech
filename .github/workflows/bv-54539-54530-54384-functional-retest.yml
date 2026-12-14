@@ -45,8 +45,10 @@ jobs:
                           # Isolated fixture of exact server-rendered draft body. Not a live article.
                           page.set_content('<meta name="viewport" content="width=device-width, initial-scale=1"><style>body{margin:16px;font:16px Arial}figure{margin:12px 0}img,iframe{max-width:100%}</style>'+row['html'],wait_until='domcontentloaded',timeout=18000)
                           log('FIXTURE',id=row['id'],width=width,overflow=page.evaluate('document.documentElement.scrollWidth>innerWidth'),iframe_count=page.locator('iframe').count())
-                          for fr in page.frames:
-                              if 'youtube.com/embed/' not in fr.url:continue
+                          page.wait_for_timeout(5500)
+                log('FRAME_URLS',id=row['id'],width=width,urls=[f.url for f in page.frames])
+                for fr in page.frames:
+                              if 'youtube.com/embed/' not in fr.url and 'youtube-nocookie.com/embed/' not in fr.url:continue
                               result={'id':row['id'],'width':width,'url':fr.url,'time_advanced':False}
                               try:
                                   v=fr.locator('video').first;v.wait_for(state='attached',timeout=6000)
