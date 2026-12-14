@@ -1,0 +1,49 @@
+name: 54033 alternative video playback recovery
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/bv-54033-video-recovery.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright requests beautifulsoup4
+      - run: python -m playwright install --with-deps chromium
+      - run: |
+          python -u - <<'PY'
+          import json,requests
+          from playwright.sync_api import sync_playwright
+          from bs4 import BeautifulSoup
+          cbs='https://www.cbsnews.com/sacramento/video/gov-gavin-newsom-issues-executive-order-advancing-emergency-ai-shutoff/'
+          try:
+              r=requests.get(cbs,timeout=20);s=BeautifulSoup(r.text,'html.parser')
+              print('CBS_META',r.status_code,[(m.get('property'),m.get('content')) for m in s.select('meta[property^="og:video"]')])
+              for sc in s.select('script[type="application/ld+json"]'):
+                  if 'VideoObject' in sc.text: print('CBS_SCHEMA',sc.text[:2500])
+          except Exception as e: print('CBS_META_ERROR',e)
+          with sync_playwright() as p:
+              b=p.chromium.launch(headless=True,args=['--autoplay-policy=no-user-gesture-required'])
+              for width in (1200,390):
+                  for label,url in [('current','https://www.youtube.com/embed/Pz4dGj63iwA?autoplay=1&mute=1'),('prior_context','https://www.youtube.com/embed/Yx3FkOYCMlM?autoplay=1&mute=1'),('cbs',cbs)]:
+                      page=b.new_page(viewport={'width':width,'height':900})
+                      try:
+                          page.goto(url,referer='https://bitcoinversus.tech/',wait_until='domcontentloaded',timeout=25000)
+                          for selector in ['button:has-text("Accept All")','button:has-text("Accept all")','.ytp-large-play-button','button[aria-label="Play"]']:
+                              try: page.locator(selector).first.click(timeout=1500)
+                              except Exception: pass
+                          page.wait_for_timeout(3500)
+                          a=[]
+                          for f in page.frames:
+                              try:
+                                  a.extend(f.evaluate("() => Array.from(document.querySelectorAll('video')).map(v=>({time:v.currentTime,ready:v.readyState,paused:v.paused,w:v.videoWidth,h:v.videoHeight,audio:v.webkitAudioDecodedByteCount||0}))"))
+                              except Exception: pass
+                          print('BV_RECOVERY '+json.dumps(dict(label=label,width=width,url=url,video=a,body=page.locator('body').inner_text(timeout=3000)[:250])))
+                      except Exception as e: print('BV_RECOVERY_ERROR',label,width,str(e))
+                      page.close()
+              b.close()
+          PY
