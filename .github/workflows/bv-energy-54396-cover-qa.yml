@@ -20,7 +20,7 @@ jobs:
           import requests,io,hashlib,base64,json,os
           from urllib.parse import quote
           from PIL import Image,ImageOps
-          files=json.loads('{"39687":"energy-windkraft-2011-source.jpg","54396":"energy-ormat-steamboat-2008-source.jpg","54397":"energy-combined-cycle-2013-source.jpg","54398":"energy-flare-usgs-2014-source.jpg","54399":"energy-tianjin-power-2010-source.jpg","54401":"energy-dangote-lagos-2026-source.jpg","54403":"energy-hytone-usda-2024-source.jpg"}')
+          files=json.loads('{"54401":"energy-dangote-lagos-2026-source.jpg","54403":"energy-hytone-usda-2024-source.jpg"}')
           os.makedirs('energy-covers',exist_ok=True)
           def get(url):
               r=requests.get(url,headers={'User-Agent':'BitcoinVersus editorial cover validation (bitcoinversus.tech)'},timeout=25);r.raise_for_status();return r.content
@@ -35,9 +35,13 @@ jobs:
                   canvas=Image.new('RGB',(1200,630),'black')
                   pic=ImageOps.fit(original,(1200,538),Image.Resampling.LANCZOS)
                   canvas.paste(pic,(0,0));canvas.paste(mark,(16,554))
-                  out=io.BytesIO();canvas.save(out,'WEBP',lossless=True,method=4);data=out.getvalue()
+                  out=io.BytesIO();canvas.save(out,'WEBP',quality=92,method=6);data=out.getvalue()
                   check=Image.open(io.BytesIO(data)).convert('RGB')
-                  assert check.size==(1200,630) and check.crop((16,554,196,614)).tobytes()==mark.tobytes()
+                  assert check.size==(1200,630)
+                  from PIL import ImageChops,ImageStat
+                  diff=ImageStat.Stat(ImageChops.difference(check.crop((16,554,196,614)),mark)).mean
+                  assert max(diff)<6, diff
+                  print('BV_WATERMARK_DIFF '+key+' '+str(diff),flush=True)
                   open('energy-covers/'+key+'.webp','wb').write(data)
                   print('BV_META '+json.dumps({'id':key,'source':url,'source_sha256':hashlib.sha256(source).hexdigest(),'sha256':hashlib.sha256(data).hexdigest(),'size':[1200,630]}),flush=True)
                   b64=base64.b64encode(data).decode()
