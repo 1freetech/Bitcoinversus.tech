@@ -1,0 +1,28 @@
+name: Ten lesson final post-repair public verification
+on:
+  push:
+    paths: ['.github/workflows/ten-lessons-v159-final-repair-verification.yml']
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install requests beautifulsoup4
+      - run: |
+          python -u - <<'PY'
+          import requests,json,re
+          from bs4 import BeautifulSoup
+          from urllib.parse import urlsplit
+          posts=json.load(open('editorial/archives/2026/12/2026-12-13-ten-lessons-v15.9-post-publication-media-repair.json'))['posts']
+          for p in posts:
+              a=requests.get(p['link'],timeout=20);a.raise_for_status();h=BeautifulSoup(a.content,'html.parser')
+              d=requests.get(f"https://bitcoinversus.tech/wp-json/wp/v2/posts/{p['id']}",timeout=20);d.raise_for_status();q=d.json()
+              exp=re.findall(r'<a href="(https://www.youtube.com/watch\?v=[\w-]+)">Watch on YouTube</a>',p['content'])
+              live=[x.get('href') for x in h.find_all('a') if x.get_text(strip=True)=='Watch on YouTube']
+              alt=BeautifulSoup(p['content'],'html.parser').find('figure',class_='wp-block-image').img['alt']
+              img=next((x for x in h.find_all('img') if x.get('alt')==alt),None)
+              canonical=h.find('link',rel='canonical')
+              result=dict(id=p['id'],page=a.status_code,api=d.status_code,status=q['status'],cover=q['featured_media'],canonical=canonical.get('href') if canonical else None,links=sum(u in live for u in exp),alt_match=img is not None,video_refs=sum(urlsplit(u).query.split('=')[1] in a.text for u in exp))
+              print('FINAL',json.dumps(result),flush=True)
+              assert result['links']==3 and result['alt_match'] and result['video_refs']==3 and q['status']=='publish' and q['featured_media']==p['featured_media'] and result['canonical']==p['link']
+          PY
