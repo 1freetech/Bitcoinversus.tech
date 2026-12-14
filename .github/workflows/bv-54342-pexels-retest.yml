@@ -1,0 +1,57 @@
+name: BV 54342 Pexels cover retest
+on:
+  push:
+    paths:
+      - '.github/workflows/bv-54342-pexels-retest.yml'
+permissions:
+  contents: read
+jobs:
+  cover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - run: pip install requests pillow
+      - run: |
+          python - <<'PY'
+          import requests,io,hashlib,base64
+          from PIL import Image,ImageOps
+          def get(url):
+              r=requests.get(url,timeout=20);r.raise_for_status();return r.content
+          url='https://images.pexels.com/photos/5980739/pexels-photo-5980739.jpeg?auto=compress&cs=tinysrgb&w=1600'
+          raw=get(url)
+          mark=Image.open(io.BytesIO(get('https://bitcoinversus.tech/wp-content/uploads/2026/11/bitcoinversus-neon-green-black-watermark.png'))).convert('RGB').resize((180,60),Image.Resampling.LANCZOS)
+          im=ImageOps.fit(ImageOps.exif_transpose(Image.open(io.BytesIO(raw))).convert('RGB'),(1200,630),method=Image.Resampling.LANCZOS)
+          tmp=io.BytesIO();im.save(tmp,'WEBP',quality=75,method=6);im=Image.open(io.BytesIO(tmp.getvalue())).convert('RGB')
+          im.paste(mark,(16,554));out=io.BytesIO();im.save(out,'WEBP',lossless=True,method=6);data=out.getvalue()
+          test=Image.open(io.BytesIO(data)).convert('RGB')
+          assert test.size==(1200,630) and test.crop((16,554,196,614)).tobytes()==mark.tobytes()
+          print('ASSET_META',len(data),hashlib.sha256(data).hexdigest(),hashlib.sha256(raw).hexdigest(),flush=True)
+          b64=base64.b64encode(data).decode()
+          for i in range(0,len(b64),2400):print(f'ASSET_DATA {i//2400:05d} {b64[i:i+2400]}',flush=True)
+          PY
+  playback:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: pip install playwright
+      - run: playwright install chromium
+      - run: |
+          python - <<'PY'
+          import asyncio
+          from playwright.async_api import async_playwright
+          async def main():
+              async with async_playwright() as p:
+                  b=await p.chromium.launch(headless=True,args=['--autoplay-policy=no-user-gesture-required'])
+                  async def check(w):
+                      page=await b.new_page(viewport={'width':w,'height':800})
+                      try:
+                          await page.goto('https://www.youtube.com/embed/PR2mxuk2Srk?autoplay=1&mute=1',timeout=20000)
+                          try: await page.locator('.ytp-large-play-button').click(timeout=4000)
+                          except: pass
+                          await page.wait_for_timeout(10000)
+                          print('PLAYER',w,await page.evaluate("() => Array.from(document.querySelectorAll('video')).map(v=>({time:v.currentTime,ready:v.readyState,audio:v.webkitAudioDecodedByteCount||0}))"),(await page.locator('body').inner_text())[:400],flush=True)
+                      except Exception as e:print('PLAYER_ERROR',w,str(e),flush=True)
+                      await page.close()
+                  await asyncio.gather(check(390),check(1280));await b.close()
+          asyncio.run(main())
+          PY
