@@ -33,10 +33,11 @@
     "Autonomous Driving"
   ],
   "cursor": {
-    "last_verified_publication": 52435,
-    "next_slot": 23,
-    "next_category": "Finance & Markets",
-    "status": "Slot 22 verified and archived; slot 23 reserved draft #52436 held for video playback."
+    "last_verified_publication": 53009,
+    "next_slot": 25,
+    "next_category": "Sports & Technology",
+    "status": "Slots 23–24 published and signed-out server verified, three exact archives and LieTracker updated; full functional QA remains open. Next unpublished slot 25, existing draft 53010.",
+    "last_full_functional_qa_publication": 52435
   },
   "rules": [
     "Before every PDF story review current WordPress features, LieTracker and all current editorial rules; reconcile the saved PDF cursor with actual verified publications. Never reset other rotations.",
@@ -409,17 +410,31 @@
       "qa_archive": "archive/2026/12/2026-12-13-pdf-rotation-22-52435.json",
       "archive_commit": "75af186238fb38c2d87c3087f0d2b6b2e2064475",
       "qa_run": 49099220133
-    }
-  ],
-  "pending_publications": [
+    },
     {
       "slot": 23,
       "category": "Finance & Markets",
       "post_id": 52436,
-      "source": "https://www.bis.org/publications/working-paper-1405-ai-misalignment-and-limits-market-discipline",
+      "url": "https://bitcoinversus.tech/2026/12/13/bis-ai-misalignment-market-discipline-computing-capacity-december-2026/",
+      "source": "https://www.bis.org/publications/working-paper-1405-ai-misalignment-and-limits-market-discipline.pdf",
       "cover_media": 52450,
-      "status": "Draft; 83-page PDF fixture passed; two video sources failed playback; archive synchronized.",
-      "archive": "editorial/drafts/2026-12-13-pdf-slot-23-52436-super-qa.json"
+      "date": "2026-12-13",
+      "status": "Published; public HTTP 200 and canonical verified; outstanding functional QA recorded, not full Super QA",
+      "archive": "archive/2026/12/2026-12-13-pdf-rotation-23-24-52436-53009.json",
+      "archive_commit": "c4372a92e62c32448346d0c884314bdd9cff2faa"
+    },
+    {
+      "slot": 24,
+      "category": "Business & Industry",
+      "post_id": 53009,
+      "url": "https://bitcoinversus.tech/2026/12/13/deepwork-306-task-enterprise-browser-agent-benchmark-december-2026/",
+      "source": "https://arxiv.org/pdf/2612.08483",
+      "cover_media": 54210,
+      "date": "2026-12-13",
+      "status": "Published; public HTTP 200 and canonical verified; outstanding functional QA recorded, not full Super QA",
+      "archive": "archive/2026/12/2026-12-13-pdf-rotation-23-24-52436-53009.json",
+      "archive_commit": "c4372a92e62c32448346d0c884314bdd9cff2faa"
     }
-  ]
+  ],
+  "pending_publications": []
 }
