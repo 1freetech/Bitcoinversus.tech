@@ -1,0 +1,25 @@
+name: Five forward lessons v15.9 licensed photo discovery
+on:
+  push:
+    paths: ['.github/workflows/five-forward-lessons-54124-54130-v159-photo-discovery.yml']
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    steps:
+      - run: pip install requests beautifulsoup4 pillow
+      - run: |
+          python -u - <<'PY'
+          import requests,json
+          from bs4 import BeautifulSoup
+          s=requests.Session();s.headers['User-Agent']='BitcoinVersus.tech educational editorial media (https://bitcoinversus.tech/)'
+          qs={54124:['Linux terminal laptop workstation photograph','server rack network technician photograph'],54125:['computer workstation dual monitors photograph','network switch equipment photograph'],54126:['library card catalogue drawer photograph','server cabinet numbered labels photograph'],54128:['computer web development workstation photograph','physical computer keyboard photograph'],54130:['Shakespeare Globe theatre stage photograph','theatre stage empty photograph']}
+          for i,queries in qs.items():
+              for role,q in zip(['cover','context'],queries):
+                  r=s.get('https://commons.wikimedia.org/w/api.php',params={'action':'query','generator':'search','gsrsearch':q+' filetype:bitmap','gsrnamespace':6,'gsrlimit':8,'prop':'imageinfo','iiprop':'url|extmetadata','iiurlwidth':1280,'format':'json'},timeout=20)
+                  try:
+                      for p in r.json()['query']['pages'].values():
+                          info=p['imageinfo'][0];m=info['extmetadata'];clean=lambda k:BeautifulSoup(m.get(k,{}).get('value',''),'html.parser').get_text(' ',strip=True)
+                          lic=clean('LicenseShortName')
+                          if any(t in lic for t in ['CC BY','CC0','Public domain']) and 'NC' not in lic and 'ND' not in lic:print('CANDIDATE',i,role,json.dumps({'title':p['title'],'description':clean('ImageDescription')[:220],'license':lic,'author':clean('Artist')[:120]}),flush=True)
+                  except Exception as e:print('SEARCH',i,role,repr(e),flush=True)
+          PY
