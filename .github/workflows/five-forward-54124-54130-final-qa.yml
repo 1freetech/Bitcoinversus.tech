@@ -28,7 +28,7 @@ jobs:
                   try:
                       r=requests.get(u,timeout=18);r.raise_for_status();d=hashlib.sha256(r.content).hexdigest();im=Image.open(io.BytesIO(r.content));im.load()
                       print('ASSET',i,role,r.status_code,im.size,im.format,'exact',d==expected[(i,role)]['sha256'],d,flush=True)
-                                        scores=cv2.matchTemplate(np.asarray(im.convert('RGB')),template,cv2.TM_CCOEFF_NORMED); _,peak,_,pos=cv2.minMaxLoc(scores);print('WATERMARK',i,role,round(peak,3),pos,flush=True)
+                      scores=cv2.matchTemplate(np.asarray(im.convert('RGB')),template,cv2.TM_CCOEFF_NORMED); _,peak,_,pos=cv2.minMaxLoc(scores); scores[max(0,pos[1]-70):pos[1]+71,max(0,pos[0]-240):pos[0]+241]=-1; print('WATERMARK',i,role,round(peak,3),pos,'secondary',round(float(scores.max()),3),flush=True)
                   except Exception as e: print('ASSET_FAIL',i,role,repr(e),flush=True)
               for u in sorted(set(re.findall(r'https://bitcoinversus.tech/2026/\d+/\d+/[^"\s<]+',p['content']))):
                   try: print('LINK',i,requests.get(u,timeout=15).status_code,u,flush=True)
@@ -37,7 +37,7 @@ jobs:
                   try:
                       r=requests.get('https://www.youtube.com/oembed',params={'url':u,'format':'json'},timeout=12);print('OEMBED',i,r.status_code,u,r.json().get('title') if r.ok else '',flush=True)
                   except Exception as e: print('OEMBED_FAIL',i,u,repr(e),flush=True)
-                        for u in sorted(set(re.findall(r'https://www.reddit.com/[^"\s<]+',p['content']))):
+              for u in sorted(set(re.findall(r'https://www.reddit.com/[^"\s<]+',p['content']))):
                   try: print('SOCIAL',i,requests.get(u,timeout=12).status_code,u,flush=True)
                   except Exception as e: print('SOCIAL_FAIL',i,repr(e),flush=True)
           with concurrent.futures.ThreadPoolExecutor(max_workers=5) as ex: list(ex.map(verify,posts))
