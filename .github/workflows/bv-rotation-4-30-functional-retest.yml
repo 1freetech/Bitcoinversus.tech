@@ -1,0 +1,116 @@
+name: BV rotation 4-30 functional retest
+on:
+  push:
+    paths:
+      - '.github/workflows/bv-rotation-4-30-functional-retest.yml'
+permissions:
+  contents: read
+jobs:
+  qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      matrix:
+        id: [54027,52860,54342,54382,54383,54373,54384]
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install requests pillow beautifulsoup4 playwright
+      - run: python -m playwright install chromium
+      - name: Independent media and browser checks
+        env:
+          POST_ID: ${{ matrix.id }}
+        run: |
+          python - <<'PY'
+          import os,json,requests,hashlib,io,threading,time
+          from http.server import HTTPServer,BaseHTTPRequestHandler
+          from PIL import Image
+          from bs4 import BeautifulSoup
+          from playwright.sync_api import sync_playwright
+          data=json.load(open("qa/drafts/2026-12-14-v159-rotation4-30-browser-input.json"))
+          def find(o):
+              if isinstance(o,dict):
+                  if str(o.get("id",o.get("post_id","")))==os.environ["POST_ID"]: return o
+                  for v in o.values():
+                      r=find(v)
+                      if r:return r
+              if isinstance(o,list):
+                  for v in o:
+                      r=find(v)
+                      if r:return r
+          row=find(data)
+          print("INPUT",json.dumps(row,default=str)[:1000],flush=True)
+          if not row: raise Exception("snapshot missing")
+          def extract(o):
+              if isinstance(o,dict):
+                  for k in ("raw","content","body","html"):
+                      v=o.get(k)
+                      if isinstance(v,str) and "<" in v:return v
+                      if isinstance(v,dict):
+                          r=extract(v)
+                          if r:return r
+                  for v in o.values():
+                      if isinstance(v,dict):
+                          r=extract(v)
+                          if r:return r
+              return ""
+          raw=extract(row)
+          if not raw: raise Exception("raw missing")
+          status=row.get("status")
+          url=row.get("link") or row.get("url")
+          if isinstance(url,dict):url=url.get("raw")
+          soup=BeautifulSoup(raw,"html.parser")
+          import re
+          for match in re.finditer(r"(?:youtube\.com/watch\?v=|youtu\.be/)([A-Za-z0-9_-]{11})",raw):
+              vid=match.group(1)
+              f=soup.new_tag("iframe",src="https://www.youtube.com/embed/"+vid+"?enablejsapi=1&origin=http%3A%2F%2F127.0.0.1%3A8765",width="560",height="315",allow="autoplay; encrypted-media; picture-in-picture",referrerpolicy="strict-origin-when-cross-origin")
+              soup.append(f)
+              break
+          class Handler(BaseHTTPRequestHandler):
+              def do_GET(self):
+                  self.send_response(200);self.send_header("Content-Type","text/html; charset=utf-8");self.end_headers()
+                  self.wfile.write(('<meta name="viewport" content="width=device-width, initial-scale=1"><style>body{max-width:800px;margin:auto;padding:16px}img,iframe{max-width:100%;height:auto}iframe{height:315px}</style>'+str(soup)).encode())
+          srv=HTTPServer(("127.0.0.1",8765),Handler)
+          threading.Thread(target=srv.serve_forever,daemon=True).start()
+          target=url if status=="publish" and isinstance(url,str) and url.startswith("http") else "http://127.0.0.1:8765"
+          print("TARGET",target,flush=True)
+          if target.startswith("https"):
+              rr=requests.get(target,timeout=20);print("HTTP",rr.status_code,flush=True)
+          for img in soup.select("img[src]"):
+              try:
+                  rr=requests.get(img["src"],timeout=15); im=Image.open(io.BytesIO(rr.content));im.load()
+                  print("ASSET",img["src"],rr.status_code,im.size,im.format,hashlib.sha256(rr.content).hexdigest(),flush=True)
+              except Exception as e: print("ASSET_ERROR",str(e),flush=True)
+          with sync_playwright() as p:
+              browser=p.chromium.launch(headless=True)
+              for width in (390,1200):
+                  page=browser.new_page(viewport={"width":width,"height":850})
+                  try:
+                      page.goto(target,wait_until="domcontentloaded",timeout=25000)
+                      page.wait_for_timeout(1800)
+                      print("LAYOUT",width,page.evaluate("({width:innerWidth,scroll:document.documentElement.scrollWidth,images:[...document.images].map(i=>({loaded:i.complete&&i.naturalWidth>0,src:i.currentSrc})),iframes:[...document.querySelectorAll('iframe')].map(i=>i.src)})"),flush=True)
+                      for el in page.locator("iframe").all():
+                          src=el.get_attribute("src") or ""
+                          if "youtube" not in src:continue
+                          el.scroll_into_view_if_needed(timeout=5000)
+                          frame=el.content_frame
+                          try: frame.locator(".ytp-large-play-button").click(timeout=5000)
+                          except Exception as e: print("PLAY_CLICK",str(e)[:180],flush=True)
+                          page.wait_for_timeout(4000)
+                          frames=[f for f in page.frames if "youtube" in f.url]
+                          for f in frames:
+                              try:
+                                  print("PLAYER",width,f.url,f.evaluate("()=>{let v=document.querySelector('video');return v?{t:v.currentTime,ready:v.readyState,w:v.videoWidth,audio:v.webkitAudioDecodedByteCount,paused:v.paused,error:v.error?.message}:null}"),flush=True)
+                              except Exception as e:print("PLAYER_ERROR",str(e)[:180],flush=True)
+                          break
+                      page.screenshot(path=f"qa-{os.environ['POST_ID']}-{width}.png",full_page=False,timeout=10000)
+                  except Exception as e:print("BROWSER_ERROR",width,str(e)[:400],flush=True)
+                  finally:page.close()
+              browser.close()
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: browser-${{ matrix.id }}
+          path: qa-*.png
+          if-no-files-found: ignore
