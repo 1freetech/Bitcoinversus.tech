@@ -1,0 +1,43 @@
+name: Top 7 licensed photo preparation
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/bv-54388-54390-photos.yml']
+permissions:
+  contents: read
+jobs:
+  covers:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      matrix:
+        post: [54388,54389,54390]
+    steps:
+      - run: pip install requests pillow opencv-python-headless beautifulsoup4
+      - env:
+          POST: ${{ matrix.post }}
+        run: |
+          python -u - <<'PY'
+          import requests,io,hashlib,urllib.parse,base64,json,os,cv2,numpy as np
+          from PIL import Image,ImageOps
+          k=os.environ['POST'];names={"54388":["PlayStation-Vita-1101-FL.png","Sony-PlayStation-TV-Motherboard-Flat-Top.jpg"],"54389":["Steel Animation Hands with Aluminum Wire Fingers – Armature Puppet (2021).jpg","Armature Puppet – Winder System Tiny XY Axis V2 Aluminium 2021.png"],"54390":["Manu Ginobili Spurs-Magic011.jpg","Lipofsky-Kevin McHale (high quality) original.jpg"]}[k]
+          def get(u):
+              r=requests.get(u,timeout=35,headers={'User-Agent':'BitcoinVersus.tech editorial QA (https://bitcoinversus.tech/)'});r.raise_for_status();return r.content
+          raw=get('https://bitcoinversus.tech/wp-content/uploads/2026/11/bitcoinversus-neon-green-black-watermark.png')
+          assert hashlib.sha256(raw).hexdigest()=='2bcd079133f8132731679e12769a855759e117be268fb8e6153f7ee888827248'
+          m=Image.open(io.BytesIO(raw)).convert('RGB').resize((180,60),Image.Resampling.LANCZOS)
+          from bs4 import BeautifulSoup
+          for kind,n in zip(['cover','body'],names):
+              r=requests.get('https://commons.wikimedia.org/wiki/File:'+urllib.parse.quote(n.replace(' ','_')),headers={'User-Agent':'BitcoinVersus.tech editorial QA (https://bitcoinversus.tech/)'},timeout=25);r.raise_for_status();soup=BeautifulSoup(r.text,'html.parser');lic=[x.get_text(' ',strip=True) for x in soup.select('.licensetpl_short')];author=soup.select_one('#fileinfotpl_aut + td');desc=soup.select_one('#fileinfotpl_desc + td');print('BV_LICENSE '+json.dumps(dict(post=k,kind=kind,file=n,license=lic,author=author.get_text(' ',strip=True) if author else None,description=desc.get_text(' ',strip=True)[:600] if desc else None)));assert any(x in ['Public domain','CC0','CC BY 2.0','CC BY 3.0','CC BY 4.0','CC BY-SA 2.0','CC BY-SA 3.0','CC BY-SA 4.0'] for x in lic)
+              w,hgt=(1200,630) if kind=='cover' else (1000,700)
+              n=n.replace(' ','_');h=hashlib.md5(n.encode()).hexdigest();url='https://upload.wikimedia.org/wikipedia/commons/'+h[0]+'/'+h[:2]+'/'+urllib.parse.quote(n);src=get(url)
+              im=ImageOps.exif_transpose(Image.open(io.BytesIO(src))).convert('RGBA');bg=Image.new('RGBA',im.size,'white');bg.alpha_composite(im);im=bg.convert('RGB')
+              fit=ImageOps.contain(im,(w,hgt-88),Image.Resampling.LANCZOS).quantize(colors=112).convert('RGB')
+              canvas=Image.new('RGB',(w,hgt),'black');canvas.paste(fit,((w-fit.width)//2,(hgt-88-fit.height)//2));canvas.paste(m,(16,hgt-76))
+              f=io.BytesIO();canvas.save(f,'WEBP',lossless=True,method=6);b=f.getvalue()
+              a=np.array(Image.open(io.BytesIO(b)).convert('RGB'));mm=np.array(m);scores=cv2.matchTemplate(a,mm,cv2.TM_SQDIFF_NORMED);ys,xs=np.where(scores<.00001);pos=[(int(x),int(y)) for x,y in zip(xs,ys) if np.array_equal(a[y:y+60,x:x+180],mm)];assert pos==[(16,hgt-76)]
+              print('BV_META '+json.dumps(dict(post=k,kind=kind,sha256=hashlib.sha256(b).hexdigest(),source_sha256=hashlib.sha256(src).hexdigest(),size=len(b),url=url,positions=pos,dimensions=[w,hgt])))
+              enc=base64.b64encode(b).decode()
+              for i in range(0,len(enc),5000):print('BV_B64 '+kind+' '+str(i//5000)+' '+enc[i:i+5000])
+          PY
