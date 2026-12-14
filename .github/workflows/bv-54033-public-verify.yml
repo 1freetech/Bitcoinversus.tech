@@ -1,0 +1,35 @@
+name: 54033 independent public verification
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/bv-54033-public-verify.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests beautifulsoup4 pillow
+      - run: |
+          python -u - <<'PY'
+          import requests,json,hashlib,io
+          from bs4 import BeautifulSoup
+          from PIL import Image
+          root='https://bitcoinversus.tech/'
+          url=root+'2026/12/13/california-ai-emergency-shutdown-encryption-executive-order-n-16-26-december-2026/'
+          def get(u):
+              r=requests.get(u,timeout=30,headers={'User-Agent':'Mozilla/5.0 BitcoinVersus public editorial QA'});r.raise_for_status();return r
+          r=get(url);s=BeautifulSoup(r.text,'html.parser');canonical=s.select_one('link[rel=canonical]');h=s.select_one('h1');main=s.select_one('.wp-block-post-content') or s.select_one('article') or s
+          title='California Orders 72-Hour Encryption Directive and Prepares AI Emergency Shutdown Guidance'
+          cbs='https://www.cbsnews.com/sacramento/video/gov-gavin-newsom-issues-executive-order-advancing-emergency-ai-shutoff/'
+          cover='54033-cover-canonical.webp';body='54033-body-canonical.webp'
+          d=dict(status=r.status_code,url=r.url,canonical=canonical.get('href') if canonical else None,headline=h.get_text(' ',strip=True) if h else None,cbs_link=bool(main.find('a',href=cbs)),body_image=any(body in str(i) for i in main.find_all('img')),cover_image=any(cover in str(i) for i in s.find_all('img')),cover_in_body=any(cover in str(i) for i in main.find_all('img')),social_reference='2131441534780444689' in r.text,internal_links=[a.get('href') for a in main.find_all('a',href=True) if a['href'].startswith(root+'2026/')],search=bool(s.select('.wp-block-search')),under_cover=len(s.select('.bv-social-under-cover')),after_story=len(s.select('.bv-social-after-story')))
+          print('BV_PUBLIC '+json.dumps(d),flush=True)
+          assert d['status']==200 and d['canonical']==url and d['headline']==title and d['cbs_link'] and d['body_image'] and d['cover_image'] and not d['cover_in_body']
+          wm=Image.open(io.BytesIO(get(root+'wp-content/uploads/2026/11/bitcoinversus-neon-green-black-watermark.png').content)).convert('RGB').resize((180,60),Image.Resampling.LANCZOS)
+          for name,expected,dim in [(cover,'1323077142adbf1715ad00b123199b14da0b7a8a6a6854efbdf240149ae81b88',(1200,630)),(body,'a30770156b23983fc4238c714ab207bd9c21307ed8d156df710df45cb04cd457',(1000,750))]:
+              raw=get(root+'wp-content/uploads/2026/12/'+name).content;im=Image.open(io.BytesIO(raw)).convert('RGB');sha=hashlib.sha256(raw).hexdigest();w,h=im.size;mark=im.crop((16,h-76,196,h-16)).tobytes()==wm.tobytes();print('BV_ASSET '+json.dumps(dict(name=name,sha=sha,dimensions=[w,h],watermark=mark)),flush=True);assert sha==expected and im.size==dim and mark
+          PY
