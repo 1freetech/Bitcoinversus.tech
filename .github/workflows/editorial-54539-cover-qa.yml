@@ -1,0 +1,37 @@
+name: Editorial 54539 cover and source QA
+on:
+  push:
+    paths:
+      - '.github/workflows/editorial-54539-cover-qa.yml'
+permissions:
+  contents: read
+jobs:
+  cover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: pip install requests pillow
+      - run: |
+          python - <<'PY'
+          import requests, io, hashlib, base64
+          from PIL import Image, ImageOps
+          headers={'User-Agent':'BitcoinVersusEditorialQA/1.0 (https://bitcoinversus.tech)'}
+          def fetch(url):
+              r=requests.get(url,headers=headers,timeout=30); r.raise_for_status(); return r.content
+          photo=Image.open(io.BytesIO(fetch('https://upload.wikimedia.org/wikipedia/commons/b/bf/DSO2.jpg'))).convert('RGB')
+          mark=Image.open(io.BytesIO(fetch('https://bitcoinversus.tech/wp-content/uploads/2026/11/bitcoinversus-neon-green-black-watermark.png'))).convert('RGB')
+          assert mark.size==(2172,724)
+          cover=ImageOps.fit(photo,(1200,630),method=Image.Resampling.LANCZOS)
+          patch=mark.resize((180,60),Image.Resampling.LANCZOS)
+          cover.paste(patch,(16,554))
+          out=io.BytesIO(); cover.save(out,format='WEBP',lossless=True,method=6)
+          data=out.getvalue(); im=Image.open(io.BytesIO(data))
+          assert im.size==(1200,630) and im.format=='WEBP'
+          assert im.crop((16,554,196,614)).tobytes()==patch.tobytes()
+          print('COVER_SHA256='+hashlib.sha256(data).hexdigest(),flush=True)
+          encoded=base64.b64encode(data).decode()
+          for i in range(0,len(encoded),3000): print('COVER_CHUNK='+encoded[i:i+3000])
+          for url in ['https://khaznadatacenters.com/press-release/g42-completes-major-construction-milestone-at-uae-us-ai-campus/','https://bitcoinversus.tech/2025/09/21/nvidia-and-openai-partner-with-uae-on-massive-ai-data-center-2/','https://bitcoinversus.tech/2026/12/12/digital-realty-speira-neuss-264mw-germany-data-center-campus-december-2026/','https://bitcoinversus.tech/2026/12/12/digital-realty-kul12-14mw-cyberjaya-32mw-malaysia-campus-december-2026/','https://bitcoinversus.tech/2026/12/07/indonesia-batam-danantara-16-5-billion-data-center-investment-december-2026/','https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=bAGJ4PxzAq0&format=json','https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=CWWUV5ILNpc&format=json']:
+              try: print('URL_CHECK',requests.get(url,headers=headers,timeout=15).status_code,url)
+              except Exception as exc: print('URL_CHECK_ERROR',url,str(exc))
+          PY
