@@ -3,17 +3,17 @@
   "date": "2026-12-13",
   "ascending": {
     "last_published": {
-      "category": 13,
-      "name": "Energy Generation & Procurement",
-      "post": 53939,
-      "url": "https://bitcoinversus.tech/2026/12/13/bitcoin-mining-power-procurement-fleet-downtime/",
-      "archive": "archive/2026/12/2026-12-13-53937-53939-mining-custom-covers-published.json",
-      "archive_blob": "833ee97781985ef3ff0b8d2d2d57dcb69ce9e351",
-      "status": "Published with previously authorized playback/responsive exceptions; #13 reconciled against original editor-authored Dec 5 registry"
+      "category": 16,
+      "name": "Emerging Mining Technologies",
+      "post": 54080,
+      "url": "https://bitcoinversus.tech/2026/12/13/braiins-toolbox-2612-continuous-tuner-gui-asic-december-2026/",
+      "archive": "archive/2026/12/2026-12-13-54078-54080-mining-rotation-14-16-published.json",
+      "archive_blob": "0fada2a5eec337116247b3f197891661aea5be00",
+      "status": "Published with explicit video sourcing, playback and responsive QA exceptions; independent public verification and three identical archives confirmed"
     },
     "next": {
-      "category": 14,
-      "name": "Mining Companies & Financial Markets"
+      "category": 0,
+      "name": "Bitaxe & At-Home Mining"
     }
   },
   "descending": {
@@ -53,7 +53,7 @@
   ],
   "preserve_other_rotations": true,
   "archive": "archive/2026/12/07/43542-sioux-city-cryptocurrency-mining-zoning-noise-setbacks-december-2026.json",
-  "ascending_archive": "archive/2026/12/2026-12-13-53937-53939-mining-custom-covers-published.json",
+  "ascending_archive": "archive/2026/12/2026-12-13-54078-54080-mining-rotation-14-16-published.json",
   "descending_archive": "archive/2026/12/07/43543-hashflops-five-bitcoin-miners-cash-operating-cost-62224-q3-2026.json",
   "history": [
     {
@@ -454,6 +454,80 @@
       "public_verification_run": 49204117495,
       "descending_unchanged": true,
       "other_rotations_unchanged": true
+    },
+    {
+      "date": "2026-12-13",
+      "action": "Advance completed mining ascending #14–16; skip editor-directed-only #17 and wrap to #0",
+      "before": {
+        "last_published": {
+          "category": 13,
+          "name": "Energy Generation & Procurement",
+          "post": 53939,
+          "url": "https://bitcoinversus.tech/2026/12/13/bitcoin-mining-power-procurement-fleet-downtime/",
+          "archive": "archive/2026/12/2026-12-13-53937-53939-mining-custom-covers-published.json",
+          "archive_blob": "833ee97781985ef3ff0b8d2d2d57dcb69ce9e351",
+          "status": "Published with previously authorized playback/responsive exceptions; #13 reconciled against original editor-authored Dec 5 registry"
+        },
+        "next": {
+          "category": 14,
+          "name": "Mining Companies & Financial Markets"
+        }
+      },
+      "after": {
+        "last_published": {
+          "category": 16,
+          "name": "Emerging Mining Technologies",
+          "post": 54080,
+          "url": "https://bitcoinversus.tech/2026/12/13/braiins-toolbox-2612-continuous-tuner-gui-asic-december-2026/",
+          "archive": "archive/2026/12/2026-12-13-54078-54080-mining-rotation-14-16-published.json",
+          "archive_blob": "0fada2a5eec337116247b3f197891661aea5be00",
+          "status": "Published with explicit video sourcing, playback and responsive QA exceptions; independent public verification and three identical archives confirmed"
+        },
+        "next": {
+          "category": 0,
+          "name": "Bitaxe & At-Home Mining"
+        }
+      },
+      "completed": [
+        {
+          "category": 14,
+          "name": "Mining Companies & Financial Markets",
+          "post": 54078,
+          "url": "https://bitcoinversus.tech/2026/12/13/the9-mining-subsidiary-transfer-bitcoin-holdings-december-2026/"
+        },
+        {
+          "category": 15,
+          "name": "Government Policy & Regulation",
+          "post": 54079,
+          "url": "https://bitcoinversus.tech/2026/12/13/kyrgyzstan-crypto-mining-winter-heating-season-restrictions-december-2026/"
+        },
+        {
+          "category": 16,
+          "name": "Emerging Mining Technologies",
+          "post": 54080,
+          "url": "https://bitcoinversus.tech/2026/12/13/braiins-toolbox-2612-continuous-tuner-gui-asic-december-2026/"
+        }
+      ],
+      "skipped": {
+        "category": 17,
+        "name": "Power Efficiency Theory",
+        "reason": "Editor-directed only; excluded from autonomous publication under ledger policy"
+      },
+      "archive": "archive/2026/12/2026-12-13-54078-54080-mining-rotation-14-16-published.json",
+      "archive_blob": "0fada2a5eec337116247b3f197891661aea5be00",
+      "public_verification_run": 49213326126,
+      "descending_unchanged": true,
+      "other_rotations_unchanged": true,
+      "exceptions": {
+        "run": 49212794690,
+        "job": 151396180390,
+        "passed": 0,
+        "tested": 6,
+        "the9": "404 candidate rejected and removed; no video",
+        "kyrgyzstan": "ADB contextual video udgHaesmo64; oEmbed 200; playback failed",
+        "braiins": "Official iVKADovDP14; oEmbed 200; playback failed",
+        "english_audio": "not fully independently confirmed"
+      }
     }
   ],
   "supplemental_publications": [
