@@ -1,0 +1,47 @@
+name: 54033 CBS publisher embed query recovery
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/bv-54033-cbs-official-query-qa.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright requests
+      - run: python -m playwright install chromium
+      - run: |
+          python -u - <<'PY'
+          import json,html,requests,concurrent.futures
+          from playwright.sync_api import sync_playwright
+          src='https://www.cbsnews.com/sacramento/video/gov-gavin-newsom-issues-executive-order-advancing-emergency-ai-shutoff/'
+          candidates=[src+'?embed=1&ftag=CNM-00-10aag7j',src+'?embed=1']
+          def test(item):
+              u,w=item
+              with sync_playwright() as p:
+                  b=p.chromium.launch(headless=True,args=['--autoplay-policy=no-user-gesture-required'])
+                  page=b.new_page(viewport={'width':w,'height':900})
+                  try:
+                      page.route('https://fixture.invalid/**',lambda route:route.fulfill(status=200,content_type='text/html',body='<meta name="viewport" content="width=device-width, initial-scale=1"><main style="max-width:800px;margin:auto"><iframe title="CBS Sacramento report" src="'+html.escape(u)+'" allow="autoplay; encrypted-media; fullscreen" allowfullscreen scrolling="no" style="border:0;width:100%;aspect-ratio:16/9"></iframe></main>'))
+                      page.goto('https://fixture.invalid/',wait_until='domcontentloaded',timeout=25000)
+                      page.wait_for_timeout(4500)
+                      for f in page.frames[1:]:
+                          for selector in ['button[aria-label="Play"]','button:has-text("Play")','.play-button']:
+                              try: f.locator(selector).first.click(timeout=600)
+                              except Exception: pass
+                      page.wait_for_timeout(4500)
+                      states=[]
+                      for f in page.frames[1:]:
+                          try:
+                              state=f.evaluate("() => ({title:document.title,text:document.body.innerText.slice(0,300),videos:Array.from(document.querySelectorAll('video')).map(v=>({time:v.currentTime,ready:v.readyState,paused:v.paused,w:v.videoWidth,h:v.videoHeight,audio:v.webkitAudioDecodedByteCount||0}))})")
+                              if state['videos'] or state['title']: states.append(dict(frame=f.url[:250],**state))
+                          except Exception: pass
+                      print('BV_QUERY '+json.dumps(dict(url=u,width=w,states=states,overflow=not page.evaluate("() => document.documentElement.scrollWidth <= innerWidth"))))
+                  except Exception as e: print('BV_QUERY_ERROR',u,w,str(e))
+                  b.close()
+          with concurrent.futures.ThreadPoolExecutor(max_workers=4) as ex: list(ex.map(test,[(u,w) for u in candidates for w in (1200,390)]))
+          PY
