@@ -3,17 +3,18 @@
   "date": "2026-12-13",
   "ascending": {
     "last_published": {
-      "category": 10,
-      "name": "Electrical Infrastructure",
-      "post": 53877,
-      "url": "https://bitcoinversus.tech/2026/12/13/bitcoin-mining-transformer-mva-power-factor-grid-capacity/",
-      "archive": "archive/2026/12/2026-12-13-53877-bitcoin-mining-transformer-mva-published.json",
-      "archive_blob": "b4db451fbe36920399f16fdc158e5e65e7e9c4ff",
-      "status": "Published with authorized QA exceptions; independent WordPress readback confirmed, signed-out web fetch failed; three archive exact readbacks verified"
+      "category": 12,
+      "name": "Networking & Automation",
+      "post": 53938,
+      "url": "https://bitcoinversus.tech/2026/12/13/bitcoin-mining-fleet-monitoring-device-pool-hashrate-disagreement/",
+      "archive": "archive/2026/12/2026-12-13-53937-53939-mining-custom-covers-published.json",
+      "archive_blob": "833ee97781985ef3ff0b8d2d2d57dcb69ce9e351",
+      "status": "Published with editor-authorized playback and responsive QA exceptions; independent HTTP 200 and three identical archives verified"
     },
     "next": {
-      "category": 11,
-      "name": "Cooling & Thermal Management"
+      "category": 13,
+      "name": null,
+      "status": "Canonical category label unconfirmed; hold position pending verification"
     }
   },
   "descending": {
@@ -53,7 +54,7 @@
   ],
   "preserve_other_rotations": true,
   "archive": "archive/2026/12/07/43542-sioux-city-cryptocurrency-mining-zoning-noise-setbacks-december-2026.json",
-  "ascending_archive": "archive/2026/12/2026-12-13-53877-bitcoin-mining-transformer-mva-published.json",
+  "ascending_archive": "archive/2026/12/2026-12-13-53937-53939-mining-custom-covers-published.json",
   "descending_archive": "archive/2026/12/07/43543-hashflops-five-bitcoin-miners-cash-operating-cost-62224-q3-2026.json",
   "history": [
     {
@@ -351,6 +352,69 @@
         "Actual video playback and responsive QA unverified",
         "Signed-out public retrieval unavailable",
         "Comprehensive multimedia and exhaustive deduplication not certified"
+      ]
+    },
+    {
+      "date": "2026-12-13",
+      "action": "Advance verified ascending positions 11 and 12 only; hold #13",
+      "before": {
+        "last_published": {
+          "category": 10,
+          "name": "Electrical Infrastructure",
+          "post": 53877,
+          "url": "https://bitcoinversus.tech/2026/12/13/bitcoin-mining-transformer-mva-power-factor-grid-capacity/",
+          "archive": "archive/2026/12/2026-12-13-53877-bitcoin-mining-transformer-mva-published.json",
+          "archive_blob": "b4db451fbe36920399f16fdc158e5e65e7e9c4ff",
+          "status": "Published with authorized QA exceptions; independent WordPress readback confirmed, signed-out web fetch failed; three archive exact readbacks verified"
+        },
+        "next": {
+          "category": 11,
+          "name": "Cooling & Thermal Management"
+        }
+      },
+      "after": {
+        "last_published": {
+          "category": 12,
+          "name": "Networking & Automation",
+          "post": 53938,
+          "url": "https://bitcoinversus.tech/2026/12/13/bitcoin-mining-fleet-monitoring-device-pool-hashrate-disagreement/",
+          "archive": "archive/2026/12/2026-12-13-53937-53939-mining-custom-covers-published.json",
+          "archive_blob": "833ee97781985ef3ff0b8d2d2d57dcb69ce9e351",
+          "status": "Published with editor-authorized playback and responsive QA exceptions; independent HTTP 200 and three identical archives verified"
+        },
+        "next": {
+          "category": 13,
+          "name": null,
+          "status": "Canonical category label unconfirmed; hold position pending verification"
+        }
+      },
+      "completed": [
+        {
+          "category": 11,
+          "name": "Cooling & Thermal Management",
+          "post": 53937,
+          "url": "https://bitcoinversus.tech/2026/12/13/hydro-bitcoin-mining-cold-start-coolant-temperature-flow/"
+        },
+        {
+          "category": 12,
+          "name": "Networking & Automation",
+          "post": 53938,
+          "url": "https://bitcoinversus.tech/2026/12/13/bitcoin-mining-fleet-monitoring-device-pool-hashrate-disagreement/"
+        }
+      ],
+      "supplemental_unassigned": {
+        "post": 53939,
+        "url": "https://bitcoinversus.tech/2026/12/13/bitcoin-mining-power-procurement-fleet-downtime/",
+        "reason": "Canonical #13 assignment not verified; no rotation credit"
+      },
+      "archive": "archive/2026/12/2026-12-13-53937-53939-mining-custom-covers-published.json",
+      "archive_blob": "833ee97781985ef3ff0b8d2d2d57dcb69ce9e351",
+      "public_verification_run": 49204117495,
+      "descending_unchanged": true,
+      "other_rotations_unchanged": true,
+      "exceptions": [
+        "Actual native video playback failed preflight",
+        "Responsive and social interaction QA not certified"
       ]
     }
   ],
