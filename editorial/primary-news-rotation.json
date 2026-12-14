@@ -36,41 +36,40 @@
   ],
   "reconciliation_note": "New standalone primary-news ledger created because no existing canonical primary-news cursor file was located. Previous cursor inferred from WordPress #38250 (semiconductors); historical independent-series assignment not confirmed. Other series untouched.",
   "last_confirmed_publication": {
-    "category_number": 8,
-    "category": "Data Centers",
-    "wordpress_id": 53903,
-    "title": "Exascale Contracts 1 MW of U.S. Data Center Capacity Across Three Sites for Early 2027",
-    "url": "https://bitcoinversus.tech/2026/12/13/exascale-one-megawatt-three-us-data-center-sites-december-2026/",
+    "category_number": 30,
+    "category": "Technology & Politics",
+    "wordpress_id": 54033,
+    "title": "California Orders 72-Hour Encryption Directive and Prepares AI Emergency Shutdown Guidance",
+    "url": "https://bitcoinversus.tech/2026/12/13/california-ai-emergency-shutdown-encryption-executive-order-n-16-26-december-2026/",
     "status": "Published and independently verified with explicit editor-authorized QA exceptions",
-    "archive": "archive/2026/12/2026-12-13-v15.9-rotation12-8-comau-final-verification.json",
-    "archive_blob": "888f0785bd7dc267cde353f52f447007c6a1aa4f",
+    "archive": "archive/2026/12/2026-12-13-v15.9-54033-final-verification.json",
+    "archive_blob": "ad48e7d76fc0af3430517c961cd96afee5ca4970",
     "archive_exact_readback": true,
     "verification": {
       "wordpress_status": "publish",
       "signed_out_http": 200,
       "canonical_match": true,
       "headline_match": true,
-      "featured_media": 53934,
+      "featured_media": 54054,
       "three_repository_archives_verified": true,
       "canonical_watermark_exact": true,
-      "public_run": 49181654854,
-      "public_job": 151295723199,
-      "internal_links_http_200": 4
+      "public_run": 49214612086,
+      "public_job": 151402011736,
+      "internal_links_http_200": 4,
+      "linkedin": "LINKEDIN_SKIPPED_COMPLIANT"
     },
     "limitations": [
-      "Actual video playback",
-      "English audio",
-      "Story-specific social multimedia",
-      "FiberCop official company video",
+      "Direct verified CBS publisher video link instead of embedded video",
+      "Embedded playback and remaining multimedia functional QA, including independent English-audio listening confirmation and X native functionality",
       "Responsive functional QA",
-      "Exhaustive historical cover visual comparison not completed; six covers and six body assets distinct in retest.",
-      "No independently confirmed social network delivery.",
-      "Some external links returned runner 403/timeout; not interpreted as confirmed broken."
+      "Exhaustive historical cover visual deduplication not completed; targeted story duplicate screening passed.",
+      "No independently confirmed social platform delivery; auto-publicize disabled and LinkedIn intentionally excluded.",
+      "Direct CBS page playback verified, not article-embedded playback."
     ]
   },
   "next_category": {
-    "number": 30,
-    "name": "Technology & Politics"
+    "number": 29,
+    "name": "Quantum Computing & Technology"
   },
   "history": [
     {
@@ -5874,6 +5873,38 @@
         "No independently confirmed social network delivery.",
         "Some external links returned runner 403/timeout; not interpreted as confirmed broken."
       ]
+    },
+    {
+      "category_number": 30,
+      "category": "Technology & Politics",
+      "wordpress_id": 54033,
+      "title": "California Orders 72-Hour Encryption Directive and Prepares AI Emergency Shutdown Guidance",
+      "url": "https://bitcoinversus.tech/2026/12/13/california-ai-emergency-shutdown-encryption-executive-order-n-16-26-december-2026/",
+      "status": "Published and independently verified with explicit editor-authorized QA exceptions",
+      "archive": "archive/2026/12/2026-12-13-v15.9-54033-final-verification.json",
+      "archive_blob": "ad48e7d76fc0af3430517c961cd96afee5ca4970",
+      "archive_exact_readback": true,
+      "verification": {
+        "wordpress_status": "publish",
+        "signed_out_http": 200,
+        "canonical_match": true,
+        "headline_match": true,
+        "featured_media": 54054,
+        "three_repository_archives_verified": true,
+        "canonical_watermark_exact": true,
+        "public_run": 49214612086,
+        "public_job": 151402011736,
+        "internal_links_http_200": 4,
+        "linkedin": "LINKEDIN_SKIPPED_COMPLIANT"
+      },
+      "limitations": [
+        "Direct verified CBS publisher video link instead of embedded video",
+        "Embedded playback and remaining multimedia functional QA, including independent English-audio listening confirmation and X native functionality",
+        "Responsive functional QA",
+        "Exhaustive historical cover visual deduplication not completed; targeted story duplicate screening passed.",
+        "No independently confirmed social platform delivery; auto-publicize disabled and LinkedIn intentionally excluded.",
+        "Direct CBS page playback verified, not article-embedded playback."
+      ]
     }
   ],
   "supplemental_publications": [
@@ -8023,7 +8054,7 @@
     "rule": "No company is categorically excluded, including AWS and Amazon. Historical exclusion records remain factual."
   },
   "direction": "descending",
-  "rotation_status": "Editor-directed restart at #30 Technology & Politics on 2026-12-13; continue descending to #0, then follow existing wrap rule. Prior confirmed publications and independent cursors preserved.",
+  "rotation_status": "Editor-directed descending restart: #30 independently published and archived on 2026-12-13; next #29 Quantum Computing & Technology. Continue descending to #0, then existing wrap rule. Other cursors and history preserved.",
   "editor_cursor_resets": [
     {
       "date": "2026-12-13",
