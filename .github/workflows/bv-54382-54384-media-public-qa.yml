@@ -61,4 +61,4 @@ jobs:
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add qa/assets/2026-12-14-rotation-4-30
           git commit -m 'Save licensed contextual assets with canonical watermark'
-          git push
+          git push origin HEAD:refs/heads/bv-rotation-4-30-media-20261214
