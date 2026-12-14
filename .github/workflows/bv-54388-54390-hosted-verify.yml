@@ -1,0 +1,27 @@
+name: Top 7 hosted media verification
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/bv-54388-54390-hosted-verify.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - run: pip install requests pillow opencv-python-headless
+      - run: |
+          python -u - <<'PY'
+          import requests,hashlib,io,json,cv2,numpy as np
+          from PIL import Image
+          specs=json.loads(r'''[{"post":"54388","kind":"cover","sha256":"5b8eae8ceeb9deaae3221b01bf526d25bb326bb5df2bade132adbf8eb24ea13c","source_sha256":"69c9f44a2753ca3661353da4ba8d71c12cc9e0c2e33020871e52da354f9a65b3","size":187240,"url":"https://upload.wikimedia.org/wikipedia/commons/e/e0/PlayStation-Vita-1101-FL.png","positions":[[16,554]],"dimensions":[1200,630]},{"post":"54388","kind":"body","sha256":"96bdac5a3d0a351a742d26ea2889c68be60386299943f9035e5e845c7b5a5929","source_sha256":"0256f4966201f28164192c241ce4a4d43c6c76cfd822c723bd4d572399f1902d","size":234372,"url":"https://upload.wikimedia.org/wikipedia/commons/a/a7/Sony-PlayStation-TV-Motherboard-Flat-Top.jpg","positions":[[16,624]],"dimensions":[1000,700]},{"post":"54389","kind":"cover","sha256":"395c8dac862481cec0cf004051fe24abffb2af7a34440ea3a0802ed3800ade48","source_sha256":"64ce3d3e8a82ff515631fcd0a8b92d950059c3615e33e83f739648dbb3d24caf","size":102082,"url":"https://upload.wikimedia.org/wikipedia/commons/a/ac/Steel_Animation_Hands_with_Aluminum_Wire_Fingers_%E2%80%93_Armature_Puppet_%282021%29.jpg","positions":[[16,554]],"dimensions":[1200,630]},{"post":"54389","kind":"body","sha256":"bf93dd1b53c30368569f36d72dbe62c5a5d6d1e04be6561733318f53e1aae856","source_sha256":"f4f730043891f8ddc1a6dda0102d29cc4683cf4a3089d1722039887b9a5de5d4","size":214384,"url":"https://upload.wikimedia.org/wikipedia/commons/9/90/Armature_Puppet_%E2%80%93_Winder_System_Tiny_XY_Axis_V2_Aluminium_2021.png","positions":[[16,624]],"dimensions":[1000,700]},{"post":"54390","kind":"cover","sha256":"77d2fbef9d4aadb2e97a9582f405fa5d600ea720108ac800c163714d11bef6e4","source_sha256":"c34186b07b198c734ca6db1b0b70408db0f85c1ccc6fe65f94dc7e8cabbecd98","size":340166,"url":"https://upload.wikimedia.org/wikipedia/commons/e/e0/Manu_Ginobili_Spurs-Magic011.jpg","positions":[[16,554]],"dimensions":[1200,630]},{"post":"54390","kind":"body","sha256":"6ab8feb96642f745af38c58881fedf59f85e815cbe22bb499f405573f50f933a","source_sha256":"c02886a3b703f47757563a4237a5fc3fe730c27caebaeb27b7d83cbc8dd31000","size":80760,"url":"https://upload.wikimedia.org/wikipedia/commons/c/c0/Lipofsky-Kevin_McHale_%28high_quality%29_original.jpg","positions":[[16,624]],"dimensions":[1000,700]}]''')
+          raw=requests.get('https://bitcoinversus.tech/wp-content/uploads/2026/11/bitcoinversus-neon-green-black-watermark.png',timeout=30).content
+          assert hashlib.sha256(raw).hexdigest()=='2bcd079133f8132731679e12769a855759e117be268fb8e6153f7ee888827248'
+          m=np.array(Image.open(io.BytesIO(raw)).convert('RGB').resize((180,60),Image.Resampling.LANCZOS))
+          for p in specs:
+              url='https://bitcoinversus.tech/wp-content/uploads/2026/12/bv-'+p['post']+'-'+p['kind']+'-canonical.webp'
+              r=requests.get(url,timeout=30);r.raise_for_status()
+              im=Image.open(io.BytesIO(r.content));a=np.array(im.convert('RGB'));sha=hashlib.sha256(r.content).hexdigest();scores=cv2.matchTemplate(a,m,cv2.TM_SQDIFF_NORMED);ys,xs=np.where(scores<.00001);pos=[(int(x),int(y)) for x,y in zip(xs,ys) if np.array_equal(a[y:y+60,x:x+180],m)]
+              print('BV_HOSTED '+json.dumps(dict(post=int(p['post']),kind=p['kind'],url=url,http=r.status_code,sha256=sha,dimensions=list(im.size),watermarks=pos)),flush=True)
+              assert sha==p['sha256'] and list(im.size)==p['dimensions'] and [list(x) for x in pos]==p['positions']
+          PY
