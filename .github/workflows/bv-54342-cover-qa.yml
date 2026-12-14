@@ -1,0 +1,63 @@
+name: BV 54342 cover and source QA
+on:
+  push:
+    paths:
+      - '.github/workflows/bv-54342-cover-qa.yml'
+permissions:
+  contents: read
+jobs:
+  assets:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: pip install requests pillow
+      - run: |
+          python - <<'PY'
+          import requests,io,hashlib,base64,urllib.parse
+          from PIL import Image,ImageOps
+          h={'User-Agent':'BitcoinVersus editorial QA (bitcoinversus.tech)'}
+          def get(url):
+              r=requests.get(url,headers=h,timeout=25);r.raise_for_status();return r.content
+          f='Close-up_of_a_Bitcoin_physical_coin_in_a_womans_hand_and_a_laptop_on_her_lap.jpg'
+          d=hashlib.md5(f.encode()).hexdigest()
+          url='https://upload.wikimedia.org/wikipedia/commons/'+d[0]+'/'+d[:2]+'/'+urllib.parse.quote(f)
+          raw=get(url)
+          mark=Image.open(io.BytesIO(get('https://bitcoinversus.tech/wp-content/uploads/2026/11/bitcoinversus-neon-green-black-watermark.png'))).convert('RGB').resize((180,60),Image.Resampling.LANCZOS)
+          im=ImageOps.fit(ImageOps.exif_transpose(Image.open(io.BytesIO(raw))).convert('RGB'),(1200,630),method=Image.Resampling.LANCZOS)
+          tmp=io.BytesIO();im.save(tmp,'WEBP',quality=78,method=6);im=Image.open(io.BytesIO(tmp.getvalue())).convert('RGB')
+          im.paste(mark,(16,554))
+          out=io.BytesIO();im.save(out,'WEBP',lossless=True,method=6);data=out.getvalue()
+          test=Image.open(io.BytesIO(data)).convert('RGB')
+          assert test.size==(1200,630) and test.crop((16,554,196,614)).tobytes()==mark.tobytes()
+          print('ASSET_META',len(data),hashlib.sha256(data).hexdigest(),hashlib.sha256(raw).hexdigest(),url,flush=True)
+          b64=base64.b64encode(data).decode()
+          for i in range(0,len(b64),2400):print(f'ASSET_DATA {i//2400:05d} {b64[i:i+2400]}',flush=True)
+          PY
+  sources:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: pip install requests playwright
+      - run: playwright install chromium
+      - run: |
+          python - <<'PY'
+          import requests,concurrent.futures
+          from playwright.sync_api import sync_playwright
+          urls=['https://brok.agenc.ag/live','https://brok.agenc.ag/ask','https://docs.ordinals.com/inscriptions.html','https://bitcoinversus.tech/2026/11/07/dmg-blockchain-us-patent-12744684-multiple-bitcoin-ordinals-private-mempool-2026/','https://bitcoinversus.tech/2026/11/20/lightning-labs-pi402-bitcoin-ai-agent-inference-payments-november-2026/','https://bitcoinversus.tech/2026/07/30/michael-saylor-pushes-back-against-bip-110-bitcoin-improvement-proposal/','https://bitcoinversus.tech/2026/08/09/opinion-bitcoin-should-validate-transactions-not-decide-what-they-mean/','https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=PR2mxuk2Srk&format=json','https://publish.twitter.com/oembed?url=https://twitter.com/bitcoinmagazine/status/2132169018555425041']
+          def check(u):
+              try:
+                  r=requests.get(u,timeout=20);print('SOURCE',r.status_code,r.url,r.text[:200] if 'oembed' in u else '',flush=True)
+              except Exception as e: print('SOURCE_FAIL',u,str(e),flush=True)
+          with concurrent.futures.ThreadPoolExecutor(max_workers=8) as p:list(p.map(check,urls))
+          with sync_playwright() as p:
+              b=p.chromium.launch(headless=True,args=['--autoplay-policy=no-user-gesture-required'])
+              page=b.new_page(viewport={'width':390,'height':800})
+              try:
+                  page.route('https://bitcoinversus.tech/bv-54342-qa-fixture',lambda route:route.fulfill(content_type='text/html',body='<iframe width="100%" height="450" allow="autoplay; encrypted-media" src="https://www.youtube.com/embed/PR2mxuk2Srk?autoplay=1&mute=1&enablejsapi=1"></iframe>'))
+                  page.goto('https://bitcoinversus.tech/bv-54342-qa-fixture',timeout=20000)
+                  page.wait_for_timeout(12000)
+                  for f in page.frames:
+                      if 'youtube.com/embed/' in f.url:print('PLAYER_FIXTURE',f.evaluate("() => Array.from(document.querySelectorAll('video')).map(v=>({time:v.currentTime,ready:v.readyState,paused:v.paused,audio:v.webkitAudioDecodedByteCount||0}))"),flush=True)
+              except Exception as e:print('PLAYER_FAIL',str(e),flush=True)
+              b.close()
+          PY
