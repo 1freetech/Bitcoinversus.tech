@@ -1,0 +1,64 @@
+name: Ten lessons v15.9 live post-publication Super QA
+on:
+  push:
+    paths: ['.github/workflows/ten-lessons-v159-post-publication-super-qa.yml']
+jobs:
+  inspect:
+    strategy:
+      fail-fast: false
+      matrix:
+        id: [53393,53397,53394,53396,53399,53400,53402,53970,53971,53973]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: pip install requests beautifulsoup4 pillow playwright && python -m playwright install chromium
+      - run: |
+          python -u - <<'PY'
+          import json,requests,re,io,hashlib
+          from PIL import Image
+          from bs4 import BeautifulSoup
+          from playwright.sync_api import sync_playwright
+          i=${{ matrix.id }}
+          s=requests.Session();s.headers['User-Agent']='Mozilla/5.0 (compatible; editorial QA)'
+          r=s.get(f'https://bitcoinversus.tech/wp-json/wp/v2/posts/{i}',timeout=20);r.raise_for_status();p=r.json()
+          h=BeautifulSoup(p['content']['rendered'],'html.parser')
+          videos=[]
+          for f in h.find_all('iframe'):
+              u=f.get('src','');m=re.search(r'(?:youtube(?:-nocookie)?\.com/embed/)([\w-]+)',u)
+              if m:videos.append(m[1])
+          print('POST',i,p['status'],p['link'],'videos',videos,flush=True)
+          for v in videos:
+              try:
+                  a=s.get('https://www.youtube.com/oembed',params={'url':'https://www.youtube.com/watch?v='+v,'format':'json'},timeout=12)
+                  print('OEMBED',i,v,a.status_code,json.dumps(a.json().get('title')) if a.ok else '',json.dumps(a.json().get('author_name')) if a.ok else '',flush=True)
+              except Exception as e: print('OEMBED_ERROR',i,v,str(e)[:160],flush=True)
+          for u in set(a['href'] for a in h.find_all('a',href=True) if 'reddit.com/r/' in a['href']):
+              try:
+                  a=s.get(u,timeout=12);print('SOCIAL_SOURCE',i,a.status_code,u,BeautifulSoup(a.text,'html.parser').title.get_text()[:180] if BeautifulSoup(a.text,'html.parser').title else '',flush=True)
+              except Exception as e: print('SOCIAL_SOURCE_ERROR',i,str(e)[:150],flush=True)
+          with sync_playwright() as pw:
+              b=pw.chromium.launch(headless=True,args=['--autoplay-policy=no-user-gesture-required'])
+              page=b.new_page(viewport={'width':1440,'height':900})
+              page.goto(p['link'],wait_until='domcontentloaded',timeout=30000)
+              for width in [1440,390]:
+                  page.set_viewport_size({'width':width,'height':900});page.wait_for_timeout(800)
+                  out=page.evaluate("""() => ({viewport:innerWidth,scrollWidth:document.documentElement.scrollWidth,head:document.querySelector('h1')?.innerText,images:[...document.querySelectorAll('article img')].map(x=>({id:x.dataset.attachmentId,alt:x.alt,src:x.currentSrc||x.src})),video:[...document.querySelectorAll('iframe')].map(x=>x.src),reddit:document.querySelectorAll('blockquote.reddit-card, iframe[src*=reddit], .wp-block-embed-reddit').length})""")
+                  print('GEOMETRY',i,width,json.dumps(out),flush=True)
+              page.set_viewport_size({'width':1440,'height':900})
+              for v in videos:
+                  try:
+                      loc=page.locator('iframe[src*="'+v+'"]').first
+                      loc.scroll_into_view_if_needed(timeout=7000)
+                      frame=loc.content_frame
+                      try:frame.locator('button.ytp-large-play-button').click(timeout=5000)
+                      except:pass
+                      try:frame.locator('button.ytp-play-button').click(timeout=2000)
+                      except:pass
+                      page.wait_for_timeout(2500)
+                      start=frame.locator('video').first.evaluate('(v)=>({t:v.currentTime,paused:v.paused,ready:v.readyState})',timeout=4000)
+                      page.wait_for_timeout(3000)
+                      end=frame.locator('video').first.evaluate('(v)=>({t:v.currentTime,paused:v.paused,ready:v.readyState})',timeout=4000)
+                      print('LIVE_PLAYER',i,v,'advanced',end['t']-start['t']>1,start,end,flush=True)
+                  except Exception as e: print('LIVE_PLAYER_BLOCKED',i,v,str(e)[:180],flush=True)
+              b.close()
+          PY
