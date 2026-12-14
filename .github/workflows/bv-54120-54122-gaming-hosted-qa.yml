@@ -1,0 +1,27 @@
+name: Gaming batch final hosted cover verification
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/bv-54120-54122-gaming-hosted-qa.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - run: pip install requests pillow opencv-python-headless
+      - run: |
+          python -u - <<'PY'
+          import requests,io,hashlib,json,cv2,numpy as np
+          from PIL import Image
+          base='https://bitcoinversus.tech/wp-content/uploads/'
+          raw=requests.get(base+'2026/11/bitcoinversus-neon-green-black-watermark.png',timeout=30).content
+          assert hashlib.sha256(raw).hexdigest()=='2bcd079133f8132731679e12769a855759e117be268fb8e6153f7ee888827248'
+          m=np.array(Image.open(io.BytesIO(raw)).convert('RGB').resize((180,60),Image.Resampling.LANCZOS))
+          for post,want in [(54120,'41fb7d6b2caa876ca176a1d47405921c277a5b28e85682518804ee263cfbf934'),(54121,'8b27fb4ac9bfdfe1f048441ddf0a9c7afaa4de3945a06a907ea0f62565c7f779'),(54122,'257286eeb415da0021f57f9b1ce0afce742d37484cfa31fa92d61be59fedde47')]:
+              r=requests.get(base+'2026/12/bv-'+str(post)+'-console-unique-canonical.webp',timeout=30);r.raise_for_status()
+              im=Image.open(io.BytesIO(r.content));a=np.array(im.convert('RGB'));h,w=a.shape[:2];scores=cv2.matchTemplate(a,m,cv2.TM_SQDIFF_NORMED);ys,xs=np.where(scores<.00001);pos=[(int(x),int(y)) for x,y in zip(xs,ys) if np.array_equal(a[y:y+60,x:x+180],m)];sha=hashlib.sha256(r.content).hexdigest()
+              assert sha==want and (w,h)==(1200,630) and pos==[(16,554)] and im.format=='WEBP'
+              print('BV_FINAL '+json.dumps(dict(post=post,http=r.status_code,sha256=sha,dimensions=[w,h],watermarks=pos)))
+          PY
