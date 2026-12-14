@@ -1,0 +1,73 @@
+name: PDF slots 25–26 alternate player and native PDF retest
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/bv-pdf-53010-53011-alternate-retest-v159.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests pillow playwright pymupdf
+      - run: playwright install --with-deps chromium
+      - run: |
+          python - <<'PY'
+          import requests, hashlib, io, base64, json, fitz, concurrent.futures
+          from PIL import Image, ImageChops
+          from playwright.sync_api import sync_playwright
+          local='https://bitcoinversus.tech/wp-content/uploads/2026/12/bv-53011-xu-leiva-2612.11049v1-research.pdf'
+          def get(u):
+              return requests.get(u,headers={'User-Agent':'Mozilla/5.0'},timeout=35)
+          try:
+              r=get(local);r.raise_for_status();doc=fitz.open(stream=r.content,filetype='pdf')
+              orig=get('https://arxiv.org/pdf/2612.11049v1');orig.raise_for_status()
+              print('PDF_COPY '+json.dumps(dict(http=r.status_code,mime=r.headers.get('content-type'),pages=len(doc),sha256=hashlib.sha256(r.content).hexdigest(),original_sha256=hashlib.sha256(orig.content).hexdigest(),exact=r.content==orig.content,table5_text='45.68' in doc[7].get_text() and '12.26' in doc[7].get_text())),flush=True)
+              img=doc[7].get_pixmap(matrix=fitz.Matrix(1.2,1.2));im=Image.open(io.BytesIO(img.tobytes('png')));im.thumbnail((950,1300));b=io.BytesIO();im.convert('RGB').save(b,'JPEG',quality=88);print('PDF_PAGE8 '+base64.b64encode(b.getvalue()).decode(),flush=True)
+          except Exception as e: print('PDF_COPY '+json.dumps(dict(error=str(e))),flush=True)
+          links=['https://bitcoinversus.tech/2026/12/07/galbot-ittf-embodied-ai-robotics-partnership-december-2026/','https://bitcoinversus.tech/2025/10/22/sports-ai-table-tennis-robot-forpheus-tracks-spin-speed-and-learns-in-real-time/','https://bitcoinversus.tech/2026/12/07/polyu-sports-science-markerless-motion-capture-ai-december-2026/','https://bitcoinversus.tech/2026/11/26/skytrak-st-pro-three-cameras-doppler-radar-golf-launch-monitor-2026/','https://bitcoinversus.tech/2026/12/07/gvsu-art-museum-digital-preservation-30000-artworks-3d-scanning-december-2026/','https://bitcoinversus.tech/2026/09/22/ai-changing-museum-archives/','https://bitcoinversus.tech/2026/12/05/florida-museum-digital-imaging-ct-scans-3d-specimens-december-2026/','https://bitcoinversus.tech/2026/12/09/academy-museum-present-past-2026-4k-film-restoration-december-2026/']
+          import re
+          def linkqa(u):
+              try:
+                  r=get(u); m=re.search(r'<title[^>]*>(.*?)</title>',r.text,re.S|re.I);return dict(url=u,final=r.url,http=r.status_code,title=m.group(1)[:220] if m else None)
+              except Exception as e:return dict(url=u,error=str(e))
+          with concurrent.futures.ThreadPoolExecutor(max_workers=4) as ex:
+              for result in ex.map(linkqa,links):print('LINK_QA '+json.dumps(result),flush=True)
+          videos=[(53010,'FrGq8ltb-_E'),(53010,'EH8kZDc7OLk'),(53011,'PQO8vcSU9Cw'),(53011,'CGcQE20CZko')]
+          with sync_playwright() as p:
+              browser=p.chromium.launch(headless=True,args=['--autoplay-policy=no-user-gesture-required'])
+              for width in [390,1440]:
+                  page=browser.new_page(viewport={'width':width,'height':900},has_touch=width==390)
+                  try:
+                      page.set_content('<meta name="viewport" content="width=device-width,initial-scale=1"><object aria-label="Research PDF" type="application/pdf" data="'+local+'" style="width:100%;height:720px"></object><a href="'+local+'">Read or download PDF</a>',wait_until='domcontentloaded',timeout=30000)
+                      page.wait_for_timeout(5500); a=page.screenshot();page.mouse.move(width//2,400);page.mouse.wheel(0,1100);page.wait_for_timeout(1500);b=page.screenshot()
+                      for k,data in [('before',a),('after',b)]:
+                          im=Image.open(io.BytesIO(data));im.thumbnail((850,900));buf=io.BytesIO();im.convert('RGB').save(buf,'JPEG',quality=82);print('PDF_FIXTURE_PREVIEW '+str(width)+' '+k+' '+base64.b64encode(buf.getvalue()).decode(),flush=True)
+                      print('NATIVE_PDF '+json.dumps(dict(width=width,frames=[f.url for f in page.frames],screenshot_changed=a!=b,live_article=False)),flush=True)
+                  except Exception as e:print('NATIVE_PDF '+json.dumps(dict(width=width,error=str(e))),flush=True)
+                  finally:page.close()
+              for i,v in videos:
+                  page=browser.new_page(viewport={'width':900,'height':800})
+                  try:
+                      page.set_content('<meta name="viewport" content="width=device-width"><iframe allow="autoplay; encrypted-media; fullscreen" width="800" height="450" src="https://www.youtube.com/embed/'+v+'"></iframe>',wait_until='domcontentloaded',timeout=25000)
+                      page.wait_for_timeout(3000)
+                      f=next((x for x in page.frames if 'youtube.com/embed' in x.url),None);before=after=None;error=None;state=None
+                      if f:
+                          try:
+                              play=f.locator('button.ytp-large-play-button').first
+                              if play.is_visible(timeout=2500):play.click(timeout=5000)
+                              else:page.mouse.click(400,225)
+                          except Exception as e:error=str(e)
+                          page.wait_for_timeout(3000)
+                          read="""() => {let v=document.querySelector('video');return {time:v?.currentTime??null,ready:v?.readyState??null,width:v?.videoWidth??null,decoded:v?.webkitAudioDecodedByteCount??null,error:document.querySelector('.ytp-error-content-wrap')?.innerText??null}}"""
+                          before=f.evaluate(read);page.wait_for_timeout(4000);after=f.evaluate(read)
+                      print('PLAYER_RETEST '+json.dumps(dict(id=i,video=v,before=before,after=after,click_error=error,passed=bool(before and after and before['time'] is not None and after['time'] is not None and after['time']>before['time']+0.5 and after['width']>0),english_audio_certified=False,live_article=False)),flush=True)
+                  except Exception as e:print('PLAYER_RETEST '+json.dumps(dict(id=i,video=v,error=str(e),passed=False)),flush=True)
+                  finally:page.close()
+              browser.close()
+          PY
