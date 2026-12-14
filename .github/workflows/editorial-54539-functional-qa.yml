@@ -1,0 +1,40 @@
+name: Editorial 54539 functional multimedia QA
+on:
+  push:
+    paths:
+      - '.github/workflows/editorial-54539-functional-qa.yml'
+permissions:
+  contents: read
+jobs:
+  player:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - run: pip install requests playwright
+      - run: playwright install --with-deps chromium
+      - run: |
+          python - <<'PY'
+          import requests,json
+          from playwright.sync_api import sync_playwright
+          social='https://x.com/G42ai/status/2130218466364076535'
+          try:
+              r=requests.get('https://publish.twitter.com/oembed',params={'url':social,'omit_script':'true'},timeout=20)
+              print('SOCIAL_METADATA',r.status_code,str(r.json())[:1500])
+          except Exception as e: print('SOCIAL_ERROR',str(e))
+          with sync_playwright() as p:
+              browser=p.chromium.launch(headless=True,args=['--autoplay-policy=no-user-gesture-required'])
+              for width in [390,1280]:
+                  for vid in ['bAGJ4PxzAq0','CWWUV5ILNpc']:
+                      page=browser.new_page(viewport={'width':width,'height':850})
+                      try:
+                          page.goto('https://www.youtube.com/embed/'+vid+'?autoplay=1&mute=1&playsinline=1',timeout=30000,wait_until='domcontentloaded')
+                          page.wait_for_timeout(4500)
+                          try: page.locator('.ytp-large-play-button').click(timeout=2500)
+                          except: pass
+                          read="""() => {const v=document.querySelector('video');return {time:v?.currentTime||0,ready:v?.readyState||0,width:v?.videoWidth||0,height:v?.videoHeight||0,paused:v?.paused,decoded:v?.webkitDecodedFrameCount||0,text:document.body.innerText.slice(0,350)}}"""
+                          a=page.evaluate(read);page.wait_for_timeout(5000);b=page.evaluate(read)
+                          print('PLAYER',width,vid,json.dumps({'initial':a,'final':b,'advanced':b['time']>a['time']+0.5,'decoded':b['decoded']>0}))
+                      except Exception as e: print('PLAYER_ERROR',width,vid,str(e)[:350])
+                      page.close()
+              browser.close()
+          PY
