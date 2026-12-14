@@ -69,8 +69,8 @@
     ]
   },
   "next_category": {
-    "number": 7,
-    "name": "AI Hardware & GPUs"
+    "number": 30,
+    "name": "Technology & Politics"
   },
   "history": [
     {
@@ -8023,5 +8023,21 @@
     "rule": "No company is categorically excluded, including AWS and Amazon. Historical exclusion records remain factual."
   },
   "direction": "descending",
-  "rotation_status": "v15.9 verified contiguous #12–#8; concurrent #12 preserved, #11–#8 independently verified and archived; supplemental Comau no cursor effect. Next #7 AI Hardware & GPUs."
+  "rotation_status": "Editor-directed restart at #30 Technology & Politics on 2026-12-13; continue descending to #0, then follow existing wrap rule. Prior confirmed publications and independent cursors preserved.",
+  "editor_cursor_resets": [
+    {
+      "date": "2026-12-13",
+      "instruction": "Start at category 30 and countdown",
+      "previous_next_category": {
+        "number": 7,
+        "name": "AI Hardware & GPUs"
+      },
+      "next_category": {
+        "number": 30,
+        "name": "Technology & Politics"
+      },
+      "direction": "descending",
+      "history_preserved": true
+    }
+  ]
 }
