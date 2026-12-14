@@ -1,0 +1,48 @@
+name: BV 54342 hosted cover and alternate playback
+on:
+  push:
+    paths:
+      - '.github/workflows/bv-54342-hosted-cover-player-retest.yml'
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: pip install requests pillow playwright
+      - run: |
+          python - <<'PY'
+          import requests,hashlib,io
+          from PIL import Image
+          url='https://bitcoinversus.tech/wp-content/uploads/2026/12/brok-bitcoin-language-model-54342-cover.webp'
+          r=requests.get(url,timeout=25);r.raise_for_status()
+          im=Image.open(io.BytesIO(r.content)).convert('RGB')
+          m=requests.get('https://bitcoinversus.tech/wp-content/uploads/2026/11/bitcoinversus-neon-green-black-watermark.png',timeout=20);m.raise_for_status()
+          mark=Image.open(io.BytesIO(m.content)).convert('RGB').resize((180,60),Image.Resampling.LANCZOS)
+          print('HOSTED',r.status_code,r.headers.get('Content-Type'),len(r.content),im.size,hashlib.sha256(r.content).hexdigest(),im.crop((16,554,196,614)).tobytes()==mark.tobytes(),flush=True)
+          assert hashlib.sha256(r.content).hexdigest()=='9466ca89516ce6e82f20657b69f51cf0319e34ab538b6483dfced2eceab3229e'
+          assert im.size==(1200,630) and im.crop((16,554,196,614)).tobytes()==mark.tobytes()
+          print('ALT_METADATA',requests.get('https://www.youtube.com/oembed',params={'url':'https://www.youtube.com/watch?v=w6G3DDyccdA','format':'json'},timeout=15).text[:300],flush=True)
+          PY
+      - run: playwright install chromium
+      - run: |
+          python - <<'PY'
+          import asyncio
+          from playwright.async_api import async_playwright
+          async def main():
+              async with async_playwright() as p:
+                  b=await p.chromium.launch(headless=True,args=['--autoplay-policy=no-user-gesture-required'])
+                  async def check(w):
+                      page=await b.new_page(viewport={'width':w,'height':800})
+                      try:
+                          await page.goto('https://www.youtube.com/embed/w6G3DDyccdA?autoplay=1&mute=1',timeout=20000)
+                          try:await page.locator('.ytp-large-play-button').click(timeout=4000)
+                          except:pass
+                          await page.wait_for_timeout(10000)
+                          print('ALT_PLAYER',w,await page.evaluate("() => Array.from(document.querySelectorAll('video')).map(v=>({time:v.currentTime,ready:v.readyState,audio:v.webkitAudioDecodedByteCount||0}))"),(await page.locator('body').inner_text())[:300],flush=True)
+                      except Exception as e:print('ALT_ERROR',w,str(e),flush=True)
+                      await page.close()
+                  await asyncio.gather(check(390),check(1280));await b.close()
+          asyncio.run(main())
+          PY
