@@ -1,0 +1,38 @@
+name: 54032 final media and alternate video QA
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/bv-54032-xfusion-final-assets.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: pip install requests pillow opencv-python-headless playwright
+      - run: playwright install chromium
+      - run: |
+          python -u - <<'PY'
+          import requests,hashlib,io,json,cv2,numpy as np
+          from PIL import Image
+          from playwright.sync_api import sync_playwright
+          base='https://bitcoinversus.tech'
+          raw=requests.get(base+'/wp-content/uploads/2026/11/bitcoinversus-neon-green-black-watermark.png',timeout=30).content
+          assert hashlib.sha256(raw).hexdigest()=='2bcd079133f8132731679e12769a855759e117be268fb8e6153f7ee888827248'
+          m=np.array(Image.open(io.BytesIO(raw)).convert('RGB').resize((180,60),Image.Resampling.LANCZOS))
+          for name,want,dim in [('bv-54032-cover-unique-canonical.webp','b3cd24edfbc8991a352c3e8fa9d40557b791e9f1effe2333ca2b4ed5ecfbb6dd',(1200,630)),('bv-54032-body-unique-canonical.webp','37b5fac33564181bd77fe2dc6ba244edc68db1e874cd6dccb1344b2862703a19',(1000,700))]:
+              r=requests.get(base+'/wp-content/uploads/2026/12/'+name,timeout=30);r.raise_for_status();a=np.array(Image.open(io.BytesIO(r.content)).convert('RGB'));h,w=a.shape[:2];scores=cv2.matchTemplate(a,m,cv2.TM_SQDIFF_NORMED);ys,xs=np.where(scores<.00001);pos=[(int(x),int(y)) for x,y in zip(xs,ys) if np.array_equal(a[y:y+60,x:x+180],m)];sha=hashlib.sha256(r.content).hexdigest();assert sha==want and (w,h)==dim and pos==[(16,h-76)];print('BV_FINAL '+json.dumps(dict(name=name,http=r.status_code,sha256=sha,dimensions=[w,h],positions=pos)))
+          mp4='https://www.xfusion.com/backapi/video/media/file/upload/en/202510/31/1761877654.mp4'
+          r=requests.get(mp4,headers={'Range':'bytes=0-4095','Referer':'https://www.xfusion.com/en/videos/fusionxpark-portable-ai-agent-development-platform'},stream=True,timeout=25);print('BV_NATIVE_HTTP '+json.dumps(dict(http=r.status_code,mime=r.headers.get('content-type'),length=r.headers.get('content-length'))));r.close()
+          with sync_playwright() as p:
+              b=p.chromium.launch(headless=True)
+              page=b.new_page()
+              try:
+                  page.goto(base,wait_until='domcontentloaded',timeout=30000)
+                  page.evaluate("""(url)=>{let v=document.createElement('video');v.id='bv-test';v.src=url;v.controls=true;v.muted=true;v.autoplay=true;v.width=640;document.body.prepend(v);v.play().catch(()=>{})}""",mp4)
+                  page.wait_for_timeout(9000)
+                  print('BV_NATIVE_PLAYER '+json.dumps(page.evaluate("""()=>{const v=document.getElementById('bv-test');return {time:v?.currentTime||0,ready:v?.readyState||0,paused:v?.paused,frames:v?.getVideoPlaybackQuality()?.totalVideoFrames||0,audioBytes:v?.webkitAudioDecodedByteCount||0,error:v?.error?.message||null}}""")))
+              except Exception as e:print('BV_NATIVE_ERROR',str(e))
+              b.close()
+          PY
