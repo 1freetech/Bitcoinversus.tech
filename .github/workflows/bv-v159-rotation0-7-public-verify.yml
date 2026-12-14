@@ -1,0 +1,44 @@
+name: v15.9 primary 0-7 signed-out verification
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/bv-v159-rotation0-7-public-verify.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install requests beautifulsoup4 pillow opencv-python-headless
+      - run: |
+          python -u - <<'PY'
+          import requests,json,hashlib,io,concurrent.futures,cv2,numpy as np,re
+          from bs4 import BeautifulSoup
+          from PIL import Image
+          data=json.load(open('archive/2026/12/2026-12-14-v159-rotation0-7-publication-source.json'))
+          def get(u):
+              return requests.get(u,timeout=25,headers={'User-Agent':'Mozilla/5.0'})
+          raw=get('https://bitcoinversus.tech/wp-content/uploads/2026/11/bitcoinversus-neon-green-black-watermark.png');raw.raise_for_status()
+          assert hashlib.sha256(raw.content).hexdigest()=='2bcd079133f8132731679e12769a855759e117be268fb8e6153f7ee888827248'
+          mark=np.array(Image.open(io.BytesIO(raw.content)).convert('RGB').resize((180,60),Image.Resampling.LANCZOS))
+          covers=['dad6433e08993b3bd2d6146f79bdc6e819e0fce47d1f695187f628c9b4c41783','454a169ce0bbc3416d161962dbc8aa0654d8522b56cabab4836a0a664908b247','523020dd280134149abe7bb7927cf9af6d59c61e6566f296b96661aacbdd1400','c2a14053ab6c10d6d0cca13fe0de4746c0a62643758060ab81161ebd1b02ca73','e5dfc51d228f89c2f09b5dc98d5e07a64fd5520fefd55ec002326dc2c40ffd88','310fced89568fb892b49f1a574aaa7d5eda4fafb6821cd80e6cc7fd2a370bfe7','c6d925a36a1a0f5c426e33a1291889a72f193ae36a773c3043d046ce8ecda0d1','274e94da6543465264f71efb25c019c34664cadb09352846c9383a9a032dc7a1']
+          expected=dict(zip([54382,54383,52857,54028,54027,54026,54025,54024],covers))
+          def check(row):
+              p=row['wordpress'];r=get(p['link']);s=BeautifulSoup(r.text,'html.parser')
+              canon=s.find('link',rel='canonical');h=s.find('h1');og=s.find('meta',property='og:image')
+              urls=[a.get('href') for a in BeautifulSoup(p['content'],'html.parser').find_all('a',href=True) if a['href'].startswith('https://bitcoinversus.tech/')]
+              links=[u for u in urls if u in r.text]
+              api=get('https://bitcoinversus.tech/wp-json/wp/v2/media/'+str(p['featured_media']))
+              image_url=api.json().get('source_url') if api.ok else (og.get('content') if og else None)
+              b=get(image_url);b.raise_for_status();im=Image.open(io.BytesIO(b.content));a=np.array(im.convert('RGB'));scores=cv2.matchTemplate(a,mark,cv2.TM_SQDIFF_NORMED);ys,xs=np.where(scores<.00001);pos=[(int(x),int(y)) for x,y in zip(xs,ys) if np.array_equal(a[y:y+60,x:x+180],mark)]
+              sha=hashlib.sha256(b.content).hexdigest()
+              result=dict(id=p['id'],http=r.status_code,canonical=canon.get('href') if canon else None,headline=h.get_text(strip=True) if h else None,cover_url=image_url,cover_size=im.size,cover_hash=sha,expected_hash_match=sha==expected[p['id']],watermark_positions=pos,internal_links_present=len(set(links)))
+              result['pass']=r.status_code==200 and result['canonical']==p['link'] and result['headline']==p['title'] and im.size==(1200,630) and pos==[(16,554)] and result['expected_hash_match'] and len(set(links))>=4
+              return result
+          with concurrent.futures.ThreadPoolExecutor(max_workers=8) as ex:
+              results=list(ex.map(check,data['posts']))
+          for result in results:print('PUBLIC '+json.dumps(result),flush=True)
+          assert all(x['pass'] for x in results)
+          PY
