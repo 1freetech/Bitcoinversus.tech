@@ -1,0 +1,42 @@
+name: Verify three published crypto and AI stories
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/bv-v159-54415-54430-54431-public-verify.yml']
+permissions:
+  contents: read
+jobs:
+  public:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests beautifulsoup4 pillow
+      - name: Signed-out public article and cover verification
+        run: |
+          python - <<'PY'
+          import requests, json, io, hashlib
+          from bs4 import BeautifulSoup
+          from PIL import Image
+          rows=[
+            (54415,'conflux-v3-2-0-emergency-mainnet-block-production-december-2026','Conflux Releases Mandatory v3.2.0 Upgrade','conflux-node-infrastructure-54415-cover.webp',['5JwUO3v2sW0','vffAb8pl6s0']),
+            (54430,'cosmos-noble-usdc-10-41-million-injective-migration-january-2027','Cosmos Reports 10.41 Million Noble USDC','54430-cover.webp.png',['ay5-ibxalKg','6gW1ov32yPg']),
+            (54431,'hitachi-sakana-ai-physical-ai-cybersecurity-sovereign-ai-december-2026','Hitachi and Sakana AI Partner','54431-cover.webp.png',['OPtT_j2k3L4','0JxS7xX6IUI'])]
+          ok=True
+          for pid,slug,title,cover,videos in rows:
+            url=f'https://bitcoinversus.tech/2026/12/14/{slug}/'
+            result={'id':pid,'url':url}
+            try:
+              r=requests.get(url,timeout=25);s=BeautifulSoup(r.text,'html.parser')
+              canonical=s.find('link',rel='canonical')
+              h=s.find('h1')
+              result.update(http=r.status_code,canonical=canonical.get('href') if canonical else None,headline=h.get_text(' ',strip=True) if h else None,videos={v:v in r.text for v in videos},cover_reference=cover in r.text)
+              a=requests.get('https://bitcoinversus.tech/wp-content/uploads/2026/12/'+cover,timeout=25);a.raise_for_status()
+              im=Image.open(io.BytesIO(a.content))
+              result.update(cover_http=a.status_code,format=im.format,dimensions=im.size,sha256=hashlib.sha256(a.content).hexdigest())
+              result['passed']=r.status_code==200 and result['canonical']==url and title in (result['headline'] or '') and all(result['videos'].values()) and result['cover_reference'] and im.size==(1200,630)
+            except Exception as e:result.update(passed=False,error=str(e))
+            print('PUBLIC '+json.dumps(result),flush=True);ok=ok and result['passed']
+          assert ok,'One or more public checks failed'
+          PY
