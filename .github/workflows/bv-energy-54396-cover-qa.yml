@@ -20,7 +20,7 @@ jobs:
           import requests,io,hashlib,base64,json,os
           from urllib.parse import quote
           from PIL import Image,ImageOps
-          files=json.loads('{"39687":"Windkraft.JPG","54396":"Geothermal_Binary_Power_Plant_Steamboat_Springs_NV.jpg","54397":"Combined_Cycle_Gas_Fired_Power_Plant.jpg","54398":"Natural_Gas_Flare.jpg","54399":"Power_Plant_(Tianjin,_China).jpg","54401":"Lagos-Nigeria-Dangote-refinery-aug-2026-IMG_6874.jpg","54403":"20240402_USDA_RD_HYTONE_DAIRY_FARM_MA_CT_RI_CTS_0003_(53759295493).jpg"}')
+          files=json.loads('{"39687":"energy-windkraft-2011-source.jpg","54396":"energy-ormat-steamboat-2008-source.jpg","54397":"energy-combined-cycle-2013-source.jpg","54398":"energy-flare-usgs-2014-source.jpg","54399":"energy-tianjin-power-2010-source.jpg","54401":"energy-dangote-lagos-2026-source.jpg","54403":"energy-hytone-usda-2024-source.jpg"}')
           os.makedirs('energy-covers',exist_ok=True)
           def get(url):
               r=requests.get(url,headers={'User-Agent':'BitcoinVersus editorial cover validation (bitcoinversus.tech)'},timeout=25);r.raise_for_status();return r.content
@@ -29,8 +29,7 @@ jobs:
           mark=Image.open(io.BytesIO(raw)).convert('RGB').resize((180,60),Image.Resampling.LANCZOS)
           for key,name in files.items():
               try:
-                  md5=hashlib.md5(name.encode()).hexdigest()
-                  url='https://upload.wikimedia.org/wikipedia/commons/'+md5[0]+'/'+md5[:2]+'/'+quote(name)
+                  url='https://bitcoinversus.tech/wp-content/uploads/2026/12/'+name
                   source=get(url)
                   original=ImageOps.exif_transpose(Image.open(io.BytesIO(source))).convert('RGB')
                   canvas=Image.new('RGB',(1200,630),'black')
@@ -41,6 +40,10 @@ jobs:
                   assert check.size==(1200,630) and check.crop((16,554,196,614)).tobytes()==mark.tobytes()
                   open('energy-covers/'+key+'.webp','wb').write(data)
                   print('BV_META '+json.dumps({'id':key,'source':url,'source_sha256':hashlib.sha256(source).hexdigest(),'sha256':hashlib.sha256(data).hexdigest(),'size':[1200,630]}),flush=True)
+                  b64=base64.b64encode(data).decode()
+                  for i in range(0,len(b64),8000):print('BV_B64 '+key+' '+str(i//8000)+' '+b64[i:i+8000],flush=True)
+                  preview=io.BytesIO();check.resize((600,315)).save(preview,'JPEG',quality=75)
+                  print('BV_PREVIEW '+key+' '+base64.b64encode(preview.getvalue()).decode(),flush=True)
               except Exception as e: print('BV_FAIL '+key+' '+str(e),flush=True)
           PY
       - uses: actions/upload-artifact@v4
