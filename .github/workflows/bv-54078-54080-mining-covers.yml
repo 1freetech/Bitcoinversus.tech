@@ -1,0 +1,49 @@
+name: BV 54078-54080 canonical cropped covers
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/bv-54078-54080-mining-covers.yml']
+permissions:
+  contents: write
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install pillow requests
+      - run: |
+          python -u - <<'PY'
+          import hashlib,io,json,pathlib,requests
+          from PIL import Image,ImageOps
+          base='https://bitcoinversus.tech/wp-content/uploads/2026/'
+          def get(url):
+              r=requests.get(url,timeout=25);r.raise_for_status();return r.content
+          raw=get(base+'11/bitcoinversus-neon-green-black-watermark.png')
+          assert hashlib.sha256(raw).hexdigest()=='2bcd079133f8132731679e12769a855759e117be268fb8e6153f7ee888827248'
+          mark=Image.open(io.BytesIO(raw)).convert('RGB').resize((180,60),Image.Resampling.LANCZOS)
+          sources={54078:('54078-decommissioned-asic-warehouse-source.png',(430,90,1731,773)),54079:('54079-snowy-mining-substation-source.png',(370,75,1730,789)),54080:('54080-asic-fleet-rack-source.png',(980,40,1731,435))}
+          out=pathlib.Path('qa/assets/2026-12-13-54078-54080')
+          out.mkdir(parents=True,exist_ok=True)
+          records=[]
+          for post,(name,box) in sources.items():
+              original=Image.open(io.BytesIO(get(base+'12/'+name))).convert('RGB')
+              im=ImageOps.fit(original.crop(box),(1200,630),method=Image.Resampling.LANCZOS)
+              im.paste(mark,(16,554))
+              fn=out/f'{post}-cover.webp'
+              im.save(fn,'WEBP',lossless=True,method=6)
+              with Image.open(fn) as check:
+                  assert check.size==(1200,630) and check.format=='WEBP'
+                  assert check.convert('RGB').crop((16,554,196,614)).tobytes()==mark.tobytes()
+              rec={'post':post,'source':name,'crop':box,'sha256':hashlib.sha256(fn.read_bytes()).hexdigest(),'bytes':fn.stat().st_size,'path':str(fn)}
+              records.append(rec);print('COVER '+json.dumps(rec),flush=True)
+          assert len({r['sha256'] for r in records})==3
+          (out/'manifest.json').write_text(json.dumps(records,indent=2)+'\n')
+          PY
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add qa/assets/2026-12-13-54078-54080
+          git commit -m "Render unique cropped mining covers with canonical watermark"
+          git pull --rebase origin main
+          git push origin HEAD:main
