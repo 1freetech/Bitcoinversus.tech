@@ -36,29 +36,39 @@
   ],
   "reconciliation_note": "New standalone primary-news ledger created because no existing canonical primary-news cursor file was located. Previous cursor inferred from WordPress #38250 (semiconductors); historical independent-series assignment not confirmed. Other series untouched.",
   "last_confirmed_publication": {
-    "category_number": 16,
-    "category": "Electrical Engineering",
-    "wordpress_id": 49849,
-    "title": "Bethel Researchers Test Ten Low-Power Landslide Detectors in Ecuador",
-    "url": "https://bitcoinversus.tech/2026/12/14/bethel-ecuador-ten-landslide-detectors-low-power-radio-december-2026/",
-    "status": "WordPress publish independently API-read back; signed-out public verification and functional QA outstanding",
-    "archive": "archive/2026/12/2026-12-14-v15.9-rotation20-16-publication.json",
-    "archive_blob": "78163dcfa6ab4ac437772cb24ada2f08a5b6122a",
+    "category_number": 7,
+    "category": "AI Hardware & GPUs",
+    "wordpress_id": 54024,
+    "title": "AMD Reports Million-Token DeepSeek Inference on Two Instinct MI355X GPUs",
+    "url": "https://bitcoinversus.tech/2026/12/14/amd-mi355x-deepseek-v41-flash-million-token-context-december-2026/",
+    "status": "Published and independently verified with explicitly authorized QA exceptions",
+    "archive": "archive/2026/12/2026-12-14-v159-rotation0-7-final-verification.json",
+    "archive_blob": "08debd3243eda2d4dd1d9889db35913f92fd0881",
     "archive_exact_readback": true,
     "verification": {
       "wordpress_status": "publish",
-      "featured_media": 54354,
-      "three_repository_archives_verified": true
+      "signed_out_http": 200,
+      "canonical_match": true,
+      "headline_match": true,
+      "featured_media": 54052,
+      "canonical_watermark_exact": true,
+      "cover_hash_match": true,
+      "internal_links_present": 4,
+      "three_repository_archives_verified": true,
+      "public_run": 49232288355,
+      "public_job": 151458781357
     },
     "limitations": [
-      "External public page retrieval failed on all five; signed-out HTTP status not established",
-      "Actual video playback, responsive rendering, watermark pixel inspection and historical visual duplicate comparison not reverified in this execution",
-      "External social delivery unverified; automatic publicize disabled explicitly for #50356"
+      "Actual multimedia playback and English audio not established",
+      "Native social interaction and live responsive functional QA not established",
+      "Exhaustive historical cover similarity not established",
+      "AOS primary source returned HTTP 403 in runner; prior independent source research retained",
+      "Automatic external social distribution disabled; no delivery claimed"
     ]
   },
   "next_category": {
-    "number": 0,
-    "name": "Bitaxe / At-Home Mining"
+    "number": 8,
+    "name": "Data Centers"
   },
   "history": [
     {
@@ -6283,6 +6293,254 @@
         "Actual video playback, responsive rendering, watermark pixel inspection and historical visual duplicate comparison not reverified in this execution",
         "External social delivery unverified; automatic publicize disabled explicitly for #50356"
       ]
+    },
+    {
+      "category_number": 0,
+      "category": "Bitaxe / At-Home Mining",
+      "wordpress_id": 54383,
+      "title": "Bitaxe.de Reports 10.08 TH/s From Gamma Hex 1300 With Revised Factory Firmware",
+      "url": "https://bitcoinversus.tech/2026/12/14/bitaxe-gamma-hex-1300-1008-ths-factory-firmware-december-2026/",
+      "status": "Published and independently verified with explicitly authorized QA exceptions",
+      "archive": "archive/2026/12/2026-12-14-v159-rotation0-7-final-verification.json",
+      "archive_blob": "08debd3243eda2d4dd1d9889db35913f92fd0881",
+      "archive_exact_readback": true,
+      "verification": {
+        "wordpress_status": "publish",
+        "signed_out_http": 200,
+        "canonical_match": true,
+        "headline_match": true,
+        "featured_media": 54445,
+        "canonical_watermark_exact": true,
+        "cover_hash_match": true,
+        "internal_links_present": 4,
+        "three_repository_archives_verified": true,
+        "public_run": 49232288355,
+        "public_job": 151458781357
+      },
+      "limitations": [
+        "Actual multimedia playback and English audio not established",
+        "Native social interaction and live responsive functional QA not established",
+        "Exhaustive historical cover similarity not established",
+        "AOS primary source returned HTTP 403 in runner; prior independent source research retained",
+        "Automatic external social distribution disabled; no delivery claimed"
+      ]
+    },
+    {
+      "category_number": 1,
+      "category": "Bitcoin Mining",
+      "wordpress_id": 54382,
+      "title": "Bitcoin Solo Mining Census Reports 761.22 PH/s Across 12 Reporting Pools",
+      "url": "https://bitcoinversus.tech/2026/12/14/bitcoin-solo-mining-census-761-phs-week-50-december-2026/",
+      "status": "Published and independently verified with explicitly authorized QA exceptions",
+      "archive": "archive/2026/12/2026-12-14-v159-rotation0-7-final-verification.json",
+      "archive_blob": "08debd3243eda2d4dd1d9889db35913f92fd0881",
+      "archive_exact_readback": true,
+      "verification": {
+        "wordpress_status": "publish",
+        "signed_out_http": 200,
+        "canonical_match": true,
+        "headline_match": true,
+        "featured_media": 54443,
+        "canonical_watermark_exact": true,
+        "cover_hash_match": true,
+        "internal_links_present": 4,
+        "three_repository_archives_verified": true,
+        "public_run": 49232288355,
+        "public_job": 151458781357
+      },
+      "limitations": [
+        "Actual multimedia playback and English audio not established",
+        "Native social interaction and live responsive functional QA not established",
+        "Exhaustive historical cover similarity not established",
+        "AOS primary source returned HTTP 403 in runner; prior independent source research retained",
+        "Automatic external social distribution disabled; no delivery claimed"
+      ]
+    },
+    {
+      "category_number": 2,
+      "category": "Bitcoin",
+      "wordpress_id": 52857,
+      "title": "BTCPay Server 2.5.0 Requires Confirmation for Automatic On-Chain Settlement After Closing 181 Security Reports",
+      "url": "https://bitcoinversus.tech/2026/12/14/btcpay-server-2-5-0-confirmations-security-december-2026/",
+      "status": "Published and independently verified with explicitly authorized QA exceptions",
+      "archive": "archive/2026/12/2026-12-14-v159-rotation0-7-final-verification.json",
+      "archive_blob": "08debd3243eda2d4dd1d9889db35913f92fd0881",
+      "archive_exact_readback": true,
+      "verification": {
+        "wordpress_status": "publish",
+        "signed_out_http": 200,
+        "canonical_match": true,
+        "headline_match": true,
+        "featured_media": 52996,
+        "canonical_watermark_exact": true,
+        "cover_hash_match": true,
+        "internal_links_present": 4,
+        "three_repository_archives_verified": true,
+        "public_run": 49232288355,
+        "public_job": 151458781357
+      },
+      "limitations": [
+        "Actual multimedia playback and English audio not established",
+        "Native social interaction and live responsive functional QA not established",
+        "Exhaustive historical cover similarity not established",
+        "AOS primary source returned HTTP 403 in runner; prior independent source research retained",
+        "Automatic external social distribution disabled; no delivery claimed"
+      ]
+    },
+    {
+      "category_number": 3,
+      "category": "Cryptocurrency",
+      "wordpress_id": 54028,
+      "title": "Zcash Activates NU8 on Public Testnet as Mainnet Upgrade Remains Pending",
+      "url": "https://bitcoinversus.tech/2026/12/14/zcash-nu8-public-testnet-post-quantum-transparent-payments-december-2026/",
+      "status": "Published and independently verified with explicitly authorized QA exceptions",
+      "archive": "archive/2026/12/2026-12-14-v159-rotation0-7-final-verification.json",
+      "archive_blob": "08debd3243eda2d4dd1d9889db35913f92fd0881",
+      "archive_exact_readback": true,
+      "verification": {
+        "wordpress_status": "publish",
+        "signed_out_http": 200,
+        "canonical_match": true,
+        "headline_match": true,
+        "featured_media": 54050,
+        "canonical_watermark_exact": true,
+        "cover_hash_match": true,
+        "internal_links_present": 4,
+        "three_repository_archives_verified": true,
+        "public_run": 49232288355,
+        "public_job": 151458781357
+      },
+      "limitations": [
+        "Actual multimedia playback and English audio not established",
+        "Native social interaction and live responsive functional QA not established",
+        "Exhaustive historical cover similarity not established",
+        "AOS primary source returned HTTP 403 in runner; prior independent source research retained",
+        "Automatic external social distribution disabled; no delivery claimed"
+      ]
+    },
+    {
+      "category_number": 4,
+      "category": "ASICs & Mining Hardware",
+      "wordpress_id": 54027,
+      "title": "Braiins OS 26.11.1 Fixes ASIC Miner Control-Board Freezes and PSU Communication",
+      "url": "https://bitcoinversus.tech/2026/12/14/braiins-os-26-11-1-zynq-control-board-psu-i2c-december-2026/",
+      "status": "Published and independently verified with explicitly authorized QA exceptions",
+      "archive": "archive/2026/12/2026-12-14-v159-rotation0-7-final-verification.json",
+      "archive_blob": "08debd3243eda2d4dd1d9889db35913f92fd0881",
+      "archive_exact_readback": true,
+      "verification": {
+        "wordpress_status": "publish",
+        "signed_out_http": 200,
+        "canonical_match": true,
+        "headline_match": true,
+        "featured_media": 54056,
+        "canonical_watermark_exact": true,
+        "cover_hash_match": true,
+        "internal_links_present": 4,
+        "three_repository_archives_verified": true,
+        "public_run": 49232288355,
+        "public_job": 151458781357
+      },
+      "limitations": [
+        "Actual multimedia playback and English audio not established",
+        "Native social interaction and live responsive functional QA not established",
+        "Exhaustive historical cover similarity not established",
+        "AOS primary source returned HTTP 403 in runner; prior independent source research retained",
+        "Automatic external social distribution disabled; no delivery claimed"
+      ]
+    },
+    {
+      "category_number": 5,
+      "category": "Semiconductors & Processors",
+      "wordpress_id": 54026,
+      "title": "Alpha and Omega Semiconductor Introduces Four-Channel Power Rail Monitor for AI Accelerators",
+      "url": "https://bitcoinversus.tech/2026/12/14/aos-aoz73456qv-four-channel-power-rail-monitor-december-2026/",
+      "status": "Published and independently verified with explicitly authorized QA exceptions",
+      "archive": "archive/2026/12/2026-12-14-v159-rotation0-7-final-verification.json",
+      "archive_blob": "08debd3243eda2d4dd1d9889db35913f92fd0881",
+      "archive_exact_readback": true,
+      "verification": {
+        "wordpress_status": "publish",
+        "signed_out_http": 200,
+        "canonical_match": true,
+        "headline_match": true,
+        "featured_media": 54044,
+        "canonical_watermark_exact": true,
+        "cover_hash_match": true,
+        "internal_links_present": 4,
+        "three_repository_archives_verified": true,
+        "public_run": 49232288355,
+        "public_job": 151458781357
+      },
+      "limitations": [
+        "Actual multimedia playback and English audio not established",
+        "Native social interaction and live responsive functional QA not established",
+        "Exhaustive historical cover similarity not established",
+        "AOS primary source returned HTTP 403 in runner; prior independent source research retained",
+        "Automatic external social distribution disabled; no delivery claimed"
+      ]
+    },
+    {
+      "category_number": 6,
+      "category": "Artificial Intelligence",
+      "wordpress_id": 54025,
+      "title": "Ai2 Pretrains 72.6-Billion-Parameter Olmo Model on 3,072 Google Cloud TPUs",
+      "url": "https://bitcoinversus.tech/2026/12/14/ai2-next-olmo-72-billion-3072-tpu-training-december-2026/",
+      "status": "Published and independently verified with explicitly authorized QA exceptions",
+      "archive": "archive/2026/12/2026-12-14-v159-rotation0-7-final-verification.json",
+      "archive_blob": "08debd3243eda2d4dd1d9889db35913f92fd0881",
+      "archive_exact_readback": true,
+      "verification": {
+        "wordpress_status": "publish",
+        "signed_out_http": 200,
+        "canonical_match": true,
+        "headline_match": true,
+        "featured_media": 54039,
+        "canonical_watermark_exact": true,
+        "cover_hash_match": true,
+        "internal_links_present": 4,
+        "three_repository_archives_verified": true,
+        "public_run": 49232288355,
+        "public_job": 151458781357
+      },
+      "limitations": [
+        "Actual multimedia playback and English audio not established",
+        "Native social interaction and live responsive functional QA not established",
+        "Exhaustive historical cover similarity not established",
+        "AOS primary source returned HTTP 403 in runner; prior independent source research retained",
+        "Automatic external social distribution disabled; no delivery claimed"
+      ]
+    },
+    {
+      "category_number": 7,
+      "category": "AI Hardware & GPUs",
+      "wordpress_id": 54024,
+      "title": "AMD Reports Million-Token DeepSeek Inference on Two Instinct MI355X GPUs",
+      "url": "https://bitcoinversus.tech/2026/12/14/amd-mi355x-deepseek-v41-flash-million-token-context-december-2026/",
+      "status": "Published and independently verified with explicitly authorized QA exceptions",
+      "archive": "archive/2026/12/2026-12-14-v159-rotation0-7-final-verification.json",
+      "archive_blob": "08debd3243eda2d4dd1d9889db35913f92fd0881",
+      "archive_exact_readback": true,
+      "verification": {
+        "wordpress_status": "publish",
+        "signed_out_http": 200,
+        "canonical_match": true,
+        "headline_match": true,
+        "featured_media": 54052,
+        "canonical_watermark_exact": true,
+        "cover_hash_match": true,
+        "internal_links_present": 4,
+        "three_repository_archives_verified": true,
+        "public_run": 49232288355,
+        "public_job": 151458781357
+      },
+      "limitations": [
+        "Actual multimedia playback and English audio not established",
+        "Native social interaction and live responsive functional QA not established",
+        "Exhaustive historical cover similarity not established",
+        "AOS primary source returned HTTP 403 in runner; prior independent source research retained",
+        "Automatic external social distribution disabled; no delivery claimed"
+      ]
     }
   ],
   "supplemental_publications": [
@@ -8432,7 +8690,7 @@
     "rule": "No company is categorically excluded, including AWS and Amazon. Historical exclusion records remain factual."
   },
   "direction": "ascending",
-  "rotation_status": "Editor-directed next range #0–#7 ascending; #20–#16 published and API-read back, archived in three repositories; external public verification outstanding. #15–#8 not claimed completed; other cursors unchanged.",
+  "rotation_status": "Ascending #0–#7 published and independently verified with explicit QA exceptions; three final archives exact; next #8 Data Centers. Other rotations preserved.",
   "editor_cursor_resets": [
     {
       "date": "2026-12-13",
