@@ -1,0 +1,25 @@
+name: Seven forward lessons licensed photograph discovery
+on:
+  push:
+    paths: ['.github/workflows/seven-forward-54203-54212-photo-discovery.yml']
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    steps:
+      - run: pip install requests beautifulsoup4 pillow
+      - run: |
+          python -u - <<'PY'
+          import requests,json
+          from bs4 import BeautifulSoup
+          s=requests.Session();s.headers['User-Agent']='BitcoinVersus.tech educational editorial media (https://bitcoinversus.tech/)'
+          qs={"54203":["computer technician workstation","computer desk clock"],"54204":["programmer computer laptop","computer keyboard emoji"],"54205":["computer motherboard","computer technician repairing computer"],"54206":["technicians team briefing","engineers meeting"],"54207":["network equipment rack","fiber optic patch panel"],"54208":["router rack","network switch rack"],"54212":["computer server workstation","server rack monitoring"]}
+          for i,queries in qs.items():
+              for role,q in zip(['cover','context'],queries):
+                  r=s.get('https://commons.wikimedia.org/w/api.php',params={'action':'query','generator':'search','gsrsearch':q+' filetype:bitmap','gsrnamespace':6,'gsrlimit':12,'prop':'imageinfo','iiprop':'url|extmetadata','iiurlwidth':1280,'format':'json'},timeout=20)
+                  try:
+                      for p in r.json()['query']['pages'].values():
+                          info=p['imageinfo'][0];m=info['extmetadata'];clean=lambda k:BeautifulSoup(m.get(k,{}).get('value',''),'html.parser').get_text(' ',strip=True)
+                          lic=clean('LicenseShortName')
+                          if any(t in lic for t in ['CC BY','CC0','Public domain']) and 'NC' not in lic and 'ND' not in lic:print('CANDIDATE',i,role,json.dumps({'title':p['title'],'description':clean('ImageDescription')[:220],'license':lic,'author':clean('Artist')[:120]}),flush=True)
+                  except Exception as e:print('SEARCH',i,role,repr(e),flush=True)
+          PY
