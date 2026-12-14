@@ -1,0 +1,58 @@
+name: BV 54078-54080 final official media player retest
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/bv-54078-54080-final-player-retest.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install requests pillow playwright
+      - run: python -m playwright install --with-deps chromium
+      - run: |
+          python -u - <<'PY'
+          import hashlib,io,json,pathlib,requests
+          from PIL import Image
+          from playwright.sync_api import sync_playwright
+          from concurrent.futures import ThreadPoolExecutor
+          base='https://bitcoinversus.tech/wp-content/uploads/2026/12/'
+          photos=json.loads(pathlib.Path('qa/assets/2026-12-13-54078-54080/photo-manifest.json').read_text())
+          for p in photos:
+              raw=requests.get(base+f"{p['post']}-licensed-context-photo.webp",timeout=25)
+              raw.raise_for_status()
+              same=hashlib.sha256(raw.content).hexdigest()==p['sha256']
+              print('PHOTO_HOSTED',p['post'],same,Image.open(io.BytesIO(raw.content)).size,flush=True)
+              assert same
+          for vid in ['XPIo6MO6ICQ','iVKADovDP14','udgHaesmo64']:
+              r=requests.get('https://www.youtube.com/oembed',params={'url':'https://www.youtube.com/watch?v='+vid,'format':'json'},timeout=20)
+              print('OEMBED',vid,r.status_code,r.text[:350],flush=True)
+          def test(entry):
+              vid,width=entry
+              r={'video':vid,'width':width,'pass':False}
+              try:
+                  with sync_playwright() as p:
+                      b=p.chromium.launch(headless=True,args=['--no-sandbox','--autoplay-policy=no-user-gesture-required'])
+                      page=b.new_page(viewport={'width':width,'height':850})
+                      page.goto('https://bitcoinversus.tech/',wait_until='domcontentloaded',timeout=35000)
+                      page.evaluate("""(url)=>{document.body.innerHTML='';let f=document.createElement('iframe');f.src=url;f.allow='autoplay; encrypted-media; picture-in-picture';f.style.width='100%';f.style.height='500px';document.body.appendChild(f)}""",'https://www.youtube.com/embed/'+vid)
+                      f=page.frame_locator('iframe').first
+                      try:f.locator('.ytp-large-play-button').click(timeout=8000)
+                      except Exception:pass
+                      v=f.locator('video').first
+                      v.wait_for(state='attached',timeout=15000)
+                      before=v.evaluate("(v)=>{v.muted=true;v.play().catch(()=>{});return v.currentTime}")
+                      page.wait_for_timeout(4500)
+                      after=v.evaluate("(v)=>({time:v.currentTime,ready:v.readyState,audio:v.webkitAudioDecodedByteCount||0})")
+                      r.update({'before':before,'after':after,'pass':after['time']>before+0.5 and after['ready']>=2})
+                      b.close()
+              except Exception as e:r['error']=str(e)[:400]
+              print('PLAYER '+json.dumps(r),flush=True)
+              return r
+          with ThreadPoolExecutor(max_workers=4) as pool:
+              results=list(pool.map(test,[(v,w) for v in ['XPIo6MO6ICQ','iVKADovDP14','udgHaesmo64'] for w in [390,1280]]))
+          assert all(x['pass'] for x in results)
+          PY
