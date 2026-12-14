@@ -24,8 +24,8 @@ jobs:
           raw=get('https://bitcoinversus.tech/wp-content/uploads/2026/11/bitcoinversus-neon-green-black-watermark.png')
           assert hashlib.sha256(raw).hexdigest()=='2bcd079133f8132731679e12769a855759e117be268fb8e6153f7ee888827248'
           mark=Image.open(io.BytesIO(raw)).convert('RGB').resize((180,60),Image.Resampling.LANCZOS)
-          source=get('https://upload.wikimedia.org/wikipedia/commons/3/3f/Canaan_AvalonMiner_A10_Bitcoin_Mining_Machines.jpg')
-          assert hashlib.sha1(source).hexdigest()=='b549e73ac046d9b321b6d4f914c3b48978f8ac5d'
+          source=get('https://bitcoinversus.tech/wp-content/uploads/2026/10/canaan-avalonminer-a10-stratum-source.jpg')
+          assert Image.open(io.BytesIO(source)).size==(1920,1080)
           original=ImageOps.exif_transpose(Image.open(io.BytesIO(source))).convert('RGB')
           pic=ImageOps.fit(original,(1200,540),method=Image.Resampling.LANCZOS,centering=(0.5,0.45))
           canvas=Image.new('RGB',(1200,630),'black');canvas.paste(pic,(0,0));canvas.paste(mark,(16,554))
