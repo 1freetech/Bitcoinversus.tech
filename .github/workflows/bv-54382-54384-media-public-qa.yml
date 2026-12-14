@@ -1,0 +1,64 @@
+name: BV 54382 54384 media and public QA
+on:
+  push:
+    paths:
+      - '.github/workflows/bv-54382-54384-media-public-qa.yml'
+permissions:
+  contents: write
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install requests pillow beautifulsoup4
+      - run: |
+          python -u - <<'PY'
+          import requests, hashlib, io, json, os, urllib.parse
+          from PIL import Image, ImageOps
+          from bs4 import BeautifulSoup
+          s=requests.Session()
+          s.headers['User-Agent']='BitcoinVersus editorial QA / https://bitcoinversus.tech'
+          def fetch(u):
+              r=s.get(u,timeout=30);r.raise_for_status();return r.content
+          out='qa/assets/2026-12-14-rotation-4-30'
+          os.makedirs(out,exist_ok=True)
+          logo=Image.open(io.BytesIO(fetch('https://bitcoinversus.tech/wp-content/uploads/2026/11/bitcoinversus-neon-green-black-watermark.png'))).convert('RGB')
+          assert logo.size==(2172,724)
+          rows=[
+            ('54382-cover','20210421 IMG 7173.jpg','David290','CC BY-SA 4.0'),
+            ('54382-body','AustrianBitCoinMiningRig.jpg','Gastev (Mirko Tobias Schaefer)','CC BY 2.0'),
+            ('54383-cover','Raspberry Pi Bitcoin Mining - AntMiner U2 Bottom (14489187507).jpg','Gareth Halfacree','CC BY-SA 2.0'),
+            ('54383-body','Icarus Bitcoin Mining rig.jpg','Xiangfu','CC BY-SA 4.0'),
+            ('54384-cover','Dilution Refrigerator (39016294284).jpg','Pavlos Apostolidis / UCL Mathematical & Physical Sciences','CC BY 2.0'),
+            ('54384-body','IBM Quantum System One.jpg','Onri Jay Benally (OJB Quantum)','CC BY 4.0')]
+          results=[]
+          for name,file,author,license in rows:
+              try:
+                  f=file.replace(' ','_');h=hashlib.md5(f.encode()).hexdigest()
+                  u='https://upload.wikimedia.org/wikipedia/commons/'+h[0]+'/'+h[:2]+'/'+urllib.parse.quote(f)
+                  raw=fetch(u);im=ImageOps.exif_transpose(Image.open(io.BytesIO(raw))).convert('RGB')
+                  size=(1200,630) if name.endswith('cover') else (1200,800)
+                  im=ImageOps.fit(im,size,method=Image.Resampling.LANCZOS)
+                  mark=logo.resize((288,96),Image.Resampling.LANCZOS)
+                  im.paste(mark,(0,size[1]-96))
+                  p=out+'/'+name+'.webp';im.save(p,'WEBP',lossless=True,method=6)
+                  verify=Image.open(p).convert('RGB')
+                  assert verify.crop((0,size[1]-96,288,size[1])).tobytes()==mark.tobytes()
+                  row=dict(name=name,file=file,author=author,license=license,size=size,sha256=hashlib.sha256(open(p,'rb').read()).hexdigest(),watermark_exact=True)
+                  results.append(row);print('BV_MEDIA '+json.dumps(row),flush=True)
+              except Exception as e: print('BV_MEDIA_ERROR '+name+' '+str(e),flush=True)
+          for id,url in [(54342,'https://bitcoinversus.tech/2026/12/14/brok-open-source-ai-language-model-bitcoin-65-inscriptions-december-2026/'),(54373,'https://bitcoinversus.tech/2026/12/14/binance-post-quantum-security-hub-10-million-research-december-2026/')]:
+              try:
+                  r=s.get(url,timeout=30);r.raise_for_status()
+                  b=BeautifulSoup(r.text,'html.parser');c=b.select_one('link[rel=canonical]');h=b.select_one('h1')
+                  print('BV_PUBLIC '+json.dumps(dict(id=id,status=r.status_code,url=r.url,canonical=c.get('href') if c else None,title=h.get_text(' ',strip=True) if h else None,search=bool(b.select('.wp-block-search')))),flush=True)
+              except Exception as e: print('BV_PUBLIC_ERROR '+str(id)+' '+str(e),flush=True)
+          open(out+'/manifest.json','w').write(json.dumps(results,indent=2))
+          PY
+      - run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add qa/assets/2026-12-14-rotation-4-30
+          git commit -m 'Save licensed contextual assets with canonical watermark'
+          git push
