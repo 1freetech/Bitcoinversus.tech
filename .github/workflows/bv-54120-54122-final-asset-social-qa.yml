@@ -1,0 +1,36 @@
+name: Gaming final hosted media and Reddit QA
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/bv-54120-54122-final-asset-social-qa.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: pip install requests pillow opencv-python-headless playwright
+      - run: playwright install chromium
+      - run: |
+          python -u - <<'PY'
+          import requests,io,hashlib,json,cv2,numpy as np
+          from PIL import Image
+          from playwright.sync_api import sync_playwright
+          base='https://bitcoinversus.tech/wp-content/uploads/'
+          raw=requests.get(base+'2026/11/bitcoinversus-neon-green-black-watermark.png',timeout=30).content
+          assert hashlib.sha256(raw).hexdigest()=='2bcd079133f8132731679e12769a855759e117be268fb8e6153f7ee888827248'
+          m=np.array(Image.open(io.BytesIO(raw)).convert('RGB').resize((180,60),Image.Resampling.LANCZOS))
+          assets=[(54120,'console','41fb7d6b2caa876ca176a1d47405921c277a5b28e85682518804ee263cfbf934',1200,630),(54121,'console','8b27fb4ac9bfdfe1f048441ddf0a9c7afaa4de3945a06a907ea0f62565c7f779',1200,630),(54122,'console','257286eeb415da0021f57f9b1ce0afce742d37484cfa31fa92d61be59fedde47',1200,630),(54120,'circuitry','152fe2fbf58439ec320933b09bc79da310349ac1b34edafe9606d4630ed78a7a',1000,700),(54121,'circuitry','98c6c744ee4d8bd45e4f7e47a56d0dda6f3907a6cba5ed2caf897af070a7b5ef',1000,700),(54122,'circuitry','9c38c2b4a52930ad5917b5bf9e0381afecd643d82924931f7d39fa488ca4263a',1000,700)]
+          for post,key,want,w,h in assets:
+              r=requests.get(base+'2026/12/bv-'+str(post)+'-'+key+'-unique-canonical.webp',timeout=30);r.raise_for_status()
+              im=Image.open(io.BytesIO(r.content));a=np.array(im.convert('RGB'));scores=cv2.matchTemplate(a,m,cv2.TM_SQDIFF_NORMED);ys,xs=np.where(scores<.00001);pos=[(int(x),int(y)) for x,y in zip(xs,ys) if np.array_equal(a[y:y+60,x:x+180],m)];sha=hashlib.sha256(r.content).hexdigest()
+              assert sha==want and im.size==(w,h) and pos==[(16,h-76)] and im.format=='WEBP'
+              print('BV_FINAL '+json.dumps(dict(post=post,asset=key,http=r.status_code,sha256=sha,dimensions=[w,h],watermarks=pos)))
+          for post,url in [(54120,'https://www.reddit.com/r/psx/comments/1ebec8z/'),(54121,'https://www.reddit.com/r/Gamecube/comments/1guy8hx/'),(54122,'https://www.reddit.com/r/snes/comments/1rsh8ro/')]:
+              try:
+                  r=requests.get('https://www.reddit.com/oembed',params={'url':url},timeout=20)
+                  data=r.json() if r.ok else {}
+                  print('BV_SOCIAL '+json.dumps(dict(post=post,http=r.status_code,title=data.get('title'),provider=data.get('provider_name'),html=bool(data.get('html')))))
+              except Exception as e: print('BV_SOCIAL '+json.dumps(dict(post=post,error=str(e))))
+          PY
