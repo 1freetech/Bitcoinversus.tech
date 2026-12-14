@@ -1,0 +1,51 @@
+name: BV 54376 hosted cover and embedded video QA
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/bv-54376-media-qa.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests pillow playwright && python -m playwright install chromium
+      - run: |
+          python - <<'PY'
+          import requests,hashlib,io,json
+          from PIL import Image
+          from playwright.sync_api import sync_playwright
+          url='https://bitcoinversus.tech/wp-content/uploads/2026/12/bv-54376-used-bitcoin-miners-canonical-cover.webp'
+          r=requests.get(url,timeout=30);r.raise_for_status()
+          data=r.content
+          mark=requests.get('https://bitcoinversus.tech/wp-content/uploads/2026/11/bitcoinversus-neon-green-black-watermark.png',timeout=30);mark.raise_for_status()
+          assert hashlib.sha256(mark.content).hexdigest()=='2bcd079133f8132731679e12769a855759e117be268fb8e6153f7ee888827248'
+          im=Image.open(io.BytesIO(data));m=Image.open(io.BytesIO(mark.content)).convert('RGB').resize((180,60),Image.Resampling.LANCZOS)
+          result=dict(http=r.status_code,sha256=hashlib.sha256(data).hexdigest(),format=im.format,size=im.size,watermark_match=im.convert('RGB').crop((16,554,196,614)).tobytes()==m.tobytes())
+          print('COVERQA '+json.dumps(result),flush=True)
+          assert result['sha256']=='ecf8885eda70d0dc1b60680b56f8b37c09648b130881cefd06208ab0ab62107d' and result['watermark_match']
+          with sync_playwright() as p:
+           browser=p.chromium.launch(args=['--autoplay-policy=no-user-gesture-required'])
+           for w in [1280,390]:
+            page=browser.new_page(viewport={'width':w,'height':900})
+            try:
+             page.route('https://bitcoinversus.tech/__bv_54376_embed_preflight',lambda route:route.fulfill(content_type='text/html',body='<!doctype html><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{margin:16px}img{width:100%;height:auto}iframe{width:100%;aspect-ratio:16/9;height:auto;border:0}</style><img src="'+url+'"><iframe src="https://www.youtube.com/embed/haivNFqh_jE?rel=1&hl=en-US" allowfullscreen sandbox="allow-scripts allow-same-origin allow-popups allow-presentation allow-popups-to-escape-sandbox"></iframe>'))
+             page.goto('https://bitcoinversus.tech/__bv_54376_embed_preflight',wait_until='domcontentloaded',timeout=30000)
+             frame=page.frame_locator('iframe')
+             try: frame.locator('.ytp-large-play-button').click(timeout=18000)
+             except Exception as e: print('PLAYCLICK '+str(e)[:250],flush=True)
+             page.wait_for_timeout(6000)
+             f=next((f for f in page.frames if 'youtube.com/embed' in f.url),None)
+             state=f.evaluate("() => {const v=document.querySelector('video');return {time:v?.currentTime??0,paused:v?.paused??null,readyState:v?.readyState??0,text:document.body.innerText.slice(0,250)}}") if f else None
+             page.wait_for_timeout(3000)
+             state2=f.evaluate("() => document.querySelector('video')?.currentTime??0") if f else 0
+             print('VIDEOQA '+json.dumps(dict(width=w,state=state,time2=state2,overflow=page.evaluate('document.documentElement.scrollWidth>innerWidth'),preflight_only=True)),flush=True)
+            except Exception as e:print('VIDEOQA '+json.dumps(dict(width=w,error=str(e)[:500])),flush=True)
+            finally:page.close()
+           browser.close()
+          PY
