@@ -1,0 +1,34 @@
+name: Editorial 54539 compact cover recovery
+on:
+  push:
+    paths:
+      - '.github/workflows/editorial-54539-compact-cover.yml'
+permissions:
+  contents: read
+jobs:
+  compact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - run: pip install requests pillow
+      - run: |
+          python - <<'PY'
+          import requests,io,hashlib,base64
+          from PIL import Image,ImageOps,ImageFilter
+          def get(u):
+              r=requests.get(u,timeout=25,headers={'User-Agent':'BitcoinVersusEditorialQA/1.0 (https://bitcoinversus.tech)'});r.raise_for_status();return r.content
+          src=Image.open(io.BytesIO(get('https://raw.githubusercontent.com/1freetech/Bitcoinversus.tech/14e1f53e8516d89022f1877fe7f8fd15af9ec5c5/54539-cover.webp'))).convert('RGB')
+          mark=Image.open(io.BytesIO(get('https://bitcoinversus.tech/wp-content/uploads/2026/11/bitcoinversus-neon-green-black-watermark.png'))).convert('RGB')
+          assert src.size==(1200,630) and mark.size==(2172,724)
+          patch=mark.resize((180,60),Image.Resampling.LANCZOS)
+          # Quantize only the photographic pixels; leave canonical watermark pixel-exact.
+          photo=src.quantize(colors=128,method=Image.Quantize.MEDIANCUT,dither=Image.Dither.NONE).convert('RGB')
+          photo.paste(patch,(16,554))
+          out=io.BytesIO();photo.save(out,format='WEBP',lossless=True,method=6)
+          data=out.getvalue();im=Image.open(io.BytesIO(data)).convert('RGB')
+          assert im.size==(1200,630) and im.crop((16,554,196,614)).tobytes()==patch.tobytes()
+          print('COMPACT_SHA256='+hashlib.sha256(data).hexdigest(),flush=True)
+          print('COMPACT_BYTES='+str(len(data)),flush=True)
+          encoded=base64.b64encode(data).decode()
+          for i in range(0,len(encoded),3000):print('COMPACT_CHUNK='+encoded[i:i+3000])
+          PY
