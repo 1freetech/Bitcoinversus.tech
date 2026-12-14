@@ -1,0 +1,61 @@
+name: xFusion 54032 editorial preflight
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/bv-54032-xfusion-preflight.yml']
+permissions:
+  contents: read
+jobs:
+  media:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      matrix:
+        asset: [cover,body]
+    steps:
+      - run: pip install requests pillow opencv-python-headless
+      - env:
+          ASSET: ${{ matrix.asset }}
+        run: |
+          python -u - <<'PY'
+          import requests,io,hashlib,urllib.parse,base64,json,os,cv2,numpy as np
+          from PIL import Image,ImageOps
+          key=os.environ['ASSET'];n={'cover':'HP_Z420_workstation_opened.jpg','body':'Inside_a_desktop_computer_with_MSI_graphics_card.jpg'}[key];d=hashlib.md5(n.encode()).hexdigest()
+          def get(u):
+              r=requests.get(u,timeout=30,headers={'User-Agent':'BitcoinVersus.tech editorial QA (https://bitcoinversus.tech/)'});r.raise_for_status();return r.content
+          raw=get('https://bitcoinversus.tech/wp-content/uploads/2026/11/bitcoinversus-neon-green-black-watermark.png')
+          assert hashlib.sha256(raw).hexdigest()=='2bcd079133f8132731679e12769a855759e117be268fb8e6153f7ee888827248'
+          mark=Image.open(io.BytesIO(raw)).convert('RGB').resize((180,60),Image.Resampling.LANCZOS)
+          u='https://upload.wikimedia.org/wikipedia/commons/'+d[0]+'/'+d[:2]+'/'+urllib.parse.quote(n);src=get(u)
+          im=ImageOps.exif_transpose(Image.open(io.BytesIO(src))).convert('RGB')
+          w,h=(1200,630) if key=='cover' else (1000,700)
+          fit=ImageOps.contain(im,(w,h-88),Image.Resampling.LANCZOS).quantize(colors=112).convert('RGB')
+          canvas=Image.new('RGB',(w,h),'black');canvas.paste(fit,((w-fit.width)//2,(h-88-fit.height)//2));canvas.paste(mark,(16,h-76))
+          f=io.BytesIO();canvas.save(f,'WEBP',lossless=True,method=6);b=f.getvalue()
+          a=np.array(Image.open(io.BytesIO(b)).convert('RGB'));m=np.array(mark);scores=cv2.matchTemplate(a,m,cv2.TM_SQDIFF_NORMED);ys,xs=np.where(scores<.00001);pos=[(int(x),int(y)) for x,y in zip(xs,ys) if np.array_equal(a[y:y+60,x:x+180],m)];assert pos==[(16,h-76)]
+          print('BV_META '+json.dumps(dict(key=key,sha256=hashlib.sha256(b).hexdigest(),source_sha256=hashlib.sha256(src).hexdigest(),size=len(b),url=u,positions=pos,dimensions=[w,h])))
+          enc=base64.b64encode(b).decode()
+          for k in range(0,len(enc),5000):print('BV_B64 '+str(k//5000)+' '+enc[k:k+5000])
+          PY
+  links:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: pip install requests playwright
+      - run: playwright install chromium
+      - run: |
+          python -u - <<'PY'
+          import requests,json
+          from playwright.sync_api import sync_playwright
+          base='https://bitcoinversus.tech'
+          for path in ['/2026/12/05/intel-arc-pro-b65-super-32gb-275ghz-260w-ai-inference-december-2026/','/2026/12/13/agentic-ai-security-guidance-harness-sandbox-escape-december-2026/','/2026/10/14/xfusion-800v-power-liquid-cooling-ocp/','/2026/12/04/asus-xa-p8n-e2x-vera-rtx-pro-eight-blackwell-gpu-december-2026/']:
+              r=requests.get(base+path,timeout=30);print('BV_LINK '+json.dumps(dict(path=path,http=r.status_code)))
+          vid='v18y8TbrPU8';r=requests.get('https://www.youtube.com/oembed',params={'url':'https://www.youtube.com/watch?v='+vid,'format':'json'},timeout=20);print('BV_OEMBED '+json.dumps(dict(http=r.status_code,metadata=r.json() if r.ok else None)))
+          with sync_playwright() as p:
+              b=p.chromium.launch(headless=True);page=b.new_page()
+              try:
+                  page.goto('https://www.youtube.com/embed/'+vid+'?autoplay=1&mute=1',wait_until='domcontentloaded',timeout=30000);page.wait_for_timeout(7000);print('BV_PLAYER '+json.dumps(page.evaluate("""()=>{const v=document.querySelector('video');return {time:v?.currentTime||0,ready:v?.readyState||0,paused:v?.paused,body:document.body.innerText.slice(0,450)}}""")))
+              except Exception as e:print('BV_PLAYER_ERROR',str(e))
+              b.close()
+          PY
