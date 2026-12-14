@@ -1,0 +1,71 @@
+name: 54033 CBS native share embed qualification
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/bv-54033-cbs-native-share-qa.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright beautifulsoup4
+      - run: python -m playwright install chromium
+      - run: |
+          python -u - <<'PY'
+          import html,json,re
+          from bs4 import BeautifulSoup
+          from playwright.sync_api import sync_playwright
+          src='https://www.cbsnews.com/sacramento/video/gov-gavin-newsom-issues-executive-order-advancing-emergency-ai-shutoff/'
+          with sync_playwright() as p:
+              b=p.chromium.launch(headless=True,args=['--autoplay-policy=no-user-gesture-required'])
+              c=b.new_context(viewport={'width':1200,'height':900},permissions=['clipboard-read','clipboard-write'])
+              page=c.new_page()
+              page.add_init_script("""window.__copiedEmbed='';const proto=Object.getPrototypeOf(navigator.clipboard);const original=proto.writeText;proto.writeText=function(x){window.__copiedEmbed=x;return original.call(this,x)};document.addEventListener('copy',e=>{let t=e.clipboardData?.getData('text/plain');if(t)window.__copiedEmbed=t;});""")
+              page.goto(src,wait_until='domcontentloaded',timeout=30000)
+              page.wait_for_timeout(3000)
+              try:
+                  page.get_by_text('Embed',exact=True).first.click(timeout=5000)
+              except Exception as e: print('SHARE_CLICK',str(e))
+              page.wait_for_timeout(1000)
+              codes=[]
+              for f in page.frames:
+                  try:
+                      a=f.evaluate("""async()=>({captured:window.__copiedEmbed||'',clipboard:await navigator.clipboard.readText().catch(()=>''),fields:[...document.querySelectorAll('input,textarea')].map(x=>x.value).filter(x=>x.includes('iframe'))})""")
+                      for v in [a['captured'],a['clipboard'],*a['fields']]:
+                          if v and '<iframe' in v and v not in codes: codes.append(v)
+                  except Exception: pass
+              for code in codes: print('BV_OFFICIAL_CODE',code[:2000])
+              urls=[]
+              for code in codes:
+                  for iframe in BeautifulSoup(code,'html.parser').find_all('iframe'):
+                      u=iframe.get('src','')
+                      if u.startswith('//'): u='https:'+u
+                      if u.startswith('https://www.cbsnews.com/') and u not in urls: urls.append(u)
+              print('BV_OFFICIAL_URLS',json.dumps(urls))
+              for u in urls:
+                  for w in (1200,390):
+                      q=b.new_page(viewport={'width':w,'height':900})
+                      q.route('https://fixture.invalid/**',lambda route:route.fulfill(status=200,content_type='text/html',body='<meta name="viewport" content="width=device-width, initial-scale=1"><iframe title="CBS Sacramento" src="'+html.escape(u)+'" allow="autoplay; encrypted-media; fullscreen" allowfullscreen style="border:0;width:100%;aspect-ratio:16/9"></iframe>'))
+                      try:
+                          q.goto('https://fixture.invalid/',wait_until='domcontentloaded',timeout=25000)
+                          q.wait_for_timeout(4000)
+                          for f in q.frames[1:]:
+                              for sel in ['button[aria-label="Play"]','.play-button','button:has-text("Play video")']:
+                                  try: f.locator(sel).first.click(timeout=700)
+                                  except Exception: pass
+                          q.wait_for_timeout(4500)
+                          states=[]
+                          for f in q.frames[1:]:
+                              try:
+                                  v=f.evaluate("() => Array.from(document.querySelectorAll('video')).map(v=>({time:v.currentTime,ready:v.readyState,paused:v.paused,w:v.videoWidth,h:v.videoHeight,audio:v.webkitAudioDecodedByteCount||0}))")
+                                  if v: states.append(dict(frame=f.url[:220],videos=v))
+                              except Exception: pass
+                          print('BV_NATIVE '+json.dumps(dict(url=u,width=w,states=states,overflow=not q.evaluate("() => document.documentElement.scrollWidth<=innerWidth"))))
+                      except Exception as e: print('BV_NATIVE_ERROR',str(e))
+                      q.close()
+              b.close()
+          PY
