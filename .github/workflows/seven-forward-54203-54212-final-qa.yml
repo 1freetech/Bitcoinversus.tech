@@ -1,0 +1,76 @@
+name: Seven forward lessons v15.9 final draft QA
+on:
+  push:
+    paths: ['.github/workflows/seven-forward-54203-54212-final-qa.yml']
+jobs:
+  assets:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install requests pillow beautifulsoup4 opencv-python-headless
+      - run: |
+          python -u - <<'PY'
+          import json,requests,hashlib,io,re,concurrent.futures
+          from PIL import Image
+          import cv2,numpy as np
+          from bs4 import BeautifulSoup
+          posts=json.load(open('editorial/drafts/2026-12-13-v15.9-seven-forward-lessons-54203-54212-media.json'))['posts']
+          urls={str(i):f'https://bitcoinversus.tech/wp-content/uploads/2026/12/{i}-cover-v159.webp' for i in [54203,54204,54205,54206,54207,54208,54212]}
+          files=['editorial/assets/2026-12-13-54203-54212-v159/manifest.json']
+          expected={}
+          raw=requests.get('https://bitcoinversus.tech/wp-content/uploads/2026/11/bitcoinversus-neon-green-black-watermark.png',timeout=20);raw.raise_for_status()
+          assert hashlib.sha256(raw.content).hexdigest()=='2bcd079133f8132731679e12769a855759e117be268fb8e6153f7ee888827248'
+          wm=Image.open(io.BytesIO(raw.content)).convert('RGB').resize((300,100),Image.Resampling.LANCZOS)
+          template=np.asarray(wm)
+          for f in files:
+              for m in json.load(open(f)): expected[(m['id'],m['role'])]=m
+          def verify(p):
+              i=p['id']; soup=BeautifulSoup(p['content'],'html.parser')
+              for role,u in [('cover',urls[str(i)]),('context',soup.find('figure',class_='wp-block-image').img['src'])]:
+                  try:
+                      r=requests.get(u,timeout=18);r.raise_for_status();d=hashlib.sha256(r.content).hexdigest();im=Image.open(io.BytesIO(r.content));im.load()
+                      print('ASSET',i,role,r.status_code,im.size,im.format,'exact',d==expected[(i,role)]['sha256'],d,flush=True)
+                      scores=cv2.matchTemplate(np.asarray(im.convert('RGB')),template,cv2.TM_CCOEFF_NORMED); _,peak,_,pos=cv2.minMaxLoc(scores); scores[max(0,pos[1]-70):pos[1]+71,max(0,pos[0]-240):pos[0]+241]=-1; print('WATERMARK',i,role,round(peak,3),pos,'secondary',round(float(scores.max()),3),flush=True)
+                  except Exception as e: print('ASSET_FAIL',i,role,repr(e),flush=True)
+              for u in sorted(set(re.findall(r'https://bitcoinversus.tech/2026/\d+/\d+/[^"\s<]+',p['content']))):
+                  try: print('LINK',i,requests.get(u,timeout=15).status_code,u,flush=True)
+                  except Exception as e: print('LINK_FAIL',i,u,repr(e),flush=True)
+              for u in sorted(set(re.findall(r'https://www.youtube.com/watch\?v=[\w-]+',p['content']))):
+                  try:
+                      r=requests.get('https://www.youtube.com/oembed',params={'url':u,'format':'json'},timeout=12);print('OEMBED',i,r.status_code,u,r.json().get('title') if r.ok else '',flush=True)
+                  except Exception as e: print('OEMBED_FAIL',i,u,repr(e),flush=True)
+              for u in sorted(set(re.findall(r'https://www.reddit.com/[^"\s<]+',p['content']))):
+                  try: print('SOCIAL',i,requests.get(u,timeout=12).status_code,u,flush=True)
+                  except Exception as e: print('SOCIAL_FAIL',i,repr(e),flush=True)
+          with concurrent.futures.ThreadPoolExecutor(max_workers=5) as ex: list(ex.map(verify,posts))
+          PY
+  playback:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        post: [54203,54204,54205,54206,54207,54208,54212]
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install playwright && python -m playwright install chromium
+      - run: |
+          python -u - <<'PY'
+          import json,re
+          from playwright.sync_api import sync_playwright
+          pid=${{ matrix.post }}
+          p=next(x for x in json.load(open('editorial/drafts/2026-12-13-v15.9-seven-forward-lessons-54203-54212-media.json'))['posts'] if x['id']==pid)
+          ids=sorted(set(re.findall(r'youtube.com/watch\?v=([\w-]+)',p['content'])))
+          with sync_playwright() as pw:
+              b=pw.chromium.launch(headless=True,args=['--autoplay-policy=no-user-gesture-required'])
+              page=b.new_page(viewport={'width':1280,'height':720})
+              for vid in ids:
+                  try:
+                      page.goto('https://www.youtube.com/embed/'+vid+'?autoplay=1&mute=1',wait_until='domcontentloaded',timeout=20000)
+                      page.wait_for_timeout(5000)
+                      start=page.locator('video').first.evaluate('(v)=>v.currentTime',timeout=4000)
+                      page.wait_for_timeout(3000)
+                      end=page.locator('video').first.evaluate('(v)=>v.currentTime',timeout=4000)
+                      print('PLAYBACK',pid,vid,'advanced',end-start>1,start,end,flush=True)
+                  except Exception as e: print('PLAYBACK_BLOCKED',pid,vid,str(e)[:180],flush=True)
+              b.close()
+          PY
