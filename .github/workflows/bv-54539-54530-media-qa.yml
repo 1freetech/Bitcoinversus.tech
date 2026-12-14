@@ -1,0 +1,56 @@
+name: BV 54539 54530 media QA
+on:
+  push:
+    paths:
+      - '.github/workflows/bv-54539-54530-media-qa.yml'
+permissions:
+  contents: write
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install requests pillow beautifulsoup4
+      - run: |
+          python -u - <<'PY'
+          import requests, hashlib, io, json, os, urllib.parse
+          from PIL import Image, ImageOps
+          from bs4 import BeautifulSoup
+          s=requests.Session()
+          s.headers['User-Agent']='BitcoinVersus editorial QA / https://bitcoinversus.tech'
+          def fetch(u):
+              r=s.get(u,timeout=30);r.raise_for_status();return r.content
+          out='qa/assets/2026-12-14-54539-54530'
+          os.makedirs(out,exist_ok=True)
+          logo=Image.open(io.BytesIO(fetch('https://bitcoinversus.tech/wp-content/uploads/2026/11/bitcoinversus-neon-green-black-watermark.png'))).convert('RGB')
+          assert logo.size==(2172,724)
+          rows=[
+            ('54539-cover','Data Center (22370911658).jpg','Carl Lender','CC BY 2.0'),
+            ('54539-body','Data center roof.jpg','Rsparks3','CC0 1.0'),
+            ('54530-cover','Bitcoin mining farm.jpg','Marko Ahtisaari','CC BY 2.0'),
+            ('54530-body','Gable street substation (1), Houston-TX.jpg','HighVoltage 5576','CC BY-SA 4.0')]
+          results=[]
+          for name,file,author,license in rows:
+              try:
+                  f=file.replace(' ','_');h=hashlib.md5(f.encode()).hexdigest()
+                  u='https://upload.wikimedia.org/wikipedia/commons/'+h[0]+'/'+h[:2]+'/'+urllib.parse.quote(f)
+                  raw=fetch(u);im=ImageOps.exif_transpose(Image.open(io.BytesIO(raw))).convert('RGB')
+                  size=(1200,630) if name.endswith('cover') else (1200,800)
+                  im=ImageOps.fit(im,size,method=Image.Resampling.LANCZOS)
+                  mark=logo.resize((288,96),Image.Resampling.LANCZOS)
+                  im.paste(mark,(0,size[1]-96))
+                  p=out+'/'+name+'.webp';im.save(p,'WEBP',lossless=True,method=6)
+                  verify=Image.open(p).convert('RGB')
+                  assert verify.crop((0,size[1]-96,288,size[1])).tobytes()==mark.tobytes()
+                  row=dict(name=name,file=file,author=author,license=license,size=size,sha256=hashlib.sha256(open(p,'rb').read()).hexdigest(),watermark_exact=True)
+                  results.append(row);print('BV_MEDIA '+json.dumps(row),flush=True)
+              except Exception as e: print('BV_MEDIA_ERROR '+name+' '+str(e),flush=True)
+          open(out+'/manifest.json','w').write(json.dumps(results,indent=2))
+          PY
+      - run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add qa/assets/2026-12-14-54539-54530
+          git commit -m 'Save licensed contextual assets with canonical watermark'
+          git push origin HEAD:refs/heads/bv-54539-54530-media-20261214
