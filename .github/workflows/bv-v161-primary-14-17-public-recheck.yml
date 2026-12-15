@@ -1,0 +1,37 @@
+name: BV v16.1 primary 14-17 public recheck
+on:
+  push:
+    paths:
+      - '.github/workflows/bv-v161-primary-14-17-public-recheck.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - run: pip install requests pillow beautifulsoup4
+      - run: |
+          python - <<'PY'
+          import requests,hashlib,io,json,concurrent.futures
+          from PIL import Image
+          from bs4 import BeautifulSoup
+          rows=json.loads("[{\"id\":54555,\"url\":\"https://bitcoinversus.tech/2026/12/15/painesville-389-million-20mw-municipal-battery-storage-december-2026/\",\"title\":\"Painesville Breaks Ground on $38.9 Million, 20 MW Municipal Battery Storage Project\",\"assets\":[{\"id\":54683,\"url\":\"https://bitcoinversus.tech/wp-content/uploads/2026/12/bv-54555-v161-cover-canonical.webp\"},{\"id\":54684,\"url\":\"https://bitcoinversus.tech/wp-content/uploads/2026/12/bv-54555-v161-body-canonical.webp\"}]},{\"id\":52738,\"url\":\"https://bitcoinversus.tech/2026/12/15/platte-river-weld-100mw-400mwh-battery-colorado-december-2026/\",\"title\":\"Platte River Brings 100 MW / 400 MWh Weld Battery Into Commercial Operation in Colorado\",\"assets\":[{\"id\":52740,\"url\":\"https://bitcoinversus.tech/wp-content/uploads/2026/12/bv-52738-cover-20261213.webp\"},{\"id\":52741,\"url\":\"https://bitcoinversus.tech/wp-content/uploads/2026/12/bv-52738-body-20261213.webp\"}]},{\"id\":52967,\"url\":\"https://bitcoinversus.tech/2026/12/15/queen-mary-grid-frequency-phase-angle-uk-south-africa-december-2026/\",\"title\":\"Queen Mary Researchers Model Power Grid Frequency Fluctuations Using UK and South African Measurements\",\"assets\":[{\"id\":53024,\"url\":\"https://bitcoinversus.tech/wp-content/uploads/2026/12/bv-52967-licensed-cover-1.webp\"},{\"id\":53034,\"url\":\"https://bitcoinversus.tech/wp-content/uploads/2026/12/bv-52967-context-photo.webp\"}]},{\"id\":54571,\"url\":\"https://bitcoinversus.tech/2026/12/15/instinct-robotics-instinctgrind-casting-scans-first-part-validation-december-2026/\",\"title\":\"Instinct Robotics Launches a Grinding Cell That Scans Each Casting\",\"assets\":[{\"id\":54704,\"url\":\"https://bitcoinversus.tech/wp-content/uploads/2026/12/bv-54571-instinct-cover-canonical.webp\"},{\"id\":54709,\"url\":\"https://bitcoinversus.tech/wp-content/uploads/2026/12/bv-54571-instinct-body-canonical.webp\"}]}]")
+          def get(u):return requests.get(u,headers={'User-Agent':'Mozilla/5.0'},timeout=20)
+          logo=Image.open(io.BytesIO(get('https://bitcoinversus.tech/wp-content/uploads/2026/11/bitcoinversus-neon-green-black-watermark.png').content)).convert('RGB').resize((180,60),Image.Resampling.LANCZOS)
+          def run(row):
+              o={'id':row['id'],'assets':[]}
+              try:
+                  r=get(row['url']);s=BeautifulSoup(r.text,'html.parser');c=s.find('link',rel='canonical')
+                  o.update(http=r.status_code,canonical=c.get('href') if c else None,headline_match=row['title'] in [h.get_text(' ',strip=True) for h in s.select('h1')])
+              except Exception as e:o['error']=str(e)
+              for a in row['assets']:
+                  try:
+                      r=get(a['url']);r.raise_for_status();im=Image.open(io.BytesIO(r.content));fmt=im.format;im=im.convert('RGB');w,h=im.size
+                      hits=[m for m in (0,8,10,12,16,18,20,24,30,32) if im.crop((m,h-60-m,m+180,h-m)).tobytes()==logo.tobytes()]
+                      o['assets'].append(dict(id=a['id'],http=r.status_code,format=fmt,dimensions=[w,h],sha256=hashlib.sha256(r.content).hexdigest(),watermark_margins=hits))
+                  except Exception as e:o['assets'].append(dict(id=a['id'],error=str(e)))
+              return o
+          with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
+              for result in pool.map(run,rows):print('PUBLIC_RESULT '+json.dumps(result),flush=True)
+          PY
