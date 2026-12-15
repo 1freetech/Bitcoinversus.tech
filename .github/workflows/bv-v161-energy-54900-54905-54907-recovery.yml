@@ -1,0 +1,57 @@
+name: energy five missing licensed photo candidates
+on:
+  push:
+    paths: ['.github/workflows/bv-v161-energy-54900-54905-54907-recovery.yml']
+permissions:
+  contents: write
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install requests pillow
+      - run: |
+          python -u - <<'PY'
+          import requests,hashlib,io,os,json,urllib.parse,html,re,time
+          from PIL import Image,ImageOps,ImageDraw
+          s=requests.Session()
+          s.headers['User-Agent']='BitcoinVersus.tech editorial QA (https://bitcoinversus.tech/)'
+          def get(u):
+              r=s.get(u,timeout=35);r.raise_for_status();return r.content
+          logo=Image.open(io.BytesIO(get('https://bitcoinversus.tech/wp-content/uploads/2026/11/bitcoinversus-neon-green-black-watermark.png'))).convert('RGB')
+          assert logo.size==(2172,724)
+          mark=logo.resize((180,60),Image.Resampling.LANCZOS)
+          out='qa/assets/energy-54900-54905-54907-recovery';os.makedirs(out,exist_ok=True)
+          rows=[(54900,'body','Makai 105kW OTEC Plant.png','Makai 105 kW plant in Kona, Hawaii; not Malaysia'),
+                (54905,'cover','Experiment using an electronic neutron generator.jpg','Idaho National Laboratory neutron generator experiment; not SHINE'),
+                (54905,'body','FEMP 31 1206 (28448847964).jpg','Historical neutron generator in accelerator facility; not SHINE'),
+                (54907,'cover','Solar panels in India.jpg','Solar array in India; not Neemuch Unit 3'),
+                (54907,'body','Solar Panels in Farm, India.jpg','Solar farm in India; not Neemuch Unit 3')]
+          manifest=[]
+          for id,role,name,context in rows:
+              try:
+                  q=s.get('https://commons.wikimedia.org/w/api.php',params={'action':'query','titles':'File:'+name,'prop':'imageinfo','iiprop':'url|extmetadata','iiurlwidth':1280,'format':'json'},timeout=30);q.raise_for_status()
+                  info=next(iter(q.json()['query']['pages'].values()))['imageinfo'][0];md=info['extmetadata']
+                  clean=lambda x:html.unescape(re.sub('<[^>]*>','',x))
+                  lic=clean(md['LicenseShortName']['value']);artist=clean(md['Artist']['value']);license_url=md.get('LicenseUrl',{}).get('value','')
+                  assert lic.startswith(('CC BY','CC0','Public domain','Public Domain')),lic
+                  assert artist.strip()
+                  raw=get(info.get('thumburl') or info['url']);im=ImageOps.exif_transpose(Image.open(io.BytesIO(raw))).convert('RGB')
+                  w,h=(1200,630) if role=='cover' else (900,675)
+                  im=ImageOps.fit(im,(w,h),method=Image.Resampling.LANCZOS)
+                  im.paste(mark,(16,h-76))
+                  p=f'{out}/{id}-{role}.webp';im.save(p,'WEBP',lossless=True,method=6)
+                  v=Image.open(p).convert('RGB');assert v.crop((16,h-76,196,h-16)).tobytes()==mark.tobytes()
+                  m=dict(id=id,role=role,file=name,context=context,artist=artist,license=lic,license_url=license_url,source='https://commons.wikimedia.org/wiki/File:'+urllib.parse.quote(name.replace(' ','_')),dimensions=[w,h],sha256=hashlib.sha256(open(p,'rb').read()).hexdigest(),source_sha256=hashlib.sha256(raw).hexdigest(),watermark_patch_exact=True,visual_review_required=True)
+                  print('MEDIA',json.dumps(m),flush=True);manifest.append(m)
+              except Exception as e: print('MEDIA_ERROR',id,role,str(e),flush=True);manifest.append(dict(id=id,role=role,error=str(e)))
+              time.sleep(3)
+          open(out+'/manifest.json','w').write(json.dumps(manifest,indent=2))
+          PY
+      - run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add qa/assets/energy-54900-54905-54907-recovery
+          git commit -m 'Prepare missing energy source photo candidates'
+          git push origin HEAD:refs/heads/bv-v161-energy-recovery-54900-54907
