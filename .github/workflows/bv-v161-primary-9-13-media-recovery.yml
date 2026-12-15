@@ -1,0 +1,51 @@
+name: v16.1 primary slots 9-13 distinct media recovery
+on:
+  push:
+    paths: ['.github/workflows/bv-v161-primary-9-13-media-recovery.yml']
+permissions:
+  contents: write
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install requests pillow
+      - run: |
+          python -u - <<'PY'
+          import requests,hashlib,io,os,json,urllib.parse,html,re
+          from PIL import Image,ImageOps
+          s=requests.Session()
+          s.headers['User-Agent']='BitcoinVersus.tech editorial QA (https://bitcoinversus.tech/)'
+          def get(u):
+              r=s.get(u,timeout=30);r.raise_for_status();return r.content
+          logo=Image.open(io.BytesIO(get('https://bitcoinversus.tech/wp-content/uploads/2026/11/bitcoinversus-neon-green-black-watermark.png'))).convert('RGB')
+          assert logo.size==(2172,724)
+          mark=logo.resize((180,60),Image.Resampling.LANCZOS)
+          out='qa/assets/primary-9-13-v161-20261214';os.makedirs(out,exist_ok=True)
+          rows=[(54550,'cover','Iphone, macbook and smartphone on a table (Unsplash).jpg'),(54551,'cover','Network server and technician.jpg'),(54552,'body','AgXeed AgBot T2 5 Series SugarBeet Expo 2026 (DSC4751).jpg')]
+          manifest=[]
+          for id,role,name in rows:
+              try:
+                  q=s.get('https://commons.wikimedia.org/w/api.php',params={'action':'query','titles':'File:'+name,'prop':'imageinfo','iiprop':'url|extmetadata','format':'json'},timeout=30);q.raise_for_status()
+                  info=next(iter(q.json()['query']['pages'].values()))['imageinfo'][0];md=info['extmetadata']
+                  clean=lambda x:html.unescape(re.sub('<[^>]*>','',x))
+                  lic=clean(md['LicenseShortName']['value']);artist=clean(md['Artist']['value']);license_url=md.get('LicenseUrl',{}).get('value','')
+                  assert lic.startswith(('CC BY','CC0','Public domain')),lic
+                  raw=get(info['url']);im=ImageOps.exif_transpose(Image.open(io.BytesIO(raw))).convert('RGB')
+                  w,h=(1200,630) if role=='cover' else (900,675)
+                  im=ImageOps.fit(im,(w,h),method=Image.Resampling.LANCZOS)
+                  im.paste(mark,(16,h-76))
+                  p=f'{out}/{id}-{role}.webp';im.save(p,'WEBP',lossless=True,method=6)
+                  v=Image.open(p).convert('RGB');assert v.crop((16,h-76,196,h-16)).tobytes()==mark.tobytes()
+                  m=dict(id=id,role=role,file=name,artist=artist,license=lic,license_url=license_url,source='https://commons.wikimedia.org/wiki/File:'+urllib.parse.quote(name.replace(' ','_')),dimensions=[w,h],sha256=hashlib.sha256(open(p,'rb').read()).hexdigest(),source_sha256=hashlib.sha256(raw).hexdigest(),watermark_exact=True)
+                  manifest.append(m);print('MEDIA',json.dumps(m),flush=True)
+              except Exception as e: print('MEDIA_ERROR',id,str(e),flush=True)
+          open(out+'/manifest.json','w').write(json.dumps(manifest,indent=2))
+          PY
+      - run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add qa/assets/primary-9-13-v161-20261214
+          git commit -m 'Recover distinct licensed media for primary slots 9-13'
+          git push origin HEAD:refs/heads/bv-v161-primary-9-13-media-20261214
