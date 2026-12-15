@@ -1,0 +1,82 @@
+name: Sports chart format repair
+on:
+  push:
+    paths:
+      - '.github/workflows/bv-54824-54825-varied-chart-repair.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install matplotlib pillow requests
+      - run: |
+          python - <<'PY'
+          import matplotlib
+          matplotlib.use('Agg')
+          import matplotlib.pyplot as plt
+          from PIL import Image,ImageChops
+          import requests,io,pathlib,hashlib
+          out=pathlib.Path('editorial/assets/54824-54825')
+          out.mkdir(parents=True,exist_ok=True)
+          r=requests.get('https://bitcoinversus.tech/wp-content/uploads/2026/11/bitcoinversus-neon-green-black-watermark.png',timeout=30);r.raise_for_status()
+          mark=Image.open(io.BytesIO(r.content)).convert('RGB').resize((216,72),Image.Resampling.LANCZOS)
+          G='#39FF14'; O='#FF941F'; W='#E6E6E6'
+          def setup(title,subtitle):
+              f,a=plt.subplots(figsize=(12,6.3),dpi=100)
+              f.patch.set_facecolor('#101010');a.set_facecolor('#101010')
+              f.text(.08,.92,title,color=W,fontsize=23,weight='bold')
+              f.text(.08,.865,subtitle,color=W,fontsize=12)
+              a.tick_params(colors=W,labelsize=12)
+              for s in a.spines.values():s.set_visible(False)
+              f.subplots_adjust(left=.12,right=.94,top=.79,bottom=.25)
+              return f,a
+          def save(f,name,note):
+              f.text(.22,.075,note,color=W,fontsize=10)
+              b=io.BytesIO();f.savefig(b,format='png',dpi=100);plt.close(f)
+              im=Image.open(b).convert('RGB');assert im.size==(1200,630);im.paste(mark,(0,558))
+              path=out/name;im.save(path,'WEBP',lossless=True,method=6)
+              d=Image.open(path).convert('RGB');assert ImageChops.difference(d.crop((0,558,216,630)),mark).getbbox() is None
+              print('PASS',name,hashlib.sha256(path.read_bytes()).hexdigest())
+          f,a=setup('Baltimore’s two championship seasons','Regular-season opponent points • 16 games each')
+          a.plot([0,1],[165,344],color=G,linewidth=4,marker='o',markersize=14)
+          a.set(xlim=(-.3,1.3),ylim=(0,400),xticks=[0,1],xticklabels=['2000 Ravens','2012 Ravens'])
+          a.grid(axis='y',color='#424242',alpha=.5)
+          a.annotate('165 points',(0,165),xytext=(0,15),textcoords='offset points',ha='center',color=W,fontsize=17,weight='bold')
+          a.annotate('344 points',(1,344),xytext=(0,15),textcoords='offset points',ha='center',color=W,fontsize=17,weight='bold')
+          save(f,'54824-ravens-slope.webp','Two observed seasons, not an intervening trend. Source: Pro Football Reference team records.')
+          f,a=setup('Championship defenses in the postseason','Opponent points per playoff game • lower is better')
+          names=['1985 Bears','2000 Ravens','2002 Buccaneers','2015 Broncos'];v=[10/3,23/4,37/3,44/3]
+          a.set_xlim(0,18);a.set_ylim(-.6,3.6);a.set_yticks(range(4),names);a.invert_yaxis();a.grid(axis='x',color='#424242',alpha=.5)
+          f.subplots_adjust(left=.25,right=.94,top=.79,bottom=.25)
+          a.hlines(range(4),0,v,color='#505050',linewidth=2)
+          a.scatter(v,range(4),s=160,color=G,zorder=3)
+          for i,x in enumerate(v):a.text(x+.4,i,f'{x:.2f}',va='center',color=W,fontsize=15,weight='bold')
+          save(f,'54824-defense-dot.webp','Sources: NFL and team schedules. Includes all opponent scoring, including special teams.')
+          f,a=setup('What championship-era stars were paid','Reported contract average • nominal millions of dollars per year')
+          names=['Ray Lewis\n2002','Joe Flacco\n2013','Von Miller\n2016','Andrew Luck\n2016'];v=[50/7,120.6/6,114.5/6,24.594]
+          a.bar(range(4),v,color=[G,O,G,O],width=.55)
+          a.set_xticks(range(4),names);a.set_ylim(0,30);a.grid(axis='y',color='#424242',alpha=.5);a.set_axisbelow(True)
+          for i,x in enumerate(v):a.text(i,x+.7,f'${x:.2f}M',ha='center',color=W,fontsize=15,weight='bold')
+          save(f,'54824-contracts-column.webp','Green: defense; orange: QB. Different signing years; not cap hits or inflation-adjusted.')
+          f,a=setup('Two-position compensation ceiling','Illustrative WR + CB annual extension averages vs. quarterback benchmark')
+          vals=[42.15,33.75,75.9,64];base=[0,42.15,0,0]
+          a.bar(range(4),vals,bottom=base,color=[G,G,G,O],width=.52)
+          a.plot([.26,.74],[42.15,42.15],color=W,linestyle='--')
+          a.plot([1.26,1.74],[75.9,75.9],color=W,linestyle='--')
+          a.set_xticks(range(4),['WR\nSmith-Njigba','CB\nGonzalez','Combined\nhypothetical','QB\nMahomes'])
+          a.set_ylim(0,93);a.grid(axis='y',color='#424242',alpha=.5);a.set_axisbelow(True)
+          for i,x in enumerate(vals):a.text(i,x+base[i]+2,f'${x:.2f}M',ha='center',color=W,fontsize=14,weight='bold')
+          save(f,'54825-chart-waterfall.webp','Mahomes: new-money benchmark from 2027. Combined figure is not a Hunter contract.')
+          PY
+      - run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add editorial/assets/54824-54825/*-slope.webp editorial/assets/54824-54825/*-dot.webp editorial/assets/54824-54825/*-column.webp editorial/assets/54824-54825/*-waterfall.webp
+          git commit -m "Render four distinct chart formats with canonical watermark"
+          git push
