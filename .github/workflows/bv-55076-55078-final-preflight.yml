@@ -1,0 +1,43 @@
+name: BV countdown asset recovery and independent preflight
+on:
+  push:
+    paths: ['.github/workflows/bv-55076-55078-final-preflight.yml']
+permissions:
+  contents: read
+jobs:
+  preflight:
+    runs-on: ubuntu-latest
+    steps:
+      - run: pip install pillow requests
+      - name: Check hosted bytes and recover CC0 photograph
+        run: |
+          python - <<'PY'
+          import requests,hashlib,io,json,base64,urllib.parse
+          from PIL import Image
+          s=requests.Session()
+          s.headers['User-Agent']='BitcoinVersus.tech editorial verification (contact bitcoinversus.tech)'
+          def get(u):
+              r=s.get(u,timeout=25);r.raise_for_status();return r.content
+          base='https://bitcoinversus.tech/wp-content/uploads/2026/12/'
+          wm=Image.open(io.BytesIO(get('https://bitcoinversus.tech/wp-content/uploads/2026/11/bitcoinversus-neon-green-black-watermark.png'))).convert('RGBA').resize((180,60),Image.Resampling.LANCZOS)
+          from PIL import ImageChops,ImageStat
+          assets={'55076-cover':'d284d35d6b335d8b59886ab2a0a2635b4c4c26b6b4fa75e43642b4ef86d0fac5','55076-photo':'72b19531c04523f399b0e6a72e4f9874e796876064e682d1a7b6250632d6f00b','55077-cover':'ff22346baa59a9367ae039ea3509345f693d2415fefcc74244a13573e8e781ac','55077-photo':'99917df3e5b00c0a313f1e4fdf5c3adb896f15b64c29684b1d0c61cbdee2e583','55078-cover':'3b7a1d12651c2ce320ec6a44e6e77289134c9ef1518f164af2d5de16f8ca5104'}
+          for key,expected in assets.items():
+              try:
+                  raw=get(base+'top7-'+key+'-canonical.webp');p=Image.open(io.BytesIO(raw));diff=ImageStat.Stat(ImageChops.difference(p.convert('RGB').crop((0,p.height-60,180,p.height)),wm.convert('RGB'))).mean
+                  print('BV_HOST '+json.dumps(dict(key=key,size=p.size,format=p.format,sha=hashlib.sha256(raw).hexdigest(),match=hashlib.sha256(raw).hexdigest()==expected,watermark_mean_error=diff)))
+              except Exception as e: print('BV_HOST_ERROR',key,repr(e))
+          name='3.5"_Floppy_Disk_(Front).jpg'
+          h=hashlib.md5(name.encode()).hexdigest()
+          url='https://upload.wikimedia.org/wikipedia/commons/'+h[0]+'/'+h[:2]+'/'+urllib.parse.quote(name)
+          try:
+              raw=get(url);p=Image.open(io.BytesIO(raw)).convert('RGBA');p.thumbnail((1400,1400),Image.Resampling.LANCZOS);p.alpha_composite(wm,(0,p.height-60));o=io.BytesIO();p.convert('RGB').save(o,'WEBP',quality=89,method=6);data=o.getvalue()
+              print('BV_META '+json.dumps(dict(source=url,size=p.size,bytes=len(data),sha256=hashlib.sha256(data).hexdigest())))
+              enc=base64.b64encode(data).decode()
+              for n in range(0,len(enc),6000):print('BV_B64 '+str(n//6000)+' '+enc[n:n+6000],flush=True)
+          except Exception as e:print('BV_PHOTO_ERROR',repr(e))
+          for v in ['lQKGSUW7cFo','xgbUbdC6kbo','fHdII_MSTSc']:
+              try:
+                  r=s.get('https://www.youtube.com/oembed',params={'url':'https://www.youtube.com/watch?v='+v,'format':'json'},timeout=20);print('BV_VIDEO',v,r.status_code,r.json().get('title'),r.json().get('author_name'))
+              except Exception as e:print('BV_VIDEO_ERROR',v,repr(e))
+          PY
