@@ -1,0 +1,48 @@
+name: Three lessons corrected video interactive retest
+on:
+  push:
+    paths: ['.github/workflows/lesson-54667-54700-video-retest.yml']
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - run: pip install requests playwright
+      - run: playwright install chromium
+      - run: |
+          python -u - <<'PY'
+          import json,requests,threading,os,tempfile
+          from pathlib import Path
+          from http.server import ThreadingHTTPServer,SimpleHTTPRequestHandler
+          from playwright.sync_api import sync_playwright
+          videos=json.loads('{"54667":["4t6OIaRUZA4","LgGI6j7u3XY"],"54699":["Er5eKQcPH54","JNZCf_bVHGg"],"54700":["CounrFEsOeA","Sh7hTquGybE"]}')
+          for pid,vs in videos.items():
+              for v in vs:
+                  try:
+                      r=requests.get('https://www.youtube.com/oembed',params={'url':'https://www.youtube.com/watch?v='+v,'format':'json'},timeout=12)
+                      print('OEMBED',pid,v,r.status_code,r.json().get('title') if r.ok else '',flush=True)
+                  except Exception as e: print('OEMBED_LIMIT',pid,v,str(e),flush=True)
+          temp=tempfile.TemporaryDirectory();os.chdir(temp.name)
+          for pid,vs in videos.items():
+              Path(pid+'.html').write_text('<meta name="viewport" content="width=device-width,initial-scale=1">'+''.join('<iframe style="width:100%;height:315px" allow="autoplay; encrypted-media" src="https://www.youtube.com/embed/'+v+'?enablejsapi=1"></iframe>' for v in vs))
+          srv=ThreadingHTTPServer(('127.0.0.1',8765),SimpleHTTPRequestHandler);threading.Thread(target=srv.serve_forever,daemon=True).start()
+          with sync_playwright() as w:
+              browser=w.chromium.launch(args=['--autoplay-policy=no-user-gesture-required','--no-sandbox'])
+              for pid,vs in videos.items():
+                  for width in [390,1200]:
+                      page=browser.new_page(viewport={'width':width,'height':900})
+                      try:
+                          page.goto('http://127.0.0.1:8765/'+pid+'.html',wait_until='domcontentloaded',timeout=15000)
+                          for i,v in enumerate(vs):
+                              try:
+                                  frame=page.frame_locator('iframe').nth(i)
+                                  frame.locator('.ytp-large-play-button').click(timeout=5000)
+                                  a=frame.locator('video').evaluate('(v)=>v.currentTime',timeout=5000)
+                                  page.wait_for_timeout(1500)
+                                  b=frame.locator('video').evaluate('(v)=>({t:v.currentTime,paused:v.paused})',timeout=5000)
+                                  print('PLAYER',pid,width,v,'advance',b['t']-a,'paused',b['paused'],flush=True)
+                              except Exception as e:print('PLAYER_LIMIT',pid,width,v,str(e)[:230],flush=True)
+                      except Exception as e:print('PAGE_LIMIT',pid,width,str(e)[:230],flush=True)
+                      finally:page.close()
+              browser.close()
+          PY
