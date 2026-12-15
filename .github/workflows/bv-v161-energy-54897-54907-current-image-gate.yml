@@ -1,0 +1,60 @@
+name: Energy seven current exact hosted image gate
+on:
+  push:
+    paths: ['.github/workflows/bv-v161-energy-54897-54907-current-image-gate.yml']
+permissions:
+  contents: write
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install requests pillow
+      - run: |
+          python -u - <<'PY'
+          import requests,hashlib,io,os,json,concurrent.futures
+          from PIL import Image,ImageDraw,ImageOps
+          root='https://bitcoinversus.tech/wp-content/uploads/2026/12/'
+          hdr={'User-Agent':'Mozilla/5.0 BitcoinVersus.tech editorial QA'}
+          mark=Image.open(io.BytesIO(requests.get('https://bitcoinversus.tech/wp-content/uploads/2026/11/bitcoinversus-neon-green-black-watermark.png',headers=hdr,timeout=20).content)).convert('RGB').resize((180,60),Image.Resampling.LANCZOS)
+          rows=[
+            (54897,'cover','54897-eaday-tidal-energy-cover.webp','442d9f9d3b8eed1b4aa4c275df18e322ddf11ebb773351e6878f23c4353d71cf'),
+            (54897,'body','54897-race-rocks-tidal-generator.webp','c882447feec6cce939e2a3c05596b078fb5826aff72b3f80fcebc62a3fafab89'),
+            (54899,'cover','54899-cover-wave-energy.webp','61e086208451f48c04f6cf0d63027fa5ce3b6c98104416db55f01df428c379db'),
+            (54899,'body','54899-body-wave-energy.webp','11471b271f70828164eafe15aeefad353e6505fc0a3fbcf21454874d2b99589b'),
+            (54900,'cover','54900-cover-energy-context.webp','54377555f6527ae7e724cee252bba28c48aa6c454b5763c17856ed0f1bab1291'),
+            (54900,'body','54900-body-energy-recovery.webp','2c7553024f02f0471906b8f8f912406cf303dcc4994e24ccbde033ab31fc69cb'),
+            (54902,'cover','54902-cover-energy-context.webp','3e49e0cdd5f397a8c4d330b949afc1fa9e8bcd44765ebd3ddbbcf6588a75139d'),
+            (54902,'body','54902-body-energy-context.webp','ac031b8f57f208186e35b2211cacc96c6d8b58b4f21a5c82a844d8c6edd66a8a'),
+            (54904,'cover','54904-cover-penly.webp','e061bffbf0477884183b8ff7a4e59068e1cfb8a8785d37a49d58686289b1434c'),
+            (54904,'body','54904-body-penly.webp','b367f3daada9822bcfebc2cdadd73bfa849bc2568fb4f38a683d19b30b53'),
+            (54905,'cover','54905-cover-energy-recovery.webp','3c81832785d5f9fe2fdb346984f9080390ab205d2318a7b7dd2996381c096a62'),
+            (54905,'body','54905-body-energy-recovery.webp','530ad67bb6b2ad294aebef2a3241b6c1476225f2ca30232ac7fa524d16538776'),
+            (54907,'cover','54907-cover-energy-recovery.webp','d921608c059e77c59d37c70b209b8d9b375876f7df2b7f1bc05d37206f757938'),
+            (54907,'body','54907-body-energy-recovery.webp','d96ec1475cadc60b40014f3ba5a11afc9889b09523d911a583a5d8840f36fd8c')]
+          def check(row):
+              id,role,file,expected=row
+              try:
+                  r=requests.get(root+file,headers=hdr,timeout=18);r.raise_for_status()
+                  im=Image.open(io.BytesIO(r.content));fmt=im.format;im=im.convert('RGB');w,h=im.size
+                  sha=hashlib.sha256(r.content).hexdigest()
+                  return dict(id=id,role=role,file=file,http=r.status_code,dimensions=[w,h],format=fmt,sha256=sha,expected=expected,byte_match=sha==expected,watermark_patch_exact=im.crop((16,h-76,196,h-16)).tobytes()==mark.tobytes()),im
+              except Exception as e:return dict(id=id,role=role,file=file,error=str(e)),None
+          with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool: results=list(pool.map(check,rows))
+          sheet=Image.new('RGB',(800,7*235),'white');draw=ImageDraw.Draw(sheet)
+          for i,(result,im) in enumerate(results):
+              x=(i%2)*400;y=(i//2)*235
+              draw.text((x+5,y+5),str(result['id'])+' '+result['role'],fill='black')
+              if im: sheet.paste(ImageOps.contain(im,(390,205)),(x+5,y+24))
+          path='qa/results/energy-current-54897-54907';os.makedirs(path,exist_ok=True)
+          sheet.save(path+'/contact-sheet.jpg',quality=85)
+          open(path+'/images.json','w').write(json.dumps([r for r,_ in results],indent=2))
+          print(json.dumps([r for r,_ in results]),flush=True)
+          PY
+      - run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add qa/results/energy-current-54897-54907
+          git commit -m 'Verify current seven hosted cover and body assignments'
+          git push origin HEAD:refs/heads/bv-v161-energy-current-image-gate
