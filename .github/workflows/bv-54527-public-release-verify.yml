@@ -1,0 +1,35 @@
+name: BV 54527 public release verification
+on:
+  push:
+    paths:
+      - '.github/workflows/bv-54527-public-release-verify.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - run: pip install requests beautifulsoup4 pillow
+      - run: |
+          python - <<'PY'
+          import requests,hashlib,io,json,re
+          from bs4 import BeautifulSoup
+          from PIL import Image
+          url='https://bitcoinversus.tech/2026/12/15/top-7-best-nintendo-3ds-games-of-all-time/'
+          r=requests.get(url,timeout=30,headers={'User-Agent':'Mozilla/5.0'});r.raise_for_status()
+          soup=BeautifulSoup(r.text,'html.parser')
+          body=soup.select_one('.wp-block-post-content')
+          assert body is not None
+          ranks=[int(m.group(1)) for h in body.select('h2') if (m:=re.match(r'([1-7])\.',h.get_text(strip=True)))]
+          canon=soup.select_one('link[rel=canonical]')
+          headline=[h.get_text(strip=True) for h in soup.select('h1')]
+          assets=[('top-7-nintendo-3ds-54527-cover.webp','582f0a16d7b06ab19438cffc61e58bc074a7de48beccb72353e0746b9c7928aa'),('nintendo-3ds-aqua-xviila-54527-photo.webp','6283ba6c8d1b745f867aa650a14d3e3d5cf3e53ff45877ceb4dbe6c3112a6227')]
+          for f,expected in assets:
+              a=requests.get('https://bitcoinversus.tech/wp-content/uploads/2026/12/'+f,timeout=25);a.raise_for_status()
+              digest=hashlib.sha256(a.content).hexdigest();im=Image.open(io.BytesIO(a.content))
+              print('BV_ASSET '+json.dumps(dict(file=f,http=a.status_code,format=im.format,size=im.size,sha256=digest,match=digest==expected)),flush=True)
+              assert digest==expected
+          record=dict(http=r.status_code,url=r.url,canonical=canon.get('href') if canon else None,headline=headline,ranks=ranks,cover_in_article='top-7-nintendo-3ds-54527-cover' in r.text,photo_in_body='nintendo-3ds-aqua-xviila-54527-photo' in str(body),cover_duplicated_in_body='top-7-nintendo-3ds-54527-cover' in str(body),social_rows=[len(soup.select('.bv-social-under-cover')),len(soup.select('.bv-social-after-story'))],video_ids=[v for v in ['UOrkRW2NPQ8','St_FUt5CDYM','u4RtNCHxztc','z09iRo44Mcs','QlniEA5o2Kw','K0XiYM84dsE','EQt0NnKPXOY'] if v in str(body)])
+          print('BV_PUBLIC '+json.dumps(record),flush=True)
+          assert ranks==[7,6,5,4,3,2,1] and record['photo_in_body'] and record['cover_in_article'] and not record['cover_duplicated_in_body'] and len(record['video_ids'])==7
+          PY
