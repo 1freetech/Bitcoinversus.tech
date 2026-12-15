@@ -1,0 +1,62 @@
+name: Sports embed repair retest
+on:
+  push:
+    paths:
+      - '.github/workflows/bv-54824-54825-embed-retest.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright requests && python -m playwright install chromium
+      - run: |
+          python - <<'PY'
+          from playwright.sync_api import sync_playwright
+          import requests
+          urls=['https://bitcoinversus.tech/2026/12/15/the-quarterback-fallacy-defense-wins-championships/','https://bitcoinversus.tech/2026/12/15/travis-hunter-two-position-contract-shohei-ohtani/']
+          with sync_playwright() as p:
+            browser=p.chromium.launch()
+            for url in urls:
+              for width in [390,1440]:
+                page=browser.new_page(viewport={'width':width,'height':900})
+                try:
+                  resp=page.goto(url,wait_until='domcontentloaded',timeout=25000)
+                  print('PUBLIC',url,width,resp.status,flush=True)
+                  blocks=page.locator('figure.wp-block-embed')
+                  for j in range(blocks.count()):
+                    b=blocks.nth(j)
+                    try:
+                      b.scroll_into_view_if_needed(timeout=4000)
+                      page.wait_for_timeout(1700)
+                      links=b.locator('a').evaluate_all('(els)=>els.map(a=>a.href)')
+                      print('BLOCK',j,links[:3],flush=True)
+                      for fr in b.locator('iframe').all():
+                        frame=fr.content_frame
+                        try:
+                          vids=frame.locator('video')
+                          if not vids.count():
+                            buttons=frame.get_by_role('button',name='Play',exact=False)
+                            if buttons.count():
+                              try: buttons.first.click(timeout=1500)
+                              except Exception: pass
+                              page.wait_for_timeout(600)
+                          if not vids.count(): print('NO PLAYER',j,flush=True)
+                          for v in vids.all():
+                            t=v.evaluate('(v)=>v.currentTime')
+                            v.evaluate('(v)=>{v.muted=true;v.play().catch(()=>{})}')
+                            page.wait_for_timeout(1200)
+                            after=v.evaluate('(v)=>v.currentTime')
+                            print('PLAYBACK',j,t,after,after>t,flush=True)
+                        except Exception as e: print('FRAME LIMIT',j,str(e)[:140],flush=True)
+                    except Exception as e: print('BLOCK LIMIT',j,str(e)[:140],flush=True)
+                  print('OVERFLOW',page.evaluate('document.documentElement.scrollWidth>innerWidth'),flush=True)
+                except Exception as e: print('PAGE LIMIT',str(e)[:200],flush=True)
+                finally: page.close()
+            browser.close()
+          PY
