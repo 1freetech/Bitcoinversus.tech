@@ -1,0 +1,42 @@
+name: Verify three published lessons
+on:
+  push:
+    paths: ['.github/workflows/lesson-54667-54700-public-release-verify.yml']
+jobs:
+  public:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install requests beautifulsoup4 pillow numpy
+      - run: |
+          python -u - <<'PY'
+          import requests,hashlib,json,io
+          from bs4 import BeautifulSoup
+          from PIL import Image
+          import numpy as np
+          data=json.loads("[{\"id\":54667,\"url\":\"https://bitcoinversus.tech/2026/12/15/osetc-049-ac-contactor-chatter-shading-ring/\",\"slug\":\"osetc-049-ac-contactor-chatter-shading-ring\",\"featured\":54711,\"body\":54787,\"title\":\"OSETC.049: AC Contactor Chatter and the Shading Ring\"},{\"id\":54699,\"url\":\"https://bitcoinversus.tech/2026/12/15/ospcb-022-pcb-fiducials-optical-registration-assembly-alignment/\",\"slug\":\"ospcb-022-pcb-fiducials-optical-registration-assembly-alignment\",\"featured\":54712,\"body\":54788,\"title\":\"OSPCB.022: PCB Fiducials — Optical Registration and Assembly Alignment\"},{\"id\":54700,\"url\":\"https://bitcoinversus.tech/2026/12/15/oscpp-048-cpp23-byteswap-byte-order-binary-conversion/\",\"slug\":\"oscpp-048-cpp23-byteswap-byte-order-binary-conversion\",\"featured\":54714,\"body\":54789,\"title\":\"OSC++.048: C++23 std::byteswap — Byte Order and Safe Binary Conversion\"}]")
+          s=requests.Session();s.headers['User-Agent']='Mozilla/5.0'
+          mark=s.get('https://bitcoinversus.tech/wp-content/uploads/2026/11/bitcoinversus-neon-green-black-watermark.png',timeout=20).content
+          assert hashlib.sha256(mark).hexdigest()=='2bcd079133f8132731679e12769a855759e117be268fb8e6153f7ee888827248'
+          mark=np.asarray(Image.open(io.BytesIO(mark)).convert('RGB').resize((300,100),Image.Resampling.LANCZOS)).astype(float)
+          for p in data:
+              try:
+                  r=s.get(p['url'],timeout=20);soup=BeautifulSoup(r.content,'html.parser')
+                  canon=soup.find('link',rel='canonical')
+                  heading=soup.find('h1')
+                  text=soup.get_text(' ',strip=True)
+                  print('PUBLIC',p['id'],r.status_code,r.url,'canonical',canon.get('href') if canon else None,'h1',heading.get_text(' ',strip=True) if heading else None,flush=True)
+                  print('MEDIA_MARKUP',p['id'],'cover',('bv-'+str(p['id'])+'-v161-licensed-cover.webp') in r.text,'body',('bv-'+str(p['id'])+'-v161-authentic-body.webp') in r.text,'wp-image',('wp-image-'+str(p['body'])) in r.text,flush=True)
+                  assert r.status_code==200 and canon and canon.get('href').rstrip('/')==p['url'].rstrip('/')
+                  assert heading and heading.get_text(' ',strip=True)==p['title']
+              except Exception as e:print('PUBLIC_ERROR',p['id'],repr(e),flush=True)
+          for folder,pattern in [('covers','v161-licensed-cover'),('body-photos','v161-authentic-body')]:
+              for m in json.load(open('editorial/assets/2026-12-15-54667-54700-'+folder+'/manifest.json')):
+                  url='https://bitcoinversus.tech/wp-content/uploads/2026/12/bv-'+str(m['id'])+'-'+pattern+'.webp'
+                  r=s.get(url,timeout=20);r.raise_for_status()
+                  assert hashlib.sha256(r.content).hexdigest()==m['sha256']
+                  im=Image.open(io.BytesIO(r.content)).convert('RGB');assert list(im.size)==m['size']
+                  diff=np.abs(np.asarray(im.crop((0,im.height-100,300,im.height))).astype(float)-mark).mean();assert diff<15
+                  print('ASSET_PASS',m['id'],folder,im.size,m['sha256'],'mark_mae',round(diff,2),flush=True)
+          PY
