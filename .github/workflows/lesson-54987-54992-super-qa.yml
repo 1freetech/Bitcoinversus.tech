@@ -1,0 +1,83 @@
+name: Five forward lesson super QA gate
+on:
+  push:
+    paths: ['.github/workflows/lesson-54987-54992-super-qa.yml']
+jobs:
+  assets:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install requests pillow numpy
+      - run: |
+          python -u - <<'PY'
+          import requests,io,json,hashlib,concurrent.futures
+          from PIL import Image
+          import numpy as np
+          data=json.loads("[{\"id\":54987,\"links\":[\"https://bitcoinversus.tech/2026/10/06/osdctc-004-server-rack-and-stack-rail-kits-u-positions-airflow-power-network-verification/\",\"https://bitcoinversus.tech/2026/10/13/osdctc-010-server-fru-replacement-change-verification/\",\"https://bitcoinversus.tech/2026/10/04/osdctc-002-rack-power-distribution-a-b-feeds-rack-pdus-dual-corded-loads-load-checks/\",\"https://bitcoinversus.tech/2026/12/13/osdctc-029-ups-maintenance-bypass-closeout-power-protection/\",\"https://www.its.caltech.edu/~jemonaly/work/vdn/Spec/270526.html\"],\"videos\":[\"KR5N1_xGA8k\",\"kt9rukMm804\",\"hMbqJj5bEac\"],\"native\":[],\"social\":[\"https://www.reddit.com/r/datacenter/comments/1fp4hqy/\"]},{\"id\":54988,\"links\":[\"https://bitcoinversus.tech/2026/12/13/osdcec-028-chiller-minimum-evaporator-flow-operating-limits/\",\"https://bitcoinversus.tech/2026/12/12/osdcec-027-hydronic-valve-authority-pressure-drop-and-cooling-control/\",\"https://bitcoinversus.tech/2026/12/12/osdcec-026-chilled-water-low-delta-t-flow-load/\",\"https://bitcoinversus.tech/2026/11/28/osdcec-019-heat-exchanger-approach-lmtd-thermal-capacity/\",\"https://handbook.ashrae.org/handbooks/S24/SI/s24_ch40/S24_Ch40_si.aspx\"],\"videos\":[\"KLDadgTRjLI\",\"4BRcXRfxs1g\",\"Qvw0OF_GCe0\"],\"native\":[],\"social\":[\"https://www.reddit.com/r/datacenter/comments/1tj5cze/is_this_information_about_closed_loop_cooling/\"]},{\"id\":54990,\"links\":[\"https://bitcoinversus.tech/2026/12/13/osfotc-030-otdr-acquisition-time-noise-floor-repeatable-event-detection/\",\"https://bitcoinversus.tech/2026/12/12/osfotc-029-otdr-group-index-distance-calibration-and-fault-location-accuracy/\",\"https://bitcoinversus.tech/2026/12/12/osfotc-027-otdr-launch-receive-fibers-end-connections/\",\"https://bitcoinversus.tech/2026/12/10/osfotc-021-bidirectional-otdr-event-loss-apparent-gainers/\",\"https://www.exfo.com/en/solutions/fixed-and-cable-operators/otdr-testing/\"],\"videos\":[\"U8NvaCrYWrk\",\"xyCvZw1EVaw\",\"hlgdOZ2Xh5Q\"],\"native\":[],\"social\":[\"https://www.reddit.com/r/FiberOptics/comments/1pgjkob/school_me_about_launch_cables/\"]},{\"id\":54991,\"links\":[\"https://bitcoinversus.tech/2026/12/13/osfoec-025-optical-signal-to-noise-ratio-reference-bandwidth-receiver-margin/\",\"https://bitcoinversus.tech/2026/10/08/osfoec-006-optical-amplification-engineering-edfa-raman-gain-noise-figure-osnr-span-planning/\",\"https://bitcoinversus.tech/2026/10/11/osfoec-008-roadm-optical-line-systems/\",\"https://bitcoinversus.tech/2026/10/09/osfoec-007-coherent-optical-transmission-engineering-i-q-modulation-qpsk-qam-coherent-receivers-dsp-osnr-fec-and-reach/\",\"https://www.itu.int/epublications/publication/itu-t-g-suppl-39-2025-03-optical-system-design-and-engineering-considerations/en\"],\"videos\":[\"WGItoWzHGos\",\"RUWZU5eDm9A\",\"_z30QCaHlSM\"],\"native\":[],\"social\":[\"https://www.reddit.com/r/u_mapyourtech/comments/1xp8827/dwdm_link_design_osnr_and_gosnr_calculation_for/\"]},{\"id\":54992,\"links\":[\"https://bitcoinversus.tech/2026/12/13/osftc-029-i2c-bus-clear-stuck-data-lines-bounded-recovery/\",\"https://bitcoinversus.tech/2026/12/12/osftc-028-i%c2%b2c-arbitration-loss-distinguishing-bus-contention-from-communication-faults/\",\"https://bitcoinversus.tech/2026/12/12/osftc-027-i2c-clock-stretching-diagnostics-timeouts/\",\"https://bitcoinversus.tech/2026/10/08/osftc-006-i2c-bus-troubleshooting-sda-scl-pull-ups-ack-nack-logic-analyzer/\",\"https://www.nxp.com/docs/en/user-guide/UM10204.pdf\"],\"videos\":[\"BcWixZcZ6JY\",\"CAvawEcxoPU\",\"7mnI2qi4AHI\"],\"native\":[],\"social\":[\"https://www.reddit.com/r/embedded/comments/1qxneyn/random_locking_of_i2c_bus/\"]}]")
+          s=requests.Session();s.headers['User-Agent']='BitcoinVersus.tech educational QA'
+          raw=s.get('https://bitcoinversus.tech/wp-content/uploads/2026/11/bitcoinversus-neon-green-black-watermark.png',timeout=20).content
+          assert hashlib.sha256(raw).hexdigest()=='2bcd079133f8132731679e12769a855759e117be268fb8e6153f7ee888827248'
+          mark=np.asarray(Image.open(io.BytesIO(raw)).convert('RGB').resize((300,100),Image.Resampling.LANCZOS)).astype(float)
+          manifest=json.load(open('editorial/assets/2026-12-15-54987-54992-lesson-media/manifest.json'))
+          assert len(manifest)==10 and len(set(x['sha256'] for x in manifest))==10
+          for m in manifest:
+              url='https://bitcoinversus.tech/wp-content/uploads/2026/12/bv-'+str(m['id'])+'-v161-'+m['role']+'.webp'
+              r=s.get(url,timeout=20);r.raise_for_status()
+              assert hashlib.sha256(r.content).hexdigest()==m['sha256']==hashlib.sha256(open(m['file'],'rb').read()).hexdigest()
+              im=Image.open(io.BytesIO(r.content)).convert('RGB');assert list(im.size)==m['size']
+              diff=np.abs(np.asarray(im.crop((0,im.height-100,300,im.height))).astype(float)-mark).mean();assert diff<15
+              print('ASSET_PASS',m['id'],m['role'],im.size,m['sha256'],'watermark_mae',round(diff,2),flush=True)
+          def get(u):
+              try:
+                  r=requests.get(u,timeout=15,headers={'User-Agent':'Mozilla/5.0'},stream=True);return u,r.status_code,r.url
+              except Exception as e:return u,'ERROR',str(e)
+          with concurrent.futures.ThreadPoolExecutor(max_workers=10) as ex:
+              for a in ex.map(get,set(u for p in data for u in p['links']+p['social']+p['native'])):print('LINK',*a,flush=True)
+          for p in data:
+              for v in p['videos']:
+                  try:
+                      r=s.get('https://www.youtube.com/oembed',params={'url':'https://www.youtube.com/watch?v='+v,'format':'json'},timeout=12)
+                      print('OEMBED',p['id'],v,r.status_code,r.json().get('title') if r.ok else '',flush=True)
+                  except Exception as e:print('OEMBED_ERROR',p['id'],v,str(e),flush=True)
+          PY
+  interactive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: pip install playwright
+      - run: playwright install chromium
+      - run: |
+          python -u - <<'PY'
+          import asyncio,json
+          from playwright.async_api import async_playwright
+          data=json.loads("[{\"id\":54987,\"links\":[\"https://bitcoinversus.tech/2026/10/06/osdctc-004-server-rack-and-stack-rail-kits-u-positions-airflow-power-network-verification/\",\"https://bitcoinversus.tech/2026/10/13/osdctc-010-server-fru-replacement-change-verification/\",\"https://bitcoinversus.tech/2026/10/04/osdctc-002-rack-power-distribution-a-b-feeds-rack-pdus-dual-corded-loads-load-checks/\",\"https://bitcoinversus.tech/2026/12/13/osdctc-029-ups-maintenance-bypass-closeout-power-protection/\",\"https://www.its.caltech.edu/~jemonaly/work/vdn/Spec/270526.html\"],\"videos\":[\"KR5N1_xGA8k\",\"kt9rukMm804\",\"hMbqJj5bEac\"],\"native\":[],\"social\":[\"https://www.reddit.com/r/datacenter/comments/1fp4hqy/\"]},{\"id\":54988,\"links\":[\"https://bitcoinversus.tech/2026/12/13/osdcec-028-chiller-minimum-evaporator-flow-operating-limits/\",\"https://bitcoinversus.tech/2026/12/12/osdcec-027-hydronic-valve-authority-pressure-drop-and-cooling-control/\",\"https://bitcoinversus.tech/2026/12/12/osdcec-026-chilled-water-low-delta-t-flow-load/\",\"https://bitcoinversus.tech/2026/11/28/osdcec-019-heat-exchanger-approach-lmtd-thermal-capacity/\",\"https://handbook.ashrae.org/handbooks/S24/SI/s24_ch40/S24_Ch40_si.aspx\"],\"videos\":[\"KLDadgTRjLI\",\"4BRcXRfxs1g\",\"Qvw0OF_GCe0\"],\"native\":[],\"social\":[\"https://www.reddit.com/r/datacenter/comments/1tj5cze/is_this_information_about_closed_loop_cooling/\"]},{\"id\":54990,\"links\":[\"https://bitcoinversus.tech/2026/12/13/osfotc-030-otdr-acquisition-time-noise-floor-repeatable-event-detection/\",\"https://bitcoinversus.tech/2026/12/12/osfotc-029-otdr-group-index-distance-calibration-and-fault-location-accuracy/\",\"https://bitcoinversus.tech/2026/12/12/osfotc-027-otdr-launch-receive-fibers-end-connections/\",\"https://bitcoinversus.tech/2026/12/10/osfotc-021-bidirectional-otdr-event-loss-apparent-gainers/\",\"https://www.exfo.com/en/solutions/fixed-and-cable-operators/otdr-testing/\"],\"videos\":[\"U8NvaCrYWrk\",\"xyCvZw1EVaw\",\"hlgdOZ2Xh5Q\"],\"native\":[],\"social\":[\"https://www.reddit.com/r/FiberOptics/comments/1pgjkob/school_me_about_launch_cables/\"]},{\"id\":54991,\"links\":[\"https://bitcoinversus.tech/2026/12/13/osfoec-025-optical-signal-to-noise-ratio-reference-bandwidth-receiver-margin/\",\"https://bitcoinversus.tech/2026/10/08/osfoec-006-optical-amplification-engineering-edfa-raman-gain-noise-figure-osnr-span-planning/\",\"https://bitcoinversus.tech/2026/10/11/osfoec-008-roadm-optical-line-systems/\",\"https://bitcoinversus.tech/2026/10/09/osfoec-007-coherent-optical-transmission-engineering-i-q-modulation-qpsk-qam-coherent-receivers-dsp-osnr-fec-and-reach/\",\"https://www.itu.int/epublications/publication/itu-t-g-suppl-39-2025-03-optical-system-design-and-engineering-considerations/en\"],\"videos\":[\"WGItoWzHGos\",\"RUWZU5eDm9A\",\"_z30QCaHlSM\"],\"native\":[],\"social\":[\"https://www.reddit.com/r/u_mapyourtech/comments/1xp8827/dwdm_link_design_osnr_and_gosnr_calculation_for/\"]},{\"id\":54992,\"links\":[\"https://bitcoinversus.tech/2026/12/13/osftc-029-i2c-bus-clear-stuck-data-lines-bounded-recovery/\",\"https://bitcoinversus.tech/2026/12/12/osftc-028-i%c2%b2c-arbitration-loss-distinguishing-bus-contention-from-communication-faults/\",\"https://bitcoinversus.tech/2026/12/12/osftc-027-i2c-clock-stretching-diagnostics-timeouts/\",\"https://bitcoinversus.tech/2026/10/08/osftc-006-i2c-bus-troubleshooting-sda-scl-pull-ups-ack-nack-logic-analyzer/\",\"https://www.nxp.com/docs/en/user-guide/UM10204.pdf\"],\"videos\":[\"BcWixZcZ6JY\",\"CAvawEcxoPU\",\"7mnI2qi4AHI\"],\"native\":[],\"social\":[\"https://www.reddit.com/r/embedded/comments/1qxneyn/random_locking_of_i2c_bus/\"]}]")
+          async def test(browser,p,v,width,native=False):
+              page=await browser.new_page(viewport={'width':width,'height':850},ignore_https_errors=True)
+              try:
+                  dest='https://bitcoinversus.tech/qa-fixture/'+str(p['id'])+'/'+str(abs(hash(v)))
+                  src=v if native else 'https://www.youtube.com/embed/'+v+'?enablejsapi=1&origin=https%3A%2F%2Fbitcoinversus.tech'
+                  element='<video controls playsinline style="width:100%" src="'+src+'"></video>' if native else '<iframe width="100%" height="315" allow="autoplay; encrypted-media" src="'+src+'"></iframe>'
+                  async def fixture(route):await route.fulfill(status=200,content_type='text/html',body='<meta name="viewport" content="width=device-width,initial-scale=1">'+element)
+                  await page.route(dest,fixture)
+                  await page.goto(dest,wait_until='domcontentloaded',timeout=15000)
+                  if native:
+                      vid=page.locator('video').first;await vid.evaluate('(v)=>v.play()',timeout=12000)
+                  else:
+                      frame=page.frame_locator('iframe');await frame.locator('.ytp-large-play-button').click(timeout=10000);vid=frame.locator('video').first
+                  a=await vid.evaluate('(v)=>v.currentTime',timeout=5000)
+                  await page.wait_for_timeout(2000)
+                  b=await vid.evaluate('(v)=>({t:v.currentTime,paused:v.paused,audio:v.webkitAudioDecodedByteCount||0})',timeout=5000)
+                  print('PLAYER',p['id'],v,width,'advance',b['t']-a,'paused',b['paused'],'audio_bytes',b['audio'],flush=True)
+              except Exception as e:print('PLAYER_LIMIT',p['id'],v,width,str(e)[:160],flush=True)
+              finally:await page.close()
+          async def main():
+              async with async_playwright() as pw:
+                  browser=await pw.chromium.launch(args=['--no-sandbox','--autoplay-policy=no-user-gesture-required'])
+                  sem=asyncio.Semaphore(8)
+                  async def bounded(p,v,w,n):
+                      async with sem:await test(browser,p,v,w,n)
+                  await asyncio.gather(*(bounded(p,v,w,n) for p in data for n,vs in [(False,p['videos']),(True,p['native'])] for v in vs for w in [390,1200]))
+                  await browser.close()
+          asyncio.run(main())
+          PY
