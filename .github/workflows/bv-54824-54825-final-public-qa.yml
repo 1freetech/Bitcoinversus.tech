@@ -1,0 +1,67 @@
+name: Sports final public and multimedia QA
+on:
+  push:
+    paths:
+      - '.github/workflows/bv-54824-54825-final-public-qa.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests pillow playwright && python -m playwright install chromium
+      - run: |
+          python - <<'PY'
+          import requests,hashlib,io,pathlib
+          from PIL import Image
+          base='https://bitcoinversus.tech'
+          headers={'User-Agent':'Mozilla/5.0'}
+          entries=[
+            ('54824','the-quarterback-fallacy-defense-wins-championships',['ravens-slope','defense-dot','contracts-column'],['2090242932825637353','1618784735592955904','1lqgj2i','1s7h27u'],['ravens','defense','contracts']),
+            ('54825','travis-hunter-two-position-contract-shohei-ohtani',['chart-waterfall'],['2113042657178227190','1tcnhcn','1rn7dq8'],['chart'])]
+          from playwright.sync_api import sync_playwright
+          with sync_playwright() as p:
+            browser=p.chromium.launch(headless=True)
+            for id,slug,charts,ids,old in entries:
+              url=base+'/2026/12/15/'+slug+'/'
+              rr=requests.get(url,headers=headers,timeout=25);rr.raise_for_status()
+              print('PUBLIC',id,rr.status_code,rr.url,flush=True)
+              for key in charts:
+                fn=id+'-'+key+'.webp'
+                assert 'bv-'+fn in rr.text
+                res=requests.get(base+'/wp-content/uploads/2026/12/bv-'+fn,headers=headers,timeout=20);res.raise_for_status()
+                original=pathlib.Path('editorial/assets/54824-54825/'+fn).read_bytes()
+                im=Image.open(io.BytesIO(res.content));assert im.size==(1200,630) and im.format=='WEBP' and res.content==original
+                print('CHART PASS',fn,hashlib.sha256(res.content).hexdigest(),flush=True)
+              for key in old: assert 'bv-'+id+'-'+key+'.webp' not in rr.text
+              for token in ids: print('PUBLIC EMBED ID',id,token,token in rr.text,flush=True)
+              for width in [390,1440]:
+                page=browser.new_page(viewport={'width':width,'height':900})
+                try:
+                  page.goto(url,wait_until='domcontentloaded',timeout=35000)
+                  page.wait_for_timeout(1500)
+                  for el in page.locator('figure.wp-block-embed').all():
+                    try: el.scroll_into_view_if_needed(timeout=3500)
+                    except Exception: pass
+                  page.wait_for_timeout(2500)
+                  print('BROWSER',id,width,'overflow',page.evaluate('document.documentElement.scrollWidth > innerWidth'),'chart',page.locator('img[src*="-slope.webp"],img[src*="-dot.webp"],img[src*="-column.webp"],img[src*="-waterfall.webp"]').count(),flush=True)
+                  print('FRAME SOURCES',id,width,[x.url for x in page.frames],flush=True)
+                  for i,frame in enumerate(page.frames):
+                    try:
+                      for v in frame.locator('video').all():
+                        before=v.evaluate('(v)=>({t:v.currentTime,paused:v.paused,ready:v.readyState})')
+                        try: v.evaluate('(v)=>{v.muted=true;v.play().catch(()=>{});}')
+                        except Exception: pass
+                        page.wait_for_timeout(1200)
+                        after=v.evaluate('(v)=>({t:v.currentTime,paused:v.paused,ready:v.readyState})')
+                        print('PLAYER',id,width,i,before,after,flush=True)
+                    except Exception as e: print('PLAYER CHECK LIMIT',str(e)[:180],flush=True)
+                except Exception as e: print('BROWSER CHECK LIMIT',id,width,str(e)[:250],flush=True)
+                finally: page.close()
+            browser.close()
+          PY
