@@ -1,0 +1,27 @@
+name: BV storage photograph recovery from licensed existing source
+on:
+  push:
+    paths: ['.github/workflows/bv-55078-storage-photo-fallback.yml']
+permissions:
+  contents: read
+jobs:
+  photo:
+    runs-on: ubuntu-latest
+    steps:
+      - run: pip install pillow requests
+      - run: |
+          python - <<'PY'
+          import requests,io,base64,hashlib,json
+          from PIL import Image
+          def get(u):
+              r=requests.get(u,timeout=25);r.raise_for_status();return r.content
+          raw=get('https://bitcoinversus.tech/wp-content/uploads/2026/12/ocz-u2-ssd-context-kioxia.jpg')
+          p=Image.open(io.BytesIO(raw)).convert('RGBA');p.thumbnail((1400,1400),Image.Resampling.LANCZOS)
+          w=Image.open(io.BytesIO(get('https://bitcoinversus.tech/wp-content/uploads/2026/11/bitcoinversus-neon-green-black-watermark.png'))).convert('RGBA').resize((180,60),Image.Resampling.LANCZOS)
+          # Output source preview separately for manual duplicate watermark inspection.
+          src=io.BytesIO();p.convert('RGB').save(src,'JPEG',quality=80);print('BV_SRC '+base64.b64encode(src.getvalue()).decode())
+          p.alpha_composite(w,(0,p.height-60));o=io.BytesIO();p.convert('RGB').save(o,'WEBP',quality=89,method=6);data=o.getvalue()
+          print('BV_META '+json.dumps(dict(size=p.size,bytes=len(data),sha256=hashlib.sha256(data).hexdigest())))
+          enc=base64.b64encode(data).decode()
+          for n in range(0,len(enc),6000):print('BV_B64 '+str(n//6000)+' '+enc[n:n+6000],flush=True)
+          PY
