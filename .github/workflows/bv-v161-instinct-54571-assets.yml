@@ -1,0 +1,43 @@
+name: BV v16.1 InstinctGrind licensed asset preparation
+on:
+  push:
+    paths:
+      - '.github/workflows/bv-v161-instinct-54571-assets.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install requests pillow
+      - run: |
+          python - <<'PY'
+          import requests,io,os,json,hashlib
+          from PIL import Image,ImageOps
+          def get(u):
+              r=requests.get(u,headers={'User-Agent':'BitcoinVersus.tech editorial asset preparation/1.0'},timeout=25);r.raise_for_status();return r.content
+          logo=Image.open(io.BytesIO(get('https://bitcoinversus.tech/wp-content/uploads/2026/11/bitcoinversus-neon-green-black-watermark.png'))).convert('RGB')
+          mark=logo.resize((180,60),Image.Resampling.LANCZOS)
+          rows=[('cover','https://journals.plos.org/plosone/article/figure/image?id=10.1371%2Fjournal.pone.0248993.g011&size=large',(1200,630),'Wan, Wang and Fan, PLOS ONE 2021 Figure 11, CC BY; historical research apparatus, not InstinctGrind'),('body','https://d1ldvf68ux039x.cloudfront.net/thumbs/photos/2205/7237354/1000w_q95.jpg',(900,675),'Nutan Chada, Defense Logistics Agency via DVIDS, public domain; manual steel casting grinding in 2022, not InstinctGrind')]
+          dest='qa/assets/instinct-54571-v161-20261215';os.makedirs(dest,exist_ok=True)
+          result=[]
+          for role,url,dim,credit in rows:
+              raw=get(url);src=Image.open(io.BytesIO(raw)).convert('RGB')
+              w,h=dim
+              out=ImageOps.fit(src,dim,method=Image.Resampling.LANCZOS)
+              out.paste(mark,(16,h-76))
+              fp=dest+'/'+role+'.webp';out.save(fp,'WEBP',lossless=True,method=6)
+              reread=Image.open(fp).convert('RGB')
+              assert reread.size==dim and reread.crop((16,h-76,196,h-16)).tobytes()==mark.tobytes()
+              m=dict(role=role,url=url,credit=credit,source_dimensions=src.size,dimensions=dim,sha256=hashlib.sha256(open(fp,'rb').read()).hexdigest(),source_sha256=hashlib.sha256(raw).hexdigest(),canonical_patch=True)
+              print('MEDIA '+json.dumps(m),flush=True);result.append(m)
+          open(dest+'/manifest.json','w').write(json.dumps(result,indent=2)+'\n')
+          PY
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add qa/assets/instinct-54571-v161-20261215
+          git commit -m "Prepare licensed contextual grinding photographs for existing draft 54571"
+          git push origin HEAD:refs/heads/bv-v161-instinct-54571-assets-20261215
