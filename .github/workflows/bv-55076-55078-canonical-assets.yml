@@ -13,10 +13,15 @@ jobs:
       - name: Prepare six distinct licensed images
         run: |
           python - <<'PY'
-          import requests, hashlib, io, json, base64
+          import requests, hashlib, io, json, base64, time
           from PIL import Image, ImageOps
           def download(url):
               r=requests.get(url,headers={'User-Agent':'BitcoinVersus.tech editorial QA (contact: bitcoinversus.tech)'},timeout=30)
+              if r.status_code==429:
+                  retry=r.headers.get('Retry-After','5')
+                  if retry.isdigit() and int(retry)<=15:
+                      time.sleep(max(5,int(retry)))
+                      r=requests.get(url,headers={'User-Agent':'BitcoinVersus.tech editorial QA (contact: bitcoinversus.tech)'},timeout=30)
               r.raise_for_status()
               return r.content
           def commons(name):
@@ -25,14 +30,12 @@ jobs:
           wm=Image.open(io.BytesIO(download('https://bitcoinversus.tech/wp-content/uploads/2026/11/bitcoinversus-neon-green-black-watermark.png'))).convert('RGBA')
           assert wm.size==(2172,724)
           items=[
-              ('55076-cover','PCI_und_PCIe_Slots.jpg'),
-              ('55076-photo','PCie_lanes.jpg'),
-              ('55077-cover','STS-125_approaching_the_Hubble_Space_Telescope.jpg'),
-              ('55077-photo','Webb_Space_Telescope.jpg'),
-              ('55078-cover','Harddisk_opened.png'),
-              ('55078-photo','IBM_350_RAMAC_disk_mechanism.agr.jpg')]
+              ('55077-photo','JWST_Full_Mirror.jpg'),
+              ('55078-cover','Hard_drive.jpg'),
+              ('55078-photo','IBM_305_RAMAC_system_(1).jpg')]
           for key,name in items:
               try:
+                  time.sleep(3)
                   src=commons(name); raw=download(src)
                   p=ImageOps.exif_transpose(Image.open(io.BytesIO(raw))).convert('RGBA')
                   if key.endswith('cover'):
