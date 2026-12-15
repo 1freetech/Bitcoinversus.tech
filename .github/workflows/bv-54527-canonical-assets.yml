@@ -1,0 +1,52 @@
+name: BV 54527 canonical assets QA
+on:
+  push:
+    paths:
+      - '.github/workflows/bv-54527-canonical-assets.yml'
+permissions:
+  contents: read
+jobs:
+  assets:
+    runs-on: ubuntu-latest
+    steps:
+      - run: pip install pillow requests
+      - name: Render licensed photographs with exact watermark
+        run: |
+          python - <<'PY'
+          import requests, hashlib, io, json, base64
+          from PIL import Image, ImageOps, ImageDraw, ImageFont
+          def download(url):
+              r=requests.get(url,headers={'User-Agent':'BitcoinVersus.tech editorial QA (public-domain media; contact: bitcoinversus.tech)'},timeout=35);r.raise_for_status();return r.content
+          def commons(name):
+              h=hashlib.md5(name.encode()).hexdigest()
+              return 'https://upload.wikimedia.org/wikipedia/commons/'+h[0]+'/'+h[:2]+'/'+name
+          wm=Image.open(io.BytesIO(download('https://bitcoinversus.tech/wp-content/uploads/2026/11/bitcoinversus-neon-green-black-watermark.png'))).convert('RGBA')
+          assert wm.size==(2172,724)
+          for kind,name in [('cover','Nintendo-3DS-AquaOpen.jpg'),('photo','Nintendo3DSAqua.png')]:
+              src=commons(name); raw=download(src)
+              p=Image.open(io.BytesIO(raw)).convert('RGBA')
+              if kind=='cover':
+                  canvas=Image.new('RGBA',(1200,630),'#111b22')
+                  d=ImageDraw.Draw(canvas)
+                  for x in range(1200):
+                      c=int(16+26*x/1200);d.line((x,0,x,630),fill=(c,c+13,c+20))
+                  fit=ImageOps.contain(p,(590,570),Image.Resampling.LANCZOS)
+                  canvas.alpha_composite(fit,(590+(590-fit.width)//2,(630-fit.height)//2))
+                  f='/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf'
+                  d=ImageDraw.Draw(canvas)
+                  d.text((52,105),'TOP 7',font=ImageFont.truetype(f,105),fill='#39ff14')
+                  d.text((58,246),'NINTENDO',font=ImageFont.truetype(f,53),fill='white')
+                  d.text((58,313),'3DS GAMES',font=ImageFont.truetype(f,53),fill='white')
+                  d.text((60,407),'ALL TIME',font=ImageFont.truetype(f,31),fill='#b5c9d2')
+              else:
+                  p.thumbnail((1400,1400),Image.Resampling.LANCZOS)
+                  canvas=Image.new('RGBA',p.size,'white');canvas.alpha_composite(p)
+              stamp=wm.resize((180,60),Image.Resampling.LANCZOS)
+              canvas.alpha_composite(stamp,(0,canvas.height-60))
+              out=io.BytesIO();canvas.convert('RGB').save(out,'WEBP',quality=89,method=6)
+              data=out.getvalue(); check=Image.open(io.BytesIO(data));assert check.format=='WEBP'
+              if kind=='cover':assert check.size==(1200,630)
+              print('BV_META '+json.dumps(dict(kind=kind,source=src,size=check.size,bytes=len(data),sha256=hashlib.sha256(data).hexdigest())),flush=True)
+              enc=base64.b64encode(data).decode()
+              for n in range(0,len(enc),6000):print('BV_B64 '+kind+' '+str(n//6000)+' '+enc[n:n+6000],flush=True)
+          PY
