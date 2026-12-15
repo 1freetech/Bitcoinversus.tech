@@ -1,0 +1,70 @@
+name: Primary 14-20 exact revision Super QA
+on:
+  push:
+    paths: ['.github/workflows/bv-v161-primary-14-20-superqa-20261215.yml']
+permissions:
+  contents: read
+jobs:
+  qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          pip install requests pillow beautifulsoup4 playwright
+          playwright install --with-deps chromium
+      - run: |
+          python -u - <<'PY'
+          import json,io,hashlib,time,requests
+          from PIL import Image
+          from bs4 import BeautifulSoup
+          from playwright.sync_api import sync_playwright
+          from concurrent.futures import ThreadPoolExecutor
+          rows=json.load(open('qa/drafts/2026-12-15-v161-primary-14-20-superqa-input.json'))
+          def log(k,v): print(k,json.dumps(v,ensure_ascii=False),flush=True)
+          logo=Image.open(io.BytesIO(requests.get('https://bitcoinversus.tech/wp-content/uploads/2026/11/bitcoinversus-neon-green-black-watermark.png',timeout=20).content)).convert('RGB').resize((180,60),Image.Resampling.LANCZOS)
+          for r in rows:
+            for a in r['assets']:
+              try:
+                z=requests.get(a['url'],timeout=20); z.raise_for_status()
+                im=Image.open(io.BytesIO(z.content)); pix=im.convert('RGB')
+                log('ASSET',{'slot':r['slot'],'id':a['id'],'size':im.size,'format':im.format,'sha256':hashlib.sha256(z.content).hexdigest(),'patch_exact':pix.crop((0,im.height-60,180,im.height)).tobytes()==logo.tobytes()})
+              except Exception as e: log('ASSET_ERROR',{'slot':r['slot'],'id':a['id'],'error':str(e)})
+            time.sleep(.5)
+          for u in dict.fromkeys(u for r in rows for u in r['links']):
+            try:
+              z=requests.get(u,timeout=18);log('LINK',{'url':u,'status':z.status_code,'final':z.url})
+            except Exception as e: log('LINK_ERROR',{'url':u,'error':str(e)})
+            time.sleep(.6)
+          def test(r):
+            with sync_playwright() as p:
+              b=p.chromium.launch(headless=True)
+              for width in (390,1280):
+                page=b.new_page(viewport={'width':width,'height':844})
+                try:
+                  page.set_content('<meta name="viewport" content="width=device-width,initial-scale=1"><style>body{margin:16px;overflow-wrap:anywhere}img,iframe,video{max-width:100%;height:auto}figure{margin:16px 0}</style>'+r['html'],wait_until='domcontentloaded',timeout=10000)
+                  log('FIXTURE',{'slot':r['slot'],'width':width,'overflow':page.evaluate('document.documentElement.scrollWidth>innerWidth')})
+                except Exception as e: log('FIXTURE_ERROR',{'slot':r['slot'],'width':width,'error':str(e)})
+                page.close()
+                for v in r['videos']:
+                  page=b.new_page(viewport={'width':width,'height':844})
+                  try:
+                    if width==390:
+                      z=requests.get('https://www.youtube.com/oembed',params={'url':'https://www.youtube.com/watch?v='+v,'format':'json'},timeout=15)
+                      log('OEMBED',{'slot':r['slot'],'video':v,'status':z.status_code,'metadata':z.json() if z.ok else None})
+                    page.goto('https://www.youtube.com/embed/'+v,wait_until='domcontentloaded',timeout=20000)
+                    try: page.locator('.ytp-large-play-button').click(timeout=4000)
+                    except: pass
+                    page.wait_for_timeout(1000)
+                    a=page.locator('video').evaluate('(v)=>({t:v.currentTime,ready:v.readyState,muted:v.muted})',timeout=3000)
+                    page.wait_for_timeout(3000)
+                    c=page.locator('video').evaluate('(v)=>({t:v.currentTime,ready:v.readyState,muted:v.muted})',timeout=3000)
+                    log('PLAY',{'slot':r['slot'],'video':v,'width':width,'before':a,'after':c,'advances':c['t']>a['t']+.2})
+                  except Exception as e: log('PLAY_ERROR',{'slot':r['slot'],'video':v,'width':width,'error':str(e)})
+                  page.close()
+              b.close()
+            for u in r['socials']:
+              try: log('SOCIAL',{'slot':r['slot'],'url':u,'status':requests.get(u,timeout=12).status_code})
+              except Exception as e: log('SOCIAL_ERROR',{'slot':r['slot'],'url':u,'error':str(e)})
+          with ThreadPoolExecutor(max_workers=3) as ex: list(ex.map(test,rows))
+          PY
