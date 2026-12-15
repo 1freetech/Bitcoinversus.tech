@@ -1,0 +1,50 @@
+name: Prepare Sanders opinion photographs 54803
+on:
+  push:
+    paths:
+      - '.github/workflows/bv-54803-sanders-photo-prep.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  prep:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pillow requests
+      - run: |
+          python - <<'PY'
+          import requests, io, pathlib
+          from PIL import Image, ImageOps, ImageChops
+          out=pathlib.Path('editorial/assets/54803')
+          out.mkdir(parents=True,exist_ok=True)
+          def download(url):
+              r=requests.get(url,headers={'User-Agent':'BitcoinVersusEditorial/1.0 (https://bitcoinversus.tech; editorial image preparation)'},timeout=30)
+              r.raise_for_status()
+              return Image.open(io.BytesIO(r.content)).convert('RGB')
+          wm=download('https://bitcoinversus.tech/wp-content/uploads/2026/11/bitcoinversus-neon-green-black-watermark.png')
+          files=[
+              ('cover.webp','https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Shedeur_Sanders_2025_Browns_Camp.jpg/1280px-Shedeur_Sanders_2025_Browns_Camp.jpg',(1200,630)),
+              ('body.webp','https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/2025_Browns_Camp_-_Shedeur_Sanders.jpg/1280px-2025_Browns_Camp_-_Shedeur_Sanders.jpg',(1200,800))]
+          for name,url,size in files:
+              try: im=download(url)
+              except Exception:
+                  im=download(url.replace('thumb.wikimedia.org/wikipedia/commons/thumb/','upload.wikimedia.org/wikipedia/commons/').rsplit('/',1)[0])
+              canvas=ImageOps.fit(im,size,method=Image.Resampling.LANCZOS,centering=(.5,.54))
+              mark=wm.resize((216,72),Image.Resampling.LANCZOS)
+              canvas.paste(mark,(0,size[1]-72))
+              target=out/name
+              canvas.save(target,'WEBP',lossless=True,method=6)
+              decoded=Image.open(target).convert('RGB')
+              assert decoded.size==size and ImageChops.difference(decoded.crop((0,size[1]-72,216,size[1])),mark).getbbox() is None
+              print(name, target.stat().st_size, 'canonical mark pixel match PASS')
+          PY
+      - run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add editorial/assets/54803
+          git commit -m "Render licensed Sanders editorial photos with exact approved watermark"
+          git push
