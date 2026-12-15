@@ -1,0 +1,45 @@
+name: Brok technical follow-up distinct cover
+on:
+  push:
+    paths: ['.github/workflows/bv-brok-technical-followup-cover2.yml']
+permissions:
+  contents: write
+jobs:
+  cover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install requests pillow
+      - run: |
+          python -u - <<'PY'
+          import requests,hashlib,io,os,urllib.parse,json
+          from PIL import Image,ImageOps
+          s=requests.Session()
+          s.headers['User-Agent']='BitcoinVersus editorial media / https://bitcoinversus.tech'
+          def fetch(u):
+              r=s.get(u,timeout=25);r.raise_for_status();return r.content
+          f='Close-up_of_a_Bitcoin_physical_coin_in_a_womans_hand_and_a_laptop_on_her_lap.jpg'
+          h=hashlib.md5(f.encode()).hexdigest()
+          u='https://upload.wikimedia.org/wikipedia/commons/'+h[0]+'/'+h[:2]+'/'+urllib.parse.quote(f)
+          raw=fetch(u)
+          im=ImageOps.fit(ImageOps.exif_transpose(Image.open(io.BytesIO(raw))).convert('RGB'),(1200,630),method=Image.Resampling.LANCZOS)
+          logo=Image.open(io.BytesIO(fetch('https://bitcoinversus.tech/wp-content/uploads/2026/11/bitcoinversus-neon-green-black-watermark.png'))).convert('RGB')
+          assert logo.size==(2172,724)
+          mark=logo.resize((180,60),Image.Resampling.LANCZOS)
+          im.paste(mark,(16,554))
+          out='qa/assets/brok-technical-distinct-20261214'
+          os.makedirs(out,exist_ok=True)
+          p=out+'/cover.webp'
+          im.save(p,'WEBP',lossless=True,method=6)
+          v=Image.open(p).convert('RGB')
+          assert v.size==(1200,630) and v.crop((16,554,196,614)).tobytes()==mark.tobytes()
+          m=dict(file=f,author='Nenad Stojković (Shixart1985)',license='CC BY 2.0',sha256=hashlib.sha256(open(p,'rb').read()).hexdigest(),source_sha256=hashlib.sha256(raw).hexdigest(),watermark_exact=True,dimensions=v.size)
+          open(out+'/manifest.json','w').write(json.dumps(m,indent=2));print('MEDIA',json.dumps(m))
+          PY
+      - run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add qa/assets/brok-technical-distinct-20261214
+          git commit -m 'Prepare unique licensed Brok follow-up cover'
+          git push origin HEAD:refs/heads/bv-brok-technical-cover2-20261214
