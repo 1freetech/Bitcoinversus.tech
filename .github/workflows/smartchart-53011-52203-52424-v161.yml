@@ -1,0 +1,93 @@
+name: SmartChart 53011 52203 52424 v16.1 QA
+on:
+  push:
+    paths:
+      - '.github/workflows/smartchart-53011-52203-52424-v161.yml'
+permissions:
+  contents: read
+jobs:
+  chart-qa:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests pillow matplotlib numpy
+      - run: |
+          python - <<'PY'
+          import io, os, hashlib, json, base64, requests
+          from PIL import Image
+          import matplotlib
+          matplotlib.use('Agg')
+          import matplotlib.pyplot as plt
+          import numpy as np
+          os.makedirs('review',exist_ok=True)
+          root='https://bitcoinversus.tech/wp-content/uploads/2026/'
+          def get(u):
+              r=requests.get(u,timeout=25,headers={'User-Agent':'BitcoinVersus editorial QA/1.0'});r.raise_for_status();return r.content
+          raw=get(root+'11/bitcoinversus-neon-green-black-watermark.png')
+          assert hashlib.sha256(raw).hexdigest()=='2bcd079133f8132731679e12769a855759e117be268fb8e6153f7ee888827248'
+          logo=Image.open(io.BytesIO(raw)).convert('RGB')
+          assert logo.size==(2172,724)
+          mark=logo.resize((180,60),Image.Resampling.LANCZOS)
+          green='#39FF14';orange='#FF941F';neutral='#E6E6E6';bg='#111711'
+          plt.rcParams.update({'font.family':'DejaVu Sans','font.size':17,'text.color':neutral,'axes.labelcolor':neutral,'xtick.color':neutral,'ytick.color':neutral,'axes.edgecolor':'#546054'})
+          def setup(title,sub):
+              fig,ax=plt.subplots(figsize=(12,6),dpi=100,facecolor=bg)
+              ax.set_facecolor(bg)
+              fig.text(.07,.93,title,fontsize=25,weight='bold')
+              fig.text(.07,.86,sub,fontsize=15)
+              fig.subplots_adjust(left=.18,right=.94,bottom=.23,top=.76)
+              for s in ['top','right','left']: ax.spines[s].set_visible(False)
+              ax.tick_params(length=0)
+              return fig,ax
+          def finish(fig,id,note):
+              fig.text(.07,.075,note,fontsize=12,color=neutral)
+              b=io.BytesIO();fig.savefig(b,format='png',dpi=100,facecolor=bg);plt.close(fig)
+              chart=Image.open(b).convert('RGB')
+              out=Image.new('RGB',(1200,680),'black');out.paste(chart,(0,0));out.paste(mark,(16,604))
+              f='review/'+str(id)+'-chart.webp';out.save(f,'WEBP',lossless=True,method=6)
+              data=open(f,'rb').read();im=Image.open(io.BytesIO(data)).convert('RGB')
+              assert im.crop((16,604,196,664)).tobytes()==mark.tobytes()
+              print('CHART',id,im.size,hashlib.sha256(data).hexdigest(),len(data),flush=True)
+              enc=base64.b64encode(data).decode()
+              for i in range(0,len(enc),12000):print('CHART_DATA',id,i//12000,enc[i:i+12000],flush=True)
+          f,a=setup('AI-refined museum image searches','SigLIP2 mean recall (%) | Original vs target-conditioned text')
+          for y,l,h in [(1,12.26,45.68),(0,8.10,8.85)]:
+              a.plot([l,h],[y,y],color='#6f886f',lw=4,zorder=1);a.scatter([l,h],[y,y],c=[orange,green],s=160,zorder=2)
+              if y==1:
+                  a.annotate(f'{l:.2f}%',(l,y),xytext=(-10,18),textcoords='offset points',ha='right',color=orange);a.annotate(f'{h:.2f}%',(h,y),xytext=(10,18),textcoords='offset points',ha='left',color=green)
+              else:
+                  a.annotate(f'{l:.2f}%',(l,y),xytext=(-14,18),textcoords='offset points',ha='right',color=orange);a.annotate(f'{h:.2f}%',(h,y),xytext=(14,-25),textcoords='offset points',ha='left',color=green)
+          a.set_yticks([0,1],['Out-of-distribution','In-distribution']);a.set_xlim(0,55);a.set_ylim(-.5,1.5);a.set_xlabel('Mean recall (%)');a.grid(axis='x',alpha=.2)
+          f.subplots_adjust(left=.27);finish(f,53011,'Source: Xu & Leiva, arXiv:2612.11049v1, Table 5. Generated text uses known targets.')
+          f,a=setup('Digitizing civil registration records','Côte d’Ivoire | Pilot volume compared with the 2028 national target')
+          a.barh([0],[25],height=.34,color='#354235');a.barh([0],[3.8],height=.34,color=green);a.axvline(25,ymin=.29,ymax=.71,color=orange,lw=5)
+          a.text(3.8,.26,'3.8m pilot',color=green,ha='left',weight='bold');a.text(25,.26,'25m target',color=orange,ha='right',weight='bold')
+          a.set_xlim(0,27);a.set_ylim(-.65,.65);a.set_yticks([]);a.set_xlabel('Million records');a.grid(axis='x',alpha=.2)
+          finish(f,52203,'Source: Government of Côte d’Ivoire, Dec 10, 2026. Scale comparison; not national completion.')
+          f,a=setup('Canadian wholesale fibre access rates','Monthly CAD per line | Effective December 11, 2026')
+          x=np.arange(2);w=.32
+          for off,vals,label,col in [(-w/2,[79.06,74.51],'3–1,500 Mbps',green),(w/2,[83.82,78.82],'1,501–8,000 Mbps',orange)]:
+              bars=a.bar(x+off,vals,w,label=label,color=col);a.bar_label(bars,fmt='%.2f',padding=5,fontsize=15,color=neutral)
+          a.set_xticks(x,['Bell Aliant','Bell MTS']);a.set_ylim(0,100);a.set_ylabel('CAD / month');a.legend(loc='upper center',bbox_to_anchor=(.5,-.12),ncol=2,frameon=False,labelcolor=neutral,fontsize=13);a.grid(axis='y',alpha=.2)
+          finish(f,52424,'Source: CRTC Telecom Order 2026-330, Appendix 1. Wholesale access, not retail.')
+          # Read hosted assets; scan for an exact canonical patch using width/position combinations.
+          assets={53011:['bv-53011-cover-v159-commons.webp','bv-53011-photo-v159-commons.webp','bv-53011-research-smartchart-v159.webp'],52203:['oneci-civil-register-scanning-cover.webp','oneci-cocody-city-hall-2017.webp','chart-oneci-pilot-national-target.webp'],52424:['bv-52424-wholesale-fibre-access-rates.webp','bv-52424-southsea-fibre-cabinet.webp']}
+          for id,files in assets.items():
+              for name in files:
+                  try:
+                      data=get(root+'12/'+name);im=Image.open(io.BytesIO(data)).convert('RGB');matches=[]
+                      for w in [120,150,180,192,200,216,240,250,270,300,360]:
+                          m=logo.resize((w,round(w/3)),Image.Resampling.LANCZOS);h=m.height
+                          for x in [0,8,10,12,14,15,16,18,20,24,30]:
+                              for pad in [0,6,8,10,12,14,15,16,18,20,24,30,32]:
+                                  y=im.height-h-pad
+                                  if y>=0 and im.crop((x,y,x+w,y+h)).tobytes()==m.tobytes():matches.append([x,y,w,h])
+                      print('HOSTED',json.dumps({'id':id,'name':name,'size':im.size,'sha':hashlib.sha256(data).hexdigest(),'exact_matches':matches}),flush=True)
+                  except Exception as e:print('HOSTED_ERROR',id,name,str(e),flush=True)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: smartchart-review-v161
+          path: review/
