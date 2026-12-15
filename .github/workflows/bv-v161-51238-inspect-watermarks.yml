@@ -1,0 +1,44 @@
+name: BV v16.1 51238 watermark inspection
+on:
+  push:
+    paths:
+      - '.github/workflows/bv-v161-51238-inspect-watermarks.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install requests pillow numpy opencv-python-headless
+      - run: |
+          python - <<'PY'
+          import requests,io,os,hashlib,json,cv2,numpy as np
+          from PIL import Image,ImageOps,ImageDraw
+          base='https://bitcoinversus.tech/wp-content/uploads/2026/12/'
+          dest='qa/assets/51238-watermark-inspection';os.makedirs(dest,exist_ok=True)
+          urls={51732:base+'gvt-forearm-surface-electrode-cover.webp',51733:base+'myo-photo.webp',51239:base+'gvt-forearm-emg-32-128-electrodes-comparison.webp'}
+          logo=Image.open(io.BytesIO(requests.get('https://bitcoinversus.tech/wp-content/uploads/2026/11/bitcoinversus-neon-green-black-watermark.png',timeout=25).content)).convert('RGB')
+          logo.thumbnail((360,120));logo.save(dest+'/reference.png')
+          for id,url in urls.items():
+              r=requests.get(url,timeout=25);r.raise_for_status();im=Image.open(io.BytesIO(r.content)).convert('RGB')
+              prev=im.copy();prev.thumbnail((800,800));prev.save(dest+'/'+str(id)+'.jpg',quality=90)
+              ar=np.asarray(im);gray=cv2.cvtColor(ar,cv2.COLOR_RGB2GRAY)
+              results=[]
+              for w in range(100,481,5):
+                  for h in set((round(w*logo.height/logo.width),60)):
+                      if h>=im.height or w>=im.width:continue
+                      patch=cv2.cvtColor(np.asarray(logo.resize((w,h))),cv2.COLOR_RGB2GRAY)
+                      t=cv2.matchTemplate(gray,patch,cv2.TM_CCOEFF_NORMED)
+                      _,v,_,loc=cv2.minMaxLoc(t)
+                      results.append((v,loc,w,h))
+              results.sort(reverse=True)
+              print('INSPECT '+json.dumps(dict(id=id,sha256=hashlib.sha256(r.content).hexdigest(),size=im.size,best=results[:5])),flush=True)
+          PY
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add qa/assets/51238-watermark-inspection
+          git commit -m "Preserve scaled inspection copies of public 51238 visuals"
+          git push origin HEAD:refs/heads/bv-v161-51238-watermark-inspection
