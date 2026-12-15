@@ -1,0 +1,52 @@
+name: SmartChart 52203 52424 canonical image repair
+on:
+  push:
+    paths:
+      - '.github/workflows/smartchart-52203-52424-image-repair-v161.yml'
+permissions:
+  contents: read
+jobs:
+  images:
+    runs-on: ubuntu-latest
+    steps:
+      - run: pip install requests pillow
+      - run: |
+          python - <<'PY'
+          import requests,io,hashlib,base64,json,urllib.parse
+          from PIL import Image,ImageOps
+          root='https://bitcoinversus.tech/wp-content/uploads/2026/'
+          def get(u):
+              r=requests.get(u,timeout=30,headers={'User-Agent':'BitcoinVersus editorial media QA/1.0'});r.raise_for_status();return r.content
+          raw=get(root+'11/bitcoinversus-neon-green-black-watermark.png')
+          assert hashlib.sha256(raw).hexdigest()=='2bcd079133f8132731679e12769a855759e117be268fb8e6153f7ee888827248'
+          mark=Image.open(io.BytesIO(raw)).convert('RGB').resize((180,60),Image.Resampling.LANCZOS)
+          def emit(key,title,sz,cover):
+              n=title.replace(' ','_');h=hashlib.md5(n.encode()).hexdigest()
+              url='https://upload.wikimedia.org/wikipedia/commons/'+h[0]+'/'+h[:2]+'/'+urllib.parse.quote(n)
+              try:
+                  im=ImageOps.exif_transpose(Image.open(io.BytesIO(get(url)))).convert('RGB')
+                  if cover: im=ImageOps.fit(im,(1200,550),Image.Resampling.LANCZOS)
+                  else: im.thumbnail(sz,Image.Resampling.LANCZOS)
+                  b=io.BytesIO();im.save(b,'WEBP',quality=76);im=Image.open(io.BytesIO(b.getvalue())).convert('RGB')
+                  out=Image.new('RGB',(im.width,im.height+80),'black');out.paste(im,(0,0));out.paste(mark,(16,im.height+4))
+                  b=io.BytesIO();out.save(b,'WEBP',lossless=True,method=6);data=b.getvalue()
+                  assert Image.open(io.BytesIO(data)).convert('RGB').crop((16,im.height+4,196,im.height+64)).tobytes()==mark.tobytes()
+                  print('PHOTO',key,out.size,hashlib.sha256(data).hexdigest(),len(data),url,flush=True)
+                  enc=base64.b64encode(data).decode()
+                  for i in range(0,len(enc),12000):print('PHOTO_DATA',key,i//12000,enc[i:i+12000],flush=True)
+              except Exception as e:print('PHOTO_ERROR',key,str(e),flush=True)
+          emit('52203-cover','Book scanner digitization National library of the Czech republic.jpg',(1200,550),True)
+          emit('52203-body','Mairie de Cocody, Abidjan.jpg',(1000,760),False)
+          emit('52424-body','Optical Fibre Cabinet in Road.jpg',(850,850),False)
+          for name in ['canada-crtc-gatineau-52424-cover.webp','bv-53011-smartchart-v161-verified.webp','bv-52203-smartchart-v161-verified.webp','bv-52424-smartchart-v161-verified.webp']:
+              try:
+                  data=get(root+'12/'+name);im=Image.open(io.BytesIO(data)).convert('RGB')
+                  exact=im.crop((16,im.height-76,196,im.height-16)).tobytes()==mark.tobytes()
+                  print('HOSTED_RETEST',name,im.size,hashlib.sha256(data).hexdigest(),exact,flush=True)
+                  if name.startswith('canada-') and not exact:emit('52424-cover','View of Terrasses de la Chaudière from Ottawa.jpg',(1200,550),True)
+              except Exception as e:print('HOSTED_ERROR',name,str(e),flush=True)
+          for v in ['lgNJRAPsLTg','PQO8vcSU9Cw','8yCkllVhL2M']:
+              try:
+                  r=requests.get('https://www.youtube.com/oembed',params={'url':'https://www.youtube.com/watch?v='+v,'format':'json'},timeout=15);print('OEMBED',v,r.status_code,r.json().get('title','') if r.ok else '',flush=True)
+              except Exception as e:print('OEMBED_ERROR',v,str(e),flush=True)
+          PY
