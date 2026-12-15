@@ -1,0 +1,42 @@
+name: BV 54527 body photograph recovery
+on:
+  push:
+    paths:
+      - '.github/workflows/bv-54527-body-photo.yml'
+permissions:
+  contents: read
+jobs:
+  photo:
+    runs-on: ubuntu-latest
+    steps:
+      - run: pip install pillow requests
+      - run: |
+          python - <<'PY'
+          import requests,hashlib,io,json,base64,time
+          from PIL import Image
+          wm_url='https://bitcoinversus.tech/wp-content/uploads/2026/11/bitcoinversus-neon-green-black-watermark.png'
+          def get(url):
+              r=requests.get(url,headers={'User-Agent':'BitcoinVersusTech/1.0 (contact https://bitcoinversus.tech; Wikimedia editorial image reuse)'},timeout=25);r.raise_for_status();return r.content
+          wm=Image.open(io.BytesIO(get(wm_url))).convert('RGBA')
+          assert wm.size==(2172,724)
+          names=['Nintendo3DSAqua.png','Nintendo-3DS-XL-angled.jpg']
+          for name in names:
+              h=hashlib.md5(name.encode()).hexdigest()
+              path=h[0]+'/'+h[:2]+'/'+name
+              for src in ['https://upload.wikimedia.org/wikipedia/commons/thumb/'+path+'/1280px-'+name,'https://upload.wikimedia.org/wikipedia/commons/'+path]:
+                  try:
+                      im=Image.open(io.BytesIO(get(src))).convert('RGBA')
+                      break
+                  except Exception as e: print('source failed',str(e))
+              else: continue
+              break
+          else: raise RuntimeError('No licensed source downloaded')
+          im.thumbnail((1400,1400),Image.Resampling.LANCZOS)
+          canvas=Image.new('RGBA',im.size,'white');canvas.alpha_composite(im)
+          stamp=wm.resize((180,60),Image.Resampling.LANCZOS);canvas.alpha_composite(stamp,(0,canvas.height-60))
+          out=io.BytesIO();canvas.convert('RGB').save(out,'WEBP',quality=89,method=6)
+          data=out.getvalue();verify=Image.open(io.BytesIO(data));assert verify.format=='WEBP'
+          print('BV_META '+json.dumps({'source':src,'name':name,'size':verify.size,'bytes':len(data),'sha256':hashlib.sha256(data).hexdigest()}),flush=True)
+          b=base64.b64encode(data).decode()
+          for i in range(0,len(b),6000):print('BV_B64 photo '+str(i//6000)+' '+b[i:i+6000],flush=True)
+          PY
