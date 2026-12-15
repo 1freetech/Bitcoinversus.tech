@@ -1,0 +1,27 @@
+name: v16.1 primary 9-13 public release verification
+on:
+  push:
+    paths: ['.github/workflows/bv-v161-primary-9-13-public-verify-20261215.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install requests beautifulsoup4
+      - run: |
+          python -u - <<'PY'
+          import json,requests,time,html
+          from bs4 import BeautifulSoup
+          rows=json.load(open('qa/drafts/2026-12-15-v161-primary-9-13-public-verification-input.json'))
+          for p in rows:
+              try:
+                  r=requests.get(p['url'],timeout=20);s=BeautifulSoup(r.text,'html.parser');c=s.find('link',rel='canonical')
+                  headline=[x.get_text(' ',strip=True) for x in s.select('h1')]
+                  d=dict(id=p['id'],status=r.status_code,canonical=c.get('href') if c else None,canonical_match=bool(c and c.get('href')==p['url']),headline_match=html.unescape(p['title']) in headline,iframes=len(s.find_all('iframe')),fallback='Watch on YouTube if the embedded player does not load.' in s.get_text(' ',strip=True),cover_id_in_html=('wp-image-'+str(p['cover'])) in r.text)
+                  print('PUBLIC',json.dumps(d),flush=True)
+              except Exception as e:print('PUBLIC_ERROR',p['id'],str(e),flush=True)
+              time.sleep(.75)
+          PY
