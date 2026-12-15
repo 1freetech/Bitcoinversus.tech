@@ -1,0 +1,38 @@
+name: Public QA Sanders opinion 54803
+on:
+  push:
+    paths:
+      - '.github/workflows/bv-54803-public-check.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests pillow
+      - run: |
+          python - <<'PY'
+          import hashlib, requests, io, pathlib
+          from PIL import Image, ImageChops
+          base='https://bitcoinversus.tech'
+          url=base+'/2026/12/15/shedeur-sanders-arch-manning-nepotism-double-standard/'
+          headers={'User-Agent':'Mozilla/5.0 BitcoinVersus editorial public QA'}
+          response=requests.get(url,headers=headers,timeout=30); response.raise_for_status()
+          assert 'Shedeur Sanders' in response.text and 'Arch Manning' in response.text
+          print('PUBLIC',response.status_code,response.url)
+          for token in ['2130131731659555035','2132624121922310179','Ic9-PtrFJIY','bv-54803-sanders-body.webp','bv-54803-sanders-cover.webp']:
+              print('PUBLIC CONTENT',token,token in response.text)
+          for name,size in [('cover',(1200,630)),('body',(1200,800))]:
+              rr=requests.get(base+'/wp-content/uploads/2026/12/bv-54803-sanders-'+name+'.webp',headers=headers,timeout=30)
+              rr.raise_for_status()
+              original=pathlib.Path('editorial/assets/54803/'+name+'.webp').read_bytes()
+              image=Image.open(io.BytesIO(rr.content))
+              assert image.size==size and image.format=='WEBP'
+              print('HOSTED',name,rr.status_code,image.size,hashlib.sha256(rr.content).hexdigest(),'exact bytes',rr.content==original)
+              assert rr.content==original
+          PY
