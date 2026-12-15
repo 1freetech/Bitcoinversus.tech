@@ -1,0 +1,55 @@
+name: Three defense SmartCharts 54824
+on:
+  push:
+    paths:
+      - '.github/workflows/bv-54824-three-smartcharts.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  charts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install matplotlib pillow requests
+      - run: |
+          python - <<'PY'
+          import matplotlib
+          matplotlib.use('Agg')
+          import matplotlib.pyplot as plt
+          from PIL import Image,ImageChops
+          import requests,io,pathlib,hashlib
+          out=pathlib.Path('editorial/assets/54824-54825')
+          out.mkdir(parents=True,exist_ok=True)
+          r=requests.get('https://bitcoinversus.tech/wp-content/uploads/2026/11/bitcoinversus-neon-green-black-watermark.png',timeout=30);r.raise_for_status()
+          mark=Image.open(io.BytesIO(r.content)).convert('RGB').resize((216,72),Image.Resampling.LANCZOS)
+          def chart(name,title,labels,values,axis,note,colors,fmt):
+              fig,ax=plt.subplots(figsize=(12,6.3),dpi=100)
+              fig.patch.set_facecolor('#101010');ax.set_facecolor('#101010')
+              ax.barh(labels,values,color=colors,height=.55);ax.invert_yaxis()
+              ax.set_xlim(0,max(values)*1.2);ax.tick_params(colors='white',labelsize=13)
+              ax.set_xlabel(axis,color='white',fontsize=12)
+              ax.set_title(title,color='white',fontsize=22,pad=18,loc='left',fontweight='bold')
+              ax.xaxis.grid(True,color='#444444',alpha=.5);ax.set_axisbelow(True)
+              for s in ax.spines.values():s.set_visible(False)
+              for i,v in enumerate(values):ax.text(v+max(values)*.025,i,fmt(v),va='center',color='white',fontsize=15,fontweight='bold')
+              fig.subplots_adjust(left=.31,right=.94,top=.83,bottom=.24)
+              fig.text(.23,.075,note,color='#ddd',fontsize=10)
+              b=io.BytesIO();fig.savefig(b,format='png',dpi=100);plt.close(fig)
+              im=Image.open(b).convert('RGB');assert im.size==(1200,630);im.paste(mark,(0,558))
+              path=out/name;im.save(path,'WEBP',lossless=True,method=6)
+              d=Image.open(path).convert('RGB');assert ImageChops.difference(d.crop((0,558,216,630)),mark).getbbox() is None
+              print('PASS',name,hashlib.sha256(path.read_bytes()).hexdigest())
+          chart('54824-ravens.webp','Baltimore: two championship seasons',['2000 Ravens','2012 Ravens'],[165,344],'Regular-season points against (16 games)','Source: Pro Football Reference team records. All opponent scoring included.',['#39FF14','#E6E6E6'],lambda v:f'{v} pts')
+          chart('54824-defense.webp','Championship defenses in the postseason',['1985 Bears','2000 Ravens','2002 Buccaneers','2015 Broncos'],[10/3,23/4,37/3,44/3],'Opponent points per playoff game','Sources: NFL/team schedules. Includes opponent defense and special-teams scores.',['#39FF14','#39FF14','#E6E6E6','#E6E6E6'],lambda v:f'{v:.2f}')
+          chart('54824-contracts.webp','What championship-era stars were paid',['Ray Lewis (2002)','Joe Flacco (2013)','Von Miller (2016)','Andrew Luck (2016)'],[50/7,120.6/6,114.5/6,24.594],'Reported contract average ($M/year)','Nominal dollars; different years. Luck: new-money AAV. Not cap hits or guarantees.',['#39FF14','#FF941F','#39FF14','#FF941F'],lambda v:f'${v:.2f}M')
+          PY
+      - run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add editorial/assets/54824-54825/54824-*.webp
+          git commit -m "Add three watermarked sports SmartChart-style graphics"
+          git push
