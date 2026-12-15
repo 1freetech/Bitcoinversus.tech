@@ -1,0 +1,70 @@
+name: v16.1 beats 0-4 alternate visitor-context retest
+on:
+  push:
+    paths:
+      - '.github/workflows/bv-v161-beats-0-4-alternate-functional-20261215.yml'
+permissions:
+  contents: read
+jobs:
+  retest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install requests pillow numpy playwright beautifulsoup4 opencv-python-headless
+      - run: python -m playwright install --with-deps chromium
+      - run: |
+          python -u - <<'PY'
+          import json,requests,io,hashlib,re,concurrent.futures,cv2,numpy as np
+          from PIL import Image
+          from bs4 import BeautifulSoup
+          from playwright.sync_api import sync_playwright
+          j=json.load(open('qa/drafts/2026-12-15-v161-beats-0-4-retest-held.json'))
+          prior=json.load(open('qa/drafts/2026-12-15-v161-beats-0-4-superqa-input.json'))
+          byid={x['id']:x for x in prior}
+          ua='Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36'
+          def get(u): 
+              r=requests.get(u,headers={'User-Agent':ua},timeout=20);r.raise_for_status();return r
+          logo=np.asarray(Image.open(io.BytesIO(get('https://bitcoinversus.tech/wp-content/uploads/2026/11/bitcoinversus-neon-green-black-watermark.png').content)).convert('RGB').resize((180,60),Image.Resampling.LANCZOS))
+          def asset(a):
+              try:
+                  r=get(a['url']); im=Image.open(io.BytesIO(r.content)); pix=np.asarray(im.convert('RGB')); h,w=pix.shape[:2]
+                  scores=cv2.matchTemplate(pix,logo,cv2.TM_CCOEFF_NORMED)
+                  ys,xs=np.where(scores>=.995)
+                  matches=[(int(x),int(y)) for x,y in zip(xs,ys)]
+                  print('PIXELS',json.dumps(dict(id=a['id'],size=im.size,format=im.format,hash_match=hashlib.sha256(r.content).hexdigest()==a['expected_sha'],patch_exact=np.array_equal(pix[h-76:h-16,16:196],logo),near_exact_positions=matches[:30],count=len(matches))),flush=True)
+              except Exception as e: print('PIXEL_ERROR',a['id'],repr(e),flush=True)
+          with concurrent.futures.ThreadPoolExecutor(max_workers=3) as pool:list(pool.map(asset,[a for x in prior for a in x['assets']]))
+          def html_of(p):
+              c=p['content'];return c.get('raw','') if isinstance(c,dict) else c
+          def videos(p):return list(dict.fromkeys(re.findall(r'youtube\.com/watch\?v=([\w-]{11})',html_of(p))))
+          def probe(p):
+              with sync_playwright() as pw:
+                  b=pw.chromium.launch(headless=True,args=['--no-sandbox','--autoplay-policy=no-user-gesture-required'])
+                  for v in videos(p)+(['rr1W5QHMhBc'] if p['id']==54707 else []):
+                      for mode in ['site-origin-embed','watch']:
+                          page=b.new_page(viewport={'width':1280,'height':850},user_agent=ua)
+                          try:
+                              if mode=='site-origin-embed':
+                                  fixture='https://bitcoinversus.tech/editorial-qa-player-fixture-'+str(p['id'])+'/'
+                                  frame='https://www.youtube-nocookie.com/embed/'+v+'?enablejsapi=1&origin=https%3A%2F%2Fbitcoinversus.tech&playsinline=1'
+                                  page.route(fixture,lambda route:route.fulfill(status=200,content_type='text/html',body='<iframe allow="autoplay; encrypted-media" width="800" height="450" src="'+frame+'"></iframe>'))
+                                  page.goto(fixture,wait_until='domcontentloaded',timeout=15000)
+                                  target=page.frame_locator('iframe')
+                              else:
+                                  page.goto('https://www.youtube.com/watch?v='+v,wait_until='domcontentloaded',timeout=15000)
+                                  target=page
+                              try: target.locator('button.ytp-large-play-button').first.click(timeout=3000)
+                              except: pass
+                              locator=target.locator('video').first
+                              try:
+                                  locator.wait_for(timeout=4500)
+                                  fn="v=>({time:v.currentTime,ready:v.readyState,frames:v.getVideoPlaybackQuality?.().totalVideoFrames||0,audio:v.webkitAudioDecodedByteCount||0,paused:v.paused})"
+                                  a=locator.evaluate(fn,timeout=2000);page.wait_for_timeout(3000);z=locator.evaluate(fn,timeout=2000)
+                                  print('PLAYER',p['id'],v,mode,json.dumps([a,z]),'advanced',z['time']>a['time'] and z['frames']>a['frames'],flush=True)
+                              except Exception as e:print('PLAYER_BLOCKED',p['id'],v,mode,str(e)[:250],flush=True)
+                          except Exception as e:print('NAV_BLOCKED',p['id'],v,mode,str(e)[:250],flush=True)
+                          finally:page.close()
+                  b.close()
+          with concurrent.futures.ThreadPoolExecutor(max_workers=3) as pool:list(pool.map(probe,j['drafts']))
+          PY
