@@ -1,0 +1,28 @@
+name: BV v16.1 primary 18 public verification
+on:
+  push:
+    paths:
+      - '.github/workflows/bv-v161-primary-18-51238-public-verification.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - run: pip install requests beautifulsoup4 pillow
+      - run: |
+          python - <<'PY'
+          import requests,json,io,hashlib
+          from bs4 import BeautifulSoup
+          from PIL import Image
+          url='https://bitcoinversus.tech/2026/12/15/forearm-emg-32-electrode-finger-tracking-december-2026/'
+          s=requests.Session();s.headers['User-Agent']='Mozilla/5.0'
+          r=s.get(url,timeout=25);h=BeautifulSoup(r.text,'html.parser')
+          print('PUBLIC '+json.dumps(dict(http=r.status_code,canonical=h.find('link',rel='canonical').get('href'),headline=h.find('h1').get_text(' ',strip=True),video_fallback='View the original presentation' in r.text,pdf_link='https://arxiv.org/pdf/2612.15002v1' in r.text)),flush=True)
+          base='https://bitcoinversus.tech/wp-content/uploads/2026/12/'
+          for id,n in [(51732,'gvt-forearm-surface-electrode-cover.webp'),(51733,'myo-photo.webp'),(51239,'gvt-forearm-emg-32-128-electrodes-comparison.webp')]:
+              a=s.get(base+n,timeout=25);a.raise_for_status();im=Image.open(io.BytesIO(a.content))
+              print('ASSET '+json.dumps(dict(id=id,status=a.status_code,size=im.size,format=im.format,sha256=hashlib.sha256(a.content).hexdigest())),flush=True)
+          PY
