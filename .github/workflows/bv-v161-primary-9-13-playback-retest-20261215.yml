@@ -1,0 +1,54 @@
+name: v16.1 five-story interactive playback retest
+on:
+  push:
+    paths: ['.github/workflows/bv-v161-primary-9-13-playback-retest-20261215.yml']
+permissions:
+  contents: read
+jobs:
+  retest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          pip install requests beautifulsoup4 playwright
+          playwright install --with-deps chromium
+      - run: |
+          python -u - <<'PY'
+          import json,requests,time,concurrent.futures
+          from bs4 import BeautifulSoup
+          from playwright.sync_api import sync_playwright
+          rows=json.load(open('qa/drafts/2026-12-15-v161-primary-9-13-superqa-input.json'))
+          for u in sorted(set(u for p in rows for u in p['links'])):
+              try:
+                  r=requests.get(u,timeout=12);c=BeautifulSoup(r.text,'html.parser').find('link',rel='canonical')
+                  print('LINK',json.dumps(dict(url=u,http=r.status_code,canonical=c.get('href') if c else None)),flush=True)
+              except Exception as e:print('LINK_ERROR',u,str(e),flush=True)
+              time.sleep(.5)
+          def trial(p):
+              with sync_playwright() as pw:
+                  b=pw.chromium.launch(headless=True,args=['--no-sandbox','--autoplay-policy=no-user-gesture-required'])
+                  for vid in p['videos']:
+                      try:
+                          u='https://www.youtube.com/watch?v='+vid
+                          r=requests.get('https://www.youtube.com/oembed',params={'url':u,'format':'json'},timeout=15)
+                          print('OEMBED',p['id'],r.status_code,r.json().get('title') if r.ok else '',flush=True)
+                          for width in [390,1280]:
+                              page=b.new_page(viewport={'width':width,'height':850})
+                              page.goto('https://www.youtube.com/embed/'+vid,timeout=15000,wait_until='domcontentloaded')
+                              try:page.locator('.ytp-large-play-button').first.click(timeout=5000)
+                              except Exception:pass
+                              page.wait_for_timeout(2500)
+                              a=page.evaluate("() => {const v=document.querySelector('video');return {t:v?.currentTime||0,ready:v?.readyState||0,error:document.querySelector('.ytp-error-content-wrap')?.innerText||'',audio:v?.webkitAudioDecodedByteCount||0}}")
+                              page.wait_for_timeout(3500)
+                              c=page.evaluate("() => {const v=document.querySelector('video');return {t:v?.currentTime||0,ready:v?.readyState||0,error:document.querySelector('.ytp-error-content-wrap')?.innerText||'',audio:v?.webkitAudioDecodedByteCount||0}}")
+                              print('PLAYBACK',p['id'],width,json.dumps([a,c]),c['t']>a['t'],flush=True)
+                              page.close()
+                      except Exception as e:print('PLAYBACK_ERROR',p['id'],str(e),flush=True)
+                  for u in p['socials']:
+                      try:
+                          r=requests.get(u,timeout=12);print('SOCIAL',p['id'],r.status_code,u,flush=True)
+                      except Exception as e:print('SOCIAL_ERROR',p['id'],str(e),flush=True)
+                  b.close()
+          with concurrent.futures.ThreadPoolExecutor(max_workers=5) as e:list(e.map(trial,rows))
+          PY
