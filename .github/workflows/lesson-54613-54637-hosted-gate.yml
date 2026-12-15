@@ -1,0 +1,29 @@
+name: Three lesson hosted cover gate
+on:
+  push:
+    paths: ['.github/workflows/lesson-54613-54637-hosted-gate.yml']
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install requests pillow
+      - run: |
+          python -u - <<'PY'
+          import requests,io,json,hashlib
+          from PIL import Image,ImageChops,ImageStat
+          s=requests.Session();s.headers['User-Agent']='BitcoinVersus.tech verification (https://bitcoinversus.tech/)'
+          root='editorial/assets/2026-12-14-54613-54637-covers/'
+          for m in json.load(open(root+'manifest.json')):
+              local=open(m['file'],'rb').read()
+              r=s.get('https://bitcoinversus.tech/wp-content/uploads/2026/12/bv-'+str(m['id'])+'-v161-licensed-cover.webp',timeout=25);r.raise_for_status()
+              assert hashlib.sha256(r.content).hexdigest()==m['sha256']==hashlib.sha256(local).hexdigest()
+              im=Image.open(io.BytesIO(r.content)).convert('RGB');assert im.size==(1200,630)
+              print('HOSTED_COVER_PASS',m['id'],im.size,m['sha256'],flush=True)
+          for v in ['tj_PQw4QwNQ','LZl6M0k6LeE','ISBMkWR8X18','tXqgImpVW4I','rvpPXiR5IhI','ZwcSBbNV_1g']:
+              try:
+                  r=s.get('https://www.youtube.com/oembed',params={'url':'https://www.youtube.com/watch?v='+v,'format':'json'},timeout=8)
+                  print('OEMBED',v,r.status_code,r.json().get('title') if r.ok else '',flush=True)
+              except Exception as e:print('OEMBED_LIMITATION',v,str(e),flush=True)
+          PY
