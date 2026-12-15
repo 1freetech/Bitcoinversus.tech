@@ -36,39 +36,38 @@
   ],
   "reconciliation_note": "New standalone primary-news ledger created because no existing canonical primary-news cursor file was located. Previous cursor inferred from WordPress #38250 (semiconductors); historical independent-series assignment not confirmed. Other series untouched.",
   "last_confirmed_publication": {
-    "category_number": 7,
-    "category": "AI Hardware & GPUs",
-    "wordpress_id": 54024,
-    "title": "AMD Reports Million-Token DeepSeek Inference on Two Instinct MI355X GPUs",
-    "url": "https://bitcoinversus.tech/2026/12/14/amd-mi355x-deepseek-v41-flash-million-token-context-december-2026/",
+    "category_number": 8,
+    "category": "Data Centers",
+    "wordpress_id": 54539,
+    "title": "Khazna Completes First 200 MW of UAE–US AI Campus Construction, Begins Commissioning",
+    "url": "https://bitcoinversus.tech/2026/12/14/khazna-uae-us-ai-campus-first-200mw-construction-commissioning-december-2026/",
     "status": "Published and independently verified with explicitly authorized QA exceptions",
-    "archive": "archive/2026/12/2026-12-14-v159-rotation0-7-final-verification.json",
-    "archive_blob": "08debd3243eda2d4dd1d9889db35913f92fd0881",
+    "archive": "archive/2026/12/2026-12-14-v161-primary-8-54539-published.json",
+    "archive_blob": "b9710e460c83d49c57cd1acdbbd93b606c6ff7cf",
     "archive_exact_readback": true,
     "verification": {
       "wordpress_status": "publish",
       "signed_out_http": 200,
       "canonical_match": true,
       "headline_match": true,
-      "featured_media": 54052,
-      "canonical_watermark_exact": true,
-      "cover_hash_match": true,
-      "internal_links_present": 4,
+      "featured_media": 54620,
+      "body_media": 54621,
+      "hosted_byte_match": "2/2",
+      "internal_links_http_200": 4,
       "three_repository_archives_verified": true,
-      "public_run": 49232288355,
-      "public_job": 151458781357
+      "prepublication_run": 49444332011,
+      "prepublication_job": 152201453356
     },
     "limitations": [
-      "Actual multimedia playback and English audio not established",
-      "Native social interaction and live responsive functional QA not established",
+      "Actual playback 0/4 timed out; English audio not verified",
+      "Fixture widths 390/1280 passed overflow checks; live responsive and native social interactivity not certified",
       "Exhaustive historical cover similarity not established",
-      "AOS primary source returned HTTP 403 in runner; prior independent source research retained",
-      "Automatic external social distribution disabled; no delivery claimed"
+      "Automatic external sharing disabled; subscriber email opted out"
     ]
   },
   "next_category": {
-    "number": 8,
-    "name": "Data Centers"
+    "number": 9,
+    "name": "Networking & Fiber Optics"
   },
   "history": [
     {
@@ -6541,6 +6540,36 @@
         "AOS primary source returned HTTP 403 in runner; prior independent source research retained",
         "Automatic external social distribution disabled; no delivery claimed"
       ]
+    },
+    {
+      "category_number": 8,
+      "category": "Data Centers",
+      "wordpress_id": 54539,
+      "title": "Khazna Completes First 200 MW of UAE–US AI Campus Construction, Begins Commissioning",
+      "url": "https://bitcoinversus.tech/2026/12/14/khazna-uae-us-ai-campus-first-200mw-construction-commissioning-december-2026/",
+      "status": "Published and independently verified with explicitly authorized QA exceptions",
+      "archive": "archive/2026/12/2026-12-14-v161-primary-8-54539-published.json",
+      "archive_blob": "b9710e460c83d49c57cd1acdbbd93b606c6ff7cf",
+      "archive_exact_readback": true,
+      "verification": {
+        "wordpress_status": "publish",
+        "signed_out_http": 200,
+        "canonical_match": true,
+        "headline_match": true,
+        "featured_media": 54620,
+        "body_media": 54621,
+        "hosted_byte_match": "2/2",
+        "internal_links_http_200": 4,
+        "three_repository_archives_verified": true,
+        "prepublication_run": 49444332011,
+        "prepublication_job": 152201453356
+      },
+      "limitations": [
+        "Actual playback 0/4 timed out; English audio not verified",
+        "Fixture widths 390/1280 passed overflow checks; live responsive and native social interactivity not certified",
+        "Exhaustive historical cover similarity not established",
+        "Automatic external sharing disabled; subscriber email opted out"
+      ]
     }
   ],
   "supplemental_publications": [
@@ -8741,7 +8770,7 @@
     "rule": "No company is categorically excluded, including AWS and Amazon. Historical exclusion records remain factual."
   },
   "direction": "ascending",
-  "rotation_status": "Ascending #0–#7 published and independently verified with explicit QA exceptions; three final archives exact; next #8 Data Centers. Other rotations preserved.",
+  "rotation_status": "Ascending #8 published on explicit editor instruction with disclosed QA exceptions; public server HTTP 200 and identical three-repository final archives verified; next #9 Networking & Fiber Optics. Other rotations preserved.",
   "editor_cursor_resets": [
     {
       "date": "2026-12-13",
