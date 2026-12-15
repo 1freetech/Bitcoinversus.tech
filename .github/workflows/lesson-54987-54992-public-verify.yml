@@ -1,0 +1,41 @@
+name: Verify five published forward lessons
+on:
+  push:
+    paths: ['.github/workflows/lesson-54987-54992-public-verify.yml']
+jobs:
+  public:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install requests beautifulsoup4 pillow numpy
+      - run: |
+          python -u - <<'PY'
+          import requests,hashlib,json,io,time
+          from bs4 import BeautifulSoup
+          from PIL import Image
+          import numpy as np
+          data=json.loads("[{\"id\":54987,\"link\":\"https://bitcoinversus.tech/2026/12/15/osdctc-030-rack-bonding-inspection-continuity-records/\",\"title\":\"OSDCTC.030: Rack Bonding Inspection — Continuity Records and Safe Escalation\"},{\"id\":54988,\"link\":\"https://bitcoinversus.tech/2026/12/15/osdcec-029-cooling-tower-approach-wet-bulb-heat-rejection/\",\"title\":\"OSDCEC.029: Cooling Tower Approach — Wet-Bulb Temperature and Heat Rejection\"},{\"id\":54990,\"link\":\"https://bitcoinversus.tech/2026/12/15/osfotc-031-otdr-reference-trace-comparison-baseline-alignment/\",\"title\":\"OSFOTC.031: OTDR Reference Trace Comparison — Baseline Alignment and Change Evidence\"},{\"id\":54991,\"link\":\"https://bitcoinversus.tech/2026/12/15/osfoec-026-cascaded-optical-amplifier-noise-linear-osnr/\",\"title\":\"OSFOEC.026: Cascaded Optical Amplifier Noise — Combining OSNR Contributions in Linear Units\"},{\"id\":54992,\"link\":\"https://bitcoinversus.tech/2026/12/15/osftc-030-i2c-repeated-start-combined-transactions-register-reads/\",\"title\":\"OSFTC.030: I²C Repeated START — Combined Transactions and Register Reads\"}]")
+          s=requests.Session();s.headers['User-Agent']='Mozilla/5.0'
+          def get(u):
+              for i in range(3):
+                  r=s.get(u,timeout=20)
+                  if r.status_code!=429:return r
+                  time.sleep(2+i)
+              return r
+          for p in data:
+              r=get(p['link']);soup=BeautifulSoup(r.content,'html.parser');canon=soup.find('link',rel='canonical');h=soup.find('h1')
+              c='bv-'+str(p['id'])+'-v161-cover.webp' in r.text
+              b='bv-'+str(p['id'])+'-v161-body.webp' in r.text
+              ok=r.status_code==200 and canon and canon.get('href','').rstrip('/')==p['link'].rstrip('/') and h and h.get_text(' ',strip=True)==p['title']
+              print('PUBLIC',p['id'],r.status_code,'canonical_headline_match',bool(ok),'cover_markup',c,'body_markup',b,flush=True)
+          raw=get('https://bitcoinversus.tech/wp-content/uploads/2026/11/bitcoinversus-neon-green-black-watermark.png').content
+          assert hashlib.sha256(raw).hexdigest()=='2bcd079133f8132731679e12769a855759e117be268fb8e6153f7ee888827248'
+          mark=np.asarray(Image.open(io.BytesIO(raw)).convert('RGB').resize((300,100),Image.Resampling.LANCZOS)).astype(float)
+          for m in json.load(open('editorial/assets/2026-12-15-54987-54992-lesson-media/manifest.json')):
+              r=get('https://bitcoinversus.tech/wp-content/uploads/2026/12/bv-'+str(m['id'])+'-v161-'+m['role']+'.webp');r.raise_for_status()
+              assert hashlib.sha256(r.content).hexdigest()==m['sha256']
+              im=Image.open(io.BytesIO(r.content)).convert('RGB');assert list(im.size)==m['size']
+              diff=np.abs(np.asarray(im.crop((0,im.height-100,300,im.height))).astype(float)-mark).mean();assert diff<15
+              print('ASSET_PASS',m['id'],m['role'],im.size,'watermark_mae',round(diff,2),flush=True)
+          PY
