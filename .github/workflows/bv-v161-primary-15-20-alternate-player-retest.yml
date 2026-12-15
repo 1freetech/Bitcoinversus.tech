@@ -1,0 +1,55 @@
+name: Primary 15-20 alternate player and revised multimedia retest
+on:
+  push:
+    paths: ['.github/workflows/bv-v161-primary-15-20-alternate-player-retest.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          pip install requests beautifulsoup4 playwright
+          playwright install --with-deps chromium
+      - run: |
+          python -u - <<'PY'
+          import json,requests
+          from concurrent.futures import ThreadPoolExecutor
+          from playwright.sync_api import sync_playwright
+          rows=json.load(open('qa/drafts/2026-12-15-v161-primary-15-20-multimedia-repair-input.json'))
+          def log(k,d):print(k,json.dumps(d,ensure_ascii=False),flush=True)
+          def test(r):
+              with sync_playwright() as pw:
+                  b=pw.chromium.launch(headless=True,args=['--autoplay-policy=no-user-gesture-required'])
+                  for width in (390,1280):
+                      page=b.new_page(viewport={'width':width,'height':850})
+                      try:
+                          page.route('https://bitcoinversus.tech/qa-preview-local/',lambda route:route.fulfill(status=200,content_type='text/html',body='<meta name="viewport" content="width=device-width,initial-scale=1"><style>body{margin:16px;overflow-wrap:anywhere}img,iframe{max-width:100%;height:auto}figure{margin:12px 0}</style>'+r['html']))
+                          page.goto('https://bitcoinversus.tech/qa-preview-local/',wait_until='domcontentloaded',timeout=15000)
+                          log('FIXTURE',{'id':r['id'],'width':width,'overflow':page.evaluate('document.documentElement.scrollWidth>innerWidth')})
+                      except Exception as e:log('FIXTURE_ERROR',{'id':r['id'],'width':width,'error':str(e)})
+                      page.close()
+                      for v in r['videos']:
+                          page=b.new_page(viewport={'width':width,'height':850})
+                          try:
+                              page.route('https://bitcoinversus.tech/qa-player-local/',lambda route:route.fulfill(status=200,content_type='text/html',body='<meta name="viewport" content="width=device-width,initial-scale=1"><iframe width="340" height="210" allow="autoplay; encrypted-media; picture-in-picture" src="https://www.youtube-nocookie.com/embed/'+v+'?autoplay=1&amp;mute=1"></iframe>'))
+                              page.goto('https://bitcoinversus.tech/qa-player-local/',wait_until='domcontentloaded',timeout=15000)
+                              f=page.frame_locator('iframe')
+                              try:f.locator('.ytp-large-play-button').click(timeout=4000)
+                              except Exception:pass
+                              a=f.locator('video').evaluate('(v)=>({t:v.currentTime,ready:v.readyState,error:v.error?.message||null})',timeout=5000)
+                              page.wait_for_timeout(3000)
+                              c=f.locator('video').evaluate('(v)=>({t:v.currentTime,ready:v.readyState,error:v.error?.message||null})',timeout=5000)
+                              log('PLAY',{'id':r['id'],'video':v,'width':width,'before':a,'after':c,'advances':c['t']>a['t']+.2})
+                          except Exception as e:log('PLAY_ERROR',{'id':r['id'],'video':v,'width':width,'error':str(e)})
+                          page.close()
+                  b.close()
+              for u in r['socials']:
+                  try:
+                      z=requests.get('https://www.reddit.com/oembed',params={'url':u},timeout=15)
+                      log('SOCIAL',{'id':r['id'],'url':u,'oembed_status':z.status_code})
+                  except Exception as e:log('SOCIAL_ERROR',{'id':r['id'],'url':u,'error':str(e)})
+          with ThreadPoolExecutor(max_workers=4) as e:list(e.map(test,rows))
+          PY
