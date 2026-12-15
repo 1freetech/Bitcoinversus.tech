@@ -1,0 +1,43 @@
+name: SmartChart hosted image recovery 52203 52424
+on:
+  push:
+    paths:
+      - '.github/workflows/smartchart-52203-52424-hosted-image-recovery-v161.yml'
+permissions:
+  contents: read
+jobs:
+  repair:
+    runs-on: ubuntu-latest
+    steps:
+      - run: pip install requests pillow
+      - run: |
+          python - <<'PY'
+          import requests,io,hashlib,base64
+          from PIL import Image,ImageOps
+          root='https://bitcoinversus.tech/wp-content/uploads/2026/'
+          def get(u):
+              r=requests.get(u,timeout=25);r.raise_for_status();return r.content
+          raw=get(root+'11/bitcoinversus-neon-green-black-watermark.png')
+          assert hashlib.sha256(raw).hexdigest()=='2bcd079133f8132731679e12769a855759e117be268fb8e6153f7ee888827248'
+          mark=Image.open(io.BytesIO(raw)).convert('RGB').resize((180,60),Image.Resampling.LANCZOS)
+          def emit(key,im):
+              b=io.BytesIO();im.save(b,'WEBP',lossless=True,method=6);data=b.getvalue()
+              print('IMAGE',key,im.size,hashlib.sha256(data).hexdigest(),len(data),flush=True)
+              enc=base64.b64encode(data).decode()
+              for i in range(0,len(enc),12000):print('IMAGE_DATA',key,i//12000,enc[i:i+12000],flush=True)
+              return data
+          for key,name,cover in [('52203-cover','oneci-civil-register-scanning-cover.webp',True),('52203-body','oneci-cocody-city-hall-2017.webp',False),('52424-cover','canada-crtc-gatineau-52424-cover.webp',True),('52424-body','bv-52424-southsea-fibre-cabinet.webp',False)]:
+              try:
+                  im=Image.open(io.BytesIO(get(root+'12/'+name))).convert('RGB')
+                  preview=im.copy();preview.thumbnail((600,600));emit(key+'-original',preview)
+                  # Conservative crop removes the entire bottom 120 pixels; accept only after visual inspection.
+                  photo=im.crop((0,0,im.width,im.height-120))
+                  if cover: photo=ImageOps.fit(photo,(1200,550),Image.Resampling.LANCZOS)
+                  else: photo.thumbnail((1000,850),Image.Resampling.LANCZOS)
+                  b=io.BytesIO();photo.save(b,'WEBP',quality=76);photo=Image.open(io.BytesIO(b.getvalue())).convert('RGB')
+                  out=Image.new('RGB',(photo.width,photo.height+80),'black')
+                  out.paste(photo,(0,0));out.paste(mark,(16,photo.height+4))
+                  data=emit(key+'-repair',out)
+                  assert Image.open(io.BytesIO(data)).convert('RGB').crop((16,photo.height+4,196,photo.height+64)).tobytes()==mark.tobytes()
+              except Exception as e:print('ERROR',key,str(e),flush=True)
+          PY
