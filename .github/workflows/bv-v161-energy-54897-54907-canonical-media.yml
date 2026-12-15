@@ -1,0 +1,69 @@
+name: v16.1 energy slots 12-3 candidate photo preparation
+on:
+  push:
+    paths: ['.github/workflows/bv-v161-energy-54897-54907-canonical-media.yml']
+permissions:
+  contents: write
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install requests pillow
+      - run: |
+          python -u - <<'PY'
+          import requests,hashlib,io,os,json,urllib.parse,html,re,concurrent.futures
+          from PIL import Image,ImageOps
+          def session():
+              s=requests.Session();s.headers['User-Agent']='BitcoinVersus.tech editorial QA (https://bitcoinversus.tech/)';return s
+          def get(s,u):
+              r=s.get(u,timeout=25);r.raise_for_status();return r.content
+          s=session()
+          logo=Image.open(io.BytesIO(get(s,'https://bitcoinversus.tech/wp-content/uploads/2026/11/bitcoinversus-neon-green-black-watermark.png'))).convert('RGB')
+          assert logo.size==(2172,724)
+          mark=logo.resize((180,60),Image.Resampling.LANCZOS)
+          out='qa/assets/energy-54897-54907-v161';os.makedirs(out,exist_ok=True)
+          rows=[
+              (54897,'cover','Tidal Energy Generator, Eday - geograph.org.uk - 1274420.jpg','Historical tidal turbine, not flexible-blade experiment'),
+              (54897,'body','Tidalenergyturbine.jpg','Race Rocks tidal generator, technical context'),
+              (54899,'cover','Pelamis P2-001 and P2-002 at Lyness - from sea - front.jpg','Historical wave energy devices, not Kosrae or Eco Wave Power equipment'),
+              (54899,'body','Wave Energy Prize 161116-N-MF696-087.jpg','Wave energy prototype demonstration, not Kosrae'),
+              (54900,'cover',"Makai's Ocean Thermal Energy Conversion.jpg",'Hawaii OTEC facility, not Malaysia'),
+              (54900,'body',"Makai's Ocean Thermal Energy Conversion Scale Up.jpg",'OTEC scale-up context, not Malaysia'),
+              (54902,'cover','Ammoniak-Tank.jpg','Ammonia storage context, not Amogy pilot'),
+              (54902,'body','Ammonia Oxidation Plant at Plum Brook Ordnance Works (GRC-2004-C-00105).jpg','Historical ammonia processing, not Amogy'),
+              (54904,'cover','Penly nuclear power plant - aerial view.jpg','Existing Penly plant, not future EPR2 reactors'),
+              (54904,'body','Centrale nucléaire de Penly.jpg','Existing Penly plant, not future reactors'),
+              (54905,'cover','Experiment using an electronic neutron generator.jpg','Neutron generator context, not SHINE'),
+              (54905,'body','P211 Neutron Generator at the Neutron Science Laboratory.png','Neutron source context, not SHINE'),
+              (54907,'cover','Solar panels in India.jpg','Indian solar panels, not Neemuch Unit 3'),
+              (54907,'body','Solar Panels in Farm, India.jpg','Indian PV context, not Neemuch Unit 3')]
+          def prep(row):
+              id,role,name,context=row
+              try:
+                  s=session()
+                  q=s.get('https://commons.wikimedia.org/w/api.php',params={'action':'query','titles':'File:'+name,'prop':'imageinfo','iiprop':'url|extmetadata','format':'json'},timeout=25);q.raise_for_status()
+                  info=next(iter(q.json()['query']['pages'].values()))['imageinfo'][0];md=info['extmetadata']
+                  clean=lambda x:html.unescape(re.sub('<[^>]*>','',x))
+                  lic=clean(md['LicenseShortName']['value']);artist=clean(md['Artist']['value']);license_url=md.get('LicenseUrl',{}).get('value','')
+                  assert lic.startswith(('CC BY','CC0','Public domain','Public Domain')),lic
+                  assert artist.strip(), 'Missing artist'
+                  raw=get(s,info['url']);im=ImageOps.exif_transpose(Image.open(io.BytesIO(raw))).convert('RGB')
+                  w,h=(1200,630) if role=='cover' else (900,675)
+                  im=ImageOps.fit(im,(w,h),method=Image.Resampling.LANCZOS)
+                  im.paste(mark,(16,h-76))
+                  p=f'{out}/{id}-{role}.webp';im.save(p,'WEBP',lossless=True,method=6)
+                  v=Image.open(p).convert('RGB');assert v.crop((16,h-76,196,h-16)).tobytes()==mark.tobytes()
+                  m=dict(id=id,role=role,file=name,context=context,artist=artist,license=lic,license_url=license_url,source='https://commons.wikimedia.org/wiki/File:'+urllib.parse.quote(name.replace(' ','_')),dimensions=[w,h],sha256=hashlib.sha256(open(p,'rb').read()).hexdigest(),source_sha256=hashlib.sha256(raw).hexdigest(),watermark_patch_exact=True,visual_review_required=True,historical_dedup_required=True)
+                  print('MEDIA',json.dumps(m),flush=True);return m
+              except Exception as e: print('MEDIA_ERROR',id,role,str(e),flush=True);return dict(id=id,role=role,error=str(e))
+          with concurrent.futures.ThreadPoolExecutor(max_workers=3) as pool: manifest=list(pool.map(prep,rows))
+          open(out+'/manifest.json','w').write(json.dumps(manifest,indent=2))
+          PY
+      - run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add qa/assets/energy-54897-54907-v161
+          git commit -m 'Prepare energy-source candidate photos for visual review'
+          git push origin HEAD:refs/heads/bv-v161-energy-54897-54907-media
