@@ -1,0 +1,45 @@
+name: v16.1 slot 20 single missing body photo
+on:
+  push:
+    paths: ['.github/workflows/bv-v161-primary-20-photo-retry-20261215.yml']
+permissions:
+  contents: write
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install requests pillow
+      - run: |
+          python -u - <<'PY'
+          import requests,hashlib,io,os,json,urllib.parse,html,re
+          from PIL import Image,ImageOps
+          s=requests.Session()
+          s.headers['User-Agent']='BitcoinVersus.tech editorial QA (https://bitcoinversus.tech/)'
+          def get(u):
+              r=s.get(u,timeout=25);r.raise_for_status();return r.content
+          logo=Image.open(io.BytesIO(get('https://bitcoinversus.tech/wp-content/uploads/2026/11/bitcoinversus-neon-green-black-watermark.png'))).convert('RGB')
+          assert logo.size==(2172,724)
+          mark=logo.resize((180,60),Image.Resampling.LANCZOS)
+          name='Motor racing simulator at the TT-Hall motor show, Assen (2018) 01.jpg'
+          r=s.get('https://commons.wikimedia.org/w/api.php',params={'action':'query','titles':'File:'+name,'prop':'imageinfo','iiprop':'url|extmetadata','format':'json'},timeout=25);r.raise_for_status()
+          info=next(iter(r.json()['query']['pages'].values()))['imageinfo'][0];md=info['extmetadata']
+          clean=lambda x:html.unescape(re.sub('<[^>]*>','',x))
+          lic=clean(md['LicenseShortName']['value']);artist=clean(md['Artist']['value']);license_url=md.get('LicenseUrl',{}).get('value','')
+          assert lic.startswith(('CC BY','CC0','Public domain')),lic
+          raw=get(info['url']);im=ImageOps.exif_transpose(Image.open(io.BytesIO(raw))).convert('RGB')
+          w,h=900,675
+          im=ImageOps.fit(im,(w,h),method=Image.Resampling.LANCZOS);im.paste(mark,(16,h-76))
+          out='qa/assets/primary-20-v161-body-20261215';os.makedirs(out,exist_ok=True)
+          p=out+'/54710-body.webp';im.save(p,'WEBP',lossless=True,method=6)
+          vi=Image.open(p).convert('RGB');assert vi.crop((16,h-76,196,h-16)).tobytes()==mark.tobytes()
+          m=dict(id=54710,role='body',file=name,artist=artist,license=lic,license_url=license_url,source='https://commons.wikimedia.org/wiki/File:'+urllib.parse.quote(name.replace(' ','_')),dimensions=[w,h],sha256=hashlib.sha256(open(p,'rb').read()).hexdigest(),source_sha256=hashlib.sha256(raw).hexdigest(),watermark_exact=True,path=p)
+          print('MEDIA',json.dumps(m),flush=True);open(out+'/manifest.json','w').write(json.dumps(m,indent=2))
+          PY
+      - run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add qa/assets/primary-20-v161-body-20261215
+          git commit -m 'Prepare single remaining gaming body photograph'
+          git push origin HEAD:refs/heads/bv-v161-primary-20-body-20261215
