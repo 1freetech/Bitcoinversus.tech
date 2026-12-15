@@ -1,0 +1,40 @@
+name: v16.1 primary 21-27 playback QA
+on:
+  push:
+    paths: ['.github/workflows/bv-v161-primary-21-27-playback-20261215.yml']
+permissions:
+  contents: read
+jobs:
+  playback:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      matrix:
+        video: [mxMd3SNEKCA,a00pj-LnZ-g,B_yhvtAJ3cM,ZSsuMmHKdJs,v242UoTKGzw,8aOtRRAMJQ4,tbFf-xfQ7Io]
+    steps:
+      - run: pip install playwright
+      - run: python -m playwright install chromium
+      - run: |
+          python -u - <<'PY'
+          from playwright.sync_api import sync_playwright
+          import json
+          vid='${{ matrix.video }}'
+          with sync_playwright() as p:
+              b=p.chromium.launch(headless=True)
+              page=b.new_page(viewport={'width':1100,'height':800},locale='en-US')
+              result={'video':vid,'verified':False,'english_audio':'unverified'}
+              try:
+                  r=page.goto('https://www.youtube.com/embed/'+vid,wait_until='domcontentloaded',timeout=15000)
+                  result['http']=r.status if r else None
+                  page.locator('video').first.wait_for(state='attached',timeout=8000)
+                  btn=page.locator('.ytp-large-play-button').first
+                  if btn.is_visible(): btn.click(timeout=3000)
+                  page.wait_for_function("()=>{let v=document.querySelector('video');return v&&!v.paused&&v.currentTime>0.5}",timeout=12000)
+                  t=page.locator('video').first.evaluate('v=>v.currentTime')
+                  page.wait_for_function("(t)=>{let v=document.querySelector('video');return v&&!v.paused&&v.currentTime>t+1}",arg=t,timeout=6000)
+                  result.update(verified=True,before=t,after=page.locator('video').first.evaluate('v=>v.currentTime'))
+              except Exception as e:result['reason']=str(e)[:300]
+              print('PLAY '+json.dumps(result),flush=True)
+              b.close()
+          PY
