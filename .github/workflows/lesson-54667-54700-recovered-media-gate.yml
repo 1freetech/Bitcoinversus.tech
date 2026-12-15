@@ -1,0 +1,83 @@
+name: Three lesson recovered media and alternative player gate
+on:
+  push:
+    paths: ['.github/workflows/lesson-54667-54700-recovered-media-gate.yml']
+jobs:
+  assets:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install requests pillow numpy
+      - run: |
+          python -u - <<'PY'
+          import requests,io,json,hashlib,concurrent.futures
+          from PIL import Image
+          import numpy as np
+          data=json.loads("[{\"id\":54667,\"videos\":[\"4t6OIaRUZA4\",\"MAzwy_b8hb4\",\"LgGI6j7u3XY\"],\"links\":[\"https://bitcoinversus.tech/2026/10/01/osetc-015-relays-contactors-basics/\",\"https://www.se.com/us/en/faqs/FA93442/\",\"https://commons.wikimedia.org/wiki/File:Main_contactor.jpg\",\"https://bitcoinversus.tech/2026/10/29/oseec-024-control-circuit-voltage-drop-contactor-pickup-transformer-regulation/\",\"https://bitcoinversus.tech/2026/12/12/osetc-048-control-transformer-fuse-faults-safe-isolation/\",\"https://bitcoinversus.tech/2026/09/30/osetc-011-lockout-tagout-energy-isolation/\",\"https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.333\",\"https://www.reddit.com/r/electricians/comments/xhdyxr/\",\"https://ieeexplore.ieee.org/document/4694935/\",\"https://commons.wikimedia.org/wiki/File:ACcontactor.JPG\"],\"social\":[\"https://www.reddit.com/r/electricians/comments/xhdyxr/\"]},{\"id\":54699,\"videos\":[\"Er5eKQcPH54\",\"PfGJDiz7-TQ\",\"JNZCf_bVHGg\"],\"links\":[\"https://bitcoinversus.tech/2026/10/24/ospcb-002-pads-vias-through-holes/\",\"https://bitcoinversus.tech/2026/11/20/ospcb-009-pcb-assembly-bom-pick-place-solder-paste-stencil/\",\"https://commons.wikimedia.org/wiki/File:Fiducial_Marker_PCB.JPG\",\"https://www.eurocircuits.com/tips-tricks/finding-fiducials/\",\"https://docs.kicad.org/7.0/en/pcbnew/pcbnew.html\",\"https://bitcoinversus.tech/2026/11/14/ospcb-008-kicad-10-drc-gerber-drill-fabrication-handoff/\",\"https://bitcoinversus.tech/2026/12/07/ospcb-015-smd-nsmd-pads-bga-mask-registration/\",\"https://www.reddit.com/r/PrintedCircuitBoard/comments/190jzeq/\",\"https://www.pcbway.com/helpcenter/design_instruction/PCB_Panelization__Breakaway_Rails__Fiducial_Marks__Tooling_Holes.html\",\"https://commons.wikimedia.org/wiki/File:Pick_and_place_internals_of_surface_mount_machine.JPG\"],\"social\":[\"https://www.reddit.com/r/PrintedCircuitBoard/comments/190jzeq/\"]},{\"id\":54700,\"videos\":[\"CounrFEsOeA\",\"Sh7hTquGybE\",\"NcaiHcBvDR4\"],\"links\":[\"https://bitcoinversus.tech/2026/12/12/oscpp-047-bit-cast-object-representations-safe-bitwise-conversion/\",\"https://commons.wikimedia.org/wiki/File:Learning_to_Code.jpg\",\"https://en.cppreference.com/cpp/numeric/byteswap\",\"https://bitcoinversus.tech/2026/12/11/oscpp-045-span-contiguous-views-subranges-lifetime/\",\"https://bitcoinversus.tech/2026/12/11/oscpp-046-source-location-call-site-diagnostics/\",\"https://bitcoinversus.tech/2026/12/14/linux-command-82-fold-wrap-long-lines-display-width-bytes/\",\"https://www.reddit.com/r/cpp_questions/comments/t1qbhn/\",\"https://wg21.link/P1272R4\",\"https://commons.wikimedia.org/wiki/File:A_Programmer%27s_Workstation.JPG\"],\"social\":[\"https://www.reddit.com/r/cpp_questions/comments/t1qbhn/\"]}]")
+          session=requests.Session();session.headers['User-Agent']='BitcoinVersus.tech editorial verification'
+          raw=session.get('https://bitcoinversus.tech/wp-content/uploads/2026/11/bitcoinversus-neon-green-black-watermark.png',timeout=20).content
+          assert hashlib.sha256(raw).hexdigest()=='2bcd079133f8132731679e12769a855759e117be268fb8e6153f7ee888827248'
+          mark=np.asarray(Image.open(io.BytesIO(raw)).convert('RGB').resize((300,100),Image.Resampling.LANCZOS)).astype(float)
+          for role,folder,pattern in [('cover','covers','v161-licensed-cover'),('body','body-photos','v161-authentic-body')]:
+              for m in json.load(open('editorial/assets/2026-12-15-54667-54700-'+folder+'/manifest.json')):
+                  url='https://bitcoinversus.tech/wp-content/uploads/2026/12/bv-'+str(m['id'])+'-'+pattern+'.webp'
+                  r=session.get(url,timeout=20);r.raise_for_status()
+                  assert hashlib.sha256(r.content).hexdigest()==m['sha256']==hashlib.sha256(open(m['file'],'rb').read()).hexdigest()
+                  im=Image.open(io.BytesIO(r.content)).convert('RGB');assert list(im.size)==m['size']
+                  diff=np.abs(np.asarray(im.crop((0,im.height-100,300,im.height))).astype(float)-mark).mean()
+                  print('ASSET',m['id'],role,im.size,m['sha256'],'mark_mae',round(diff,2),flush=True)
+                  assert diff<15
+          def check(u):
+              try:
+                  r=requests.get(u,timeout=15,headers={'User-Agent':'Mozilla/5.0'});return u,r.status_code,r.url
+              except Exception as e:return u,'ERROR',str(e)
+          with concurrent.futures.ThreadPoolExecutor(max_workers=12) as ex:
+              for x in ex.map(check,set(u for p in data for u in p['links'])):print('LINK',*x,flush=True)
+          for p in data:
+              for v in p['videos']:
+                  try:
+                      r=session.get('https://www.youtube.com/oembed',params={'url':'https://www.youtube.com/watch?v='+v,'format':'json'},timeout=10)
+                      print('OEMBED',p['id'],v,r.status_code,r.json().get('title') if r.ok else '',flush=True)
+                  except Exception as e:print('OEMBED_ERROR',p['id'],v,str(e),flush=True)
+          PY
+  interactive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: pip install playwright
+      - run: playwright install chromium
+      - run: |
+          python -u - <<'PY'
+          import asyncio,json
+          from playwright.async_api import async_playwright
+          data=json.loads("[{\"id\":54667,\"videos\":[\"4t6OIaRUZA4\",\"MAzwy_b8hb4\",\"LgGI6j7u3XY\"],\"links\":[\"https://bitcoinversus.tech/2026/10/01/osetc-015-relays-contactors-basics/\",\"https://www.se.com/us/en/faqs/FA93442/\",\"https://commons.wikimedia.org/wiki/File:Main_contactor.jpg\",\"https://bitcoinversus.tech/2026/10/29/oseec-024-control-circuit-voltage-drop-contactor-pickup-transformer-regulation/\",\"https://bitcoinversus.tech/2026/12/12/osetc-048-control-transformer-fuse-faults-safe-isolation/\",\"https://bitcoinversus.tech/2026/09/30/osetc-011-lockout-tagout-energy-isolation/\",\"https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.333\",\"https://www.reddit.com/r/electricians/comments/xhdyxr/\",\"https://ieeexplore.ieee.org/document/4694935/\",\"https://commons.wikimedia.org/wiki/File:ACcontactor.JPG\"],\"social\":[\"https://www.reddit.com/r/electricians/comments/xhdyxr/\"]},{\"id\":54699,\"videos\":[\"Er5eKQcPH54\",\"PfGJDiz7-TQ\",\"JNZCf_bVHGg\"],\"links\":[\"https://bitcoinversus.tech/2026/10/24/ospcb-002-pads-vias-through-holes/\",\"https://bitcoinversus.tech/2026/11/20/ospcb-009-pcb-assembly-bom-pick-place-solder-paste-stencil/\",\"https://commons.wikimedia.org/wiki/File:Fiducial_Marker_PCB.JPG\",\"https://www.eurocircuits.com/tips-tricks/finding-fiducials/\",\"https://docs.kicad.org/7.0/en/pcbnew/pcbnew.html\",\"https://bitcoinversus.tech/2026/11/14/ospcb-008-kicad-10-drc-gerber-drill-fabrication-handoff/\",\"https://bitcoinversus.tech/2026/12/07/ospcb-015-smd-nsmd-pads-bga-mask-registration/\",\"https://www.reddit.com/r/PrintedCircuitBoard/comments/190jzeq/\",\"https://www.pcbway.com/helpcenter/design_instruction/PCB_Panelization__Breakaway_Rails__Fiducial_Marks__Tooling_Holes.html\",\"https://commons.wikimedia.org/wiki/File:Pick_and_place_internals_of_surface_mount_machine.JPG\"],\"social\":[\"https://www.reddit.com/r/PrintedCircuitBoard/comments/190jzeq/\"]},{\"id\":54700,\"videos\":[\"CounrFEsOeA\",\"Sh7hTquGybE\",\"NcaiHcBvDR4\"],\"links\":[\"https://bitcoinversus.tech/2026/12/12/oscpp-047-bit-cast-object-representations-safe-bitwise-conversion/\",\"https://commons.wikimedia.org/wiki/File:Learning_to_Code.jpg\",\"https://en.cppreference.com/cpp/numeric/byteswap\",\"https://bitcoinversus.tech/2026/12/11/oscpp-045-span-contiguous-views-subranges-lifetime/\",\"https://bitcoinversus.tech/2026/12/11/oscpp-046-source-location-call-site-diagnostics/\",\"https://bitcoinversus.tech/2026/12/14/linux-command-82-fold-wrap-long-lines-display-width-bytes/\",\"https://www.reddit.com/r/cpp_questions/comments/t1qbhn/\",\"https://wg21.link/P1272R4\",\"https://commons.wikimedia.org/wiki/File:A_Programmer%27s_Workstation.JPG\"],\"social\":[\"https://www.reddit.com/r/cpp_questions/comments/t1qbhn/\"]}]")
+          async def test(browser,p,v,width,host):
+              page=await browser.new_page(viewport={'width':width,'height':850},ignore_https_errors=True)
+              try:
+                  dest='https://bitcoinversus.tech/qa-fixture/'+str(p['id'])+'/'+v
+                  src='https://'+host+'/embed/'+v+'?enablejsapi=1&origin=https%3A%2F%2Fbitcoinversus.tech'
+                  async def fixture(route):
+                      await route.fulfill(status=200,content_type='text/html',body='<meta name="viewport" content="width=device-width,initial-scale=1"><iframe width="100%" height="315" allow="autoplay; encrypted-media" referrerpolicy="strict-origin-when-cross-origin" src="'+src+'"></iframe>')
+                  await page.route(dest,fixture)
+                  await page.goto(dest,wait_until='domcontentloaded',timeout=15000)
+                  frame=page.frame_locator('iframe')
+                  await frame.locator('.ytp-large-play-button').click(timeout=12000)
+                  vid=frame.locator('video').first
+                  a=await vid.evaluate('(v)=>({t:v.currentTime,paused:v.paused})',timeout=5000)
+                  await page.wait_for_timeout(2000)
+                  b=await vid.evaluate('(v)=>({t:v.currentTime,paused:v.paused,audio:v.webkitAudioDecodedByteCount||0})',timeout=5000)
+                  print('PLAYER',p['id'],v,width,host,'advance',b['t']-a['t'],'paused',b['paused'],'audio_bytes',b['audio'],flush=True)
+              except Exception as e:
+                  print('PLAYER_LIMIT',p['id'],v,width,host,str(e)[:200],flush=True)
+              finally:await page.close()
+          async def main():
+              async with async_playwright() as pw:
+                  browser=await pw.chromium.launch(args=['--no-sandbox','--autoplay-policy=no-user-gesture-required'])
+                  sem=asyncio.Semaphore(6)
+                  async def bounded(p,v,w,h):
+                      async with sem:await test(browser,p,v,w,h)
+                  await asyncio.gather(*(bounded(p,v,w,'www.youtube-nocookie.com') for p in data for v in p['videos'] for w in [390,1200]))
+                  await browser.close()
+          asyncio.run(main())
+          PY
