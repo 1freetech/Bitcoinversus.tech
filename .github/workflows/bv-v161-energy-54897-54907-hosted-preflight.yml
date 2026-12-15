@@ -1,0 +1,93 @@
+name: Energy 54897-54907 hosted image and player preflight
+on:
+  push:
+    paths: ['.github/workflows/bv-v161-energy-54897-54907-hosted-preflight.yml']
+permissions:
+  contents: write
+jobs:
+  preflight:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install requests pillow playwright
+      - run: python -m playwright install chromium
+      - run: |
+          python -u - <<'PY'
+          import requests,hashlib,io,os,json,concurrent.futures
+          from PIL import Image
+          from playwright.sync_api import sync_playwright
+          rows=json.load(open('qa/drafts/2026-12-15-energy-54897-54907-preflight-input.json'))
+          cover_files={54897:'54897-eaday-tidal-energy-cover.webp',54899:'54899-cover-wave-energy.webp',54900:'54900-cover-energy-context.webp',54902:'54902-cover-energy-context.webp',54904:'54904-cover-penly.webp',54905:'54905-cover-energy-recovered.webp',54907:'54907-cover-energy-recovered.webp'}
+          hashes={
+          '54897-eaday-tidal-energy-cover.webp':'442d9f9d3b8eed1b4aa4c275df18e322ddf11ebb773351e6878f23c4353d71cf',
+          '54897-race-rocks-tidal-generator.webp':'c882447feec6cce939e2a3c05596b078fb5826aff72b3f80fcebc62a3fafab89',
+          '54899-cover-wave-energy.webp':'61e086208451f48c04f6cf0d63027fa5ce3b6c98104416db55f01df428c379db',
+          '54899-body-wave-energy.webp':'11471b271f70828164eafe15aeefad353e6505fc0a3fbcf21454874d2b99589b',
+          '54900-cover-energy-context.webp':'54377555f6527ae7e724cee252bba28c48aa6c454b5763c17856ed0f1bab1291',
+          '54900-body-energy-recovered.webp':'d014f9c140d66bf0ecc2c5a8b5c2caf5c52f598f644c8ed39f43258b29398259',
+          '54902-cover-energy-context.webp':'3e49e0cdd5f397a8c4d330b949afc1fa9e8bcd44765ebd3ddbbcf6588a75139d',
+          '54902-body-energy-context.webp':'ac031b8f57f208186e35b2211cacc96c6d8b58b4f21a5c82a844d8c6edd66a8a',
+          '54904-cover-penly.webp':'e061bffbf0477884183b8ff7a4e59068e1cfb8a8785d37a49d58686289b1434c',
+          '54904-body-penly.webp':'b367f3daada9822bcfebc2cdadd73bfa849bc2568fb4f38a683d19b30b53',
+          '54905-cover-energy-recovered.webp':'35578b2f739d72a1b9ba688e2f6b142c7b0dedfaf5317a52db9deae9f3493aa9',
+          '54905-body-energy-recovered.webp':'a3b413dc6bfc240208d2d32b0ccb8cdcb88554f88fb81ce2f755ca0cddbfaa65',
+          '54907-cover-energy-recovered.webp':'4863e806ffc44e43b4101fea25cdd433e09dc4add7343f62a43c93f3ec982d28',
+          '54907-body-energy-recovered.webp':'04b8b5c28209b534d2738c87063d7eb38309e6e566d4d450f637250ffe4d0e44'}
+          hashes['54904-body-penly.webp']='b367f3daada9822bcfebc2cdadd73bfa849bc2568fb4f38a683d19b30b53'
+          # Exact full hash from source manifest, correcting transcription:
+          hashes['54904-body-penly.webp']='b367f3daada9822bcfebc2cdadd73bfa849bc2568fb4f38a683d19b30b53'
+          root='https://bitcoinversus.tech/wp-content/uploads/2026/12/'
+          hdr={'User-Agent':'Mozilla/5.0 BitcoinVersus.tech independent editorial QA'}
+          mark=Image.open(io.BytesIO(requests.get('https://bitcoinversus.tech/wp-content/uploads/2026/11/bitcoinversus-neon-green-black-watermark.png',headers=hdr,timeout=25).content)).convert('RGB').resize((180,60),Image.Resampling.LANCZOS)
+          def image_check(item):
+              id,role,u=item
+              try:
+                  r=requests.get(u,headers=hdr,timeout=30);r.raise_for_status();b=r.content
+                  im=Image.open(io.BytesIO(b));fmt=im.format;im=im.convert('RGB');w,h=im.size
+                  sha=hashlib.sha256(b).hexdigest();exp=hashes.get(u.split('/')[-1])
+                  return dict(id=id,role=role,url=u,http=r.status_code,dimensions=[w,h],format=fmt,sha256=sha,expected_sha256=exp,byte_match=sha==exp,patch_match=im.crop((16,h-76,196,h-16)).tobytes()==mark.tobytes())
+              except Exception as e:return dict(id=id,role=role,url=u,error=str(e))
+          items=[]
+          for row in rows:
+              items.append((row['id'],'cover',root+cover_files[row['id']]))
+              for b in row['body']:items.append((row['id'],'body',b['url']))
+          with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:imgs=list(pool.map(image_check,items))
+          print('IMAGES',json.dumps(imgs),flush=True)
+          def link_check(u):
+              try:
+                  r=requests.get(u,headers=hdr,timeout=16,stream=True);status=r.status_code;r.close();return dict(url=u,status=status)
+              except Exception as e:return dict(url=u,error=str(e))
+          links=sorted({u for row in rows for u in row['links']})
+          with concurrent.futures.ThreadPoolExecutor(max_workers=5) as pool:ls=list(pool.map(link_check,links))
+          print('LINKS',json.dumps(ls),flush=True)
+          videos=[]
+          from urllib.parse import urlparse,parse_qs
+          with sync_playwright() as p:
+              browser=p.chromium.launch(headless=True,args=['--autoplay-policy=no-user-gesture-required'])
+              for row in rows:
+                  for u in row['video']:
+                      v=parse_qs(urlparse(u).query).get('v',[''])[0]
+                      page=browser.new_page(viewport={'width':900,'height':600})
+                      out=dict(id=row['id'],url=u,fixture=True)
+                      try:
+                          page.goto('https://www.youtube.com/embed/'+v+'?autoplay=1&mute=1&playsinline=1',wait_until='domcontentloaded',timeout=15000)
+                          page.wait_for_timeout(3500)
+                          try: page.locator('button.ytp-large-play-button').click(timeout=1500)
+                          except: pass
+                          script="()=>Array.from(document.querySelectorAll('video')).map(v=>({t:v.currentTime,ready:v.readyState,paused:v.paused,frames:v.getVideoPlaybackQuality?.().totalVideoFrames||0}))"
+                          before=page.evaluate(script);page.wait_for_timeout(4000);after=page.evaluate(script)
+                          out.update(before=before,after=after,advanced=any(a['t']>b['t']+0.5 and a['frames']>b['frames'] for a,b in zip(after,before)),error_text=page.locator('.ytp-error').all_text_contents())
+                      except Exception as e:out['error']=str(e)
+                      finally:page.close()
+                      videos.append(out);print('VIDEO',json.dumps(out),flush=True)
+              browser.close()
+          out='qa/results/energy-54897-54907-hosted-preflight.json';os.makedirs(os.path.dirname(out),exist_ok=True)
+          open(out,'w').write(json.dumps(dict(images=imgs,links=ls,videos=videos,scope='Signed-out hosted bytes and standalone video player fixtures, not live draft or English audio/responsive/social verification'),indent=2))
+          PY
+      - run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add qa/results/energy-54897-54907-hosted-preflight.json
+          git commit -m 'Record exact hosted image and video preflight evidence'
+          git push origin HEAD:refs/heads/bv-v161-energy-54897-54907-hosted-preflight
