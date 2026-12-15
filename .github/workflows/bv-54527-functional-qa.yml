@@ -1,0 +1,43 @@
+name: BV 54527 functional Super QA
+on:
+  push:
+    paths:
+      - '.github/workflows/bv-54527-functional-qa.yml'
+permissions:
+  contents: read
+jobs:
+  qa:
+    runs-on: ubuntu-latest
+    steps:
+      - run: pip install requests pillow playwright
+      - run: python -m playwright install --with-deps chromium
+      - run: |
+          python - <<'PY'
+          import requests,hashlib,io,json
+          from PIL import Image
+          from playwright.sync_api import sync_playwright
+          from concurrent.futures import ThreadPoolExecutor
+          base='https://bitcoinversus.tech/wp-content/uploads/2026/12/'
+          assets=[('top-7-nintendo-3ds-54527-cover.webp','582f0a16d7b06ab19438cffc61e58bc074a7de48beccb72353e0746b9c7928aa'),('nintendo-3ds-aqua-xviila-54527-photo.webp','6283ba6c8d1b745f867aa650a14d3e3d5cf3e53ff45877ceb4dbe6c3112a6227')]
+          for f,expected in assets:
+              try:
+                  r=requests.get(base+f,timeout=25);r.raise_for_status();im=Image.open(io.BytesIO(r.content)); print('ASSET',json.dumps(dict(file=f,status=r.status_code,format=im.format,size=im.size,sha256=hashlib.sha256(r.content).hexdigest(),match=hashlib.sha256(r.content).hexdigest()==expected)),flush=True)
+              except Exception as e: print('ASSET ERROR',f,str(e),flush=True)
+          ids=['UOrkRW2NPQ8','St_FUt5CDYM','u4RtNCHxztc','z09iRo44Mcs','QlniEA5o2Kw','K0XiYM84dsE','EQt0NnKPXOY']
+          def test(v):
+              try:
+                  with sync_playwright() as p:
+                      b=p.chromium.launch(headless=True,args=['--no-sandbox','--autoplay-policy=no-user-gesture-required'])
+                      page=b.new_page(viewport={'width':1280,'height':800})
+                      url='https://www.youtube.com/embed/'+v+'?autoplay=1&mute=1&origin=https%3A%2F%2Fbitcoinversus.tech'
+                      page.goto(url,referer='https://bitcoinversus.tech/',wait_until='domcontentloaded',timeout=20000)
+                      page.wait_for_timeout(3500)
+                      try: page.locator('.ytp-large-play-button').click(timeout=3000)
+                      except: pass
+                      s=page.evaluate("()=>{const v=document.querySelector('video');return v?{t:v.currentTime,frames:v.getVideoPlaybackQuality().totalVideoFrames}:null}")
+                      page.wait_for_timeout(5000)
+                      e=page.evaluate("()=>{const v=document.querySelector('video');return v?{t:v.currentTime,frames:v.getVideoPlaybackQuality().totalVideoFrames,audio:v.webkitAudioDecodedByteCount}:null}")
+                      print('PLAYER',json.dumps(dict(id=v,start=s,end=e,body=page.locator('body').inner_text()[:350])),flush=True);b.close()
+              except Exception as e: print('PLAYER ERROR',v,str(e),flush=True)
+          with ThreadPoolExecutor(max_workers=4) as ex:list(ex.map(test,ids))
+          PY
