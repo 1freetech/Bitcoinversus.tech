@@ -1,0 +1,89 @@
+name: SmartChart exact revision and hosted asset QA
+on:
+  push:
+    paths:
+      - '.github/workflows/smartchart-53011-52203-52424-final-qa-v161.yml'
+permissions:
+  contents: read
+jobs:
+  qa:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install requests pillow playwright
+      - run: python -m playwright install --with-deps chromium
+      - run: |
+          python - <<'PY'
+          import requests,hashlib,io,json,re,html,threading,http.server,os
+          from PIL import Image
+          from playwright.sync_api import sync_playwright
+          root='https://bitcoinversus.tech/wp-content/uploads/2026/'
+          def get(u):
+              r=requests.get(u,timeout=20);r.raise_for_status();return r.content
+          logo=get(root+'11/bitcoinversus-neon-green-black-watermark.png')
+          assert hashlib.sha256(logo).hexdigest()=='2bcd079133f8132731679e12769a855759e117be268fb8e6153f7ee888827248'
+          mark=Image.open(io.BytesIO(logo)).convert('RGB').resize((180,60),Image.Resampling.LANCZOS)
+          items={
+            'bv-53011-cover-v159-commons.webp':'328b6d2107947308cac71a3e2645b91e28e073141ecc897fa427ff84d49b4450',
+            'bv-53011-photo-v159-commons.webp':'337de82c7c03d70454d2f46083e0e7247d05647a341d7707673826c2740df964',
+            'bv-53011-smartchart-v161-verified.webp':'b6e9ef1f9c41d66349f706ce5e76addacbeebc4d857ac4e4c06a001970e24e15',
+            'bv-52203-cover-canonical-v161.webp':'83b0775c823e36e262439c8b571ddf228104f709933d79b3aae3ee774755e259',
+            'bv-52203-body-canonical-v161.webp':'9df17720fc0ec65b537ac16905df16ed2aa3cc074cd14abb6d3f55641a17daf0',
+            'bv-52203-smartchart-v161-verified.webp':'5f5d1e44d8392aa1834c889db0cddf2c2f6a16763b3c193d00f73fceaac1487a',
+            'bv-52424-cover-canonical-v161.webp':'698bda0a3e87c0e008f72df22010708ce59de4cf56d454c2b68e9eba415061e1',
+            'bv-52424-body-canonical-v161.webp':'26613c3f1624455cfbc272bf9b1e79bb8a2287c66678f2507ad5ea5ca5159469',
+            'bv-52424-smartchart-v161-verified.webp':'08b2847f2d25471a0c9ad5cee5715eb0c338bb827f2c8cd601a720cc5947a1d4'}
+          for name,expected in items.items():
+              try:
+                  data=get(root+'12/'+name);im=Image.open(io.BytesIO(data)).convert('RGB')
+                  print('ASSET',name,im.size,hashlib.sha256(data).hexdigest()==expected,im.crop((16,im.height-76,196,im.height-16)).tobytes()==mark.tobytes(),flush=True)
+              except Exception as e:print('ASSET_ERROR',name,str(e),flush=True)
+          pdf=root+'12/bv-53011-xu-leiva-2612.11049v1-research.pdf'
+          try:
+              data=get(pdf);print('PDF',len(data),data[:5]==b'%PDF-',hashlib.sha256(data).hexdigest(),flush=True)
+          except Exception as e:print('PDF_ERROR',str(e),flush=True)
+          ds=json.load(open('qa/drafts/2026-12-15-v161-smartchart-53011-52203-52424-exact-fixture.json'))
+          for d in ds:
+              for u in sorted(set(re.findall(r'href="(https://bitcoinversus.tech/[^"]+)"',d['content']))):
+                  if '/wp-content/' in u:continue
+                  try:
+                      r=requests.get(u,timeout=18);print('LINK',d['id'],r.status_code,r.url,flush=True)
+                  except Exception as e:print('LINK_ERROR',d['id'],u,str(e),flush=True)
+          rendered=json.load(open('qa/drafts/2026-12-15-v161-smartchart-53011-52203-52424-rendered-fixture.json'))
+          os.makedirs('qa-rendered',exist_ok=True)
+          for d in rendered:
+              css='body{margin:0;background:#fff;color:#111;font:18px Arial;line-height:1.55}main{max-width:850px;margin:auto;padding:16px}figure{margin:20px 0}img{max-width:100%;height:auto}iframe,object{max-width:100%;}figcaption{font-size:14px}'
+              open('qa-rendered/'+str(d['id'])+'.html','w').write('<!doctype html><meta name="viewport" content="width=device-width,initial-scale=1"><style>'+css+'</style><main>'+d['content']+'</main>')
+          server=http.server.ThreadingHTTPServer(('127.0.0.1',8765),http.server.SimpleHTTPRequestHandler)
+          threading.Thread(target=server.serve_forever,daemon=True).start()
+          with sync_playwright() as p:
+              browser=p.chromium.launch(headless=True,args=['--no-sandbox'])
+              for d in rendered:
+                  for w in [390,1440]:
+                      page=browser.new_page(viewport={'width':w,'height':900})
+                      try:
+                          page.goto('http://127.0.0.1:8765/qa-rendered/'+str(d['id'])+'.html',wait_until='domcontentloaded',timeout=25000)
+                          page.wait_for_timeout(2000)
+                          geom=page.evaluate('''() => ({overflow:document.documentElement.scrollWidth>innerWidth,images:[...document.images].map(x=>({width:x.naturalWidth,loaded:x.complete})),objects:document.querySelectorAll('object').length,iframes:document.querySelectorAll('iframe').length})''')
+                          print('FIXTURE',d['id'],w,json.dumps(geom),flush=True)
+                          if w==390:
+                              for frame in page.frames:
+                                  if 'youtube.com/embed/' not in frame.url:continue
+                                  try:
+                                      before=frame.evaluate('''() => {let v=document.querySelector('video');return v?{t:v.currentTime,w:v.videoWidth,frames:v.getVideoPlaybackQuality?.().totalVideoFrames||0}:null}''')
+                                      button=frame.locator('.ytp-large-play-button')
+                                      if button.count():button.first.click(timeout=5000)
+                                      page.wait_for_timeout(4500)
+                                      after=frame.evaluate('''() => {let v=document.querySelector('video');return v?{t:v.currentTime,w:v.videoWidth,frames:v.getVideoPlaybackQuality?.().totalVideoFrames||0}:null}''')
+                                      print('PLAYER',d['id'],json.dumps({'before':before,'after':after,'english_audio_verified':False}),flush=True)
+                                  except Exception as e:print('PLAYER_ERROR',d['id'],str(e)[:400],flush=True)
+                          page.screenshot(path='qa-rendered/'+str(d['id'])+'-'+str(w)+'.png',full_page=True,timeout=15000)
+                      except Exception as e:print('FIXTURE_ERROR',d['id'],w,str(e)[:400],flush=True)
+                      finally:page.close()
+              browser.close()
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: smartchart-final-qa-fixtures
+          path: qa-rendered/
