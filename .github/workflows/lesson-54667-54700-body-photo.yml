@@ -1,0 +1,57 @@
+name: Three lesson authentic body photos
+on:
+  push:
+    paths: ['.github/workflows/lesson-54667-54700-body-photo.yml']
+permissions:
+  contents: write
+jobs:
+  photos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install requests pillow beautifulsoup4
+      - run: |
+          python -u - <<'PY'
+          import requests,io,hashlib,json,os
+          from PIL import Image,ImageOps,ImageChops
+          from bs4 import BeautifulSoup
+          root='editorial/assets/2026-12-15-54667-54700-body-photos'
+          os.makedirs(root,exist_ok=True)
+          s=requests.Session();s.headers['User-Agent']='BitcoinVersus.tech educational editorial media (https://bitcoinversus.tech/)'
+          def get(url):
+              r=s.get(url,timeout=20);r.raise_for_status();return r.content
+          raw=get('https://bitcoinversus.tech/wp-content/uploads/2026/11/bitcoinversus-neon-green-black-watermark.png')
+          assert hashlib.sha256(raw).hexdigest()=='2bcd079133f8132731679e12769a855759e117be268fb8e6153f7ee888827248'
+          mark=Image.open(io.BytesIO(raw)).convert('RGB').resize((300,100),Image.Resampling.LANCZOS)
+          selections=[(54667,"Main contactor.jpg"),(54699,"Fiducial Marker PCB.JPG"),(54700,"Learning to Code.jpg")]
+          manifest=[]
+          for pid,name in selections:
+              try:
+                  r=s.get('https://commons.wikimedia.org/w/api.php',params={'action':'query','titles':'File:'+name,'prop':'imageinfo','iiprop':'url|extmetadata','iiurlwidth':1280,'format':'json'},timeout=20);r.raise_for_status()
+                  info=next(iter(r.json()['query']['pages'].values()))['imageinfo'][0];meta=info['extmetadata']
+                  clean=lambda k:BeautifulSoup(meta.get(k,{}).get('value',''),'html.parser').get_text(' ',strip=True)
+                  author=clean('Artist');lic=clean('LicenseShortName');licurl=clean('LicenseUrl')
+                  assert author and any(x in lic for x in ['CC BY','CC0','Public domain']), (author,lic)
+                  assert 'NC' not in lic and 'ND' not in lic
+                  data=get(info.get('thumburl',info['url']))
+                  im=ImageOps.exif_transpose(Image.open(io.BytesIO(data))).convert('RGB');source_size=im.size
+                  assert min(im.size)>=250
+                  im.thumbnail((1200,900),Image.Resampling.LANCZOS)
+                  if im.width<600:
+                      im=im.resize((600,round(im.height*600/im.width)),Image.Resampling.LANCZOS)
+                  im.paste(mark,(0,im.height-100))
+                  assert ImageChops.difference(im.crop((0,im.height-100,300,im.height)),mark).getbbox() is None
+                  fn=f'{root}/{pid}-body.webp';im.save(fn,'WEBP',quality=90,method=6)
+                  record=dict(id=pid,file=fn,title=name,source=info['descriptionurl'],author=author,license=lic,license_url=licurl,description=clean('ImageDescription')[:400],source_sha256=hashlib.sha256(data).hexdigest(),sha256=hashlib.sha256(open(fn,'rb').read()).hexdigest(),size=list(im.size))
+                  manifest.append(record);print('PHOTO '+json.dumps(record),flush=True)
+              except Exception as e:print('PHOTO_FAILURE',pid,repr(e),flush=True)
+          json.dump(manifest,open(root+'/manifest.json','w'),indent=2)
+          PY
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add editorial/assets/2026-12-15-54667-54700-body-photos
+          git commit -m "Prepare separate authentic body photos"
+          git pull --rebase
+          git push
