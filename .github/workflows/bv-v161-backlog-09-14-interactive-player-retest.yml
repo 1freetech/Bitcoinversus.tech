@@ -1,0 +1,52 @@
+name: BV v16.1 backlog interactive player retest
+on:
+  push:
+    paths:
+      - '.github/workflows/bv-v161-backlog-09-14-interactive-player-retest.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  interactive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      matrix:
+        video: [VrdyQ__vjQ8, ugIlNyRRkYY, RI4J0C2_FR8, quEc5ZI3_Ys, Y6iai-xxISs, 32C0_8_296k]
+    steps:
+      - run: pip install playwright && python -m playwright install chromium
+      - name: Test ordinary user click in headed Chromium
+        env:
+          VIDEO_ID: ${{ matrix.video }}
+        run: |
+          cat > /tmp/check.py <<'PY'
+          import os,json
+          from playwright.sync_api import sync_playwright
+          vid=os.environ['VIDEO_ID']
+          with sync_playwright() as p:
+              browser=p.chromium.launch(headless=False,args=['--autoplay-policy=user-gesture-required'])
+              for host in ['www.youtube.com','www.youtube-nocookie.com']:
+                  ctx=browser.new_context(viewport={'width':1280,'height':800})
+                  page=ctx.new_page()
+                  url='https://bitcoinversus.tech/?bv-player-retest='+vid
+                  html='<html><body><iframe width="960" height="540" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" src="https://'+host+'/embed/'+vid+'?enablejsapi=1&amp;origin=https%3A%2F%2Fbitcoinversus.tech"></iframe></body></html>'
+                  page.route(url,lambda route:route.fulfill(status=200,content_type='text/html',body=html))
+                  res={'id':vid,'host':host,'fixture':True,'advanced':False}
+                  try:
+                      page.goto(url,wait_until='domcontentloaded',timeout=15000)
+                      frame=page.frame_locator('iframe')
+                      frame.locator('button.ytp-large-play-button').click(timeout=12000)
+                      page.wait_for_timeout(2500)
+                      el=frame.locator('video').first
+                      before=el.evaluate('(v)=>({time:v.currentTime,ready:v.readyState,paused:v.paused,muted:v.muted})',timeout=7000)
+                      page.wait_for_timeout(4000)
+                      after=el.evaluate('(v)=>({time:v.currentTime,ready:v.readyState,paused:v.paused,muted:v.muted})',timeout=7000)
+                      res.update(before=before,after=after,advanced=after['time']-before['time']>1 and after['ready']>=2)
+                  except Exception as e:
+                      res['error']=str(e)[:500]
+                  print('PLAYER_RESULT '+json.dumps(res),flush=True)
+                  ctx.close()
+              browser.close()
+          PY
+          xvfb-run -a python /tmp/check.py
