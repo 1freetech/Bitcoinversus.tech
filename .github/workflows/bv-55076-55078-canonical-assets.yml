@@ -1,0 +1,53 @@
+name: BV 55076–55078 canonical photo recovery
+on:
+  push:
+    paths:
+      - '.github/workflows/bv-55076-55078-canonical-assets.yml'
+permissions:
+  contents: read
+jobs:
+  assets:
+    runs-on: ubuntu-latest
+    steps:
+      - run: pip install pillow requests
+      - name: Prepare six distinct licensed images
+        run: |
+          python - <<'PY'
+          import requests, hashlib, io, json, base64
+          from PIL import Image, ImageOps
+          def download(url):
+              r=requests.get(url,headers={'User-Agent':'BitcoinVersus.tech editorial QA (contact: bitcoinversus.tech)'},timeout=30)
+              r.raise_for_status()
+              return r.content
+          def commons(name):
+              h=hashlib.md5(name.encode()).hexdigest()
+              return 'https://upload.wikimedia.org/wikipedia/commons/'+h[0]+'/'+h[:2]+'/'+name
+          wm=Image.open(io.BytesIO(download('https://bitcoinversus.tech/wp-content/uploads/2026/11/bitcoinversus-neon-green-black-watermark.png'))).convert('RGBA')
+          assert wm.size==(2172,724)
+          items=[
+              ('55076-cover','PCI_und_PCIe_Slots.jpg'),
+              ('55076-photo','PCie_lanes.jpg'),
+              ('55077-cover','STS-125_approaching_the_Hubble_Space_Telescope.jpg'),
+              ('55077-photo','Webb_Space_Telescope.jpg'),
+              ('55078-cover','Harddisk_opened.png'),
+              ('55078-photo','IBM_350_RAMAC_disk_mechanism.agr.jpg')]
+          for key,name in items:
+              try:
+                  src=commons(name); raw=download(src)
+                  p=ImageOps.exif_transpose(Image.open(io.BytesIO(raw))).convert('RGBA')
+                  if key.endswith('cover'):
+                      canvas=ImageOps.fit(p,(1200,630),Image.Resampling.LANCZOS)
+                  else:
+                      p.thumbnail((1400,1400),Image.Resampling.LANCZOS)
+                      canvas=Image.new('RGBA',p.size,'black');canvas.alpha_composite(p)
+                  stamp=wm.resize((180,60),Image.Resampling.LANCZOS)
+                  canvas.alpha_composite(stamp,(0,canvas.height-60))
+                  out=io.BytesIO();canvas.convert('RGB').save(out,'WEBP',quality=89,method=6)
+                  data=out.getvalue(); check=Image.open(io.BytesIO(data));assert check.format=='WEBP'
+                  if key.endswith('cover'):assert check.size==(1200,630)
+                  print('BV_META '+json.dumps(dict(key=key,source=src,size=check.size,bytes=len(data),sha256=hashlib.sha256(data).hexdigest())),flush=True)
+                  enc=base64.b64encode(data).decode()
+                  for n in range(0,len(enc),6000):print('BV_B64 '+key+' '+str(n//6000)+' '+enc[n:n+6000],flush=True)
+              except Exception as e:
+                  print('BV_ERROR '+key+' '+repr(e),flush=True)
+          PY
