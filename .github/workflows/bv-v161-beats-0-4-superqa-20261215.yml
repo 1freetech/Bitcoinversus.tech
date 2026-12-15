@@ -1,0 +1,57 @@
+name: v16.1 beats 0-4 hosted Super QA December 15
+on:
+  push:
+    paths: ['.github/workflows/bv-v161-beats-0-4-superqa-20261215.yml']
+permissions:
+  contents: read
+jobs:
+  qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          pip install requests pillow beautifulsoup4 playwright numpy
+          playwright install --with-deps chromium
+      - run: |
+          python -u - <<'PY'
+          import requests,io,hashlib,json,concurrent.futures,numpy as np
+          from PIL import Image
+          from bs4 import BeautifulSoup
+          from playwright.sync_api import sync_playwright
+          rows=json.load(open('qa/drafts/2026-12-15-v161-beats-0-4-superqa-input.json'))
+          logo=Image.open(io.BytesIO(requests.get('https://bitcoinversus.tech/wp-content/uploads/2026/11/bitcoinversus-neon-green-black-watermark.png',timeout=20).content)).convert('RGB').resize((180,60),Image.Resampling.LANCZOS)
+          def fetch(url):
+              r=requests.get(url,timeout=20,headers={'User-Agent':'BitcoinVersus editorial QA'});r.raise_for_status();return r
+          def check(a):
+              try:
+                  r=fetch(a['url']);im=Image.open(io.BytesIO(r.content)); w,h=im.size; patch=im.convert('RGB').crop((16,h-76,196,h-16)); return dict(id=a['id'],size=[w,h],format=im.format,exact=patch.tobytes()==logo.tobytes(),sha256=hashlib.sha256(r.content).hexdigest(),match=(w,h)==(a['width'],a['height']),bytes_match=hashlib.sha256(r.content).hexdigest()==a['expected_sha'])
+              except Exception as e:return dict(id=a['id'],error=str(e))
+          def link(u):
+              try:
+                  r=fetch(u);s=BeautifulSoup(r.text,'html.parser');c=s.find('link',rel='canonical');return dict(url=u,http=r.status_code,canonical=c.get('href') if c else None)
+              except Exception as e:return dict(url=u,error=str(e))
+          with concurrent.futures.ThreadPoolExecutor(max_workers=12) as e:
+              for a in e.map(check,[a for p in rows for a in p['assets']]):print('ASSET',json.dumps(a),flush=True)
+              for a in e.map(link,sorted(set(u for p in rows for u in p['links']))):print('LINK',json.dumps(a),flush=True)
+          with sync_playwright() as pw:
+              b=pw.chromium.launch(headless=True,args=['--no-sandbox','--autoplay-policy=no-user-gesture-required'])
+              for p in rows:
+                  html=p['html'];s=BeautifulSoup(html,'html.parser')
+                  for w in [390,1280]:
+                      page=b.new_page(viewport={'width':w,'height':850})
+                      page.set_content('<meta name="viewport" content="width=device-width, initial-scale=1"><style>body{margin:16px}img,iframe{max-width:100%;height:auto}figure{margin:12px 0}article{max-width:900px;margin:auto;overflow-wrap:anywhere}</style><article>'+html+'</article>',wait_until='domcontentloaded')
+                      print('FIXTURE',p['id'],w,page.evaluate('document.documentElement.scrollWidth <= innerWidth'),flush=True);page.close()
+                  page=b.new_page()
+                  for v in p['videos']:
+                      try:
+                          page.goto('https://www.youtube.com/embed/'+v+'?autoplay=1&mute=1',timeout=15000,wait_until='domcontentloaded')
+                          page.wait_for_timeout(3500)
+                          a=page.evaluate("() => {const v=document.querySelector('video');return v?{t:v.currentTime,ready:v.readyState}:null}")
+                          page.wait_for_timeout(2500)
+                          c=page.evaluate("() => {const v=document.querySelector('video');return v?{t:v.currentTime,ready:v.readyState}:null}")
+                          print('PLAYBACK',p['id'],v,json.dumps([a,c]),bool(a and c and c['t']>a['t']),flush=True)
+                      except Exception as e:print('PLAYBACK_ERROR',p['id'],v,str(e),flush=True)
+                  page.close()
+              b.close()
+          PY
