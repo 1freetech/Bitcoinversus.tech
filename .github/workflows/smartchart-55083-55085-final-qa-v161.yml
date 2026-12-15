@@ -1,0 +1,81 @@
+name: SmartChart 55083–55085 final hosted asset and fixture QA
+on:
+  push:
+    paths:
+      - '.github/workflows/smartchart-55083-55085-final-qa-v161.yml'
+permissions:
+  contents: read
+jobs:
+  qa:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install requests pillow playwright beautifulsoup4
+      - run: python -m playwright install --with-deps chromium
+      - run: |
+          python - <<'PY'
+          import requests,hashlib,io,json,re,html,threading,http.server,os
+          from PIL import Image
+          from bs4 import BeautifulSoup
+          from playwright.sync_api import sync_playwright
+          d=json.load(open('qa/drafts/2026-12-15-v161-smartchart-55083-55085-final-fixture.json'))
+          def get(u):
+              r=requests.get(u,timeout=20);r.raise_for_status();return r.content
+          logo=get('https://bitcoinversus.tech/wp-content/uploads/2026/11/bitcoinversus-neon-green-black-watermark.png')
+          assert hashlib.sha256(logo).hexdigest()=='2bcd079133f8132731679e12769a855759e117be268fb8e6153f7ee888827248'
+          mark=Image.open(io.BytesIO(logo)).convert('RGB').resize((180,60),Image.Resampling.LANCZOS)
+          for a in d['hosted']:
+              try:
+                  data=get(a['url']);im=Image.open(io.BytesIO(data)).convert('RGB')
+                  m=next(m for m in d['manifest'] if m['id']==a['post'] and m['role']==a['role'])
+                  print('ASSET',a['post'],a['role'],im.size,'sha',hashlib.sha256(data).hexdigest(),'prepared_match',hashlib.sha256(data).hexdigest()==m['sha256'],'patch',im.crop((16,im.height-76,196,im.height-16)).tobytes()==mark.tobytes(),flush=True)
+              except Exception as e:print('ASSET_ERROR',a,str(e),flush=True)
+          os.makedirs('qa-rendered',exist_ok=True)
+          template=d['template'];raw=template.get('raw','') if isinstance(template,dict) else template
+          css='\n'.join(re.findall(r'<style[^>]*>(.*?)</style>',raw,re.S))
+          css+='\n*{box-sizing:border-box}body{margin:0;font:18px Arial;line-height:1.55;overflow-wrap:anywhere}main{max-width:850px;margin:auto;padding:16px}figure{margin:20px 0}img{max-width:100%;height:auto}iframe,object{max-width:100%}figcaption{font-size:14px}'
+          for item in d['rows']:
+              x=item['raw'];v=item['rendered'];cover=next(a['url'] for a in d['hosted'] if a['post']==x['id'] and a['role']=='cover')
+              for u in sorted(set(re.findall(r'href="(https://bitcoinversus.tech/[^"]+)"',x['content']))):
+                  try:
+                      r=requests.get(u,timeout=15);print('LINK',x['id'],r.status_code,r.url,flush=True)
+                  except Exception as e:print('LINK_ERROR',x['id'],u,str(e),flush=True)
+              title=x['title'] if isinstance(x['title'],str) else x['title'].get('raw','')
+              open('qa-rendered/'+str(x['id'])+'.html','w').write('<!doctype html><meta name="viewport" content="width=device-width,initial-scale=1"><style>'+css+'</style><main class="bv-story-v2"><article class="bv-article"><h1>'+html.escape(title)+'</h1><img src="'+cover+'"><div class="wp-block-post-content">'+v['content']+'</div></article></main>')
+          server=http.server.ThreadingHTTPServer(('127.0.0.1',8765),http.server.SimpleHTTPRequestHandler)
+          threading.Thread(target=server.serve_forever,daemon=True).start()
+          with sync_playwright() as p:
+              browser=p.chromium.launch(headless=True,args=['--no-sandbox'])
+              for x in d['rows']:
+                  id=x['raw']['id']
+                  for w in [390,1440]:
+                      page=browser.new_page(viewport={'width':w,'height':900})
+                      try:
+                          page.goto('http://127.0.0.1:8765/qa-rendered/'+str(id)+'.html',wait_until='domcontentloaded',timeout=25000)
+                          for el in page.locator('img,iframe,.wp-block-embed').all():
+                              try:el.scroll_into_view_if_needed(timeout=2500)
+                              except:pass
+                          page.wait_for_timeout(1000)
+                          geom=page.evaluate("""() => ({overflow:document.documentElement.scrollWidth>innerWidth,images:[...document.images].map(x=>({width:x.naturalWidth,loaded:x.complete})),iframes:document.querySelectorAll('iframe').length,social:document.querySelectorAll('.wp-block-embed-reddit').length})""")
+                          print('FIXTURE',id,w,json.dumps(geom),flush=True)
+                          if w==390:
+                              for frame in page.frames:
+                                  if 'youtube.com/embed/' not in frame.url:continue
+                                  try:
+                                      before=frame.evaluate("""() => {let v=document.querySelector('video');return v?{t:v.currentTime,w:v.videoWidth,frames:v.getVideoPlaybackQuality?.().totalVideoFrames||0}:null}""")
+                                      button=frame.locator('.ytp-large-play-button')
+                                      if button.count():button.first.click(timeout=5000)
+                                      page.wait_for_timeout(4500)
+                                      after=frame.evaluate("""() => {let v=document.querySelector('video');return v?{t:v.currentTime,w:v.videoWidth,frames:v.getVideoPlaybackQuality?.().totalVideoFrames||0}:null}""")
+                                      print('PLAYER',id,json.dumps({'before':before,'after':after,'english_audio_verified':False}),flush=True)
+                                  except Exception as e:print('PLAYER_ERROR',id,str(e)[:400],flush=True)
+                          page.screenshot(path='qa-rendered/'+str(id)+'-'+str(w)+'.png',full_page=True,timeout=15000)
+                      except Exception as e:print('FIXTURE_ERROR',id,w,str(e)[:400],flush=True)
+                      finally:page.close()
+              browser.close()
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: smartchart-55083-55085-fixtures
+          path: qa-rendered/
