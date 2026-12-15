@@ -1,0 +1,40 @@
+name: Shanghai Electric company-release video verification
+on:
+  push:
+    paths: ['.github/workflows/bv-v161-54702-official-video-qa.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - run: |
+          pip install requests playwright
+          playwright install chromium
+      - run: |
+          python -u - <<'PY'
+          import json,requests,subprocess
+          from playwright.sync_api import sync_playwright
+          u='https://mma.prnewswire.com/media/2706287/Shanghai_Electric_at_Carbon_Neutrality_Expo.mp4'
+          try:
+              r=requests.get(u,headers={'Range':'bytes=0-1023'},timeout=15,stream=True)
+              print('SOURCE',json.dumps({'status':r.status_code,'type':r.headers.get('Content-Type'),'range':r.headers.get('Content-Range')}),flush=True);r.close()
+              x=subprocess.run(['ffprobe','-v','error','-show_entries','stream=codec_type:stream_tags=language','-of','json',u],capture_output=True,text=True,timeout=30)
+              print('STREAMS',x.stdout,flush=True)
+          except Exception as e: print('SOURCE_ERROR',str(e),flush=True)
+          with sync_playwright() as pw:
+              b=pw.chromium.launch(headless=True,args=['--autoplay-policy=no-user-gesture-required'])
+              for width in (390,1280):
+                  page=b.new_page(viewport={'width':width,'height':850})
+                  try:
+                      page.route('https://bitcoinversus.tech/qa-mp4-local/',lambda r:r.fulfill(status=200,content_type='text/html',body='<meta name="viewport" content="width=device-width,initial-scale=1"><video controls muted autoplay style="max-width:100%" src="'+u+'"></video>'))
+                      page.goto('https://bitcoinversus.tech/qa-mp4-local/',wait_until='domcontentloaded',timeout=10000)
+                      page.wait_for_timeout(5000)
+                      v=page.locator('video');a=v.evaluate('(v)=>({t:v.currentTime,ready:v.readyState,error:v.error?.message||null})')
+                      page.wait_for_timeout(3000);c=v.evaluate('(v)=>({t:v.currentTime,ready:v.readyState,error:v.error?.message||null})')
+                      print('DIRECT_PLAY',json.dumps({'width':width,'before':a,'after':c,'advanced':c['t']>a['t']+.2}),flush=True)
+                  except Exception as e: print('DIRECT_ERROR',str(e),flush=True)
+                  page.close()
+              b.close()
+          PY
