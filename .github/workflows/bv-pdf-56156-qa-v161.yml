@@ -1,0 +1,82 @@
+name: BV PDF 56156 media QA
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/bv-pdf-56156-qa-v161.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  hosted:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - run: pip install requests pillow
+      - run: |
+          python - <<'PY'
+          import requests,hashlib,io,json
+          from PIL import Image
+          base='https://bitcoinversus.tech/wp-content/uploads/2026/'
+          markraw=requests.get(base+'11/bitcoinversus-neon-green-black-watermark.png',timeout=20).content
+          assert hashlib.sha256(markraw).hexdigest()=='2bcd079133f8132731679e12769a855759e117be268fb8e6153f7ee888827248'
+          mark=Image.open(io.BytesIO(markraw)).convert('RGB').resize((180,60),Image.Resampling.LANCZOS)
+          rows=[('cover',630,'460808a069ae0589ff5047ce5b96a8ae2737b313b3fb9368254f2bf60cd3cd40'),('photo',760,'9c0034cd9e6fd20abb83bf948d3464d495e03fc9166d872f17d22d165adebf4e'),('chart',760,'ca06e6ad516d9d6d765b12ebed66e59ec63529b5a1ede85a0fe069d64499c96e')]
+          for key,h,sha in rows:
+              try:
+                  r=requests.get(base+'12/bv-56156-'+key+'-v161.webp',timeout=25);r.raise_for_status()
+                  im=Image.open(io.BytesIO(r.content));rgb=im.convert('RGB');p=rgb.load();m=mark.load()
+                  positions=[]
+                  for y in range(rgb.height-59):
+                      for x in range(rgb.width-179):
+                          if p[x,y]==m[0,0] and p[x+90,y+30]==m[90,30] and p[x+179,y+59]==m[179,59] and rgb.crop((x,y,x+180,y+60)).tobytes()==mark.tobytes():positions.append([x,y])
+                  print('BV_HOSTED '+json.dumps(dict(key=key,http=r.status_code,size=im.size,format=im.format,sha_match=hashlib.sha256(r.content).hexdigest()==sha,positions=positions,passed=im.size==(1200,h) and im.format=='WEBP' and positions==[[16,h-76]] and hashlib.sha256(r.content).hexdigest()==sha)),flush=True)
+              except Exception as e:print('BV_HOSTED '+json.dumps(dict(key=key,error=str(e))),flush=True)
+          for url in ['https://arxiv.org/pdf/2612.14725','https://bitcoinversus.tech/2026/12/13/ishigaki-ntt-west-macnica-autonomous-ev-bus-remote-supervision-december-2026/','https://bitcoinversus.tech/2026/12/12/usf-autonomous-vehicle-hurricane-digital-twin-weather-hazards-december-2026/','https://bitcoinversus.tech/2026/12/12/michigan-nature-autonomous-driving-safety-scalability-december-2026/','https://bitcoinversus.tech/2026/12/15/seoul-rideflux-level-4-driverless-taxi-sangam-pilot-december-2026/']:
+              try:
+                  r=requests.get(url,timeout=12);print('BV_LINK '+json.dumps(dict(url=url,http=r.status_code,content_type=r.headers.get('content-type'),pdf_magic=r.content.startswith(b'%PDF'))),flush=True)
+              except Exception as e:print('BV_LINK '+json.dumps(dict(url=url,error=str(e))),flush=True)
+          PY
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: pip install playwright
+      - run: python -m playwright install chromium
+      - run: |
+          python - <<'PY'
+          from playwright.sync_api import sync_playwright
+          import json,urllib.parse
+          out={}
+          with sync_playwright() as p:
+              b=p.chromium.launch(args=['--no-sandbox','--autoplay-policy=no-user-gesture-required'])
+              ctx=b.new_context(viewport={'width':390,'height':844},is_mobile=True,has_touch=True)
+              page=ctx.new_page()
+              try:
+                  page.set_content('<meta name="viewport" content="width=device-width,initial-scale=1"><iframe width="100%" height="720" src="https://docs.google.com/viewer?url='+urllib.parse.quote('https://arxiv.org/pdf/2612.14725',safe='')+'&embedded=true"></iframe>')
+                  frame=page.locator('iframe').content_frame
+                  page.wait_for_timeout(12000)
+                  out['pdf_text']=frame.locator('body').inner_text(timeout=10000)[:500]
+                  expr="""e=>{let a=[...document.querySelectorAll('*')].filter(e=>e.clientHeight>100&&e.scrollHeight>e.clientHeight+100&&['auto','scroll'].includes(getComputedStyle(e).overflowY)).sort((a,b)=>(b.scrollHeight-b.clientHeight)-(a.scrollHeight-a.clientHeight))[0];if(!a)return null;let r=a.getBoundingClientRect();return {top:a.scrollTop,height:a.clientHeight,total:a.scrollHeight,x:r.x+r.width/2,y:r.y+r.height/2}}"""
+                  a=frame.locator('body').evaluate(expr);out['pdf_before']=a
+                  if a:
+                      rect=page.locator('iframe').bounding_box();x=rect['x']+a['x'];y=min(700,rect['y']+a['y']);cdp=ctx.new_cdp_session(page)
+                      for k in range(3):
+                          cdp.send('Input.dispatchTouchEvent',{'type':'touchStart','touchPoints':[{'x':x,'y':y}]})
+                          for i in range(1,12):cdp.send('Input.dispatchTouchEvent',{'type':'touchMove','touchPoints':[{'x':x,'y':y-i*25}]});page.wait_for_timeout(25)
+                          cdp.send('Input.dispatchTouchEvent',{'type':'touchEnd','touchPoints':[]});page.wait_for_timeout(500)
+                      z=frame.locator('body').evaluate(expr);out['pdf_after']=z;out['pdf_pass']=bool(z and z['top']-a['top']>=500)
+              except Exception as e:out['pdf_error']=str(e)[:300]
+              print('BV_BROWSER_PDF '+json.dumps(out),flush=True)
+              out={}
+              try:
+                  page.goto('https://www.youtube.com/embed/4R3EBGFYKss?autoplay=1&mute=1',wait_until='domcontentloaded',timeout=25000);page.wait_for_timeout(7000)
+                  v=page.locator('video').first;v.evaluate("(v)=>{v.muted=true;v.play().catch(()=>{})}",timeout=8000);a=v.evaluate('(v)=>({t:v.currentTime,ready:v.readyState,frames:v.getVideoPlaybackQuality().totalVideoFrames})');page.wait_for_timeout(4000);z=v.evaluate('(v)=>({t:v.currentTime,ready:v.readyState,frames:v.getVideoPlaybackQuality().totalVideoFrames})');out.update(before=a,after=z,passed=z['t']-a['t']>1 and z['frames']>a['frames'])
+              except Exception as e:out['error']=str(e)[:300]
+              print('BV_BROWSER_VIDEO '+json.dumps(out),flush=True)
+              out={}
+              try:
+                  page.goto('https://www.reddit.com/r/SelfDrivingCars/comments/1rkjvqt/likelihood_for_multiple_av_companies_waymo_zoox/',wait_until='domcontentloaded',timeout=20000);out['title']=page.title();out['body']=page.locator('body').inner_text(timeout=8000)[:300]
+              except Exception as e:out['error']=str(e)[:300]
+              print('BV_BROWSER_SOCIAL_SOURCE '+json.dumps(out),flush=True)
+              b.close()
+          PY
