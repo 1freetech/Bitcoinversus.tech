@@ -1,0 +1,33 @@
+name: BV sports 56002–56004 hosted cover verification
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/bv-sports-56002-56004-hosted-verify.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests pillow
+      - run: |
+          python - <<'PY'
+          import requests,io,hashlib,json
+          from PIL import Image
+          def get(u):
+           r=requests.get(u,headers={'User-Agent':'BitcoinVersus.tech editorial image verification/1.0'},timeout=30);r.raise_for_status();return r.content
+          raw=get('https://bitcoinversus.tech/wp-content/uploads/2026/11/bitcoinversus-neon-green-black-watermark.png')
+          assert hashlib.sha256(raw).hexdigest()=='2bcd079133f8132731679e12769a855759e117be268fb8e6153f7ee888827248'
+          mark=Image.open(io.BytesIO(raw)).convert('RGB').resize((180,60),Image.Resampling.LANCZOS)
+          expected={56002:'91239c9405d23d2e7157ce14f7ac286f0cf47f6c24255c13769ad5d00409d823',56003:'50f8d0f9a3f9bbf5a91420da611ff5d1e2e54457158f1eeb29ed63598fea65fb',56004:'e711a0938765dc4796c7ebed1b715df68387cf803d576e971928ab9b40c4886b'}
+          for post,sha in expected.items():
+           url=f'https://bitcoinversus.tech/wp-content/uploads/2026/12/bv-{post}-canonical-sports-cover.webp'
+           data=get(url);im=Image.open(io.BytesIO(data));pixels=im.convert('RGB').crop((16,554,196,614)).tobytes()==mark.tobytes()
+           result={'post':post,'url':url,'sha_match':hashlib.sha256(data).hexdigest()==sha,'size':im.size,'format':im.format,'watermark_pixel_match':pixels}
+           print('BV_HOSTED '+json.dumps(result),flush=True);assert result['sha_match'] and im.size==(1200,630) and im.format=='WEBP' and pixels
+          PY
