@@ -1,0 +1,31 @@
+name: Bite-Size public publication verification
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/bv-56453-56455-public-verification.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests beautifulsoup4
+      - run: |
+          python - <<'PY'
+          import requests,json
+          from bs4 import BeautifulSoup
+          posts={56453:('art-basel-qatar-beeple-regular-humans-robot-installation-december-2026','Art Basel Qatar Plans an Immersive Installation of Autonomous Humanoid Robots',56488,'0MdHHk6223g'),56454:('fiber-optic-receiver-overload-too-much-light-attenuation-explained','Why Too Much Light Can Break a Fiber-Optic Network Link',56489,'f-A9pwDHoOg'),56455:('tokyo-ota-newmo-haneda-level-2-autonomous-taxi-trial-december-2026','Tokyo’s Ota Ward Plans Supervised Autonomous Taxi Trials Near Haneda Airport',56490,'6nDRb7ccKFY')}
+          for i,(slug,title,photo,video) in posts.items():
+           url='https://bitcoinversus.tech/2026/12/16/'+slug+'/'
+           try:
+            r=requests.get(url,headers={'User-Agent':'Mozilla/5.0 BitcoinVersus independent editorial verification'},timeout=35)
+            s=BeautifulSoup(r.text,'html.parser'); canon=s.find('link',rel='canonical')
+            result={'id':i,'status':r.status_code,'canonical_match':bool(canon and canon.get('href')==url),'headline_match':any(h.get_text(' ',strip=True)==title for h in s.find_all('h1')),'cover':f'bitesize-{i}-canonical-cover' in r.text,'photo':f'wp-image-{photo}' in r.text,'video':video in r.text}
+            print('BV_PUBLIC '+json.dumps(result),flush=True)
+           except Exception as e: print('BV_PUBLIC '+json.dumps({'id':i,'error':str(e)}),flush=True)
+          PY
