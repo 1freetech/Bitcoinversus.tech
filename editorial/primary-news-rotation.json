@@ -36,38 +36,38 @@
   ],
   "reconciliation_note": "New standalone primary-news ledger created because no existing canonical primary-news cursor file was located. Previous cursor inferred from WordPress #38250 (semiconductors); historical independent-series assignment not confirmed. Other series untouched.",
   "last_confirmed_publication": {
-    "category_number": 8,
-    "category": "Data Centers",
-    "wordpress_id": 56509,
-    "title": "TeraWulf Delivers 168 MW Liquid-Cooled AI Building at Lake Mariner",
-    "url": "https://bitcoinversus.tech/2026/12/16/terawulf-lake-mariner-cb4-168mw-commercial-delivery-december-2026/",
-    "status": "Published and independently verified on direct editor authorization; functional QA remains open",
-    "archive": "archive/2026/12/2026-12-16-v161-primary-31-08-ten-published.json",
-    "archive_blob": "86b5caf8a6472a3bdac4f7f7f39933a816171405",
+    "category_number": 18,
+    "category": "Consumer Technology",
+    "wordpress_id": 56591,
+    "title": "LG Unveils 116-Inch Micro RGB LCD TV With a Fourth Cyan Light Source",
+    "url": "https://bitcoinversus.tech/2026/12/16/lg-mrgb99-116-inch-quad-color-cyan-tv-december-2026/",
+    "status": "Published and independently verified under explicit editor-authorized functional QA exceptions",
+    "archive": "archive/2026/12/2026-12-16-v161-primary-09-18-ten-published.json",
+    "archive_blob": "d018f5ebf75df9d68196f526c291767d7b2bbfe6",
     "archive_exact_readback": true,
     "verification": {
       "wordpress_status": "publish",
       "signed_out_rendered_http": 200,
       "canonical_match": true,
       "headline_match": true,
-      "hosted_image_integrity_run": 49839697220,
-      "exact_watermark": true,
+      "featured_media": 56620,
       "video_embed_markup": true,
+      "body_photo_markup": true,
       "social_embed_markup": false,
-      "featured_media": 56542,
+      "italicized_figcaptions": true,
+      "prepared_canonical_watermark": true,
       "three_repository_archives_verified": true
     },
     "limitations": [
-      "Full manual image visual inspection and historical image-similarity audit not certified; all twenty hosted WebP assets independently matched prepared hashes, dimensions and canonical watermark patch.",
-      "All ten video embeds and eight social embeds present in saved markup; actual video playback, English audio, native social interaction and responsive visual QA not established. Separate social embeds absent on #56506 and #56509.",
-      "Full 100-format SmartChart catalog review and additional chart rendering not completed; no new charts added.",
-      "Direct P2QOP mailing-list reply URL could not be retrieved by web tool on this pass; indexed mailing-list thread located, prior draft sourcing retained. Some company videos are historical context or interviews, not footage of the announcement.",
+      "Twenty prepared WebP assets have exact canonical watermark patch and dimensions in the source manifests; WordPress uploads returned expected dimensions. Hosted byte-level integrity and full visual/historical similarity inspection not independently performed.",
+      "Nine video embeds in stored markup; #56588 lacks video. Separate social embeds not added. Playback, English audio, native social interaction and responsive visual QA unverified.",
+      "Complete 100-format SmartChart assessment and chart rendering not performed. Full Super QA remains open under explicit editor authorization.",
       "Subscriber email and automatic social distribution disabled."
     ]
   },
   "next_category": {
-    "number": 9,
-    "name": "Networking & Fiber Optics"
+    "number": 19,
+    "name": "Apple & Mobile Technology"
   },
   "history": [
     {
@@ -8673,6 +8673,306 @@
         "Direct P2QOP mailing-list reply URL could not be retrieved by web tool on this pass; indexed mailing-list thread located, prior draft sourcing retained. Some company videos are historical context or interviews, not footage of the announcement.",
         "Subscriber email and automatic social distribution disabled."
       ]
+    },
+    {
+      "category_number": 9,
+      "category": "Networking & Fiber Optics",
+      "wordpress_id": 56571,
+      "title": "BT Plans IP Core Upgrade With Nokia Routing and Coherent Optics",
+      "url": "https://bitcoinversus.tech/2026/12/16/bt-nokia-fp5-coherent-optics-ip-core-upgrade-december-2026/",
+      "status": "Published and independently verified under explicit editor-authorized functional QA exceptions",
+      "archive": "archive/2026/12/2026-12-16-v161-primary-09-18-ten-published.json",
+      "archive_blob": "d018f5ebf75df9d68196f526c291767d7b2bbfe6",
+      "archive_exact_readback": true,
+      "verification": {
+        "wordpress_status": "publish",
+        "signed_out_rendered_http": 200,
+        "canonical_match": true,
+        "headline_match": true,
+        "featured_media": 56602,
+        "video_embed_markup": true,
+        "body_photo_markup": true,
+        "social_embed_markup": false,
+        "italicized_figcaptions": true,
+        "prepared_canonical_watermark": true,
+        "three_repository_archives_verified": true
+      },
+      "limitations": [
+        "Twenty prepared WebP assets have exact canonical watermark patch and dimensions in the source manifests; WordPress uploads returned expected dimensions. Hosted byte-level integrity and full visual/historical similarity inspection not independently performed.",
+        "Nine video embeds in stored markup; #56588 lacks video. Separate social embeds not added. Playback, English audio, native social interaction and responsive visual QA unverified.",
+        "Complete 100-format SmartChart assessment and chart rendering not performed. Full Super QA remains open under explicit editor authorization.",
+        "Subscriber email and automatic social distribution disabled."
+      ]
+    },
+    {
+      "category_number": 10,
+      "category": "Linux, Windows & Software",
+      "wordpress_id": 56583,
+      "title": "Alpine Linux 3.25.1 Restores Partition Links and Fixes ROCK 5T Boot Firmware",
+      "url": "https://bitcoinversus.tech/2026/12/16/alpine-linux-3251-partuuid-rock-5t-uboot-december-2026/",
+      "status": "Published and independently verified under explicit editor-authorized functional QA exceptions",
+      "archive": "archive/2026/12/2026-12-16-v161-primary-09-18-ten-published.json",
+      "archive_blob": "d018f5ebf75df9d68196f526c291767d7b2bbfe6",
+      "archive_exact_readback": true,
+      "verification": {
+        "wordpress_status": "publish",
+        "signed_out_rendered_http": 200,
+        "canonical_match": true,
+        "headline_match": true,
+        "featured_media": 56604,
+        "video_embed_markup": true,
+        "body_photo_markup": true,
+        "social_embed_markup": false,
+        "italicized_figcaptions": true,
+        "prepared_canonical_watermark": true,
+        "three_repository_archives_verified": true
+      },
+      "limitations": [
+        "Twenty prepared WebP assets have exact canonical watermark patch and dimensions in the source manifests; WordPress uploads returned expected dimensions. Hosted byte-level integrity and full visual/historical similarity inspection not independently performed.",
+        "Nine video embeds in stored markup; #56588 lacks video. Separate social embeds not added. Playback, English audio, native social interaction and responsive visual QA unverified.",
+        "Complete 100-format SmartChart assessment and chart rendering not performed. Full Super QA remains open under explicit editor authorization.",
+        "Subscriber email and automatic social distribution disabled."
+      ]
+    },
+    {
+      "category_number": 11,
+      "category": "Programming",
+      "wordpress_id": 56584,
+      "title": "Python 3.16 Alpha 3 Introduces None-Coalescing Operator for Explicit Fallbacks",
+      "url": "https://bitcoinversus.tech/2026/12/16/python-316-alpha3-none-coalescing-operator-december-2026/",
+      "status": "Published and independently verified under explicit editor-authorized functional QA exceptions",
+      "archive": "archive/2026/12/2026-12-16-v161-primary-09-18-ten-published.json",
+      "archive_blob": "d018f5ebf75df9d68196f526c291767d7b2bbfe6",
+      "archive_exact_readback": true,
+      "verification": {
+        "wordpress_status": "publish",
+        "signed_out_rendered_http": 200,
+        "canonical_match": true,
+        "headline_match": true,
+        "featured_media": 56606,
+        "video_embed_markup": true,
+        "body_photo_markup": true,
+        "social_embed_markup": false,
+        "italicized_figcaptions": true,
+        "prepared_canonical_watermark": true,
+        "three_repository_archives_verified": true
+      },
+      "limitations": [
+        "Twenty prepared WebP assets have exact canonical watermark patch and dimensions in the source manifests; WordPress uploads returned expected dimensions. Hosted byte-level integrity and full visual/historical similarity inspection not independently performed.",
+        "Nine video embeds in stored markup; #56588 lacks video. Separate social embeds not added. Playback, English audio, native social interaction and responsive visual QA unverified.",
+        "Complete 100-format SmartChart assessment and chart rendering not performed. Full Super QA remains open under explicit editor authorization.",
+        "Subscriber email and automatic social distribution disabled."
+      ]
+    },
+    {
+      "category_number": 12,
+      "category": "Cybersecurity",
+      "wordpress_id": 56585,
+      "title": "NHS Cyber Alert Urges vCenter Patching After Active Exploitation Confirmed",
+      "url": "https://bitcoinversus.tech/2026/12/16/vmware-vcenter-cve-2026-123903-nhs-active-exploitation-december-2026/",
+      "status": "Published and independently verified under explicit editor-authorized functional QA exceptions",
+      "archive": "archive/2026/12/2026-12-16-v161-primary-09-18-ten-published.json",
+      "archive_blob": "d018f5ebf75df9d68196f526c291767d7b2bbfe6",
+      "archive_exact_readback": true,
+      "verification": {
+        "wordpress_status": "publish",
+        "signed_out_rendered_http": 200,
+        "canonical_match": true,
+        "headline_match": true,
+        "featured_media": 56608,
+        "video_embed_markup": true,
+        "body_photo_markup": true,
+        "social_embed_markup": false,
+        "italicized_figcaptions": true,
+        "prepared_canonical_watermark": true,
+        "three_repository_archives_verified": true
+      },
+      "limitations": [
+        "Twenty prepared WebP assets have exact canonical watermark patch and dimensions in the source manifests; WordPress uploads returned expected dimensions. Hosted byte-level integrity and full visual/historical similarity inspection not independently performed.",
+        "Nine video embeds in stored markup; #56588 lacks video. Separate social embeds not added. Playback, English audio, native social interaction and responsive visual QA unverified.",
+        "Complete 100-format SmartChart assessment and chart rendering not performed. Full Super QA remains open under explicit editor authorization.",
+        "Subscriber email and automatic social distribution disabled."
+      ]
+    },
+    {
+      "category_number": 13,
+      "category": "Robotics & Automation",
+      "wordpress_id": 56586,
+      "title": "X Square Robot Reports Peak Sorting Rate of 1,911 Parcels per Hour Ahead of CES",
+      "url": "https://bitcoinversus.tech/2026/12/16/x-square-robot-parcel-induction-1911-per-hour-ces-2027/",
+      "status": "Published and independently verified under explicit editor-authorized functional QA exceptions",
+      "archive": "archive/2026/12/2026-12-16-v161-primary-09-18-ten-published.json",
+      "archive_blob": "d018f5ebf75df9d68196f526c291767d7b2bbfe6",
+      "archive_exact_readback": true,
+      "verification": {
+        "wordpress_status": "publish",
+        "signed_out_rendered_http": 200,
+        "canonical_match": true,
+        "headline_match": true,
+        "featured_media": 56610,
+        "video_embed_markup": true,
+        "body_photo_markup": true,
+        "social_embed_markup": false,
+        "italicized_figcaptions": true,
+        "prepared_canonical_watermark": true,
+        "three_repository_archives_verified": true
+      },
+      "limitations": [
+        "Twenty prepared WebP assets have exact canonical watermark patch and dimensions in the source manifests; WordPress uploads returned expected dimensions. Hosted byte-level integrity and full visual/historical similarity inspection not independently performed.",
+        "Nine video embeds in stored markup; #56588 lacks video. Separate social embeds not added. Playback, English audio, native social interaction and responsive visual QA unverified.",
+        "Complete 100-format SmartChart assessment and chart rendering not performed. Full Super QA remains open under explicit editor authorization.",
+        "Subscriber email and automatic social distribution disabled."
+      ]
+    },
+    {
+      "category_number": 14,
+      "category": "Energy & Power",
+      "wordpress_id": 56587,
+      "title": "DOE Offers Fervo $4.3 Billion in Conditional Principal for Utah Geothermal Expansion",
+      "url": "https://bitcoinversus.tech/2026/12/16/fervo-project-cape-doe-43-billion-principal-geothermal-december-2026/",
+      "status": "Published and independently verified under explicit editor-authorized functional QA exceptions",
+      "archive": "archive/2026/12/2026-12-16-v161-primary-09-18-ten-published.json",
+      "archive_blob": "d018f5ebf75df9d68196f526c291767d7b2bbfe6",
+      "archive_exact_readback": true,
+      "verification": {
+        "wordpress_status": "publish",
+        "signed_out_rendered_http": 200,
+        "canonical_match": true,
+        "headline_match": true,
+        "featured_media": 56612,
+        "video_embed_markup": true,
+        "body_photo_markup": true,
+        "social_embed_markup": false,
+        "italicized_figcaptions": true,
+        "prepared_canonical_watermark": true,
+        "three_repository_archives_verified": true
+      },
+      "limitations": [
+        "Twenty prepared WebP assets have exact canonical watermark patch and dimensions in the source manifests; WordPress uploads returned expected dimensions. Hosted byte-level integrity and full visual/historical similarity inspection not independently performed.",
+        "Nine video embeds in stored markup; #56588 lacks video. Separate social embeds not added. Playback, English audio, native social interaction and responsive visual QA unverified.",
+        "Complete 100-format SmartChart assessment and chart rendering not performed. Full Super QA remains open under explicit editor authorization.",
+        "Subscriber email and automatic social distribution disabled."
+      ]
+    },
+    {
+      "category_number": 15,
+      "category": "Renewable Energy",
+      "wordpress_id": 56588,
+      "title": "EIB Provides €95 Million for Lithuania's 472 MW Wind and Solar Project",
+      "url": "https://bitcoinversus.tech/2026/12/16/eib-energix-jonava-472mw-wind-solar-financing-december-2026/",
+      "status": "Published and independently verified under explicit editor-authorized functional QA exceptions",
+      "archive": "archive/2026/12/2026-12-16-v161-primary-09-18-ten-published.json",
+      "archive_blob": "d018f5ebf75df9d68196f526c291767d7b2bbfe6",
+      "archive_exact_readback": true,
+      "verification": {
+        "wordpress_status": "publish",
+        "signed_out_rendered_http": 200,
+        "canonical_match": true,
+        "headline_match": true,
+        "featured_media": 56614,
+        "video_embed_markup": false,
+        "body_photo_markup": true,
+        "social_embed_markup": false,
+        "italicized_figcaptions": true,
+        "prepared_canonical_watermark": true,
+        "three_repository_archives_verified": true
+      },
+      "limitations": [
+        "Twenty prepared WebP assets have exact canonical watermark patch and dimensions in the source manifests; WordPress uploads returned expected dimensions. Hosted byte-level integrity and full visual/historical similarity inspection not independently performed.",
+        "Nine video embeds in stored markup; #56588 lacks video. Separate social embeds not added. Playback, English audio, native social interaction and responsive visual QA unverified.",
+        "Complete 100-format SmartChart assessment and chart rendering not performed. Full Super QA remains open under explicit editor authorization.",
+        "Subscriber email and automatic social distribution disabled."
+      ]
+    },
+    {
+      "category_number": 16,
+      "category": "Electrical Engineering",
+      "wordpress_id": 56589,
+      "title": "Kolektor Etra Reports Successful Short-Circuit Test of 400 kV Transformer",
+      "url": "https://bitcoinversus.tech/2026/12/16/kolektor-etra-400kv-transformer-short-circuit-test-december-2026/",
+      "status": "Published and independently verified under explicit editor-authorized functional QA exceptions",
+      "archive": "archive/2026/12/2026-12-16-v161-primary-09-18-ten-published.json",
+      "archive_blob": "d018f5ebf75df9d68196f526c291767d7b2bbfe6",
+      "archive_exact_readback": true,
+      "verification": {
+        "wordpress_status": "publish",
+        "signed_out_rendered_http": 200,
+        "canonical_match": true,
+        "headline_match": true,
+        "featured_media": 56616,
+        "video_embed_markup": true,
+        "body_photo_markup": true,
+        "social_embed_markup": false,
+        "italicized_figcaptions": true,
+        "prepared_canonical_watermark": true,
+        "three_repository_archives_verified": true
+      },
+      "limitations": [
+        "Twenty prepared WebP assets have exact canonical watermark patch and dimensions in the source manifests; WordPress uploads returned expected dimensions. Hosted byte-level integrity and full visual/historical similarity inspection not independently performed.",
+        "Nine video embeds in stored markup; #56588 lacks video. Separate social embeds not added. Playback, English audio, native social interaction and responsive visual QA unverified.",
+        "Complete 100-format SmartChart assessment and chart rendering not performed. Full Super QA remains open under explicit editor authorization.",
+        "Subscriber email and automatic social distribution disabled."
+      ]
+    },
+    {
+      "category_number": 17,
+      "category": "Mechanical & Industrial Engineering",
+      "wordpress_id": 56590,
+      "title": "GE Aerospace Plans $350 Million Ohio Manufacturing Facility With 442,000 Square Feet",
+      "url": "https://bitcoinversus.tech/2026/12/16/ge-aerospace-ohio-350-million-manufacturing-facility-december-2026/",
+      "status": "Published and independently verified under explicit editor-authorized functional QA exceptions",
+      "archive": "archive/2026/12/2026-12-16-v161-primary-09-18-ten-published.json",
+      "archive_blob": "d018f5ebf75df9d68196f526c291767d7b2bbfe6",
+      "archive_exact_readback": true,
+      "verification": {
+        "wordpress_status": "publish",
+        "signed_out_rendered_http": 200,
+        "canonical_match": true,
+        "headline_match": true,
+        "featured_media": 56618,
+        "video_embed_markup": true,
+        "body_photo_markup": true,
+        "social_embed_markup": false,
+        "italicized_figcaptions": true,
+        "prepared_canonical_watermark": true,
+        "three_repository_archives_verified": true
+      },
+      "limitations": [
+        "Twenty prepared WebP assets have exact canonical watermark patch and dimensions in the source manifests; WordPress uploads returned expected dimensions. Hosted byte-level integrity and full visual/historical similarity inspection not independently performed.",
+        "Nine video embeds in stored markup; #56588 lacks video. Separate social embeds not added. Playback, English audio, native social interaction and responsive visual QA unverified.",
+        "Complete 100-format SmartChart assessment and chart rendering not performed. Full Super QA remains open under explicit editor authorization.",
+        "Subscriber email and automatic social distribution disabled."
+      ]
+    },
+    {
+      "category_number": 18,
+      "category": "Consumer Technology",
+      "wordpress_id": 56591,
+      "title": "LG Unveils 116-Inch Micro RGB LCD TV With a Fourth Cyan Light Source",
+      "url": "https://bitcoinversus.tech/2026/12/16/lg-mrgb99-116-inch-quad-color-cyan-tv-december-2026/",
+      "status": "Published and independently verified under explicit editor-authorized functional QA exceptions",
+      "archive": "archive/2026/12/2026-12-16-v161-primary-09-18-ten-published.json",
+      "archive_blob": "d018f5ebf75df9d68196f526c291767d7b2bbfe6",
+      "archive_exact_readback": true,
+      "verification": {
+        "wordpress_status": "publish",
+        "signed_out_rendered_http": 200,
+        "canonical_match": true,
+        "headline_match": true,
+        "featured_media": 56620,
+        "video_embed_markup": true,
+        "body_photo_markup": true,
+        "social_embed_markup": false,
+        "italicized_figcaptions": true,
+        "prepared_canonical_watermark": true,
+        "three_repository_archives_verified": true
+      },
+      "limitations": [
+        "Twenty prepared WebP assets have exact canonical watermark patch and dimensions in the source manifests; WordPress uploads returned expected dimensions. Hosted byte-level integrity and full visual/historical similarity inspection not independently performed.",
+        "Nine video embeds in stored markup; #56588 lacks video. Separate social embeds not added. Playback, English audio, native social interaction and responsive visual QA unverified.",
+        "Complete 100-format SmartChart assessment and chart rendering not performed. Full Super QA remains open under explicit editor authorization.",
+        "Subscriber email and automatic social distribution disabled."
+      ]
     }
   ],
   "supplemental_publications": [
@@ -10981,7 +11281,7 @@
     "rule": "No company is categorically excluded, including AWS and Amazon. Historical exclusion records remain factual."
   },
   "direction": "ascending",
-  "rotation_status": "Explicit new ascending pass #31 and #0–8 published and independently verified; exact archives in all three repositories; next #9.",
+  "rotation_status": "Primary ascending #9–18 published and independently verified; exact archives read back in all three repositories; next #19. Functional Super QA exceptions explicitly authorized.",
   "editor_cursor_resets": [
     {
       "date": "2026-12-13",
