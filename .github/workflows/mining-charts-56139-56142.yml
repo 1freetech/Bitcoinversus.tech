@@ -1,0 +1,59 @@
+name: Mining charts canonical QA 56139–56142
+on:
+  push:
+    paths:
+      - '.github/workflows/mining-charts-56139-56142.yml'
+permissions:
+  contents: read
+jobs:
+  charts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests pillow matplotlib
+      - run: |
+          python - <<'PY'
+          import requests,base64,io,hashlib
+          import matplotlib
+          matplotlib.use('Agg')
+          import matplotlib.pyplot as plt
+          from PIL import Image
+          mark=requests.get('https://bitcoinversus.tech/wp-content/uploads/2026/11/bitcoinversus-neon-green-black-watermark.png',timeout=30);mark.raise_for_status()
+          assert hashlib.sha256(mark.content).hexdigest()=='2bcd079133f8132731679e12769a855759e117be268fb8e6153f7ee888827248'
+          m=Image.open(io.BytesIO(mark.content)).convert('RGB').resize((180,60),Image.Resampling.LANCZOS)
+          green='#39ff14'; white='#eeeeee'
+          plt.rcParams.update({'font.family':'DejaVu Sans','font.size':14,'text.color':white,'axes.labelcolor':white,'xtick.color':white,'ytick.color':white,'axes.edgecolor':'#555555','figure.facecolor':'black','axes.facecolor':'black'})
+          def setup(title,subtitle):
+              f,a=plt.subplots(figsize=(12,6.8),dpi=100)
+              f.text(.5,.94,title,ha='center',fontsize=23,fontweight='bold',color=green)
+              f.text(.5,.885,subtitle,ha='center',fontsize=12,color=white)
+              f.subplots_adjust(left=.17,right=.90,top=.80,bottom=.24)
+              a.spines[['top','right']].set_visible(False);a.set_axisbelow(True)
+              return f,a
+          def finish(f,id,source):
+              f.text(.97,.035,source,ha='right',fontsize=10,color='#bdbdbd')
+              b=io.BytesIO();f.savefig(b,format='png',dpi=100,facecolor='black');plt.close(f)
+              im=Image.open(io.BytesIO(b.getvalue())).convert('RGB');assert im.size==(1200,680)
+              im.paste(m,(16,604));b=io.BytesIO();im.save(b,'WEBP',lossless=True,method=6);data=b.getvalue()
+              assert Image.open(io.BytesIO(data)).convert('RGB').crop((16,604,196,664)).tobytes()==m.tobytes()
+              print('CHART_SHA',id,hashlib.sha256(data).hexdigest(),len(data),flush=True)
+              enc=base64.b64encode(data).decode()
+              for i in range(0,len(enc),12000):print('CHART_DATA_'+str(id)+'_'+str(i//12000).zfill(4)+' '+enc[i:i+12000],flush=True)
+          f,a=setup('AxeOS best-difficulty counter ceiling','Historical block replay, not a newly mined mainnet block')
+          labs=['Dashboard ceiling','Verified replay hash'];v=[18.4467,50.54]
+          a.barh(labs,v,color=['#00c8ff',green],height=.45);a.set_xlim(0,60);a.set_xlabel('Reported share difficulty (exa)');a.grid(axis='x',alpha=.25);a.invert_yaxis()
+          for y,x in enumerate(v):a.text(x+.8,y,f'{x:.2f} E',va='center',fontsize=16,color=white)
+          finish(f,56139,'Source: ESP-Miner issue #2178, Dec. 12, 2026')
+          f,a=setup('Bitcoin network hashrate estimates','December 14 weekly report | Different averaging windows')
+          labs=['Previous 7-day','Latest 7-day','Latest 30-day'];v=[987,991,1012]
+          a.bar(labs,v,color=['#476a89','#00c8ff',green],width=.55);a.set_ylim(0,1150);a.set_ylabel('Estimated hashrate (EH/s)');a.grid(axis='y',alpha=.25)
+          for j,x in enumerate(v):a.text(j,x+25,f'{x:,}',ha='center',fontsize=16)
+          finish(f,56140,'Source: Hashrate Index, Dec. 14, 2026')
+          f,a=setup('BITMAIN extended-warranty illustrations','90 additional days | 210 satoshis per rated TH/s')
+          xs=[500,1160];ys=[105000,243600]
+          a.plot(xs,ys,'o-',color=green,lw=2.6,markersize=10);a.set_xlim(0,1300);a.set_ylim(0,280000);a.set_xlabel('Illustrative rated capacity (TH/s)');a.set_ylabel('Illustrative cost (satoshis)');a.grid(alpha=.25);a.ticklabel_format(style='plain',axis='y')
+          for x,y in zip(xs,ys):a.annotate(f'{y:,} sats',(x,y),xytext=(0,15),textcoords='offset points',ha='center',fontsize=15)
+          finish(f,56142,'Source: BITMAIN schedule, Oct. 1–Dec. 31, 2026')
+          PY
