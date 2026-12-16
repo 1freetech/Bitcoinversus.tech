@@ -1,19 +1,19 @@
 {
   "rotation": "Bitcoin Mining v14.0 — dedicated 18-category rotation",
-  "date": "2026-12-13",
+  "date": "2026-12-15",
   "ascending": {
     "last_published": {
-      "category": 16,
-      "name": "Emerging Mining Technologies",
-      "post": 54080,
-      "url": "https://bitcoinversus.tech/2026/12/13/braiins-toolbox-2612-continuous-tuner-gui-asic-december-2026/",
-      "archive": "archive/2026/12/2026-12-13-54078-54080-mining-rotation-14-16-published.json",
-      "archive_blob": "0fada2a5eec337116247b3f197891661aea5be00",
-      "status": "Published with explicit video sourcing, playback and responsive QA exceptions; independent public verification and three identical archives confirmed"
+      "category": 2,
+      "name": "ASIC Hardware",
+      "post": 56142,
+      "url": "https://bitcoinversus.tech/2026/12/15/bitmain-s21-s23-extended-warranty-210-sats-per-th-december-2026/",
+      "archive": "archive/2026/12/2026-12-15-56139-56142-mining-rotation-00-02-published.json",
+      "archive_blob": "005f1c1899e180d356a53a9830d8f6c60f14c5f8",
+      "status": "Published, independently HTTP 200; open multimedia QA"
     },
     "next": {
-      "category": 0,
-      "name": "Bitaxe & At-Home Mining"
+      "category": 3,
+      "name": "Semiconductor Engineering"
     }
   },
   "descending": {
@@ -28,7 +28,7 @@
       "name": "Power Efficiency & J/TH"
     }
   },
-  "advance_basis": "Editor explicitly accepted disclosed QA exceptions for 43542 and 43543. Both published and independently verified via WordPress edit/view and public HTTP 200; all six archive copies exactly read back.",
+  "advance_basis": "Three posts published on editor's direct publish-now instruction; independently HTTP 200 verified and identical final archives read back. Open multimedia QA recorded, not full QA.",
   "qa_open": [
     "Actual multimedia playback not independently tested.",
     "Mobile and desktop screenshot service returned public captures but screenshot pixels could not be inspected.",
@@ -53,7 +53,7 @@
   ],
   "preserve_other_rotations": true,
   "archive": "archive/2026/12/07/43542-sioux-city-cryptocurrency-mining-zoning-noise-setbacks-december-2026.json",
-  "ascending_archive": "archive/2026/12/2026-12-13-54078-54080-mining-rotation-14-16-published.json",
+  "ascending_archive": "archive/2026/12/2026-12-15-56139-56142-mining-rotation-00-02-published.json",
   "descending_archive": "archive/2026/12/07/43543-hashflops-five-bitcoin-miners-cash-operating-cost-62224-q3-2026.json",
   "history": [
     {
@@ -528,6 +528,69 @@
         "braiins": "Official iVKADovDP14; oEmbed 200; playback failed",
         "english_audio": "not fully independently confirmed"
       }
+    },
+    {
+      "date": "2026-12-15",
+      "action": "Advance dedicated ascending mining rotation #0–2 to #3",
+      "before": {
+        "last_published": {
+          "category": 16,
+          "name": "Emerging Mining Technologies",
+          "post": 54080,
+          "url": "https://bitcoinversus.tech/2026/12/13/braiins-toolbox-2612-continuous-tuner-gui-asic-december-2026/",
+          "archive": "archive/2026/12/2026-12-13-54078-54080-mining-rotation-14-16-published.json",
+          "archive_blob": "0fada2a5eec337116247b3f197891661aea5be00",
+          "status": "Published with explicit video sourcing, playback and responsive QA exceptions; independent public verification and three identical archives confirmed"
+        },
+        "next": {
+          "category": 0,
+          "name": "Bitaxe & At-Home Mining"
+        }
+      },
+      "after": {
+        "last_published": {
+          "category": 2,
+          "name": "ASIC Hardware",
+          "post": 56142,
+          "url": "https://bitcoinversus.tech/2026/12/15/bitmain-s21-s23-extended-warranty-210-sats-per-th-december-2026/",
+          "archive": "archive/2026/12/2026-12-15-56139-56142-mining-rotation-00-02-published.json",
+          "archive_blob": "005f1c1899e180d356a53a9830d8f6c60f14c5f8",
+          "status": "Published, independently HTTP 200; open multimedia QA"
+        },
+        "next": {
+          "category": 3,
+          "name": "Semiconductor Engineering"
+        }
+      },
+      "completed": [
+        {
+          "category": 0,
+          "name": "Bitaxe & At-Home Mining",
+          "post": 56139,
+          "url": "https://bitcoinversus.tech/2026/12/15/axeos-bitaxe-best-difficulty-uint64-counter-saturation-december-2026/"
+        },
+        {
+          "category": 1,
+          "name": "Bitcoin Mining Network",
+          "post": 56140,
+          "url": "https://bitcoinversus.tech/2026/12/15/bitcoin-network-hashrate-991-1012-ehs-december-14-2026/"
+        },
+        {
+          "category": 2,
+          "name": "ASIC Hardware",
+          "post": 56142,
+          "url": "https://bitcoinversus.tech/2026/12/15/bitmain-s21-s23-extended-warranty-210-sats-per-th-december-2026/"
+        }
+      ],
+      "archive": "archive/2026/12/2026-12-15-56139-56142-mining-rotation-00-02-published.json",
+      "archive_blob": "005f1c1899e180d356a53a9830d8f6c60f14c5f8",
+      "descending_unchanged": true,
+      "other_rotations_unchanged": true,
+      "open_qa": [
+        "body photographs and video/social embeds not completed",
+        "actual playback and mobile/desktop visual QA outstanding",
+        "full SmartChart catalog review not performed"
+      ]
     }
   ],
   "supplemental_publications": [
