@@ -1,0 +1,81 @@
+name: Mining final multimedia Super QA 56139–56142
+on:
+  push:
+    paths:
+      - '.github/workflows/mining-multimedia-final-56139-56142.yml'
+permissions:
+  contents: read
+jobs:
+  qa:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests pillow beautifulsoup4 playwright
+      - run: playwright install chromium
+      - run: |
+          python - <<'PY'
+          import requests,io,hashlib,json
+          from PIL import Image
+          from bs4 import BeautifulSoup
+          from playwright.sync_api import sync_playwright
+          s=requests.Session();s.headers['User-Agent']='BitcoinVersus.tech editorial media QA/1.0 (https://bitcoinversus.tech/)'
+          root='https://bitcoinversus.tech'
+          r=s.get(root+'/wp-content/uploads/2026/11/bitcoinversus-neon-green-black-watermark.png',timeout=25);r.raise_for_status()
+          assert hashlib.sha256(r.content).hexdigest()=='2bcd079133f8132731679e12769a855759e117be268fb8e6153f7ee888827248'
+          mark=Image.open(io.BytesIO(r.content)).convert('RGB').resize((180,60),Image.Resampling.LANCZOS)
+          cases=[(56139,'axeos-bitaxe-best-difficulty-uint64-counter-saturation-december-2026',56159,56228,'u5F_ahU0FNA','1yaz9ka'),(56140,'bitcoin-network-hashrate-991-1012-ehs-december-14-2026',56160,56229,'PqwbXPoQY0k','1ykqyyi'),(56142,'bitmain-s21-s23-extended-warranty-210-sats-per-th-december-2026',56161,56232,'dVwZ_fSSHUM','1q3kwu0')]
+          def report(tag,x):print(tag,json.dumps(x,ensure_ascii=False),flush=True)
+          with sync_playwright() as pw:
+              browser=pw.chromium.launch(headless=True,args=['--no-sandbox','--autoplay-policy=no-user-gesture-required'])
+              for id,slug,chart,photo,vid,reddit in cases:
+                  url=root+'/2026/12/15/'+slug+'/'
+                  try:
+                      res=s.get(url,timeout=30);soup=BeautifulSoup(res.text,'html.parser')
+                      report('HTTP',{'id':id,'status':res.status_code,'chart':f'wp-image-{chart}' in res.text,'photo':f'wp-image-{photo}' in res.text,'video':vid in res.text,'reddit':reddit in res.text,'canonical':str(soup.find('link',rel='canonical'))})
+                      pr=s.get(root+f'/wp-content/uploads/2026/12/bv-{id}-body-photo-canonical.webp',timeout=20);pr.raise_for_status()
+                      im=Image.open(io.BytesIO(pr.content)).convert('RGB')
+                      report('PHOTO_MARK',{'id':id,'size':im.size,'exact':im.crop((16,im.height-76,196,im.height-16)).tobytes()==mark.tobytes()})
+                  except Exception as e:report('HTTP_ERROR',{'id':id,'error':repr(e)})
+                  for width,height in [(1440,1000),(390,844)]:
+                      page=browser.new_page(viewport={'width':width,'height':height},device_scale_factor=1)
+                      try:
+                          rr=page.goto(url,wait_until='domcontentloaded',timeout=35000)
+                          page.wait_for_timeout(1000)
+                          sel=f'img.wp-image-{chart},img.wp-image-{photo}'
+                          for el in page.locator(sel).all():
+                              try:el.scroll_into_view_if_needed(timeout=5000)
+                              except Exception:pass
+                          page.wait_for_timeout(800)
+                          images=page.locator(sel).evaluate_all("""els => els.map(e=>({cls:e.className,loaded:e.complete&&e.naturalWidth>0,overflow:e.getBoundingClientRect().width>innerWidth+1,alt:e.alt}))""")
+                          report('RESPONSIVE',{'id':id,'width':width,'status':rr.status if rr else None,'images':images,'viewport':page.evaluate('innerWidth'),'document':page.evaluate('document.documentElement.scrollWidth')})
+                          if width==1440:
+                              ifr=page.locator('iframe').filter(has_not_text='').all()
+                              frames=[f for f in page.frames if vid in f.url]
+                              report('FRAMES',{'id':id,'youtube':len(frames),'reddit':sum('reddit' in f.url for f in page.frames)})
+                              if frames:
+                                  f=frames[0]
+                                  try:
+                                      page.locator(f'iframe[src*="{vid}"]').first.scroll_into_view_if_needed(timeout=6000)
+                                      p=f.locator('button.ytp-large-play-button').first
+                                      if p.is_visible(timeout=3000):p.click(timeout=4000)
+                                      page.wait_for_timeout(3500)
+                                      first=f.locator('video').first.evaluate('(v)=>({time:v.currentTime,paused:v.paused,ready:v.readyState})',timeout=5000)
+                                      page.wait_for_timeout(1600)
+                                      second=f.locator('video').first.evaluate('(v)=>({time:v.currentTime,paused:v.paused,ready:v.readyState})',timeout=5000)
+                                      report('PLAYBACK',{'id':id,'first':first,'second':second,'advances':second['time']>first['time']})
+                                  except Exception as e:report('PLAYBACK_ERROR',{'id':id,'error':str(e)[:350]})
+                          page.screenshot(path=f'/tmp/{id}-{width}.png',full_page=True,timeout=20000)
+                      except Exception as e:report('BROWSER_ERROR',{'id':id,'width':width,'error':str(e)[:350]})
+                      finally:page.close()
+              browser.close()
+          PY
+          mkdir -p qa-screenshots
+          cp /tmp/561*.png qa-screenshots/ 2>/dev/null || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mining-multimedia-responsive-screenshots
+          path: qa-screenshots
+          if-no-files-found: warn
