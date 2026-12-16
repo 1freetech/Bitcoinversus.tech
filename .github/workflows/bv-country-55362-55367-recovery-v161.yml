@@ -1,0 +1,88 @@
+name: Country six photo recovery and Eritrea public verification
+on:
+  push:
+    paths: ['.github/workflows/bv-country-55362-55367-recovery-v161.yml']
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    strategy:
+      fail-fast: false
+      matrix:
+        post: [55362,55363,55364,55365,55366,55367]
+    steps:
+      - run: pip install requests pillow
+      - env:
+          POST: ${{ matrix.post }}
+        run: |
+          python -u - <<'PY'
+          import requests,hashlib,io,base64,json,os,re,html
+          from PIL import Image,ImageOps
+          post=os.environ['POST']
+          names=json.loads("{\"55362\":[\"Semiconductor wafer.jpg\",\"Wafer and die.jpg\"],\"55363\":[\"Optical fiber distribution frame.jpg\",\"Fiber optic splice tray.jpg\"],\"55364\":[\"Hydroelectric turbine generator.jpg\",\"Hydroelectric power plant generator hall.jpg\"],\"55365\":[\"Battery energy storage system.jpg\",\"Tesla Megapack.jpg\"],\"55366\":[\"Computer server rack.jpg\",\"Network switch.jpg\"],\"55367\":[\"Wind turbines in Ireland.jpg\",\"Wind farm in Ireland.jpg\"]}")[post]
+          terms=json.loads("{\"55362\":[\"semiconductor wafer cleanroom photograph\",\"photonic integrated circuit chip microscope photograph\"],\"55363\":[\"fiber optic distribution frame cabinet photograph\",\"fiber optic splice tray installation photograph\"],\"55364\":[\"hydroelectric generator hall Ecuador power station photograph\",\"hydroelectric turbine generator maintenance photograph\"],\"55365\":[\"battery energy storage system containers photograph\",\"industrial battery storage cabinets photograph\"],\"55366\":[\"computer server rack network operations photograph\",\"network switches ethernet cables rack photograph\"],\"55367\":[\"wind farm Ireland turbines photograph\",\"Irish wind turbines countryside photograph\"]}")[post]
+          headers={'User-Agent':'BitcoinVersus.tech editorial QA/1.0 (https://bitcoinversus.tech/)'}
+          def get(u):
+              r=requests.get(u,headers=headers,timeout=20);r.raise_for_status();return r.content
+          def api(params):
+              r=requests.get('https://commons.wikimedia.org/w/api.php',params=dict(params,format='json'),headers=headers,timeout=20);r.raise_for_status();return r.json()['query']
+          raw=get('https://bitcoinversus.tech/wp-content/uploads/2026/11/bitcoinversus-neon-green-black-watermark.png')
+          assert hashlib.sha256(raw).hexdigest()=='2bcd079133f8132731679e12769a855759e117be268fb8e6153f7ee888827248'
+          mark=Image.open(io.BytesIO(raw)).convert('RGB').resize((180,60),Image.Resampling.LANCZOS)
+          def strip(s):return html.unescape(re.sub('<[^>]+>','',s)).strip()
+          used=set()
+          for role,n,q in zip(['cover','body'],names,terms):
+              try:
+                  candidates=list(api({'action':'query','titles':'File:'+n,'prop':'imageinfo','iiprop':'url|extmetadata'})['pages'].values())
+                  if not any(p.get('imageinfo') for p in candidates):
+                      candidates=list(api({'action':'query','generator':'search','gsrsearch':q+' filetype:bitmap','gsrnamespace':6,'gsrlimit':12,'prop':'imageinfo','iiprop':'url|extmetadata'})['pages'].values())
+                      candidates.sort(key=lambda p:p.get('index',999))
+                  for p in candidates:
+                      if not p.get('imageinfo'):continue
+                      z=p['imageinfo'][0];m=z['extmetadata'];lic=strip(m.get('LicenseShortName',{}).get('value',''));artist=strip(m.get('Artist',{}).get('value',''));licurl=m.get('LicenseUrl',{}).get('value','')
+                      title=p['title'];desc=strip(m.get('ImageDescription',{}).get('value',''))
+                      if title in used or not title.lower().endswith(('.jpg','.jpeg')) or not lic.startswith(('CC BY','CC0','Public domain')) or 'NC' in lic or 'ND' in lic or any(x in (title+' '+desc).lower() for x in ['illustration','rendering','diagram','ai-generated','screenshot']):continue
+                      try:
+                          b=get(z['url']);im=ImageOps.exif_transpose(Image.open(io.BytesIO(b))).convert('RGB')
+                          if min(im.size)<500:continue
+                          h=630 if role=='cover' else 800
+                          canvas=Image.new('RGB',(1200,h),'black');fit=ImageOps.contain(im,(1200,h-92),Image.Resampling.LANCZOS).quantize(colors=64).convert('RGB')
+                          canvas.paste(fit,((1200-fit.width)//2,(h-92-fit.height)//2));canvas.paste(mark,(16,h-76))
+                          f=io.BytesIO();canvas.save(f,'WEBP',lossless=True,method=6);out=f.getvalue()
+                          dec=Image.open(io.BytesIO(out)).convert('RGB');assert dec.size==(1200,h) and dec.crop((16,h-76,196,h-16)).tobytes()==mark.tobytes()
+                          print('BV_META '+json.dumps(dict(id=post,role=role,title=title,description=desc[:350],artist=artist,license=lic,license_url=licurl,source=z['descriptionurl'],size=len(out),sha256=hashlib.sha256(out).hexdigest(),source_sha256=hashlib.sha256(b).hexdigest(),canonical_crop=True)),flush=True)
+                          enc=base64.b64encode(out).decode()
+                          for i in range(0,len(enc),6000):print('BV_B64 '+role+' '+str(i//6000)+' '+enc[i:i+6000],flush=True)
+                          used.add(title);break
+                      except Exception as e:print('CANDIDATE_ERROR '+str(e),flush=True)
+                  else:print('BV_ERROR '+role+' no licensed candidate',flush=True)
+              except Exception as e:print('BV_ERROR '+role+' '+str(e),flush=True)
+          PY
+  verify-eritrea:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - run: pip install requests pillow beautifulsoup4
+      - run: |
+          python -u - <<'PY'
+          import requests,hashlib,io,json
+          from PIL import Image
+          from bs4 import BeautifulSoup
+          u='https://bitcoinversus.tech/2026/12/15/eritrea-infrastructure-assessment-urban-rural-electricity-broadband-december-2026/'
+          def get(u):r=requests.get(u,timeout=20);r.raise_for_status();return r
+          r=get(u);s=BeautifulSoup(r.content,'html.parser');c=s.find('link',rel='canonical')
+          print('BV_PUBLIC '+json.dumps(dict(id=53613,status=r.status_code,url=r.url,canonical=c.get('href') if c else None,headline=any('40.6-Point Urban' in x.get_text() for x in s.find_all('h1')),cover='bv-country-53613-canonical-cover.webp' in r.text,body='bv-country-53613-body-canonical.webp' in r.text,video='Empowering_Africa-_Solar_Energy.webm' in r.text)),flush=True)
+          markraw=get('https://bitcoinversus.tech/wp-content/uploads/2026/11/bitcoinversus-neon-green-black-watermark.png').content
+          assert hashlib.sha256(markraw).hexdigest()=='2bcd079133f8132731679e12769a855759e117be268fb8e6153f7ee888827248'
+          mark=Image.open(io.BytesIO(markraw)).convert('RGB').resize((180,60),Image.Resampling.LANCZOS)
+          for role,name,sha in [('cover','canonical-cover','711f0ef9dd1714f5bcc3438d7adc558e82e658a2d14a51527656f2692a03b3b5'),('body','body-canonical','2ed7edc3e3d5b1e3cd37e46a6eb133aed4c1e827412ec5a478785fd0fdcd3dc1')]:
+              b=get('https://bitcoinversus.tech/wp-content/uploads/2026/12/bv-country-53613-'+name+'.webp').content;im=Image.open(io.BytesIO(b));w,h=im.size
+              print('BV_ASSET '+json.dumps(dict(role=role,format=im.format,size=[w,h],hashMatch=hashlib.sha256(b).hexdigest()==sha,canonical=im.convert('RGB').crop((16,h-76,196,h-16)).tobytes()==mark.tobytes())),flush=True)
+          for a in s.select('.entry-content a[href]'):
+              link=a['href']
+              if link.startswith('https://bitcoinversus.tech/2026/') and link!=u:
+                  try:print('BV_LINK '+json.dumps(dict(url=link,status=get(link).status_code)),flush=True)
+                  except Exception as e:print('BV_LINK_ERROR '+str(e),flush=True)
+          PY
