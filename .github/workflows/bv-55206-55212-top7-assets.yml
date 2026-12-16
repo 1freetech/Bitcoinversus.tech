@@ -1,0 +1,42 @@
+name: BV seven technical countdowns canonical assets
+on:
+  push:
+    paths: ['.github/workflows/bv-55206-55212-top7-assets.yml']
+permissions:
+  contents: read
+jobs:
+  assets:
+    runs-on: ubuntu-latest
+    steps:
+      - run: pip install pillow requests
+      - run: |
+          python - <<'PY'
+          import requests,hashlib,io,json,base64,urllib.parse,time
+          from PIL import Image,ImageOps
+          items=json.loads("[[\"55206-cover\",\"USB Type-C.jpg\",\"Flanoz\",\"CC0 1.0\"],[\"55206-photo\",\"USB Type-C plug 20170626.jpg\",\"Zunter\",\"CC BY-SA 4.0\"],[\"55207-cover\",\"QSFP-40G-SR4 Transceiver.jpg\",\"Jesseschulman\",\"CC BY-SA 3.0\"],[\"55207-photo\",\"EthernetSwitch2.jpg\",\"Raysonho\",\"CC0 1.0\"],[\"55208-cover\",\"Intel D4004.jpg\",\"Fouky\",\"CC BY-SA 4.0\"],[\"55208-photo\",\"Intel C8086.jpg\",\"Fouky\",\"CC BY-SA 4.0\"],[\"55209-cover\",\"NASA's Mars 2020 Perseverance rover.jpg\",\"NASA/JPL-Caltech\",\"US public domain\"],[\"55209-photo\",\"Curiosity Mars Science Laboratory Rover.jpg\",\"NASA/JPL-Caltech\",\"US public domain\"],[\"55210-cover\",\"Minhu Pumped Storage Hydro Power Station07.jpg\",\"Eric850130\",\"CC BY-SA 4.0\"],[\"55210-photo\",\"Pumped-storage power station 20080510 retouched.jpg\",\"Dr.g.schmitz (retouched version; verify contributor)\",\"CC BY-SA 3.0\"],[\"55211-cover\",\"Network Patch Panel Clean Front.jpg\",\"Robert.Harker\",\"CC BY-SA 3.0\"],[\"55211-photo\",\"EthernetSwitch.jpg\",\"Raysonho\",\"CC0 1.0\"],[\"55212-cover\",\"The main Flickr photo storage server.jpg\",\"verify creator on Commons file page\",\"CC BY 1.0\"],[\"55212-photo\",\"Raid array.jpg\",\"Eptalon\",\"CC BY-SA 3.0\"]]")
+          s=requests.Session()
+          s.headers['User-Agent']='BitcoinVersus.tech editorial research (contact bitcoinversus.tech)'
+          def get(u):
+              r=s.get(u,timeout=25);r.raise_for_status();return r.content
+          wm=Image.open(io.BytesIO(get('https://bitcoinversus.tech/wp-content/uploads/2026/11/bitcoinversus-neon-green-black-watermark.png'))).convert('RGBA').resize((180,60),Image.Resampling.LANCZOS)
+          for key,name,author,license in items:
+              try:
+                  time.sleep(2)
+                  name=name.replace(' ','_');h=hashlib.md5(name.encode()).hexdigest()
+                  url='https://upload.wikimedia.org/wikipedia/commons/'+h[0]+'/'+h[:2]+'/'+urllib.parse.quote(name)
+                  p=ImageOps.exif_transpose(Image.open(io.BytesIO(get(url)))).convert('RGBA')
+                  if key.endswith('cover'):
+                      if p.width<600:raise ValueError('source resolution below minimum')
+                      canvas=Image.new('RGBA',(1200,630),'#11191c')
+                      fit=ImageOps.contain(p,(1200,630),Image.Resampling.LANCZOS)
+                      canvas.alpha_composite(fit,((1200-fit.width)//2,(630-fit.height)//2))
+                  else:
+                      p.thumbnail((1400,1400),Image.Resampling.LANCZOS);canvas=Image.new('RGBA',p.size,'#11191c');canvas.alpha_composite(p)
+                  if canvas.width<180 or canvas.height<60:raise ValueError('insufficient watermark space')
+                  canvas.alpha_composite(wm,(0,canvas.height-60))
+                  out=io.BytesIO();canvas.convert('RGB').save(out,'WEBP',quality=86,method=6);data=out.getvalue()
+                  print('BV_META '+json.dumps(dict(key=key,name=name,author=author,license=license,size=canvas.size,bytes=len(data),sha256=hashlib.sha256(data).hexdigest(),source=url)),flush=True)
+                  enc=base64.b64encode(data).decode()
+                  for n in range(0,len(enc),6000):print('BV_B64 '+key+' '+str(n//6000)+' '+enc[n:n+6000],flush=True)
+              except Exception as e:print('BV_ERROR '+key+' '+repr(e),flush=True)
+          PY
