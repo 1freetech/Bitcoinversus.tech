@@ -1,0 +1,39 @@
+name: BV sports countdown exact public and hosted body QA
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/bv-sports-54529-51082-49930-public-qa.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests pillow beautifulsoup4
+      - run: |
+          python - <<'PY'
+          import requests,hashlib,io,json
+          from PIL import Image
+          from bs4 import BeautifulSoup
+          ua={'User-Agent':'Mozilla/5.0 BitcoinVersus.tech editorial QA'}
+          def get(u):
+           r=requests.get(u,headers=ua,timeout=25);r.raise_for_status();return r
+          raw=get('https://bitcoinversus.tech/wp-content/uploads/2026/11/bitcoinversus-neon-green-black-watermark.png').content
+          assert hashlib.sha256(raw).hexdigest()=='2bcd079133f8132731679e12769a855759e117be268fb8e6153f7ee888827248'
+          mark=Image.open(io.BytesIO(raw)).convert('RGB').resize((180,60),Image.Resampling.LANCZOS)
+          rows=[(54529,'top-7-greatest-wnba-point-guards-of-all-time','bf2ab89f4200e0b237fc3bb1d1e08c5941b340cb74e43c55c6e0f014ecf3e547'),(51082,'top-seven-nfl-offensive-rookies-week-14-2026','ca9c76f940714f5171adddbbc9dc826d4974a02961c49d6b899274c2b48be80d'),(49930,'top-seven-baseball-prospects-2027-december-2026','d1712621a85fceb5b558601db7db54a2f011f5e5f362061ed52349a935f28ef8')]
+          for post,slug,sha in rows:
+           try:
+            base='https://bitcoinversus.tech/wp-content/uploads/2026/12/'
+            body=f'bv-{post}-canonical-sports-body.webp';cover=f'bv-{post}-canonical-sports-cover.webp'
+            media=get(base+body);im=Image.open(io.BytesIO(media.content));match=im.convert('RGB').crop((16,628,196,688)).tobytes()==mark.tobytes()
+            page=get('https://bitcoinversus.tech/2026/12/15/'+slug+'/');soup=BeautifulSoup(page.text,'html.parser');h=soup.find('h1')
+            result={'post':post,'http':page.status_code,'canonical_url':page.url,'headline':h.get_text(' ',strip=True) if h else None,'body_sha_match':hashlib.sha256(media.content).hexdigest()==sha,'body_dimensions':im.size,'body_format':im.format,'watermark_pixel_match':match,'cover_reference':cover in page.text,'body_reference':body in page.text,'native_iframe_count':len(soup.select('iframe')),'italic_figcaption_count':len(soup.select('figcaption em'))}
+            print('BV_PUBLIC '+json.dumps(result),flush=True)
+           except Exception as e: print('BV_BLOCKED '+str(post)+' '+repr(e),flush=True)
+          PY
