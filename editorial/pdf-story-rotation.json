@@ -33,10 +33,10 @@
     "Autonomous Driving"
   ],
   "cursor": {
-    "last_verified_publication": 53009,
-    "next_slot": 25,
-    "next_category": "Sports & Technology",
-    "status": "Slots 23–24 published and signed-out server verified, three exact archives and LieTracker updated; full functional QA remains open. Next unpublished slot 25, existing draft 53010.",
+    "last_verified_publication": 56156,
+    "next_slot": 1,
+    "next_category": "Bitcoin",
+    "status": "Cycle complete through slots 25–28; four public URLs and matching three-repository archives verified; next cycle begins slot 1 (Bitcoin). Preserve open scoped QA exceptions; not full functional QA.",
     "last_full_functional_qa_publication": 52435
   },
   "rules": [
@@ -434,6 +434,82 @@
       "status": "Published; public HTTP 200 and canonical verified; outstanding functional QA recorded, not full Super QA",
       "archive": "archive/2026/12/2026-12-13-pdf-rotation-23-24-52436-53009.json",
       "archive_commit": "c4372a92e62c32448346d0c884314bdd9cff2faa"
+    },
+    {
+      "slot": 25,
+      "category": "Sports & Technology",
+      "post_id": 53010,
+      "date": "2026-12-14",
+      "source": "https://arxiv.org/pdf/2612.14158",
+      "cover_media": 54257,
+      "archive": "archive/2026/12/2026-12-14-v15.9-rotation25-21-final-verification.json",
+      "archive_blob": "73751339d79af3d3d0e73ff303b609907ba7d14a",
+      "url": "https://bitcoinversus.tech/2026/12/14/rallytt-240hz-1513-table-tennis-motion-capture-sequences-december-2026/",
+      "public_qa_run": 49807306536,
+      "archive_repositories": [
+        "1freetech/BitcoinVersus.tech",
+        "1freetech/techcert",
+        "1freetech/opencert.tech"
+      ],
+      "status": "Reconciled existing publication; signed-out HTTP 200 and canonical URL verified; existing three matching final archive blobs read back; prior authorized QA exceptions retained."
+    },
+    {
+      "slot": 26,
+      "category": "Culture & Technology",
+      "post_id": 53011,
+      "date": "2026-12-15",
+      "source": "https://arxiv.org/pdf/2612.11049",
+      "cover_media": 54259,
+      "archive": "archive/2026/12/2026-12-15-v161-53011-luxembourg-cultural-heritage-image-retrieval-qwen-refined-queries-december-2026.json",
+      "archive_blob": "cd939b8b25913814c17e911cc6667f46ae6f6f86",
+      "url": "https://bitcoinversus.tech/2026/12/15/luxembourg-cultural-heritage-image-retrieval-qwen-refined-queries-december-2026/",
+      "public_qa_run": 49807306536,
+      "archive_repositories": [
+        "1freetech/BitcoinVersus.tech",
+        "1freetech/techcert",
+        "1freetech/opencert.tech"
+      ],
+      "status": "Reconciled existing publication; signed-out HTTP 200 and canonical URL verified; existing three matching final archive blobs read back; prior authorized QA exceptions retained."
+    },
+    {
+      "slot": 27,
+      "category": "Evergreen",
+      "post_id": 53012,
+      "date": "2026-12-14",
+      "source": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8605.ipd.pdf",
+      "cover_media": 54114,
+      "archive": "archive/2026/12/2026-12-14-v15.9-rotation29-27-final-verification.json",
+      "archive_blob": "76a4e9cd8d400bb0706aeac7d6141214d2f6d7ac",
+      "url": "https://bitcoinversus.tech/2026/12/14/nist-control-overlays-ai-cybersecurity-risk-tailoring-ir-8605-december-2026/",
+      "public_qa_run": 49807306536,
+      "archive_repositories": [
+        "1freetech/BitcoinVersus.tech",
+        "1freetech/techcert",
+        "1freetech/opencert.tech"
+      ],
+      "status": "Reconciled existing publication; signed-out HTTP 200 and canonical URL verified; existing three matching final archive blobs read back; prior authorized QA exceptions retained."
+    },
+    {
+      "slot": 28,
+      "category": "Autonomous Driving",
+      "post_id": 56156,
+      "date": "2026-12-16",
+      "source": "https://arxiv.org/pdf/2612.14725",
+      "cover_media": 56231,
+      "body_media": 56234,
+      "chart_media": 56237,
+      "archive": "archive/2026/12/2026-12-16-v161-pdf-56156-final-verification.json",
+      "archive_blob": "97b7d2852fd632c778418a08f358a4b6b96e43cf",
+      "archive_commit": "9fb485f0230a38f34b4c18413ce736c7e6ce13d6",
+      "qa_run": 49780678980,
+      "url": "https://bitcoinversus.tech/2026/12/16/covl-drive-roadside-camera-cooperative-autonomous-driving-december-2026/",
+      "public_qa_run": 49807306536,
+      "archive_repositories": [
+        "1freetech/BitcoinVersus.tech",
+        "1freetech/techcert",
+        "1freetech/opencert.tech"
+      ],
+      "status": "Published; signed-out HTTP 200/canonical and PDF viewer markup verified; 3 hosted WebP exact byte and single canonical watermark checks passed; mobile PDF fixture scroll passed. Explicit editor exceptions for playback, English audio, social interaction, historical similarity and responsive QA; not full Super QA. Three identical final archives read back."
     }
   ],
   "pending_publications": []
