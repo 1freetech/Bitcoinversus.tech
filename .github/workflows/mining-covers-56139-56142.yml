@@ -1,0 +1,34 @@
+name: Mining cover canonical QA 56139–56142
+on:
+  push:
+    paths:
+      - '.github/workflows/mining-covers-56139-56142.yml'
+permissions:
+  contents: read
+jobs:
+  cover:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests pillow
+      - run: |
+          python - <<'PY'
+          import requests,base64,io,hashlib
+          from PIL import Image,ImageOps
+          def get(u):
+              r=requests.get(u,timeout=30,headers={'User-Agent':'BitcoinVersus editorial media QA/1.0'});r.raise_for_status();return r.content
+          mark=get('https://bitcoinversus.tech/wp-content/uploads/2026/11/bitcoinversus-neon-green-black-watermark.png')
+          assert hashlib.sha256(mark).hexdigest()=='2bcd079133f8132731679e12769a855759e117be268fb8e6153f7ee888827248'
+          m=Image.open(io.BytesIO(mark)).convert('RGB').resize((180,60),Image.Resampling.LANCZOS)
+          for id,u in [(56139,'Conceptual-editorial-vector-illustration-of-a-small-open-source.jpg'),(56140,'Conceptual-editorial-illustration-of-Bitcoin-computing-network-across.jpg'),(56142,'Conceptual-technical-editorial-artwork-of-an-industrial-ASIC.jpg')]:
+              photo=get('https://bitcoinversus.tech/wp-content/uploads/2026/12/'+u)
+              im=ImageOps.fit(Image.open(io.BytesIO(photo)).convert('RGB'),(1200,630),method=Image.Resampling.LANCZOS)
+              b=io.BytesIO();im.save(b,'WEBP',quality=72);im=Image.open(io.BytesIO(b.getvalue())).convert('RGB');im.paste(m,(16,554))
+              b=io.BytesIO();im.save(b,'WEBP',lossless=True,method=6);data=b.getvalue()
+              assert Image.open(io.BytesIO(data)).convert('RGB').crop((16,554,196,614)).tobytes()==m.tobytes()
+              print('COVER_SHA',id,hashlib.sha256(data).hexdigest(),len(data),flush=True)
+              enc=base64.b64encode(data).decode()
+              for i in range(0,len(enc),12000):print('COVER_DATA_'+str(id)+'_'+str(i//12000).zfill(4)+' '+enc[i:i+12000],flush=True)
+          PY
