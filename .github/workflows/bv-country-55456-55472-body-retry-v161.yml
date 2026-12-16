@@ -1,0 +1,63 @@
+name: Country three body retry
+on:
+  push:
+    paths: ['.github/workflows/bv-country-55456-55472-body-retry-v161.yml']
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    strategy:
+      fail-fast: false
+      matrix:
+        post: [55456,55457,55472]
+    steps:
+      - run: pip install requests pillow
+      - env:
+          POST: ${{ matrix.post }}
+        run: |
+          python -u - <<'PY'
+          import requests,hashlib,io,base64,json,os,re,html
+          from PIL import Image,ImageOps
+          post=os.environ['POST']
+          names=json.loads("{\"55456\":[\"\",\"Single Electricity Pylon.jpg\"],\"55457\":[\"\",\"Electric arc furnace.jpg\"],\"55472\":[\"\",\"BalticServers data center.jpg\"]}")[post]
+          terms=json.loads("{\"55456\":[\"\",\"high voltage electricity transmission pylon\"],\"55457\":[\"\",\"electric arc furnace steelmaking photograph\"],\"55472\":[\"\",\"data center server racks photograph\"]}")[post]
+          headers={'User-Agent':'BitcoinVersus.tech editorial QA/1.0 (https://bitcoinversus.tech/)'}
+          def get(u):
+              r=requests.get(u,headers=headers,timeout=20);r.raise_for_status();return r.content
+          def api(params):
+              r=requests.get('https://commons.wikimedia.org/w/api.php',params=dict(params,format='json'),headers=headers,timeout=20);r.raise_for_status();return r.json()['query']
+          raw=get('https://bitcoinversus.tech/wp-content/uploads/2026/11/bitcoinversus-neon-green-black-watermark.png')
+          assert hashlib.sha256(raw).hexdigest()=='2bcd079133f8132731679e12769a855759e117be268fb8e6153f7ee888827248'
+          mark=Image.open(io.BytesIO(raw)).convert('RGB').resize((180,60),Image.Resampling.LANCZOS)
+          def strip(s):return html.unescape(re.sub('<[^>]+>','',s)).strip()
+          used=set()
+          for role,n,q in zip(['cover','body'],names,terms):
+              if not n:continue
+              try:
+                  candidates=list(api({'action':'query','titles':'File:'+n,'prop':'imageinfo','iiprop':'url|extmetadata'})['pages'].values())
+                  if not any(p.get('imageinfo') for p in candidates):
+                      candidates=list(api({'action':'query','generator':'search','gsrsearch':q+' filetype:bitmap','gsrnamespace':6,'gsrlimit':12,'prop':'imageinfo','iiprop':'url|extmetadata'})['pages'].values())
+                      candidates.sort(key=lambda p:p.get('index',999))
+                  for p in candidates:
+                      if not p.get('imageinfo'):continue
+                      z=p['imageinfo'][0];m=z['extmetadata'];lic=strip(m.get('LicenseShortName',{}).get('value',''));artist=strip(m.get('Artist',{}).get('value',''));licurl=m.get('LicenseUrl',{}).get('value','')
+                      title=p['title'];desc=strip(m.get('ImageDescription',{}).get('value',''))
+                      if title in used or not title.lower().endswith(('.jpg','.jpeg','.png')) or not lic.startswith(('CC BY','CC0','Public domain')) or 'NC' in lic or 'ND' in lic or any(x in (title+' '+desc).lower() for x in ['illustration','rendering','diagram','ai-generated','screenshot']):continue
+                      try:
+                          b=get(z['url']);im=ImageOps.exif_transpose(Image.open(io.BytesIO(b))).convert('RGB')
+                          if min(im.size)<500:continue
+                          h=630 if role=='cover' else 800
+                          canvas=Image.new('RGB',(1200,h),'black');fit=ImageOps.contain(im,(1200,h-92),Image.Resampling.LANCZOS).quantize(colors=48).convert('RGB')
+                          canvas.paste(fit,((1200-fit.width)//2,(h-92-fit.height)//2));canvas.paste(mark,(16,h-76))
+                          f=io.BytesIO();canvas.save(f,'WEBP',lossless=True,method=6);out=f.getvalue()
+                          dec=Image.open(io.BytesIO(out)).convert('RGB');assert dec.size==(1200,h) and dec.crop((16,h-76,196,h-16)).tobytes()==mark.tobytes()
+                          print('BV_META '+json.dumps(dict(id=post,role=role,title=title,description=desc[:350],artist=artist,license=lic,license_url=licurl,source=z['descriptionurl'],size=len(out),sha256=hashlib.sha256(out).hexdigest(),source_sha256=hashlib.sha256(b).hexdigest(),canonical_crop=True)),flush=True)
+                          enc=base64.b64encode(out).decode()
+                          for i in range(0,len(enc),6000):print('BV_B64 '+role+' '+str(i//6000)+' '+enc[i:i+6000],flush=True)
+                          used.add(title);break
+                      except Exception as e:print('CANDIDATE_ERROR '+str(e),flush=True)
+                  else:print('BV_ERROR '+role+' no licensed candidate',flush=True)
+              except Exception as e:print('BV_ERROR '+role+' '+str(e),flush=True)
+          PY
