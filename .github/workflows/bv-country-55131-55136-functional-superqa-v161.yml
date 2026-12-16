@@ -1,0 +1,51 @@
+name: Country six draft media and social preflight
+on:
+  push:
+    paths: ['.github/workflows/bv-country-55131-55136-functional-superqa-v161.yml']
+permissions:
+  contents: read
+jobs:
+  functional:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - run: pip install requests playwright && python -m playwright install chromium
+      - run: |
+          python -u - <<'PY'
+          import requests,json,concurrent.futures
+          from playwright.sync_api import sync_playwright
+          rows=json.loads("[{\"id\":55131,\"modified\":\"2026-12-15T19:25:54\",\"videos\":[\"jk8Do9v0l44\"],\"social\":[],\"links\":[\"https://bitcoinversus.tech/2026/12/02/kuwait-citra-nexus-government-interoperability-ai-oversight-november-2026/\",\"https://bitcoinversus.tech/2026/12/02/lesotho-national-single-window-digital-trade-reforms-november-2026/\",\"https://bitcoinversus.tech/2026/12/01/kenya-eu-digital-roadmap-3000-km-aerial-fibre-ai-compute-november-2026/\",\"https://bitcoinversus.tech/2026/12/12/burkina-faso-pactdigital-1000-rural-localities-broadband-december-2026/\"]},{\"id\":55132,\"modified\":\"2026-12-15T19:53:42\",\"videos\":[\"BB63R2mWl7c\"],\"social\":[],\"links\":[\"https://bitcoinversus.tech/2026/12/05/lithuania-litai-65-million-ai-factory-december-2026/\",\"https://bitcoinversus.tech/2026/11/29/estonia-risti-sunly-244mw-solar-294mwh-battery-400mw-data-center-november-2026/\",\"https://bitcoinversus.tech/2026/12/06/ireland-celtic-interconnector-ballyadam-cork-converter-grid-december-2026/\",\"https://bitcoinversus.tech/2026/12/12/senegal-ases-space-data-ai-dakar-saltis-december-2026/\"]},{\"id\":55133,\"modified\":\"2026-12-15T19:53:45\",\"videos\":[\"57S0Rw9L_hw\"],\"social\":[\"https://www.reddit.com/r/TropicalWeather/comments/1u36aea/cpc_el_niño_conditions_are_present_and_expected/\"],\"links\":[\"https://bitcoinversus.tech/2026/11/29/eritrea-dekemhare-30mw-solar-21mw-october-grid-power-november-2026/\",\"https://bitcoinversus.tech/2026/12/13/zambia-kafue-solar-56-mwp-construction-financial-close-december-2026/\",\"https://bitcoinversus.tech/2026/12/02/jamaica-300mw-renewable-150mw-battery-procurement-november-2026/\",\"https://bitcoinversus.tech/2026/12/12/burkina-faso-pactdigital-1000-rural-localities-broadband-december-2026/\"]},{\"id\":55134,\"modified\":\"2026-12-15T19:54:16\",\"videos\":[\"eC2khM4Lopc\"],\"social\":[\"https://www.reddit.com/r/Ships/comments/1o7pcka\"],\"links\":[\"https://bitcoinversus.tech/2026/11/29/estonia-risti-sunly-244mw-solar-294mwh-battery-400mw-data-center-november-2026/\",\"https://bitcoinversus.tech/2026/12/02/jamaica-300mw-renewable-150mw-battery-procurement-november-2026/\",\"https://bitcoinversus.tech/2026/12/01/saint-lucia-national-cooling-strategy-refrigerants-november-2026/\",\"https://bitcoinversus.tech/2026/12/06/ireland-celtic-interconnector-ballyadam-cork-converter-grid-december-2026/\"]},{\"id\":55135,\"modified\":\"2026-12-15T19:24:19\",\"videos\":[],\"social\":[],\"links\":[\"https://bitcoinversus.tech/2026/11/29/estonia-risti-sunly-244mw-solar-294mwh-battery-400mw-data-center-november-2026/\",\"https://bitcoinversus.tech/2026/11/28/solaria-uruguay-500mw-data-center-350mw-solar-2026/\",\"https://bitcoinversus.tech/2026/12/01/kenya-eu-digital-roadmap-3000-km-aerial-fibre-ai-compute-november-2026/\",\"https://bitcoinversus.tech/2026/12/02/cameroon-art-camtel-ftth-wholesale-access-november-2026/\"]},{\"id\":55136,\"modified\":\"2026-12-15T19:54:13\",\"videos\":[\"wL0_UzvCXCo\"],\"social\":[\"https://www.reddit.com/r/Kuwait/comments/1lppoy2/you_are_being_scammed_by_55g_5g_advanced/\"],\"links\":[\"https://bitcoinversus.tech/2026/12/06/israel-altair-rohde-schwarz-5g-eredcap-conformance-december-2026/\",\"https://bitcoinversus.tech/2026/12/01/global-technology-007-malawi-mobile-network-competition-rural-connectivity/\",\"https://bitcoinversus.tech/2026/12/02/libya-tunis-5g-forum-network-roadmap-december-2026/\",\"https://bitcoinversus.tech/2026/12/02/kuwait-citra-nexus-government-interoperability-ai-oversight-november-2026/\"]}]")
+          base='https://bitcoinversus.tech/'
+          def link(p):
+              i,u=p
+              try:
+                  r=requests.get(u,timeout=20);print('BV_LINK '+json.dumps(dict(id=i,url=u,status=r.status_code,final=r.url)),flush=True)
+              except Exception as e: print('BV_ERROR '+str(e),flush=True)
+          with concurrent.futures.ThreadPoolExecutor(max_workers=8) as e:
+              list(e.map(link,[(r['id'],u) for r in rows for u in r['links']]))
+          with sync_playwright() as p:
+              b=p.chromium.launch(headless=True,args=['--autoplay-policy=no-user-gesture-required'])
+              for r in rows:
+                  for v in r['videos']:
+                      try:
+                          x=requests.get('https://www.youtube.com/oembed',params={'url':'https://www.youtube.com/watch?v='+v,'format':'json'},timeout=15)
+                          j=x.json() if x.ok else {};print('BV_OEMBED '+json.dumps(dict(id=r['id'],video=v,status=x.status_code,title=j.get('title'),author=j.get('author_name'))),flush=True)
+                      except Exception as e:print('BV_ERROR '+str(e),flush=True)
+                      for width in [390,1280]:
+                          page=b.new_page(viewport={'width':width,'height':800})
+                          try:
+                              u='https://www.youtube.com/embed/'+v+'?autoplay=1&mute=1&origin=https%3A%2F%2Fbitcoinversus.tech'
+                              page.route(base+'__country_video_qa__',lambda route:route.fulfill(content_type='text/html',body='<iframe allow="autoplay; encrypted-media" width="100%" height="400" src="'+u+'"></iframe>'))
+                              page.goto(base+'__country_video_qa__',wait_until='domcontentloaded',timeout=15000)
+                              page.wait_for_timeout(2000);fr=page.frames[-1]
+                              def state():return fr.evaluate("()=>{let v=document.querySelector('video');return {t:v?.currentTime||0,ready:v?.readyState||0,decoded:v?.webkitVideoDecodedByteCount||0,audio:v?.webkitAudioDecodedByteCount||0,text:document.body.innerText.slice(0,150)}}")
+                              first=state();page.wait_for_timeout(3000);last=state()
+                              print('BV_PLAYER '+json.dumps(dict(id=r['id'],video=v,width=width,first=first,last=last,advanced=last['t']>first['t'])),flush=True)
+                          except Exception as e:print('BV_PLAYER_ERROR '+json.dumps(dict(id=r['id'],video=v,width=width,error=str(e))),flush=True)
+                          finally:page.close()
+                  for u in r['social']:
+                      try:
+                          x=requests.get('https://www.reddit.com/oembed',params={'url':u},timeout=20);print('BV_SOCIAL '+json.dumps(dict(id=r['id'],url=u,status=x.status_code,html=bool(x.ok and x.json().get('html')))),flush=True)
+                      except Exception as e:print('BV_SOCIAL_ERROR '+json.dumps(dict(id=r['id'],url=u,error=str(e))),flush=True)
+              b.close()
+          PY
