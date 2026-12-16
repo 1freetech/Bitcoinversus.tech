@@ -1,0 +1,38 @@
+name: BV three Top 7 public release verification
+on:
+  push:
+    paths: ['.github/workflows/bv-55076-55078-public-release-verify.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - run: pip install requests beautifulsoup4 pillow
+      - run: |
+          python - <<'PY'
+          import requests,hashlib,io,json
+          from bs4 import BeautifulSoup
+          from PIL import Image,ImageChops,ImageStat
+          items=json.loads("[{\"id\":55076,\"url\":\"https://bitcoinversus.tech/2026/12/15/top-7-pci-express-generations-transfer-speed/\",\"title\":\"Top 7 PCI Express Generations Ranked by Transfer Speed\",\"cover\":55080,\"photo\":55081,\"video\":\"lQKGSUW7cFo\",\"social\":\"https://www.reddit.com/r/hardware/comments/1l9606u/\"},{\"id\":55077,\"url\":\"https://bitcoinversus.tech/2026/12/15/top-7-space-telescopes-observational-astronomy/\",\"title\":\"Top 7 Space Telescopes That Changed How We Observe the Universe\",\"cover\":55082,\"photo\":55092,\"video\":\"xgbUbdC6kbo\",\"social\":\"https://www.reddit.com/r/space/comments/1gieh45/\"},{\"id\":55078,\"url\":\"https://bitcoinversus.tech/2026/12/15/top-7-computer-data-storage-milestones/\",\"title\":\"Top 7 Milestones in Computer Data Storage\",\"cover\":55093,\"photo\":55124,\"video\":\"fHdII_MSTSc\",\"social\":\"https://twitter.com/Seagate/status/2104575609665904940\"}]")
+          base='https://bitcoinversus.tech/wp-content/uploads/2026/12/'
+          expected={'55076-cover':'d284d35d6b335d8b59886ab2a0a2635b4c4c26b6b4fa75e43642b4ef86d0fac5','55076-photo':'72b19531c04523f399b0e6a72e4f9874e796876064e682d1a7b6250632d6f00b','55077-cover':'ff22346baa59a9367ae039ea3509345f693d2415fefcc74244a13573e8e781ac','55077-photo':'99917df3e5b00c0a313f1e4fdf5c3adb896f15b64c29684b1d0c61cbdee2e583','55078-cover':'3b7a1d12651c2ce320ec6a44e6e77289134c9ef1518f164af2d5de16f8ca5104','55078-photo':'00d199244d4bf8c96d70267ca8dfcdef7e7c21b7bfaf46cb59f1b850786576ba'}
+          s=requests.Session()
+          s.headers['User-Agent']='Mozilla/5.0 BitcoinVersus editorial public verification'
+          def out(tag,record): print(tag+' '+json.dumps(record),flush=True)
+          wm=Image.open(io.BytesIO(s.get('https://bitcoinversus.tech/wp-content/uploads/2026/11/bitcoinversus-neon-green-black-watermark.png',timeout=25).content)).convert('RGB').resize((180,60),Image.Resampling.LANCZOS)
+          for k,h in expected.items():
+              r=s.get(base+'top7-'+k+'-canonical.webp',timeout=25);r.raise_for_status()
+              p=Image.open(io.BytesIO(r.content))
+              d=ImageStat.Stat(ImageChops.difference(p.convert('RGB').crop((0,p.height-60,180,p.height)),wm)).mean
+              out('BV_ASSET',dict(key=k,http=r.status_code,format=p.format,size=p.size,sha256=hashlib.sha256(r.content).hexdigest(),match=hashlib.sha256(r.content).hexdigest()==h,watermark_error=d))
+          for i in items:
+              r=s.get(i['url'],timeout=30)
+              soup=BeautifulSoup(r.text,'html.parser')
+              canonical=soup.find('link',rel='canonical')
+              h1=[x.get_text(' ',strip=True) for x in soup.find_all('h1')]
+              ranks=[x.get_text(' ',strip=True) for x in soup.find_all('h2') if x.get_text(' ',strip=True).startswith(tuple('#'+str(n)+'.' for n in range(1,8)))]
+              cover='top7-'+str(i['id'])+'-cover-canonical' in r.text
+              photo='top7-'+str(i['id'])+'-photo-canonical' in r.text
+              out('BV_PAGE',dict(id=i['id'],http=r.status_code,url=r.url,canonical=canonical.get('href') if canonical else None,headline=h1,headline_match=i['title'] in h1,ranks=ranks,cover_present=cover,photo_present=photo,video_markup=i['video'] in r.text,social_markup=i['social'].split('/')[-2 if i['social'].endswith('/') else -1] in r.text,footer_qr='24043' in r.text))
+          PY
