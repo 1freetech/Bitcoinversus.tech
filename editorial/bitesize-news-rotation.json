@@ -1,13 +1,40 @@
 {
   "rotation": "Bitesize News",
-  "updated_date": "2026-12-07",
-  "current_category_number": 26,
-  "current_category": "Culture & Technology",
+  "updated_date": "2026-12-16",
+  "current_category_number": 29,
+  "current_category": "Quantum Computing & Technology",
   "next_eligible": {
-    "number": 26,
-    "category": "Culture & Technology"
+    "number": 29,
+    "category": "Quantum Computing & Technology"
   },
   "last_published": {
+    "number": 28,
+    "category": "Autonomous Driving",
+    "wordpress_id": 56455,
+    "title": "Tokyo’s Ota Ward Plans Supervised Autonomous Taxi Trials Near Haneda Airport",
+    "url": "https://bitcoinversus.tech/2026/12/16/tokyo-ota-newmo-haneda-level-2-autonomous-taxi-trial-december-2026/",
+    "published_at_utc": "2026-12-16T15:43:56Z",
+    "status": "PUBLISHED WITH OPEN DEFECTS",
+    "archive_path": "archive/2026/12/56453-56455-bitesize-news-final.json",
+    "archive_blob": "9a789e4b766eb880ec842ffcf017b953b3581a5d",
+    "public_verification_run": 49836614082,
+    "public_verification_job": 153558641398,
+    "public_http_status": 200,
+    "featured_media": 56484,
+    "archive_commits": {
+      "Bitcoinversus.tech": "1a67b778e1d3ab7eb527abd3419e38487acc6387",
+      "techcert": "5580171e9ac3f84ff5ccdafa034be203722bb704",
+      "opencert.tech": "d4370ed03d01c14d99dccd487adf3d5b98e925c4"
+    },
+    "open_defects": [
+      "Standalone YouTube tests at 390 and 1440 returned error 153, zero seconds/decoded frames, 0/6 advancement; article playback and English audio unverified",
+      "Originating social embeds not verified",
+      "Official newmo video not located",
+      "Historical image similarity and final visual inspection outstanding",
+      "Full responsive functional QA outstanding"
+    ]
+  },
+  "previous_evidence": {
     "number": 25,
     "category": "Sports & Technology",
     "wordpress_id": 42402,
@@ -40,41 +67,13 @@
     "public_http_status": 200,
     "editor_authorization": "Sentinel_571da6bdaf8c8191b213034060904f54"
   },
-  "previous_evidence": {
-    "number": 24,
-    "category": "Business & Industry",
-    "wordpress_id": 42352,
-    "title": "HydroGraph Breaks Ground on Its First Large-Scale Graphene Plant in Texas",
-    "url": "https://bitcoinversus.tech/2026/12/06/hydrograph-bellville-texas-graphene-plant-groundbreaking-december-2026/",
-    "status": "PUBLISHED WITH OPEN DEFECTS",
-    "published_utc": "2026-12-07T02:35:25Z",
-    "archive_path": "archive/2026/12/42352-hydrograph-bellville-graphene.gutenberg.html",
-    "archive_commit": "3cc9672b7f50af49a5ae0bef5f5a68bc0a084eda",
-    "qa_path": "qa/ledger/2026-12-06-42352-hydrograph-bellville-bitesize.json",
-    "qa_commit": "4fd464070ffc8935e86c3955ab9203414b0f21a8",
-    "featured_media": 42349,
-    "photo_media": 42368,
-    "limitations": [
-      "Native YouTube player shows the correct source but no elapsed seconds or decoded frames in signed-out desktop and mobile tests; direct watch fallback present.",
-      "Official Facebook profile identity unverified; Facebook icon omitted, four verified brand icons present in header and footer."
-    ],
-    "lead_media": "Credited CC0 Leiem photograph supports the opening section; native official X and YouTube follow",
-    "archive_blob": "63890f6fd1a43577760436106b9fd3ce54d6a073",
-    "archive_commits": {
-      "1freetech/Bitcoinversus.tech": "3cc9672b7f50af49a5ae0bef5f5a68bc0a084eda",
-      "1freetech/techcert": "36bb8b5ecf5d077be020b5ea4962bf2f21cb93ac",
-      "1freetech/opencert.tech": "001f3809d95e3a2a242060ce2b52391a69b989c7"
-    },
-    "qa_archive_commits": {
-      "1freetech/Bitcoinversus.tech": "4fd464070ffc8935e86c3955ab9203414b0f21a8",
-      "1freetech/techcert": "7cc8487e056a2f4f4c60e0666da95af65cf34476",
-      "1freetech/opencert.tech": "ca4863a140c2d35de117ab62dbe509dcd0daeec4"
-    },
-    "qa_blob": "6cb0d9103636530e7fc027fe7f3840031c962191",
-    "public_http_status": 200,
-    "editor_authorization": "Sentinel_cdc342708db48191bbc12e5a811130fe"
+  "advance_authorization": {
+    "editor_instruction": "Post now !",
+    "prior_request": "Publish, independently verify, synchronize all three archives and advance only the Bite-Size News rotation.",
+    "next_category_basis": "QUANTUM_ROTATION_AMENDMENT_V14.1.md",
+    "public_verification_run": 49836614082,
+    "archive_blob": "9a789e4b766eb880ec842ffcf017b953b3581a5d"
   },
-  "advance_authorization": "Article-specific approval, live signed-out and exact archive readback verified in all three repositories.",
   "scope": "Independent Bitesize News only; all other rotation files unchanged.",
   "provenance": "New dedicated cursor file created because attempted existing cursor paths returned 404; historical publication ledgers retained.",
   "history": [
@@ -609,6 +608,87 @@
       "qa_blob": "cfe4c748cb27077fca37bb10a69b975e0a26ac1f",
       "public_http_status": 200,
       "editor_authorization": "Sentinel_571da6bdaf8c8191b213034060904f54"
+    },
+    {
+      "number": 26,
+      "category": "Culture & Technology",
+      "wordpress_id": 56453,
+      "title": "Art Basel Qatar Plans an Immersive Installation of Autonomous Humanoid Robots",
+      "url": "https://bitcoinversus.tech/2026/12/16/art-basel-qatar-beeple-regular-humans-robot-installation-december-2026/",
+      "published_at_utc": "2026-12-16T15:43:49Z",
+      "status": "PUBLISHED WITH OPEN DEFECTS",
+      "archive_path": "archive/2026/12/56453-56455-bitesize-news-final.json",
+      "archive_blob": "9a789e4b766eb880ec842ffcf017b953b3581a5d",
+      "public_verification_run": 49836614082,
+      "public_verification_job": 153558641398,
+      "public_http_status": 200,
+      "featured_media": 56482,
+      "archive_commits": {
+        "Bitcoinversus.tech": "1a67b778e1d3ab7eb527abd3419e38487acc6387",
+        "techcert": "5580171e9ac3f84ff5ccdafa034be203722bb704",
+        "opencert.tech": "d4370ed03d01c14d99dccd487adf3d5b98e925c4"
+      },
+      "open_defects": [
+        "Standalone YouTube tests at 390 and 1440 returned error 153, zero seconds/decoded frames, 0/6 advancement; article playback and English audio unverified",
+        "Originating social embeds not verified",
+        "Official newmo video not located",
+        "Historical image similarity and final visual inspection outstanding",
+        "Full responsive functional QA outstanding"
+      ]
+    },
+    {
+      "number": 27,
+      "category": "Evergreen Technical Explainers",
+      "wordpress_id": 56454,
+      "title": "Why Too Much Light Can Break a Fiber-Optic Network Link",
+      "url": "https://bitcoinversus.tech/2026/12/16/fiber-optic-receiver-overload-too-much-light-attenuation-explained/",
+      "published_at_utc": "2026-12-16T15:43:53Z",
+      "status": "PUBLISHED WITH OPEN DEFECTS",
+      "archive_path": "archive/2026/12/56453-56455-bitesize-news-final.json",
+      "archive_blob": "9a789e4b766eb880ec842ffcf017b953b3581a5d",
+      "public_verification_run": 49836614082,
+      "public_verification_job": 153558641398,
+      "public_http_status": 200,
+      "featured_media": 56483,
+      "archive_commits": {
+        "Bitcoinversus.tech": "1a67b778e1d3ab7eb527abd3419e38487acc6387",
+        "techcert": "5580171e9ac3f84ff5ccdafa034be203722bb704",
+        "opencert.tech": "d4370ed03d01c14d99dccd487adf3d5b98e925c4"
+      },
+      "open_defects": [
+        "Standalone YouTube tests at 390 and 1440 returned error 153, zero seconds/decoded frames, 0/6 advancement; article playback and English audio unverified",
+        "Originating social embeds not verified",
+        "Official newmo video not located",
+        "Historical image similarity and final visual inspection outstanding",
+        "Full responsive functional QA outstanding"
+      ]
+    },
+    {
+      "number": 28,
+      "category": "Autonomous Driving",
+      "wordpress_id": 56455,
+      "title": "Tokyo’s Ota Ward Plans Supervised Autonomous Taxi Trials Near Haneda Airport",
+      "url": "https://bitcoinversus.tech/2026/12/16/tokyo-ota-newmo-haneda-level-2-autonomous-taxi-trial-december-2026/",
+      "published_at_utc": "2026-12-16T15:43:56Z",
+      "status": "PUBLISHED WITH OPEN DEFECTS",
+      "archive_path": "archive/2026/12/56453-56455-bitesize-news-final.json",
+      "archive_blob": "9a789e4b766eb880ec842ffcf017b953b3581a5d",
+      "public_verification_run": 49836614082,
+      "public_verification_job": 153558641398,
+      "public_http_status": 200,
+      "featured_media": 56484,
+      "archive_commits": {
+        "Bitcoinversus.tech": "1a67b778e1d3ab7eb527abd3419e38487acc6387",
+        "techcert": "5580171e9ac3f84ff5ccdafa034be203722bb704",
+        "opencert.tech": "d4370ed03d01c14d99dccd487adf3d5b98e925c4"
+      },
+      "open_defects": [
+        "Standalone YouTube tests at 390 and 1440 returned error 153, zero seconds/decoded frames, 0/6 advancement; article playback and English audio unverified",
+        "Originating social embeds not verified",
+        "Official newmo video not located",
+        "Historical image similarity and final visual inspection outstanding",
+        "Full responsive functional QA outstanding"
+      ]
     }
   ]
 }
