@@ -1,0 +1,35 @@
+name: Verify hosted lesson media 55072-55074
+on:
+  push:
+    paths:
+      - '.github/workflows/lesson-media-55072-55074-hosted-qa.yml'
+permissions:
+  contents: read
+jobs:
+  hosted:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install requests pillow
+      - run: |
+          python -u - <<'PY'
+          import requests,hashlib,io,json
+          from PIL import Image,ImageChops
+          root='editorial/assets/2026-12-15-55072-55074-lesson-media'
+          m=json.load(open(root+'/manifest.json'))
+          raw=requests.get('https://bitcoinversus.tech/wp-content/uploads/2026/11/bitcoinversus-neon-green-black-watermark.png',timeout=20).content
+          assert hashlib.sha256(raw).hexdigest()=='2bcd079133f8132731679e12769a855759e117be268fb8e6153f7ee888827248'
+          mark=Image.open(io.BytesIO(raw)).convert('RGB').resize((300,100),Image.Resampling.LANCZOS)
+          for a in m:
+              u='https://bitcoinversus.tech/wp-content/uploads/2026/12/'+str(a['id'])+'-'+a['role']+'.webp'
+              try:
+                  r=requests.get(u,timeout=20); r.raise_for_status()
+                  im=Image.open(io.BytesIO(r.content)); rgb=im.convert('RGB')
+                  sha=hashlib.sha256(r.content).hexdigest()
+                  exact=ImageChops.difference(rgb.crop((0,rgb.height-100,300,rgb.height)),mark).getbbox() is None
+                  ref=Image.open(a['file']).convert('RGB')
+                  pixel_equal=rgb.size==ref.size and ImageChops.difference(rgb,ref).getbbox() is None
+                  print('HOSTED',json.dumps(dict(id=a['id'],role=a['role'],http=r.status_code,size=im.size,format=im.format,sha256=sha,manifest_match=sha==a['sha256'],watermark_pixels=exact,prepared_pixels_equal=pixel_equal)),flush=True)
+              except Exception as e: print('HOSTED_FAIL',a['id'],a['role'],repr(e),flush=True)
+          PY
