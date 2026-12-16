@@ -1,0 +1,23 @@
+name: Country ten rate-limited link retry
+on:
+  push:
+    paths: ['.github/workflows/bv-country-55456-55472-link-retry.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - run: pip install requests
+      - run: |
+          python -u - <<'PY'
+          import requests,json,time
+          urls=["https://bitcoinversus.tech/2026/12/15/new-zealand-transpower-fisik-battery-non-transmission-solution-december-2026/","https://bitcoinversus.tech/2026/12/15/cambodia-ireports-unified-online-content-reporting-platform-december-2026/","https://bitcoinversus.tech/2026/12/15/ecuador-celec-227-mw-generation-capacity-recovery-december-2026/","https://bitcoinversus.tech/2026/12/15/ireland-eirgrid-november-renewable-electricity-36-percent-wind-variation-december-2026/"]
+          for u in urls:
+              try:
+                  r=requests.get(u,timeout=25,headers={'User-Agent':'BitcoinVersus.tech editorial verification'})
+                  print('BV_RETRY '+json.dumps(dict(url=u,status=r.status_code,final=r.url)),flush=True)
+              except Exception as e:print('BV_ERROR '+str(e),flush=True)
+              time.sleep(3)
+          PY
