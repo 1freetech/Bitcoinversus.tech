@@ -1,0 +1,36 @@
+name: BV PDF rotation 25-28 public verification
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/bv-pdf-56156-public-verify-v161.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - run: pip install requests beautifulsoup4 pillow
+      - run: |
+          python - <<'PY'
+          import requests,json,hashlib,io
+          from bs4 import BeautifulSoup
+          from PIL import Image
+          base='https://bitcoinversus.tech/'
+          rows=[(53010,'2026/12/14/rallytt-240hz-1513-table-tennis-motion-capture-sequences-december-2026/'),(53011,'2026/12/15/luxembourg-cultural-heritage-image-retrieval-qwen-refined-queries-december-2026/'),(53012,'2026/12/14/nist-control-overlays-ai-cybersecurity-risk-tailoring-ir-8605-december-2026/'),(56156,'2026/12/16/covl-drive-roadside-camera-cooperative-autonomous-driving-december-2026/')]
+          for id,path in rows:
+              try:
+                  r=requests.get(base+path,timeout=20);s=BeautifulSoup(r.text,'html.parser');canon=s.select_one('link[rel=canonical]');h=s.select_one('h1');main=s.select_one('.entry-content') or s.select_one('article') or s
+                  print('BV_PUBLIC '+json.dumps(dict(id=id,http=r.status_code,url=r.url,canonical=canon.get('href') if canon else None,headline=h.get_text(' ',strip=True) if h else None,pdf_viewer=any('viewer' in str(f) or 'application/pdf' in str(f) for f in main.select('iframe,object,embed')),cover='bv-56156-cover-v161' in r.text if id==56156 else None,cover_in_body='bv-56156-cover-v161' in str(main) if id==56156 else None,body_photo='bv-56156-photo-v161' in str(main) if id==56156 else None,chart='bv-56156-chart-v161' in str(main) if id==56156 else None,video='4R3EBGFYKss' in str(main) if id==56156 else None,social='1rkjvqt' in str(main) if id==56156 else None)),flush=True)
+              except Exception as e:print('BV_PUBLIC '+json.dumps(dict(id=id,error=str(e))),flush=True)
+          markraw=requests.get(base+'wp-content/uploads/2026/11/bitcoinversus-neon-green-black-watermark.png',timeout=20).content
+          assert hashlib.sha256(markraw).hexdigest()=='2bcd079133f8132731679e12769a855759e117be268fb8e6153f7ee888827248'
+          mark=Image.open(io.BytesIO(markraw)).convert('RGB').resize((180,60),Image.Resampling.LANCZOS)
+          for key,h,sha in [('cover',630,'460808a069ae0589ff5047ce5b96a8ae2737b313b3fb9368254f2bf60cd3cd40'),('photo',760,'9c0034cd9e6fd20abb83bf948d3464d495e03fc9166d872f17d22d165adebf4e'),('chart',760,'ca06e6ad516d9d6d765b12ebed66e59ec63529b5a1ede85a0fe069d64499c96e')]:
+              r=requests.get(base+'wp-content/uploads/2026/12/bv-56156-'+key+'-v161.webp',timeout=20);im=Image.open(io.BytesIO(r.content));rgb=im.convert('RGB');p=rgb.load();m=mark.load();positions=[]
+              for y in range(rgb.height-59):
+                  for x in range(rgb.width-179):
+                      if p[x,y]==m[0,0] and p[x+90,y+30]==m[90,30] and p[x+179,y+59]==m[179,59] and rgb.crop((x,y,x+180,y+60)).tobytes()==mark.tobytes():positions.append([x,y])
+              print('BV_ASSET '+json.dumps(dict(key=key,http=r.status_code,size=im.size,format=im.format,sha_match=hashlib.sha256(r.content).hexdigest()==sha,positions=positions,passed=r.status_code==200 and im.size==(1200,h) and im.format=='WEBP' and positions==[[16,h-76]] and hashlib.sha256(r.content).hexdigest()==sha)),flush=True)
+          PY
