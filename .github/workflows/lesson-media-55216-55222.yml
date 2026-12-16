@@ -1,0 +1,61 @@
+name: Recover lesson media 55216-55222
+on:
+  push:
+    paths:
+      - '.github/workflows/lesson-media-55216-55222.yml'
+permissions:
+  contents: write
+jobs:
+  media:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install requests pillow beautifulsoup4
+      - run: |
+          python -u - <<'PY'
+          import requests,io,hashlib,json,os,concurrent.futures
+          from PIL import Image,ImageOps,ImageChops
+          from bs4 import BeautifulSoup
+          root='editorial/assets/2026-12-15-55216-55222-lesson-media'
+          os.makedirs(root,exist_ok=True)
+          headers={'User-Agent':'BitcoinVersus.tech educational editorial media (https://bitcoinversus.tech/)'}
+          def get(url):
+              r=requests.get(url,headers=headers,timeout=25);r.raise_for_status();return r.content
+          raw=get('https://bitcoinversus.tech/wp-content/uploads/2026/11/bitcoinversus-neon-green-black-watermark.png')
+          assert hashlib.sha256(raw).hexdigest()=='2bcd079133f8132731679e12769a855759e117be268fb8e6153f7ee888827248'
+          mark=Image.open(io.BytesIO(raw)).convert('RGB').resize((300,100),Image.Resampling.LANCZOS)
+          choices=[(55216,"cover","NALCO Alumina Refinery.jpg"),(55216,"body","Pisolitic bauxite 3.jpg"),(55217,"cover","Computer motherboard.jpg"),(55217,"body","Hacker repairs a computer - Linux Day in Torino 2022.jpg"),(55218,"cover","Att-pc7300-terminal.JPG"),(55218,"body","DEC vt220.jpg"),(55219,"cover","RustCodeOnScreen.jpg"),(55219,"body","Laptop Programmcode.jpg"),(55220,"cover","Golang Gopher.jpg"),(55220,"body","Debugging my code.jpg"),(55221,"cover","Java press panel at JavaOne 2012.jpg"),(55221,"body","JavaOne 2006 registration area.jpg"),(55222,"cover","Programming code.jpg"),(55222,"body","Leo Meyerovich typing on laptop during Web Browser demo at Par Lab Retreat (8442841051).jpg")]
+          def make(choice):
+              pid,role,name=choice
+              try:
+                  r=requests.get('https://commons.wikimedia.org/w/api.php',headers=headers,params={'action':'query','titles':'File:'+name,'prop':'imageinfo','iiprop':'url|extmetadata','iiurlwidth':1280,'format':'json'},timeout=20);r.raise_for_status()
+                  info=next(iter(r.json()['query']['pages'].values()))['imageinfo'][0];meta=info['extmetadata']
+                  clean=lambda k:BeautifulSoup(meta.get(k,{}).get('value',''),'html.parser').get_text(' ',strip=True)
+                  author=clean('Artist');lic=clean('LicenseShortName');licurl=clean('LicenseUrl')
+                  assert author and any(x in lic for x in ['CC BY','CC0','Public domain']) and 'NC' not in lic and 'ND' not in lic,(author,lic)
+                  data=get(info.get('thumburl',info['url']))
+                  im=ImageOps.exif_transpose(Image.open(io.BytesIO(data))).convert('RGB');original=list(im.size)
+                  assert min(im.size)>=350
+                  if role=='cover':im=ImageOps.fit(im,(1200,630),method=Image.Resampling.LANCZOS)
+                  else:
+                      im.thumbnail((1200,900),Image.Resampling.LANCZOS)
+                      if im.width<600:im=im.resize((600,round(im.height*600/im.width)),Image.Resampling.LANCZOS)
+                  im.paste(mark,(0,im.height-100));assert ImageChops.difference(im.crop((0,im.height-100,300,im.height)),mark).getbbox() is None
+                  fn=f'{root}/{pid}-{role}.webp';im.save(fn,'WEBP',lossless=True,method=6)
+                  decoded=Image.open(fn).convert('RGB');assert ImageChops.difference(decoded.crop((0,decoded.height-100,300,decoded.height)),mark).getbbox() is None
+                  m=dict(id=pid,role=role,file=fn,title=name,source=info['descriptionurl'],author=author,license=lic,license_url=licurl,description=clean('ImageDescription')[:500],source_sha256=hashlib.sha256(data).hexdigest(),sha256=hashlib.sha256(open(fn,'rb').read()).hexdigest(),source_size=original,size=list(im.size))
+                  print('PHOTO',json.dumps(m),flush=True);return m
+              except Exception as e:
+                  print('PHOTO_FAILURE',pid,role,repr(e),flush=True);return None
+          with concurrent.futures.ThreadPoolExecutor(max_workers=4) as ex: manifest=[x for x in ex.map(make,choices) if x]
+          assert len(set(x['source_sha256'] for x in manifest))==len(manifest)
+          json.dump(manifest,open(root+'/manifest.json','w'),indent=2)
+          PY
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add editorial/assets/2026-12-15-55216-55222-lesson-media
+          git commit -m "Prepare fourteen forward lesson media candidates with source metadata"
+          git pull --rebase origin main
+          git push origin HEAD:main
