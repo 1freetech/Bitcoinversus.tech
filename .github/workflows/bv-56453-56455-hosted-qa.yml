@@ -1,0 +1,52 @@
+name: Bite-Size hosted image and media QA
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/bv-56453-56455-hosted-qa.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests pillow playwright && python -m playwright install chromium
+      - run: |
+          python - <<'PY'
+          import requests,io,hashlib,json
+          from PIL import Image
+          from playwright.sync_api import sync_playwright
+          base='https://bitcoinversus.tech/wp-content/uploads/2026/12/'
+          headers={'User-Agent':'BitcoinVersus.tech editorial image verification/1.0'}
+          def get(u):
+           r=requests.get(u,headers=headers,timeout=25);r.raise_for_status();return r.content
+          mark=Image.open(io.BytesIO(get('https://bitcoinversus.tech/wp-content/uploads/2026/11/bitcoinversus-neon-green-black-watermark.png'))).convert('RGB').resize((180,60),Image.Resampling.LANCZOS)
+          expected={56453:'6fa98f2b2115eaecef626525b7830546d6e7d9e922f4766a03cb30556d196cfa',56454:'138ecd36a967f49119ef315ae5fabc19ca6c2022782e2fb4cac27aa4523eb8fe',56455:'a2de2e3ccf1f2ffeabac36c3f3b242fb398a8e9b0a203988b72071cef224559e'}
+          photos={56453:'Quori_socially_interactive_robot_platform_IMG_20200219_165323219_01.jpg',56454:'Cordons_monomode-multimode_LC.jpg',56455:'TIER_IV_Autonomous_Test_Vehicle_at_the_Japan_Mobility_Show_2025.jpg'}
+          videos={56453:'0MdHHk6223g',56454:'f-A9pwDHoOg',56455:'6nDRb7ccKFY'}
+          for post,sha in expected.items():
+           try:
+            raw=get(base+f'bitesize-{post}-canonical-cover.webp'); img=Image.open(io.BytesIO(raw)); photo=Image.open(io.BytesIO(get(base+photos[post]))); photo.load()
+            print('BV_HOSTED '+json.dumps({'post':post,'bytes_match':hashlib.sha256(raw).hexdigest()==sha,'dimensions':img.size,'format':img.format,'watermark_match':img.convert('RGB').crop((16,554,196,614)).tobytes()==mark.tobytes(),'photo_dimensions':photo.size}),flush=True)
+           except Exception as e: print('BV_HOSTED '+json.dumps({'post':post,'error':str(e)}),flush=True)
+          with sync_playwright() as p:
+           browser=p.chromium.launch(headless=True,args=['--autoplay-policy=no-user-gesture-required'])
+           for post,video in videos.items():
+            for w in [390,1440]:
+             page=browser.new_page(viewport={'width':w,'height':800})
+             try:
+              response=page.goto('https://www.youtube.com/embed/'+video+'?autoplay=1&mute=1',wait_until='domcontentloaded',timeout=20000)
+              page.wait_for_timeout(6000)
+              try: page.locator('.ytp-large-play-button').click(timeout=1500)
+              except: pass
+              page.wait_for_timeout(3500)
+              data=page.evaluate("() => ({video: [...document.querySelectorAll('video')].map(v=>({time:v.currentTime,frames:v.getVideoPlaybackQuality().totalVideoFrames})), body:document.body.innerText.slice(0,300)})")
+              print('BV_VIDEO '+json.dumps({'post':post,'width':w,'status':response.status if response else None,'data':data}),flush=True)
+             except Exception as e: print('BV_VIDEO '+json.dumps({'post':post,'width':w,'error':str(e)}),flush=True)
+             page.close()
+           browser.close()
+          PY
