@@ -1,0 +1,39 @@
+name: v16.1 primary 29-06 hosted asset verification
+on:
+  push:
+    paths: ['.github/workflows/bv-v161-primary-29-06-56718-hosted-qa.yml']
+permissions:
+  contents: write
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install requests pillow
+      - run: |
+          python -u - <<'PY'
+          import io, requests, hashlib, json, os, concurrent.futures
+          from PIL import Image
+          rows=json.loads("[{\"id\":56718,\"role\":\"cover\",\"sha\":\"ae03342c4b0cfe82075e760ba452238fba8889f1b3d68c36d54953ceba2b3991\",\"url\":\"https://bitcoinversus.tech/wp-content/uploads/2026/12/bv-56718-cover-v161-canonical.webp\",\"dimensions\":[1200,630]},{\"id\":56718,\"role\":\"body\",\"sha\":\"c934ea4ac8fecbda4d485af02c5f264e74b3198f1ca5be63f2f57eb84dc361be\",\"url\":\"https://bitcoinversus.tech/wp-content/uploads/2026/12/bv-56718-body-v161-canonical.webp\",\"dimensions\":[900,675]},{\"id\":56719,\"role\":\"cover\",\"sha\":\"4dd1812924b85d0787e42c0f301d4d452b1743afa570037272b034dcbe924a95\",\"url\":\"https://bitcoinversus.tech/wp-content/uploads/2026/12/bv-56719-cover-v161-canonical.webp\",\"dimensions\":[1200,630]},{\"id\":56719,\"role\":\"body\",\"sha\":\"4dbb8043bac64f5d43a5e96985b75210e6785a2e34ff81abedcd03673e415edd\",\"url\":\"https://bitcoinversus.tech/wp-content/uploads/2026/12/bv-56719-body-v161-canonical.webp\",\"dimensions\":[900,675]},{\"id\":56721,\"role\":\"cover\",\"sha\":\"055ba79f5aeeaf9fdeede75ea9eb169b50dbf09654dabb10234112b19684a940\",\"url\":\"https://bitcoinversus.tech/wp-content/uploads/2026/12/bv-56721-cover-v161-canonical.webp\",\"dimensions\":[1200,630]},{\"id\":56721,\"role\":\"body\",\"sha\":\"b085d98f155a902ad040354e8a5dcd2cc194fc309446ebd0badfff52ce1ba369\",\"url\":\"https://bitcoinversus.tech/wp-content/uploads/2026/12/bv-56721-body-v161-canonical.webp\",\"dimensions\":[900,675]},{\"id\":56722,\"role\":\"cover\",\"sha\":\"e9db18d0a0c8ab0f3b280f970b0d7916c2155b224d479820738e90ba85ed1570\",\"url\":\"https://bitcoinversus.tech/wp-content/uploads/2026/12/bv-56722-cover-v161-canonical.webp\",\"dimensions\":[1200,630]},{\"id\":56722,\"role\":\"body\",\"sha\":\"246c7e1214161a162aa7ac245d591c779c81534d055ab39a6d4a04745951e81a\",\"url\":\"https://bitcoinversus.tech/wp-content/uploads/2026/12/bv-56722-body-v161-canonical.webp\",\"dimensions\":[900,675]},{\"id\":56723,\"role\":\"cover\",\"sha\":\"15d9c581ba635f98cadd127405970f15ecfba8d03a8d355524ca4683ed18fc30\",\"url\":\"https://bitcoinversus.tech/wp-content/uploads/2026/12/bv-56723-cover-v161-canonical.webp\",\"dimensions\":[1200,630]},{\"id\":56723,\"role\":\"body\",\"sha\":\"0e7c357d8dd6a8f8214c73fee8bccc9faeceb537646c0c520eeac20fbb8a868b\",\"url\":\"https://bitcoinversus.tech/wp-content/uploads/2026/12/bv-56723-body-v161-canonical.webp\",\"dimensions\":[900,675]},{\"id\":56724,\"role\":\"cover\",\"sha\":\"67a05526874b26dba9b2ac2b0dfabe1f93e515131c6d5c78214f7641ec02191f\",\"url\":\"https://bitcoinversus.tech/wp-content/uploads/2026/12/bv-56724-cover-v161-canonical.webp\",\"dimensions\":[1200,630]},{\"id\":56724,\"role\":\"body\",\"sha\":\"58cf2ab6dc57c305d8c79d5524ad2620dd7ab9dd06d112f01b3e8ccc91096fb4\",\"url\":\"https://bitcoinversus.tech/wp-content/uploads/2026/12/bv-56724-body-v161-canonical.webp\",\"dimensions\":[900,675]},{\"id\":56725,\"role\":\"cover\",\"sha\":\"cf28468ef834eedca4d277a7d0581b5ece174fa53b5928194abb5a89a48be035\",\"url\":\"https://bitcoinversus.tech/wp-content/uploads/2026/12/bv-56725-cover-v161-canonical.webp\",\"dimensions\":[1200,630]},{\"id\":56725,\"role\":\"body\",\"sha\":\"5eda6821ed7043753cc0c8dd3e50245f8c576e499755c7e4f998e8a73e034766\",\"url\":\"https://bitcoinversus.tech/wp-content/uploads/2026/12/bv-56725-body-v161-canonical.webp\",\"dimensions\":[900,675]},{\"id\":56720,\"role\":\"cover\",\"sha\":\"aece44c2f8ded3ce274ac7d79933b747ec1322df76c8805de370ef78bb2d9f9a\",\"url\":\"https://bitcoinversus.tech/wp-content/uploads/2026/12/bv-56720-cover-v161-canonical.webp\",\"dimensions\":[1200,630]},{\"id\":56720,\"role\":\"body\",\"sha\":\"23cb375aa9a5d3abbc41e3cc1005e676571a3a602c9ed558f227749848ad84fd\",\"url\":\"https://bitcoinversus.tech/wp-content/uploads/2026/12/bv-56720-body-v161-canonical.webp\",\"dimensions\":[900,675]},{\"id\":56726,\"role\":\"cover\",\"sha\":\"26730720afe10bc29b24f7cb3ec1eaeb84c94b60f153408315861eacacf7020e\",\"url\":\"https://bitcoinversus.tech/wp-content/uploads/2026/12/bv-56726-cover-v161-canonical.webp\",\"dimensions\":[1200,630]},{\"id\":56726,\"role\":\"body\",\"sha\":\"0b79ef371bd3434b45b02e2febd2d22458f76e687520beab3cfb4e8426a13244\",\"url\":\"https://bitcoinversus.tech/wp-content/uploads/2026/12/bv-56726-body-v161-canonical.webp\",\"dimensions\":[900,675]},{\"id\":56722,\"role\":\"chart\",\"sha\":\"dc828ad9b8d9b81a39a10a353e03ca62a447198d404ec642db38f1431ef5b6e6\",\"url\":\"https://bitcoinversus.tech/wp-content/uploads/2026/12/bv-56722-chart-v161-canonical.webp\",\"dimensions\":[1200,630]},{\"id\":56644,\"role\":\"cover\",\"url\":\"https://bitcoinversus.tech/wp-content/uploads/2026/12/bv-56644-ionq-iisc-trapped-ion-editorial-cover.webp\",\"dimensions\":[1200,630]},{\"id\":56644,\"role\":\"body\",\"url\":\"https://bitcoinversus.tech/wp-content/uploads/2026/12/bv-ionq-iisc-bengaluru-akshat9961-campus.jpg\",\"dimensions\":[1600,900]}]")
+          def get(u):
+              r=requests.get(u,timeout=20,headers={'User-Agent':'BitcoinVersus.tech editorial QA'});r.raise_for_status();return r.content,r.headers.get('Content-Type')
+          logo=Image.open(io.BytesIO(get('https://bitcoinversus.tech/wp-content/uploads/2026/11/bitcoinversus-neon-green-black-watermark.png')[0])).convert('RGB').resize((180,60),Image.Resampling.LANCZOS)
+          def verify(m):
+              try:
+                  raw,mime=get(m['url']);img=Image.open(io.BytesIO(raw));im=img.convert('RGB');h=im.height
+                  s=hashlib.sha256(raw).hexdigest()
+                  res=dict(m,actual_sha256=s,hash_match=s==m.get('sha') if m.get('sha') else None,actual_dimensions=list(im.size),format=img.format,mime=mime,watermark_exact=im.crop((16,h-76,196,h-16)).tobytes()==logo.tobytes())
+                  print('HOSTED',json.dumps(res),flush=True);return res
+              except Exception as e:
+                  return dict(m,error=str(e))
+          with concurrent.futures.ThreadPoolExecutor(max_workers=4) as e: result=list(e.map(verify,rows))
+          out='qa/assets/primary-29-06-56718-hosted-qa-20261216';os.makedirs(out,exist_ok=True)
+          open(out+'/hosted.json','w').write(json.dumps(result,indent=2))
+          PY
+      - run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add qa/assets/primary-29-06-56718-hosted-qa-20261216
+          git commit -m 'Verify hosted asset bytes, dimensions and watermark patches'
+          git push origin HEAD:refs/heads/bv-v161-primary-29-06-56718-hosted-qa-20261216
