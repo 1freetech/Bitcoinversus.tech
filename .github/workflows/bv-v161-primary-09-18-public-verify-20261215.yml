@@ -1,0 +1,32 @@
+name: v16.1 primary 9-18 public publication verification
+on:
+  push:
+    paths: ['.github/workflows/bv-v161-primary-09-18-public-verify-20261215.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: pip install requests beautifulsoup4
+      - run: |
+          python -u - <<'PY'
+          import requests,json,concurrent.futures
+          from bs4 import BeautifulSoup
+          rows=json.loads("[[55403,\"https://bitcoinversus.tech/2026/12/15/kt-3500-telephone-exchanges-ai-edge-fiber-network-december-2026/\",55426,\"kt-3500-telephone-exchanges-ai-edge-fiber-network-december-2026\"],[55404,\"https://bitcoinversus.tech/2026/12/15/freebsd-15-2-release-hybrid-ssh-host-keys-network-drivers-december-2026/\",55428,\"freebsd-15-2-release-hybrid-ssh-host-keys-network-drivers-december-2026\"],[55405,\"https://bitcoinversus.tech/2026/12/15/kotlin-toolchain-015-kar-dependencies-resource-management-december-2026/\",55430,\"kotlin-toolchain-015-kar-dependencies-resource-management-december-2026\"],[55406,\"https://bitcoinversus.tech/2026/12/15/modsecurity-2916-3018-security-maintenance-december-2026/\",55432,\"modsecurity-2916-3018-security-maintenance-december-2026\"],[55407,\"https://bitcoinversus.tech/2026/12/15/lg-ul3115-vision-language-action-industrial-robot-certification-december-2026/\",55434,\"lg-ul3115-vision-language-action-industrial-robot-certification-december-2026\"],[55408,\"https://bitcoinversus.tech/2026/12/15/doe-si4ix-19-1-million-grid-interconnection-projects-december-2026/\",55436,\"doe-si4ix-19-1-million-grid-interconnection-projects-december-2026\"],[55409,\"https://bitcoinversus.tech/2026/12/15/geronimo-power-bee-hollow-solar-150mw-illinois-december-2026/\",55438,\"geronimo-power-bee-hollow-solar-150mw-illinois-december-2026\"],[55410,\"https://bitcoinversus.tech/2026/12/15/ul2136-proterial-repetitive-motion-wire-cable-certification-december-2026/\",55440,\"ul2136-proterial-repetitive-motion-wire-cable-certification-december-2026\"],[55411,\"https://bitcoinversus.tech/2026/12/15/festo-robot-end-of-arm-tooling-engineering-assembly-december-2026/\",55442,\"festo-robot-end-of-arm-tooling-engineering-assembly-december-2026\"],[55412,\"https://bitcoinversus.tech/2026/12/15/thermal-master-thor004-thermal-camera-160x120-detector-december-2026/\",55444,\"thermal-master-thor004-thermal-camera-160x120-detector-december-2026\"]]")
+          def verify(row):
+              id,url,cover,slug=row
+              try:
+                  r=requests.get(url,timeout=25,headers={'User-Agent':'Mozilla/5.0'});s=BeautifulSoup(r.text,'html.parser')
+                  c=s.find('link',rel='canonical'); canonical=c.get('href') if c else None
+                  h=s.find('h1');title=h.get_text(' ',strip=True) if h else None
+                  og=s.find('meta',property='og:image'); og_image=og.get('content') if og else None
+                  result=dict(id=id,http=r.status_code,url=r.url,canonical=canonical,headline=title,og_image=og_image,body_image_present=f'v161-{id}-body.webp' in r.text,cover_present=f'v161-{id}-cover' in r.text)
+                  result['pass']=r.status_code==200 and canonical and canonical.rstrip('/')==url.rstrip('/') and bool(title) and result['body_image_present'] and result['cover_present']
+                  return result
+              except Exception as e: return dict(id=id,error=str(e),**{'pass':False})
+          with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool: results=list(pool.map(verify,rows))
+          for result in results: print('VERIFY',json.dumps(result))
+          assert len(results)==10 and all(r['pass'] for r in results)
+          PY
