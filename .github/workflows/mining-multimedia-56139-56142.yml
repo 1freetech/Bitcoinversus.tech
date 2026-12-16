@@ -1,0 +1,57 @@
+name: Mining multimedia QA 56139–56142
+on:
+  push:
+    paths:
+      - '.github/workflows/mining-multimedia-56139-56142.yml'
+permissions:
+  contents: read
+jobs:
+  media:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests pillow beautifulsoup4 playwright
+      - run: playwright install chromium
+      - run: |
+          python - <<'PY'
+          import requests,base64,io,hashlib,re
+          from PIL import Image,ImageOps
+          from bs4 import BeautifulSoup
+          from playwright.sync_api import sync_playwright
+          s=requests.Session();s.headers['User-Agent']='BitcoinVersus.tech editorial media QA/1.0 (https://bitcoinversus.tech/)'
+          def get(u):
+              r=s.get(u,timeout=30);r.raise_for_status();return r
+          mark=get('https://bitcoinversus.tech/wp-content/uploads/2026/11/bitcoinversus-neon-green-black-watermark.png').content
+          assert hashlib.sha256(mark).hexdigest()=='2bcd079133f8132731679e12769a855759e117be268fb8e6153f7ee888827248'
+          m=Image.open(io.BytesIO(mark)).convert('RGB').resize((180,60),Image.Resampling.LANCZOS)
+          files=[(56139,'USB Erupter.jpg'),(56140,'Bitcoin mining farm.jpg'),(56142,'Antminer ASIC Miner.jpeg')]
+          for id,name in files:
+              try:
+                  r=get('https://commons.wikimedia.org/w/api.php?'+requests.compat.urlencode({'action':'query','titles':'File:'+name,'prop':'imageinfo','iiprop':'url|extmetadata','format':'json'})); info=next(iter(r.json()['query']['pages'].values()))['imageinfo'][0]
+                  print('PHOTO_SOURCE',id,info['url'],flush=True)
+                  im=Image.open(io.BytesIO(get(info['url']).content)).convert('RGB');im.thumbnail((1200,850),Image.Resampling.LANCZOS)
+                  b=io.BytesIO();im.save(b,'WEBP',quality=78);im=Image.open(io.BytesIO(b.getvalue())).convert('RGB');im.paste(m,(16,im.height-76))
+                  b=io.BytesIO();im.save(b,'WEBP',lossless=True,method=6);data=b.getvalue()
+                  assert Image.open(io.BytesIO(data)).convert('RGB').crop((16,im.height-76,196,im.height-16)).tobytes()==m.tobytes()
+                  print('PHOTO_SHA',id,hashlib.sha256(data).hexdigest(),len(data),im.size,flush=True)
+                  enc=base64.b64encode(data).decode()
+                  for i in range(0,len(enc),12000):print('PHOTO_DATA_'+str(id)+'_'+str(i//12000).zfill(4)+' '+enc[i:i+12000],flush=True)
+              except Exception as e: print('PHOTO_FAIL',id,repr(e),flush=True)
+          for id,v in [(56139,'u5F_ahU0FNA'),(56140,'PqwbXPoQY0k'),(56142,'dVwZ_fSSHUM')]:
+              try:
+                  r=s.get('https://www.youtube.com/oembed',params={'url':'https://www.youtube.com/watch?v='+v,'format':'json'},timeout=20)
+                  print('VIDEO_OEMBED',id,v,r.status_code,r.json().get('title','') if r.ok else '',r.json().get('author_name','') if r.ok else '',flush=True)
+              except Exception as e:print('VIDEO_FAIL',id,repr(e),flush=True)
+          for id,u in [(56139,'https://www.reddit.com/r/BitAxe/comments/1yaz9ka/axeos_told_us_today_is_your_lucky_day_your_device/'),(56140,'https://www.reddit.com/r/Bitcoin/comments/1ykqyyi/2026_now_has_a_record_six_difficulty_cuts_of_5_or/'),(56142,'https://www.reddit.com/r/BitcoinMining/comments/1q3kwu0/antminer_s21_reliability_anyone_else_seeing_high/')]:
+              try:
+                  r=s.get(u,timeout=20);print('SOCIAL_HTTP',id,r.status_code,flush=True)
+              except Exception as e:print('SOCIAL_FAIL',id,repr(e),flush=True)
+          for id,cover,chart in [(56139,56152,56159),(56140,56153,56160),(56142,56154,56161)]:
+              for role,fn,xy in [('cover',f'bv-{id}-cover-canonical.webp',(16,554,196,614)),('smartchart',f'bv-{id}-smartchart-canonical.webp',(16,604,196,664))]:
+                  try:
+                      im=Image.open(io.BytesIO(get('https://bitcoinversus.tech/wp-content/uploads/2026/12/'+fn).content)).convert('RGB')
+                      print('HOSTED_MARK',id,role,im.size,im.crop(xy).tobytes()==m.tobytes(),flush=True)
+                  except Exception as e:print('HOSTED_FAIL',id,role,repr(e),flush=True)
+          PY
