@@ -1,0 +1,32 @@
+name: v16.1 primary 31 and 0-8 public publication verification
+on:
+  push:
+    paths: ['.github/workflows/bv-v161-primary-31-08-public-verify-20261215.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: pip install requests beautifulsoup4
+      - run: |
+          python -u - <<'PY'
+          import requests,json,concurrent.futures
+          from bs4 import BeautifulSoup
+          rows=json.loads("[[55257,\"https://bitcoinversus.tech/2026/12/15/qedma-banana-codes-planar-quantum-error-correction-december-2026/\",55287,\"qedma-banana-codes-planar-quantum-error-correction-december-2026\"],[55258,\"https://bitcoinversus.tech/2026/12/15/nerdaxe-gaia-osm-os-current-guard-regulator-shutdown-december-2026/\",55289,\"nerdaxe-gaia-osm-os-current-guard-regulator-shutdown-december-2026\"],[55145,\"https://bitcoinversus.tech/2026/12/15/bitcoin-mining-hashprice-december-14-five-cent-power-breakeven/\",55291,\"bitcoin-mining-hashprice-december-14-five-cent-power-breakeven\"],[55259,\"https://bitcoinversus.tech/2026/12/15/bitcoin-core-30-6rc1-maintenance-release-testing-december-2026/\",55293,\"bitcoin-core-30-6rc1-maintenance-release-testing-december-2026\"],[55261,\"https://bitcoinversus.tech/2026/12/15/zama-confidential-token-bnb-chain-testnet-december-2026/\",55307,\"zama-confidential-token-bnb-chain-testnet-december-2026\"],[55269,\"https://bitcoinversus.tech/2026/12/15/vimu-z1-mini-second-batch-260-w-december-2026/\",55309,\"vimu-z1-mini-second-batch-260-w-december-2026\"],[55270,\"https://bitcoinversus.tech/2026/12/15/renesas-sharp-kameyama-plant-85-billion-yen-power-semiconductors-december-2026/\",55311,\"renesas-sharp-kameyama-plant-85-billion-yen-power-semiconductors-december-2026\"],[55271,\"https://bitcoinversus.tech/2026/12/15/meta-universal-brain-model-five-recording-modalities-113000-hours-december-2026/\",55313,\"meta-universal-brain-model-five-recording-modalities-113000-hours-december-2026\"],[55272,\"https://bitcoinversus.tech/2026/12/15/gigabyte-gaifa-ai-factory-proof-of-concept-ces-2027-december-2026/\",55316,\"gigabyte-gaifa-ai-factory-proof-of-concept-ces-2027-december-2026\"],[55273,\"https://bitcoinversus.tech/2026/12/15/digi-power-x-columbiana-15mw-early-tenant-access-december-2026/\",55319,\"digi-power-x-columbiana-15mw-early-tenant-access-december-2026\"]]")
+          def verify(row):
+              id,url,cover,slug=row
+              try:
+                  r=requests.get(url,timeout=25,headers={'User-Agent':'Mozilla/5.0'});s=BeautifulSoup(r.text,'html.parser')
+                  c=s.find('link',rel='canonical'); canonical=c.get('href') if c else None
+                  h=s.find('h1');title=h.get_text(' ',strip=True) if h else None
+                  og=s.find('meta',property='og:image'); og_image=og.get('content') if og else None
+                  result=dict(id=id,http=r.status_code,url=r.url,canonical=canonical,headline=title,og_image=og_image,body_image_present=f'v161-{id}-body.webp' in r.text,cover_present=f'v161-{id}-cover' in r.text)
+                  result['pass']=r.status_code==200 and canonical and canonical.rstrip('/')==url.rstrip('/') and bool(title) and result['body_image_present'] and result['cover_present']
+                  return result
+              except Exception as e: return dict(id=id,error=str(e),**{'pass':False})
+          with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool: results=list(pool.map(verify,rows))
+          for result in results: print('VERIFY',json.dumps(result))
+          assert len(results)==10 and all(r['pass'] for r in results)
+          PY
