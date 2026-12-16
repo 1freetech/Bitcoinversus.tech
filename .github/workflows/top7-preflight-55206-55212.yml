@@ -1,0 +1,75 @@
+name: Top 7 independent preflight 55206-55212
+on:
+  push:
+    paths:
+      - '.github/workflows/top7-preflight-55206-55212.yml'
+permissions:
+  contents: read
+jobs:
+  qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 9
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install requests pillow playwright
+      - run: playwright install chromium
+      - name: Verify hosted assets and source links
+        run: |
+          python - <<'PY'
+          import json, hashlib, io, requests, concurrent.futures
+          from PIL import Image
+          data=json.load(open('qa/drafts/2026-12-15-v16.1-top7-55206-55212-preflight.json'))['posts']
+          def asset(p,kind,i):
+              u=f"https://bitcoinversus.tech/wp-content/uploads/2026/12/top7-{p['id']}-{kind}-canonical.webp"
+              try:
+                  r=requests.get(u,timeout=20); im=Image.open(io.BytesIO(r.content)); im.load()
+                  print("ASSET",p['id'],kind,r.status_code,im.size,im.format,hashlib.sha256(r.content).hexdigest()==p['hashes'][i],flush=True)
+              except Exception as e: print("ASSET_ERROR",p['id'],kind,str(e),flush=True)
+          def link(u):
+              try:
+                  r=requests.get(u,timeout=15,headers={'User-Agent':'Mozilla/5.0'},stream=True)
+                  print("LINK",r.status_code,u,flush=True);r.close()
+              except Exception as e: print("LINK_ERROR",u,str(e),flush=True)
+          def meta(p):
+              try:
+                  r=requests.get("https://www.youtube.com/oembed",params={'url':'https://www.youtube.com/watch?v='+p['videos'][0],'format':'json'},timeout=15)
+                  print("VIDEO_META",p['id'],r.status_code,r.json().get('title'),flush=True)
+              except Exception as e: print("VIDEO_META_ERROR",p['id'],str(e),flush=True)
+          with concurrent.futures.ThreadPoolExecutor(max_workers=10) as pool:
+              fs=[pool.submit(asset,p,k,i) for p in data for i,k in enumerate(['cover','photo'])]
+              fs += [pool.submit(link,u) for u in sorted(set(u for p in data for u in p['links']))]
+              fs += [pool.submit(meta,p) for p in data]
+              for f in fs: f.result()
+          PY
+      - name: Browser fixture tests, not production page certification
+        run: |
+          python - <<'PY'
+          import json, asyncio
+          from playwright.async_api import async_playwright
+          data=json.load(open('qa/drafts/2026-12-15-v16.1-top7-55206-55212-preflight.json'))['posts']
+          async def main():
+              async with async_playwright() as p:
+                  browser=await p.chromium.launch(args=['--no-sandbox'])
+                  async def test(post,width):
+                      page=await browser.new_page(viewport={'width':width,'height':850})
+                      try:
+                          v=post['videos'][0]
+                          h=post['raw'].replace('https://www.youtube.com/watch?v='+v,'https://www.youtube.com/watch?v='+v)
+                          h='<meta name="viewport" content="width=device-width, initial-scale=1"><style>body{margin:12px;max-width:780px}img,iframe{max-width:100%;height:auto}figure{margin:12px 0}iframe{height:240px}</style>'+h+'<iframe id="player" src="https://www.youtube.com/embed/'+v+'?enablejsapi=1" allow="autoplay; encrypted-media" allowfullscreen></iframe>'
+                          await page.set_content(h,wait_until='domcontentloaded',timeout=15000)
+                          await page.locator('#player').scroll_into_view_if_needed(timeout=3000)
+                          f=page.frame_locator('#player')
+                          try: await f.locator('.ytp-large-play-button').click(timeout=4500)
+                          except Exception: pass
+                          await page.wait_for_timeout(2500)
+                          try: state=await f.locator('video').first.evaluate('(v)=>({time:v.currentTime,ready:v.readyState,frames:v.getVideoPlaybackQuality().totalVideoFrames})',timeout=2500)
+                          except Exception: state=None
+                          overflow=await page.evaluate('document.documentElement.scrollWidth>innerWidth')
+                          print('BROWSER',post['id'],width,'overflow',overflow,'video',state,flush=True)
+                      except Exception as e: print('BROWSER_ERROR',post['id'],width,str(e),flush=True)
+                      finally: await page.close()
+                  for i in range(0,len(data),2):
+                      await asyncio.gather(*(test(x,w) for x in data[i:i+2] for w in [390,1280]))
+                  await browser.close()
+          asyncio.run(main())
+          PY
