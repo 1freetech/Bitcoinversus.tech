@@ -1,0 +1,59 @@
+name: v16.1 primary 56500-56509 canonical media
+on:
+  push:
+    paths: ['.github/workflows/bv-v161-primary-56500-56509-media.yml']
+permissions:
+  contents: write
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install requests pillow
+      - run: |
+          python -u - <<'PY'
+          import requests,hashlib,io,os,json,urllib.parse,html,re,concurrent.futures,threading
+          from PIL import Image,ImageOps
+          H={'User-Agent':'BitcoinVersus.tech editorial QA (https://bitcoinversus.tech/)'}
+          def get(u):
+              r=requests.get(u,timeout=20,headers=H);r.raise_for_status();return r.content
+          logo=Image.open(io.BytesIO(get('https://bitcoinversus.tech/wp-content/uploads/2026/11/bitcoinversus-neon-green-black-watermark.png'))).convert('RGB')
+          assert logo.size==(2172,724)
+          mark=logo.resize((180,60),Image.Resampling.LANCZOS)
+          out='qa/assets/primary-56500-56509-v161';os.makedirs(out,exist_ok=True)
+          rows=json.loads("[[56500,\"cover\",\"superconducting quantum computer dilution refrigerator\"],[56500,\"body\",\"quantum computing microwave cryostat laboratory\"],[56501,\"cover\",\"Bitaxe Supra bitcoin miner\"],[56501,\"body\",\"SSD1306 OLED ESP32 display module\"],[56502,\"cover\",\"bitcoin mining farm ASIC racks\"],[56502,\"body\",\"electricity meter industrial electrical power\"],[56503,\"cover\",\"bitcoin hardware wallet device\"],[56503,\"body\",\"bitcoin cryptocurrency hardware wallet ledger\"],[56504,\"cover\",\"computer server network rack data center\"],[56504,\"body\",\"network ethernet switch server rack\"],[56505,\"cover\",\"Antminer S21 bitcoin mining machine\"],[56505,\"body\",\"bitcoin ASIC mining hashboard hardware\"],[56506,\"cover\",\"semiconductor wafer cleanroom manufacturing\"],[56506,\"body\",\"semiconductor flip chip package substrate\"],[56507,\"cover\",\"NVIDIA GPU graphics card datacenter\"],[56507,\"body\",\"graphics processor printed circuit board NVIDIA\"],[56508,\"cover\",\"AMD Radeon PRO graphics card\"],[56508,\"body\",\"AMD Radeon GPU PCB\"],[56509,\"cover\",\"data center exterior building industrial cooling\"],[56509,\"body\",\"data center liquid cooling server racks\"]]")
+          used=set();lock=threading.Lock()
+          def clean(x):return html.unescape(re.sub('<[^>]*>','',x))
+          def prep(row):
+              id,role,query=row
+              try:
+                  r=requests.get('https://commons.wikimedia.org/w/api.php',params={'action':'query','generator':'search','gsrsearch':query+' filetype:bitmap','gsrnamespace':6,'gsrlimit':18,'prop':'imageinfo','iiprop':'url|size|mime|extmetadata','iiurlwidth':1600,'format':'json'},timeout=20,headers=H);r.raise_for_status()
+                  pages=sorted(r.json().get('query',{}).get('pages',{}).values(),key=lambda x:x.get('index',999))
+                  for pg in pages:
+                      try:
+                          name=pg['title'][5:];info=pg['imageinfo'][0];md=info['extmetadata'];lic=clean(md['LicenseShortName']['value']);artist=clean(md['Artist']['value']);license_url=md.get('LicenseUrl',{}).get('value','')
+                          if not lic.startswith(('CC BY','CC0','Public domain','PD')) or info['mime'] not in ('image/jpeg','image/png') or info['width']<900 or info['height']<650:continue
+                          if re.search(r'logo|icon|diagram|screenshot|render|illustration|chart|map|poster|symbol|flag|stamp',name,re.I):continue
+                          with lock:
+                              if name in used:continue
+                              used.add(name)
+                          raw=get(info.get('thumburl',info['url']));im=ImageOps.exif_transpose(Image.open(io.BytesIO(raw))).convert('RGB')
+                          w,h=(1200,630) if role=='cover' else (900,675)
+                          im=ImageOps.fit(im,(w,h),method=Image.Resampling.LANCZOS);im.paste(mark,(16,h-76))
+                          p=f'{out}/{id}-{role}.webp';im.save(p,'WEBP',lossless=True,method=4)
+                          vi=Image.open(p).convert('RGB');assert vi.crop((16,h-76,196,h-16)).tobytes()==mark.tobytes()
+                          m=dict(id=id,role=role,file=name,artist=artist,license=lic,license_url=license_url,source='https://commons.wikimedia.org/wiki/File:'+urllib.parse.quote(name.replace(' ','_')),dimensions=[w,h],sha256=hashlib.sha256(open(p,'rb').read()).hexdigest(),source_sha256=hashlib.sha256(raw).hexdigest(),watermark_exact=True,path=p,query=query,description=clean(md.get('ImageDescription',{}).get('value',''))[:500])
+                          print('MEDIA',json.dumps(m),flush=True);return m
+                      except Exception as e: print('CANDIDATE_ERROR',id,role,str(e),flush=True)
+                  raise Exception('no candidate matched')
+              except Exception as e: print('MEDIA_ERROR',id,role,str(e),flush=True);return None
+          with concurrent.futures.ThreadPoolExecutor(max_workers=5) as e: manifest=[x for x in e.map(prep,rows) if x]
+          open(out+'/manifest.json','w').write(json.dumps(manifest,indent=2))
+          PY
+      - run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add qa/assets/primary-56500-56509-v161
+          git commit -m 'Prepare licensed primary rotation media #56500–56509'
+          git push origin HEAD:refs/heads/bv-v161-primary-56500-56509-media
