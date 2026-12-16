@@ -1,0 +1,32 @@
+name: v16.1 primary 29-06 public publication verification
+on:
+  push:
+    paths: ['.github/workflows/bv-v161-primary-29-06-public-verify-20261215.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: pip install requests beautifulsoup4
+      - run: |
+          python -u - <<'PY'
+          import requests,json,concurrent.futures
+          from bs4 import BeautifulSoup
+          rows=json.loads("[[55617,\"https://bitcoinversus.tech/2026/12/15/planqc-beaqcon-1000-qubit-neutral-atom-testbed-cambridge-december-2026/\",55676,\"planqc-beaqcon-1000-qubit-neutral-atom-testbed-cambridge-december-2026\"],[55619,\"https://bitcoinversus.tech/2026/12/15/bis-quantum-semiconductor-export-licensing-december-15-2026/\",55678,\"bis-quantum-semiconductor-export-licensing-december-15-2026\"],[55620,\"https://bitcoinversus.tech/2026/12/15/basque-hyperion-ibm-quantum-system-two-hybrid-computing-december-2026/\",55681,\"basque-hyperion-ibm-quantum-system-two-hybrid-computing-december-2026\"],[55621,\"https://bitcoinversus.tech/2026/12/15/nerdos-2-0-rc1-wifi-roaming-nerdqaxe-december-2026/\",55683,\"nerdos-2-0-rc1-wifi-roaming-nerdqaxe-december-2026\"],[55622,\"https://bitcoinversus.tech/2026/12/15/luxor-mining-pool-read-only-maintenance-december-15-2026/\",55685,\"luxor-mining-pool-read-only-maintenance-december-15-2026\"],[55629,\"https://bitcoinversus.tech/2026/12/15/ledger-taproot-signing-randomness-security-report-december-2026/\",55689,\"ledger-taproot-signing-randomness-security-report-december-2026\"],[55630,\"https://bitcoinversus.tech/2026/12/15/zcash-zebra-8-0-0-nu8-mainnet-activation-december-2026/\",55704,\"zcash-zebra-8-0-0-nu8-mainnet-activation-december-2026\"],[55631,\"https://bitcoinversus.tech/2026/12/15/fortitude-z15-pro-s23-mining-revenue-per-mwh-november-2026/\",55705,\"fortitude-z15-pro-s23-mining-revenue-per-mwh-november-2026\"],[55633,\"https://bitcoinversus.tech/2026/12/15/navitas-xfab-sic-lubbock-14000-wafer-starts-december-2026/\",55695,\"navitas-xfab-sic-lubbock-14000-wafer-starts-december-2026\"],[55635,\"https://bitcoinversus.tech/2026/12/15/ibm-programmatic-inference-granite-4-1-instruction-following-december-2026/\",55697,\"ibm-programmatic-inference-granite-4-1-instruction-following-december-2026\"]]")
+          def verify(row):
+              id,url,cover,slug=row
+              try:
+                  r=requests.get(url,timeout=25,headers={'User-Agent':'Mozilla/5.0'});s=BeautifulSoup(r.text,'html.parser')
+                  c=s.find('link',rel='canonical'); canonical=c.get('href') if c else None
+                  h=s.find('h1');title=h.get_text(' ',strip=True) if h else None
+                  og=s.find('meta',property='og:image'); og_image=og.get('content') if og else None
+                  result=dict(id=id,http=r.status_code,url=r.url,canonical=canonical,headline=title,og_image=og_image,body_image_present=f'v161-{id}-body.webp' in r.text,cover_present=f'v161-{id}-cover' in r.text)
+                  result['pass']=r.status_code==200 and canonical and canonical.rstrip('/')==url.rstrip('/') and bool(title) and result['body_image_present'] and result['cover_present']
+                  return result
+              except Exception as e: return dict(id=id,error=str(e),**{'pass':False})
+          with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool: results=list(pool.map(verify,rows))
+          for result in results: print('VERIFY',json.dumps(result))
+          assert len(results)==10 and all(r['pass'] for r in results)
+          PY
