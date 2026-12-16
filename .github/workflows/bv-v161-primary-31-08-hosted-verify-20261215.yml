@@ -1,0 +1,32 @@
+name: v16.1 primary 31 and 0-8 hosted media verification
+on:
+  push:
+    paths: ['.github/workflows/bv-v161-primary-31-08-hosted-verify-20261215.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: pip install requests pillow
+      - run: |
+          python -u - <<'PY'
+          import requests,hashlib,io,json,concurrent.futures
+          from PIL import Image
+          headers={'User-Agent':'BitcoinVersus.tech editorial QA (https://bitcoinversus.tech/)'}
+          logo=Image.open(io.BytesIO(requests.get('https://bitcoinversus.tech/wp-content/uploads/2026/11/bitcoinversus-neon-green-black-watermark.png',headers=headers,timeout=15).content)).convert('RGB').resize((180,60),Image.Resampling.LANCZOS)
+          rows=json.loads("[[55257,\"cover\",\"39eddc30bd0488852e4728d925f0cc87242757553afde1c6d76c517bfd310286\",[1200,630]],[55257,\"body\",\"a57d232ac5d642169bbf7b1f9101a78fac1cb0dd4cc32dd185458f16a8558c17\",[900,675]],[55258,\"cover\",\"055ba79f5aeeaf9fdeede75ea9eb169b50dbf09654dabb10234112b19684a940\",[1200,630]],[55258,\"body\",\"13c04b7b871ed3130b4e0680b200163192c9460e1803c865846155d8820d3237\",[900,675]],[55145,\"cover\",\"3e92e1bb555aaa4dff31f6bd01de1874b281caab576a236d46190289b836fe2d\",[1200,630]],[55145,\"body\",\"267525f99275e8b6d9267ee77394b9fa3ed36b260b85cf9f72c49032a3232499\",[900,675]],[55259,\"cover\",\"53011c56fd7f1ac808d1a4ab9e10fe7881a3cac327cfe2d917ba9434409bfbe9\",[1200,630]],[55259,\"body\",\"91adae53931e54187140824c141eabb392e0a6a4be79a78c70e814b3ecf63ca2\",[900,675]],[55261,\"cover\",\"868eebd113b52ec139801a168a914c3dcab59f56ef136002bbceefa879e52d9b\",[1200,630]],[55261,\"body\",\"13b0b0372789f5c64c6af53062f720cdd9e1716f02dfbc909ac5f5e986582be5\",[900,675]],[55269,\"cover\",\"2fa79f45224ff9e1a445dfa46d6f3c30344bfbaaf4342c69e4a874fa82f07e4c\",[1200,630]],[55269,\"body\",\"c0f77a76ce6f0f0422a1a546534548d91475765d73948b19fd3c305bb0d210aa\",[900,675]],[55270,\"cover\",\"99645422c397dffac7908cb4e06e66dcf439cddcc4b8a53261ae915fe2ddf939\",[1200,630]],[55270,\"body\",\"00dab2e837c9560dd0be993a30217d24f81b379697b68df6a470b859dfa21d49\",[900,675]],[55271,\"cover\",\"f17c333a0dc44b7c96f5ac822cdbc1efe56d6207054d430a06afbb2c20bd2118\",[1200,630]],[55271,\"body\",\"64da040742a46780936ed1253b78933c86937aee2728c2271011a0e60cfc82e7\",[900,675]],[55272,\"cover\",\"6a846b7333795df8870f9fa5a6f0711977226e944836288467e6f073629f5e4b\",[1200,630]],[55272,\"body\",\"7584a46564b25233f2ddd560f267e7dc6da55f06621c61d57ae4881f4ae45167\",[900,675]],[55273,\"cover\",\"34797d9941d2f2eb5f442025907e8b54e9cf4c192f0ff91728718ef4232d525d\",[1200,630]],[55273,\"body\",\"cad3bc1880084ef179edced8c344d7497681335dafa0b1c06c8f50a35715e377\",[900,675]]]")
+          def verify(row):
+              id,role,expected,dims=row
+              try:
+                  r=requests.get(f'https://bitcoinversus.tech/wp-content/uploads/2026/12/v161-{id}-{role}.webp',headers=headers,timeout=20);r.raise_for_status()
+                  im=Image.open(io.BytesIO(r.content));w,h=im.size
+                  result=dict(id=id,role=role,http=r.status_code,format=im.format,size=[w,h],bytes_exact=hashlib.sha256(r.content).hexdigest()==expected,watermark_exact=im.convert('RGB').crop((16,h-76,196,h-16)).tobytes()==logo.tobytes())
+                  result['pass']=result['format']=='WEBP' and result['size']==dims and result['bytes_exact'] and result['watermark_exact']
+                  return result
+              except Exception as e: return dict(id=id,role=role,error=str(e),**{'pass':False})
+          with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool: results=list(pool.map(verify,rows))
+          for r in results: print('VERIFY',json.dumps(r))
+          assert len(results)==20 and all(r['pass'] for r in results)
+          PY
