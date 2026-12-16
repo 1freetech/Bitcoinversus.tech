@@ -1,0 +1,36 @@
+name: Country 55131-55136 hosted image and link verification
+on:
+  push:
+    paths: ['.github/workflows/bv-country-55131-55136-hosted-retest.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - run: pip install requests pillow
+      - run: |
+          python -u - <<'PY'
+          import requests,hashlib,io,json,concurrent.futures
+          from PIL import Image
+          rows=json.loads("[{\"id\":55131,\"cover\":55159,\"body\":\"55166\",\"links\":[\"https://bitcoinversus.tech/2026/12/02/kuwait-citra-nexus-government-interoperability-ai-oversight-november-2026/\",\"https://bitcoinversus.tech/2026/12/02/lesotho-national-single-window-digital-trade-reforms-november-2026/\",\"https://bitcoinversus.tech/2026/12/01/kenya-eu-digital-roadmap-3000-km-aerial-fibre-ai-compute-november-2026/\",\"https://bitcoinversus.tech/2026/12/12/burkina-faso-pactdigital-1000-rural-localities-broadband-december-2026/\"],\"assets\":[\"https://bitcoinversus.tech/wp-content/uploads/2026/12/bv-country-55131-cover-v161.webp\",\"https://bitcoinversus.tech/wp-content/uploads/2026/12/bv-country-55131-body-v161.webp\"],\"modified\":\"2026-12-15T19:24:16\"},{\"id\":55132,\"cover\":55163,\"body\":\"55174\",\"links\":[\"https://bitcoinversus.tech/2026/12/05/lithuania-litai-65-million-ai-factory-december-2026/\",\"https://bitcoinversus.tech/2026/11/29/estonia-risti-sunly-244mw-solar-294mwh-battery-400mw-data-center-november-2026/\",\"https://bitcoinversus.tech/2026/12/06/ireland-celtic-interconnector-ballyadam-cork-converter-grid-december-2026/\",\"https://bitcoinversus.tech/2026/12/12/senegal-ases-space-data-ai-dakar-saltis-december-2026/\"],\"assets\":[\"https://bitcoinversus.tech/wp-content/uploads/2026/12/bv-country-55132-cover-v161.webp\",\"https://bitcoinversus.tech/wp-content/uploads/2026/12/bv-country-55132-body-v161.webp\"],\"modified\":\"2026-12-15T19:24:24\"},{\"id\":55133,\"cover\":55164,\"body\":\"55171\",\"links\":[\"https://bitcoinversus.tech/2026/11/29/eritrea-dekemhare-30mw-solar-21mw-october-grid-power-november-2026/\",\"https://bitcoinversus.tech/2026/12/13/zambia-kafue-solar-56-mwp-construction-financial-close-december-2026/\",\"https://bitcoinversus.tech/2026/12/02/jamaica-300mw-renewable-150mw-battery-procurement-november-2026/\",\"https://bitcoinversus.tech/2026/12/12/burkina-faso-pactdigital-1000-rural-localities-broadband-december-2026/\"],\"assets\":[\"https://bitcoinversus.tech/wp-content/uploads/2026/12/bv-country-55133-cover-v161.webp\",\"https://bitcoinversus.tech/wp-content/uploads/2026/12/bv-country-55133-body-v161.webp\"],\"modified\":\"2026-12-15T19:24:21\"},{\"id\":55134,\"cover\":55160,\"body\":\"55167\",\"links\":[\"https://bitcoinversus.tech/2026/11/29/estonia-risti-sunly-244mw-solar-294mwh-battery-400mw-data-center-november-2026/\",\"https://bitcoinversus.tech/2026/12/02/jamaica-300mw-renewable-150mw-battery-procurement-november-2026/\",\"https://bitcoinversus.tech/2026/12/01/saint-lucia-national-cooling-strategy-refrigerants-november-2026/\",\"https://bitcoinversus.tech/2026/12/06/ireland-celtic-interconnector-ballyadam-cork-converter-grid-december-2026/\"],\"assets\":[\"https://bitcoinversus.tech/wp-content/uploads/2026/12/bv-country-55134-cover-v161.webp\",\"https://bitcoinversus.tech/wp-content/uploads/2026/12/bv-country-55134-body-v161.webp\"],\"modified\":\"2026-12-15T19:24:27\"},{\"id\":55135,\"cover\":55162,\"body\":\"55173\",\"links\":[\"https://bitcoinversus.tech/2026/11/29/estonia-risti-sunly-244mw-solar-294mwh-battery-400mw-data-center-november-2026/\",\"https://bitcoinversus.tech/2026/11/28/solaria-uruguay-500mw-data-center-350mw-solar-2026/\",\"https://bitcoinversus.tech/2026/12/01/kenya-eu-digital-roadmap-3000-km-aerial-fibre-ai-compute-november-2026/\",\"https://bitcoinversus.tech/2026/12/02/cameroon-art-camtel-ftth-wholesale-access-november-2026/\"],\"assets\":[\"https://bitcoinversus.tech/wp-content/uploads/2026/12/bv-country-55135-cover-v161.webp\",\"https://bitcoinversus.tech/wp-content/uploads/2026/12/bv-country-55135-body-v161.webp\"],\"modified\":\"2026-12-15T19:24:19\"},{\"id\":55136,\"cover\":55165,\"body\":\"55172\",\"links\":[\"https://bitcoinversus.tech/2026/12/06/israel-altair-rohde-schwarz-5g-eredcap-conformance-december-2026/\",\"https://bitcoinversus.tech/2026/12/01/global-technology-007-malawi-mobile-network-competition-rural-connectivity/\",\"https://bitcoinversus.tech/2026/12/02/libya-tunis-5g-forum-network-roadmap-december-2026/\",\"https://bitcoinversus.tech/2026/12/02/kuwait-citra-nexus-government-interoperability-ai-oversight-november-2026/\"],\"assets\":[\"https://bitcoinversus.tech/wp-content/uploads/2026/12/bv-country-55136-cover-v161.webp\",\"https://bitcoinversus.tech/wp-content/uploads/2026/12/bv-country-55136-body-v161.webp\"],\"modified\":\"2026-12-15T19:24:30\"}]")
+          def get(u):r=requests.get(u,timeout=20);r.raise_for_status();return r
+          markraw=get('https://bitcoinversus.tech/wp-content/uploads/2026/11/bitcoinversus-neon-green-black-watermark.png').content
+          assert hashlib.sha256(markraw).hexdigest()=='2bcd079133f8132731679e12769a855759e117be268fb8e6153f7ee888827248'
+          mark=Image.open(io.BytesIO(markraw)).convert('RGB').resize((180,60),Image.Resampling.LANCZOS)
+          def asset(p):
+              i,role,url=p
+              try:
+                  b=get(url).content; im=Image.open(io.BytesIO(b));w,h=im.size
+                  print('BV_HOST '+json.dumps(dict(id=i,role=role,url=url,format=im.format,size=[w,h],sha256=hashlib.sha256(b).hexdigest(),exact=im.convert('RGB').crop((16,h-76,196,h-16)).tobytes()==mark.tobytes())),flush=True)
+              except Exception as e:print('BV_ERROR '+str(e),flush=True)
+          def link(p):
+              i,url=p
+              try:
+                  r=get(url);print('BV_LINK '+json.dumps(dict(id=i,url=url,status=r.status_code,final=r.url)),flush=True)
+              except Exception as e:print('BV_LINK_ERROR '+json.dumps(dict(id=i,url=url,error=str(e))),flush=True)
+          with concurrent.futures.ThreadPoolExecutor(max_workers=8) as ex:
+              list(ex.map(asset,[(r['id'],role,url) for r in rows for role,url in zip(['cover','body'],r['assets'])]))
+              list(ex.map(link,[(r['id'],url) for r in rows for url in r['links']]))
+          PY
