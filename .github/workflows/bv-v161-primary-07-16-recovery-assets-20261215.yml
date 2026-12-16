@@ -1,0 +1,61 @@
+name: v16.1 primary slots 07-16-recovery licensed media build
+on:
+  push:
+    paths: ['.github/workflows/bv-v161-primary-07-16-recovery-assets-20261215.yml']
+permissions:
+  contents: write
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install requests pillow
+      - run: |
+          python -u - <<'PY'
+          import requests,hashlib,io,os,json,urllib.parse,html,re,concurrent.futures,time
+          from PIL import Image,ImageOps
+          def get(u):
+              r=requests.get(u,timeout=25,headers={'User-Agent':'BitcoinVersus.tech editorial QA (https://bitcoinversus.tech/)'});r.raise_for_status();return r.content
+          logo=Image.open(io.BytesIO(get('https://bitcoinversus.tech/wp-content/uploads/2026/11/bitcoinversus-neon-green-black-watermark.png'))).convert('RGB')
+          assert logo.size==(2172,724)
+          mark=logo.resize((180,60),Image.Resampling.LANCZOS)
+          out='qa/assets/primary-07-16-recovery-v161-20261215';os.makedirs(out,exist_ok=True)
+          rows=json.loads("[[55827,\"cover\",\"GA100 Die Shot.jpg\"],[55862,\"cover\",\"20140618 Husky A200 Cracow Robots Show 3333.jpg\"],[55862,\"body\",\"Robot MobileRobotsPatrolBot.jpg\"],[55866,\"body\",\"RG&EStation5PowerHouseEatonMagnumDSLowVoltageSwitchgear.jpg\"]]")
+          def prep(row):
+              id,role,name=row
+              time.sleep(3)
+              try:
+                  r=requests.get('https://commons.wikimedia.org/w/api.php',params={'action':'query','titles':'File:'+name,'prop':'imageinfo','iiprop':'url|extmetadata','format':'json'},timeout=25,headers={'User-Agent':'BitcoinVersus.tech editorial QA (https://bitcoinversus.tech/)'});r.raise_for_status()
+                  info=next(iter(r.json()['query']['pages'].values()))['imageinfo'][0];md=info['extmetadata']
+                  clean=lambda x:html.unescape(re.sub('<[^>]*>','',x))
+                  lic=clean(md['LicenseShortName']['value']);artist=clean(md['Artist']['value']);license_url=md.get('LicenseUrl',{}).get('value','')
+                  assert lic.startswith(('CC BY','CC0','Public domain','PD')),lic
+                  raw=get(info['url']);im=ImageOps.exif_transpose(Image.open(io.BytesIO(raw))).convert('RGB')
+                  w,h=(1200,630) if role=='cover' else (900,675)
+                  im=ImageOps.fit(im,(w,h),method=Image.Resampling.LANCZOS)
+                  im.paste(mark,(16,h-76))
+                  p=f'{out}/{id}-{role}.webp';im.save(p,'WEBP',lossless=True,method=6)
+                  vi=Image.open(p).convert('RGB');assert vi.crop((16,h-76,196,h-16)).tobytes()==mark.tobytes()
+                  m=dict(id=id,role=role,file=name,artist=artist,license=lic,license_url=license_url,source='https://commons.wikimedia.org/wiki/File:'+urllib.parse.quote(name.replace(' ','_')),dimensions=[w,h],sha256=hashlib.sha256(open(p,'rb').read()).hexdigest(),source_sha256=hashlib.sha256(raw).hexdigest(),watermark_exact=True,path=p)
+                  print('MEDIA',json.dumps(m),flush=True);return m
+              except Exception as e: print('MEDIA_ERROR',id,role,str(e),flush=True);return None
+          with concurrent.futures.ThreadPoolExecutor(max_workers=1) as e: manifest=[x for x in e.map(prep,rows) if x]
+          open(out+'/manifest.json','w').write(json.dumps(manifest,indent=2))
+          from PIL import ImageDraw
+          sheet=Image.new('RGB',(600,((len(manifest)+1)//2)*190),'#151515')
+          dr=ImageDraw.Draw(sheet)
+          for i,m in enumerate(manifest):
+              tile=Image.open(m['path']).convert('RGB')
+              tile.thumbnail((290,155))
+              x=(i%2)*300; y=(i//2)*190
+              sheet.paste(tile,(x+(300-tile.width)//2,y))
+              dr.text((x+8,y+158),str(m['id'])+' '+m['role'],fill='white')
+          sheet.save(out+'/contact-sheet.jpg',quality=88)
+          PY
+      - run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add qa/assets/primary-07-16-recovery-v161-20261215
+          git commit -m 'Prepare licensed distinct editorial photos for primary slots 07-16-recovery'
+          git push origin HEAD:refs/heads/bv-v161-primary-07-16-recovery-media-20261215
