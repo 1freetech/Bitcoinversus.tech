@@ -1,0 +1,87 @@
+name: Country v16.1 image recovery and Eritrea verification
+on:
+  push:
+    paths: ['.github/workflows/bv-country-55131-55136-recovery-v161.yml']
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      matrix:
+        post: [55131,55132,55133,55134,55135,55136]
+    steps:
+      - run: pip install pillow requests
+      - env:
+          POST: ${{ matrix.post }}
+        run: |
+          python -u - <<'PY'
+          import requests,hashlib,urllib.parse,io,base64,json,os,re,html
+          from PIL import Image,ImageOps
+          rows=json.loads("{\"55131\":[\"Cabinet Network Cat6 Fiber.jpg\",\"Cable racks at grid computing center, Fermilab with blue lights.jpg\"],\"55132\":[\"Pico supercomputer rack.jpg\",\"Galileo supercomputer rack.jpg\"],\"55133\":[\"Weather Station USDA.jpg\",\"Modern rain gauge.jpg\"],\"55134\":[\"Panama Canal tugboat, Miraflores Locks.jpg\",\"Approaching the Miraflores Locks.jpg\"],\"55135\":[\"Substation at from Fântânele-Cogealac Wind Farm 02.jpg\",\"UPS Power Management Module, racks with network cabling in NERSC data center.jpg\"],\"55136\":[\"Cellular Mobile UHF Antenna Tower.jpg\",\"Mobile Cell Towers.jpg\"]}")
+          post=os.environ['POST']
+          headers={'User-Agent':'BitcoinVersus.tech editorial QA/1.0 (https://bitcoinversus.tech/)'}
+          def get(u):
+              r=requests.get(u,headers=headers,timeout=25);r.raise_for_status();return r.content
+          raw=get('https://bitcoinversus.tech/wp-content/uploads/2026/11/bitcoinversus-neon-green-black-watermark.png')
+          assert hashlib.sha256(raw).hexdigest()=='2bcd079133f8132731679e12769a855759e117be268fb8e6153f7ee888827248'
+          mark=Image.open(io.BytesIO(raw)).convert('RGB').resize((180,60),Image.Resampling.LANCZOS)
+          def strip(s):return html.unescape(re.sub('<[^>]+>','',s)).strip()
+          for role,n in zip(['cover','body'],rows[post]):
+              try:
+                  api=requests.get('https://commons.wikimedia.org/w/api.php',params={'action':'query','titles':'File:'+n,'prop':'imageinfo','iiprop':'url|extmetadata','format':'json'},headers=headers,timeout=25)
+                  api.raise_for_status();p=next(iter(api.json()['query']['pages'].values()))['imageinfo'][0]
+                  m=p['extmetadata'];license=strip(m.get('LicenseShortName',{}).get('value',''));artist=strip(m.get('Artist',{}).get('value',''));licurl=m.get('LicenseUrl',{}).get('value','')
+                  assert license.startswith(('CC BY','CC0','Public domain')) and 'NC' not in license and 'ND' not in license
+                  original=get(p['url']);im=ImageOps.exif_transpose(Image.open(io.BytesIO(original))).convert('RGB')
+                  h=630 if role=='cover' else 800
+                  canvas=Image.new('RGB',(1200,h),'black')
+                  fit=ImageOps.contain(im,(1200,h-92),Image.Resampling.LANCZOS).quantize(colors=64).convert('RGB')
+                  canvas.paste(fit,((1200-fit.width)//2,(h-92-fit.height)//2));canvas.paste(mark,(16,h-76))
+                  f=io.BytesIO();canvas.save(f,'WEBP',lossless=True,method=6);b=f.getvalue()
+                  decoded=Image.open(io.BytesIO(b)).convert('RGB');assert decoded.size==(1200,h) and decoded.crop((16,h-76,196,h-16)).tobytes()==mark.tobytes()
+                  print('BV_META '+json.dumps(dict(id=post,role=role,sha256=hashlib.sha256(b).hexdigest(),source_sha256=hashlib.sha256(original).hexdigest(),size=len(b),canonical_crop=True,source=p['descriptionurl'],license=license,artist=artist,license_url=licurl,filename=n)),flush=True)
+                  enc=base64.b64encode(b).decode()
+                  for i in range(0,len(enc),6000): print('BV_B64 '+role+' '+str(i//6000)+' '+enc[i:i+6000],flush=True)
+              except Exception as e: print('BV_ERROR '+role+' '+str(e),flush=True)
+          PY
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: pip install requests pillow playwright && python -m playwright install chromium
+      - run: |
+          python -u - <<'PY'
+          import requests,hashlib,io,json
+          from PIL import Image
+          from playwright.sync_api import sync_playwright
+          base='https://bitcoinversus.tech/'
+          def get(u):r=requests.get(u,timeout=20);r.raise_for_status();return r
+          raw=get(base+'wp-content/uploads/2026/11/bitcoinversus-neon-green-black-watermark.png').content
+          assert hashlib.sha256(raw).hexdigest()=='2bcd079133f8132731679e12769a855759e117be268fb8e6153f7ee888827248'
+          mark=Image.open(io.BytesIO(raw)).convert('RGB').resize((180,60),Image.Resampling.LANCZOS)
+          for role in ['cover','body']:
+              u=base+'wp-content/uploads/2026/12/bv-country-53613-'+('canonical-cover' if role=='cover' else 'body-canonical')+'.webp'
+              try:
+                  b=get(u).content; im=Image.open(io.BytesIO(b));w,h=im.size
+                  print('BV_ASSET '+json.dumps(dict(role=role,format=im.format,size=[w,h],sha256=hashlib.sha256(b).hexdigest(),exact=im.convert('RGB').crop((16,h-76,196,h-16)).tobytes()==mark.tobytes())))
+              except Exception as e:print('BV_ERROR '+str(e))
+          for slug in ['uruguay-antel-ftth-towns-500-residents-december-2026','somalia-igad-four-digital-integration-frameworks-spectrum-cybersecurity-december-2026','mongolia-green-ai-data-center-cold-climate-cooling-investment-december-2026','chile-eib-enel-200-million-400mw-1630mwh-batteries-grid-december-2026','georgia-esyasoft-smart-metering-digital-utility-modernization-december-2026']:
+              try:
+                  r=get(base+'2026/12/15/'+slug+'/');print('BV_PUBLIC '+json.dumps(dict(slug=slug,status=r.status_code,final=r.url,canonical=slug in r.text)))
+              except Exception as e:print('BV_ERROR '+str(e))
+          with sync_playwright() as p:
+              b=p.chromium.launch(headless=True,args=['--autoplay-policy=no-user-gesture-required'])
+              for width in [390,1280]:
+                  page=b.new_page(viewport={'width':width,'height':800})
+                  try:
+                      page.route(base+'__eritrea_media_qa__',lambda route:route.fulfill(content_type='text/html',body='<video controls muted autoplay width="100%" src="https://upload.wikimedia.org/wikipedia/commons/a/a5/Empowering_Africa-_Solar_Energy.webm"></video>'))
+                      page.goto(base+'__eritrea_media_qa__',wait_until='domcontentloaded',timeout=15000)
+                      page.wait_for_timeout(4000);before=page.evaluate("document.querySelector('video').currentTime");page.wait_for_timeout(3500);after=page.evaluate("document.querySelector('video').currentTime")
+                      print('BV_VIDEO '+json.dumps(dict(width=width,before=before,after=after,advanced=after>before)))
+                  except Exception as e:print('BV_ERROR '+str(e))
+                  page.close()
+              b.close()
+          PY
