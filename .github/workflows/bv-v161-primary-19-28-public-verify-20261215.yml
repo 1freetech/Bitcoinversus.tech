@@ -1,0 +1,32 @@
+name: v16.1 primary 19-28 public publication verification
+on:
+  push:
+    paths: ['.github/workflows/bv-v161-primary-19-28-public-verify-20261215.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: pip install requests beautifulsoup4
+      - run: |
+          python -u - <<'PY'
+          import requests,json,concurrent.futures
+          from bs4 import BeautifulSoup
+          rows=json.loads("[[55502,\"https://bitcoinversus.tech/2026/12/15/apple-music-selfie-sing-iphone-ios-27-3-december-2026/\",55550,\"apple-music-selfie-sing-iphone-ios-27-3-december-2026\"],[55504,\"https://bitcoinversus.tech/2026/12/15/iracing-2027-season-1-career-mode-adaptive-ai-december-2026/\",55551,\"iracing-2027-season-1-career-mode-adaptive-ai-december-2026\"],[55505,\"https://bitcoinversus.tech/2026/12/15/greenpower-lance-electric-bus-manufacturing-lancaster-december-2026/\",55553,\"greenpower-lance-electric-bus-manufacturing-lancaster-december-2026\"],[55507,\"https://bitcoinversus.tech/2026/12/15/nasa-muse-solar-spectrograph-focus-late-2027-launch-december-2026/\",55556,\"nasa-muse-solar-spectrograph-focus-late-2027-launch-december-2026\"],[55508,\"https://bitcoinversus.tech/2026/12/15/veritone-387-million-convertible-note-refinancing-december-2026/\",55559,\"veritone-387-million-convertible-note-refinancing-december-2026\"],[55518,\"https://bitcoinversus.tech/2026/12/15/apple-mac-mini-houston-final-assembly-first-shipments-december-2026/\",55561,\"apple-mac-mini-houston-final-assembly-first-shipments-december-2026\"],[55519,\"https://bitcoinversus.tech/2026/12/15/capacity-sports-group-pixellot-automated-video-215-games-december-2026/\",55563,\"capacity-sports-group-pixellot-automated-video-215-games-december-2026\"],[55520,\"https://bitcoinversus.tech/2026/12/15/digital-hokusai-tokyo-smithsonian-high-resolution-imaging-december-2026/\",55565,\"digital-hokusai-tokyo-smithsonian-high-resolution-imaging-december-2026\"],[55521,\"https://bitcoinversus.tech/2026/12/15/optical-transceiver-internal-temperature-versus-rack-inlet-ddm/\",55567,\"optical-transceiver-internal-temperature-versus-rack-inlet-ddm\"],[55522,\"https://bitcoinversus.tech/2026/12/15/seoul-rideflux-level-4-driverless-taxi-sangam-pilot-december-2026/\",55569,\"seoul-rideflux-level-4-driverless-taxi-sangam-pilot-december-2026\"]]")
+          def verify(row):
+              id,url,cover,slug=row
+              try:
+                  r=requests.get(url,timeout=25,headers={'User-Agent':'Mozilla/5.0'});s=BeautifulSoup(r.text,'html.parser')
+                  c=s.find('link',rel='canonical'); canonical=c.get('href') if c else None
+                  h=s.find('h1');title=h.get_text(' ',strip=True) if h else None
+                  og=s.find('meta',property='og:image'); og_image=og.get('content') if og else None
+                  result=dict(id=id,http=r.status_code,url=r.url,canonical=canonical,headline=title,og_image=og_image,body_image_present=f'v161-{id}-body.webp' in r.text,cover_present=f'v161-{id}-cover' in r.text)
+                  result['pass']=r.status_code==200 and canonical and canonical.rstrip('/')==url.rstrip('/') and bool(title) and result['body_image_present'] and result['cover_present']
+                  return result
+              except Exception as e: return dict(id=id,error=str(e),**{'pass':False})
+          with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool: results=list(pool.map(verify,rows))
+          for result in results: print('VERIFY',json.dumps(result))
+          assert len(results)==10 and all(r['pass'] for r in results)
+          PY
