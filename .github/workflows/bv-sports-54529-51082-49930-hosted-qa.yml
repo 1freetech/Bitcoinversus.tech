@@ -1,0 +1,37 @@
+name: BV three sports countdown hosted cover verification
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/bv-sports-54529-51082-49930-hosted-qa.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests pillow
+      - run: |
+          python - <<'PY'
+          import requests,hashlib,io,json
+          from PIL import Image
+          ua={'User-Agent':'BitcoinVersus.tech editorial QA/1.0'}
+          def get(u):
+           r=requests.get(u,headers=ua,timeout=30);r.raise_for_status();return r.content
+          raw=get('https://bitcoinversus.tech/wp-content/uploads/2026/11/bitcoinversus-neon-green-black-watermark.png')
+          assert hashlib.sha256(raw).hexdigest()=='2bcd079133f8132731679e12769a855759e117be268fb8e6153f7ee888827248'
+          mark=Image.open(io.BytesIO(raw)).convert('RGB').resize((180,60),Image.Resampling.LANCZOS)
+          expected={54529:'6bf0e43e7e196c0eb7e272194e233aea9a405c86a7536acb7a43efe8735384f8',51082:'f2fc4d39a5dd1c9cce7fd768160166d36725eb4b6f8463c557eb7669d7085d13',49930:'7bd102754871d1bfb001c8f7cd782e05e54ffb5d95b5b401dffa9c5fab30c316'}
+          for post,sha in expected.items():
+           try:
+            url=f'https://bitcoinversus.tech/wp-content/uploads/2026/12/bv-{post}-canonical-sports-cover.webp'
+            data=get(url);im=Image.open(io.BytesIO(data));rgb=im.convert('RGB');pixels=rgb.crop((16,554,196,614)).tobytes()==mark.tobytes()
+            result={'post':post,'url':url,'sha_match':hashlib.sha256(data).hexdigest()==sha,'size':im.size,'format':im.format,'watermark_pixel_match':pixels}
+            print('BV_HOSTED '+json.dumps(result),flush=True)
+            assert result['sha_match'] and pixels and im.size==(1200,630) and im.format=='WEBP'
+           except Exception as e: print('BV_BLOCKED '+str(post)+' '+repr(e),flush=True)
+          PY
