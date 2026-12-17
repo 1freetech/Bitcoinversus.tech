@@ -1,0 +1,72 @@
+name: BV chip agent cover recovery and hosted QA
+on:
+  push:
+    paths:
+      - '.github/workflows/bv-20261217-chip-agent-cover-recovery.yml'
+permissions:
+  contents: read
+jobs:
+  assets:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: pip install requests pillow
+      - run: |
+          python - <<'PY'
+          import requests,hashlib,base64,urllib.parse,io
+          from PIL import Image,ImageOps
+          h={'User-Agent':'BitcoinVersus editorial QA (bitcoinversus.tech)'}
+          def get(u):
+              r=requests.get(u,headers=h,timeout=25);r.raise_for_status();return r.content
+          raw=get('https://bitcoinversus.tech/wp-content/uploads/2026/11/bitcoinversus-neon-green-black-watermark.png')
+          assert hashlib.sha256(raw).hexdigest()=='2bcd079133f8132731679e12769a855759e117be268fb8e6153f7ee888827248'
+          mark=Image.open(io.BytesIO(raw)).convert('RGB').resize((180,60),Image.Resampling.LANCZOS)
+          for k,f,extra in [('chipcover','Silicon_wafers.jpg',[]),('agentcover','CSIRO_ScienceImage_2042_A_row_of_computer_servers_in_a_server_rack.jpg',['https://bitcoinversus.tech/wp-content/uploads/2026/12/stacks-41-csiro-server-racks-reference.jpg'])]:
+              d=hashlib.md5(f.encode()).hexdigest();p='wikipedia/commons/'+d[0]+'/'+d[:2]+'/'+urllib.parse.quote(f)
+              urls=['https://i0.wp.com/upload.wikimedia.org/'+p+'?w=1600','https://upload.wikimedia.org/wikipedia/commons/thumb/'+d[0]+'/'+d[:2]+'/'+urllib.parse.quote(f)+'/1280px-'+urllib.parse.quote(f)]+extra
+              for u in urls:
+                  try:
+                      im=ImageOps.fit(ImageOps.exif_transpose(Image.open(io.BytesIO(get(u)))).convert('RGB'),(1200,630),method=Image.Resampling.LANCZOS)
+                      b=io.BytesIO();im.save(b,'WEBP',quality=70);im=Image.open(io.BytesIO(b.getvalue())).convert('RGB');im.paste(mark,(16,554))
+                      b=io.BytesIO();im.save(b,'WEBP',lossless=True,method=4);data=b.getvalue()
+                      assert Image.open(io.BytesIO(data)).convert('RGB').crop((16,554,196,614)).tobytes()==mark.tobytes()
+                      print('ASSET_META',k,1200,630,len(data),hashlib.sha256(data).hexdigest(),flush=True)
+                      print('SOURCE',k,u,flush=True);s=base64.b64encode(data).decode()
+                      for i in range(0,len(s),2400):print('ASSET_DATA',k,f'{i//2400:05d}',s[i:i+2400],flush=True)
+                      break
+                  except Exception as e:print('SOURCE_FAIL',k,u,str(e),flush=True)
+          charts={'chipline':'c10fdcae59ec126c4be91a399816e6a3ab8cd66cd4339a419568e49a5e740e5a','chipscatter':'1ab655e30f7aaace23d81c748faf12f91ecb2a85edf83e3dfa954390a1fe5dc7','agentslope':'7dd10733ff9e28fe9fcfc36ffea5c0ef52bf4f301c19a3535b475c25709e6e9d','agentdonut':'bd2e5eb40441e177b29d16df9be3d3366e17d67f088150f3aacce800151563f7'}
+          for k,sha in charts.items():
+              try:
+                  data=get('https://bitcoinversus.tech/wp-content/uploads/2026/12/bv-20261217-'+k+'-canonical.webp')
+                  im=Image.open(io.BytesIO(data));print('HOSTED',k,im.size,im.format,hashlib.sha256(data).hexdigest()==sha,im.convert('RGB').crop((16,624,196,684)).tobytes()==mark.tobytes(),flush=True)
+              except Exception as e:print('HOSTED_FAIL',k,str(e),flush=True)
+          PY
+  video:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: pip install requests playwright
+      - run: playwright install chromium
+      - run: |
+          python - <<'PY'
+          import requests
+          from playwright.sync_api import sync_playwright
+          ids=['_fgcosFqAhg','8Aoq6mJeAXI']
+          for v in ids:
+              try:
+                  r=requests.get('https://www.youtube.com/oembed',params={'url':'https://www.youtube.com/watch?v='+v,'format':'json'},timeout=15);print('OEMBED',v,r.status_code,r.text[:250],flush=True)
+              except Exception as e:print('OEMBED_FAIL',v,str(e),flush=True)
+          with sync_playwright() as p:
+              b=p.chromium.launch(headless=True,args=['--autoplay-policy=no-user-gesture-required'])
+              for v in ids:
+                  page=b.new_page(viewport={'width':390,'height':800})
+                  try:
+                      page.route('https://bitcoinversus.tech/bv-chip-agent-fixture',lambda route:route.fulfill(content_type='text/html',body='<iframe width="100%" height="400" allow="autoplay; encrypted-media" src="https://www.youtube.com/embed/'+v+'?autoplay=1&mute=1&enablejsapi=1"></iframe>'))
+                      page.goto('https://bitcoinversus.tech/bv-chip-agent-fixture',timeout=20000);page.wait_for_timeout(8000)
+                      for f in page.frames:
+                          if 'youtube.com/embed/' in f.url:print('PLAYER',v,f.evaluate("() => Array.from(document.querySelectorAll('video')).map(v=>({time:v.currentTime,ready:v.readyState,paused:v.paused,audio:v.webkitAudioDecodedByteCount||0}))"),flush=True)
+                  except Exception as e:print('PLAYER_FAIL',v,str(e),flush=True)
+                  page.close()
+              b.close()
+          PY
