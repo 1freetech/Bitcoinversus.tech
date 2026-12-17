@@ -1,0 +1,32 @@
+name: BV 57291 57292 signed-out public verification
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/bv-57291-57292-public-verification.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests beautifulsoup4 pillow
+      - run: |
+          python - <<'PY'
+          import requests,hashlib,io,json
+          from bs4 import BeautifulSoup
+          from PIL import Image
+          root='https://bitcoinversus.tech/'
+          posts=[(57291,'nvidia-data-center-ethernet-switch-revenue-share-q3-2026',57313,['bv-57291-cover-canonical.webp','bv-57287-chart-canonical.png','bv-57288-chart-canonical.png'],'tjGVnjsvi-k'),(57292,'cisco-global-router-revenue-share-q3-2026-huawei-hpe',57314,['bv-57292-cover-canonical.webp','bv-57289-chart-canonical.png','bv-57290-chart-canonical.png'],'6287008318001')]
+          for pid,slug,cover,files,vid in posts:
+              u=root+'2026/12/17/'+slug+'/'
+              try:
+                  r=requests.get(u,timeout=25);s=BeautifulSoup(r.text,'html.parser');canon=s.select_one('link[rel=canonical]');h=s.select_one('h1');print('PUBLIC '+json.dumps({'id':pid,'http':r.status_code,'url':r.url,'canonical':canon.get('href') if canon else None,'headline':h.get_text(strip=True) if h else None,'cover_ref':files[0] in r.text,'charts':[f in r.text for f in files[1:]],'video_ref':vid in r.text}),flush=True)
+                  for f in files:
+                      a=requests.get(root+'wp-content/uploads/2026/12/'+f,timeout=25);im=Image.open(io.BytesIO(a.content));print('PUBLIC_ASSET '+json.dumps({'file':f,'http':a.status_code,'mime':a.headers.get('content-type'),'size':im.size,'sha256':hashlib.sha256(a.content).hexdigest()}),flush=True)
+              except Exception as e:print('PUBLIC_ERROR',pid,str(e),flush=True)
+          PY
