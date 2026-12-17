@@ -1,0 +1,57 @@
+name: BV 57396 57398 independent publication verification
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/bv-57396-57398-publication-verification.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests beautifulsoup4 pillow
+      - run: |
+          python - <<'PY'
+          import requests, json, hashlib, io
+          from bs4 import BeautifulSoup
+          from PIL import Image
+          site='https://bitcoinversus.tech'
+          for id,slug,cover,files,video in [
+              (57396,'dell-external-enterprise-storage-revenue-share-q3-2026',57444,['bv-57396-storage-dumbbell.png','bv-57396-storage-donut.png','bv-57396-storage-body.webp'],'80Ey8eTVGMw'),
+              (57398,'cisco-enterprise-wlan-revenue-share-q3-2026',57443,['bv-57398-wlan-lollipop.png','bv-57398-wlan-bars.png','bv-57398-wlan-body.webp'],'6369106638112')]:
+              url=f'{site}/2026/12/17/{slug}/'
+              r=requests.get(url,timeout=25);r.raise_for_status()
+              soup=BeautifulSoup(r.text,'html.parser')
+              title=soup.title.get_text(strip=True) if soup.title else ''
+              assert ('23.9%' if id==57396 else '37.5%') in title,title
+              api=requests.get(f'{site}/wp-json/wp/v2/posts/{id}',timeout=25);api.raise_for_status()
+              p=api.json()
+              assert p['id']==id and p['status']=='publish' and p['featured_media']==cover
+              html=p['content']['rendered']
+              assert all(f in html for f in files)
+              assert video in html
+              print('PUBLICATION '+json.dumps({'id':id,'http':r.status_code,'url':r.url,'title':title,'public_api_http':api.status_code,'status':p['status'],'cover':cover,'charts_and_body_photo_present':True,'video_markup_present':True}),flush=True)
+          root=site+'/wp-content/uploads/'
+          raw=requests.get(root+'2026/11/bitcoinversus-neon-green-black-watermark.png',timeout=20);raw.raise_for_status()
+          assert hashlib.sha256(raw.content).hexdigest()=='2bcd079133f8132731679e12769a855759e117be268fb8e6153f7ee888827248'
+          mark=Image.open(io.BytesIO(raw.content)).convert('RGB').resize((180,60),Image.Resampling.LANCZOS)
+          media=[
+            ('bv-57396-storage-body.webp','655014000e511d999ed96c5c9fb2546bdc370f5a288db17eb5fa7e3dd08d5b2a'),
+            ('bv-57398-wlan-body.webp','2957c8aed7bfb7fcbbbd61130d81783ce5a47a946fea76c9b79020e9a1161a35'),
+            ('bv-57396-storage-dumbbell.png','a277f38806d8184b58e8e440459058bd4bd3b204a0eb9df8430823f56cbe8781'),
+            ('bv-57398-wlan-bars.png','ab97243505140ee028f4b7ea95a60ea325260db55f69f903d1937c13487f0269'),
+            ('bv-57396-storage-donut.png','7b885dcb554aaca72c64e0a5a83d31d5d95e69533de8a13145b749dcedc12471'),
+            ('bv-57398-wlan-lollipop.png','c1ecf564dc6c7514ae1211f711660bde06a3fa97f55b2128a342d0b99f2622aa'),
+            ('bv-57398-wlan-cover.webp','b5b02e72a53348b7aa3826b20f915032ec5443327d50c6b1d99f66d7d163e2d1'),
+            ('bv-57396-storage-cover.webp','4744e376e119c05ee921b8124eafb6857d022c5f305ab3c8f068154dd91fe26d')]
+          for name,sha in media:
+              r=requests.get(root+'2026/12/'+name,timeout=20);r.raise_for_status()
+              im=Image.open(io.BytesIO(r.content)).convert('RGB');y=im.height-76
+              assert hashlib.sha256(r.content).hexdigest()==sha and im.crop((16,y,196,y+60)).tobytes()==mark.tobytes()
+              print('HOSTED '+json.dumps({'name':name,'http':r.status_code,'sha256':sha,'size':im.size,'exact_match':True,'mark_match':True}),flush=True)
+          PY
