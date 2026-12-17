@@ -190,3 +190,7 @@ Apply [Master Rotation System v12.0](https://github.com/1freetech/Bitcoinversus.
 ## Quantum rotation amendment — December 6, 2026 (v14.1)
 
 [Quantum Computing & Technology amendment](editorial/QUANTUM_ROTATION_AMENDMENT_V14.1.md): add #29 to the primary and reverse technology sequences, retaining existing category numbers, cursors, history and independent schedules. The primary sequence now wraps #29 → #0 in forward traversal. This amendment supersedes earlier wrap-at-28 instructions.
+
+## Current governing SmartChart 120 amendment — December 16, 2026 (v16.5 FULL)
+
+[Content Engineer v16.5 FULL, Section 57](editorial/MASTER_RECURSIVE_LEARNING_CONTENT_ENGINEER_V16.5_FULL.md) and the [universal rotation amendment](editorial/SMARTCHART_120_ROTATION_AMENDMENT_V16.5.md) supersede all older chart-review counts and pre-release status language. Before applicable chart selection, review all 120 entries of the [merged catalog](https://github.com/1freetech/SmartChart/blob/main/atlas/data-rendered-v120/manifest.json) in descending NEW display order #120–#1; record the actual reviewed count, catalog revision, new number, stable format ID and rationale. Maintain exact chart-count/type instructions, verified data, analytical diversity, the No Chart = No Table rule, chart legibility and the single canonical watermark. Preserve mandatory PEI visuals and lesson chart/table/diagram prohibitions, all independent rotation positions and historical records. This is a prospective selection-policy change, not a publication or cursor event.
