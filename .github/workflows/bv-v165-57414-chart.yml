@@ -1,0 +1,61 @@
+name: Infineon #91 SmartChart native grouped bars
+on:
+  push:
+    paths: ['.github/workflows/bv-v165-57414-chart.yml']
+permissions:
+  contents: write
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install requests pillow cairosvg
+      - run: |
+          python -u - <<'PY'
+          import os,sys,io,json,hashlib,requests,cairosvg
+          from PIL import Image
+          os.makedirs('engine',exist_ok=True)
+          os.makedirs('qa/assets/v165-primary-57414-chart',exist_ok=True)
+          d='qa/assets/v165-primary-57414-chart'
+          commit='5dfe1bf9f9cfdd5edb2c7397e2b9f67b05411c1d'
+          for f in ['smartchart.py','atlas_renderers.py']:
+              r=requests.get(f'https://raw.githubusercontent.com/1freetech/SmartChart/{commit}/desktop/{f}',timeout=20);r.raise_for_status();open('engine/'+f,'wb').write(r.content)
+          sys.path.insert(0,'engine')
+          from smartchart import build_shapes,svg_document,shape
+          rows=[{'Part':'2EDL2582F65','Source (A)':2.5,'Sink magnitude (A)':2.5},{'Part':'2EDL2504F65','Source (A)':0.25,'Sink magnitude (A)':0.5}]
+          w,h=1200,650
+          native=build_shapes(rows,'Part','Source (A)','Grouped bars',w,h)
+          colors={'white':'#080808','#ffffff':'#080808','#1f2937':'#ffffff','#334155':'#eeeeee','#64748b':'#bbbbbb','#e2e8f0':'#353535','#2563eb':'#39ff14','#e97316':'#ff941f'}
+          shapes=[]
+          series={'#39ff14':[],'#ff941f':[]}
+          for k,orig in native:
+              v=dict(orig);v['fill']=colors.get(v.get('fill'),v.get('fill'))
+              if k=='text':
+                  if str(v.get('text','')).startswith('Grouped bars'):
+                      v.update(text='Infineon 650 V gate-driver current ratings',size=28,y=20,fill='#ffffff')
+                  else:v['size']=max(v.get('size',10),19)
+              if k=='rect' and v.get('fill') in series:series[v['fill']].append(v)
+              shapes.append((k,v))
+          assert all(len(a)==2 for a in series.values()),series
+          for color,values in [('#39ff14',[2.5,.25]),('#ff941f',[2.5,.5])]:
+              for b,val in zip(series[color],values):
+                  shapes.append(shape('text',x=b['x']+b['w']/2,y=b['y']+22,text=f'{val:g} A',size=22,anchor='middle',fill='#080808'))
+          shapes.append(shape('rect',x=0,y=h,w=w,h=150,fill='#080808'))
+          shapes.extend([shape('rect',x=410,y=660,w=24,h=24,fill='#39ff14'),shape('text',x=444,y=670,text='Source',size=21,anchor='start',fill='#ffffff'),shape('rect',x=605,y=660,w=24,h=24,fill='#ff941f'),shape('text',x=639,y=670,text='Sink magnitude',size=21,anchor='start',fill='#ffffff'),shape('text',x=600,y=711,text='Manufacturer ratings, not load current or measured converter performance.',size=19,anchor='middle',fill='#eeeeee'),shape('text',x=1180,y=768,text='Source: Infineon, Dec 16, 2026',size=18,anchor='end',fill='#eeeeee')])
+          svg=svg_document(shapes,w,h+150)
+          open(d+'/57414-chart.svg','w').write(svg)
+          im=Image.open(io.BytesIO(cairosvg.svg2png(bytestring=svg.encode()))).convert('RGB')
+          logo=Image.open(io.BytesIO(requests.get('https://bitcoinversus.tech/wp-content/uploads/2026/11/bitcoinversus-neon-green-black-watermark.png',timeout=20).content)).convert('RGB').resize((180,60),Image.Resampling.LANCZOS)
+          im.paste(logo,(16,724));p=d+'/57414-chart.webp';im.save(p,'WEBP',lossless=True,method=6)
+          assert Image.open(p).convert('RGB').crop((16,724,196,784)).tobytes()==logo.tobytes()
+          im.thumbnail((900,600));im.save(d+'/preview.jpg',quality=95)
+          data={'renderer_commit':commit,'type':'groupedBars','display_number':91,'data':rows,'source':'https://www.infineon.com/technology-news/2026/inftn202612-041','dimensions':[1200,800],'sha256':hashlib.sha256(open(p,'rb').read()).hexdigest(),'rendering':'native layout; editorial palette, labels and exact watermark applied'}
+          open(d+'/manifest.json','w').write(json.dumps(data,indent=2));print('CHART '+json.dumps(data))
+          PY
+      - run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f qa/assets/v165-primary-57414-chart
+          git commit -m 'Archive native grouped bar chart for Infineon draft 57414'
+          git push origin HEAD:refs/heads/bv-v165-primary-57414-chart
