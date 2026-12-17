@@ -1,0 +1,21 @@
+name: BV 57569 57570 hosted cover QA
+on:
+  push:
+    paths:
+      - '.github/workflows/bv-57569-57570-hosted-cover-qa.yml'
+permissions:
+  contents: read
+jobs:
+  hosted:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - run: pip install requests pillow
+      - run: |
+          python - <<'PY'
+          import requests,hashlib,io
+          from PIL import Image
+          for k,sha in [('chipcover','522e0f84acd8ba63e3077fb71c9ab2f58b112db38d27605e1aba8d71117eede1'),('agentcover','a06f6644d920028d70a3be609cecbeef509f210d1ac53c771ca665c0c8ec8f53')]:
+              r=requests.get('https://bitcoinversus.tech/wp-content/uploads/2026/12/bv-20261217-'+k+'-canonical.webp',timeout=25);r.raise_for_status();im=Image.open(io.BytesIO(r.content));assert im.size==(1200,630) and im.format=='WEBP' and hashlib.sha256(r.content).hexdigest()==sha
+              print('HOSTED_COVER',k,r.status_code,im.size,im.format,sha,flush=True)
+          PY
