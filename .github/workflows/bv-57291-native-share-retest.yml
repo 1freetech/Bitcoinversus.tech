@@ -1,0 +1,57 @@
+name: BV 57291 publisher share controls and native player retest
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/bv-57291-native-share-retest.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  player:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests playwright
+      - run: python -m playwright install --with-deps chromium
+      - run: |
+          python - <<'PY'
+          import html,json
+          from playwright.sync_api import sync_playwright
+          u='https://www.nvidia.com/en-us/on-demand/session/gtcdc26-dc61318/'
+          with sync_playwright() as p:
+              b=p.chromium.launch(args=['--autoplay-policy=no-user-gesture-required'])
+              pg=b.new_page(viewport={'width':1280,'height':800})
+              try:
+                  pg.goto(u,wait_until='domcontentloaded',timeout=30000);pg.wait_for_timeout(3000)
+                  share=pg.get_by_role('button',name='Share',exact=True).first
+                  share.click(timeout=5000);pg.wait_for_timeout(1200)
+                  print('SHARE_CONTROLS',pg.evaluate("""()=>({text:document.body.innerText.split('\n').filter(x=>/embed|copy|share/i.test(x)).slice(0,60),values:[...document.querySelectorAll('textarea,input')].map(e=>({value:e.value,placeholder:e.placeholder})),links:[...document.querySelectorAll('a')].filter(e=>/embed|share/i.test(e.innerText)).map(e=>({text:e.innerText,href:e.href}))})"""),flush=True)
+                  embed=pg.get_by_text('Embed',exact=True).first
+                  if embed.is_visible(timeout=1000):
+                      embed.click(timeout=3000);pg.wait_for_timeout(1000)
+                      print('EMBED_CONTROLS',pg.evaluate("""()=>({values:[...document.querySelectorAll('textarea,input')].map(e=>({value:e.value,placeholder:e.placeholder})),text:document.body.innerText.split('\n').filter(x=>/iframe|embed/i.test(x)).slice(0,40)})"""),flush=True)
+              except Exception as e:print('SHARE_ERROR',str(e),flush=True)
+              pg.close()
+              for vid in ['tjGVnjsvi-k','CNM6Mmqrfeg']:
+                  for width in [1280,390]:
+                      pg=b.new_page(viewport={'width':width,'height':800})
+                      try:
+                          src='https://www.youtube-nocookie.com/embed/'+vid+'?enablejsapi=1&origin=https%3A%2F%2Fbitcoinversus.tech'
+                          pg.route('https://bitcoinversus.tech/bv-qa-preview-fixture',lambda route:route.fulfill(status=200,content_type='text/html',body='<meta name="viewport" content="width=device-width,initial-scale=1"><iframe allow="autoplay; encrypted-media; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" style="width:100%;aspect-ratio:16/9;border:0" src="'+html.escape(src,quote=True)+'"></iframe>'))
+                          pg.goto('https://bitcoinversus.tech/bv-qa-preview-fixture',wait_until='domcontentloaded',timeout=25000);pg.wait_for_timeout(3500)
+                          for f in pg.frames:
+                              for sel in ['.ytp-large-play-button','button[aria-label="Play"]']:
+                                  try:
+                                      if f.locator(sel).first.is_visible(timeout=1000): f.locator(sel).first.click(timeout=2000)
+                                  except Exception:pass
+                          pg.wait_for_timeout(3000)
+                          def state():
+                              return [{'frame':f.url,'videos':[v.evaluate("(v)=>({time:v.currentTime,ready:v.readyState,width:v.videoWidth,audio:v.webkitAudioDecodedByteCount})") for v in f.locator('video').all()],'message':f.locator('body').inner_text(timeout=2000)[:300]} for f in pg.frames]
+                          a=state();pg.wait_for_timeout(3000);print('YOUTUBE_FIXTURE',vid,width,a,state(),flush=True)
+                      except Exception as e:print('YOUTUBE_ERROR',vid,width,str(e),flush=True)
+                      finally:pg.close()
+              b.close()
+          PY
