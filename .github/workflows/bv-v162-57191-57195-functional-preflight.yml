@@ -1,0 +1,40 @@
+name: Primary 24-28 functional source preflight
+on:
+  push:
+    paths: ['.github/workflows/bv-v162-57191-57195-functional-preflight.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - run: pip install requests playwright
+      - run: python -m playwright install --with-deps chromium
+      - run: |
+          python -u - <<'PY'
+          import requests,json,concurrent.futures
+          from playwright.sync_api import sync_playwright
+          rows=json.loads("[{\"id\":57191,\"revision\":\"2026-12-17T02:27:16\",\"video\":\"shOEoKhyl3M\",\"social\":\"https://www.reddit.com/r/IndustrialMaintenance/comments/1yj8s3i/ifm_hardwired_vibration_sensors/\",\"links\":[\"https://bitcoinversus.tech/2026/12/15/intelligrated-trew-mason-ohio-warehouse-automation-headquarters-december-2026/\",\"https://bitcoinversus.tech/2026/12/14/sojitz-dennis-group-500-million-food-factory-engineering-acquisition-december-2026/\",\"https://bitcoinversus.tech/2026/12/16/microvision-movia-pro-infrastructure-lidar-driverless-vehicle-marshalling-december-2026/\",\"https://bitcoinversus.tech/2026/12/15/optical-transceiver-internal-temperature-versus-rack-inlet-ddm/\"]},{\"id\":57192,\"revision\":\"2026-12-17T02:27:13\",\"video\":\"gmBz3QC5JAg\",\"social\":\"https://www.reddit.com/r/XXRunning/comments/1qsalp2/an_ode_to_show_fitting/\",\"links\":[\"https://bitcoinversus.tech/2026/12/16/hudl-strawstream-greek-football-wyscout-video-scouting-rights-december-2026/\",\"https://bitcoinversus.tech/2026/12/17/top-10-nba-players-worth-more-than-their-actual-salaries-2026-27/\",\"https://bitcoinversus.tech/2026/12/13/black-mamba-theory-kobe-bryant-training-learning-skill-development/\",\"https://bitcoinversus.tech/2026/12/16/what-happened-to-espn-sports-journalism/\"]},{\"id\":57193,\"revision\":\"2026-12-17T02:27:23\",\"video\":\"sOdEW8ON4w4\",\"social\":\"https://www.reddit.com/r/halloween/comments/126o7wi\",\"links\":[\"https://bitcoinversus.tech/2026/12/16/top-7-computer-animated-films-that-changed-animation-technology/\",\"https://bitcoinversus.tech/2026/12/16/arte-museum-los-angeles-santa-monica-immersive-digital-art-december-2026/\",\"https://bitcoinversus.tech/2026/12/16/art-basel-qatar-beeple-regular-humans-robot-installation-december-2026/\",\"https://bitcoinversus.tech/2026/12/16/disney-plus-tiktok-creator-videos-verts-december-2026/\"]},{\"id\":57194,\"revision\":\"2026-12-17T02:27:20\",\"video\":\"ej56W8_1ZFo\",\"social\":\"https://www.reddit.com/r/PLC/comments/1nwt3th\",\"links\":[\"https://bitcoinversus.tech/2026/10/05/osetc-027-4-20ma-current-loops-analog-instrument-signals-basics/\",\"https://bitcoinversus.tech/2026/10/29/oseec-024-control-circuit-voltage-drop-contactor-pickup-transformer-regulation/\",\"https://bitcoinversus.tech/2026/12/15/common-mode-choke-differential-signals-electromagnetic-interference-explained/\",\"https://bitcoinversus.tech/2026/12/15/optical-transceiver-internal-temperature-versus-rack-inlet-ddm/\"]},{\"id\":57195,\"revision\":\"2026-12-17T02:27:18\",\"video\":\"grdt05okn3Q\",\"social\":\"https://www.reddit.com/r/SelfDrivingCars/comments/1ymf7af/tesla_seeks_driverless_vehicle_testing_permit_in/\",\"links\":[\"https://bitcoinversus.tech/2026/12/15/seoul-rideflux-level-4-driverless-taxi-sangam-pilot-december-2026/\",\"https://bitcoinversus.tech/2026/12/16/tokyo-ota-newmo-haneda-level-2-autonomous-taxi-trial-december-2026/\",\"https://bitcoinversus.tech/2026/12/15/kodiak-ikea-daily-driverless-freight-dallas-houston-december-2026/\",\"https://bitcoinversus.tech/2026/12/16/covl-drive-roadside-camera-cooperative-autonomous-driving-december-2026/\"]}]")
+          def check(r):
+              for u in r['links']+[r['social']]:
+                  try:
+                      x=requests.get(u,timeout=10,headers={'User-Agent':'Mozilla/5.0'})
+                      print('LINK',json.dumps(dict(id=r['id'],url=u,http=x.status_code,final=x.url)),flush=True)
+                  except Exception as e: print('LINK_ERROR',r['id'],u,str(e),flush=True)
+          with concurrent.futures.ThreadPoolExecutor(max_workers=5) as pool: list(pool.map(check,rows))
+          with sync_playwright() as p:
+              b=p.chromium.launch(headless=True,args=['--autoplay-policy=no-user-gesture-required'])
+              for r in rows:
+                  page=b.new_page(viewport={'width':1200,'height':800})
+                  try:
+                      page.goto('https://www.youtube.com/embed/'+r['video']+'?autoplay=1&mute=1',referer='https://bitcoinversus.tech/',wait_until='domcontentloaded',timeout=15000)
+                      try:page.locator('.ytp-large-play-button').click(timeout=2000)
+                      except:pass
+                      probe="() => { const v=document.querySelector('video');return {t:v?.currentTime??null,frames:v?.getVideoPlaybackQuality?.().totalVideoFrames??null,body:document.body.innerText.slice(0,250)} }"
+                      a=page.evaluate(probe);page.wait_for_timeout(3500);z=page.evaluate(probe)
+                      print('PLAYBACK',json.dumps(dict(id=r['id'],video=r['video'],first=a,last=z,advances=a['t'] is not None and z['t'] is not None and z['t']>a['t']+1 and z['frames'] is not None and z['frames']>0)),flush=True)
+                  except Exception as e:print('PLAYBACK_ERROR',r['id'],str(e),flush=True)
+                  finally:page.close()
+              b.close()
+          PY
