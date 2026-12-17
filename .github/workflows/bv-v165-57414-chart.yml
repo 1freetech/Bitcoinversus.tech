@@ -10,6 +10,7 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y python3-tk
       - run: pip install requests pillow cairosvg
       - run: |
           python -u - <<'PY'
@@ -22,6 +23,12 @@ jobs:
           for f in ['smartchart.py','atlas_renderers.py']:
               r=requests.get(f'https://raw.githubusercontent.com/1freetech/SmartChart/{commit}/desktop/{f}',timeout=20);r.raise_for_status();open('engine/'+f,'wb').write(r.content)
           sys.path.insert(0,'engine')
+          import types
+          try: import tkinter
+          except ImportError:
+              tk=types.ModuleType('tkinter');tk.Tk=type('Tk',(),{});sys.modules['tkinter']=tk
+              for name in ('ttk','filedialog','messagebox'):
+                  mod=types.ModuleType('tkinter.'+name);setattr(tk,name,mod);sys.modules['tkinter.'+name]=mod
           from smartchart import build_shapes,svg_document,shape
           rows=[{'Part':'2EDL2582F65','Source (A)':2.5,'Sink magnitude (A)':2.5},{'Part':'2EDL2504F65','Source (A)':0.25,'Sink magnitude (A)':0.5}]
           w,h=1200,650
