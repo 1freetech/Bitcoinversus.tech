@@ -1,0 +1,32 @@
+name: Primary 7–11 public release verification
+on:
+  push:
+    paths: ['.github/workflows/bv-v165-primary-7-11-public-release.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: pip install requests beautifulsoup4 pillow
+      - run: |
+          python -u - <<'PY'
+          import requests,json,hashlib,io,concurrent.futures
+          from bs4 import BeautifulSoup
+          from PIL import Image
+          rows=json.loads("[{\"id\":57667,\"url\":\"https://bitcoinversus.tech/2026/12/17/dell-vera-8822-m9822-ai-server-memory-december-2026/\",\"title\":\"Dell Details Dual-Vera AI Servers With Up to 3 TB of Coherent Memory per Node\",\"cover\":57699,\"assets\":[{\"id\":57699,\"role\":\"cover\",\"name\":\"v166-57667-cover.webp\"},{\"id\":57700,\"role\":\"body\",\"name\":\"v166-57667-body.webp\"}]},{\"id\":57670,\"url\":\"https://bitcoinversus.tech/2026/12/17/aib-clt1-nebius-50mw-spartanburg-construction-approvals-december-2026/\",\"title\":\"AIB Advances 50 MW Nebius Data Center With South Carolina Construction Approvals\",\"cover\":57701,\"assets\":[{\"id\":57701,\"role\":\"cover\",\"name\":\"v166-57670-cover.webp\"},{\"id\":57702,\"role\":\"body\",\"name\":\"v166-57670-body.webp\"}]},{\"id\":57672,\"url\":\"https://bitcoinversus.tech/2026/12/17/genopsys-800g-dynamic-optical-switching-ai-network-december-2026/\",\"title\":\"GeNopsys Delivers 800G Dynamic Optical Switching System for AI Networks\",\"cover\":57703,\"assets\":[{\"id\":57703,\"role\":\"cover\",\"name\":\"v166-57672-cover.webp\"},{\"id\":57704,\"role\":\"body\",\"name\":\"v166-57672-body.webp\"}]},{\"id\":57674,\"url\":\"https://bitcoinversus.tech/2026/12/17/bazzite-45-20261216-linux-mesa-inputplumber-december-2026/\",\"title\":\"Bazzite’s December 16 Update Brings Linux 7.3.8 and Mesa 26.3.2 to Its Gaming Images\",\"cover\":57705,\"assets\":[{\"id\":57705,\"role\":\"cover\",\"name\":\"v166-57674-cover.webp\"},{\"id\":57730,\"role\":\"body\",\"name\":\"v166-57674-body-distinct.webp\"}]},{\"id\":57735,\"url\":\"https://bitcoinversus.tech/2026/12/17/msvc-14-53-preview-arm64-mops-x64-register-allocation-december-2026/\",\"title\":\"Microsoft’s MSVC 14.53 Preview Updates ARM64 Code Generation and x64 Register Allocation\",\"cover\":57753,\"assets\":[{\"id\":57753,\"role\":\"cover\",\"name\":\"v165-57735-cover.webp\"},{\"id\":57755,\"role\":\"body\",\"name\":\"v165-57735-body.webp\"}]}]")
+          ua={'User-Agent':'Mozilla/5.0'}
+          def verify(row):
+              try:
+                  r=requests.get(row['url'],timeout=20,headers=ua); s=BeautifulSoup(r.content,'html.parser'); h=s.find('h1'); c=s.find('link',rel='canonical'); api=requests.get('https://bitcoinversus.tech/wp-json/wp/v2/posts/'+str(row['id'])+'?_fields=id,status,featured_media,link',headers=ua,timeout=20)
+                  j=api.json() if api.ok else {}
+                  assets=[]
+                  for a in row['assets']:
+                      u='https://bitcoinversus.tech/wp-content/uploads/2026/12/'+a['name']
+                      imr=requests.get(u,headers=ua,timeout=20); im=Image.open(io.BytesIO(imr.content))
+                      assets.append(dict(id=a['id'],role=a['role'],http=imr.status_code,dimensions=im.size,format=im.format,sha256=hashlib.sha256(imr.content).hexdigest(),present=a['name'].split('.')[0] in r.text))
+                  print('PUBLIC_RELEASE '+json.dumps(dict(id=row['id'],http=r.status_code,canonical=c.get('href') if c else None,headline=h.get_text(' ',strip=True) if h else None,api_http=api.status_code,api_status=j.get('status'),featured_media=j.get('featured_media'),assets=assets,video_markup=('youtube' in r.text.lower() or 'vimeo' in r.text.lower()),social_markup=('reddit' in r.text.lower() or 'twitter' in r.text.lower() or 'x.com/Morpho' in r.text))),flush=True)
+              except Exception as e: print('PUBLIC_ERROR '+str(row['id'])+' '+str(e),flush=True)
+          with concurrent.futures.ThreadPoolExecutor(max_workers=5) as pool: list(pool.map(verify,rows))
+          PY
