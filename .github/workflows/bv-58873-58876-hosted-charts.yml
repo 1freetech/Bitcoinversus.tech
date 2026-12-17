@@ -1,0 +1,32 @@
+name: BV lineup 003 hosted chart QA
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/bv-58873-58876-hosted-charts.yml']
+permissions:
+  contents: read
+jobs:
+  assets:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests pillow
+      - run: |
+          python - <<'PY'
+          import requests,io,hashlib,json
+          from PIL import Image
+          root='https://bitcoinversus.tech/wp-content/uploads/'
+          raw=requests.get(root+'2026/11/bitcoinversus-neon-green-black-watermark.png',timeout=30).content
+          assert hashlib.sha256(raw).hexdigest()=='2bcd079133f8132731679e12769a855759e117be268fb8e6153f7ee888827248'
+          mark=Image.open(io.BytesIO(raw)).convert('RGB').resize((180,60),Image.Resampling.LANCZOS)
+          items={'bv-58873-body.webp':('dadd515dc21ca3ccb1dbb9323919c80be0735ddfa83b34e604b3571d725512b2',800),'bv-58873-capacity.webp':('8c3ccb047cdcf27ecd3bfbbffcafe26c16b4df74a86ff4d57e34bc2dc642cfc2',680),'bv-58874-comparison.webp':('1ed2dc71772a77d4a80a571a229961afed9ef57e6086bf635d1ba2605f2d5df5',680),'bv-58876-growth.webp':('fc2a8ce78d1c082c72d14777cf1627d0d5e8b46a6145736c4e6cb8e1f5ef65c5',680)}
+          for name,(sha,h) in items.items():
+              r=requests.get(root+'2026/12/'+name,timeout=30);r.raise_for_status()
+              im=Image.open(io.BytesIO(r.content)).convert('RGB');digest=hashlib.sha256(r.content).hexdigest()
+              matches=im.crop((16,h-76,196,h-16)).tobytes()==mark.tobytes()
+              print('HOST_QA '+json.dumps({'file':name,'status':r.status_code,'size':im.size,'byte_match':digest==sha,'mark_match':matches}),flush=True)
+              assert digest==sha and matches and im.size==(1200,h)
+          PY
