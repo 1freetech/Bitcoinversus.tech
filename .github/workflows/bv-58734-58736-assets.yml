@@ -1,0 +1,116 @@
+name: BV 58734-58736 media QA
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/bv-58734-58736-assets.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  assets:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests pillow matplotlib
+      - run: |
+          python - <<'PY'
+          import requests,io,hashlib,base64,json,urllib.parse
+          from PIL import Image,ImageOps
+          import matplotlib
+          matplotlib.use('Agg')
+          import matplotlib.pyplot as plt
+          from pathlib import Path
+          def get(u):
+              r=requests.get(u,headers={'User-Agent':'BitcoinVersus editorial media QA/1.0 (bitcoinversus.tech)'},timeout=40);r.raise_for_status();return r.content
+          raw=get('https://bitcoinversus.tech/wp-content/uploads/2026/11/bitcoinversus-neon-green-black-watermark.png')
+          assert hashlib.sha256(raw).hexdigest()=='2bcd079133f8132731679e12769a855759e117be268fb8e6153f7ee888827248'
+          mark=Image.open(io.BytesIO(raw)).convert('RGB').resize((180,60),Image.Resampling.LANCZOS)
+          def save(im,name):
+              im.paste(mark,(16,im.height-76))
+              im.save(name+'.webp','WEBP',lossless=True,method=6)
+          photos=[('bv-58734-cover','Wolfspeed construction in Chatham County.jpg',630),('bv-58734-body','Cleaning wafers in a smart way.jpg',800),('bv-58735-cover','Gable street substation (2), Houston-TX.jpg',630),('bv-58735-body','Argo Blockchain Mirabel Facility.jpg',800),('bv-58736-cover','Rack001.jpg',630),('bv-58736-body','Rack with varoius servers.jpg',800)]
+          for name,file,h in photos:
+              try:
+                  im=Image.open(io.BytesIO(get('https://commons.wikimedia.org/wiki/Special:FilePath/'+urllib.parse.quote(file)))).convert('RGB')
+                  im=ImageOps.fit(im,(1200,h-90),Image.Resampling.LANCZOS)
+                  canvas=Image.new('RGB',(1200,h),'#121712');canvas.paste(im,(0,0));save(canvas,name)
+              except Exception as e:print('PHOTO_ERROR',name,str(e),flush=True)
+          plt.rcParams.update({'font.family':'DejaVu Sans','font.size':15,'text.color':'#f1f1f1','axes.labelcolor':'#ddd','xtick.color':'#ddd','ytick.color':'#ddd','axes.facecolor':'#121712','figure.facecolor':'#121712','axes.edgecolor':'#777'})
+          def begin(title,subtitle,source):
+              f,a=plt.subplots(figsize=(12,6.8),dpi=100);f.subplots_adjust(left=.13,right=.94,top=.76,bottom=.21)
+              f.text(.5,.92,title,ha='center',fontsize=23,fontweight='bold');f.text(.5,.85,subtitle,ha='center',fontsize=14,color='#ccc')
+              f.text(.98,.035,source,ha='right',fontsize=10,color='#ccc');return f,a
+          def finish(f,name):
+              b=io.BytesIO();f.savefig(b,format='png',dpi=100);plt.close(f);b.seek(0);save(Image.open(b).convert('RGB'),name)
+          green='#39ff14';orange='#ff941f';neutral='#c1c7c3'
+          f,a=begin('New York state support for Micron Marcy','Announced tax credits and infrastructure support | USD billions','Source: Micron, Dec. 17, 2026 | commitments, not disbursements')
+          a.bar([0,1],[1.2,.2],color=[green,orange],width=.48);a.set_xticks([0,1],['Green CHIPS tax credits','Infrastructure support']);a.set(ylim=(0,1.45),ylabel='USD billions');a.grid(axis='y',alpha=.18);a.set_axisbelow(True)
+          for i,v in enumerate([1.2,.2]):a.text(i,v+.04,f'${v:.1f}B',ha='center',fontweight='bold')
+          finish(f,'bv-58734-state-support')
+          f,a=begin('Micron Marcy: planned milestones','Announced targets, not completed manufacturing','Source: Micron, Dec. 17, 2026')
+          a.plot([2026,2028,2031],[0,0,0],color=neutral,lw=3);a.scatter([2026,2028,2031],[0,0,0],s=190,c=[green,orange,orange],zorder=3)
+          for x,label,y in [(2026,'Investment\nannouncement',.25),(2028,'Pilot line\ntarget',-.30),(2031,'Production\ntarget',.25)]:a.text(x,y,label,ha='center',va='center',fontsize=16,fontweight='bold')
+          a.set(xlim=(2025.5,2031.6),ylim=(-.6,.6));a.set_xticks([2026,2028,2031]);a.set_yticks([]);a.spines[['top','right','left']].set_visible(False)
+          finish(f,'bv-58734-milestones')
+          f,a=begin('CleanSpark Texas power classifications','Gross capacity | MW | 585 MW final Base Load','Source: CleanSpark, Dec. 17, 2026 | not energized capacity')
+          a.bar([0,1,2],[285,300,300],color=[green,green,orange],width=.56);a.set_xticks([0,1,2],['Sealy\nFinal Base Load','Brazoria\nFinal Base Load','Brazoria additional\nStudied load']);a.set(ylim=(0,360),ylabel='Gross capacity (MW)');a.grid(axis='y',alpha=.18);a.set_axisbelow(True)
+          for i,v in enumerate([285,300,300]):a.text(i,v+9,f'{v} MW',ha='center',fontweight='bold')
+          finish(f,'bv-58735-capacity')
+          f,a=begin('CleanSpark: reported Bitcoin holdings','Two reported treasury snapshots | BTC','Source: CleanSpark, Sept. 30 and Dec. 15, 2026 | not a sales reconciliation')
+          a.plot([0,1],[13530,7543],color=green,lw=4,marker='o',ms=11);a.set_xticks([0,1],['Sept. 30, 2026','Dec. 15, 2026']);a.set(xlim=(-.25,1.25),ylim=(0,16000),ylabel='Bitcoin held (BTC)');a.grid(axis='y',alpha=.18)
+          for i,v in enumerate([13530,7543]):a.text(i,v+650,f'{v:,} BTC',ha='center',fontweight='bold')
+          finish(f,'bv-58735-treasury')
+          f,a=begin('AI agent identity lineage','Conceptual relationships in proposed identity discovery','Source: Palo Alto Networks, Dec. 17, 2026 | conceptual, not a deployed topology')
+          a.axis('off');a.set(xlim=(0,10),ylim=(0,5))
+          nodes=[(1.1,2.5,'Employee'),(3.05,2.5,'AI agent'),(5.1,3.5,'Tools'),(5.1,1.5,'Credentials'),(7.8,2.5,'Applications /\nresources')]
+          for s,t in [(0,1),(1,2),(1,3),(2,4),(3,4)]:
+              x,y,_=nodes[s];xx,yy,_=nodes[t];a.annotate('',xy=(xx,yy),xytext=(x,y),arrowprops={'arrowstyle':'->','color':neutral,'lw':2,'shrinkA':42,'shrinkB':44})
+          for x,y,label in nodes:a.text(x,y,label,ha='center',va='center',fontsize=15,fontweight='bold',bbox={'boxstyle':'round,pad=.6','facecolor':'#263226','edgecolor':green,'linewidth':1.7})
+          finish(f,'bv-58736-lineage')
+          files=sorted(Path('.').glob('bv-*.webp'))
+          sheet=Image.new('RGB',(1200,340*((len(files)+1)//2)),'#222')
+          for i,n in enumerate(files):
+              data=n.read_bytes();im=Image.open(n).convert('RGB');y=im.height-76
+              assert im.crop((16,y,196,y+60)).tobytes()==mark.tobytes()
+              sheet.paste(ImageOps.contain(im,(600,340)),((i%2)*600,(i//2)*340))
+              print('BV_META '+json.dumps({'name':str(n),'size':im.size,'sha256':hashlib.sha256(data).hexdigest(),'mark_match':True}),flush=True)
+              enc=base64.b64encode(data).decode()
+              for k in range(0,len(enc),3000):print('BV_B64 '+str(n)+' '+str(k//3000)+' '+enc[k:k+3000],flush=True)
+          b=io.BytesIO();sheet.save(b,'JPEG',quality=80);print('CONTACT_B64 '+base64.b64encode(b.getvalue()).decode(),flush=True)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bv-58734-58736-assets
+          path: bv-*.webp
+  players:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests playwright
+      - run: python -m playwright install --with-deps chromium
+      - run: |
+          python - <<'PY'
+          import requests
+          from playwright.sync_api import sync_playwright
+          with sync_playwright() as p:
+              b=p.chromium.launch(args=['--autoplay-policy=no-user-gesture-required'])
+              for v in ['bzwPZD1w7UY','I57V-HVo_4E','1xhTs25oFAA']:
+                  try:
+                      r=requests.get('https://www.youtube.com/oembed',params={'url':'https://www.youtube.com/watch?v='+v,'format':'json'},timeout=20);print('OEMBED',v,r.status_code,r.text[:500],flush=True)
+                  except Exception as e:print('OEMBED_ERROR',v,str(e))
+                  for w in [1280,390]:
+                      pg=b.new_page(viewport={'width':w,'height':800})
+                      try:
+                          pg.goto('https://www.youtube.com/embed/'+v+'?autoplay=1&mute=1',wait_until='domcontentloaded',timeout=30000);pg.wait_for_timeout(5000)
+                          def state():return [x.evaluate("(v)=>({time:v.currentTime,ready:v.readyState,width:v.videoWidth,audio:v.webkitAudioDecodedByteCount})") for f in pg.frames for x in f.locator('video').all()]
+                          a=state();pg.wait_for_timeout(3500);print('PLAYER',v,w,a,state(),flush=True)
+                      except Exception as e:print('PLAYER_ERROR',v,w,str(e),flush=True)
+                      finally:pg.close()
+              b.close()
+          PY
