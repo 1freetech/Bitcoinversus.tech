@@ -1,0 +1,71 @@
+name: BV 58219 photo and chart repair
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/bv-58219-assets-repair.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  assets:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests pillow matplotlib
+      - run: |
+          python - <<'PY'
+          import requests,io,hashlib,base64,json,urllib.parse
+          from PIL import Image,ImageOps
+          import matplotlib
+          matplotlib.use('Agg')
+          import matplotlib.pyplot as plt
+          from pathlib import Path
+          def get(u):
+              r=requests.get(u,headers={'User-Agent':'BitcoinVersus editorial media QA/1.0 (bitcoinversus.tech)'},timeout=40);r.raise_for_status();return r.content
+          raw=get('https://bitcoinversus.tech/wp-content/uploads/2026/11/bitcoinversus-neon-green-black-watermark.png')
+          assert hashlib.sha256(raw).hexdigest()=='2bcd079133f8132731679e12769a855759e117be268fb8e6153f7ee888827248'
+          mark=Image.open(io.BytesIO(raw)).convert('RGB').resize((180,60),Image.Resampling.LANCZOS)
+          def save(im,name):
+              im.paste(mark,(16,im.height-76))
+              im.save(name+'.webp','WEBP',lossless=True,method=6)
+          photos=[('bv-58219-cover','https://upload.wikimedia.org/wikipedia/commons/3/31/Bitcoin_Cryptocurrency_Security.jpg',630),('bv-58219-body','https://live.staticflickr.com/65535/52687474922_57a4ff8b87_o.jpg',800)]
+          for name,file,h in photos:
+              try:
+                  im=Image.open(io.BytesIO(get(file))).convert('RGB')
+                  im=ImageOps.fit(im,(1200,h-90),Image.Resampling.LANCZOS)
+                  canvas=Image.new('RGB',(1200,h),'#121712');canvas.paste(im,(0,0));save(canvas,name)
+              except Exception as e:print('PHOTO_ERROR',name,str(e),flush=True)
+          plt.rcParams.update({'font.family':'DejaVu Sans','font.size':15,'text.color':'#f1f1f1','axes.labelcolor':'#ddd','xtick.color':'#ddd','ytick.color':'#ddd','axes.facecolor':'#121712','figure.facecolor':'#121712','axes.edgecolor':'#777'})
+          f,a=plt.subplots(figsize=(12,6.8),dpi=100);f.subplots_adjust(left=.08,right=.65,top=.78,bottom=.18)
+          f.text(.5,.92,'Samsung Texas investment plan',ha='center',fontsize=24,fontweight='bold')
+          f.text(.5,.85,'Up to $133 billion | announced December 16, 2026',ha='center',fontsize=14,color='#ddd')
+          wedges,_,_=a.pie([75,58],colors=['#39ff14','#c1c7c3'],startangle=90,wedgeprops={'width':.44,'edgecolor':'#121712'},autopct='%1.1f%%',pctdistance=.76,textprops={'color':'#101710','fontweight':'bold','fontsize':15})
+          a.legend(wedges,['Three new fabs: ~$75B','Other portions of plan: ~$58B'],loc='center left',bbox_to_anchor=(.98,.5),frameon=False,labelcolor='#eee',fontsize=12)
+          f.text(.98,.035,'Source: Samsung announcement and Reuters | planned, not spent',ha='right',fontsize=10,color='#ccc')
+          b=io.BytesIO();f.savefig(b,format='png',dpi=100);plt.close(f);b.seek(0);save(Image.open(b).convert('RGB'),'bv-58218-donut')
+          # Qualitative evidence checklist: counts based solely on the paper provenance, not performance metrics.
+          f,a=plt.subplots(figsize=(12,6.8),dpi=100);f.subplots_adjust(left=.22,right=.94,top=.75,bottom=.20)
+          f.text(.5,.92,'Evidence status of the cryptography preprint',ha='center',fontsize=22,fontweight='bold')
+          f.text(.5,.85,'Author-reported evidence status | December 16, 2026',ha='center',fontsize=14,color='#ddd')
+          a.bar([0,1],[1,0],color=['#39ff14','#c1c7c3'],width=.5);a.set_ylim(0,1.25);a.set_yticks([0,1],['Not established','Reported']);a.set_xticks([0,1],['Theoretical claim','Human review of full work']);a.tick_params(axis='x',labelsize=12);a.tick_params(axis='y',labelsize=12);a.grid(axis='y',alpha=.18);a.set_axisbelow(True)
+          a.text(0,1.04,'Reported',ha='center',color='#ddd');a.text(1,.05,'Not established',ha='center',color='#ddd')
+          f.text(.98,.035,'Source: Hexagon preprint provenance | status, not a measured attack',ha='right',fontsize=10,color='#ccc')
+          b=io.BytesIO();f.savefig(b,format='png',dpi=100);plt.close(f);b.seek(0);save(Image.open(b).convert('RGB'),'bv-58219-evidence')
+          files=sorted(Path('.').glob('bv-*.webp'))
+          sheet=Image.new('RGB',(1200,340*((len(files)+1)//2)),'#222')
+          for i,n in enumerate(files):
+              data=n.read_bytes();im=Image.open(n).convert('RGB');y=im.height-76
+              assert im.crop((16,y,196,y+60)).tobytes()==mark.tobytes()
+              sheet.paste(ImageOps.contain(im,(600,340)),((i%2)*600,(i//2)*340))
+              print('BV_META '+json.dumps({'name':str(n),'size':im.size,'sha256':hashlib.sha256(data).hexdigest(),'mark_match':True}),flush=True)
+              enc=base64.b64encode(data).decode()
+              for k in range(0,len(enc),3000):print('BV_B64 '+str(n)+' '+str(k//3000)+' '+enc[k:k+3000],flush=True)
+          b=io.BytesIO();sheet.save(b,'JPEG',quality=80);print('CONTACT_B64 '+base64.b64encode(b.getvalue()).decode(),flush=True)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bv-58219-repair-assets
+          path: bv-*.webp
