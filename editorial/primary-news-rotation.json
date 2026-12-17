@@ -63,37 +63,37 @@
     "preflight_qa_run": 50012207228
   },
   "last_confirmed_publication": {
-    "category_number": 1,
-    "category": "Bitcoin Mining",
-    "wordpress_id": 57311,
-    "title": "Sixteen Avalon Q Bitcoin Miners Help Heat a Finnish Tulip Greenhouse",
-    "url": "https://bitcoinversus.tech/2026/12/17/canaan-avalon-q-finnish-tulip-greenhouse-heat-recovery-december-2026/",
-    "archive": "archive/2026/12/2026-12-17-v165-primary-29-1-56985-57303-57304-57305-57311-published.json",
-    "archive_blob": "2130c10d97931e37eacb66dc1a0d7d74e09c98ec",
+    "category_number": 2,
+    "category": "Bitcoin",
+    "wordpress_id": 57312,
+    "title": "Bitcoin Core 31.4 Release Candidate Updates Peer Connectivity and Network Seeds",
+    "url": "https://bitcoinversus.tech/2026/12/17/bitcoin-core-31-4rc1-peer-connectivity-network-seeds-december-2026/",
+    "archive": "archive/2026/12/2026-12-17-v165-primary-0-2-57310-57312-published.json",
+    "archive_blob": "922048297f426fff1aa4d17c7b7e8cb76022636a",
     "archive_exact_readback": true,
-    "status": "Published and independently verified with explicitly authorized functional QA exceptions",
+    "status": "Published and independently verified with explicitly authorized QA exceptions",
     "verification": {
       "wordpress_status": "publish",
       "signed_out_http": 200,
       "canonical_match": true,
-      "featured_media": 57341,
+      "post_id_present": true,
+      "featured_media": 57330,
       "three_repository_archives_verified": true,
       "hosted_watermark_exact": true,
-      "preflight_qa_run": 50012207228,
-      "exact_draft_body_and_cover": true
+      "public_qa_run": 50019756210
     },
     "limitations": [
-      "Actual embedded video playback not verified: Vimeo security restriction and four YouTube sign-in challenges.",
-      "English audio not independently verified.",
-      "Native social interaction not independently verified; Reddit direct requests returned HTTP 403.",
-      "Exhaustive historical perceptual image similarity not verified.",
-      "Full responsive visual and interaction QA not verified."
+      "Final selected videos 0/3 playback advancement in tested runners; actual English audio unverified",
+      "57310 originating Reddit HTTP 403; native interaction unverified; 57312 contextual Reddit native interaction not verified",
+      "Canaan X oEmbed metadata valid, actual native interaction unverified",
+      "Actual public mobile/desktop responsive and accessibility verification pending publication; not a passed gate",
+      "Historical full cover near-duplicate clearance not exhaustive"
     ],
-    "editor_authorization": "Explicitly authorize the outstanding video playback, English audio, social interaction, historical image similarity and responsive visual QA exceptions for drafts #56985, #57303, #57304, #57305 and #57311. Publish all five now under v16.5 FULL, independently verify publication, synchronize all three final archives and advance the primary rotation to #2."
+    "editor_authorization": "Publish drafts #57310–57312 now with explicitly authorized outstanding playback, English audio, social interaction, historical image similarity and responsive QA exceptions. Independently verify publication, synchronize all three final archives and reconcile the primary rotation to #3."
   },
   "next_category": {
-    "number": 2,
-    "name": "Bitcoin"
+    "number": 3,
+    "name": "Cryptocurrency"
   },
   "history": [
     {
@@ -10146,33 +10146,91 @@
       "editor_authorization": "Explicitly authorize the outstanding video playback, English audio, social interaction, historical image similarity and responsive visual QA exceptions for drafts #56985, #57303, #57304, #57305 and #57311. Publish all five now under v16.5 FULL, independently verify publication, synchronize all three final archives and advance the primary rotation to #2."
     },
     {
+      "category_number": 0,
+      "category": "Bitaxe / At-Home Mining",
+      "wordpress_id": 57310,
+      "title": "Home Bitaxe Miner Moves Two Gammas to a Self-Hosted Miningcore Pool",
+      "url": "https://bitcoinversus.tech/2026/12/17/bitaxe-gamma-self-hosted-miningcore-pool-december-2026/",
+      "archive": "archive/2026/12/2026-12-17-v165-primary-0-2-57310-57312-published.json",
+      "archive_blob": "922048297f426fff1aa4d17c7b7e8cb76022636a",
+      "archive_exact_readback": true,
+      "status": "Published and independently verified with explicitly authorized QA exceptions",
+      "verification": {
+        "wordpress_status": "publish",
+        "signed_out_http": 200,
+        "canonical_match": true,
+        "post_id_present": true,
+        "featured_media": 57332,
+        "three_repository_archives_verified": true,
+        "hosted_watermark_exact": true,
+        "public_qa_run": 50019756210
+      },
+      "limitations": [
+        "Final selected videos 0/3 playback advancement in tested runners; actual English audio unverified",
+        "57310 originating Reddit HTTP 403; native interaction unverified; 57312 contextual Reddit native interaction not verified",
+        "Canaan X oEmbed metadata valid, actual native interaction unverified",
+        "Actual public mobile/desktop responsive and accessibility verification pending publication; not a passed gate",
+        "Historical full cover near-duplicate clearance not exhaustive"
+      ],
+      "editor_authorization": "Publish drafts #57310–57312 now with explicitly authorized outstanding playback, English audio, social interaction, historical image similarity and responsive QA exceptions. Independently verify publication, synchronize all three final archives and reconcile the primary rotation to #3."
+    },
+    {
       "category_number": 1,
       "category": "Bitcoin Mining",
       "wordpress_id": 57311,
       "title": "Sixteen Avalon Q Bitcoin Miners Help Heat a Finnish Tulip Greenhouse",
       "url": "https://bitcoinversus.tech/2026/12/17/canaan-avalon-q-finnish-tulip-greenhouse-heat-recovery-december-2026/",
-      "archive": "archive/2026/12/2026-12-17-v165-primary-29-1-56985-57303-57304-57305-57311-published.json",
-      "archive_blob": "2130c10d97931e37eacb66dc1a0d7d74e09c98ec",
+      "archive": "archive/2026/12/2026-12-17-v165-primary-0-2-57310-57312-published.json",
+      "archive_blob": "922048297f426fff1aa4d17c7b7e8cb76022636a",
       "archive_exact_readback": true,
-      "status": "Published and independently verified with explicitly authorized functional QA exceptions",
+      "status": "Published and independently verified with explicitly authorized QA exceptions",
       "verification": {
         "wordpress_status": "publish",
         "signed_out_http": 200,
         "canonical_match": true,
+        "post_id_present": true,
         "featured_media": 57341,
         "three_repository_archives_verified": true,
         "hosted_watermark_exact": true,
-        "preflight_qa_run": 50012207228,
-        "exact_draft_body_and_cover": true
+        "public_qa_run": 50019756210
       },
       "limitations": [
-        "Actual embedded video playback not verified: Vimeo security restriction and four YouTube sign-in challenges.",
-        "English audio not independently verified.",
-        "Native social interaction not independently verified; Reddit direct requests returned HTTP 403.",
-        "Exhaustive historical perceptual image similarity not verified.",
-        "Full responsive visual and interaction QA not verified."
+        "Final selected videos 0/3 playback advancement in tested runners; actual English audio unverified",
+        "57310 originating Reddit HTTP 403; native interaction unverified; 57312 contextual Reddit native interaction not verified",
+        "Canaan X oEmbed metadata valid, actual native interaction unverified",
+        "Actual public mobile/desktop responsive and accessibility verification pending publication; not a passed gate",
+        "Historical full cover near-duplicate clearance not exhaustive"
       ],
-      "editor_authorization": "Explicitly authorize the outstanding video playback, English audio, social interaction, historical image similarity and responsive visual QA exceptions for drafts #56985, #57303, #57304, #57305 and #57311. Publish all five now under v16.5 FULL, independently verify publication, synchronize all three final archives and advance the primary rotation to #2."
+      "editor_authorization": "Publish drafts #57310–57312 now with explicitly authorized outstanding playback, English audio, social interaction, historical image similarity and responsive QA exceptions. Independently verify publication, synchronize all three final archives and reconcile the primary rotation to #3."
+    },
+    {
+      "category_number": 2,
+      "category": "Bitcoin",
+      "wordpress_id": 57312,
+      "title": "Bitcoin Core 31.4 Release Candidate Updates Peer Connectivity and Network Seeds",
+      "url": "https://bitcoinversus.tech/2026/12/17/bitcoin-core-31-4rc1-peer-connectivity-network-seeds-december-2026/",
+      "archive": "archive/2026/12/2026-12-17-v165-primary-0-2-57310-57312-published.json",
+      "archive_blob": "922048297f426fff1aa4d17c7b7e8cb76022636a",
+      "archive_exact_readback": true,
+      "status": "Published and independently verified with explicitly authorized QA exceptions",
+      "verification": {
+        "wordpress_status": "publish",
+        "signed_out_http": 200,
+        "canonical_match": true,
+        "post_id_present": true,
+        "featured_media": 57330,
+        "three_repository_archives_verified": true,
+        "hosted_watermark_exact": true,
+        "public_qa_run": 50019756210
+      },
+      "limitations": [
+        "Final selected videos 0/3 playback advancement in tested runners; actual English audio unverified",
+        "57310 originating Reddit HTTP 403; native interaction unverified; 57312 contextual Reddit native interaction not verified",
+        "Canaan X oEmbed metadata valid, actual native interaction unverified",
+        "Actual public mobile/desktop responsive and accessibility verification pending publication; not a passed gate",
+        "Historical full cover near-duplicate clearance not exhaustive"
+      ],
+      "editor_authorization": "Publish drafts #57310–57312 now with explicitly authorized outstanding playback, English audio, social interaction, historical image similarity and responsive QA exceptions. Independently verify publication, synchronize all three final archives and reconcile the primary rotation to #3."
     }
   ],
   "supplemental_publications": [
@@ -12739,7 +12797,7 @@
     "rule": "No company is categorically excluded, including AWS and Amazon. Historical exclusion records remain factual."
   },
   "direction": "ascending",
-  "rotation_status": "Verified publication and exact three-repository archival through #1; next #2 Bitcoin. Explicitly authorized functional QA exceptions remain open.",
+  "rotation_status": "Primary slots #0–2 published and independently verified; exact final archives verified across all three repositories; next #3 Cryptocurrency on explicit editor instruction. Prior cursor #2 reconciled by editor-directed reset; no implied verification of intervening slots #29–31. Authorized QA exceptions remain open.",
   "editor_cursor_resets": [
     {
       "date": "2026-12-13",
@@ -12799,6 +12857,27 @@
       "direction": "ascending",
       "history_preserved": true,
       "interpretation": "Explicit new pass #31 → #0–8; preserve previous cycle and unrelated cursors."
+    },
+    {
+      "date": "2026-12-17",
+      "previous_cursor": {
+        "number": 2,
+        "name": "Bitcoin"
+      },
+      "next_category": {
+        "number": 3,
+        "name": "Cryptocurrency"
+      },
+      "reason": "Explicit editor-directed reconciliation following verified publication and three-repository archival of slots #0–2",
+      "wordpress_ids": [
+        57310,
+        57311,
+        57312
+      ],
+      "archive": "archive/2026/12/2026-12-17-v165-primary-0-2-57310-57312-published.json",
+      "archive_blob": "922048297f426fff1aa4d17c7b7e8cb76022636a",
+      "intervening_slots": "No claim that #29–31 were independently reconciled in this operation",
+      "editor_authorization": "Publish drafts #57310–57312 now with explicitly authorized outstanding playback, English audio, social interaction, historical image similarity and responsive QA exceptions. Independently verify publication, synchronize all three final archives and reconcile the primary rotation to #3."
     }
   ]
 }
