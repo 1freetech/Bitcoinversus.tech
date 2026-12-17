@@ -60,35 +60,72 @@
       "name": "AI Hardware & GPUs"
     },
     "predecessor_cover_retest_run": 49996018548,
-    "preflight_qa_run": 50021718695
+    "preflight_qa_run": 50021718695,
+    "latest_v167_batch": {
+      "date": "2026-12-17",
+      "slots": [
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "wordpress_ids": [
+        57922,
+        57923,
+        57924,
+        57925,
+        57414
+      ],
+      "archive": "archive/2026/12/2026-12-17-v167-primary-12-16-57922-57923-57924-57925-57414-published.json",
+      "archive_blob": "a0d0a945953987738a1a387babbc09212dea1a0a",
+      "three_repository_exact_readback": true,
+      "canonical_assets_preserved": 11,
+      "horizontal_bar_count": 0,
+      "previous_next": {
+        "number": 14,
+        "name": "Energy & Power"
+      },
+      "next": {
+        "number": 17,
+        "name": "Mechanical & Industrial Engineering"
+      },
+      "public_browser_verified": true,
+      "editor_authorization": "Explicitly authorize the disclosed outstanding functional QA exceptions for drafts #57924, #57925 and #57414. Preserve all 11 verified canonical assets, publish the remaining three, independently verify all five publications, synchronize all three final archives and advance primary rotation to #17 under v16.7 FULL. Zero horizontal bar charts."
+    }
   },
   "last_confirmed_publication": {
-    "category_number": 13,
-    "category": "Robotics & Automation",
-    "wordpress_id": 57923,
-    "title": "Agility Robotics Reports Eight New Facility Deployment Agreements and a 40-Prospect Commercial Pipeline",
-    "url": "https://bitcoinversus.tech/2026/12/17/agility-robotics-eight-facility-deployment-agreements-40-prospects-december-2026/",
-    "archive": "archive/2026/12/2026-12-17-v167-primary-12-13-57922-57923-published.json",
-    "archive_blob": "5e465488923580865fecf5b85d14d26ed8d90990",
+    "category_number": 16,
+    "category": "Electrical Engineering",
+    "wordpress_id": 57414,
+    "title": "Infineon Introduces Two 650 V Gate Driver ICs With Integrated Short-Circuit Protection",
+    "url": "https://bitcoinversus.tech/2026/12/17/infineon-eicedriver-650v-desat-2edl2582f65-2edl2504f65-december-2026/",
+    "archive": "archive/2026/12/2026-12-17-v167-primary-12-16-57922-57923-57924-57925-57414-published.json",
+    "archive_blob": "a0d0a945953987738a1a387babbc09212dea1a0a",
     "archive_exact_readback": true,
-    "status": "Published and independently verified via WordPress with explicitly authorized QA exceptions",
+    "status": "Published and independently verified via WordPress and public browser with explicitly authorized functional QA exceptions",
     "verification": {
       "wordpress_status": "publish",
-      "featured_media": 57932,
+      "public_browser_rendered": true,
+      "canonical_match": true,
+      "article_heading_match": true,
+      "admin_bar_present": false,
+      "featured_media": 57467,
+      "article_assets_loaded": true,
       "three_repository_archives_verified": true,
-      "hosted_watermark_exact": true
+      "hosted_watermark_exact": true,
+      "prior_hosted_asset_qa_run": 50046613100
     },
     "limitations": [
-      "Video playback and English audio unverified",
-      "Native social interaction unverified",
-      "Exhaustive historical image similarity unverified",
-      "Responsive visual verification and signed-out HTTP not independently verified"
+      "Actual YouTube video playback and spoken-English audio were not independently tested successfully; YouTube player and embed metadata render in public pages.",
+      "Reddit iframe and discussion headings rendered in public browser; native social interaction not independently tested.",
+      "Exhaustive historical cover similarity and complete responsive visual/interaction QA remain unverified."
     ],
-    "editor_authorization": "Explicitly authorize the disclosed outstanding QA exceptions for drafts #57922 and #57923. Publish both now, independently verify publication, synchronize all three final archives and advance the primary rotation to #14."
+    "editor_authorization": "Explicitly authorize the disclosed outstanding functional QA exceptions for drafts #57924, #57925 and #57414. Preserve all 11 verified canonical assets, publish the remaining three, independently verify all five publications, synchronize all three final archives and advance primary rotation to #17 under v16.7 FULL. Zero horizontal bar charts."
   },
   "next_category": {
-    "number": 14,
-    "name": "Energy & Power"
+    "number": 17,
+    "name": "Mechanical & Industrial Engineering"
   },
   "history": [
     {
@@ -10507,7 +10544,30 @@
         "Exhaustive historical image similarity unverified",
         "Responsive visual verification and signed-out HTTP not independently verified"
       ],
-      "editor_authorization": "Explicitly authorize the disclosed outstanding QA exceptions for drafts #57922 and #57923. Publish both now, independently verify publication, synchronize all three final archives and advance the primary rotation to #14."
+      "editor_authorization": "Explicitly authorize the disclosed outstanding QA exceptions for drafts #57922 and #57923. Publish both now, independently verify publication, synchronize all three final archives and advance the primary rotation to #14.",
+      "final_batch_reverification": {
+        "date": "2026-12-17",
+        "archive": "archive/2026/12/2026-12-17-v167-primary-12-16-57922-57923-57924-57925-57414-published.json",
+        "archive_blob": "a0d0a945953987738a1a387babbc09212dea1a0a",
+        "archive_exact_readback": true,
+        "verification": {
+          "wordpress_status": "publish",
+          "public_browser_rendered": true,
+          "canonical_match": true,
+          "article_heading_match": true,
+          "admin_bar_present": false,
+          "featured_media": 57930,
+          "article_assets_loaded": true,
+          "three_repository_archives_verified": true,
+          "hosted_watermark_exact": true,
+          "prior_hosted_asset_qa_run": 50046613100
+        },
+        "limitations": [
+          "Actual YouTube video playback and spoken-English audio were not independently tested successfully; YouTube player and embed metadata render in public pages.",
+          "Reddit iframe and discussion headings rendered in public browser; native social interaction not independently tested.",
+          "Exhaustive historical cover similarity and complete responsive visual/interaction QA remain unverified."
+        ]
+      }
     },
     {
       "category_number": 13,
@@ -10531,7 +10591,117 @@
         "Exhaustive historical image similarity unverified",
         "Responsive visual verification and signed-out HTTP not independently verified"
       ],
-      "editor_authorization": "Explicitly authorize the disclosed outstanding QA exceptions for drafts #57922 and #57923. Publish both now, independently verify publication, synchronize all three final archives and advance the primary rotation to #14."
+      "editor_authorization": "Explicitly authorize the disclosed outstanding QA exceptions for drafts #57922 and #57923. Publish both now, independently verify publication, synchronize all three final archives and advance the primary rotation to #14.",
+      "final_batch_reverification": {
+        "date": "2026-12-17",
+        "archive": "archive/2026/12/2026-12-17-v167-primary-12-16-57922-57923-57924-57925-57414-published.json",
+        "archive_blob": "a0d0a945953987738a1a387babbc09212dea1a0a",
+        "archive_exact_readback": true,
+        "verification": {
+          "wordpress_status": "publish",
+          "public_browser_rendered": true,
+          "canonical_match": true,
+          "article_heading_match": true,
+          "admin_bar_present": false,
+          "featured_media": 57932,
+          "article_assets_loaded": true,
+          "three_repository_archives_verified": true,
+          "hosted_watermark_exact": true,
+          "prior_hosted_asset_qa_run": 50046613100
+        },
+        "limitations": [
+          "Actual YouTube video playback and spoken-English audio were not independently tested successfully; YouTube player and embed metadata render in public pages.",
+          "Reddit iframe and discussion headings rendered in public browser; native social interaction not independently tested.",
+          "Exhaustive historical cover similarity and complete responsive visual/interaction QA remain unverified."
+        ]
+      }
+    },
+    {
+      "category_number": 14,
+      "category": "Energy & Power",
+      "wordpress_id": 57924,
+      "title": "AEP Plans Champion Substation and 138 kV Connections for Columbus’ South Side",
+      "url": "https://bitcoinversus.tech/2026/12/17/aep-ohio-champion-substation-138kv-livingston-south-side-december-2026/",
+      "archive": "archive/2026/12/2026-12-17-v167-primary-12-16-57922-57923-57924-57925-57414-published.json",
+      "archive_blob": "a0d0a945953987738a1a387babbc09212dea1a0a",
+      "archive_exact_readback": true,
+      "status": "Published and independently verified via WordPress and public browser with explicitly authorized functional QA exceptions",
+      "verification": {
+        "wordpress_status": "publish",
+        "public_browser_rendered": true,
+        "canonical_match": true,
+        "article_heading_match": true,
+        "admin_bar_present": false,
+        "featured_media": 57933,
+        "article_assets_loaded": true,
+        "three_repository_archives_verified": true,
+        "hosted_watermark_exact": true,
+        "prior_hosted_asset_qa_run": 50046613100
+      },
+      "limitations": [
+        "Actual YouTube video playback and spoken-English audio were not independently tested successfully; YouTube player and embed metadata render in public pages.",
+        "Reddit iframe and discussion headings rendered in public browser; native social interaction not independently tested.",
+        "Exhaustive historical cover similarity and complete responsive visual/interaction QA remain unverified."
+      ],
+      "editor_authorization": "Explicitly authorize the disclosed outstanding functional QA exceptions for drafts #57924, #57925 and #57414. Preserve all 11 verified canonical assets, publish the remaining three, independently verify all five publications, synchronize all three final archives and advance primary rotation to #17 under v16.7 FULL. Zero horizontal bar charts."
+    },
+    {
+      "category_number": 15,
+      "category": "Renewable Energy",
+      "wordpress_id": 57925,
+      "title": "Germany’s 10 MWp Bodenrode Solar Park Begins Supplying the Grid After Transformer Completion",
+      "url": "https://bitcoinversus.tech/2026/12/17/bodenrode-10-mwp-solar-park-grid-transformers-germany-december-2026/",
+      "archive": "archive/2026/12/2026-12-17-v167-primary-12-16-57922-57923-57924-57925-57414-published.json",
+      "archive_blob": "a0d0a945953987738a1a387babbc09212dea1a0a",
+      "archive_exact_readback": true,
+      "status": "Published and independently verified via WordPress and public browser with explicitly authorized functional QA exceptions",
+      "verification": {
+        "wordpress_status": "publish",
+        "public_browser_rendered": true,
+        "canonical_match": true,
+        "article_heading_match": true,
+        "admin_bar_present": false,
+        "featured_media": 57935,
+        "article_assets_loaded": true,
+        "three_repository_archives_verified": true,
+        "hosted_watermark_exact": true,
+        "prior_hosted_asset_qa_run": 50046613100
+      },
+      "limitations": [
+        "Actual YouTube video playback and spoken-English audio were not independently tested successfully; YouTube player and embed metadata render in public pages.",
+        "Reddit iframe and discussion headings rendered in public browser; native social interaction not independently tested.",
+        "Exhaustive historical cover similarity and complete responsive visual/interaction QA remain unverified."
+      ],
+      "editor_authorization": "Explicitly authorize the disclosed outstanding functional QA exceptions for drafts #57924, #57925 and #57414. Preserve all 11 verified canonical assets, publish the remaining three, independently verify all five publications, synchronize all three final archives and advance primary rotation to #17 under v16.7 FULL. Zero horizontal bar charts."
+    },
+    {
+      "category_number": 16,
+      "category": "Electrical Engineering",
+      "wordpress_id": 57414,
+      "title": "Infineon Introduces Two 650 V Gate Driver ICs With Integrated Short-Circuit Protection",
+      "url": "https://bitcoinversus.tech/2026/12/17/infineon-eicedriver-650v-desat-2edl2582f65-2edl2504f65-december-2026/",
+      "archive": "archive/2026/12/2026-12-17-v167-primary-12-16-57922-57923-57924-57925-57414-published.json",
+      "archive_blob": "a0d0a945953987738a1a387babbc09212dea1a0a",
+      "archive_exact_readback": true,
+      "status": "Published and independently verified via WordPress and public browser with explicitly authorized functional QA exceptions",
+      "verification": {
+        "wordpress_status": "publish",
+        "public_browser_rendered": true,
+        "canonical_match": true,
+        "article_heading_match": true,
+        "admin_bar_present": false,
+        "featured_media": 57467,
+        "article_assets_loaded": true,
+        "three_repository_archives_verified": true,
+        "hosted_watermark_exact": true,
+        "prior_hosted_asset_qa_run": 50046613100
+      },
+      "limitations": [
+        "Actual YouTube video playback and spoken-English audio were not independently tested successfully; YouTube player and embed metadata render in public pages.",
+        "Reddit iframe and discussion headings rendered in public browser; native social interaction not independently tested.",
+        "Exhaustive historical cover similarity and complete responsive visual/interaction QA remain unverified."
+      ],
+      "editor_authorization": "Explicitly authorize the disclosed outstanding functional QA exceptions for drafts #57924, #57925 and #57414. Preserve all 11 verified canonical assets, publish the remaining three, independently verify all five publications, synchronize all three final archives and advance primary rotation to #17 under v16.7 FULL. Zero horizontal bar charts."
     }
   ],
   "supplemental_publications": [
@@ -13214,7 +13384,7 @@
     "rule": "No company is categorically excluded, including AWS and Amazon. Historical exclusion records remain factual."
   },
   "direction": "ascending",
-  "rotation_status": "Verified WordPress publication and exact three-repository archival through #13; next #14 Energy & Power. Authorized QA exceptions remain open.",
+  "rotation_status": "v16.7 FULL: primary slots #12–16 published and independently verified in WordPress and public browser, exact three-repository final archive confirmed; next #17 Mechanical & Industrial Engineering. Explicitly authorized functional QA exceptions remain open. Zero horizontal bar charts.",
   "editor_cursor_resets": [
     {
       "date": "2026-12-13",
