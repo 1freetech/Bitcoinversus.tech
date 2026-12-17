@@ -1,0 +1,25 @@
+name: v16.1 predecessor 56726 cover retest
+on:
+  push:
+    paths: ['.github/workflows/bv-v161-56726-cover-retest.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - run: pip install requests pillow
+      - run: |
+          python -u - <<'PY'
+          import requests,io,json
+          from PIL import Image
+          def get(u):
+              r=requests.get(u,headers={'User-Agent':'BitcoinVersus.tech editorial QA'},timeout=20);r.raise_for_status();return r
+          r=get('https://bitcoinversus.tech/wp-content/uploads/2026/12/bv-56726-cover-v161-canonical.webp')
+          im=Image.open(io.BytesIO(r.content)).convert('RGB')
+          logo=Image.open(io.BytesIO(get('https://bitcoinversus.tech/wp-content/uploads/2026/11/bitcoinversus-neon-green-black-watermark.png').content)).convert('RGB').resize((180,60),Image.Resampling.LANCZOS)
+          w,h=im.size;ok=im.crop((16,h-76,196,h-16)).tobytes()==logo.tobytes()
+          print('RETEST',json.dumps(dict(id=56726,http=r.status_code,dimensions=[w,h],watermark_exact=ok)),flush=True)
+          assert [w,h]==[1200,630] and ok
+          PY
