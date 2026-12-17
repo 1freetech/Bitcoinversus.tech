@@ -1,0 +1,35 @@
+name: v16.1 repair four covers hosted and public QA
+on:
+  push:
+    paths: ['.github/workflows/bv-v161-repair-56795-56801-qa.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: pip install requests pillow beautifulsoup4
+      - run: |
+          python -u - <<'PY'
+          import requests,hashlib,io,json,concurrent.futures
+          from PIL import Image
+          from bs4 import BeautifulSoup
+          ua={'User-Agent':'BitcoinVersus.tech editorial QA (https://bitcoinversus.tech/)'}
+          def get(u):
+              r=requests.get(u,headers=ua,timeout=25);r.raise_for_status();return r
+          base='https://raw.githubusercontent.com/1freetech/Bitcoinversus.tech/bv-v161-repair-56795-56801-media/'
+          rows=get(base+'qa/assets/v161-repair-56795-56801/manifest.json').json()
+          logo=Image.open(io.BytesIO(get('https://bitcoinversus.tech/wp-content/uploads/2026/11/bitcoinversus-neon-green-black-watermark.png').content)).convert('RGB').resize((180,60),Image.Resampling.LANCZOS)
+          slugs={56795:'palit-rtx-spark-n1x-mini-pc-128gb-unified-memory-december-2026',56797:'opelika-technology-overlay-district-53499-acres-data-center-hearing-december-2026',56799:'edge-fiber-e-vergent-edge-broadband-wisconsin-illinois-december-2026',56801:'oracle-virtualbox-7224-december-2026-security-maintenance-release'}
+          def verify(m):
+              id=m['id'];u=f'https://bitcoinversus.tech/wp-content/uploads/2026/12/bv-{id}-repair-cover.webp'
+              r=get(u);im=Image.open(io.BytesIO(r.content)).convert('RGB');w,h=im.size
+              p='https://bitcoinversus.tech/2026/12/16/'+slugs[id]+'/'
+              res=get(p);s=BeautifulSoup(res.content,'html.parser');c=s.find('link',rel='canonical');h1=s.find('h1')
+              d=dict(id=id,media_http=r.status_code,dimensions=[w,h],exact_bytes=hashlib.sha256(r.content).hexdigest()==m['sha256'],watermark_exact=im.crop((16,h-76,196,h-16)).tobytes()==logo.tobytes(),public_http=res.status_code,canonical=c.get('href') if c else None,headline=h1.get_text(' ',strip=True) if h1 else None,cover_markup=f'bv-{id}-repair-cover' in res.text)
+              print('REPAIR',json.dumps(d),flush=True)
+              return d
+          with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool: results=list(pool.map(verify,rows))
+          assert len(results)==4 and all(d['dimensions']==[1200,630] and d['exact_bytes'] and d['watermark_exact'] and d['cover_markup'] and d['public_http']==200 for d in results)
+          PY
