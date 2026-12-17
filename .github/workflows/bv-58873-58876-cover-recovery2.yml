@@ -1,0 +1,50 @@
+name: BV lineup 003 alternate thumbnail cover recovery
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/bv-58873-58876-cover-recovery2.yml']
+permissions:
+  contents: read
+jobs:
+  assets:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests pillow matplotlib
+      - run: |
+          python - <<'PY'
+          import requests,io,hashlib,base64,json,urllib.parse
+          from PIL import Image,ImageOps
+          import matplotlib
+          matplotlib.use('Agg')
+          import matplotlib.pyplot as plt
+          from pathlib import Path
+          def get(u):
+              r=requests.get(u,headers={'User-Agent':'BitcoinVersus editorial media QA/1.0 (bitcoinversus.tech)'},timeout=30);r.raise_for_status();return r.content
+          raw=get('https://bitcoinversus.tech/wp-content/uploads/2026/11/bitcoinversus-neon-green-black-watermark.png')
+          assert hashlib.sha256(raw).hexdigest()=='2bcd079133f8132731679e12769a855759e117be268fb8e6153f7ee888827248'
+          mark=Image.open(io.BytesIO(raw)).convert('RGB').resize((180,60),Image.Resampling.LANCZOS)
+          def save(im,name):
+              im.paste(mark,(16,im.height-76));im.save(name+'.webp','WEBP',lossless=True,method=6)
+          photos=[('bv-58873-cover-final','Power lines PGA Pkway Frisco, Texas.jpg',630),('bv-58874-cover','https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Sewer_robot.jpg/1280px-Sewer_robot.jpg',630),('bv-58874-body','https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Bominwell_electric_pipeline_inspection_robot.jpg/1280px-Bominwell_electric_pipeline_inspection_robot.jpg',800),('bv-58876-cover','https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Computer_developer.jpg/1280px-Computer_developer.jpg',630)]
+          for name,file,h in photos:
+              try:
+                  im=ImageOps.exif_transpose(Image.open(io.BytesIO(get(file if file.startswith('https://') else 'https://commons.wikimedia.org/wiki/Special:FilePath/'+urllib.parse.quote(file))))).convert('RGB')
+                  if name=='bv-58873-cover-final' and im.width>im.height: im=im.rotate(90,expand=True)
+                  im=ImageOps.fit(im,(1200,h-90),Image.Resampling.LANCZOS,centering=(0.5,0.6))
+                  canvas=Image.new('RGB',(1200,h),'#121712');canvas.paste(im,((1200-im.width)//2,(h-90-im.height)//2));save(canvas,name)
+              except Exception as e:print('PHOTO_ERROR',name,str(e),flush=True)
+          files=sorted(Path('.').glob('bv-*.webp'))
+          sheet=Image.new('RGB',(1200,340*((len(files)+1)//2)),'#222')
+          for i,n in enumerate(files):
+              data=n.read_bytes();im=Image.open(n).convert('RGB');y=im.height-76
+              assert im.crop((16,y,196,y+60)).tobytes()==mark.tobytes()
+              sheet.paste(ImageOps.contain(im,(600,340)),((i%2)*600,(i//2)*340))
+              print('BV_META '+json.dumps({'name':str(n),'size':im.size,'sha256':hashlib.sha256(data).hexdigest(),'mark_match':True}),flush=True)
+              enc=base64.b64encode(data).decode()
+              for k in range(0,len(enc),3000):print('BV_B64 '+str(n)+' '+str(k//3000)+' '+enc[k:k+3000],flush=True)
+          b=io.BytesIO();sheet.save(b,'JPEG',quality=80);print('CONTACT_B64 '+base64.b64encode(b.getvalue()).decode(),flush=True)
+          PY
