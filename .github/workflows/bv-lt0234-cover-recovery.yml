@@ -1,0 +1,59 @@
+name: BV LT0234 licensed contextual cover recovery
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/bv-lt0234-cover-recovery.yml']
+permissions:
+  contents: read
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    strategy:
+      fail-fast: false
+      matrix:
+        post: [56480, 56859, 56865, 56866, 56885, 56886, 56888, 56895, 56896, 56897]
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests pillow
+      - env:
+          POST: ${{ matrix.post }}
+        run: |
+          python - <<'PY'
+          import requests,io,hashlib,base64,json,os,html,re
+          from PIL import Image,ImageOps
+          files={"56480":"Trezor Model T.jpg","56859":"Citi Field baseball stadium - July 2024.jpg","56865":"Video recording with a mobile phone.jpg","56866":"Google data center.jpg","56885":"Hut 8 Medicine Hat aerial 1.jpg","56886":"Close-up of a physical Ethereum coin (51002904687).jpg","56888":"Pack3 - Antminer BM1387B - John McMaster.jpg","56895":"Programming Work.jpg","56896":"Cisco ASA 5510.jpg","56897":"Automation of foundry with robot.jpg"}
+          post=os.environ['POST']
+          name=files[post]
+          s=requests.Session()
+          s.headers['User-Agent']='BitcoinVersus editorial media QA/1.0 (https://bitcoinversus.tech)'
+          def get(url,**kwargs):
+              r=s.get(url,timeout=35,**kwargs);r.raise_for_status();return r
+          raw=get('https://bitcoinversus.tech/wp-content/uploads/2026/11/bitcoinversus-neon-green-black-watermark.png').content
+          assert hashlib.sha256(raw).hexdigest()=='2bcd079133f8132731679e12769a855759e117be268fb8e6153f7ee888827248'
+          mark=Image.open(io.BytesIO(raw)).convert('RGB').resize((180,60),Image.Resampling.LANCZOS)
+          data=get('https://commons.wikimedia.org/w/api.php',params={'action':'query','titles':'File:'+name,'prop':'imageinfo','iiprop':'url|extmetadata','format':'json'}).json()
+          page=next(iter(data['query']['pages'].values()))
+          ii=page['imageinfo'][0]
+          m=ii['extmetadata']
+          license=m['LicenseShortName']['value']
+          assert license.startswith(('CC BY','CC0','Public domain','Public Domain')),license
+          artist=html.unescape(re.sub('<[^>]*>','',m['Artist']['value'])).strip()
+          assert artist
+          src=get(ii['url']).content
+          im=ImageOps.exif_transpose(Image.open(io.BytesIO(src))).convert('RGB')
+          # Contain the full photograph rather than misrepresent its subject by cropping.
+          photo=ImageOps.fit(im,(1200,630),method=Image.Resampling.LANCZOS)
+          photo.paste(mark,(16,554))
+          out=io.BytesIO();photo.save(out,'WEBP',lossless=True);binary=out.getvalue()
+          check=Image.open(io.BytesIO(binary))
+          assert check.format=='WEBP' and check.size==(1200,630)
+          assert check.convert('RGB').crop((16,554,196,614)).tobytes()==mark.tobytes()
+          preview=io.BytesIO();check.thumbnail((600,315));check.convert('RGB').save(preview,'JPEG',quality=75)
+          print('BV_META '+json.dumps({'post':post,'filename':name,'source':ii['descriptionurl'],'artist':artist,'license':license,'license_url':m.get('LicenseUrl',{}).get('value',''),'sha256':hashlib.sha256(binary).hexdigest(),'source_sha256':hashlib.sha256(src).hexdigest(),'width':1200,'height':630}),flush=True)
+          print('BV_PREVIEW '+base64.b64encode(preview.getvalue()).decode(),flush=True)
+          b64=base64.b64encode(binary).decode()
+          for i in range(0,len(b64),8000): print('BV_B64 '+str(i//8000)+' '+b64[i:i+8000],flush=True)
+          PY
