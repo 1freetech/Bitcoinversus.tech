@@ -1,6 +1,6 @@
 {
   "version": "v16.5 FULL",
-  "status": "DRAFT checkpoint, not final published archive",
+  "status": "DRAFT — publication held for required functional QA exceptions; not a final published archive",
   "prompt_sha": "7bef4a987509b726f0988a79b2685b06d3027bad",
   "manifest_path": "atlas/data-rendered-v120/manifest.json",
   "manifest_sha": "05e42bf424a60e4074a7b581d7561a6461947b0e",
@@ -10,7 +10,209 @@
   "public_media_test": {
     "run": 50023207332,
     "job": 154201692098,
-    "status": "pending at checkpoint"
+    "status": "completed",
+    "evidence": {
+      "ASSET": [
+        {
+          "id": 57402,
+          "role": "body",
+          "http": 200,
+          "format": "WEBP",
+          "dimensions": [
+            900,
+            675
+          ],
+          "sha256": "65d7bd2b5795448fbf234821584d40fbb06571b88a4954229ca1d6b2ecc45ed2",
+          "watermark": true
+        },
+        {
+          "id": 57400,
+          "role": "body",
+          "http": 200,
+          "format": "WEBP",
+          "dimensions": [
+            900,
+            675
+          ],
+          "sha256": "b1a19d328ec4894a3f98bec935ed42efc1362be00d50a76bf7d826f7bae55460",
+          "watermark": true
+        },
+        {
+          "id": 57399,
+          "role": "body",
+          "http": 200,
+          "format": "WEBP",
+          "dimensions": [
+            900,
+            675
+          ],
+          "sha256": "518d787d890f38ce23c0e92124663c6a00e54858ee57855f46dde6b5bc0f058d",
+          "watermark": true
+        },
+        {
+          "id": 57400,
+          "role": "cover",
+          "http": 200,
+          "format": "WEBP",
+          "dimensions": [
+            1200,
+            630
+          ],
+          "sha256": "cf28468ef834eedca4d277a7d0581b5ece174fa53b5928194abb5a89a48be035",
+          "watermark": true
+        },
+        {
+          "id": 57402,
+          "role": "cover",
+          "http": 200,
+          "format": "WEBP",
+          "dimensions": [
+            1200,
+            630
+          ],
+          "sha256": "3218ccf8d3ac1201c155cd3f810ada86a04de1c2e865d87bc5b57784ac9ab01f",
+          "watermark": true
+        },
+        {
+          "id": 57399,
+          "role": "cover",
+          "http": 200,
+          "format": "WEBP",
+          "dimensions": [
+            1200,
+            630
+          ],
+          "sha256": "789f60a36a32207bc571c1cf039faf4e6cc68fa830af1351c624a6911ca82415",
+          "watermark": true
+        }
+      ],
+      "SOCIAL": [
+        {
+          "id": 57399,
+          "http": 403,
+          "url": "https://www.reddit.com/r/ethereum/comments/1ymhywt/the_silver_lining_in_the_ecc_scares/"
+        },
+        {
+          "id": 57400,
+          "http": 403,
+          "url": "https://www.reddit.com/r/HashedMax/comments/1umjuo5/thank_you_jared_and_digibyte_team_for_the_fast/"
+        },
+        {
+          "id": 57402,
+          "http": 403,
+          "url": "https://www.reddit.com/r/intelstock/comments/1xbqddo/naga_chandrasekaran_today_i_am_pleased_to_share/"
+        }
+      ],
+      "VIDEO_METADATA": [
+        {
+          "id": 57399,
+          "video": "s_qMuIKso6Y",
+          "http": 200,
+          "data": {
+            "title": "What Can You Customize on Your Own Blockchain? Block Times, Gas Tokens and More on the OP Stack",
+            "author_name": "Optimism ",
+            "author_url": "https://www.youtube.com/@optimismcollective",
+            "type": "video",
+            "height": 113,
+            "width": 200,
+            "version": "1.0",
+            "provider_name": "YouTube",
+            "provider_url": "https://www.youtube.com/",
+            "thumbnail_height": 360,
+            "thumbnail_width": 480,
+            "thumbnail_url": "https://i.ytimg.com/vi/s_qMuIKso6Y/hqdefault.jpg",
+            "html": "<iframe width=\"200\" height=\"113\" src=\"https://www.youtube.com/embed/s_qMuIKso6Y?feature=oembed\" frameborder=\"0\" allow=\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share\" referrerpolicy=\"strict-origin-when-cross-origin\" allowfullscreen title=\"What Can You Customize on Your Own Blockchain? Block Times, Gas Tokens and More on the OP Stack\"></iframe>"
+          }
+        },
+        {
+          "id": 57400,
+          "video": "N4NFNLJoF4Y",
+          "http": 200,
+          "data": {
+            "title": "DigiByte 102 #DigiByte #DGB",
+            "author_name": "Information in Motion ",
+            "author_url": "https://www.youtube.com/@informinmotion",
+            "type": "video",
+            "height": 113,
+            "width": 200,
+            "version": "1.0",
+            "provider_name": "YouTube",
+            "provider_url": "https://www.youtube.com/",
+            "thumbnail_height": 360,
+            "thumbnail_width": 480,
+            "thumbnail_url": "https://i.ytimg.com/vi/N4NFNLJoF4Y/hqdefault.jpg",
+            "html": "<iframe width=\"200\" height=\"113\" src=\"https://www.youtube.com/embed/N4NFNLJoF4Y?feature=oembed\" frameborder=\"0\" allow=\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share\" referrerpolicy=\"strict-origin-when-cross-origin\" allowfullscreen title=\"DigiByte 102 #DigiByte #DGB\"></iframe>"
+          }
+        },
+        {
+          "id": 57402,
+          "video": "HT-eFYNxTio",
+          "http": 200,
+          "data": {
+            "title": "Arizona: Build the future of technology with Intel Foundry | Intel",
+            "author_name": "Intel",
+            "author_url": "https://www.youtube.com/@Intel",
+            "type": "video",
+            "height": 113,
+            "width": 200,
+            "version": "1.0",
+            "provider_name": "YouTube",
+            "provider_url": "https://www.youtube.com/",
+            "thumbnail_height": 360,
+            "thumbnail_width": 480,
+            "thumbnail_url": "https://i.ytimg.com/vi/HT-eFYNxTio/hqdefault.jpg",
+            "html": "<iframe width=\"200\" height=\"113\" src=\"https://www.youtube.com/embed/HT-eFYNxTio?feature=oembed\" frameborder=\"0\" allow=\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share\" referrerpolicy=\"strict-origin-when-cross-origin\" allowfullscreen title=\"Arizona: Build the future of technology with Intel Foundry | Intel\"></iframe>"
+          }
+        }
+      ],
+      "PLAYBACK": [
+        {
+          "id": 57399,
+          "video": "s_qMuIKso6Y",
+          "first": {
+            "t": 0,
+            "frames": 0,
+            "body": "Sign in to confirm you’re not a bot\nThis helps protect our community\nSign in\nLearn more"
+          },
+          "last": {
+            "t": 0,
+            "frames": 0,
+            "body": "Sign in to confirm you’re not a bot\nThis helps protect our community\nSign in\nLearn more"
+          },
+          "advances": false
+        },
+        {
+          "id": 57400,
+          "video": "N4NFNLJoF4Y",
+          "first": {
+            "t": 0,
+            "frames": 0,
+            "body": "Sign in to confirm you’re not a bot\nThis helps protect our community\nSign in\nLearn more"
+          },
+          "last": {
+            "t": 0,
+            "frames": 0,
+            "body": "Sign in to confirm you’re not a bot\nThis helps protect our community\nSign in\nLearn more"
+          },
+          "advances": false
+        },
+        {
+          "id": 57402,
+          "video": "HT-eFYNxTio",
+          "first": {
+            "t": 0,
+            "frames": 0,
+            "body": "Sign in to confirm you’re not a bot\nThis helps protect our community\nSign in\nLearn more"
+          },
+          "last": {
+            "t": 0,
+            "frames": 0,
+            "body": "Sign in to confirm you’re not a bot\nThis helps protect our community\nSign in\nLearn more"
+          },
+          "advances": false
+        }
+      ]
+    }
   },
   "records": [
     {
@@ -2608,6 +2810,36 @@
         "title": "Bechtel Selected to Complete Intel’s Fab 62 in Chandler, Arizona",
         "content": "<!-- wp:paragraph -->\n<p>Intel has chosen Bechtel to complete Fab 62 at its Ocotillo semiconductor manufacturing campus in Chandler, Arizona, according to the contractor’s December 16 announcement. The building shell is already complete, but the remaining work includes the mechanical, electrical and piping systems that make advanced chip production possible. The company did not disclose a completion date or contract value in the announcement.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:embed {\"url\":\"https://www.youtube.com/watch?v=HT-eFYNxTio\",\"type\":\"video\",\"providerNameSlug\":\"youtube\",\"responsive\":true} -->\n<figure class=\"wp-block-embed is-type-video is-provider-youtube wp-block-embed-youtube\"><div class=\"wp-block-embed__wrapper\">\nhttps://www.youtube.com/watch?v=HT-eFYNxTio\n</div><figcaption class=\"wp-element-caption\"><em>Intel’s official Arizona manufacturing video describes its wider U.S. production footprint. It provides background on the Ocotillo campus rather than documenting Fab 62’s current construction stage.</em></figcaption></figure>\n<!-- /wp:embed -->\n\n<!-- wp:heading -->\n<h2 class=\"wp-block-heading\">A factory shell is only the beginning</h2>\n<!-- /wp:heading -->\n\n<!-- wp:paragraph -->\n<p>A semiconductor fabrication facility, or fab, needs a highly controlled operating environment to process wafers repeatedly. Particles, temperature changes, vibration and contamination can affect the quality of extremely small structures. Cleanroom air treatment, ultrapure water, electrical distribution, specialty gases and chemical delivery all need to function together. The shell provides space for those systems; it does not establish that manufacturing equipment can be qualified or operated there.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>The engineering, procurement and construction contract brings the remaining disciplines into a coordinated project. Long-lead equipment must arrive at the right point in the installation sequence, while trades need access to the same constrained work areas. Electrical power and cooling cannot simply be considered independently of the production tools that depend on them. Our earlier article on <a href=\"https://bitcoinversus.tech/2026/12/17/distributed-vertical-power-delivery-hpc-876-percent-efficiency-research/\">power delivery in high-performance computing</a> addresses a different scale of infrastructure but illustrates the importance of specifying system boundaries.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:image {\"id\":57483,\"sizeSlug\":\"full\",\"linkDestination\":\"none\"} -->\n<figure class=\"wp-block-image size-full\"><img src=\"https://bitcoinversus.tech/wp-content/uploads/2026/12/v165-57402-body.webp\" alt=\"Cleanroom worker handling a wafer\" class=\"wp-image-57483\"/><figcaption class=\"wp-element-caption\"><em>A cleanroom worker handles a wafer in this archival image, illustrating the controlled environment necessary for semiconductor fabrication. Niftyfiftycat’s <a href=\"https://commons.wikimedia.org/wiki/File:Inside_the_Cleanroom_III.jpg\">photograph</a> (<a href=\"https://creativecommons.org/licenses/by-sa/4.0\">CC BY-SA 4.0</a>) was cropped and branded; it does not depict Fab 62.</em></figcaption></figure>\n<!-- /wp:image -->\n\n<!-- wp:heading -->\n<h2 class=\"wp-block-heading\">From installation to qualified manufacturing</h2>\n<!-- /wp:heading -->\n\n<!-- wp:paragraph -->\n<p>After installation, individual systems have to be tested and then evaluated together. Water purity, gas supply, pressure stability, air quality and electrical continuity are examples of facility conditions that production equipment may require. Tool installation and qualification are separate milestones from finishing the building itself. A contractor’s selection should therefore not be reported as a confirmed increase in Intel’s wafer output.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>The announcement extends Intel and Bechtel’s existing relationship on the Ohio One development. The company expects thousands of craft professionals at peak construction, although the release does not give a precise workforce schedule. Large semiconductor projects also depend on regional suppliers and training programs. <a href=\"https://bitcoinversus.tech/2026/12/17/tsmc-22-6-billion-texas-2nm-semiconductor-fab-december-2026/\">TSMC’s Texas investment announcement</a> is another recent example of domestic manufacturing expansion, but the two projects are at distinct stages.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:embed {\"url\":\"https://www.reddit.com/r/intelstock/comments/1xbqddo/naga_chandrasekaran_today_i_am_pleased_to_share/\",\"type\":\"rich\",\"providerNameSlug\":\"reddit\",\"responsive\":true} -->\n<figure class=\"wp-block-embed is-type-rich is-provider-reddit wp-block-embed-reddit\"><div class=\"wp-block-embed__wrapper\">\nhttps://www.reddit.com/r/intelstock/comments/1xbqddo/naga_chandrasekaran_today_i_am_pleased_to_share/\n</div><figcaption class=\"wp-element-caption\"><em>This earlier community discussion cites Intel’s October Fab 62 construction update. It provides historical context, not evidence that the December contract has been completed.</em></figcaption></figure>\n<!-- /wp:embed -->\n\n<!-- wp:heading -->\n<h2 class=\"wp-block-heading\">What the industry should measure next</h2>\n<!-- /wp:heading -->\n\n<!-- wp:paragraph -->\n<p>The next useful milestones are completed utility systems, cleanroom qualification, installation of manufacturing equipment and production readiness. Those indicators reveal more about usable capacity than the existence of the building. Our reports on <a href=\"https://bitcoinversus.tech/2026/12/17/global-semiconductor-foundry-revenue-share-company-q3-2026-tsmc/\">foundry revenue share</a> and <a href=\"https://bitcoinversus.tech/2026/12/17/global-nand-flash-revenue-share-company-q3-2026-samsung/\">memory semiconductor revenue share</a> distinguish actual reported sales from capital projects intended to support future capacity. Fab 62 belongs in the latter category until Intel supplies evidence of operational production.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p><em>Sources: <a href=\"https://www.bechtel.com/press-releases/bechtel-to-complete-intels-arizona-chipmaking-facility/\">Bechtel’s December 16 announcement</a>; <a href=\"https://www.intel.com/content/www/us/en/newsroom/resources/global-manufacturing.html\">Intel manufacturing resources</a>.</em></p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p><em>The cover depicts Intel D1X construction in Hillsboro, Oregon, not Fab 62 in Arizona. Intel Free Press’s <a href=\"https://commons.wikimedia.org/wiki/File:Construction_Intel_D1X_Development_Fab_Hillsboro_Oregon.png\">archival photograph</a> (<a href=\"https://creativecommons.org/licenses/by-sa/2.0\">CC BY-SA 2.0</a>) was cropped and branded.</em></p>\n<!-- /wp:paragraph -->\n\n<!-- wp:block {\"ref\":33935} /-->"
       }
+    }
+  ],
+  "open_gates": [
+    "Actual video playback 0/3 advanced (YouTube sign-in challenge); actual English audio not independently verified.",
+    "Reddit social endpoints 403; native social interaction unverified.",
+    "VeinPool official company video not established; current DigiByte video contextual.",
+    "Historical cover near-duplicate clearance and public responsive visual/accessibility QA incomplete.",
+    "No separate visual inspection of hosted image pixels beyond exact canonical watermark patch and dimensions."
+  ],
+  "readback": [
+    {
+      "id": 57399,
+      "status": "draft",
+      "link": "https://bitcoinversus.tech/?p=57399",
+      "featured_media": 57475,
+      "title": "Optimism Targets 2027 for Post-Quantum OP Stack Protocol Upgrades"
+    },
+    {
+      "id": 57400,
+      "status": "draft",
+      "link": "https://bitcoinversus.tech/?p=57400",
+      "featured_media": 57479,
+      "title": "VeinPool Adds Separate DigiByte Mining Routes for SHA-256 and Scrypt ASICs"
+    },
+    {
+      "id": 57402,
+      "status": "draft",
+      "link": "https://bitcoinversus.tech/?p=57402",
+      "featured_media": 57482,
+      "title": "Bechtel Selected to Complete Intel’s Fab 62 in Chandler, Arizona"
     }
   ]
 }
