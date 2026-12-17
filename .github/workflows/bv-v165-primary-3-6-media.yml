@@ -1,0 +1,87 @@
+name: Primary 3–6 candidate media and benchmark chart
+on:
+  push:
+    paths: ['.github/workflows/bv-v165-primary-3-6-media.yml']
+permissions:
+  contents: write
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install requests pillow matplotlib
+      - run: |
+          python -u - <<'PY'
+          import requests,hashlib,io,os,json,urllib.parse,html,re,time
+          from PIL import Image,ImageOps
+          def get(u):
+              r=requests.get(u,timeout=25,headers={'User-Agent':'BitcoinVersus.tech editorial QA (https://bitcoinversus.tech/)'});r.raise_for_status();return r.content
+          logo=Image.open(io.BytesIO(get('https://bitcoinversus.tech/wp-content/uploads/2026/11/bitcoinversus-neon-green-black-watermark.png'))).convert('RGB')
+          assert logo.size==(2172,724)
+          mark=logo.resize((180,60),Image.Resampling.LANCZOS)
+          out='qa/assets/v165-primary-3-6';os.makedirs(out,exist_ok=True)
+          rows=json.loads("[[57399,\"cover\",\"Ethereum cryptocurrency (26339156848).jpg\"],[57399,\"body\",\"Ether (cryptocurrency).jpg\"],[57400,\"cover\",\"Antminer S9.jpg\"],[57400,\"body\",\"Antminer L3+.jpg\"],[57402,\"cover\",\"Intel Ocotillo campus.jpg\"],[57402,\"body\",\"Cleanroom.jpg\"],[57404,\"cover\",\"KUKA Industrial Robots IR.jpg\"],[57404,\"body\",\"Robot arm.jpg\"]]")
+          def prep(row):
+              id,role,name=row
+              try:
+                  r=requests.get('https://commons.wikimedia.org/w/api.php',params={'action':'query','titles':'File:'+name,'prop':'imageinfo','iiprop':'url|extmetadata','format':'json'},timeout=25,headers={'User-Agent':'BitcoinVersus.tech editorial QA (https://bitcoinversus.tech/)'});r.raise_for_status()
+                  info=next(iter(r.json()['query']['pages'].values()))['imageinfo'][0];md=info['extmetadata']
+                  clean=lambda x:html.unescape(re.sub('<[^>]*>','',x))
+                  lic=clean(md['LicenseShortName']['value']);artist=clean(md['Artist']['value']);license_url=md.get('LicenseUrl',{}).get('value','')
+                  assert lic.startswith(('CC BY','CC0','Public domain','PD')),lic
+                  raw=get(info['url']);im=ImageOps.exif_transpose(Image.open(io.BytesIO(raw))).convert('RGB')
+                  w,h=(1200,630) if role=='cover' else (900,675)
+                  im=ImageOps.fit(im,(w,h),method=Image.Resampling.LANCZOS)
+                  im.paste(mark,(16,h-76))
+                  p=f'{out}/{id}-{role}.webp';im.save(p,'WEBP',lossless=True,method=6)
+                  vi=Image.open(p).convert('RGB');assert vi.crop((16,h-76,196,h-16)).tobytes()==mark.tobytes()
+                  m=dict(id=id,role=role,file=name,artist=artist,license=lic,license_url=license_url,source='https://commons.wikimedia.org/wiki/File:'+urllib.parse.quote(name.replace(' ','_')),dimensions=[w,h],sha256=hashlib.sha256(open(p,'rb').read()).hexdigest(),source_sha256=hashlib.sha256(raw).hexdigest(),watermark_exact=True,path=p)
+                  print('MEDIA',json.dumps(m),flush=True);return m
+              except Exception as e: print('MEDIA_ERROR',id,role,str(e),flush=True);return None
+          manifest=[]
+          for row in rows:
+              item=prep(row)
+              if item is None: continue
+              manifest.append(item)
+              time.sleep(3)
+          # Model task horizon as approximate upper endpoint, not exact observation.
+          import matplotlib
+          matplotlib.use('Agg')
+          import matplotlib.pyplot as plt
+          plt.rcParams.update({'font.family':'DejaVu Sans','font.size':13})
+          fig,ax=plt.subplots(figsize=(12,6.3),dpi=100)
+          fig.patch.set_facecolor('#111820');ax.set_facecolor('#111820')
+          bars=ax.bar(['π0.5','π0.7','π1'],[8,39,420],color=['#6d8496','#82a6b8','#39c8a0'],width=.56)
+          ax.set_ylim(0,480);ax.set_yticks([0,100,200,300,400])
+          ax.set_ylabel('Physical task horizon (seconds)',color='white');ax.tick_params(colors='white');ax.grid(axis='y',alpha=.2);ax.set_axisbelow(True)
+          for sp in ax.spines.values():sp.set_visible(False)
+          for bar,label in zip(bars,['8 s','39 s','< 420 s']):ax.text(bar.get_x()+bar.get_width()/2,bar.get_height()+9,label,ha='center',color='white',fontweight='bold',fontsize=14)
+          fig.text(.08,.94,'Physical Intelligence extends reported robot task horizon',color='white',fontsize=19,fontweight='bold')
+          fig.text(.08,.89,'Developer evaluation • 50% fitted task-progress threshold',color='#b8cbd4',fontsize=12)
+          fig.text(.25,.035,'Source: Physical Intelligence, Dec. 16, 2026. π1 bar uses the stated upper bound, not an exact reading.',color='#b8cbd4',fontsize=10)
+          fig.subplots_adjust(left=.12,right=.95,bottom=.18,top=.80)
+          buf=io.BytesIO();fig.savefig(buf,format='png',dpi=100,facecolor=fig.get_facecolor());plt.close(fig);buf.seek(0)
+          im=Image.open(buf).convert('RGB');w,h=im.size;im.paste(mark,(16,h-76))
+          p=f'{out}/57404-chart.webp';im.save(p,'WEBP',lossless=True,method=6)
+          vi=Image.open(p).convert('RGB');assert vi.crop((16,h-76,196,h-16)).tobytes()==mark.tobytes()
+          item=dict(id=57404,role='chart',file='Physical task horizon',artist='BitcoinVersus.tech',license='original editorial chart',license_url='',source='https://www.pi.website/blog/pi1',dimensions=[w,h],sha256=hashlib.sha256(open(p,'rb').read()).hexdigest(),watermark_exact=True,path=p)
+          manifest.append(item);print('MEDIA',json.dumps(item),flush=True)
+          open(out+'/manifest.json','w').write(json.dumps(manifest,indent=2))
+          from PIL import ImageDraw
+          sheet=Image.new('RGB',(600,((len(manifest)+1)//2)*190),'#151515')
+          dr=ImageDraw.Draw(sheet)
+          for i,m in enumerate(manifest):
+              tile=Image.open(m['path']).convert('RGB')
+              tile.thumbnail((290,155))
+              x=(i%2)*300; y=(i//2)*190
+              sheet.paste(tile,(x+(300-tile.width)//2,y))
+              dr.text((x+8,y+158),str(m['id'])+' '+m['role'],fill='white')
+          sheet.save(out+'/contact-sheet.jpg',quality=88)
+          PY
+      - run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add qa/assets/v165-primary-3-6
+          git commit -m 'Prepare licensed contextual candidate media for primary rotation'
+          git push origin HEAD:refs/heads/bv-v165-primary-3-6-media
