@@ -1,0 +1,41 @@
+name: v16.1 drafts 56906-56910 functional video and link QA
+on:
+  push:
+    paths: ['.github/workflows/bv-v161-56906-56910-functional-qa.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - run: pip install requests playwright
+      - run: python -m playwright install --with-deps chromium
+      - run: |
+          python -u - <<'PY'
+          import requests,json,concurrent.futures
+          from playwright.sync_api import sync_playwright
+          videos=['2eU3BgrmzkY','gHUJqTT3THU','yvf8bJUDW4c','ONBHkzimRbg','SgeJLPEn--0']
+          urls=['https://bitcoinversus.tech/2026/12/13/pjm-10gw-computational-load-ride-through-ferc-er27-522-december-2026/','https://bitcoinversus.tech/2026/12/15/us-data-center-outlook-95-3-gw-capacity-2036-december-2026/','https://bitcoinversus.tech/2026/12/13/miso-data-center-peak-demand-20-5gw-2030-bitcoin-ai-december-2026/','https://bitcoinversus.tech/2026/12/13/nvidia-emerald-ai-aurora-96mw-power-flexibility-bitcoin-mining-december-2026/','https://bitcoinversus.tech/2026/12/16/eib-energix-jonava-472mw-wind-solar-financing-december-2026/','https://bitcoinversus.tech/2026/12/16/fervo-project-cape-doe-43-billion-principal-geothermal-december-2026/','https://bitcoinversus.tech/2026/12/16/kolektor-etra-400kv-transformer-short-circuit-test-december-2026/','https://bitcoinversus.tech/2026/12/15/shanghai-electric-solid-state-transformer-ai-data-center-december-2026/','https://bitcoinversus.tech/2026/12/16/ge-aerospace-ohio-350-million-manufacturing-facility-december-2026/','https://bitcoinversus.tech/2026/12/16/lg-mrgb99-116-inch-quad-color-cyan-tv-december-2026/']
+          def check(u):
+              try:
+                  r=requests.get(u,timeout=20,headers={'User-Agent':'Mozilla/5.0'});print('LINK',json.dumps(dict(url=u,http=r.status_code,final=r.url)),flush=True)
+              except Exception as e: print('LINK_ERROR',u,str(e),flush=True)
+          with concurrent.futures.ThreadPoolExecutor(max_workers=5) as pool: list(pool.map(check,urls))
+          with sync_playwright() as p:
+              browser=p.chromium.launch(headless=True,args=['--autoplay-policy=no-user-gesture-required'])
+              context=browser.new_context(viewport={'width':1200,'height':800})
+              for vid in videos:
+                  page=context.new_page()
+                  try:
+                      page.goto('https://www.youtube.com/embed/'+vid+'?autoplay=1&mute=1',referer='https://bitcoinversus.tech/',wait_until='domcontentloaded',timeout=20000)
+                      try: page.locator('.ytp-large-play-button').click(timeout=3000)
+                      except: pass
+                      page.wait_for_timeout(2500)
+                      probe='''() => { const v=document.querySelector('video');const e=document.querySelector('.ytp-error-content-wrap');return {t:v?.currentTime??null,frames:v?.getVideoPlaybackQuality?.().totalVideoFrames??null,ready:v?.readyState??null,error:e?.innerText??null,body:document.body.innerText.slice(0,400)} }'''
+                      a=page.evaluate(probe);page.wait_for_timeout(4500);b=page.evaluate(probe)
+                      print('PLAYBACK',json.dumps(dict(id=vid,first=a,last=b,advances=(a['t'] is not None and b['t'] is not None and b['t']>a['t']+1 and b['frames'] is not None and b['frames']>0),environment='standalone embed with site referrer; not article playback; spoken English not tested')),flush=True)
+                  except Exception as e: print('PLAYBACK_ERROR',vid,str(e),flush=True)
+                  finally: page.close()
+              browser.close()
+          PY
