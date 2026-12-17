@@ -1,0 +1,111 @@
+name: BV 57396 57398 revenue share asset and player QA
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/bv-57396-57398-revenue-share-assets.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  assets:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests pillow matplotlib
+      - run: |
+          python - <<'PY'
+          import requests,io,hashlib,base64,json,urllib.parse
+          from PIL import Image,ImageOps
+          import matplotlib
+          matplotlib.use('Agg')
+          import matplotlib.pyplot as plt
+          import numpy as np
+          def get(u):
+              r=requests.get(u,headers={'User-Agent':'BitcoinVersus editorial media QA/1.0 (bitcoinversus.tech)'},timeout=40);r.raise_for_status();return r.content
+          raw=get('https://bitcoinversus.tech/wp-content/uploads/2026/11/bitcoinversus-neon-green-black-watermark.png')
+          assert hashlib.sha256(raw).hexdigest()=='2bcd079133f8132731679e12769a855759e117be268fb8e6153f7ee888827248'
+          mark=Image.open(io.BytesIO(raw)).convert('RGB').resize((180,60),Image.Resampling.LANCZOS)
+          plt.rcParams.update({'font.family':'DejaVu Sans','font.size':15,'text.color':'#f1f1f1','axes.labelcolor':'#ddd','xtick.color':'#ddd','ytick.color':'#ddd','axes.facecolor':'#121712','figure.facecolor':'#121712','axes.edgecolor':'#777'})
+          green='#39ff14'; neutral='#c1c7c3'; orange='#ff941f'; blue='#62b1ff'
+          def begin(title,sub,left=.23):
+              f,a=plt.subplots(figsize=(12,6.8),dpi=100);f.subplots_adjust(left=left,right=.94,top=.76,bottom=.18)
+              f.text(.5,.92,title,ha='center',fontsize=23,fontweight='bold');f.text(.5,.85,sub,ha='center',fontsize=14,color='#ccc')
+              f.text(.98,.035,'Source: IDC quarterly trackers | Dec. 10, 2026',ha='right',fontsize=11,color='#ccc');return f,a
+          def finish(f,name):
+              b=io.BytesIO();f.savefig(b,format='png',dpi=100);plt.close(f);b.seek(0)
+              im=Image.open(b).convert('RGB');im.paste(mark,(16,604));im.save(name+'.png',optimize=True)
+          labels=['Dell','NetApp','Huawei','Everpure','HPE','IBM','Other vendors']
+          old=[22.4,9.3,11.8,7.9,5.6,4.8,38.2];new=[23.9,10.5,10.4,8.8,6.3,6.3,33.7]
+          f,a=begin('External enterprise storage: vendor share','Q3 2025 vs Q3 2026 | percentage of global revenue')
+          y=np.arange(len(labels));a.hlines(y,np.minimum(old,new),np.maximum(old,new),color='#6c7970',lw=3);a.scatter(old,y,color=neutral,label='Q3 2025',s=70,zorder=3);a.scatter(new,y,color=green,label='Q3 2026',s=70,zorder=3)
+          a.set_yticks(y,labels);a.invert_yaxis();a.set_xlim(0,46);a.set_xlabel('Revenue share (%)');a.grid(axis='x',alpha=.15);a.legend(loc='upper right',labelcolor='#eee',frameon=False)
+          for i,(x,z) in enumerate(zip(old,new)):a.text(max(x,z)+1,i,f'{z-x:+.1f} pp',va='center',fontsize=12)
+          finish(f,'bv-57396-storage-dumbbell')
+          f,a=begin('External enterprise storage: system mix','Q3 2026 | worldwide revenue share',.08);f.subplots_adjust(left=.08,right=.68,top=.78,bottom=.14)
+          wedges,_,_=a.pie([53.7,37,9.3],colors=[green,blue,orange],startangle=90,counterclock=False,wedgeprops={'width':.43,'edgecolor':'#121712'},autopct='%1.1f%%',pctdistance=.77,textprops={'color':'#101710','fontweight':'bold','fontsize':14});a.legend(wedges,['All-flash arrays','Hybrid flash arrays','HDD-only arrays'],loc='center left',bbox_to_anchor=(.98,.5),frameon=False,labelcolor='#eee',fontsize=14)
+          finish(f,'bv-57396-storage-donut')
+          f,a=begin('Enterprise wireless LAN: vendor share','Q3 2026 | worldwide revenue share')
+          labels=['Cisco','HPE','Ubiquiti','Huawei','Extreme','Belden / Ruckus','Other vendors'];v=[37.5,18.5,13.4,9.9,3.2,2.7,14.8];y=np.arange(len(v));a.hlines(y,0,v,color='#637568',lw=3);a.scatter(v,y,color=[green]+[blue]*5+[neutral],s=90,zorder=3);a.set_yticks(y,labels);a.invert_yaxis();a.set_xlim(0,45);a.set_xlabel('Revenue share (%)');a.grid(axis='x',alpha=.16)
+          for i,x in enumerate(v):a.text(x+.7,i,f'{x:.1f}%',va='center',fontsize=13)
+          finish(f,'bv-57398-wlan-lollipop')
+          f,a=begin('Wi-Fi 7 gains a revenue majority','Dependent enterprise access points | Q3 2026',.16)
+          x=[0,1,2];v=[31,59.7,40.3];a.bar([0,1],[31,59.7],color=[neutral,green],width=.5);a.set_xticks([0,1],['Q3 2025','Q3 2026']);a.set_xlim(-.6,1.6);a.set_ylim(0,75);a.set_ylabel('Wi-Fi 7 revenue share (%)');a.grid(axis='y',alpha=.15);a.set_axisbelow(True)
+          for i,v in enumerate([31,59.7]):a.text(i,v+2,f'{v:.1f}%',ha='center',fontweight='bold')
+          finish(f,'bv-57398-wlan-bars')
+          for name,file in [('bv-57396-storage-cover','Dell PowerScale F600 nodes in storage cluster.jpg'),('bv-57398-wlan-cover','Cisco Aironet 1131AG - Close.jpg')]:
+              try:
+                  url='https://commons.wikimedia.org/wiki/Special:FilePath/'+urllib.parse.quote(file)
+                  im=Image.open(io.BytesIO(get(url))).convert('RGB')
+                  canvas=Image.new('RGB',(1200,630),'#121712'); im=ImageOps.contain(im,(1200,538),Image.Resampling.LANCZOS);canvas.paste(im,((1200-im.width)//2,(538-im.height)//2));canvas.paste(mark,(16,554));canvas.save(name+'.webp','WEBP',lossless=True,method=6)
+              except Exception as e:print('COVER_ERROR',name,str(e),flush=True)
+          from pathlib import Path
+          files=list(Path('.').glob('bv-*.png'))+list(Path('.').glob('bv-*.webp'))
+          sheet=Image.new('RGB',(1200,340*((len(files)+1)//2)),'#222')
+          for i,n in enumerate(files):
+              data=n.read_bytes();im=Image.open(n).convert('RGB');y=554 if n.suffix=='.webp' else 604
+              assert im.crop((16,y,196,y+60)).tobytes()==mark.tobytes()
+              sheet.paste(ImageOps.contain(im,(600,340)),((i%2)*600,(i//2)*340))
+              print('BV_META '+json.dumps({'name':str(n),'size':im.size,'sha256':hashlib.sha256(data).hexdigest(),'canonical_mark_match':True}),flush=True)
+              enc=base64.b64encode(data).decode()
+              for k in range(0,len(enc),3000):print('BV_B64 '+str(n)+' '+str(k//3000)+' '+enc[k:k+3000],flush=True)
+          b=io.BytesIO();sheet.save(b,'JPEG',quality=80);print('CONTACT_B64 '+base64.b64encode(b.getvalue()).decode(),flush=True)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bv-57396-57398-assets
+          path: |
+            bv-*.png
+            bv-*.webp
+  players:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests playwright
+      - run: python -m playwright install --with-deps chromium
+      - run: |
+          python - <<'PY'
+          from playwright.sync_api import sync_playwright
+          import requests
+          with sync_playwright() as p:
+              b=p.chromium.launch(args=['--autoplay-policy=no-user-gesture-required'])
+              for url in ['https://www.youtube.com/embed/80Ey8eTVGMw?autoplay=1&mute=1','https://video.cisco.com/detail/video/6369106638112']:
+                  for w in [1280,390]:
+                      pg=b.new_page(viewport={'width':w,'height':800})
+                      try:
+                          pg.goto(url,wait_until='domcontentloaded',timeout=30000);pg.wait_for_timeout(5000)
+                          for f in pg.frames:
+                              for v in f.locator('video').all():
+                                  try:v.evaluate("(v)=>{v.muted=true;v.play().catch(()=>{})}")
+                                  except:pass
+                          def state():return [v.evaluate("(v)=>({time:v.currentTime,ready:v.readyState,width:v.videoWidth,audio:v.webkitAudioDecodedByteCount,tracks:[...v.textTracks].map(t=>t.language)})") for f in pg.frames for v in f.locator('video').all()]
+                          a=state();pg.wait_for_timeout(3500);print('PLAYER',url,w,a,state(),flush=True)
+                      except Exception as e:print('PLAYER_ERROR',url,w,str(e),flush=True)
+                      finally:pg.close()
+              b.close()
+          PY
