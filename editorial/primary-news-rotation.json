@@ -35,7 +35,7 @@
     "Quantum Computing"
   ],
   "reconciliation_note": {
-    "date": "2026-12-16 Pacific / 2026-12-17 site",
+    "date": "2026-12-17",
     "preceding_archive": "archive/2026/12/2026-12-16-v161-primary-29-13-reconciliation.json",
     "preceding_archive_blob": "3360d437a68c71ad2789141150f94e97e783a475",
     "earlier_17_published_and_archived": true,
@@ -47,50 +47,53 @@
     },
     "four_repairs_independently_verified": true,
     "prior_batch_14_18": "archive/2026/12/2026-12-16-v161-primary-14-18-56906-56910-published.json",
-    "latest_batch": "archive/2026/12/2026-12-17-v161-primary-19-23-57029-57033-published.json",
+    "latest_batch": "archive/2026/12/2026-12-17-v165-primary-29-1-56985-57303-57304-57305-57311-published.json",
     "operational_next": {
-      "number": 24,
-      "name": "Business & Industry"
+      "number": 2,
+      "name": "Bitcoin"
     },
-    "reason": "All preceding and current posts independently public-verified, covers reconciled and three-repository archive readbacks match. Functional Super QA limitations remain explicitly open.",
+    "reason": "Primary slots 29–31 and 0–1 published, signed-out HTTP 200 and canonical URLs independently verified, exact final archives read back across three repositories. Explicit scoped functional QA exceptions recorded.",
     "public_qa_run": 49995611704,
-    "latest_archive_blob": "bdd963a2f14a7a7e1b62112fbd728d124e344cb8",
+    "latest_archive_blob": "2130c10d97931e37eacb66dc1a0d7d74e09c98ec",
     "canonical_next": {
-      "number": 24,
-      "name": "Business & Industry"
+      "number": 2,
+      "name": "Bitcoin"
     },
-    "predecessor_cover_retest_run": 49996018548
+    "predecessor_cover_retest_run": 49996018548,
+    "preflight_qa_run": 50012207228
   },
   "last_confirmed_publication": {
-    "category_number": 28,
-    "category": "Autonomous Driving",
-    "wordpress_id": 57195,
-    "title": "Tesla Seeks California Driverless Testing Permit as Robotaxi Expansion Faces Regulatory Gates",
-    "url": "https://bitcoinversus.tech/2026/12/17/tesla-california-driverless-testing-permit-application-december-2026/",
-    "archive": "archive/2026/12/2026-12-17-primary-24-28-57191-57195-published.json",
-    "archive_blob": "0b69406999196c1a72967b24622fb3594314d077",
+    "category_number": 1,
+    "category": "Bitcoin Mining",
+    "wordpress_id": 57311,
+    "title": "Sixteen Avalon Q Bitcoin Miners Help Heat a Finnish Tulip Greenhouse",
+    "url": "https://bitcoinversus.tech/2026/12/17/canaan-avalon-q-finnish-tulip-greenhouse-heat-recovery-december-2026/",
+    "archive": "archive/2026/12/2026-12-17-v165-primary-29-1-56985-57303-57304-57305-57311-published.json",
+    "archive_blob": "2130c10d97931e37eacb66dc1a0d7d74e09c98ec",
     "archive_exact_readback": true,
     "status": "Published and independently verified with explicitly authorized functional QA exceptions",
     "verification": {
       "wordpress_status": "publish",
       "signed_out_http": 200,
       "canonical_match": true,
-      "featured_media": 57208,
+      "featured_media": 57341,
       "three_repository_archives_verified": true,
       "hosted_watermark_exact": true,
-      "public_qa_run": 50005556835
+      "preflight_qa_run": 50012207228,
+      "exact_draft_body_and_cover": true
     },
     "limitations": [
-      "Actual video playback not verified: 5/5 YouTube sign-in challenges; no advancement.",
-      "Spoken English not independently verified.",
-      "Native Reddit social interaction not independently verified: HTTP 403 in all five preflight attempts.",
-      "Full responsive visual and interaction QA not independently verified."
+      "Actual embedded video playback not verified: Vimeo security restriction and four YouTube sign-in challenges.",
+      "English audio not independently verified.",
+      "Native social interaction not independently verified; Reddit direct requests returned HTTP 403.",
+      "Exhaustive historical perceptual image similarity not verified.",
+      "Full responsive visual and interaction QA not verified."
     ],
-    "editor_authorization": "Publish drafts #57191–57195 now with explicitly authorized outstanding video playback, English audio, social interaction and responsive QA exceptions. Independently verify publication, synchronize all three final archives and advance the primary rotation to #29."
+    "editor_authorization": "Explicitly authorize the outstanding video playback, English audio, social interaction, historical image similarity and responsive visual QA exceptions for drafts #56985, #57303, #57304, #57305 and #57311. Publish all five now under v16.5 FULL, independently verify publication, synchronize all three final archives and advance the primary rotation to #2."
   },
   "next_category": {
-    "number": 29,
-    "name": "Quantum Computing & Technology"
+    "number": 2,
+    "name": "Bitcoin"
   },
   "history": [
     {
@@ -10025,6 +10028,151 @@
         "Full responsive visual and interaction QA not independently verified."
       ],
       "editor_authorization": "Publish drafts #57191–57195 now with explicitly authorized outstanding video playback, English audio, social interaction and responsive QA exceptions. Independently verify publication, synchronize all three final archives and advance the primary rotation to #29."
+    },
+    {
+      "category_number": 29,
+      "category": "Quantum Computing & Technology",
+      "wordpress_id": 56985,
+      "title": "Xanadu Opens PennyLane 2.0 Beta With a Classical Interface for Quantum Decoding",
+      "url": "https://bitcoinversus.tech/2026/12/17/xanadu-pennylane-2-beta-backline-quantum-error-decoder-december-2026/",
+      "archive": "archive/2026/12/2026-12-17-v165-primary-29-1-56985-57303-57304-57305-57311-published.json",
+      "archive_blob": "2130c10d97931e37eacb66dc1a0d7d74e09c98ec",
+      "archive_exact_readback": true,
+      "status": "Published and independently verified with explicitly authorized functional QA exceptions",
+      "verification": {
+        "wordpress_status": "publish",
+        "signed_out_http": 200,
+        "canonical_match": true,
+        "featured_media": 57353,
+        "three_repository_archives_verified": true,
+        "hosted_watermark_exact": true,
+        "preflight_qa_run": 50012207228,
+        "exact_draft_body_and_cover": true
+      },
+      "limitations": [
+        "Actual embedded video playback not verified: Vimeo security restriction and four YouTube sign-in challenges.",
+        "English audio not independently verified.",
+        "Native social interaction not independently verified; Reddit direct requests returned HTTP 403.",
+        "Exhaustive historical perceptual image similarity not verified.",
+        "Full responsive visual and interaction QA not verified."
+      ],
+      "editor_authorization": "Explicitly authorize the outstanding video playback, English audio, social interaction, historical image similarity and responsive visual QA exceptions for drafts #56985, #57303, #57304, #57305 and #57311. Publish all five now under v16.5 FULL, independently verify publication, synchronize all three final archives and advance the primary rotation to #2."
+    },
+    {
+      "category_number": 30,
+      "category": "Technology & Politics",
+      "wordpress_id": 57303,
+      "title": "Four States Ask Federal Court to Restrict Development of High-Risk AI Models",
+      "url": "https://bitcoinversus.tech/2026/12/17/four-states-frontier-ai-development-injunction-december-2026/",
+      "archive": "archive/2026/12/2026-12-17-v165-primary-29-1-56985-57303-57304-57305-57311-published.json",
+      "archive_blob": "2130c10d97931e37eacb66dc1a0d7d74e09c98ec",
+      "archive_exact_readback": true,
+      "status": "Published and independently verified with explicitly authorized functional QA exceptions",
+      "verification": {
+        "wordpress_status": "publish",
+        "signed_out_http": 200,
+        "canonical_match": true,
+        "featured_media": 57319,
+        "three_repository_archives_verified": true,
+        "hosted_watermark_exact": true,
+        "preflight_qa_run": 50012207228,
+        "exact_draft_body_and_cover": true
+      },
+      "limitations": [
+        "Actual embedded video playback not verified: Vimeo security restriction and four YouTube sign-in challenges.",
+        "English audio not independently verified.",
+        "Native social interaction not independently verified; Reddit direct requests returned HTTP 403.",
+        "Exhaustive historical perceptual image similarity not verified.",
+        "Full responsive visual and interaction QA not verified."
+      ],
+      "editor_authorization": "Explicitly authorize the outstanding video playback, English audio, social interaction, historical image similarity and responsive visual QA exceptions for drafts #56985, #57303, #57304, #57305 and #57311. Publish all five now under v16.5 FULL, independently verify publication, synchronize all three final archives and advance the primary rotation to #2."
+    },
+    {
+      "category_number": 31,
+      "category": "Quantum Computing",
+      "wordpress_id": 57304,
+      "title": "IQM Leads £14 Million Consortium for a 150-Qubit Superconducting Testbed in Edinburgh",
+      "url": "https://bitcoinversus.tech/2026/12/17/iqm-fabriq-150-qubit-edinburgh-proqure-december-2026/",
+      "archive": "archive/2026/12/2026-12-17-v165-primary-29-1-56985-57303-57304-57305-57311-published.json",
+      "archive_blob": "2130c10d97931e37eacb66dc1a0d7d74e09c98ec",
+      "archive_exact_readback": true,
+      "status": "Published and independently verified with explicitly authorized functional QA exceptions",
+      "verification": {
+        "wordpress_status": "publish",
+        "signed_out_http": 200,
+        "canonical_match": true,
+        "featured_media": 57321,
+        "three_repository_archives_verified": true,
+        "hosted_watermark_exact": true,
+        "preflight_qa_run": 50012207228,
+        "exact_draft_body_and_cover": true
+      },
+      "limitations": [
+        "Actual embedded video playback not verified: Vimeo security restriction and four YouTube sign-in challenges.",
+        "English audio not independently verified.",
+        "Native social interaction not independently verified; Reddit direct requests returned HTTP 403.",
+        "Exhaustive historical perceptual image similarity not verified.",
+        "Full responsive visual and interaction QA not verified."
+      ],
+      "editor_authorization": "Explicitly authorize the outstanding video playback, English audio, social interaction, historical image similarity and responsive visual QA exceptions for drafts #56985, #57303, #57304, #57305 and #57311. Publish all five now under v16.5 FULL, independently verify publication, synchronize all three final archives and advance the primary rotation to #2."
+    },
+    {
+      "category_number": 0,
+      "category": "Bitaxe / At-Home Mining",
+      "wordpress_id": 57305,
+      "title": "Bitaxe Firmware Proposal Targets Wi-Fi Recovery After Household Power Outages",
+      "url": "https://bitcoinversus.tech/2026/12/17/bitaxe-esp-miner-wifi-retry-config-ap-pr-2184-december-2026/",
+      "archive": "archive/2026/12/2026-12-17-v165-primary-29-1-56985-57303-57304-57305-57311-published.json",
+      "archive_blob": "2130c10d97931e37eacb66dc1a0d7d74e09c98ec",
+      "archive_exact_readback": true,
+      "status": "Published and independently verified with explicitly authorized functional QA exceptions",
+      "verification": {
+        "wordpress_status": "publish",
+        "signed_out_http": 200,
+        "canonical_match": true,
+        "featured_media": 57323,
+        "three_repository_archives_verified": true,
+        "hosted_watermark_exact": true,
+        "preflight_qa_run": 50012207228,
+        "exact_draft_body_and_cover": true
+      },
+      "limitations": [
+        "Actual embedded video playback not verified: Vimeo security restriction and four YouTube sign-in challenges.",
+        "English audio not independently verified.",
+        "Native social interaction not independently verified; Reddit direct requests returned HTTP 403.",
+        "Exhaustive historical perceptual image similarity not verified.",
+        "Full responsive visual and interaction QA not verified."
+      ],
+      "editor_authorization": "Explicitly authorize the outstanding video playback, English audio, social interaction, historical image similarity and responsive visual QA exceptions for drafts #56985, #57303, #57304, #57305 and #57311. Publish all five now under v16.5 FULL, independently verify publication, synchronize all three final archives and advance the primary rotation to #2."
+    },
+    {
+      "category_number": 1,
+      "category": "Bitcoin Mining",
+      "wordpress_id": 57311,
+      "title": "Sixteen Avalon Q Bitcoin Miners Help Heat a Finnish Tulip Greenhouse",
+      "url": "https://bitcoinversus.tech/2026/12/17/canaan-avalon-q-finnish-tulip-greenhouse-heat-recovery-december-2026/",
+      "archive": "archive/2026/12/2026-12-17-v165-primary-29-1-56985-57303-57304-57305-57311-published.json",
+      "archive_blob": "2130c10d97931e37eacb66dc1a0d7d74e09c98ec",
+      "archive_exact_readback": true,
+      "status": "Published and independently verified with explicitly authorized functional QA exceptions",
+      "verification": {
+        "wordpress_status": "publish",
+        "signed_out_http": 200,
+        "canonical_match": true,
+        "featured_media": 57341,
+        "three_repository_archives_verified": true,
+        "hosted_watermark_exact": true,
+        "preflight_qa_run": 50012207228,
+        "exact_draft_body_and_cover": true
+      },
+      "limitations": [
+        "Actual embedded video playback not verified: Vimeo security restriction and four YouTube sign-in challenges.",
+        "English audio not independently verified.",
+        "Native social interaction not independently verified; Reddit direct requests returned HTTP 403.",
+        "Exhaustive historical perceptual image similarity not verified.",
+        "Full responsive visual and interaction QA not verified."
+      ],
+      "editor_authorization": "Explicitly authorize the outstanding video playback, English audio, social interaction, historical image similarity and responsive visual QA exceptions for drafts #56985, #57303, #57304, #57305 and #57311. Publish all five now under v16.5 FULL, independently verify publication, synchronize all three final archives and advance the primary rotation to #2."
     }
   ],
   "supplemental_publications": [
