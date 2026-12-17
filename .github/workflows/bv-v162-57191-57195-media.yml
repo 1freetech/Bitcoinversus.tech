@@ -1,0 +1,65 @@
+name: v16.2 primary 57191-57195 editorial media preparation
+on:
+  push:
+    paths: ['.github/workflows/bv-v162-57191-57195-media.yml']
+permissions:
+  contents: write
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install requests pillow matplotlib
+      - run: |
+          python -u - <<'PY'
+          import requests,hashlib,io,os,json,urllib.parse,html,re,time
+          from PIL import Image,ImageOps
+          def get(u):
+              r=requests.get(u,timeout=25,headers={'User-Agent':'BitcoinVersus.tech editorial QA (https://bitcoinversus.tech/)'});r.raise_for_status();return r.content
+          logo=Image.open(io.BytesIO(get('https://bitcoinversus.tech/wp-content/uploads/2026/11/bitcoinversus-neon-green-black-watermark.png'))).convert('RGB')
+          assert logo.size==(2172,724)
+          mark=logo.resize((180,60),Image.Resampling.LANCZOS)
+          out='qa/assets/v162-57191-57195';os.makedirs(out,exist_ok=True)
+          rows=json.loads("[[57191,\"cover\",\"Kugellager1 hg.jpg\"],[57191,\"body\",\"Swedish-American foreman and workers at the SKF roller bearing factory8d27953v.jpg\"],[57192,\"cover\",\"Gait Analysis Clinic helps improve running, prevent injuries 130108-F-GE255-040.jpg\"],[57192,\"body\",\"Gait Analysis Clinic helps improve running, prevent injuries 130108-F-GE255-011.jpg\"],[57193,\"cover\",\"Jim Henson, creator, The Muppets -full.jpg\"],[57193,\"body\",\"MOMI.jpg\"],[57194,\"cover\",\"Pressure transmitter with LCD display.jpg\"],[57194,\"body\",\"Differential pressure cell transmitter.jpg\"],[57195,\"cover\",\"Tesla Cybercab on Interstate 280 near Palo Alto dllu.jpg\"],[57195,\"body\",\"Inside the Tesla Cybercab.jpg\"]]")
+          def prep(row):
+              id,role,name=row
+              try:
+                  r=requests.get('https://commons.wikimedia.org/w/api.php',params={'action':'query','titles':'File:'+name,'prop':'imageinfo','iiprop':'url|extmetadata','format':'json'},timeout=25,headers={'User-Agent':'BitcoinVersus.tech editorial QA (https://bitcoinversus.tech/)'});r.raise_for_status()
+                  info=next(iter(r.json()['query']['pages'].values()))['imageinfo'][0];md=info['extmetadata']
+                  clean=lambda x:html.unescape(re.sub('<[^>]*>','',x))
+                  lic=clean(md['LicenseShortName']['value']);artist=clean(md['Artist']['value']);license_url=md.get('LicenseUrl',{}).get('value','')
+                  assert lic.startswith(('CC BY','CC0','Public domain','PD')),lic
+                  raw=get(info['url']);im=ImageOps.exif_transpose(Image.open(io.BytesIO(raw))).convert('RGB')
+                  w,h=(1200,630) if role=='cover' else (900,675)
+                  im=ImageOps.fit(im,(w,h),method=Image.Resampling.LANCZOS)
+                  im.paste(mark,(16,h-76))
+                  p=f'{out}/{id}-{role}.webp';im.save(p,'WEBP',lossless=True,method=6)
+                  vi=Image.open(p).convert('RGB');assert vi.crop((16,h-76,196,h-16)).tobytes()==mark.tobytes()
+                  m=dict(id=id,role=role,file=name,artist=artist,license=lic,license_url=license_url,source='https://commons.wikimedia.org/wiki/File:'+urllib.parse.quote(name.replace(' ','_')),dimensions=[w,h],sha256=hashlib.sha256(open(p,'rb').read()).hexdigest(),source_sha256=hashlib.sha256(raw).hexdigest(),watermark_exact=True,path=p)
+                  print('MEDIA',json.dumps(m),flush=True);return m
+              except Exception as e: print('MEDIA_ERROR',id,role,str(e),flush=True);return None
+          manifest=[]
+          for row in rows:
+              item=prep(row)
+              if item is None: continue
+              manifest.append(item)
+              time.sleep(3)
+          open(out+'/manifest.json','w').write(json.dumps(manifest,indent=2))
+          from PIL import ImageDraw
+          sheet=Image.new('RGB',(600,((len(manifest)+1)//2)*190),'#151515')
+          dr=ImageDraw.Draw(sheet)
+          for i,m in enumerate(manifest):
+              tile=Image.open(m['path']).convert('RGB')
+              tile.thumbnail((290,155))
+              x=(i%2)*300; y=(i//2)*190
+              sheet.paste(tile,(x+(300-tile.width)//2,y))
+              dr.text((x+8,y+158),str(m['id'])+' '+m['role'],fill='white')
+          sheet.save(out+'/contact-sheet.jpg',quality=88)
+          PY
+      - run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add qa/assets/v162-57191-57195
+          git commit -m 'Prepare licensed candidate covers and body photos for primary 24–28'
+          git push origin HEAD:refs/heads/bv-v162-57191-57195-media
