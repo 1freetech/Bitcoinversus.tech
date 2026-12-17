@@ -1,0 +1,113 @@
+name: BV cooling and electrical power revenue-share assets and player QA
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/bv-cooling-power-revenue-20261217.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests pillow matplotlib
+      - run: |
+          python - <<'PY'
+          import requests,io,hashlib,base64,json
+          from PIL import Image,ImageOps
+          import matplotlib
+          matplotlib.use('Agg')
+          import matplotlib.pyplot as plt
+          root='https://bitcoinversus.tech/wp-content/uploads/'
+          def get(u):
+              r=requests.get(u,timeout=30);r.raise_for_status();return r.content
+          raw=get(root+'2026/11/bitcoinversus-neon-green-black-watermark.png')
+          assert hashlib.sha256(raw).hexdigest()=='2bcd079133f8132731679e12769a855759e117be268fb8e6153f7ee888827248'
+          mark=Image.open(io.BytesIO(raw)).convert('RGB').resize((180,60),Image.Resampling.LANCZOS)
+          originals=[]
+          for slug,src in [('cooling','Liquid-cooling-revenue-market-editorial-cover.jpg'),('power','Data-center-electrical-infrastructure-revenue-editorial-cover.jpg')]:
+              im=Image.open(io.BytesIO(get(root+'2026/12/'+src))).convert('RGB');originals.append(im.copy())
+              canvas=Image.new('RGB',(1200,630),'black');canvas.paste(ImageOps.fit(im,(1200,538),Image.Resampling.LANCZOS),(0,0));canvas.paste(mark,(16,554));canvas.save(slug+'-cover.webp','WEBP',lossless=True,method=6)
+          plt.rcParams.update({'font.family':'DejaVu Sans','font.size':15,'text.color':'#f1f1f1','axes.labelcolor':'#dddddd','xtick.color':'#dddddd','ytick.color':'#dddddd','axes.facecolor':'#121712','figure.facecolor':'#121712','axes.edgecolor':'#777777'})
+          colors=['#39ff14','#62b1ff','#ffad42','#c9a4ff','#f28ba9','#99a79e']
+          def start(title,sub,source):
+              f,a=plt.subplots(figsize=(12,6.8),dpi=100);f.subplots_adjust(left=.12,right=.93,top=.77,bottom=.18)
+              f.text(.5,.92,title,ha='center',fontsize=24,fontweight='bold');f.text(.5,.85,sub,ha='center',fontsize=15,color='#ccc')
+              f.text(.98,.035,source,ha='right',fontsize=11,color='#ccc')
+              return f,a
+          def finish(f,name):
+              b=io.BytesIO();f.savefig(b,format='png',dpi=100);plt.close(f);b.seek(0)
+              im=Image.open(b).convert('RGB');im.paste(mark,(16,604));im.save(name+'.png',optimize=True)
+          f,a=start('Liquid cooling revenue share by supplier','2025 global market | modeled estimates','Source: Precedence Research, Dec. 2, 2026')
+          f.subplots_adjust(left=.07,right=.66,top=.80,bottom=.15)
+          w,_,_=a.pie([16,11,9,7,5,52],colors=colors,startangle=90,counterclock=False,wedgeprops={'width':.44,'edgecolor':'#121712'},autopct='%1.0f%%',pctdistance=.78,textprops={'color':'#101710','fontweight':'bold','fontsize':14})
+          a.legend(w,['Vertiv','Schneider / Motivair','nVent','CoolIT Systems','Boyd','Other suppliers'],loc='center left',bbox_to_anchor=(.98,.5),frameon=False,fontsize=15,labelcolor='#eee')
+          finish(f,'cooling-donut')
+          f,a=start('Liquid cooling market outlook','Global revenue | 2025 base, 2026 estimate, 2035 forecast','Source: Precedence Research, Dec. 2, 2026')
+          bars=a.bar(['2025 base','2026 estimate','2035 forecast'],[4.68,5.58,25.8],color=[colors[1],colors[2],colors[0]],width=.55)
+          a.set_ylim(0,30);a.set_ylabel('USD billions');a.grid(axis='y',alpha=.18);a.set_axisbelow(True)
+          for b,v in zip(bars,[4.68,5.58,25.8]):a.text(b.get_x()+b.get_width()/2,v+.5,f'${v:.2f}B',ha='center',fontsize=17)
+          finish(f,'cooling-vertical')
+          f,a=start('Data center power revenue share','2025 global market | five named suppliers; others 71%','Source: Global Market Insights, 2026 report')
+          labels=['Vertiv','Schneider','Eaton','ABB','Caterpillar'];vals=[8.4,8,5.7,3.7,3.2]
+          for i,v in enumerate(vals):
+              a.vlines(i,0,v,color=colors[i],linewidth=3);a.scatter(i,v,s=180,color=colors[i],zorder=3);a.text(i,v+.35,f'{v:.1f}%',ha='center',fontsize=16)
+          a.set_xticks(range(5),labels);a.set_ylim(0,10.5);a.set_ylabel('Share of worldwide revenue (%)');a.grid(axis='y',alpha=.2)
+          finish(f,'power-lollipop')
+          f,a=start('What data center power spending covers','2025 | two separate breakdowns of the same market','Source: Global Market Insights, 2026 report')
+          a.bar([0],[58.5],color=colors[1],width=.55);a.bar([0],[41.5],bottom=[58.5],color=colors[2],width=.55)
+          a.bar([1],[60.2],color=colors[0],width=.55);a.bar([1],[39.8],bottom=[60.2],color=colors[3],width=.55)
+          for x,y,t in [(0,29.25,'Equipment\n58.5%'),(0,79.25,'Services\n41.5%'),(1,30.1,'New sites\n60.2%'),(1,80.1,'Existing sites\n39.8%')]:a.text(x,y,t,ha='center',va='center',color='#101710',fontweight='bold',fontsize=17)
+          a.set_xticks([0,1],['Product / service','Installation type']);a.set_xlim(-.7,1.7);a.set_ylim(0,100);a.set_ylabel('Revenue share (%)')
+          finish(f,'power-stacked')
+          names=['cooling-cover.webp','power-cover.webp','cooling-donut.png','cooling-vertical.png','power-lollipop.png','power-stacked.png']
+          sheet=Image.new('RGB',(1200,1360),'#222222')
+          for i,im in enumerate(originals+[Image.open(n).convert('RGB') for n in names]):sheet.paste(ImageOps.contain(im,(600,340)),((i%2)*600,(i//2)*340))
+          b=io.BytesIO();sheet.save(b,'JPEG',quality=80);print('CONTACT_B64 '+base64.b64encode(b.getvalue()).decode(),flush=True)
+          for n in names:
+              data=open(n,'rb').read();im=Image.open(io.BytesIO(data)).convert('RGB');y=554 if n.endswith('webp') else 604
+              assert im.crop((16,y,196,y+60)).tobytes()==mark.tobytes()
+              print('BV_META '+json.dumps({'name':n,'size':im.size,'sha256':hashlib.sha256(data).hexdigest(),'mark_match':True}),flush=True)
+              enc=base64.b64encode(data).decode()
+              for i in range(0,len(enc),3000):print('BV_B64 '+n+' '+str(i//3000)+' '+enc[i:i+3000],flush=True)
+          PY
+  player:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests playwright
+      - run: python -m playwright install --with-deps chromium
+      - run: |
+          python - <<'PY'
+          import requests,html
+          from playwright.sync_api import sync_playwright
+          with sync_playwright() as p:
+              b=p.chromium.launch(args=['--autoplay-policy=no-user-gesture-required'])
+              for vid in ['sUZlksjdafs','WR89JOwnf_Y']:
+                  r=requests.get('https://www.youtube.com/oembed',params={'url':'https://www.youtube.com/watch?v='+vid,'format':'json'},timeout=20);print('OEMBED',vid,r.status_code,r.text[:600],flush=True)
+                  for width in [1280,390]:
+                      pg=b.new_page(viewport={'width':width,'height':800})
+                      try:
+                          src='https://www.youtube-nocookie.com/embed/'+vid+'?enablejsapi=1&origin=https%3A%2F%2Fbitcoinversus.tech'
+                          pg.route('https://bitcoinversus.tech/bv-qa-preview-fixture',lambda route:route.fulfill(status=200,content_type='text/html',body='<meta name="viewport" content="width=device-width,initial-scale=1"><iframe allow="autoplay; encrypted-media; fullscreen" referrerpolicy="strict-origin-when-cross-origin" style="width:100%;aspect-ratio:16/9;border:0" src="'+html.escape(src,quote=True)+'"></iframe>'))
+                          pg.goto('https://bitcoinversus.tech/bv-qa-preview-fixture',wait_until='domcontentloaded',timeout=25000);pg.wait_for_timeout(3500)
+                          for f in pg.frames:
+                              try:
+                                  x=f.locator('.ytp-large-play-button').first
+                                  if x.is_visible(timeout=1000):x.click(timeout=2000)
+                              except Exception:pass
+                          pg.wait_for_timeout(2000)
+                          def state():
+                              return [{'frame':f.url,'videos':[v.evaluate("(v)=>({time:v.currentTime,ready:v.readyState,width:v.videoWidth,audio:v.webkitAudioDecodedByteCount})") for v in f.locator('video').all()]} for f in pg.frames]
+                          a=state();pg.wait_for_timeout(3000);print('PLAYER',vid,width,a,state(),flush=True)
+                      except Exception as e:print('PLAYER_ERROR',vid,width,str(e),flush=True)
+                      finally:pg.close()
+              b.close()
+          PY
