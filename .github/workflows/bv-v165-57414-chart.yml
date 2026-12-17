@@ -48,6 +48,9 @@ jobs:
           for color,values in [('#39ff14',[2.5,.25]),('#ff941f',[2.5,.5])]:
               for b,val in zip(series[color],values):
                   shapes.append(shape('text',x=b['x']+b['w']/2,y=b['y']+22,text=f'{val:g} A',size=22,anchor='middle',fill='#080808'))
+          shapes.append(shape('rect',x=0,y=575,w=w,h=75,fill='#080808'))
+          shapes.append(shape('text',x=347,y=608,text='2EDL2582F65',size=23,anchor='middle',fill='#ffffff'))
+          shapes.append(shape('text',x=885,y=608,text='2EDL2504F65',size=23,anchor='middle',fill='#ffffff'))
           shapes.append(shape('rect',x=0,y=h,w=w,h=150,fill='#080808'))
           shapes.extend([shape('rect',x=410,y=660,w=24,h=24,fill='#39ff14'),shape('text',x=444,y=670,text='Source',size=21,anchor='start',fill='#ffffff'),shape('rect',x=605,y=660,w=24,h=24,fill='#ff941f'),shape('text',x=639,y=670,text='Sink magnitude',size=21,anchor='start',fill='#ffffff'),shape('text',x=600,y=711,text='Manufacturer ratings, not load current or measured converter performance.',size=19,anchor='middle',fill='#eeeeee'),shape('text',x=1180,y=768,text='Source: Infineon, Dec 16, 2026',size=18,anchor='end',fill='#eeeeee')])
           svg=svg_document(shapes,w,h+150)
@@ -65,4 +68,4 @@ jobs:
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add -f qa/assets/v165-primary-57414-chart
           git commit -m 'Archive native grouped bar chart for Infineon draft 57414'
-          git push origin HEAD:refs/heads/bv-v165-primary-57414-chart
+          git push --force-with-lease origin HEAD:refs/heads/bv-v165-primary-57414-chart-labelled
