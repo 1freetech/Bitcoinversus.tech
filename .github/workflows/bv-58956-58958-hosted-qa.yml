@@ -1,0 +1,61 @@
+name: BV lineup 005 hosted visual and multimedia QA
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/bv-58956-58958-hosted-qa.yml']
+permissions:
+  contents: read
+jobs:
+  assets:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests pillow
+      - run: |
+          python - <<'PY'
+          import requests,io,hashlib,json
+          from PIL import Image
+          root='https://bitcoinversus.tech/wp-content/uploads/'
+          raw=requests.get(root+'2026/11/bitcoinversus-neon-green-black-watermark.png',timeout=30).content
+          assert hashlib.sha256(raw).hexdigest()=='2bcd079133f8132731679e12769a855759e117be268fb8e6153f7ee888827248'
+          mark=Image.open(io.BytesIO(raw)).convert('RGB').resize((180,60),Image.Resampling.LANCZOS)
+          items={'bv-58956-cover.webp':('f7e5c9393d4531a0019d536aedb1b94b1baa8a51277e16e83677718fd1bdd074',630),'bv-58956-revenue.webp':('a9697c775546b4c2fd66603a6770ded987208e02858a9a57e313049dd5c77a29',680),'bv-58956-mix.webp':('5def4074dcdcd88d0dad326052a1d1412bde7156410be2499c673ce6d90c0710',680),'bv-58957-cover-fixed.webp':('a05d2f2969d662f42ff76dcf038569dcbec1ad79a52bd045535fbe1f03637f79',630),'bv-58957-body.webp':('d40285cb4a272d384e965f78952c2f9a25b1e5584bae7e5d548c5a15824e5c9d',800),'bv-58958-cover.webp':('2ba90516db45e63db6c19e8365ff1f5f6be48dd87baeaa27f41ce6f1454245ab',630),'bv-58958-copper.webp':('8da689d71bbc244a8e21b238dff8794bb8ee713d2a14b1c05c1742a65ff97165',680)}
+          for name,(sha,h) in items.items():
+              r=requests.get(root+'2026/12/'+name,timeout=30);r.raise_for_status()
+              im=Image.open(io.BytesIO(r.content)).convert('RGB');digest=hashlib.sha256(r.content).hexdigest()
+              matches=im.crop((16,h-76,196,h-16)).tobytes()==mark.tobytes()
+              print('HOST_QA '+json.dumps({'file':name,'status':r.status_code,'size':im.size,'byte_match':digest==sha,'mark_match':matches}),flush=True)
+              assert digest==sha and matches and im.size==(1200,h)
+          PY
+  players:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests playwright
+      - run: python -m playwright install --with-deps chromium
+      - run: |
+          python - <<'PY'
+          import requests
+          from playwright.sync_api import sync_playwright
+          with sync_playwright() as p:
+              b=p.chromium.launch(args=['--autoplay-policy=no-user-gesture-required'])
+              for v in ['_EQITjVF4x4','qjWzd2BzwmI','Lx6VMgK8ChI']:
+                  try:
+                      r=requests.get('https://www.youtube.com/oembed',params={'url':'https://www.youtube.com/watch?v='+v,'format':'json'},timeout=20);print('OEMBED',v,r.status_code,r.text[:500],flush=True)
+                  except Exception as e:print('OEMBED_ERROR',v,str(e),flush=True)
+                  for w in [1280,390]:
+                      pg=b.new_page(viewport={'width':w,'height':800})
+                      try:
+                          pg.goto('https://www.youtube.com/embed/'+v+'?autoplay=1&mute=1',wait_until='domcontentloaded',timeout=30000);pg.wait_for_timeout(5000)
+                          def state():return [x.evaluate("(v)=>({time:v.currentTime,ready:v.readyState,width:v.videoWidth,audio:v.webkitAudioDecodedByteCount})") for f in pg.frames for x in f.locator('video').all()]
+                          a=state();pg.wait_for_timeout(3500);print('PLAYER',v,w,a,state(),flush=True)
+                      except Exception as e:print('PLAYER_ERROR',v,w,str(e),flush=True)
+                      finally:pg.close()
+              b.close()
+          PY
