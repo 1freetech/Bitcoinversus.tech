@@ -1,0 +1,78 @@
+name: BV lineup 005 canonical assets
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/bv-58956-58958-news-assets.yml']
+permissions:
+  contents: read
+jobs:
+  assets:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests pillow matplotlib
+      - run: |
+          python - <<'PY'
+          import requests,io,hashlib,base64,json,urllib.parse
+          from PIL import Image,ImageOps
+          import matplotlib
+          matplotlib.use('Agg')
+          import matplotlib.pyplot as plt
+          from pathlib import Path
+          def get(u):
+              r=requests.get(u,headers={'User-Agent':'BitcoinVersus editorial media QA/1.0 (bitcoinversus.tech)'},timeout=30);r.raise_for_status();return r.content
+          raw=get('https://bitcoinversus.tech/wp-content/uploads/2026/11/bitcoinversus-neon-green-black-watermark.png')
+          assert hashlib.sha256(raw).hexdigest()=='2bcd079133f8132731679e12769a855759e117be268fb8e6153f7ee888827248'
+          mark=Image.open(io.BytesIO(raw)).convert('RGB').resize((180,60),Image.Resampling.LANCZOS)
+          def save(im,name):
+              im.paste(mark,(16,im.height-76));im.save(name+'.webp','WEBP',lossless=True,method=6)
+          photos=[('bv-58956-cover','Micron Memory Japan Hiroshima Factory 01.jpg',630),('bv-58957-cover','Old Mediatek CPU MT6737V.jpg',630),('bv-58957-body','ZTE MF165+ - board - Mediatek MT5931A-46979.jpg',800),('bv-58958-cover','Медные катоды.jpg',630)]
+          for name,file,h in photos:
+              try:
+                  key=file.replace(' ','_');digest=hashlib.md5(key.encode()).hexdigest();enc=urllib.parse.quote(key)
+                  u='https://thumb.wikimedia.org/wikipedia/commons/thumb/'+digest[0]+'/'+digest[:2]+'/'+enc+'/1280px-'+enc
+                  try: data=get(u)
+                  except Exception: data=get('https://commons.wikimedia.org/wiki/Special:FilePath/'+urllib.parse.quote(file)+'?width=1280')
+                  im=ImageOps.exif_transpose(Image.open(io.BytesIO(data))).convert('RGB')
+                  im=ImageOps.fit(im,(1200,h-90),Image.Resampling.LANCZOS)
+                  canvas=Image.new('RGB',(1200,h),'#121712');canvas.paste(im,(0,0));save(canvas,name)
+              except Exception as e:print('PHOTO_ERROR',name,str(e),flush=True)
+          plt.rcParams.update({'font.family':'DejaVu Sans','font.size':16,'text.color':'#f1f1f1','axes.labelcolor':'#ddd','xtick.color':'#ddd','ytick.color':'#ddd','axes.facecolor':'#121712','figure.facecolor':'#121712','axes.edgecolor':'#777'})
+          green='#39ff14';orange='#ff941f';neutral='#e6e6e6'
+          def begin(title,sub,source):
+              f,a=plt.subplots(figsize=(12,6.8),dpi=100);f.subplots_adjust(left=.13,right=.92,top=.76,bottom=.23)
+              f.text(.5,.92,title,ha='center',fontsize=23,fontweight='bold');f.text(.5,.85,sub,ha='center',fontsize=14,color='#ccc')
+              f.text(.98,.035,source,ha='right',fontsize=10,color='#ccc');return f,a
+          def finish(f,name):
+              b=io.BytesIO();f.savefig(b,format='png',dpi=100);plt.close(f);b.seek(0);save(Image.open(b).convert('RGB'),name)
+          f,a=begin('Micron quarterly revenue','Fiscal quarter comparison | USD billions','Source: Micron fiscal Q1 2027 release, December 17, 2026')
+          a.bar([0,1,2],[13.643,54.229,63.613],color=[neutral,neutral,green],width=.52)
+          a.set_xticks([0,1,2],['Q1 FY2026','Q4 FY2026','Q1 FY2027']);a.set(ylim=(0,75),ylabel='Revenue (USD billions)');a.grid(axis='y',alpha=.18);a.set_axisbelow(True)
+          for i,v in enumerate([13.643,54.229,63.613]):a.text(i,v+1.5,f'{v:.2f}',ha='center',weight='bold')
+          finish(f,'bv-58956-revenue')
+          f,a=begin('Micron revenue mix by business unit','Q1 FY2027 | USD billions | company-reported segment amounts','Source: Micron fiscal Q1 2027 release, December 17, 2026')
+          vals=[20.909,20.892,13.485,8.323]
+          colors=[green,'#1ca954',neutral,orange]
+          wedges,_,_=a.pie(vals,colors=colors,startangle=90,counterclock=False,wedgeprops={'width':.45,'edgecolor':'#121712'},autopct='%1.1f%%',pctdistance=.77,textprops={'color':'#101710','weight':'bold','fontsize':15})
+          a.text(0,0,'USD 63.61B',ha='center',fontsize=17,fontweight='bold')
+          a.legend(wedges,['Cloud Memory: 20.91','Core Data Center: 20.89','Mobile and Client: 13.49','Automotive and Embedded: 8.32'],loc='center left',bbox_to_anchor=(.96,.5),frameon=False,labelcolor='#eee',fontsize=12)
+          f.subplots_adjust(left=.04,right=.62,top=.77,bottom=.14);finish(f,'bv-58956-mix')
+          f,a=begin('Global copper demand: forecast scenario','S&P Global | annual demand in million metric tons','Source: S&P Global, Copper in the Age of AI (2026)')
+          a.scatter([0,1],[28,42],color=[neutral,green],s=220,zorder=3);a.plot([0,1],[28,42],color=green,linestyle='--',linewidth=2)
+          a.set_xticks([0,1],['2025 (approx.)','2040 (forecast)']);a.set(xlim=(-.3,1.3),ylim=(0,50),ylabel='Million metric tons per year');a.grid(axis='y',alpha=.18)
+          for i,v in enumerate([28,42]):a.annotate(str(v),(i,v),xytext=(0,13),textcoords='offset points',ha='center',weight='bold')
+          finish(f,'bv-58958-copper')
+          files=sorted(Path('.').glob('bv-*.webp'))
+          sheet=Image.new('RGB',(1200,340*((len(files)+1)//2)),'#222')
+          for i,n in enumerate(files):
+              data=n.read_bytes();im=Image.open(n).convert('RGB');y=im.height-76
+              assert im.crop((16,y,196,y+60)).tobytes()==mark.tobytes()
+              sheet.paste(ImageOps.contain(im,(600,340)),((i%2)*600,(i//2)*340))
+              print('BV_META '+json.dumps({'name':str(n),'size':im.size,'sha256':hashlib.sha256(data).hexdigest(),'mark_match':True}),flush=True)
+              enc=base64.b64encode(data).decode()
+              for k in range(0,len(enc),3000):print('BV_B64 '+str(n)+' '+str(k//3000)+' '+enc[k:k+3000],flush=True)
+          b=io.BytesIO();sheet.save(b,'JPEG',quality=80);print('CONTACT_B64 '+base64.b64encode(b.getvalue()).decode(),flush=True)
+          PY
