@@ -1,0 +1,25 @@
+name: Verify chart and retry rate-limited internal links
+on:
+  push:
+    paths: ['.github/workflows/bv-v165-57414-chart-hosted.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - run: pip install requests pillow
+      - run: |
+          python -u - <<'PY'
+          import requests,hashlib,io,json
+          from PIL import Image
+          url='https://bitcoinversus.tech/wp-content/uploads/2026/12/v165-57414-chart.webp'
+          r=requests.get(url,timeout=25);r.raise_for_status()
+          im=Image.open(io.BytesIO(r.content))
+          logo=Image.open(io.BytesIO(requests.get('https://bitcoinversus.tech/wp-content/uploads/2026/11/bitcoinversus-neon-green-black-watermark.png',timeout=25).content)).convert('RGB').resize((180,60),Image.Resampling.LANCZOS)
+          ev={'http':r.status_code,'dimensions':list(im.size),'format':im.format,'sha256':hashlib.sha256(r.content).hexdigest(),'watermark':im.convert('RGB').crop((16,724,196,784)).tobytes()==logo.tobytes()}
+          print('CHART '+json.dumps(ev));assert ev['sha256']=='1b83c8d59a989bacab3a23e983192711aef11a9e4116897ea8abbff3ea63dad8' and ev['watermark'] and im.size==(1200,800)
+          for u in ['https://bitcoinversus.tech/2026/12/16/umc-silicon-box-panel-level-packaging-chiplets-december-2026/','https://bitcoinversus.tech/2026/11/22/what-is-ev-onboard-charger-ac-dc-charging-explained/']:
+              r=requests.get(u,timeout=25,headers={'User-Agent':'Mozilla/5.0'})
+              print('RETRY '+json.dumps({'url':u,'http':r.status_code,'final':r.url}))
+          PY
