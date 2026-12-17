@@ -1,0 +1,57 @@
+name: Primary 3–6 hosted asset and multimedia verification
+on:
+  push:
+    paths: ['.github/workflows/bv-v165-primary-3-6-qa.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - run: pip install requests pillow playwright
+      - run: python -m playwright install --with-deps chromium
+      - run: |
+          python -u - <<'PY'
+          import requests,json,hashlib,io,concurrent.futures
+          from PIL import Image
+          from playwright.sync_api import sync_playwright
+          rows=json.loads("[{\"id\":57399,\"modified\":\"2026-12-17T04:32:18\",\"media\":[57475,57477],\"video\":[\"https://www.youtube.com/watch?v=s_qMuIKso6Y\"],\"social\":[\"https://www.reddit.com/r/ethereum/comments/1ymhywt/the_silver_lining_in_the_ecc_scares/\"],\"internal\":[\"https://bitcoinversus.tech/2026/12/17/permissioned-zk-rollups-foreign-exchange-defi-infrastructure-ledger-december-2026/\",\"https://bitcoinversus.tech/2026/12/17/xanadu-pennylane-2-beta-backline-quantum-error-decoder-december-2026/\",\"https://bitcoinversus.tech/2026/12/16/dwave-quantumct-17-qubit-dual-rail-15-million-december-2026/\",\"https://bitcoinversus.tech/2026/12/17/bitcoin-core-31-4rc1-peer-connectivity-network-seeds-december-2026/\"],\"assets\":[{\"id\":57475,\"role\":\"cover\",\"url\":\"https://bitcoinversus.tech/wp-content/uploads/2026/12/v165-57399-cover.webp\",\"w\":1200,\"h\":630,\"mime\":\"image/webp\"},{\"id\":57477,\"role\":\"body\",\"url\":\"https://bitcoinversus.tech/wp-content/uploads/2026/12/v165-57399-body.webp\",\"w\":900,\"h\":675,\"mime\":\"image/webp\"}]},{\"id\":57400,\"modified\":\"2026-12-17T04:32:15\",\"media\":[57479,57480],\"video\":[\"https://www.youtube.com/watch?v=N4NFNLJoF4Y\"],\"social\":[\"https://www.reddit.com/r/HashedMax/comments/1umjuo5/thank_you_jared_and_digibyte_team_for_the_fast/\"],\"internal\":[\"https://bitcoinversus.tech/2026/12/15/fortitude-z15-pro-s23-mining-revenue-per-mwh-november-2026/\",\"https://bitcoinversus.tech/2026/12/17/bitaxe-gamma-self-hosted-miningcore-pool-december-2026/\",\"https://bitcoinversus.tech/2026/12/17/bitaxe-esp-miner-wifi-retry-config-ap-pr-2184-december-2026/\",\"https://bitcoinversus.tech/2026/12/17/bitcoin-mining-fleet-efficiency-energy-total-hashes/\"],\"assets\":[{\"id\":57479,\"role\":\"cover\",\"url\":\"https://bitcoinversus.tech/wp-content/uploads/2026/12/v165-57400-cover.webp\",\"w\":1200,\"h\":630,\"mime\":\"image/webp\"},{\"id\":57480,\"role\":\"body\",\"url\":\"https://bitcoinversus.tech/wp-content/uploads/2026/12/v165-57400-body.webp\",\"w\":900,\"h\":675,\"mime\":\"image/webp\"}]},{\"id\":57402,\"modified\":\"2026-12-17T04:32:23\",\"media\":[57482,57483],\"video\":[\"https://www.youtube.com/watch?v=HT-eFYNxTio\"],\"social\":[\"https://www.reddit.com/r/intelstock/comments/1xbqddo/naga_chandrasekaran_today_i_am_pleased_to_share/\"],\"internal\":[\"https://bitcoinversus.tech/2026/12/17/distributed-vertical-power-delivery-hpc-876-percent-efficiency-research/\",\"https://bitcoinversus.tech/2026/12/17/tsmc-22-6-billion-texas-2nm-semiconductor-fab-december-2026/\",\"https://bitcoinversus.tech/2026/12/17/global-semiconductor-foundry-revenue-share-company-q3-2026-tsmc/\",\"https://bitcoinversus.tech/2026/12/17/global-nand-flash-revenue-share-company-q3-2026-samsung/\"],\"assets\":[{\"id\":57482,\"role\":\"cover\",\"url\":\"https://bitcoinversus.tech/wp-content/uploads/2026/12/v165-57402-cover.webp\",\"w\":1200,\"h\":630,\"mime\":\"image/webp\"},{\"id\":57483,\"role\":\"body\",\"url\":\"https://bitcoinversus.tech/wp-content/uploads/2026/12/v165-57402-body.webp\",\"w\":900,\"h\":675,\"mime\":\"image/webp\"}]},{\"id\":57404,\"modified\":\"2026-12-17T04:32:21\",\"media\":[57471,57485,57472],\"video\":[\"https://www.youtube.com/watch?v=a6Ix6Vzuk0c\"],\"social\":[\"https://www.reddit.com/r/accelerate/comments/1ymhxq6/physical_intelligence_introduces_π₁_an/\"],\"internal\":[\"https://bitcoinversus.tech/2026/12/16/arlog-autostore-ai-vision-robot-picking-december-2026/\",\"https://bitcoinversus.tech/2026/12/10/black-forest-labs-mimic-robotics-acquisition-video-action-models-december-2026/\",\"https://bitcoinversus.tech/2026/12/17/veripower-hardware-design-ai-agent-independent-verification-december-2026/\",\"https://bitcoinversus.tech/2026/12/17/stridematch-running-biomechanics-footwear-matching-ces-2027/\"],\"assets\":[{\"id\":57471,\"role\":\"cover\",\"url\":\"https://bitcoinversus.tech/wp-content/uploads/2026/12/v165-57404-cover.webp\",\"w\":1200,\"h\":630,\"mime\":\"image/webp\"},{\"id\":57485,\"role\":\"body\",\"url\":\"https://bitcoinversus.tech/wp-content/uploads/2026/12/v165-57404-body.webp\",\"w\":900,\"h\":675,\"mime\":\"image/webp\"},{\"id\":57472,\"role\":\"chart\",\"url\":\"https://bitcoinversus.tech/wp-content/uploads/2026/12/v165-57404-chart.webp\",\"w\":1200,\"h\":630,\"mime\":\"image/webp\"}]}]")
+          ua={'User-Agent':'Mozilla/5.0'}
+          def get(u):
+              r=requests.get(u,headers=ua,timeout=15);r.raise_for_status();return r
+          mark=Image.open(io.BytesIO(get('https://bitcoinversus.tech/wp-content/uploads/2026/11/bitcoinversus-neon-green-black-watermark.png').content)).convert('RGB').resize((180,60),Image.Resampling.LANCZOS)
+          def check(row):
+              for a in row['assets']:
+                  try:
+                      r=get(a['url']);im=Image.open(io.BytesIO(r.content));fmt=im.format;im=im.convert('RGB');w,h=im.size
+                      print('HOSTED',json.dumps(dict(post=row['id'],id=a['id'],role=a['role'],http=r.status_code,dimensions=[w,h],format=fmt,sha256=hashlib.sha256(r.content).hexdigest(),watermark_exact=im.crop((16,h-76,196,h-16)).tobytes()==mark.tobytes())),flush=True)
+                  except Exception as e:print('ASSET_ERROR',row['id'],a['id'],str(e),flush=True)
+              for u in row['internal']+row['social']:
+                  try:
+                      r=requests.get(u,headers=ua,timeout=12);print('LINK',json.dumps(dict(id=row['id'],url=u,http=r.status_code)),flush=True)
+                  except Exception as e:print('LINK_ERROR',row['id'],u,str(e),flush=True)
+              for v in row['video']:
+                  try:
+                      endpoint='https://vimeo.com/api/oembed.json' if 'vimeo' in v else 'https://www.youtube.com/oembed'
+                      r=requests.get(endpoint,params={'url':v,'format':'json'},headers=ua,timeout=12);d=r.json() if r.ok else {}
+                      print('VIDEO_METADATA',json.dumps(dict(id=row['id'],url=v,http=r.status_code,title=d.get('title'),author=d.get('author_name'))),flush=True)
+                  except Exception as e:print('VIDEO_ERROR',row['id'],str(e),flush=True)
+          with concurrent.futures.ThreadPoolExecutor(max_workers=5) as pool:list(pool.map(check,rows))
+          with sync_playwright() as p:
+              b=p.chromium.launch(headless=True,args=['--autoplay-policy=no-user-gesture-required'])
+              for row in rows:
+                  for v in row['video']:
+                      page=b.new_page()
+                      try:
+                          url=('https://player.vimeo.com/video/'+v.rsplit('/',1)[1]+'?autoplay=1&muted=1') if 'vimeo' in v else ('https://www.youtube.com/embed/'+v.split('v=')[1]+'?autoplay=1&mute=1')
+                          page.goto(url,referer='https://bitcoinversus.tech/',wait_until='domcontentloaded',timeout=18000)
+                          try:page.locator('.ytp-large-play-button').click(timeout=1800)
+                          except:pass
+                          probe="() => {const v=document.querySelector('video');return {t:v?.currentTime??null,frames:v?.getVideoPlaybackQuality?.().totalVideoFrames??null,body:document.body.innerText.slice(0,200)}}"
+                          a=page.evaluate(probe);page.wait_for_timeout(3000);z=page.evaluate(probe)
+                          print('PLAYBACK',json.dumps(dict(id=row['id'],url=v,first=a,last=z,advances=a['t'] is not None and z['t'] is not None and z['t']>a['t']+1 and z['frames'] is not None and z['frames']>0)),flush=True)
+                      except Exception as e:print('PLAYBACK_ERROR',row['id'],v,str(e),flush=True)
+                      finally:page.close()
+              b.close()
+          PY
