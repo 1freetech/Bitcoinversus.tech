@@ -1,0 +1,45 @@
+name: BV primary 57021–57023 preflight
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/bv-57021-57023-preflight.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests pillow
+      - run: |
+          python - <<'PY'
+          import requests,io,hashlib,json
+          from PIL import Image
+          s=requests.Session();s.headers['User-Agent']='BitcoinVersus editorial QA'
+          base='https://bitcoinversus.tech/'
+          r=s.get(base+'wp-content/uploads/2026/11/bitcoinversus-neon-green-black-watermark.png',timeout=30);r.raise_for_status()
+          assert hashlib.sha256(r.content).hexdigest()=='2bcd079133f8132731679e12769a855759e117be268fb8e6153f7ee888827248'
+          mark=Image.open(io.BytesIO(r.content)).convert('RGB').resize((180,60),Image.Resampling.LANCZOS)
+          expected={'57021-cover':'ec275b8f031493c85e5cf4fb08213dc30ab5525d6b3dce2ad66db2f25c4a659d','57021-body':'2871ed042bd38e7f9a924872ed576c696970e6634bbc4f61537cf388740f65ca','57022-cover':'0d513da1c6d2cf209d7cf778c5671c536c05a95236b4445acdc712f3bcab1b2a','57022-body':'9f0b0d3f1d317d295bf300bb59cc411e8469344cfc10f60461581921d7b4fe0e','57023-cover':'3c2d6a2a088a9f7a715b29c48d6ca2ebc4c9295e33a9581c0a193d6ac4ad7484','57023-body':'49fad6a6e3abaeb6b406e7b93c2cdbf58c98bb6f0d914288ea8677205a2bd711'}
+          for key,sha in expected.items():
+              try:
+                  r=s.get(base+'wp-content/uploads/2026/12/bv-'+key+'-v161-canonical.webp',timeout=30);r.raise_for_status()
+                  im=Image.open(io.BytesIO(r.content));actual=hashlib.sha256(r.content).hexdigest();size=(1200,630) if key.endswith('cover') else (900,675)
+                  assert actual==sha and im.format=='WEBP' and im.size==size
+                  assert im.convert('RGB').crop((16,size[1]-76,196,size[1]-16)).tobytes()==mark.tobytes()
+                  print('BV_IMAGE '+json.dumps({'key':key,'sha':actual,'status':r.status_code,'size':size,'mark':True}),flush=True)
+              except Exception as e:print('BV_FAIL '+key+' '+str(e),flush=True)
+          for vid in ['hkrYiZ_g9tw','FwENwfWcjFc','oQKgbxfRvEk']:
+              try:
+                  r=s.get('https://www.youtube.com/oembed',params={'url':'https://www.youtube.com/watch?v='+vid,'format':'json'},timeout=20)
+                  print('BV_VIDEO '+json.dumps({'id':vid,'http':r.status_code,'title':r.json().get('title') if r.ok else None}),flush=True)
+              except Exception as e:print('BV_VIDEO_FAIL '+vid+' '+str(e),flush=True)
+          for url in ['https://www.reddit.com/r/HomeKit/comments/1yifxyj/anyone_received_their_apple_home_collection/','https://www.reddit.com/r/apexlegends/comments/1ylzj1s/is_ranked_bugged/','https://www.reddit.com/r/MINI/comments/1ym1emx/mini_voice_control_will_get_major_upgrade_in_2027/']:
+              try:
+                  r=s.get('https://www.reddit.com/oembed',params={'url':url},timeout=20)
+                  print('BV_SOCIAL '+json.dumps({'url':url,'http':r.status_code}),flush=True)
+              except Exception as e:print('BV_SOCIAL_FAIL '+url+' '+str(e),flush=True)
+          PY
