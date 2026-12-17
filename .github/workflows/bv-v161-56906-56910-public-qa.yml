@@ -1,0 +1,41 @@
+name: v16.1 published 56906-56910 public QA
+on:
+  push:
+    paths: ['.github/workflows/bv-v161-56906-56910-public-qa.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: pip install requests beautifulsoup4 playwright
+      - run: python -m playwright install --with-deps chromium
+      - run: |
+          python -u - <<'PY'
+          import requests,json,concurrent.futures
+          from bs4 import BeautifulSoup
+          from playwright.sync_api import sync_playwright
+          rows=[(56906,'pjm-data-center-curtailment-summer-2027-grid-reliability-december-2026','2eU3BgrmzkY'),(56907,'vestas-68mw-tuekaer-hybrid-wind-solar-denmark-december-2026','gHUJqTT3THU'),(56908,'hd-hyundai-electric-5919-billion-won-transformer-generator-expansion-december-2026','yvf8bJUDW4c'),(56909,'epfl-self-healing-polymers-reconfigurable-load-bearing-structures-december-2026','ONBHkzimRbg'),(56910,'parks-associates-smart-home-isp-17-percent-adoption-december-2026','SgeJLPEn--0')]
+          def check(row):
+              id,slug,vid=row;u='https://bitcoinversus.tech/2026/12/16/'+slug+'/'
+              try:
+                  r=requests.get(u,timeout=25,headers={'User-Agent':'Mozilla/5.0'});s=BeautifulSoup(r.content,'html.parser');c=s.find('link',rel='canonical');h=s.find('h1');html=r.text
+                  print('PUBLIC',json.dumps(dict(id=id,http=r.status_code,canonical=c.get('href') if c else None,headline=h.get_text(' ',strip=True) if h else None,cover=f'bv-{id}-cover' in html,body_photo=f'bv-{id}-body' in html,video=vid in html,chart=(f'bv-{id}-chart' in html) if id in (56908,56910) else None)),flush=True)
+              except Exception as e:print('PUBLIC_ERROR',id,str(e),flush=True)
+          with concurrent.futures.ThreadPoolExecutor(max_workers=5) as pool:list(pool.map(check,rows))
+          with sync_playwright() as p:
+              b=p.chromium.launch(headless=True)
+              for id,slug,vid in rows:
+                  u='https://bitcoinversus.tech/2026/12/16/'+slug+'/'
+                  for width,height in [(390,844),(1280,900)]:
+                      page=b.new_page(viewport={'width':width,'height':height})
+                      try:
+                          r=page.goto(u,wait_until='domcontentloaded',timeout=20000)
+                          page.wait_for_timeout(800)
+                          data=page.evaluate('''() => ({scrollWidth:document.documentElement.scrollWidth,clientWidth:document.documentElement.clientWidth,headline:document.querySelector('h1')?.innerText??null,images:[...document.images].filter(i=>i.src.includes('bv-')).map(i=>({src:i.src,complete:i.complete,naturalWidth:i.naturalWidth,rect:i.getBoundingClientRect().width}))})''')
+                          print('RESPONSIVE',json.dumps(dict(id=id,width=width,http=r.status if r else None,geometry=data)),flush=True)
+                      except Exception as e:print('RESPONSIVE_ERROR',id,width,str(e),flush=True)
+                      finally:page.close()
+              b.close()
+          PY
