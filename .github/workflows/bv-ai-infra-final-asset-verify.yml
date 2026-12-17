@@ -1,0 +1,32 @@
+name: Verify final AI infrastructure assets
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/bv-ai-infra-final-asset-verify.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests pillow
+      - run: |
+          python - <<'PY'
+          import requests,io,hashlib,json
+          from PIL import Image
+          root='https://bitcoinversus.tech/wp-content/uploads/'
+          def get(url):
+              r=requests.get(url,timeout=20);r.raise_for_status();return r
+          mark=Image.open(io.BytesIO(get(root+'2026/11/bitcoinversus-neon-green-black-watermark.png').content)).convert('RGB').resize((180,60),Image.Resampling.LANCZOS)
+          expected={'cloud-cover.webp':'75f4475a7eac8224ecc2de7681c61a048bd1c26b1b2edf986f9122b4ec90df9c','chips-cover.webp':'8fff161309552d798a510cc208d6eb74b506892c6de62391e768675dd31e095c','cloud-share.png':'2428f996c91f2a92e9b65353a7f74ae44ce0a8ebf7a591992d73c1f9da3bdd32','cloud-shift-polished.png':'2eb316d7fa6cea5f54acaaa4bc2761c800094271ed5f01bccaac9bcede0f0b97','chips-share.png':'26ca9bf751b7c203c8793db54c3d0dc057488f6b399a842b66c745fe28665362','chips-growth.png':'5150f32a823e49386f34355e5a563227df7d3d9ce8c6b7c019eeaaa6abf74000'}
+          for n,sha in expected.items():
+              r=get(root+'2026/12/bv-ai-infra-'+n);im=Image.open(io.BytesIO(r.content)).convert('RGB');y=554 if n.endswith('webp') else 604
+              actual=hashlib.sha256(r.content).hexdigest();match=im.crop((16,y,196,y+60)).tobytes()==mark.tobytes()
+              print('ASSET '+json.dumps({'name':n,'http':r.status_code,'size':im.size,'mime':r.headers.get('content-type'),'sha256':actual,'hash_match':actual==sha,'mark_match':match}),flush=True)
+              assert actual==sha and match
+          PY
