@@ -1,0 +1,89 @@
+name: BV AI infrastructure chart polish and publisher QA
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/bv-ai-infra-chart-polish-2026-12-17.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  chart:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests pillow matplotlib
+      - run: |
+          python - <<'PY'
+          import requests,io,hashlib,base64,json
+          from PIL import Image
+          import matplotlib
+          matplotlib.use('Agg')
+          import matplotlib.pyplot as plt
+          import numpy as np
+          root='https://bitcoinversus.tech/wp-content/uploads/'
+          r=requests.get(root+'2026/11/bitcoinversus-neon-green-black-watermark.png',timeout=25);r.raise_for_status()
+          assert hashlib.sha256(r.content).hexdigest()=='2bcd079133f8132731679e12769a855759e117be268fb8e6153f7ee888827248'
+          mark=Image.open(io.BytesIO(r.content)).convert('RGB').resize((180,60),Image.Resampling.LANCZOS)
+          plt.rcParams.update({'font.family':'DejaVu Sans','font.size':15,'text.color':'#f1f1f1','axes.labelcolor':'#ddd','xtick.color':'#ddd','ytick.color':'#ddd','axes.facecolor':'#121712','figure.facecolor':'#121712','axes.edgecolor':'#777'})
+          f,a=plt.subplots(figsize=(12,6.8),dpi=100)
+          f.subplots_adjust(left=.24,right=.93,top=.69,bottom=.19)
+          f.text(.5,.92,'Cloud revenue share: one year of change',ha='center',fontsize=25,fontweight='bold')
+          f.text(.5,.85,'Global market | Q3 2025 vs. Q3 2026',ha='center',fontsize=15,color='#ccc')
+          f.text(.35,.77,'● Q3 2025',color='#62b1ff',fontsize=15);f.text(.62,.77,'● Q3 2026',color='#39ff14',fontsize=15)
+          labels=['Amazon / AWS','Microsoft','Google','Other providers'];old=[29,20,13,38];new=[26,19,16,39];ys=np.arange(4)
+          for y,x,z in zip(ys,old,new):
+              a.plot([x,z],[y,y],color='#888',lw=3);a.scatter(x,y,s=125,color='#62b1ff',zorder=4);a.scatter(z,y,s=125,color='#39ff14',zorder=5)
+              a.annotate(f'{x}%',(x,y),xytext=(0,-22),textcoords='offset points',ha='center',fontsize=14,color='#62b1ff')
+              a.annotate(f'{z}%',(z,y),xytext=(0,13),textcoords='offset points',ha='center',fontsize=14,color='#39ff14')
+          a.set(yticks=ys,yticklabels=labels,xlim=(8,43),ylim=(-.6,3.6),xlabel='Revenue share (%)');a.invert_yaxis();a.grid(axis='x',alpha=.2)
+          f.text(.98,.035,'Source: Synergy Research Group | Oct. 31, 2025 and Oct. 29, 2026',ha='right',fontsize=10,color='#ccc')
+          b=io.BytesIO();f.savefig(b,format='png',dpi=100);plt.close(f);b.seek(0)
+          im=Image.open(b).convert('RGB');im.paste(mark,(16,604));im.save('cloud-shift-polished.png',optimize=True)
+          data=open('cloud-shift-polished.png','rb').read();assert im.crop((16,604,196,664)).tobytes()==mark.tobytes()
+          print('META '+json.dumps({'size':im.size,'sha256':hashlib.sha256(data).hexdigest(),'mark':True}),flush=True)
+          enc=base64.b64encode(data).decode()
+          for i in range(0,len(enc),3000):print('BV_B64 cloud-shift '+str(i//3000)+' '+enc[i:i+3000],flush=True)
+          for n in ['cloud-cover.webp','chips-cover.webp','cloud-share.png','chips-share.png','chips-growth.png']:
+              r=requests.get(root+'2026/12/bv-ai-infra-'+n,timeout=25);r.raise_for_status();pic=Image.open(io.BytesIO(r.content)).convert('RGB');y=554 if n.endswith('webp') else 604
+              print('HOSTED '+json.dumps({'name':n,'size':pic.size,'mime':r.headers.get('content-type'),'sha256':hashlib.sha256(r.content).hexdigest(),'mark':pic.crop((16,y,196,y+60)).tobytes()==mark.tobytes()}),flush=True)
+          PY
+  alternate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests playwright
+      - run: python -m playwright install --with-deps chromium
+      - run: |
+          python - <<'PY'
+          import requests,html
+          from playwright.sync_api import sync_playwright
+          urls=['https://aws.amazon.com/video/watch/37be71425cb/','https://www.nvidia.com/gtc/keynote/']
+          with sync_playwright() as p:
+              b=p.chromium.launch(args=['--autoplay-policy=no-user-gesture-required'])
+              for u in urls:
+                  for width in [1280,390]:
+                      pg=b.new_page(viewport={'width':width,'height':800})
+                      try:
+                          pg.route('https://bitcoinversus.tech/bv-infra-player-fixture',lambda route:route.fulfill(status=200,content_type='text/html',body='<meta name="viewport" content="width=device-width,initial-scale=1"><iframe allow="autoplay; fullscreen" style="width:100%;height:540px;border:0" src="'+html.escape(u,quote=True)+'"></iframe>'))
+                          pg.goto('https://bitcoinversus.tech/bv-infra-player-fixture',wait_until='domcontentloaded',timeout=25000);pg.wait_for_timeout(3500)
+                          for f in pg.frames:
+                              for sel in ['.vjs-big-play-button','button[aria-label="Play"]','.ytp-large-play-button']:
+                                  try:
+                                      if f.locator(sel).first.is_visible(timeout=500):f.locator(sel).first.click(timeout=1000)
+                                  except Exception:pass
+                              for v in f.locator('video').all():
+                                  try:v.evaluate("(v)=>{v.muted=true;v.play().catch(()=>{})}")
+                                  except Exception:pass
+                          def state():
+                              return [{'frame':f.url,'videos':[v.evaluate("(v)=>({time:v.currentTime,ready:v.readyState,width:v.videoWidth,audio:v.webkitAudioDecodedByteCount})") for v in f.locator('video').all()]} for f in pg.frames]
+                          pg.wait_for_timeout(2000);a=state();pg.wait_for_timeout(3000);print('ALT',u,width,a,state(),flush=True)
+                      except Exception as e:print('ALT_ERROR',u,width,str(e),flush=True)
+                      finally:pg.close()
+              b.close()
+          PY
