@@ -1,0 +1,735 @@
+{
+  "ids": [
+    58873,
+    58874,
+    58876
+  ],
+  "manifest_sha": "05e42bf424a60e4074a7b581d7561a6461947b0e",
+  "reviewed": 120,
+  "unique": 120,
+  "order": "120 to 1",
+  "horizontal_bars": 0,
+  "renderer": "external matplotlib; native renderer contract not verified",
+  "review": [
+    {
+      "number": 120,
+      "id": "renko",
+      "name": "Renko chart",
+      "assessment": "Not selected; metrics are bounded categorical comparisons, not time series, market trades, distributions, correlations or geographic data."
+    },
+    {
+      "number": 119,
+      "id": "hovmoller",
+      "name": "Hovmöller diagram",
+      "assessment": "Not selected; metrics are bounded categorical comparisons, not time series, market trades, distributions, correlations or geographic data."
+    },
+    {
+      "number": 118,
+      "id": "proportionfunnel",
+      "name": "Proportion funnel plot",
+      "assessment": "Not selected; metrics are bounded categorical comparisons, not time series, market trades, distributions, correlations or geographic data."
+    },
+    {
+      "number": 117,
+      "id": "movingrange",
+      "name": "Moving range chart",
+      "assessment": "Not selected; metrics are bounded categorical comparisons, not time series, market trades, distributions, correlations or geographic data."
+    },
+    {
+      "number": 116,
+      "id": "uchart",
+      "name": "u control chart",
+      "assessment": "Not selected; metrics are bounded categorical comparisons, not time series, market trades, distributions, correlations or geographic data."
+    },
+    {
+      "number": 115,
+      "id": "cchart",
+      "name": "c control chart",
+      "assessment": "Not selected; metrics are bounded categorical comparisons, not time series, market trades, distributions, correlations or geographic data."
+    },
+    {
+      "number": 114,
+      "id": "pchart",
+      "name": "p control chart",
+      "assessment": "Not selected; metrics are bounded categorical comparisons, not time series, market trades, distributions, correlations or geographic data."
+    },
+    {
+      "number": 113,
+      "id": "earnedvalue",
+      "name": "Earned value chart",
+      "assessment": "Not selected; metrics are bounded categorical comparisons, not time series, market trades, distributions, correlations or geographic data."
+    },
+    {
+      "number": 112,
+      "id": "breakeven",
+      "name": "Break-even chart",
+      "assessment": "Not selected; metrics are bounded categorical comparisons, not time series, market trades, distributions, correlations or geographic data."
+    },
+    {
+      "number": 111,
+      "id": "volatilitysmile",
+      "name": "Volatility smile",
+      "assessment": "Not selected; metrics are bounded categorical comparisons, not time series, market trades, distributions, correlations or geographic data."
+    },
+    {
+      "number": 110,
+      "id": "yieldcurve",
+      "name": "Yield curve",
+      "assessment": "Not selected; metrics are bounded categorical comparisons, not time series, market trades, distributions, correlations or geographic data."
+    },
+    {
+      "number": 109,
+      "id": "optionpayoff",
+      "name": "Option payoff diagram",
+      "assessment": "Not selected; metrics are bounded categorical comparisons, not time series, market trades, distributions, correlations or geographic data."
+    },
+    {
+      "number": 108,
+      "id": "targetdiagram",
+      "name": "Bias–centered RMSE diagram",
+      "assessment": "Not selected; metrics are bounded categorical comparisons, not time series, market trades, distributions, correlations or geographic data."
+    },
+    {
+      "number": 107,
+      "id": "taylor",
+      "name": "Taylor diagram",
+      "assessment": "Not selected; metrics are bounded categorical comparisons, not time series, market trades, distributions, correlations or geographic data."
+    },
+    {
+      "number": 106,
+      "id": "windrose",
+      "name": "Wind rose",
+      "assessment": "Not selected; metrics are bounded categorical comparisons, not time series, market trades, distributions, correlations or geographic data."
+    },
+    {
+      "number": 105,
+      "id": "connectedscatter",
+      "name": "Connected scatterplot",
+      "assessment": "Not selected; metrics are bounded categorical comparisons, not time series, market trades, distributions, correlations or geographic data."
+    },
+    {
+      "number": 104,
+      "id": "upset",
+      "name": "UpSet plot",
+      "assessment": "Not selected; metrics are bounded categorical comparisons, not time series, market trades, distributions, correlations or geographic data."
+    },
+    {
+      "number": 103,
+      "id": "marimekko",
+      "name": "Marimekko chart",
+      "assessment": "Not selected; metrics are bounded categorical comparisons, not time series, market trades, distributions, correlations or geographic data."
+    },
+    {
+      "number": 102,
+      "id": "populationpyramid",
+      "name": "Population pyramid",
+      "assessment": "Not selected; metrics are bounded categorical comparisons, not time series, market trades, distributions, correlations or geographic data."
+    },
+    {
+      "number": 101,
+      "id": "rangebar",
+      "name": "Floating range bars",
+      "assessment": "Not selected; metrics are bounded categorical comparisons, not time series, market trades, distributions, correlations or geographic data."
+    },
+    {
+      "number": 100,
+      "id": "line",
+      "name": "Line",
+      "assessment": "Not selected; metrics are bounded categorical comparisons, not time series, market trades, distributions, correlations or geographic data."
+    },
+    {
+      "number": 99,
+      "id": "area",
+      "name": "Area",
+      "assessment": "Not selected; metrics are bounded categorical comparisons, not time series, market trades, distributions, correlations or geographic data."
+    },
+    {
+      "number": 98,
+      "id": "stackedArea",
+      "name": "Stacked area",
+      "assessment": "Not selected; metrics are bounded categorical comparisons, not time series, market trades, distributions, correlations or geographic data."
+    },
+    {
+      "number": 97,
+      "id": "step",
+      "name": "Step",
+      "assessment": "Not selected; metrics are bounded categorical comparisons, not time series, market trades, distributions, correlations or geographic data."
+    },
+    {
+      "number": 96,
+      "id": "candlestick",
+      "name": "Candlestick",
+      "assessment": "Not selected; metrics are bounded categorical comparisons, not time series, market trades, distributions, correlations or geographic data."
+    },
+    {
+      "number": 95,
+      "id": "spark",
+      "name": "Sparkline",
+      "assessment": "Not selected; metrics are bounded categorical comparisons, not time series, market trades, distributions, correlations or geographic data."
+    },
+    {
+      "number": 94,
+      "id": "slope",
+      "name": "Slopegraph",
+      "assessment": "Not selected; metrics are bounded categorical comparisons, not time series, market trades, distributions, correlations or geographic data."
+    },
+    {
+      "number": 93,
+      "id": "bump",
+      "name": "Bump chart",
+      "assessment": "Not selected; metrics are bounded categorical comparisons, not time series, market trades, distributions, correlations or geographic data."
+    },
+    {
+      "number": 92,
+      "id": "bars",
+      "name": "Bar",
+      "assessment": "58873: two proposed load capacities, vertical bars distinguish eligibility status"
+    },
+    {
+      "number": 91,
+      "id": "groupedBars",
+      "name": "Grouped bars",
+      "assessment": "Not selected; metrics are bounded categorical comparisons, not time series, market trades, distributions, correlations or geographic data."
+    },
+    {
+      "number": 90,
+      "id": "stackedBars",
+      "name": "Stacked bars",
+      "assessment": "Not selected; metrics are bounded categorical comparisons, not time series, market trades, distributions, correlations or geographic data."
+    },
+    {
+      "number": 89,
+      "id": "percentBars",
+      "name": "100% stacked bars",
+      "assessment": "Not selected; metrics are bounded categorical comparisons, not time series, market trades, distributions, correlations or geographic data."
+    },
+    {
+      "number": 88,
+      "id": "lollipop",
+      "name": "Lollipop",
+      "assessment": "58876: three year-over-year percentage changes; vertical stems"
+    },
+    {
+      "number": 87,
+      "id": "dumbbell",
+      "name": "Dumbbell",
+      "assessment": "Not selected; metrics are bounded categorical comparisons, not time series, market trades, distributions, correlations or geographic data."
+    },
+    {
+      "number": 86,
+      "id": "bullet",
+      "name": "Bullet",
+      "assessment": "Not selected; metrics are bounded categorical comparisons, not time series, market trades, distributions, correlations or geographic data."
+    },
+    {
+      "number": 85,
+      "id": "waterfall",
+      "name": "Waterfall",
+      "assessment": "Not selected; metrics are bounded categorical comparisons, not time series, market trades, distributions, correlations or geographic data."
+    },
+    {
+      "number": 84,
+      "id": "pareto",
+      "name": "Pareto",
+      "assessment": "Not selected; metrics are bounded categorical comparisons, not time series, market trades, distributions, correlations or geographic data."
+    },
+    {
+      "number": 83,
+      "id": "tornado",
+      "name": "Tornado",
+      "assessment": "Not selected; metrics are bounded categorical comparisons, not time series, market trades, distributions, correlations or geographic data."
+    },
+    {
+      "number": 82,
+      "id": "histogram",
+      "name": "Histogram",
+      "assessment": "Not selected; metrics are bounded categorical comparisons, not time series, market trades, distributions, correlations or geographic data."
+    },
+    {
+      "number": 81,
+      "id": "boxplot",
+      "name": "Box plot",
+      "assessment": "Not selected; metrics are bounded categorical comparisons, not time series, market trades, distributions, correlations or geographic data."
+    },
+    {
+      "number": 80,
+      "id": "violin",
+      "name": "Violin",
+      "assessment": "Not selected; metrics are bounded categorical comparisons, not time series, market trades, distributions, correlations or geographic data."
+    },
+    {
+      "number": 79,
+      "id": "dot",
+      "name": "Dot plot",
+      "assessment": "58874: two USD measures, distinct categorical points; not a trend"
+    },
+    {
+      "number": 78,
+      "id": "density",
+      "name": "Density curve",
+      "assessment": "Not selected; metrics are bounded categorical comparisons, not time series, market trades, distributions, correlations or geographic data."
+    },
+    {
+      "number": 77,
+      "id": "scatter",
+      "name": "Scatter",
+      "assessment": "Not selected; metrics are bounded categorical comparisons, not time series, market trades, distributions, correlations or geographic data."
+    },
+    {
+      "number": 76,
+      "id": "bubble",
+      "name": "Bubble",
+      "assessment": "Not selected; metrics are bounded categorical comparisons, not time series, market trades, distributions, correlations or geographic data."
+    },
+    {
+      "number": 75,
+      "id": "heatmap",
+      "name": "Heatmap",
+      "assessment": "Not selected; metrics are bounded categorical comparisons, not time series, market trades, distributions, correlations or geographic data."
+    },
+    {
+      "number": 74,
+      "id": "hexbin",
+      "name": "Hexbin",
+      "assessment": "Not selected; metrics are bounded categorical comparisons, not time series, market trades, distributions, correlations or geographic data."
+    },
+    {
+      "number": 73,
+      "id": "donut",
+      "name": "Donut",
+      "assessment": "Not selected; metrics are bounded categorical comparisons, not time series, market trades, distributions, correlations or geographic data."
+    },
+    {
+      "number": 72,
+      "id": "treemap",
+      "name": "Treemap",
+      "assessment": "Not selected; metrics are bounded categorical comparisons, not time series, market trades, distributions, correlations or geographic data."
+    },
+    {
+      "number": 71,
+      "id": "waffle",
+      "name": "Waffle",
+      "assessment": "Not selected; metrics are bounded categorical comparisons, not time series, market trades, distributions, correlations or geographic data."
+    },
+    {
+      "number": 70,
+      "id": "sunburst",
+      "name": "Sunburst",
+      "assessment": "Not selected; metrics are bounded categorical comparisons, not time series, market trades, distributions, correlations or geographic data."
+    },
+    {
+      "number": 69,
+      "id": "sankey",
+      "name": "Sankey",
+      "assessment": "Not selected; metrics are bounded categorical comparisons, not time series, market trades, distributions, correlations or geographic data."
+    },
+    {
+      "number": 68,
+      "id": "funnel",
+      "name": "Funnel",
+      "assessment": "Not selected; metrics are bounded categorical comparisons, not time series, market trades, distributions, correlations or geographic data."
+    },
+    {
+      "number": 67,
+      "id": "gantt",
+      "name": "Gantt",
+      "assessment": "Not selected; metrics are bounded categorical comparisons, not time series, market trades, distributions, correlations or geographic data."
+    },
+    {
+      "number": 66,
+      "id": "calendar",
+      "name": "Calendar heatmap",
+      "assessment": "Not selected; metrics are bounded categorical comparisons, not time series, market trades, distributions, correlations or geographic data."
+    },
+    {
+      "number": 65,
+      "id": "control",
+      "name": "Control chart",
+      "assessment": "Not selected; metrics are bounded categorical comparisons, not time series, market trades, distributions, correlations or geographic data."
+    },
+    {
+      "number": 64,
+      "id": "gauge",
+      "name": "Gauge",
+      "assessment": "Not selected; metrics are bounded categorical comparisons, not time series, market trades, distributions, correlations or geographic data."
+    },
+    {
+      "number": 63,
+      "id": "radar",
+      "name": "Radar",
+      "assessment": "Not selected; metrics are bounded categorical comparisons, not time series, market trades, distributions, correlations or geographic data."
+    },
+    {
+      "number": 62,
+      "id": "choropleth",
+      "name": "Choropleth map",
+      "assessment": "Not selected; metrics are bounded categorical comparisons, not time series, market trades, distributions, correlations or geographic data."
+    },
+    {
+      "number": 61,
+      "id": "symbolMap",
+      "name": "Proportional-symbol map",
+      "assessment": "Not selected; metrics are bounded categorical comparisons, not time series, market trades, distributions, correlations or geographic data."
+    },
+    {
+      "number": 60,
+      "id": "ridgeline",
+      "name": "Ridgeline plot",
+      "assessment": "Not selected; metrics are bounded categorical comparisons, not time series, market trades, distributions, correlations or geographic data."
+    },
+    {
+      "number": 59,
+      "id": "qq",
+      "name": "Q–Q plot",
+      "assessment": "Not selected; metrics are bounded categorical comparisons, not time series, market trades, distributions, correlations or geographic data."
+    },
+    {
+      "number": 58,
+      "id": "pp",
+      "name": "P–P plot",
+      "assessment": "Not selected; metrics are bounded categorical comparisons, not time series, market trades, distributions, correlations or geographic data."
+    },
+    {
+      "number": 57,
+      "id": "ecdf",
+      "name": "ECDF plot",
+      "assessment": "Not selected; metrics are bounded categorical comparisons, not time series, market trades, distributions, correlations or geographic data."
+    },
+    {
+      "number": 56,
+      "id": "forest",
+      "name": "Forest plot",
+      "assessment": "Not selected; metrics are bounded categorical comparisons, not time series, market trades, distributions, correlations or geographic data."
+    },
+    {
+      "number": 55,
+      "id": "errorbar",
+      "name": "Error-bar plot",
+      "assessment": "Not selected; metrics are bounded categorical comparisons, not time series, market trades, distributions, correlations or geographic data."
+    },
+    {
+      "number": 54,
+      "id": "residual",
+      "name": "Residual plot",
+      "assessment": "Not selected; metrics are bounded categorical comparisons, not time series, market trades, distributions, correlations or geographic data."
+    },
+    {
+      "number": 53,
+      "id": "acf",
+      "name": "Autocorrelation plot",
+      "assessment": "Not selected; metrics are bounded categorical comparisons, not time series, market trades, distributions, correlations or geographic data."
+    },
+    {
+      "number": 52,
+      "id": "pacf",
+      "name": "Partial autocorrelation plot",
+      "assessment": "Not selected; metrics are bounded categorical comparisons, not time series, market trades, distributions, correlations or geographic data."
+    },
+    {
+      "number": 51,
+      "id": "lag",
+      "name": "Lag plot",
+      "assessment": "Not selected; metrics are bounded categorical comparisons, not time series, market trades, distributions, correlations or geographic data."
+    },
+    {
+      "number": 50,
+      "id": "bode",
+      "name": "Bode plot",
+      "assessment": "Not selected; metrics are bounded categorical comparisons, not time series, market trades, distributions, correlations or geographic data."
+    },
+    {
+      "number": 49,
+      "id": "nyquist",
+      "name": "Nyquist plot",
+      "assessment": "Not selected; metrics are bounded categorical comparisons, not time series, market trades, distributions, correlations or geographic data."
+    },
+    {
+      "number": 48,
+      "id": "smith",
+      "name": "Smith chart",
+      "assessment": "Not selected; metrics are bounded categorical comparisons, not time series, market trades, distributions, correlations or geographic data."
+    },
+    {
+      "number": 47,
+      "id": "nichols",
+      "name": "Nichols chart",
+      "assessment": "Not selected; metrics are bounded categorical comparisons, not time series, market trades, distributions, correlations or geographic data."
+    },
+    {
+      "number": 46,
+      "id": "rootlocus",
+      "name": "Root locus plot",
+      "assessment": "Not selected; metrics are bounded categorical comparisons, not time series, market trades, distributions, correlations or geographic data."
+    },
+    {
+      "number": 45,
+      "id": "spectrogram",
+      "name": "Spectrogram",
+      "assessment": "Not selected; metrics are bounded categorical comparisons, not time series, market trades, distributions, correlations or geographic data."
+    },
+    {
+      "number": 44,
+      "id": "psd",
+      "name": "Power spectral density",
+      "assessment": "Not selected; metrics are bounded categorical comparisons, not time series, market trades, distributions, correlations or geographic data."
+    },
+    {
+      "number": 43,
+      "id": "quiver",
+      "name": "Quiver plot",
+      "assessment": "Not selected; metrics are bounded categorical comparisons, not time series, market trades, distributions, correlations or geographic data."
+    },
+    {
+      "number": 42,
+      "id": "streamline",
+      "name": "Streamline plot",
+      "assessment": "Not selected; metrics are bounded categorical comparisons, not time series, market trades, distributions, correlations or geographic data."
+    },
+    {
+      "number": 41,
+      "id": "contour",
+      "name": "Contour plot",
+      "assessment": "Not selected; metrics are bounded categorical comparisons, not time series, market trades, distributions, correlations or geographic data."
+    },
+    {
+      "number": 40,
+      "id": "scatter3d",
+      "name": "3D scatter plot",
+      "assessment": "Not selected; metrics are bounded categorical comparisons, not time series, market trades, distributions, correlations or geographic data."
+    },
+    {
+      "number": 39,
+      "id": "surface3d",
+      "name": "3D surface plot",
+      "assessment": "Not selected; metrics are bounded categorical comparisons, not time series, market trades, distributions, correlations or geographic data."
+    },
+    {
+      "number": 38,
+      "id": "mesh3d",
+      "name": "3D mesh plot",
+      "assessment": "Not selected; metrics are bounded categorical comparisons, not time series, market trades, distributions, correlations or geographic data."
+    },
+    {
+      "number": 37,
+      "id": "isosurface",
+      "name": "Isosurface plot",
+      "assessment": "Not selected; metrics are bounded categorical comparisons, not time series, market trades, distributions, correlations or geographic data."
+    },
+    {
+      "number": 36,
+      "id": "ternary",
+      "name": "Ternary plot",
+      "assessment": "Not selected; metrics are bounded categorical comparisons, not time series, market trades, distributions, correlations or geographic data."
+    },
+    {
+      "number": 35,
+      "id": "parallel",
+      "name": "Parallel coordinates",
+      "assessment": "Not selected; metrics are bounded categorical comparisons, not time series, market trades, distributions, correlations or geographic data."
+    },
+    {
+      "number": 34,
+      "id": "scattermatrix",
+      "name": "Scatterplot matrix",
+      "assessment": "Not selected; metrics are bounded categorical comparisons, not time series, market trades, distributions, correlations or geographic data."
+    },
+    {
+      "number": 33,
+      "id": "carpet",
+      "name": "Carpet plot",
+      "assessment": "Not selected; metrics are bounded categorical comparisons, not time series, market trades, distributions, correlations or geographic data."
+    },
+    {
+      "number": 32,
+      "id": "polar",
+      "name": "Polar plot",
+      "assessment": "Not selected; metrics are bounded categorical comparisons, not time series, market trades, distributions, correlations or geographic data."
+    },
+    {
+      "number": 31,
+      "id": "icicle",
+      "name": "Icicle chart",
+      "assessment": "Not selected; metrics are bounded categorical comparisons, not time series, market trades, distributions, correlations or geographic data."
+    },
+    {
+      "number": 30,
+      "id": "ohlc",
+      "name": "OHLC bar chart",
+      "assessment": "Not selected; metrics are bounded categorical comparisons, not time series, market trades, distributions, correlations or geographic data."
+    },
+    {
+      "number": 29,
+      "id": "fan",
+      "name": "Fan chart",
+      "assessment": "Not selected; metrics are bounded categorical comparisons, not time series, market trades, distributions, correlations or geographic data."
+    },
+    {
+      "number": 28,
+      "id": "horizon",
+      "name": "Horizon chart",
+      "assessment": "Not selected; metrics are bounded categorical comparisons, not time series, market trades, distributions, correlations or geographic data."
+    },
+    {
+      "number": 27,
+      "id": "streamgraph",
+      "name": "Streamgraph",
+      "assessment": "Not selected; metrics are bounded categorical comparisons, not time series, market trades, distributions, correlations or geographic data."
+    },
+    {
+      "number": 26,
+      "id": "drawdown",
+      "name": "Drawdown chart",
+      "assessment": "Not selected; metrics are bounded categorical comparisons, not time series, market trades, distributions, correlations or geographic data."
+    },
+    {
+      "number": 25,
+      "id": "orderbook",
+      "name": "Order-book depth chart",
+      "assessment": "Not selected; metrics are bounded categorical comparisons, not time series, market trades, distributions, correlations or geographic data."
+    },
+    {
+      "number": 24,
+      "id": "loadduration",
+      "name": "Load duration curve",
+      "assessment": "Not selected; metrics are bounded categorical comparisons, not time series, market trades, distributions, correlations or geographic data."
+    },
+    {
+      "number": 23,
+      "id": "learning",
+      "name": "Learning curve",
+      "assessment": "Not selected; metrics are bounded categorical comparisons, not time series, market trades, distributions, correlations or geographic data."
+    },
+    {
+      "number": 22,
+      "id": "paretofrontier",
+      "name": "Pareto frontier",
+      "assessment": "Not selected; metrics are bounded categorical comparisons, not time series, market trades, distributions, correlations or geographic data."
+    },
+    {
+      "number": 21,
+      "id": "network",
+      "name": "Network graph",
+      "assessment": "Not selected; metrics are bounded categorical comparisons, not time series, market trades, distributions, correlations or geographic data."
+    },
+    {
+      "number": 20,
+      "id": "roc",
+      "name": "ROC curve",
+      "assessment": "Not selected; metrics are bounded categorical comparisons, not time series, market trades, distributions, correlations or geographic data."
+    },
+    {
+      "number": 19,
+      "id": "precisionrecall",
+      "name": "Precision-recall curve",
+      "assessment": "Not selected; metrics are bounded categorical comparisons, not time series, market trades, distributions, correlations or geographic data."
+    },
+    {
+      "number": 18,
+      "id": "confusion",
+      "name": "Confusion matrix",
+      "assessment": "Not selected; metrics are bounded categorical comparisons, not time series, market trades, distributions, correlations or geographic data."
+    },
+    {
+      "number": 17,
+      "id": "calibration",
+      "name": "Calibration curve",
+      "assessment": "Not selected; metrics are bounded categorical comparisons, not time series, market trades, distributions, correlations or geographic data."
+    },
+    {
+      "number": 16,
+      "id": "shap",
+      "name": "SHAP beeswarm plot",
+      "assessment": "Not selected; metrics are bounded categorical comparisons, not time series, market trades, distributions, correlations or geographic data."
+    },
+    {
+      "number": 15,
+      "id": "silhouette",
+      "name": "Silhouette plot",
+      "assessment": "Not selected; metrics are bounded categorical comparisons, not time series, market trades, distributions, correlations or geographic data."
+    },
+    {
+      "number": 14,
+      "id": "kaplanmeier",
+      "name": "Kaplan–Meier survival curve",
+      "assessment": "Not selected; metrics are bounded categorical comparisons, not time series, market trades, distributions, correlations or geographic data."
+    },
+    {
+      "number": 13,
+      "id": "weibull",
+      "name": "Weibull probability plot",
+      "assessment": "Not selected; metrics are bounded categorical comparisons, not time series, market trades, distributions, correlations or geographic data."
+    },
+    {
+      "number": 12,
+      "id": "hazard",
+      "name": "Hazard rate curve",
+      "assessment": "Not selected; metrics are bounded categorical comparisons, not time series, market trades, distributions, correlations or geographic data."
+    },
+    {
+      "number": 11,
+      "id": "blandaltman",
+      "name": "Bland–Altman plot",
+      "assessment": "Not selected; metrics are bounded categorical comparisons, not time series, market trades, distributions, correlations or geographic data."
+    },
+    {
+      "number": 10,
+      "id": "cusum",
+      "name": "CUSUM chart",
+      "assessment": "Not selected; metrics are bounded categorical comparisons, not time series, market trades, distributions, correlations or geographic data."
+    },
+    {
+      "number": 9,
+      "id": "ewma",
+      "name": "EWMA control chart",
+      "assessment": "Not selected; metrics are bounded categorical comparisons, not time series, market trades, distributions, correlations or geographic data."
+    },
+    {
+      "number": 8,
+      "id": "eye",
+      "name": "Eye diagram",
+      "assessment": "Not selected; metrics are bounded categorical comparisons, not time series, market trades, distributions, correlations or geographic data."
+    },
+    {
+      "number": 7,
+      "id": "constellation",
+      "name": "Constellation diagram",
+      "assessment": "Not selected; metrics are bounded categorical comparisons, not time series, market trades, distributions, correlations or geographic data."
+    },
+    {
+      "number": 6,
+      "id": "psychrometric",
+      "name": "Psychrometric chart",
+      "assessment": "Not selected; metrics are bounded categorical comparisons, not time series, market trades, distributions, correlations or geographic data."
+    },
+    {
+      "number": 5,
+      "id": "moody",
+      "name": "Moody diagram",
+      "assessment": "Not selected; metrics are bounded categorical comparisons, not time series, market trades, distributions, correlations or geographic data."
+    },
+    {
+      "number": 4,
+      "id": "pressureenthalpy",
+      "name": "Pressure–enthalpy diagram",
+      "assessment": "Not selected; metrics are bounded categorical comparisons, not time series, market trades, distributions, correlations or geographic data."
+    },
+    {
+      "number": 3,
+      "id": "lorenz",
+      "name": "Lorenz curve",
+      "assessment": "Not selected; metrics are bounded categorical comparisons, not time series, market trades, distributions, correlations or geographic data."
+    },
+    {
+      "number": 2,
+      "id": "efficientfrontier",
+      "name": "Efficient frontier",
+      "assessment": "Not selected; metrics are bounded categorical comparisons, not time series, market trades, distributions, correlations or geographic data."
+    },
+    {
+      "number": 1,
+      "id": "dendrogram",
+      "name": "Dendrogram",
+      "assessment": "Not selected; metrics are bounded categorical comparisons, not time series, market trades, distributions, correlations or geographic data."
+    }
+  ]
+}
