@@ -1,0 +1,64 @@
+name: BV 57450 57451 hosted assets and video QA
+on:
+  push:
+    paths:
+      - '.github/workflows/bv-57450-57451-preflight.yml'
+permissions:
+  contents: read
+jobs:
+  hosted:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: pip install requests pillow
+      - run: |
+          python - <<'PY'
+          import requests,hashlib,io,concurrent.futures
+          from PIL import Image
+          h={'User-Agent':'BitcoinVersus editorial QA'}
+          assets={
+          'cover57450':'8142d4b0a6a9a6b5cd8b245e10db73ca8281f9d80821ac8db5ef8775fa47f04c',
+          'cover57451':'39cb9b22f98266e207c016ce2cff392604d6d1cc7404ee4108ca7e2c9d2a9667',
+          'chart57416':'339a33c95fd38c4d2d6622437f6f536bf003a2dac14e8cfc3e03ea2520735759',
+          'chart57428':'897cf9c2c65b8446799164e20143b6e6e928d15f6b1d9652957ef99914bb8deb',
+          'chart57419':'28fd5429fc7d7ce0b6da99143b788acdfe6ea2fb98a63a814340c83156c83297',
+          'chart57418':'79b4c670df0fdd275ad3fd99485853cc7c8ec60754808c55a3a2a1fddbebbe28'}
+          def check(item):
+              k,sha=item
+              try:
+                  r=requests.get('https://bitcoinversus.tech/wp-content/uploads/2026/12/bv-'+k+'-canonical.webp',headers=h,timeout=25);r.raise_for_status()
+                  im=Image.open(io.BytesIO(r.content))
+                  print('HOSTED',k,r.status_code,im.format,im.size,hashlib.sha256(r.content).hexdigest()==sha,flush=True)
+              except Exception as e:print('HOSTED_FAIL',k,str(e),flush=True)
+          with concurrent.futures.ThreadPoolExecutor(max_workers=6) as p:list(p.map(check,assets.items()))
+          PY
+  video:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: pip install requests playwright
+      - run: playwright install chromium
+      - run: |
+          python - <<'PY'
+          import requests
+          from playwright.sync_api import sync_playwright
+          ids=['XVdonvINxKU','Pdy2iPO4djE']
+          for v in ids:
+              try:
+                  r=requests.get('https://www.youtube.com/oembed',params={'url':'https://www.youtube.com/watch?v='+v,'format':'json'},timeout=15)
+                  print('OEMBED',v,r.status_code,r.text[:400],flush=True)
+              except Exception as e:print('OEMBED_FAIL',v,str(e),flush=True)
+          with sync_playwright() as p:
+              b=p.chromium.launch(headless=True,args=['--autoplay-policy=no-user-gesture-required'])
+              for v in ids:
+                  page=b.new_page(viewport={'width':390,'height':800})
+                  try:
+                      page.route('https://bitcoinversus.tech/bv-57450-qa-fixture',lambda route:route.fulfill(content_type='text/html',body='<iframe width="100%" height="400" allow="autoplay; encrypted-media" src="https://www.youtube.com/embed/'+v+'?autoplay=1&mute=1&enablejsapi=1"></iframe>'))
+                      page.goto('https://bitcoinversus.tech/bv-57450-qa-fixture',timeout=20000)
+                      page.wait_for_timeout(8000)
+                      for f in page.frames:
+                          if 'youtube.com/embed/' in f.url:print('PLAYER',v,f.evaluate("() => Array.from(document.querySelectorAll('video')).map(v=>({time:v.currentTime,ready:v.readyState,paused:v.paused,audio:v.webkitAudioDecodedByteCount||0}))"),flush=True)
+                  except Exception as e:print('PLAYER_FAIL',v,str(e),flush=True)
+                  page.close()
+              b.close()
+          PY
