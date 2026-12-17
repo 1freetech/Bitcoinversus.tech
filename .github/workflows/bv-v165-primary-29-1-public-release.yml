@@ -1,0 +1,32 @@
+name: Primary 29–1 public release verification
+on:
+  push:
+    paths: ['.github/workflows/bv-v165-primary-29-1-public-release.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: pip install requests beautifulsoup4 pillow
+      - run: |
+          python -u - <<'PY'
+          import requests,json,hashlib,io,concurrent.futures
+          from bs4 import BeautifulSoup
+          from PIL import Image
+          rows=json.loads("[{\"id\":56985,\"url\":\"https://bitcoinversus.tech/2026/12/17/xanadu-pennylane-2-beta-backline-quantum-error-decoder-december-2026/\",\"title\":\"Xanadu Opens PennyLane 2.0 Beta With a Classical Interface for Quantum Decoding\",\"cover\":57353,\"assets\":[{\"id\":57353,\"role\":\"cover\",\"name\":\"v165-56985-cover-canonical.webp\"},{\"id\":57375,\"role\":\"body\",\"name\":\"v165-56985-body-canonical.webp\"}]},{\"id\":57303,\"url\":\"https://bitcoinversus.tech/2026/12/17/four-states-frontier-ai-development-injunction-december-2026/\",\"title\":\"Four States Ask Federal Court to Restrict Development of High-Risk AI Models\",\"cover\":57319,\"assets\":[{\"id\":57319,\"role\":\"cover\",\"name\":\"v165-57303-cover.webp\"},{\"id\":57320,\"role\":\"body\",\"name\":\"v165-57303-body.webp\"}]},{\"id\":57304,\"url\":\"https://bitcoinversus.tech/2026/12/17/iqm-fabriq-150-qubit-edinburgh-proqure-december-2026/\",\"title\":\"IQM Leads £14 Million Consortium for a 150-Qubit Superconducting Testbed in Edinburgh\",\"cover\":57321,\"assets\":[{\"id\":57321,\"role\":\"cover\",\"name\":\"v165-57304-cover.webp\"},{\"id\":57322,\"role\":\"body\",\"name\":\"v165-57304-body.webp\"}]},{\"id\":57305,\"url\":\"https://bitcoinversus.tech/2026/12/17/bitaxe-esp-miner-wifi-retry-config-ap-pr-2184-december-2026/\",\"title\":\"Bitaxe Firmware Proposal Targets Wi-Fi Recovery After Household Power Outages\",\"cover\":57323,\"assets\":[{\"id\":57323,\"role\":\"cover\",\"name\":\"v165-57305-cover.webp\"},{\"id\":57324,\"role\":\"body\",\"name\":\"v165-57305-body.webp\"}]},{\"id\":56993,\"url\":\"https://bitcoinversus.tech/2026/12/17/bitcoin-mining-fleet-efficiency-energy-total-hashes/\",\"title\":\"Why Bitcoin Mining Fleet Efficiency Is Not the Average of Its Miners\",\"cover\":57354,\"assets\":[{\"id\":57354,\"role\":\"cover\",\"name\":\"v165-56993-cover-canonical.webp\"},{\"id\":57355,\"role\":\"body\",\"name\":\"v165-56993-body-canonical.webp\"}]}]")
+          ua={'User-Agent':'Mozilla/5.0'}
+          def verify(row):
+              try:
+                  r=requests.get(row['url'],timeout=20,headers=ua); s=BeautifulSoup(r.content,'html.parser'); h=s.find('h1'); c=s.find('link',rel='canonical'); api=requests.get('https://bitcoinversus.tech/wp-json/wp/v2/posts/'+str(row['id'])+'?_fields=id,status,featured_media,link',headers=ua,timeout=20)
+                  j=api.json() if api.ok else {}
+                  assets=[]
+                  for a in row['assets']:
+                      u='https://bitcoinversus.tech/wp-content/uploads/2026/12/'+a['name']
+                      imr=requests.get(u,headers=ua,timeout=20); im=Image.open(io.BytesIO(imr.content))
+                      assets.append(dict(id=a['id'],role=a['role'],http=imr.status_code,dimensions=im.size,format=im.format,sha256=hashlib.sha256(imr.content).hexdigest(),present=a['name'].split('.')[0] in r.text))
+                  print('PUBLIC_RELEASE '+json.dumps(dict(id=row['id'],http=r.status_code,canonical=c.get('href') if c else None,headline=h.get_text(' ',strip=True) if h else None,api_http=api.status_code,api_status=j.get('status'),featured_media=j.get('featured_media'),assets=assets,video_markup=('youtube' in r.text.lower() or 'vimeo' in r.text.lower()),social_markup='reddit' in r.text.lower())),flush=True)
+              except Exception as e: print('PUBLIC_ERROR '+str(row['id'])+' '+str(e),flush=True)
+          with concurrent.futures.ThreadPoolExecutor(max_workers=5) as pool: list(pool.map(verify,rows))
+          PY
