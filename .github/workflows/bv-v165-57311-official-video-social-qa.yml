@@ -1,0 +1,37 @@
+name: v16.5 Canaan official replacement video and social QA
+on:
+  push:
+    paths: ['.github/workflows/bv-v165-57311-official-video-social-qa.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - run: pip install requests playwright
+      - run: python -m playwright install chromium
+      - run: |
+          python -u - <<'PY'
+          import requests,json
+          from playwright.sync_api import sync_playwright
+          video='0mazFqh254M'
+          social='https://twitter.com/canaanio/status/2125601510843432993'
+          for kind,url,params in [('VIDEO','https://www.youtube.com/oembed',{'url':'https://www.youtube.com/watch?v='+video,'format':'json'}),('SOCIAL','https://publish.twitter.com/oembed',{'url':social,'omit_script':'true'})]:
+              try:
+                  r=requests.get(url,params=params,timeout=15)
+                  print(kind+'_METADATA '+json.dumps(dict(http=r.status_code,data=r.json() if r.ok else r.text[:200])),flush=True)
+              except Exception as e:print(kind+'_ERROR',str(e),flush=True)
+          with sync_playwright() as p:
+              b=p.chromium.launch(headless=True,args=['--autoplay-policy=no-user-gesture-required'])
+              pg=b.new_page(viewport={'width':1200,'height':800})
+              try:
+                  pg.goto('https://www.youtube.com/embed/'+video+'?autoplay=1&mute=1',referer='https://bitcoinversus.tech/',wait_until='domcontentloaded',timeout=20000)
+                  try:pg.locator('.ytp-large-play-button').click(timeout=2000)
+                  except:pass
+                  probe="() => { const v=document.querySelector('video');return {t:v?.currentTime??null,frames:v?.getVideoPlaybackQuality?.().totalVideoFrames??null,body:document.body.innerText.slice(0,250)} }"
+                  a=pg.evaluate(probe);pg.wait_for_timeout(5000);z=pg.evaluate(probe)
+                  print('PLAYBACK '+json.dumps(dict(video=video,first=a,last=z,advances=a['t'] is not None and z['t'] is not None and z['t']>a['t']+1 and z['frames'] is not None and z['frames']>0)),flush=True)
+              except Exception as e:print('PLAYBACK_ERROR',str(e),flush=True)
+              pg.close();b.close()
+          PY
