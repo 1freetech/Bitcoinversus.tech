@@ -1,0 +1,70 @@
+name: BV LT0234 hosted covers and Bitcoin wallet replacement
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/bv-lt0234-hosted-and-wallet.yml']
+permissions:
+  contents: read
+jobs:
+  hosted:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests pillow
+      - run: |
+          python - <<'PY'
+          import requests,io,hashlib,json
+          from PIL import Image
+          expected={"56859":"90cd08416efe0ade255af45b5ec253cf12ecb15da28fba21c920ec48ca9ba06d","56865":"d598004f8734084412e630a20a8a118003e4a01571ab0e949689129715f901c9","56866":"7f5a229eb5403eb3022d508d585d38b211bd9e45a877f7c880bafe792ac10573","56885":"2d69a86dea07419d0f5b19ee6eee82977815e48bacdaac60a5beeed0c3aea34c","56886":"a9266f7365c0dba43ecedc207c09ab4bee7c065d74973414676b9a6ae53f0b05","56888":"312ab99903d7a4735e4810f8c893236d80ca9bcec0301fb9fdf2d27b3dca99f9","56895":"37cc4a51b5173de5b9f61c7f30e7c77319348f2e630dfea18ae070ababfcd334","56896":"d10e00f70466e8cb7fcded0823151833a5170a7674c45892ce0af3aa15a96137","56897":"45bfc4e2c74d6175c2eaf6bbc5a09066bf94be8405f95902396b36950b9cac40"}
+          s=requests.Session();s.headers['User-Agent']='BitcoinVersus editorial QA'
+          raw=s.get('https://bitcoinversus.tech/wp-content/uploads/2026/11/bitcoinversus-neon-green-black-watermark.png',timeout=35);raw.raise_for_status()
+          assert hashlib.sha256(raw.content).hexdigest()=='2bcd079133f8132731679e12769a855759e117be268fb8e6153f7ee888827248'
+          mark=Image.open(io.BytesIO(raw.content)).convert('RGB').resize((180,60),Image.Resampling.LANCZOS)
+          for post,sha in expected.items():
+              try:
+                  u=f'https://bitcoinversus.tech/wp-content/uploads/2026/12/bv-{post}-lt0234-canonical.webp'
+                  r=s.get(u,timeout=35);r.raise_for_status()
+                  im=Image.open(io.BytesIO(r.content))
+                  actual=hashlib.sha256(r.content).hexdigest()
+                  assert actual==sha,(actual,sha)
+                  assert im.format=='WEBP' and im.size==(1200,630)
+                  assert im.convert('RGB').crop((16,554,196,614)).tobytes()==mark.tobytes()
+                  print('BV_HOSTED '+json.dumps({'post':post,'sha256':actual,'status':r.status_code,'format':im.format,'size':im.size,'watermark':True}),flush=True)
+              except Exception as e:print('BV_FAIL '+post+' '+str(e),flush=True)
+          PY
+  wallet:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests pillow
+      - run: |
+          python - <<'PY'
+          import requests,io,hashlib,json,base64
+          from PIL import Image,ImageOps
+          s=requests.Session();s.headers['User-Agent']='BitcoinVersus editorial media QA/1.0 (https://bitcoinversus.tech)'
+          def get(u,**kw):
+              r=s.get(u,timeout=35,**kw);r.raise_for_status();return r
+          raw=get('https://bitcoinversus.tech/wp-content/uploads/2026/11/bitcoinversus-neon-green-black-watermark.png').content
+          assert hashlib.sha256(raw).hexdigest()=='2bcd079133f8132731679e12769a855759e117be268fb8e6153f7ee888827248'
+          mark=Image.open(io.BytesIO(raw)).convert('RGB').resize((180,60),Image.Resampling.LANCZOS)
+          name='Two Trezor One hardware wallets and a 5BTC Casascius physical coin by Gage Skidmore.jpg'
+          data=get('https://commons.wikimedia.org/w/api.php',params={'action':'query','titles':'File:'+name,'prop':'imageinfo','iiprop':'url|extmetadata','format':'json'}).json()
+          ii=next(iter(data['query']['pages'].values()))['imageinfo'][0]
+          m=ii['extmetadata'];assert m['LicenseShortName']['value']=='CC BY-SA 3.0'
+          source=get(ii['url']).content
+          pic=ImageOps.fit(ImageOps.exif_transpose(Image.open(io.BytesIO(source))).convert('RGB'),(1200,630),method=Image.Resampling.LANCZOS)
+          pic.paste(mark,(16,554));out=io.BytesIO();pic.save(out,'WEBP',lossless=True);binary=out.getvalue()
+          im=Image.open(io.BytesIO(binary));assert im.format=='WEBP' and im.size==(1200,630)
+          assert im.convert('RGB').crop((16,554,196,614)).tobytes()==mark.tobytes()
+          prev=io.BytesIO();im.thumbnail((600,315));im.convert('RGB').save(prev,'JPEG',quality=75)
+          print('BV_META '+json.dumps({'post':56480,'source':ii['descriptionurl'],'artist':'Gage Skidmore','license':'CC BY-SA 3.0','license_url':'https://creativecommons.org/licenses/by-sa/3.0/','sha256':hashlib.sha256(binary).hexdigest()}),flush=True)
+          print('BV_PREVIEW '+base64.b64encode(prev.getvalue()).decode(),flush=True)
+          b64=base64.b64encode(binary).decode()
+          for i in range(0,len(b64),8000):print('BV_B64 '+str(i//8000)+' '+b64[i:i+8000],flush=True)
+          PY
