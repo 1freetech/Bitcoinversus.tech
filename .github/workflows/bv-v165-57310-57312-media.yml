@@ -3,12 +3,13 @@ on:
   push:
     paths: ['.github/workflows/bv-v165-57310-57312-media.yml']
 permissions:
-  contents: read
+  contents: write
 jobs:
   prepare:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
+      - uses: actions/checkout@v4
       - run: pip install requests pillow
       - run: |
           python -u - <<'PY'
@@ -22,7 +23,7 @@ jobs:
           assert logo.size==(2172,724)
           mark=logo.resize((180,60),Image.Resampling.LANCZOS)
           os.makedirs('media',exist_ok=True)
-          rows=[(57310,'cover','Bitcoin USB rig.jpg'),(57310,'body','Intel NUC setup - 18544295225.jpg'),(57311,'cover','Hillegom, cultivation of tulips.jpg'),(57311,'body','Tulips Garden.jpg'),(57312,'cover','Raspberry Pi 4 on a network switch.jpg'),(57312,'body','Intel NUC PC.jpg')]
+          rows=[(57310,'cover','Intel NUC setup - 18540245172.jpg'),(57310,'body','Intel NUC setup - 18544295225.jpg'),(57311,'cover','Tulipmania - KLM 80 years in Singapore05.jpg'),(57311,'body','Tulips Garden.jpg'),(57312,'cover','Raspberry Pi 4 on a network switch.jpg'),(57312,'body','Intel NUC PC.jpg')]
           def prep(row):
               id,role,name=row
               try:
@@ -53,3 +54,12 @@ jobs:
           name: v165-primary-57310-57312-media
           path: media/
           if-no-files-found: error
+      - name: Preserve prepared assets on a dedicated media branch
+        run: |
+          mkdir -p qa/assets/v165-primary-57310-57312
+          cp media/* qa/assets/v165-primary-57310-57312/
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f qa/assets/v165-primary-57310-57312/
+          git commit -m 'Archive licensed contextual media candidates for v16.5 drafts'
+          git push origin HEAD:refs/heads/bv-v165-primary-57310-57312-media
