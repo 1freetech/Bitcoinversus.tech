@@ -1,0 +1,33 @@
+name: BV 58218 58219 hosted asset QA
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/bv-58218-58219-hosted-qa.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  assets:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests pillow
+      - run: |
+          python - <<'PY'
+          import requests,io,hashlib,json
+          from PIL import Image
+          root='https://bitcoinversus.tech/wp-content/uploads/'
+          raw=requests.get(root+'2026/11/bitcoinversus-neon-green-black-watermark.png',timeout=30).content
+          assert hashlib.sha256(raw).hexdigest()=='2bcd079133f8132731679e12769a855759e117be268fb8e6153f7ee888827248'
+          mark=Image.open(io.BytesIO(raw)).convert('RGB').resize((180,60),Image.Resampling.LANCZOS)
+          items={'bv-58218-cover-new.webp':('c402f9195981b199a46f7ade28a6428c0292d85fce759e7a76ef7465514147e8',630),'bv-58218-body.webp':('52cb5006cea8f320c43b6f55df4c93a7e40382542bfe63b105214c8ed87fc278',800),'bv-58218-donut.webp':('103e9095e42c6acdd31d205551b38960d8015f076c9c4006062cf57db0254011',680),'bv-58219-cover-new.webp':('602b898223cdd45828eb1bc99a9c3211ed63664a9255f9476c2bb6e1b09f6138',630),'bv-58219-body.webp':('65727ab7cfccdceb20c8be65c083f015d34887dd561d594335b1cde6c27d689e',800),'bv-58219-evidence.webp':('51ab75f98a813e5c1bc87d08c1c987dca14baeae499e4d23b0b157f38719abfc',680)}
+          for name,(sha,h) in items.items():
+              r=requests.get(root+'2026/12/'+name,timeout=30);r.raise_for_status()
+              im=Image.open(io.BytesIO(r.content)).convert('RGB');digest=hashlib.sha256(r.content).hexdigest()
+              matches=im.crop((16,h-76,196,h-16)).tobytes()==mark.tobytes()
+              print('HOST_QA '+json.dumps({'file':name,'status':r.status_code,'size':im.size,'byte_match':digest==sha,'mark_match':matches}),flush=True)
+              assert digest==sha and matches and im.size==(1200,h)
+          PY
