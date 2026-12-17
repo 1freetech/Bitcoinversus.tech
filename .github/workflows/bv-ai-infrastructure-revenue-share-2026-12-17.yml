@@ -1,0 +1,127 @@
+name: BV AI infrastructure revenue-share assets and media QA
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/bv-ai-infrastructure-revenue-share-2026-12-17.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  assets:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests pillow matplotlib
+      - run: |
+          python - <<'PY'
+          import requests,io,hashlib,json,base64
+          from PIL import Image,ImageOps
+          import matplotlib
+          matplotlib.use('Agg')
+          import matplotlib.pyplot as plt
+          import numpy as np
+          root='https://bitcoinversus.tech/wp-content/uploads/'
+          def get(u):
+              r=requests.get(u,timeout=30);r.raise_for_status();return r.content
+          raw=get(root+'2026/11/bitcoinversus-neon-green-black-watermark.png')
+          assert hashlib.sha256(raw).hexdigest()=='2bcd079133f8132731679e12769a855759e117be268fb8e6153f7ee888827248'
+          mark=Image.open(io.BytesIO(raw)).convert('RGB').resize((180,60),Image.Resampling.LANCZOS)
+          originals=[]
+          for name,src in [('cloud-cover','Global-cloud-infrastructure-revenue-Q3-2026-cover.jpg'),('chips-cover','Four-chipmakers-data-center-revenue-Q3-2026-cover.jpg')]:
+              im=Image.open(io.BytesIO(get(root+'2026/12/'+src))).convert('RGB')
+              originals.append(im.copy())
+              canvas=Image.new('RGB',(1200,630),'black')
+              canvas.paste(ImageOps.fit(im,(1200,538),Image.Resampling.LANCZOS),(0,0))
+              canvas.paste(mark,(16,554))
+              canvas.save(name+'.webp','WEBP',lossless=True,method=6)
+          plt.rcParams.update({'font.family':'DejaVu Sans','font.size':15,'text.color':'#f1f1f1','axes.labelcolor':'#dddddd','xtick.color':'#dddddd','ytick.color':'#dddddd','axes.facecolor':'#121712','figure.facecolor':'#121712','axes.edgecolor':'#777777'})
+          colors=['#39ff14','#62b1ff','#ffad42','#9aaca1']
+          def start(title,sub,source):
+              f,a=plt.subplots(figsize=(12,6.8),dpi=100);f.subplots_adjust(left=.19,right=.93,top=.76,bottom=.19)
+              f.text(.5,.92,title,ha='center',fontsize=25,fontweight='bold')
+              f.text(.5,.85,sub,ha='center',fontsize=15,color='#ccc')
+              f.text(.98,.035,source,ha='right',fontsize=10,color='#ccc')
+              return f,a
+          def finish(f,name):
+              b=io.BytesIO();f.savefig(b,format='png',dpi=100);plt.close(f);b.seek(0)
+              im=Image.open(b).convert('RGB');im.paste(mark,(16,604));im.save(name+'.png',optimize=True)
+          f,a=start('Cloud infrastructure revenue share','Global market | Q3 2026 | $167.7 billion','Source: Synergy Research Group, Oct. 29, 2026')
+          f.subplots_adjust(left=.07,right=.70,top=.80,bottom=.15)
+          labels=['Amazon / AWS','Microsoft','Google','Other providers'];v=[26,19,16,39]
+          wedges,_,_=a.pie(v,colors=colors,startangle=90,counterclock=False,wedgeprops={'width':.44,'edgecolor':'#121712'},autopct='%1.0f%%',pctdistance=.78,textprops={'color':'#101710','fontsize':17,'fontweight':'bold'})
+          a.legend(wedges,labels,loc='center left',bbox_to_anchor=(1,.5),frameon=False,fontsize=15,labelcolor='#eee');finish(f,'cloud-share')
+          f,a=start('Cloud revenue share: one year of change','Global market | Q3 2025 vs. Q3 2026','Source: Synergy Research Group, Oct. 31, 2025 and Oct. 29, 2026')
+          f.subplots_adjust(left=.24,right=.93,top=.75,bottom=.20)
+          old=[29,20,13,38];new=[26,19,16,39];ys=np.arange(4)
+          for y,x,z in zip(ys,old,new):
+              a.plot([x,z],[y,y],color='#888',lw=3);a.scatter(x,y,s=135,color='#62b1ff',zorder=4);a.scatter(z,y,s=135,color='#39ff14',zorder=5)
+              a.annotate(f'{x}%',(x,y),xytext=(0,-21),textcoords='offset points',ha='center',fontsize=14,color='#62b1ff')
+              a.annotate(f'{z}%',(z,y),xytext=(0,14),textcoords='offset points',ha='center',fontsize=14,color='#39ff14')
+          a.set(yticks=ys,yticklabels=labels,xlim=(8,43),ylim=(-.5,3.5),xlabel='Revenue share (%)');a.invert_yaxis();a.grid(axis='x',alpha=.2)
+          f.text(.34,.12,'● Q3 2025',color='#62b1ff',fontsize=15);f.text(.61,.12,'● Q3 2026',color='#39ff14',fontsize=15);finish(f,'cloud-shift')
+          f,a=start('Data center chipmaker revenue share','Share of four reported revenue figures | $126.11 billion','Source: company filings, VLSI Korea Research, Dec. 9, 2026')
+          labs=['NVIDIA','AMD','Intel','Marvell'];vals=[85.3,6.8,5.8,2.1];ys=np.arange(4)
+          for y,x,col in zip(ys,vals,colors):
+              a.hlines(y,0,x,color=col,lw=5);a.scatter(x,y,color=col,s=180,zorder=4);a.text(x+2,y,f'{x:.1f}%',va='center',fontsize=15)
+          a.set(yticks=ys,yticklabels=labs,xlim=(0,100),xlabel='Share of four-company total (%)');a.invert_yaxis();a.grid(axis='x',alpha=.18);finish(f,'chips-share')
+          f,a=start('Chipmaker data center revenue growth','Reported segment/platform revenue | latest quarter','Source: company filings, VLSI Korea Research, Dec. 9, 2026')
+          q=[20.9,27.2,16.9,22.1];y=[110.2,96.9,77.7,74.6];x=np.arange(4)
+          b1=a.bar(x-.18,q,.34,color='#62b1ff',label='Quarter over quarter');b2=a.bar(x+.18,y,.34,color='#39ff14',label='Year over year')
+          a.bar_label(b1,labels=[f'{v:.1f}%' for v in q],padding=3,fontsize=12,color='#eee');a.bar_label(b2,labels=[f'{v:.1f}%' for v in y],padding=3,fontsize=12,color='#eee')
+          a.set(xticks=x,xticklabels=labs,ylim=(0,130),ylabel='Revenue growth (%)');a.legend(loc='upper right',frameon=False,labelcolor='#eee',fontsize=12);a.grid(axis='y',alpha=.15);a.set_axisbelow(True);finish(f,'chips-growth')
+          names=['cloud-cover.webp','chips-cover.webp','cloud-share.png','cloud-shift.png','chips-share.png','chips-growth.png']
+          sheet=Image.new('RGB',(1200,1360),'#222')
+          for i,im in enumerate(originals+[Image.open(n).convert('RGB') for n in names]):
+              sheet.paste(ImageOps.contain(im,(600,340)),((i%2)*600,(i//2)*340))
+          b=io.BytesIO();sheet.save(b,'JPEG',quality=80);print('CONTACT_B64 '+base64.b64encode(b.getvalue()).decode(),flush=True)
+          for n in names:
+              data=open(n,'rb').read();im=Image.open(io.BytesIO(data)).convert('RGB');y=554 if n.endswith('webp') else 604
+              assert im.crop((16,y,196,y+60)).tobytes()==mark.tobytes()
+              print('BV_META '+json.dumps({'name':n,'size':im.size,'sha256':hashlib.sha256(data).hexdigest(),'canonical_mark_match':True}),flush=True)
+              enc=base64.b64encode(data).decode()
+              for i in range(0,len(enc),3000):print('BV_B64 '+n+' '+str(i//3000)+' '+enc[i:i+3000],flush=True)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bv-ai-infra-assets
+          path: |
+            *.webp
+            *.png
+  players:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests playwright
+      - run: python -m playwright install --with-deps chromium
+      - run: |
+          python - <<'PY'
+          import requests,html
+          from playwright.sync_api import sync_playwright
+          with sync_playwright() as p:
+              b=p.chromium.launch(args=['--autoplay-policy=no-user-gesture-required'])
+              for vid in ['0wajYQ2eZGA','jw_o0xr8MWU']:
+                  r=requests.get('https://www.youtube.com/oembed',params={'url':'https://www.youtube.com/watch?v='+vid,'format':'json'},timeout=20)
+                  print('OEMBED',vid,r.status_code,r.text[:500],flush=True)
+                  for width in [1280,390]:
+                      pg=b.new_page(viewport={'width':width,'height':800})
+                      try:
+                          src='https://www.youtube-nocookie.com/embed/'+vid+'?enablejsapi=1&origin=https%3A%2F%2Fbitcoinversus.tech'
+                          pg.route('https://bitcoinversus.tech/bv-ai-infra-fixture',lambda route:route.fulfill(status=200,content_type='text/html',body='<meta name="viewport" content="width=device-width,initial-scale=1"><iframe allow="autoplay; encrypted-media; fullscreen; picture-in-picture" style="width:100%;aspect-ratio:16/9;border:0" src="'+html.escape(src,quote=True)+'"></iframe>'))
+                          pg.goto('https://bitcoinversus.tech/bv-ai-infra-fixture',wait_until='domcontentloaded',timeout=30000);pg.wait_for_timeout(3000)
+                          for f in pg.frames:
+                              try:
+                                  if f.locator('.ytp-large-play-button').first.is_visible(timeout=500):f.locator('.ytp-large-play-button').first.click(timeout=2000)
+                              except Exception:pass
+                          def state():
+                              return [{'frame':f.url,'videos':[v.evaluate("(v)=>({time:v.currentTime,ready:v.readyState,width:v.videoWidth,audio:v.webkitAudioDecodedByteCount})") for v in f.locator('video').all()]} for f in pg.frames]
+                          a=state();pg.wait_for_timeout(3500);print('PLAYER',vid,width,a,state(),flush=True)
+                      except Exception as e:print('PLAYER_ERROR',vid,width,str(e),flush=True)
+                      finally:pg.close()
+              b.close()
+          PY
