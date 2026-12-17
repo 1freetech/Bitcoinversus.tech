@@ -1,0 +1,75 @@
+name: BV 57396 57398 hosted media and alternate player QA
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/bv-57396-57398-hosted-and-embed-qa.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  assets:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests pillow
+      - run: |
+          python - <<'PY'
+          import requests,io,hashlib,json
+          from PIL import Image
+          root='https://bitcoinversus.tech/wp-content/uploads/'
+          raw=requests.get(root+'2026/11/bitcoinversus-neon-green-black-watermark.png',timeout=20);raw.raise_for_status()
+          assert hashlib.sha256(raw.content).hexdigest()=='2bcd079133f8132731679e12769a855759e117be268fb8e6153f7ee888827248'
+          mark=Image.open(io.BytesIO(raw.content)).convert('RGB').resize((180,60),Image.Resampling.LANCZOS)
+          media=[
+            ('bv-57396-storage-dumbbell.png','a277f38806d8184b58e8e440459058bd4bd3b204a0eb9df8430823f56cbe8781'),
+            ('bv-57398-wlan-bars.png','ab97243505140ee028f4b7ea95a60ea325260db55f69f903d1937c13487f0269'),
+            ('bv-57396-storage-donut.png','7b885dcb554aaca72c64e0a5a83d31d5d95e69533de8a13145b749dcedc12471'),
+            ('bv-57398-wlan-lollipop.png','c1ecf564dc6c7514ae1211f711660bde06a3fa97f55b2128a342d0b99f2622aa'),
+            ('bv-57398-wlan-cover.webp','b5b02e72a53348b7aa3826b20f915032ec5443327d50c6b1d99f66d7d163e2d1'),
+            ('bv-57396-storage-cover.webp','4744e376e119c05ee921b8124eafb6857d022c5f305ab3c8f068154dd91fe26d')]
+          for n,sha in media:
+              r=requests.get(root+'2026/12/'+n,timeout=20);r.raise_for_status();im=Image.open(io.BytesIO(r.content)).convert('RGB')
+              y=554 if n.endswith('webp') else 604
+              result={'name':n,'http':r.status_code,'size':im.size,'sha256':hashlib.sha256(r.content).hexdigest(),'exact_match':hashlib.sha256(r.content).hexdigest()==sha,'mark_match':im.crop((16,y,196,y+60)).tobytes()==mark.tobytes()}
+              print('HOSTED '+json.dumps(result),flush=True)
+              assert result['exact_match'] and result['mark_match']
+          links=['2026/12/16/top-7-raid-design-tradeoffs-storage-arrays/','2026/12/12/ssd-power-loss-protection-capacitors-write-durability-explained/','2026/12/17/nvidia-data-center-ethernet-switch-revenue-share-q3-2026/','2026/12/17/enterprise-ssd-revenue-share-company-q3-2026-samsung-micron/','2026/12/16/top-7-data-center-ethernet-speeds-10g-800g/','2026/12/17/cisco-global-router-revenue-share-q3-2026-huawei-hpe/','2026/12/16/top-7-network-protocols-infrastructure-technicians/']
+          for l in links:
+              r=requests.get('https://bitcoinversus.tech/'+l,timeout=20);print('LINK',r.status_code,r.url,flush=True)
+          PY
+  players:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests playwright
+      - run: python -m playwright install --with-deps chromium
+      - run: |
+          python - <<'PY'
+          from playwright.sync_api import sync_playwright
+          import requests,html
+          urls=['https://www.dell.com/support/contents/en-us/videos/videoplayer/powerstore-getting-started-guide/6337383521112','https://video.cisco.com/detail/video/6369106638112']
+          with sync_playwright() as p:
+              b=p.chromium.launch(args=['--autoplay-policy=no-user-gesture-required'])
+              for u in urls:
+                  r=requests.get(u,timeout=25);print('HEADERS',u,r.status_code,r.headers.get('x-frame-options'),r.headers.get('content-security-policy','')[:1000],flush=True)
+                  for w in [1280,390]:
+                      pg=b.new_page(viewport={'width':w,'height':800})
+                      try:
+                          pg.route('https://bitcoinversus.tech/bv-qa-fixture',lambda route:route.fulfill(status=200,content_type='text/html',body='<meta name="viewport" content="width=device-width,initial-scale=1"><iframe allow="autoplay; fullscreen" style="width:100%;aspect-ratio:16/9;border:0" src="'+html.escape(u,quote=True)+'"></iframe>'))
+                          pg.goto('https://bitcoinversus.tech/bv-qa-fixture',wait_until='domcontentloaded',timeout=30000);pg.wait_for_timeout(5000)
+                          for f in pg.frames:
+                              for v in f.locator('video').all():
+                                  try:v.evaluate("(v)=>{v.muted=true;v.play().catch(()=>{})}")
+                                  except:pass
+                          def state():return [{'frame':f.url,'videos':[v.evaluate("(v)=>({time:v.currentTime,ready:v.readyState,width:v.videoWidth,audio:v.webkitAudioDecodedByteCount,tracks:[...v.textTracks].map(t=>({lang:t.language,label:t.label}))})") for v in f.locator('video').all()]} for f in pg.frames]
+                          a=state();pg.wait_for_timeout(3500);print('FIXTURE',u,w,a,state(),flush=True)
+                      except Exception as e:print('PLAYER_ERROR',u,w,str(e),flush=True)
+                      finally:pg.close()
+              b.close()
+          PY
