@@ -1,0 +1,25 @@
+name: v16.5 primary 3-5 signed-out recheck
+on:
+  push:
+    paths: ['.github/workflows/bv-v165-57399-57400-57402-public-recheck.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - run: |
+          python -u - <<'PY'
+          import urllib.request,json,re,concurrent.futures
+          rows=[{"id":57399,"url":"https://bitcoinversus.tech/2026/12/17/optimism-op-stack-post-quantum-protocol-2027-wallet-migration-2029/"},{"id":57400,"url":"https://bitcoinversus.tech/2026/12/17/veinpool-digibyte-sha256-scrypt-asic-mining-december-2026/"},{"id":57402,"url":"https://bitcoinversus.tech/2026/12/17/bechtel-intel-fab-62-ocotillo-arizona-completion-december-2026/"}]
+          def check(row):
+              u=row['url'];id=row['id']
+              with urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':'Mozilla/5.0'}),timeout=25) as r:
+                  html=r.read().decode('utf-8','replace')
+                  canonical=re.search(r'<link[^>]+rel=["\']canonical["\'][^>]+href=["\']([^"\']+)',html,re.I)
+                  result=dict(id=id,http=r.status,final=r.url,canonical=canonical.group(1) if canonical else None,canonical_match=bool(canonical and canonical.group(1)==u),post_id_present=bool(re.search(r'postid-'+str(id)+r'\b|post-'+str(id)+r'\b',html)))
+                  print('PUBLIC '+json.dumps(result),flush=True)
+                  assert r.status==200 and r.url==u and result['canonical_match'] and result['post_id_present']
+          with concurrent.futures.ThreadPoolExecutor(max_workers=3) as pool:list(pool.map(check,rows))
+          PY
