@@ -1,0 +1,59 @@
+name: BV 57291 57292 publisher embed discovery and playback
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/bv-57291-57292-publisher-embed.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  embed:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests playwright
+      - run: python -m playwright install --with-deps chromium
+      - run: |
+          python - <<'PY'
+          import requests,re,json,html
+          from playwright.sync_api import sync_playwright
+          pages=['https://www.nvidia.com/en-us/on-demand/session/gtcdc26-dc61318/','https://video.cisco.com/detail/video/6287008318001']
+          with sync_playwright() as p:
+              b=p.chromium.launch(args=['--autoplay-policy=no-user-gesture-required'])
+              for u in pages:
+                  try:
+                      r=requests.get(u,timeout=25);print('HEADERS',u,r.status_code,r.headers.get('x-frame-options'),r.headers.get('content-security-policy','')[:800],flush=True)
+                      pg=b.new_page(viewport={'width':1280,'height':800})
+                      pg.goto(u,wait_until='domcontentloaded',timeout=30000);pg.wait_for_timeout(3000)
+                      print('PUBLISHER_DOM',u,pg.evaluate("""()=>({frames:[...document.querySelectorAll('iframe')].map(e=>e.src),players:[...document.querySelectorAll('video,video-js')].map(e=>({outer:e.outerHTML.slice(0,700)})),embed:[...document.querySelectorAll('a,button,input,textarea')].filter(e=>/embed|share/i.test(e.innerText||e.title||e.getAttribute('aria-label')||'')).map(e=>({tag:e.tagName,text:e.innerText,href:e.href,title:e.title,aria:e.getAttribute('aria-label')})).slice(0,30)})"""),flush=True)
+                      for f in pg.frames:
+                          for v in f.locator('video').all():
+                              try:v.evaluate("(v)=>{v.muted=true;v.play().catch(()=>{})}")
+                              except Exception:pass
+                      pg.wait_for_timeout(3000)
+                      for f in pg.frames:
+                          for v in f.locator('video').all():
+                              try: print('AUDIO_TRACKS',u,v.evaluate("(v)=>({time:v.currentTime,decodedAudio:v.webkitAudioDecodedByteCount,decodedVideo:v.webkitVideoDecodedByteCount,tracks:[...v.textTracks].map(t=>({kind:t.kind,label:t.label,language:t.language}))})"),flush=True)
+                              except Exception:pass
+                      pg.close()
+                  except Exception as e:print('DISCOVERY_ERROR',u,str(e),flush=True)
+                  for width in [1280,390]:
+                      try:
+                          pg=b.new_page(viewport={'width':width,'height':800})
+                          pg.route('https://bitcoinversus.tech/bv-qa-preview-fixture',lambda route:route.fulfill(status=200,content_type='text/html',body='<meta name="viewport" content="width=device-width,initial-scale=1"><iframe allow="autoplay; fullscreen" style="width:100%;height:540px;border:0" src="'+html.escape(u,quote=True)+'"></iframe>'))
+                          pg.goto('https://bitcoinversus.tech/bv-qa-preview-fixture',wait_until='domcontentloaded',timeout=30000);pg.wait_for_timeout(3500)
+                          for f in pg.frames:
+                              for v in f.locator('video').all():
+                                  try:v.evaluate("(v)=>{v.muted=true;v.play().catch(()=>{})}")
+                                  except Exception:pass
+                          pg.wait_for_timeout(2500)
+                          def state():
+                              return [{'frame':f.url,'videos':[v.evaluate("(v)=>({time:v.currentTime,ready:v.readyState,width:v.videoWidth,audio:v.webkitAudioDecodedByteCount})") for v in f.locator('video').all()]} for f in pg.frames]
+                          a=state();pg.wait_for_timeout(3500);print('FIXTURE',u,width,a,state(),flush=True)
+                      except Exception as e:print('FIXTURE_ERROR',u,width,str(e),flush=True)
+                      finally:pg.close()
+              b.close()
+          PY
