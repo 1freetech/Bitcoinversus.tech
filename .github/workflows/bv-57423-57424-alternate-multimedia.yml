@@ -1,0 +1,49 @@
+name: BV 57423 57424 alternate publisher multimedia QA
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/bv-57423-57424-alternate-multimedia.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  player:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests playwright
+      - run: python -m playwright install --with-deps chromium
+      - run: |
+          python - <<'PY'
+          import requests,html
+          from playwright.sync_api import sync_playwright
+          urls=['https://aws.amazon.com/events/reinvent/sessions/keynotes/','https://aws.amazon.com/ai/machine-learning/inferentia/','https://www.nvidia.com/en-us/on-demand/session/gtcdc26-dc61318/']
+          with sync_playwright() as p:
+              b=p.chromium.launch(args=['--autoplay-policy=no-user-gesture-required'])
+              for u in urls:
+                  for width in [1280,390]:
+                      pg=b.new_page(viewport={'width':width,'height':800})
+                      try:
+                          pg.goto(u,wait_until='domcontentloaded',timeout=25000);pg.wait_for_timeout(2500)
+                          print('PUBLISHER',u,width,pg.title(),pg.evaluate("()=>[...document.querySelectorAll('iframe')].map(e=>e.src)"),flush=True)
+                          for f in pg.frames:
+                              for sel in ['button[aria-label="Play"]','.vjs-big-play-button','button:has-text("Play")','a:has-text("Play")']:
+                                  try:
+                                      x=f.locator(sel).first
+                                      if x.is_visible(timeout=500):x.click(timeout=1500);break
+                                  except Exception:pass
+                          pg.wait_for_timeout(2500)
+                          for f in pg.frames:
+                              for v in f.locator('video').all():
+                                  try:v.evaluate("(v)=>{v.muted=true;v.play().catch(()=>{})}")
+                                  except Exception:pass
+                          def state():
+                              return [{'frame':f.url,'videos':[v.evaluate("(v)=>({time:v.currentTime,ready:v.readyState,width:v.videoWidth,audio:v.webkitAudioDecodedByteCount,tracks:[...v.textTracks].map(t=>({label:t.label,language:t.language}))})") for v in f.locator('video').all()]} for f in pg.frames]
+                          a=state();pg.wait_for_timeout(3000);print('ALTERNATE',u,width,a,state(),flush=True)
+                      except Exception as e:print('ALT_ERROR',u,width,str(e),flush=True)
+                      finally:pg.close()
+              b.close()
+          PY
