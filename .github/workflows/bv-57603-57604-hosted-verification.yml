@@ -1,0 +1,44 @@
+name: BV 57603 57604 hosted asset and source verification
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/bv-57603-57604-hosted-verification.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests pillow
+      - run: |
+          python - <<'PY'
+          import requests,io,hashlib,json
+          from PIL import Image
+          root='https://bitcoinversus.tech/wp-content/uploads/'
+          raw=requests.get(root+'2026/11/bitcoinversus-neon-green-black-watermark.png',timeout=20);raw.raise_for_status()
+          assert hashlib.sha256(raw.content).hexdigest()=='2bcd079133f8132731679e12769a855759e117be268fb8e6153f7ee888827248'
+          mark=Image.open(io.BytesIO(raw.content)).convert('RGB').resize((180,60),Image.Resampling.LANCZOS)
+          media=[
+            ('bv-57603-asml-body.webp','9c44b2da2bb5a5e74ab39d35469a3b9f5b706e28b178912394b50defc1413013'),
+            ('bv-57603-asml-cover.webp','2d381f1c718938eaf0e5e2390a34effb25b7339216206b18cba218d2adb8d062'),
+            ('bv-57603-equipment-donut.png','52f6fdcfede2c0ba90710f8a10528d2483b435a3abb4c3a845c0a878c8dc1c17'),
+            ('bv-57603-equipment-scatter.png','5e75abd7095a6909cc99befdb2a871525f5f8db25198d08ee687105e6be2e846'),
+            ('bv-57604-chipmakers-slope.png','f912e52c8e6b7f9bbcf14425a6ec69a610275202d8097fd37d8f9cfae0316ade'),
+            ('bv-57604-chipmakers-vertical-bars.png','8a14142fd84fd113d1e6e6bb611d855dcabe3ad5ca23012507ed40afd0d51ace'),
+            ('bv-57604-memory-body.webp','425453060b70b6b140fe7211d846a5ce1c24a6ac1bfc5ff516935037759810f6'),
+            ('bv-57604-memory-cover.webp','6116ef56c67a5ede48250f2993fb6b410e96499f2eaf3b5eaffe9eefea42848d')]
+          for n,sha in media:
+              r=requests.get(root+'2026/12/'+n,timeout=20);r.raise_for_status();im=Image.open(io.BytesIO(r.content)).convert('RGB');y=im.height-76
+              result={'name':n,'http':r.status_code,'size':im.size,'sha256':hashlib.sha256(r.content).hexdigest(),'exact_match':hashlib.sha256(r.content).hexdigest()==sha,'mark_match':im.crop((16,y,196,y+60)).tobytes()==mark.tobytes()}
+              print('HOSTED '+json.dumps(result),flush=True);assert result['exact_match'] and result['mark_match']
+          urls=['https://bitcoinversus.tech/2026/12/17/global-semiconductor-foundry-revenue-share-company-q3-2026-tsmc/','https://bitcoinversus.tech/2026/12/15/hbm-revenue-share-sk-hynix-samsung-micron-q3-2026-counterpoint-december/','https://bitcoinversus.tech/2026/12/17/global-nand-flash-revenue-share-company-q3-2026-samsung/','https://bitcoinversus.tech/2026/12/17/global-server-vendor-revenue-share-q3-2026-dell-supermicro/','https://bitcoinversus.tech/2026/12/17/nvidia-four-chipmakers-data-center-revenue-share-december-2026/','https://www.vlsi.kr/en/equipment-revenue-tracker-sep2026-en/','https://www.vlsi.kr/en/equipment-five-latest-quarters-2026-12-en/','https://omdia.tech.informa.com/pr/2026/dec/global-semiconductor-revenue-forecast-to-reach-1point9-trillion-dollars-in-2026']
+          for url in urls:
+              try:
+                  r=requests.get(url,timeout=20);print('LINK',r.status_code,r.url,flush=True)
+              except Exception as e:print('LINK_ERROR',url,str(e),flush=True)
+          PY
