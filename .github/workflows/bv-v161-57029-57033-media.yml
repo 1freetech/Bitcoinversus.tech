@@ -1,0 +1,86 @@
+name: v16.1 drafts 57029-57033 editorial media
+on:
+  push:
+    paths: ['.github/workflows/bv-v161-57029-57033-media.yml']
+permissions:
+  contents: write
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install requests pillow matplotlib
+      - run: |
+          python -u - <<'PY'
+          import requests,hashlib,io,os,json,urllib.parse,html,re
+          from PIL import Image,ImageOps,ImageDraw
+          from concurrent.futures import ThreadPoolExecutor
+          import matplotlib
+          matplotlib.use('Agg')
+          import matplotlib.pyplot as plt
+          UA={'User-Agent':'BitcoinVersus.tech editorial QA (https://bitcoinversus.tech/)'}
+          def get(u):
+              r=requests.get(u,timeout=25,headers=UA);r.raise_for_status();return r.content
+          logo=Image.open(io.BytesIO(get('https://bitcoinversus.tech/wp-content/uploads/2026/11/bitcoinversus-neon-green-black-watermark.png'))).convert('RGB')
+          assert logo.size==(2172,724)
+          mark=logo.resize((180,60),Image.Resampling.LANCZOS)
+          out='qa/assets/v161-57029-57033';os.makedirs(out,exist_ok=True)
+          rows=json.loads("[[57029,\"cover\",\"Apple HomePods.jpg\"],[57029,\"body\",\"Ring and Schlage in MI home.jpg\"],[57030,\"cover\",\"Global game jam.jpg\"],[57030,\"body\",\"Video Game Design on Paper at Game Jam.jpg\"],[57031,\"cover\",\"23 Volvo XC60 Recharge T8 Core Bright Theme.jpg\"],[57031,\"body\",\"Volvo XC60 PHEV BSB 07 2019 6905.jpg\"],[57032,\"cover\",\"Ingenuity is tested at the Kennedy Space Center.jpg\"],[57032,\"body\",\"PIA23969-MarsPerseveranceRover-HelicopterBottom-20210120.jpg\"],[57033,\"cover\",\"HKEX Hall.JPG\"],[57033,\"body\",\"Hong Kong Exchange Trade Lobby 2007.jpg\"]]")
+          def save(im,id,role,metadata):
+              w,h=im.size
+              im.paste(mark,(16,h-76))
+              p=f'{out}/{id}-{role}.webp';im.save(p,'WEBP',lossless=True,method=6)
+              vi=Image.open(p).convert('RGB')
+              assert vi.crop((16,h-76,196,h-16)).tobytes()==mark.tobytes()
+              return dict(id=id,role=role,dimensions=[w,h],sha256=hashlib.sha256(open(p,'rb').read()).hexdigest(),watermark_exact=True,path=p,**metadata)
+          def prep(row):
+              id,role,name=row
+              try:
+                  r=requests.get('https://commons.wikimedia.org/w/api.php',params={'action':'query','titles':'File:'+name,'prop':'imageinfo','iiprop':'url|extmetadata','format':'json'},timeout=25,headers=UA);r.raise_for_status()
+                  info=next(iter(r.json()['query']['pages'].values()))['imageinfo'][0];md=info['extmetadata']
+                  clean=lambda x:html.unescape(re.sub('<[^>]*>','',x))
+                  lic=clean(md['LicenseShortName']['value']);artist=clean(md['Artist']['value']);license_url=md.get('LicenseUrl',{}).get('value','')
+                  assert lic.startswith(('CC BY','CC0','Public domain','PD')),lic
+                  raw=get(info['url']);im=ImageOps.exif_transpose(Image.open(io.BytesIO(raw))).convert('RGB')
+                  w,h=(1200,630) if role=='cover' else (900,675)
+                  im=ImageOps.fit(im,(w,h),method=Image.Resampling.LANCZOS)
+                  m=save(im,id,role,dict(file=name,artist=artist,license=lic,license_url=license_url,source='https://commons.wikimedia.org/wiki/File:'+urllib.parse.quote(name.replace(' ','_')),source_sha256=hashlib.sha256(raw).hexdigest()))
+                  print('MEDIA',json.dumps(m),flush=True);return m
+              except Exception as e: print('MEDIA_ERROR',id,role,str(e),flush=True);return None
+          with ThreadPoolExecutor(max_workers=3) as pool:
+              manifest=[m for m in pool.map(prep,rows) if m]
+          def chart(id,title,labels,values,unit,source,url,kind):
+              fig,ax=plt.subplots(figsize=(12,6.3),dpi=100)
+              fig.patch.set_facecolor('#080808');ax.set_facecolor('#080808')
+              if kind=='horizontal':
+                  bars=ax.barh(labels,values,color='#39FF14',height=.50);ax.invert_yaxis()
+                  ax.bar_label(bars,labels=[f'{v:,.2f}' if unit=='USD' else f'{v:,.0f}' for v in values],padding=8,color='white',fontsize=12)
+                  ax.set_xlim(0,max(values)*1.27);ax.set_xlabel(unit,color='white',fontsize=13)
+                  ax.grid(axis='x',alpha=.18)
+              else:
+                  ax.plot(labels,values,color='#39FF14',marker='o',linewidth=3,markersize=9)
+                  for x,y in zip(labels,values):ax.annotate(f'{y}%',(x,y),xytext=(0,12),textcoords='offset points',ha='center',color='white',fontsize=15)
+                  ax.set_ylim(0,25);ax.set_ylabel(unit,color='white',fontsize=13);ax.grid(axis='y',alpha=.18)
+              ax.tick_params(colors='white',labelsize=13)
+              for sp in ax.spines.values():sp.set_color('#444444')
+              fig.text(.08,.92,title,color='white',fontsize=20,weight='bold')
+              fig.text(.22,.035,source,color='#d0d0d0',fontsize=11)
+              fig.subplots_adjust(left=.33 if kind=='horizontal' else .13,right=.95,bottom=.20,top=.80)
+              buf=io.BytesIO();fig.savefig(buf,format='png',dpi=100,facecolor=fig.get_facecolor());plt.close(fig)
+              manifest.append(save(Image.open(buf).convert('RGB'),id,'chart',dict(file=title,artist='BitcoinVersus.tech',license='Original editorial chart',license_url='',source=url,chart_type=kind)))
+          chart(57029,'Apple Home Collection | US starting prices',['Temperature sensor','Indoor camera','Thermostat','Wired doorbell','Outdoor camera','Deadbolt lock','Floodlight camera'],[39.95,199.95,199.95,249.95,299.95,349.95,399.95],'USD','Source: Apple, December 16, 2026. Starting prices.','https://www.apple.com/newsroom/2026/12/apple-home-collection-available-starting-today/','horizontal')
+          chart(57031,'Volvo XC60 | UK starting prices by powertrain',['B5 mild hybrid','T6 Long Range PHEV','T8 Long Range PHEV (Ultra)'],[51060,58965,69965],'GBP','Source: Volvo Cars UK, December 16, 2026. Different trims.','https://www.volvocars.com/uk/media/press-releases/515795A0AF763BCF/','horizontal')
+          open(out+'/manifest.json','w').write(json.dumps(manifest,indent=2))
+          sheet=Image.new('RGB',(900,((len(manifest)+2)//3)*190),'#151515');dr=ImageDraw.Draw(sheet)
+          for i,m in enumerate(manifest):
+              tile=Image.open(m['path']).convert('RGB');tile.thumbnail((290,155))
+              x=(i%3)*300;y=(i//3)*190;sheet.paste(tile,(x+(300-tile.width)//2,y));dr.text((x+8,y+158),str(m['id'])+' '+m['role'],fill='white')
+          sheet.save(out+'/contact-sheet.jpg',quality=90)
+          PY
+      - run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add qa/assets/v161-57029-57033
+          git commit -m 'Prepare licensed editorial photos and data graphics for drafts 57029-57033'
+          git push origin HEAD:refs/heads/bv-v161-57029-57033-media
