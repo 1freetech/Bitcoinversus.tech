@@ -1,0 +1,123 @@
+name: BV 57291 and 57292 nonpublishing visual QA
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/bv-57291-57292-visual-qa.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  assets:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests pillow matplotlib
+      - run: |
+          python - <<'PY'
+          import requests,io,hashlib,base64,json
+          from PIL import Image,ImageOps
+          import matplotlib
+          matplotlib.use('Agg')
+          import matplotlib.pyplot as plt
+          root='https://bitcoinversus.tech/wp-content/uploads/'
+          def get(u):
+              r=requests.get(u,timeout=30);r.raise_for_status();return r.content
+          raw=get(root+'2026/11/bitcoinversus-neon-green-black-watermark.png')
+          assert hashlib.sha256(raw).hexdigest()=='2bcd079133f8132731679e12769a855759e117be268fb8e6153f7ee888827248'
+          mark=Image.open(io.BytesIO(raw)).convert('RGB').resize((180,60),Image.Resampling.LANCZOS)
+          originals=[]
+          for post,slug in [('57291','ethernet-switch'),('57292','router')]:
+              data=get(root+'2026/12/bv-'+slug+'-revenue-share-q3-2026-cover.webp')
+              im=Image.open(io.BytesIO(data)).convert('RGB')
+              print('ORIGINAL '+json.dumps({'post':post,'size':im.size,'sha256':hashlib.sha256(data).hexdigest()}),flush=True)
+              originals.append(im.copy())
+              canvas=Image.new('RGB',(1200,630),'black')
+              canvas.paste(ImageOps.fit(im,(1200,538),Image.Resampling.LANCZOS),(0,0))
+              canvas.paste(mark,(16,554))
+              canvas.save(post+'-cover.webp','WEBP',lossless=True,method=6)
+          plt.rcParams.update({'font.family':'DejaVu Sans','font.size':15,'text.color':'#f1f1f1','axes.labelcolor':'#dddddd','xtick.color':'#dddddd','ytick.color':'#dddddd','axes.facecolor':'#121712','figure.facecolor':'#121712','axes.edgecolor':'#777777'})
+          colors=['#39ff14','#62b1ff','#ffad42','#9aaca1']
+          def start(title,sub):
+              fig,ax=plt.subplots(figsize=(12,6.8),dpi=100)
+              fig.subplots_adjust(left=.21,right=.95,top=.75,bottom=.18)
+              fig.text(.5,.92,title,ha='center',fontsize=25,fontweight='bold')
+              fig.text(.5,.85,sub,ha='center',fontsize=15,color='#ccc')
+              fig.text(.98,.035,'Source: IDC Quarterly Ethernet Switch / Router Tracker | Dec. 10, 2026',ha='right',fontsize=10,color='#ccc')
+              return fig,ax
+          def finish(fig,name):
+              buf=io.BytesIO();fig.savefig(buf,format='png',dpi=100);plt.close(fig);buf.seek(0)
+              im=Image.open(buf).convert('RGB');im.paste(mark,(16,604));im.save(name+'.png',optimize=True)
+          f,a=start('Data center Ethernet switch revenue share','Global market | Q3 2026')
+          labels=['NVIDIA','Arista','Cisco','Other vendors'];vals=[20.3,18.5,17.6,43.6]
+          a.barh(labels,vals,color=colors);a.invert_yaxis();a.set_xlim(0,51);a.set_xlabel('Revenue share (%)');a.grid(axis='x',alpha=.18);a.set_axisbelow(True)
+          for i,v in enumerate(vals):a.text(v+.6,i,f'{v:.1f}%',va='center')
+          finish(f,'57287-chart')
+          def donut(title,labels,vals,name):
+              f,a=start(title,'Global market | Q3 2026');f.subplots_adjust(left=.09,right=.71,top=.80,bottom=.15)
+              wedges,_,_=a.pie(vals,colors=colors[:len(vals)],startangle=90,counterclock=False,wedgeprops={'width':.40,'edgecolor':'#121712'},autopct='%1.1f%%',pctdistance=.80,textprops={'color':'#101710','fontweight':'bold','fontsize':14})
+              a.legend(wedges,labels,loc='center left',bbox_to_anchor=(.98,.5),frameon=False,fontsize=15,labelcolor='#eee')
+              finish(f,name)
+          donut('Data center switch spending by port speed',['800 GbE','200 / 400 GbE','Other speeds'],[47,30.9,22.1],'57288-chart')
+          donut('Worldwide router revenue share',['Cisco','Huawei','HPE incl. Juniper','Other vendors'],[37.9,24.9,10.8,26.4],'57289-chart')
+          f,a=start('Router vendors: share vs. annual growth','Global market | Q3 2026')
+          for i,(label,x,y) in enumerate([('Cisco',37.9,27.9),('Huawei',24.9,36.1),('HPE',10.8,9)]):
+              a.scatter(x,y,s=150,color=colors[i]);a.annotate(label,(x,y),xytext=(9,8),textcoords='offset points',fontsize=15)
+          a.set(xlim=(0,48),ylim=(0,45),xlabel='Global revenue share (%)',ylabel='Year-over-year revenue growth (%)');a.grid(alpha=.2)
+          finish(f,'57290-chart')
+          names=['57291-cover.webp','57292-cover.webp','57287-chart.png','57288-chart.png','57289-chart.png','57290-chart.png']
+          sheet=Image.new('RGB',(1200,4*340),'#222222')
+          for i,im in enumerate(originals+[Image.open(n).convert('RGB') for n in names]):
+              sheet.paste(ImageOps.contain(im,(600,340)),((i%2)*600,(i//2)*340))
+          b=io.BytesIO();sheet.save(b,'JPEG',quality=80)
+          print('CONTACT_B64 '+base64.b64encode(b.getvalue()).decode(),flush=True)
+          for n in names:
+              data=open(n,'rb').read();im=Image.open(io.BytesIO(data)).convert('RGB');y=554 if n.endswith('webp') else 604
+              assert im.crop((16,y,196,y+60)).tobytes()==mark.tobytes()
+              print('BV_META '+json.dumps({'name':n,'size':im.size,'bytes':len(data),'sha256':hashlib.sha256(data).hexdigest(),'canonical_mark_match':True}),flush=True)
+              enc=base64.b64encode(data).decode()
+              for i in range(0,len(enc),3000):print('BV_B64 '+n+' '+str(i//3000)+' '+enc[i:i+3000],flush=True)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bv-57291-57292-corrected-assets
+          path: |
+            *-cover.webp
+            *-chart.png
+  players:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests playwright
+      - run: python -m playwright install --with-deps chromium
+      - run: |
+          python - <<'PY'
+          import requests
+          from playwright.sync_api import sync_playwright
+          with sync_playwright() as p:
+              b=p.chromium.launch(args=['--autoplay-policy=no-user-gesture-required'])
+              for v in ['tjGVnjsvi-k','LuYew_kE_28']:
+                  try:
+                      r=requests.get('https://www.youtube.com/oembed',params={'url':'https://www.youtube.com/watch?v='+v,'format':'json'},timeout=20);print('OEMBED',v,r.status_code,r.text[:500],flush=True)
+                  except Exception as e:print('OEMBED_ERROR',v,str(e),flush=True)
+                  for width in [1280,390]:
+                      pg=b.new_page(viewport={'width':width,'height':800})
+                      try:
+                          pg.goto('https://www.youtube.com/embed/'+v+'?autoplay=1&mute=1',wait_until='domcontentloaded',timeout=30000)
+                          pg.wait_for_timeout(6000)
+                          for f in pg.frames:
+                              if f.locator('video').count():
+                                  a=f.locator('video').first.evaluate("(v)=>({time:v.currentTime,ready:v.readyState,paused:v.paused,width:v.videoWidth})")
+                                  pg.wait_for_timeout(3500)
+                                  z=f.locator('video').first.evaluate("(v)=>({time:v.currentTime,ready:v.readyState,paused:v.paused,width:v.videoWidth})")
+                                  print('PLAYER',v,width,a,z,flush=True)
+                              else:print('NO_VIDEO',v,width,f.url,flush=True)
+                      except Exception as e:print('PLAYER_ERROR',v,width,str(e),flush=True)
+                      finally:pg.close()
+              b.close()
+          PY
