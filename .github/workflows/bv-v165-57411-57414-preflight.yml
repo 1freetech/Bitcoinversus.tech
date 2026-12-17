@@ -1,0 +1,54 @@
+name: v16.5 primary 3-5 exact media and functional preflight
+on:
+  push:
+    paths: ['.github/workflows/bv-v165-57411-57414-preflight.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - run: pip install requests pillow playwright
+      - run: python -m playwright install --with-deps chromium
+      - run: |
+          python -u - <<'PY'
+          import requests,io,json,hashlib,concurrent.futures
+          from PIL import Image
+          from playwright.sync_api import sync_playwright
+          media=json.loads("[{\"id\":57411,\"role\":\"cover\",\"filename\":\"57411-cover.webp\",\"dimensions\":[1200,630],\"sha256\":\"fe9a90a6ce5c5d0c349b32d90527a23820dfa0a4d2f725d76b4af14c8eba6cee\"},{\"id\":57411,\"role\":\"body\",\"filename\":\"57411-body.webp\",\"dimensions\":[900,675],\"sha256\":\"5470cd7056a5f1a0c8a95d329889131fb0101c4ef6499d2453323826632fd153\"},{\"id\":57413,\"role\":\"cover\",\"filename\":\"57413-cover.webp\",\"dimensions\":[1200,630],\"sha256\":\"cf28468ef834eedca4d277a7d0581b5ece174fa53b5928194abb5a89a48be035\"},{\"id\":57413,\"role\":\"body\",\"filename\":\"57413-body.webp\",\"dimensions\":[900,675],\"sha256\":\"6fe50f458e8ce293201b7689c021f7b3978d17cf0f6f6cf99c6a318dd426b1b7\"},{\"id\":57414,\"role\":\"cover\",\"filename\":\"57414-cover.webp\",\"dimensions\":[1200,630],\"sha256\":\"31ffc891b83cc1cfe6b68f6f00ba0d281d855d6dcaa6ce0d21a74de113343e4b\"},{\"id\":57414,\"role\":\"body\",\"filename\":\"57414-body.webp\",\"dimensions\":[900,675],\"sha256\":\"8032b2acbe1bcb8d2703f1d1121f295547ae976aaf4b5fd22a2db8fa122b3279\"}]")
+          posts=json.loads("[{\"id\":57411,\"modified\":\"2026-12-17T04:35:02\",\"video\":[\"V2nsC49QdAI\"],\"links\":[\"https://bitcoinversus.tech/2026/12/16/celestia-node-v0362-proof-rpc-security-december-2026/\",\"https://bitcoinversus.tech/2026/12/16/verus-v130-2-network-recovery-activation-december-18-2026/\",\"https://bitcoinversus.tech/2026/12/17/bitcoin-core-31-4rc1-peer-connectivity-network-seeds-december-2026/\",\"https://bitcoinversus.tech/2026/12/16/bitcoin-wallet-key-rotation-vulnerability-disclosures-research-december-2026/\"],\"social\":[\"https://x.com/Ducatstable/status/2133216640359673959\"]},{\"id\":57413,\"modified\":\"2026-12-17T04:35:06\",\"video\":[\"rgs-MQNxfuc\"],\"links\":[\"https://bitcoinversus.tech/2026/12/16/luxos-z15-s21-control-board-psu-support-december-2026/\",\"https://bitcoinversus.tech/2026/12/14/braiins-os-26-11-1-zynq-control-board-psu-i2c-december-2026/\",\"https://bitcoinversus.tech/2026/11/30/braiins-toolbox-2611-tls-bulk-asic-miner-controls-november-2026/\",\"https://bitcoinversus.tech/2026/12/13/bitcoin-mining-fleet-monitoring-device-pool-hashrate-disagreement/\"],\"social\":[\"https://www.reddit.com/r/Braiins/comments/1xgyelv/upgrade_braiins_os_2610_is_live/\"]},{\"id\":57414,\"modified\":\"2026-12-17T04:35:09\",\"video\":[\"G1PsqdbnlLk\"],\"links\":[\"https://bitcoinversus.tech/2026/11/26/epc91124-epc91125-gan-motor-drive-100khz-controlled-switching-2026/\",\"https://bitcoinversus.tech/2026/12/16/umc-silicon-box-panel-level-packaging-chiplets-december-2026/\",\"https://bitcoinversus.tech/2026/12/16/lam-research-asu-semulator3d-virtual-chip-fabrication-december-2026/\",\"https://bitcoinversus.tech/2026/11/22/what-is-ev-onboard-charger-ac-dc-charging-explained/\"],\"social\":[]}]")
+          ua={'User-Agent':'Mozilla/5.0'}
+          mark=Image.open(io.BytesIO(requests.get('https://bitcoinversus.tech/wp-content/uploads/2026/11/bitcoinversus-neon-green-black-watermark.png',timeout=20).content)).convert('RGB').resize((180,60),Image.Resampling.LANCZOS)
+          def asset(m):
+              u='https://bitcoinversus.tech/wp-content/uploads/2026/12/v165-'+m['filename']
+              r=requests.get(u,timeout=25);r.raise_for_status()
+              im=Image.open(io.BytesIO(r.content));w,h=im.size
+              evidence=dict(id=m['id'],role=m['role'],http=r.status_code,format=im.format,dimensions=[w,h],sha256=hashlib.sha256(r.content).hexdigest(),exact_bytes=hashlib.sha256(r.content).hexdigest()==m['sha256'],watermark=im.convert('RGB').crop((16,h-76,196,h-16)).tobytes()==mark.tobytes())
+              print('ASSET '+json.dumps(evidence),flush=True)
+              assert evidence['exact_bytes'] and evidence['watermark'] and [w,h]==m['dimensions'] and im.format=='WEBP'
+          with concurrent.futures.ThreadPoolExecutor(max_workers=6) as pool:list(pool.map(asset,media))
+          def link(row):
+              id,u=row
+              try:
+                  r=requests.get(u,headers=ua,timeout=20);print('LINK '+json.dumps(dict(id=id,url=u,http=r.status_code,final=r.url)),flush=True)
+              except Exception as e:print('LINK_ERROR',id,u,str(e),flush=True)
+          with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:list(pool.map(link,[(p['id'],u) for p in posts for u in p['links']+p['social']]))
+          with sync_playwright() as p:
+              b=p.chromium.launch(headless=True,args=['--autoplay-policy=no-user-gesture-required'])
+              for row in posts:
+                  for vid in row['video']:
+                      pg=b.new_page(viewport={'width':1200,'height':800})
+                      try:
+                          meta=requests.get('https://www.youtube.com/oembed',params={'url':'https://www.youtube.com/watch?v='+vid,'format':'json'},timeout=15)
+                          print('VIDEO_METADATA '+json.dumps(dict(id=row['id'],video=vid,http=meta.status_code,data=meta.json() if meta.ok else {})),flush=True)
+                          pg.goto('https://www.youtube.com/embed/'+vid+'?autoplay=1&mute=1',referer='https://bitcoinversus.tech/',wait_until='domcontentloaded',timeout=15000)
+                          try:pg.locator('.ytp-large-play-button').click(timeout=2000)
+                          except:pass
+                          probe="() => { const v=document.querySelector('video');return {t:v?.currentTime??null,frames:v?.getVideoPlaybackQuality?.().totalVideoFrames??null,body:document.body.innerText.slice(0,250)} }"
+                          a=pg.evaluate(probe);pg.wait_for_timeout(3500);z=pg.evaluate(probe)
+                          print('PLAYBACK '+json.dumps(dict(id=row['id'],video=vid,first=a,last=z,advances=a['t'] is not None and z['t'] is not None and z['t']>a['t']+1 and z['frames'] is not None and z['frames']>0)),flush=True)
+                      except Exception as e:print('PLAYBACK_ERROR',row['id'],vid,str(e),flush=True)
+                      finally:pg.close()
+              b.close()
+          PY
