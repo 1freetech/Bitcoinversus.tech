@@ -1,0 +1,60 @@
+name: v16.4 alternate provider QA for drafts 57191-57195
+on:
+  push:
+    paths: ['.github/workflows/bv-v164-57191-57195-alternate-qa.yml']
+permissions:
+  contents: read
+jobs:
+  qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: pip install requests playwright
+      - run: python -m playwright install chromium
+      - run: |
+          python -u - <<'PY'
+          import requests,json,concurrent.futures
+          from playwright.sync_api import sync_playwright
+          rows=json.loads("[{\"id\":57191,\"videos\":[\"shOEoKhyl3M\"],\"reddit\":\"https://www.reddit.com/r/IndustrialMaintenance/comments/1yj8s3i/ifm_hardwired_vibration_sensors/\",\"references\":[\"https://www.prnewswire.com/news-releases/skf-to-acquire-dynamox-accelerating-growth-in-services-and-ai-driven-predictive-maintenance-302969476.html\",\"https://news.cision.com/skf/r/skf-to-acquire-dynamox--accelerating-growth-in-services-and-ai-driven-predictive-maintenance%2Cc4437632\"]},{\"id\":57192,\"videos\":[\"bJvX7vOsNEg\",\"gmBz3QC5JAg\"],\"reddit\":\"https://www.reddit.com/r/XXRunning/comments/1qsalp2/an_ode_to_show_fitting/\",\"references\":[\"https://www.endurancesportswire.com/stridematch-connects-runner-biomechanics-with-footwear-technology-at-ces-2027/\"]},{\"id\":57193,\"videos\":[\"sOdEW8ON4w4\"],\"reddit\":\"https://www.reddit.com/r/halloween/comments/126o7wi\",\"references\":[\"https://movingimage.org/event/strange-bodies/\",\"https://movingimage.org/events/week/2026-12-14/\"]},{\"id\":57194,\"videos\":[\"ej56W8_1ZFo\"],\"reddit\":\"https://www.reddit.com/r/PLC/comments/1nwt3th\",\"references\":[\"https://www.ti.com/video/6221985839001\",\"https://www.ni.com/en/shop/data-acquisition/fundamentals--system-design--and-setup-for-the-4-to-20-ma-curren.html\",\"https://www.ni.com/docs/en-US/bundle/ni-daqmx/page/measuring-and-generating-current.html\"]},{\"id\":57195,\"videos\":[\"grdt05okn3Q\"],\"reddit\":\"https://www.reddit.com/r/SelfDrivingCars/comments/1ymf7af/tesla_seeks_driverless_vehicle_testing_permit_in/\",\"references\":[\"https://www.reuters.com/business/autos-transportation/tesla-seeks-driverless-vehicle-testing-permit-california-bloomberg-news-reports-2026-12-16/\",\"https://www.dmv.ca.gov/portal/vehicle-industry-services/autonomous-vehicles/autonomous-vehicles-program-permit-resources/\"]}]")
+          def check(r):
+              for u in r['references']:
+                  try:
+                      a=requests.get(u,timeout=12,headers={'User-Agent':'Mozilla/5.0'})
+                      print('SOURCE',json.dumps(dict(id=r['id'],url=u,http=a.status_code)),flush=True)
+                  except Exception as e:print('SOURCE_ERROR',r['id'],u,str(e),flush=True)
+              for v in r['videos']:
+                  try:
+                      a=requests.get('https://www.youtube.com/oembed',params={'url':'https://www.youtube.com/watch?v='+v,'format':'json'},timeout=12)
+                      d=a.json() if a.ok else {}
+                      print('VIDEO',json.dumps(dict(id=r['id'],video=v,http=a.status_code,title=d.get('title'),author=d.get('author_name'))),flush=True)
+                  except Exception as e:print('VIDEO_ERROR',v,str(e),flush=True)
+          with concurrent.futures.ThreadPoolExecutor(max_workers=5) as pool:list(pool.map(check,rows))
+          with sync_playwright() as p:
+              b=p.chromium.launch(headless=True,args=['--autoplay-policy=no-user-gesture-required'])
+              for r in rows:
+                  page=b.new_page(viewport={'width':390,'height':844})
+                  try:
+                      u=r['reddit']
+                      page.set_content('<blockquote class="reddit-embed-bq"><a href="'+u+'">Discussion</a></blockquote><script async src="https://embed.reddit.com/widgets.js" charset="UTF-8"></script>')
+                      page.wait_for_timeout(3000)
+                      print('SOCIAL_FIXTURE',json.dumps(dict(id=r['id'],frames=[f.url for f in page.frames],body=page.locator('body').inner_text()[:250],iframe_count=page.locator('iframe').count())),flush=True)
+                  except Exception as e:print('SOCIAL_FIXTURE_ERROR',r['id'],str(e),flush=True)
+                  finally:page.close()
+              page=b.new_page()
+              try:
+                  page.goto('https://www.ti.com/video/6221985839001',wait_until='domcontentloaded',timeout=18000)
+                  page.wait_for_timeout(2000)
+                  print('TI_OFFICIAL_PAGE',json.dumps(dict(title=page.title(),frames=[f.url for f in page.frames],video_count=page.locator('video').count())),flush=True)
+                  for f in page.frames:
+                      if f.locator('video').count():
+                          v=f.locator('video').first
+                          try:v.evaluate("(v) => {v.muted=true;return v.play()} ",timeout=3000)
+                          except Exception:pass
+                          a=v.evaluate("(v)=>({t:v.currentTime,ready:v.readyState})")
+                          page.wait_for_timeout(3000)
+                          z=v.evaluate("(v)=>({t:v.currentTime,ready:v.readyState})")
+                          print('TI_PLAYBACK',json.dumps(dict(first=a,last=z,advances=z['t']>a['t']+1)),flush=True)
+              except Exception as e:print('TI_ERROR',str(e),flush=True)
+              finally:page.close()
+              b.close()
+          PY
