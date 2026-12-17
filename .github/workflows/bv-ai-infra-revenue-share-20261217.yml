@@ -1,0 +1,81 @@
+name: AI infrastructure revenue-share visual assets
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/bv-ai-infra-revenue-share-20261217.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests pillow matplotlib
+      - run: |
+          python - <<'PY'
+          import requests,io,hashlib,base64,json
+          from PIL import Image,ImageOps
+          import matplotlib
+          matplotlib.use('Agg')
+          import matplotlib.pyplot as plt
+          root='https://bitcoinversus.tech/wp-content/uploads/'
+          def get(u):
+              r=requests.get(u,timeout=30);r.raise_for_status();return r.content
+          raw=get(root+'2026/11/bitcoinversus-neon-green-black-watermark.png')
+          assert hashlib.sha256(raw).hexdigest()=='2bcd079133f8132731679e12769a855759e117be268fb8e6153f7ee888827248'
+          mark=Image.open(io.BytesIO(raw)).convert('RGB').resize((180,60),Image.Resampling.LANCZOS)
+          originals=[]
+          for slug,src in [('cloud','AI-cloud-hyperscale-infrastructure-revenue-editorial.jpg'),('chip','AI-data-center-semiconductor-peer-revenue-editorial.jpg')]:
+              im=Image.open(io.BytesIO(get(root+'2026/12/'+src))).convert('RGB');originals.append(im.copy())
+              canvas=Image.new('RGB',(1200,630),'black');canvas.paste(ImageOps.fit(im,(1200,538),Image.Resampling.LANCZOS),(0,0));canvas.paste(mark,(16,554))
+              canvas.save(slug+'-cover.webp','WEBP',lossless=True,method=6)
+          plt.rcParams.update({'font.family':'DejaVu Sans','font.size':15,'text.color':'#f1f1f1','axes.labelcolor':'#dddddd','xtick.color':'#dddddd','ytick.color':'#dddddd','axes.facecolor':'#121712','figure.facecolor':'#121712','axes.edgecolor':'#777777'})
+          colors=['#39ff14','#62b1ff','#ffad42','#a3b0a6']
+          def start(title,sub,source):
+              f,a=plt.subplots(figsize=(12,6.8),dpi=100)
+              f.subplots_adjust(left=.11,right=.93,top=.77,bottom=.19)
+              f.text(.5,.92,title,ha='center',fontsize=24,fontweight='bold')
+              f.text(.5,.85,sub,ha='center',fontsize=15,color='#ccc')
+              f.text(.98,.035,source,ha='right',fontsize=11,color='#ccc')
+              return f,a
+          def finish(f,name):
+              buf=io.BytesIO();f.savefig(buf,format='png',dpi=100);plt.close(f);buf.seek(0)
+              im=Image.open(buf).convert('RGB');im.paste(mark,(16,604));im.save(name+'.png',optimize=True)
+          f,a=start('Cloud infrastructure revenue share','Worldwide | Q3 2026 | $167.7B total','Source: Synergy Research Group, Oct. 29, 2026')
+          f.subplots_adjust(left=.08,right=.69,top=.79,bottom=.16)
+          w,_,_=a.pie([26,19,16,39],colors=colors,startangle=90,counterclock=False,wedgeprops={'width':.40,'edgecolor':'#121712'},autopct='%1.0f%%',pctdistance=.80,textprops={'color':'#101710','fontweight':'bold','fontsize':15})
+          a.legend(w,['Amazon AWS','Microsoft','Google','Other providers'],loc='center left',bbox_to_anchor=(.99,.5),frameon=False,fontsize=16,labelcolor='#eee')
+          finish(f,'cloud-donut')
+          f,a=start('Cloud market: share changes','Q3 2025 to Q3 2026 | percentage of worldwide revenue','Source: Synergy Research Group, Q3 2025 and Q3 2026')
+          for i,(label,y0,y1) in enumerate([('AWS',29,26),('Microsoft',20,19),('Google',13,16)]):
+              a.plot([0,1],[y0,y1],color=colors[i],linewidth=3,marker='o',markersize=10)
+              a.text(-.04,y0,f'{label} {y0}%',ha='right',va='center',fontsize=16,color=colors[i]);a.text(1.04,y1,f'{y1}%',ha='left',va='center',fontsize=16,color=colors[i])
+          a.set_xlim(-.35,1.22);a.set_ylim(8,34);a.set_xticks([0,1],['Q3 2025','Q3 2026']);a.set_ylabel('Revenue share (%)');a.grid(axis='y',alpha=.18)
+          finish(f,'cloud-slope')
+          f,a=start('Data center semiconductor revenue','Four reporting companies | latest comparable 2026 quarter','Source: VLSI Korea Research, Dec. 9, 2026; company disclosures')
+          vals=[107.6,8.546,7.318,2.6504]
+          bars=a.bar(['NVIDIA','AMD','Intel','Marvell'],vals,color=colors,width=.58)
+          a.set_ylim(0,130);a.set_ylabel('Reported revenue (USD billions)');a.grid(axis='y',alpha=.18);a.set_axisbelow(True)
+          for b,v in zip(bars,vals):a.text(b.get_x()+b.get_width()/2,v+2.2,f'${v:.2f}B',ha='center',fontsize=17)
+          finish(f,'chip-vertical')
+          f,a=start('Four-company revenue share vs. growth','Share of selected peer revenue | annual growth, %','Source: VLSI Korea Research, Dec. 9, 2026; company disclosures')
+          for i,(label,x,y) in enumerate([('NVIDIA',85.3,110.2),('AMD',6.8,96.9),('Intel',5.8,77.7),('Marvell',2.1,74.6)]):
+              a.scatter(x,y,s=150,color=colors[i]);a.annotate(label,(x,y),xytext=(10,8 if label!='Marvell' else -18),textcoords='offset points',fontsize=14)
+          a.set(xlim=(0,100),ylim=(60,123),xlabel='Share of four-company revenue (%)',ylabel='Year-over-year growth (%)');a.grid(alpha=.2)
+          finish(f,'chip-scatter')
+          names=['cloud-cover.webp','chip-cover.webp','cloud-donut.png','cloud-slope.png','chip-vertical.png','chip-scatter.png']
+          sheet=Image.new('RGB',(1200,1360),'#222222')
+          for i,im in enumerate(originals+[Image.open(n).convert('RGB') for n in names]):
+              sheet.paste(ImageOps.contain(im,(600,340)),((i%2)*600,(i//2)*340))
+          b=io.BytesIO();sheet.save(b,'JPEG',quality=82);print('CONTACT_B64 '+base64.b64encode(b.getvalue()).decode(),flush=True)
+          for n in names:
+              data=open(n,'rb').read();im=Image.open(io.BytesIO(data)).convert('RGB');y=554 if n.endswith('webp') else 604
+              assert im.crop((16,y,196,y+60)).tobytes()==mark.tobytes()
+              print('BV_META '+json.dumps({'name':n,'size':im.size,'sha256':hashlib.sha256(data).hexdigest(),'mark_match':True}),flush=True)
+              enc=base64.b64encode(data).decode()
+              for i in range(0,len(enc),3000):print('BV_B64 '+n+' '+str(i//3000)+' '+enc[i:i+3000],flush=True)
+          PY
