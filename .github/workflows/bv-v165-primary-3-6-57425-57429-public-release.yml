@@ -1,0 +1,32 @@
+name: Primary 3–6 additional public release verification
+on:
+  push:
+    paths: ['.github/workflows/bv-v165-primary-3-6-57425-57429-public-release.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: pip install requests beautifulsoup4 pillow
+      - run: |
+          python -u - <<'PY'
+          import requests,json,hashlib,io,concurrent.futures
+          from bs4 import BeautifulSoup
+          from PIL import Image
+          rows=json.loads("[{\"id\":57425,\"url\":\"https://bitcoinversus.tech/2026/12/17/morpho-midnight-vault-fixed-rate-lending-liquidity-december-2026/\",\"title\":\"Morpho Opens More Than $5 Billion in Potential Vault Liquidity to Fixed-Rate Lending\",\"cover\":57468,\"assets\":[{\"id\":57468,\"role\":\"cover\",\"name\":\"v165-57425-cover.webp\"},{\"id\":57469,\"role\":\"body\",\"name\":\"v165-57425-body.webp\"}]},{\"id\":57426,\"url\":\"https://bitcoinversus.tech/2026/12/17/braiins-os-plus-amlogic-update-signature-security-advisory-december-2026/\",\"title\":\"Braiins Firmware Signature Fix Highlights ASIC Miner Update Security\",\"cover\":57500,\"assets\":[{\"id\":57500,\"role\":\"cover\",\"name\":\"v165-57426-cover.webp\"},{\"id\":57470,\"role\":\"body\",\"name\":\"v165-57426-body.webp\"}]},{\"id\":57427,\"url\":\"https://bitcoinversus.tech/2026/12/17/samsung-ufs-5-mobile-storage-10-8-gbs-pam4-ces-2027-december-2026/\",\"title\":\"Samsung Details 10.8 GB/s UFS 5.0 Storage for On-Device AI\",\"cover\":57474,\"assets\":[{\"id\":57474,\"role\":\"cover\",\"name\":\"v165-57427-cover.webp\"},{\"id\":57478,\"role\":\"body\",\"name\":\"v165-57427-body.webp\"}]},{\"id\":57429,\"url\":\"https://bitcoinversus.tech/2026/12/17/google-gemini-titanium-cyber-defense-evaluation-december-2026/\",\"title\":\"Google Introduces Gemini Titanium for Specialized Cyber Defense\",\"cover\":57481,\"assets\":[{\"id\":57481,\"role\":\"cover\",\"name\":\"v165-57429-cover.webp\"},{\"id\":57484,\"role\":\"body\",\"name\":\"v165-57429-body.webp\"}]}]")
+          ua={'User-Agent':'Mozilla/5.0'}
+          def verify(row):
+              try:
+                  r=requests.get(row['url'],timeout=20,headers=ua); s=BeautifulSoup(r.content,'html.parser'); h=s.find('h1'); c=s.find('link',rel='canonical'); api=requests.get('https://bitcoinversus.tech/wp-json/wp/v2/posts/'+str(row['id'])+'?_fields=id,status,featured_media,link',headers=ua,timeout=20)
+                  j=api.json() if api.ok else {}
+                  assets=[]
+                  for a in row['assets']:
+                      u='https://bitcoinversus.tech/wp-content/uploads/2026/12/'+a['name']
+                      imr=requests.get(u,headers=ua,timeout=20); im=Image.open(io.BytesIO(imr.content))
+                      assets.append(dict(id=a['id'],role=a['role'],http=imr.status_code,dimensions=im.size,format=im.format,sha256=hashlib.sha256(imr.content).hexdigest(),present=a['name'].split('.')[0] in r.text))
+                  print('PUBLIC_RELEASE '+json.dumps(dict(id=row['id'],http=r.status_code,canonical=c.get('href') if c else None,headline=h.get_text(' ',strip=True) if h else None,api_http=api.status_code,api_status=j.get('status'),featured_media=j.get('featured_media'),assets=assets,video_markup=('youtube' in r.text.lower() or 'vimeo' in r.text.lower()),social_markup=('reddit' in r.text.lower() or 'twitter' in r.text.lower() or 'x.com/Morpho' in r.text))),flush=True)
+              except Exception as e: print('PUBLIC_ERROR '+str(row['id'])+' '+str(e),flush=True)
+          with concurrent.futures.ThreadPoolExecutor(max_workers=5) as pool: list(pool.map(verify,rows))
+          PY
