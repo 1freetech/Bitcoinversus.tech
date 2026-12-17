@@ -1,0 +1,56 @@
+name: v16.5 primary 29-1 preflight
+on:
+  push:
+    paths: ['.github/workflows/bv-v165-primary-29-1-final-preflight.yml']
+permissions:
+  contents: read
+jobs:
+  qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: pip install requests pillow playwright
+      - run: python -m playwright install chromium
+      - run: |
+          python -u - <<'PY'
+          import requests,json,hashlib,io,concurrent.futures
+          from PIL import Image
+          from playwright.sync_api import sync_playwright
+          rows=json.loads("[{\"id\":56985,\"cover\":\"https://bitcoinversus.tech/wp-content/uploads/2026/12/v165-56985-cover-canonical.webp\",\"body\":[\"https://bitcoinversus.tech/wp-content/uploads/2026/12/v165-56985-body-canonical.webp\"],\"videos\":[\"https://vimeo.com/1123935172\"],\"social\":[\"https://www.reddit.com/r/informaq/comments/1ymal15/xanadu_releases_pennylane_20_for_faulttolerant/\"],\"links\":[\"https://bitcoinversus.tech/2026/10/10/xanadu-globalfoundries-quantum-photonic-chips-manufacturing-2026/\",\"https://bitcoinversus.tech/2026/11/14/amd-psiquantum-quantum-partnership-prism-fpga-decoder-659-microseconds-2026/\",\"https://bitcoinversus.tech/2026/11/11/xanadu-hyperlight-7mdb-optical-switch-loss-2026/\",\"https://bitcoinversus.tech/2026/12/16/dwave-quantumct-17-qubit-dual-rail-15-million-december-2026/\"]},{\"id\":57303,\"cover\":\"https://bitcoinversus.tech/wp-content/uploads/2026/12/v165-57303-cover.webp\",\"body\":[\"https://bitcoinversus.tech/wp-content/uploads/2026/12/v165-57303-body.webp\"],\"videos\":[\"https://www.youtube.com/watch?v=ZgHMlNV-BYI\"],\"social\":[\"https://www.reddit.com/r/news/comments/1ymaa57/four_states_sue_us_and_chinese_ai_giants_in/\",\"https://www.reddit.com/r/ArtificialInteligence/comments/1ym9x58/states_sue_ai_companies_over_extinctionlevel/\"],\"links\":[\"https://bitcoinversus.tech/2026/12/16/house-democrats-ai-bill-of-rights-policy-framework-december-2026/\",\"https://bitcoinversus.tech/2026/12/13/california-ai-emergency-shutdown-encryption-executive-order-n-16-26-december-2026/\",\"https://bitcoinversus.tech/2026/11/30/anthropic-six-week-frontier-ai-pretraining-delay-security-january-2027/\",\"https://bitcoinversus.tech/2026/12/17/veripower-hardware-design-ai-agent-independent-verification-december-2026/\"]},{\"id\":57304,\"cover\":\"https://bitcoinversus.tech/wp-content/uploads/2026/12/v165-57304-cover.webp\",\"body\":[\"https://bitcoinversus.tech/wp-content/uploads/2026/12/v165-57304-body.webp\"],\"videos\":[\"https://www.youtube.com/watch?v=htDFdw6lR9c\"],\"social\":[\"https://www.reddit.com/r/QuantumComputing/comments/1y00mff/any_suggestions_on_where_to_start_exploring_the/\",\"https://www.reddit.com/r/informaq/comments/1yle2qr/iqm_quantum_computers_leads_gbp_14_million_uk/\"],\"links\":[\"https://bitcoinversus.tech/2026/12/15/planqc-beaqcon-1000-qubit-neutral-atom-testbed-cambridge-december-2026/\",\"https://bitcoinversus.tech/2026/12/16/dwave-quantumct-17-qubit-dual-rail-15-million-december-2026/\",\"https://bitcoinversus.tech/2026/12/13/infleqtion-sqale-30-logical-qubit-iqp-circuit-december-2026/\",\"https://bitcoinversus.tech/2026/12/16/ionq-iisc-bengaluru-quantum-cloud-access-december-2026/\"]},{\"id\":57305,\"cover\":\"https://bitcoinversus.tech/wp-content/uploads/2026/12/v165-57305-cover.webp\",\"body\":[\"https://bitcoinversus.tech/wp-content/uploads/2026/12/v165-57305-body.webp\"],\"videos\":[\"https://www.youtube.com/watch?v=GgtuQ-ZsJ-k\"],\"social\":[\"https://www.reddit.com/r/BitAxe/comments/1mw7p5w\"],\"links\":[\"https://bitcoinversus.tech/2026/12/16/bitaxe-supra-oled-i2c-flush-timeout-issue-2185-december-2026/\",\"https://bitcoinversus.tech/2026/12/04/forgeos-1-8-1-bitforge-nano-stratum-tls-fixes/\",\"https://bitcoinversus.tech/2026/12/15/nerdaxe-gaia-osm-os-current-guard-regulator-shutdown-december-2026/\",\"https://bitcoinversus.tech/2026/12/14/bitaxe-gamma-hex-1300-1008-ths-factory-firmware-december-2026/\"]},{\"id\":57311,\"cover\":\"https://bitcoinversus.tech/wp-content/uploads/2026/12/v165-57311-cover.webp\",\"body\":[\"https://bitcoinversus.tech/wp-content/uploads/2026/12/v165-57311-body.webp\"],\"videos\":[\"https://www.youtube.com/watch?v=0mazFqh254M\"],\"social\":[\"https://www.reddit.com/r/Bitcoin/comments/1rws63p/farm_in_the_netherlands_uses_bitcoin_mining_to/\"],\"links\":[\"https://bitcoinversus.tech/2026/09/20/canaan-3mw-bitcoin-mining-heat-recovery-manitoba-greenhouse/\",\"https://bitcoinversus.tech/2026/12/03/why-pue-alone-misses-bitcoin-mining-heat-reuse/\",\"https://bitcoinversus.tech/2026/10/27/top-7-bitcoin-mining-heat-reuse-2026/\",\"https://bitcoinversus.tech/2026/09/27/canaan-bitcoin-miners-now-heat-2800-nordic-homes/\"]}]")
+          ua={'User-Agent':'Mozilla/5.0'}
+          def get(u):
+              r=requests.get(u,headers=ua,timeout=15);r.raise_for_status();return r
+          mark=Image.open(io.BytesIO(get('https://bitcoinversus.tech/wp-content/uploads/2026/11/bitcoinversus-neon-green-black-watermark.png').content)).convert('RGB').resize((180,60),Image.Resampling.LANCZOS)
+          def check(row):
+              for role,u in [('cover',row['cover'])]+[('body',u) for u in row['body']]:
+                  try:
+                      r=get(u);im=Image.open(io.BytesIO(r.content));fmt=im.format;im=im.convert('RGB');w,h=im.size
+                      print('IMAGE',json.dumps(dict(id=row['id'],role=role,url=u,format=fmt,dimensions=[w,h],sha256=hashlib.sha256(r.content).hexdigest(),watermark_exact=im.crop((16,h-76,196,h-16)).tobytes()==mark.tobytes())),flush=True)
+                  except Exception as e:print('IMAGE_ERROR',row['id'],role,str(e),flush=True)
+              for u in row['links']+row['social']:
+                  try:
+                      r=requests.get(u,headers=ua,timeout=12);print('LINK',json.dumps(dict(id=row['id'],url=u,http=r.status_code)),flush=True)
+                  except Exception as e:print('LINK_ERROR',row['id'],u,str(e),flush=True)
+              for u in row['videos']:
+                  try:
+                      ep='https://www.youtube.com/oembed' if 'youtube' in u else 'https://vimeo.com/api/oembed.json'
+                      r=requests.get(ep,params={'url':u,'format':'json'},headers=ua,timeout=12);d=r.json() if r.ok else {}
+                      print('METADATA',json.dumps(dict(id=row['id'],url=u,http=r.status_code,title=d.get('title'),author=d.get('author_name'))),flush=True)
+                  except Exception as e:print('METADATA_ERROR',row['id'],u,str(e),flush=True)
+          with concurrent.futures.ThreadPoolExecutor(max_workers=5) as ex:list(ex.map(check,rows))
+          with sync_playwright() as p:
+              b=p.chromium.launch(headless=True,args=['--autoplay-policy=no-user-gesture-required'])
+              for row in rows:
+                  for u in row['videos']:
+                      page=b.new_page()
+                      try:
+                          embed='https://www.youtube.com/embed/'+u.split('v=')[-1]+'?autoplay=1&mute=1' if 'youtube' in u else 'https://player.vimeo.com/video/'+u.rsplit('/',1)[-1]+'?autoplay=1&muted=1'
+                          page.goto(embed,referer='https://bitcoinversus.tech/',wait_until='domcontentloaded',timeout=15000)
+                          try:page.locator('.ytp-large-play-button').click(timeout=1800)
+                          except:pass
+                          probe="() => {const v=document.querySelector('video');return {t:v?.currentTime??null,frames:v?.getVideoPlaybackQuality?.().totalVideoFrames??null,body:document.body.innerText.slice(0,150)}}"
+                          a=page.evaluate(probe);page.wait_for_timeout(3000);z=page.evaluate(probe);print('PLAYBACK',json.dumps(dict(id=row['id'],first=a,last=z,advances=a['t'] is not None and z['t'] is not None and z['t']>a['t']+1)),flush=True)
+                      except Exception as e:print('PLAYBACK_ERROR',row['id'],str(e),flush=True)
+                      finally:page.close()
+              b.close()
+          PY
