@@ -1,0 +1,71 @@
+name: BV 57450 57451 canonical asset QA
+on:
+  push:
+    paths:
+      - '.github/workflows/bv-57450-57451-assets.yml'
+permissions:
+  contents: read
+jobs:
+  assets:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: pip install requests pillow matplotlib
+      - run: |
+          python - <<'PY'
+          import requests,io,hashlib,base64,urllib.parse
+          from PIL import Image,ImageOps
+          import matplotlib
+          matplotlib.use('Agg')
+          import matplotlib.pyplot as plt
+          import numpy as np
+          def get(u):
+              r=requests.get(u,headers={'User-Agent':'BitcoinVersus editorial QA (bitcoinversus.tech)'},timeout=25);r.raise_for_status();return r.content
+          raw=get('https://bitcoinversus.tech/wp-content/uploads/2026/11/bitcoinversus-neon-green-black-watermark.png')
+          assert hashlib.sha256(raw).hexdigest()=='2bcd079133f8132731679e12769a855759e117be268fb8e6153f7ee888827248'
+          mark=Image.open(io.BytesIO(raw)).convert('RGB').resize((180,60),Image.Resampling.LANCZOS)
+          def output(key,im):
+              im=im.convert('RGB');w,h=im.size;pos=(16,h-76)
+              im.paste(mark,pos);b=io.BytesIO();im.save(b,'WEBP',lossless=True,method=4);data=b.getvalue()
+              test=Image.open(io.BytesIO(data)).convert('RGB')
+              assert test.size==(w,h) and test.crop((16,h-76,196,h-16)).tobytes()==mark.tobytes()
+              print('ASSET_META',key,w,h,len(data),hashlib.sha256(data).hexdigest(),flush=True)
+              s=base64.b64encode(data).decode()
+              for i in range(0,len(s),2400):print('ASSET_DATA',key,f'{i//2400:05d}',s[i:i+2400],flush=True)
+          for key,f in [('cover57450','Bitcoin_Cash_wallet.jpg'),('cover57451','New_Bitcoin_Miners.jpg')]:
+              try:
+                  d=hashlib.md5(f.encode()).hexdigest();u='https://upload.wikimedia.org/wikipedia/commons/'+d[0]+'/'+d[:2]+'/'+urllib.parse.quote(f)
+                  im=ImageOps.fit(ImageOps.exif_transpose(Image.open(io.BytesIO(get(u)))).convert('RGB'),(1200,630),method=Image.Resampling.LANCZOS)
+                  b=io.BytesIO();im.save(b,'WEBP',quality=75);im=Image.open(io.BytesIO(b.getvalue())).convert('RGB');output(key,im)
+              except Exception as e:print('COVER_FAIL',key,str(e),flush=True)
+          plt.rcParams.update({'font.family':'DejaVu Sans','font.size':15,'text.color':'white','axes.labelcolor':'white','xtick.color':'white','ytick.color':'white','axes.edgecolor':'#555555','axes.titlecolor':'white','figure.facecolor':'#111111','axes.facecolor':'#111111','legend.facecolor':'#111111','legend.labelcolor':'white','legend.edgecolor':'#555555'})
+          def start(title,subtitle,ylabel):
+              fig,ax=plt.subplots(figsize=(12,7),dpi=100)
+              fig.subplots_adjust(left=.12,right=.95,bottom=.25,top=.77)
+              fig.text(.06,.94,title,fontsize=23,fontweight='bold')
+              fig.text(.06,.885,subtitle,fontsize=13,color='#cccccc')
+              ax.set_ylabel(ylabel);ax.grid(axis='y',alpha=.23);ax.set_axisbelow(True)
+              for spine in ['top','right']:ax.spines[spine].set_visible(False)
+              return fig,ax
+          def finish(key,fig,source):
+              fig.text(.24,.052,source,fontsize=10,color='#bbbbbb')
+              b=io.BytesIO();fig.savefig(b,format='png',dpi=100);plt.close(fig);output(key,Image.open(io.BytesIO(b.getvalue())))
+          fig,ax=start('Stablecoins overtake other assets','Mercuryo on-ramp purchase value | January–November','Share (%)')
+          x=np.arange(2);b1=ax.bar(x-.18,[42.5,58.3],.36,label='USD stablecoins',color='#39FF14');b2=ax.bar(x+.18,[57.5,41.7],.36,label='Other assets',color='#F5A623')
+          ax.set_xticks(x,['2025','2026']);ax.set_ylim(0,75);ax.bar_label(b1,fmt='%.1f%%',padding=4,color='white');ax.bar_label(b2,fmt='%.1f%%',padding=4,color='white');ax.legend(loc='upper center',ncol=2)
+          finish('chart57416',fig,'Source: Mercuryo on-ramping report, December 16, 2026.')
+          fig,ax=start('Solana overtakes Ethereum in USDC purchases','Mercuryo platform | two matched January–November snapshots','Share of USDC purchase value (%)')
+          for lab,ys,col in [('Solana',[7.4,34],'#39FF14'),('Ethereum',[63,29.6],'#F5A623'),('Other networks',[29.6,36.4],'#70AAFF')]:
+              ax.plot([0,1],ys,marker='o',lw=3,color=col,label=lab)
+              for i,y in enumerate(ys):ax.annotate(f'{y:.1f}%',(i,y),xytext=(8 if i==0 else -8,8 if (i==0 or lab=='Other networks') else -18),textcoords='offset points',ha='left' if i==0 else 'right',color=col,fontsize=12)
+          ax.set_xlim(-.12,1.12);ax.set_ylim(0,75);ax.set_xticks([0,1],['2025','2026']);ax.legend(loc='upper center',ncol=3)
+          finish('chart57428',fig,'Source: Mercuryo release, December 16, 2026; other networks = remainder.')
+          fig,ax=start('Energy required at equal hashrate','1 PH/s operating continuously | manufacturer nameplate efficiency','kWh per PH/s per day')
+          bars=ax.bar(['S21 XP','S21 Pro','S21'],[324,360,420],color=['#39FF14','#70AAFF','#F5A623'],width=.55);ax.set_ylim(0,500);ax.bar_label(bars,padding=5,color='white')
+          finish('chart57419',fig,'Source: BITMAIN specifications; modeled 24-hour operation, no overhead.')
+          fig,ax=start('Electricity-only break-even sensitivity','1 PH/s | fixed gross hashprice of $21.82 per day','USD per PH/s per day')
+          x=np.arange(2,8)
+          for j,col in [(13.5,'#39FF14'),(15,'#70AAFF'),(17.5,'#F5A623')]:ax.plot(x,24*j*x/100,marker='o',lw=3,color=col,label=f'{j:g} J/TH')
+          ax.axhline(21.82,color='white',ls='--',label='Gross revenue');ax.set_xlabel('Electricity price (¢/kWh)');ax.set_ylim(0,35);ax.legend(loc='upper left',ncol=2,fontsize=11)
+          finish('chart57418',fig,'Sources: BITMAIN ratings; Hashrate Index, December 14, 2026.')
+          PY
