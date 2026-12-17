@@ -1,0 +1,76 @@
+name: BV 57291 and 57292 hosted asset and alternate player verification
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/bv-57291-57292-hosted-retest.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  hosted:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests pillow
+      - run: |
+          python - <<'PY'
+          import requests,io,hashlib,json
+          from PIL import Image
+          root='https://bitcoinversus.tech/wp-content/uploads/'
+          def get(u):
+              r=requests.get(u,timeout=25);r.raise_for_status();return r
+          mark=Image.open(io.BytesIO(get(root+'2026/11/bitcoinversus-neon-green-black-watermark.png').content)).convert('RGB').resize((180,60),Image.Resampling.LANCZOS)
+          files=[('57291-cover-canonical.webp','1630e7c6f5a1a5449b10ed9a47b013d131c765698f693d6892acd6988e71459f'),('57292-cover-canonical.webp','58707338c8fb13a033181a5374d1913c8116083ec8f5789a911b864b1afd1d10'),('57287-chart-canonical.png','9b3ae68067d61960d517356586fb26b79bc90b890640f31ec29d31a7b69987b6'),('57288-chart-canonical.png','c506a4d85c39b3c909f622a447de129572ffb6f1f0dc60b207fdbf4fa34f1742'),('57289-chart-canonical.png','4bcfc461059648744b441855e654d651b76b8994319cd6486e1e7feb9b3fcb14'),('57290-chart-canonical.png','e2c54301ec9e24da1388d195230517893a3d64b194282d855ceafa4f0ba08b98')]
+          for name,sha in files:
+              try:
+                  r=get(root+'2026/12/bv-'+name);data=r.content;im=Image.open(io.BytesIO(data)).convert('RGB');y=554 if name.endswith('webp') else 604
+                  print('HOSTED '+json.dumps({'name':name,'http':r.status_code,'mime':r.headers.get('content-type'),'size':im.size,'sha256':hashlib.sha256(data).hexdigest(),'exact_match':hashlib.sha256(data).hexdigest()==sha,'mark_match':im.crop((16,y,196,y+60)).tobytes()==mark.tobytes()}),flush=True)
+              except Exception as e:print('HOSTED_ERROR',name,str(e),flush=True)
+          PY
+  alternate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests playwright
+      - run: python -m playwright install --with-deps chromium
+      - run: |
+          python - <<'PY'
+          from playwright.sync_api import sync_playwright
+          urls=['https://www.youtube.com/embed/CNM6Mmqrfeg?autoplay=1&mute=1','https://www.nvidia.com/en-us/on-demand/session/gtcdc26-dc61318/','https://video.cisco.com/detail/video/6287008318001','https://video.cisco.com/detail/video/6112071662001']
+          with sync_playwright() as p:
+              b=p.chromium.launch(args=['--autoplay-policy=no-user-gesture-required'])
+              for u in urls:
+                  for width in [1280,390]:
+                      pg=b.new_page(viewport={'width':width,'height':800})
+                      try:
+                          pg.goto(u,wait_until='domcontentloaded',timeout=30000)
+                          pg.wait_for_timeout(3500)
+                          for f in pg.frames:
+                              for selector in ['button[aria-label="Play"]','.vjs-big-play-button','.ytp-large-play-button']:
+                                  try:
+                                      if f.locator(selector).first.is_visible(timeout=500): f.locator(selector).first.click(timeout=1000)
+                                  except Exception:pass
+                          for f in pg.frames:
+                              for v in f.locator('video').all():
+                                  try:
+                                      v.evaluate("(v)=>{v.muted=true;v.play().catch(()=>{})}")
+                                  except Exception:pass
+                          pg.wait_for_timeout(2000)
+                          def state():
+                              a=[]
+                              for f in pg.frames:
+                                  for v in f.locator('video').all():
+                                      try:a.append({'frame':f.url,'state':v.evaluate("(v)=>({time:v.currentTime,ready:v.readyState,paused:v.paused,width:v.videoWidth,src:v.currentSrc})")})
+                                      except Exception:pass
+                              return a
+                          a=state();pg.wait_for_timeout(3500);z=state();print('ALTERNATE',u,width,a,z,flush=True)
+                      except Exception as e:print('ALT_ERROR',u,width,str(e),flush=True)
+                      finally:pg.close()
+              b.close()
+          PY
