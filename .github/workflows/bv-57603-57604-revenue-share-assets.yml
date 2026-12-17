@@ -1,0 +1,105 @@
+name: BV 57603 57604 chart photo and player QA
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/bv-57603-57604-revenue-share-assets.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  assets:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests pillow matplotlib
+      - run: |
+          python - <<'PY'
+          import requests,io,hashlib,base64,json,urllib.parse
+          from PIL import Image,ImageOps
+          import matplotlib
+          matplotlib.use('Agg')
+          import matplotlib.pyplot as plt
+          from pathlib import Path
+          def get(u):
+              r=requests.get(u,headers={'User-Agent':'BitcoinVersus editorial media QA/1.0 (bitcoinversus.tech)'},timeout=40);r.raise_for_status();return r.content
+          raw=get('https://bitcoinversus.tech/wp-content/uploads/2026/11/bitcoinversus-neon-green-black-watermark.png')
+          assert hashlib.sha256(raw).hexdigest()=='2bcd079133f8132731679e12769a855759e117be268fb8e6153f7ee888827248'
+          mark=Image.open(io.BytesIO(raw)).convert('RGB').resize((180,60),Image.Resampling.LANCZOS)
+          plt.rcParams.update({'font.family':'DejaVu Sans','font.size':15,'text.color':'#f1f1f1','axes.labelcolor':'#ddd','xtick.color':'#ddd','ytick.color':'#ddd','axes.facecolor':'#121712','figure.facecolor':'#121712','axes.edgecolor':'#777'})
+          green='#39ff14'; neutral='#c1c7c3'; orange='#ff941f'; blue='#62b1ff'; teal='#56c8b0'
+          def begin(title,sub,source):
+              f,a=plt.subplots(figsize=(12,6.8),dpi=100);f.subplots_adjust(left=.13,right=.94,top=.76,bottom=.19)
+              f.text(.5,.92,title,ha='center',fontsize=23,fontweight='bold');f.text(.5,.85,sub,ha='center',fontsize=14,color='#ccc')
+              f.text(.98,.035,source,ha='right',fontsize=10,color='#ccc');return f,a
+          def finish(f,name):
+              b=io.BytesIO();f.savefig(b,format='png',dpi=100);plt.close(f);b.seek(0)
+              im=Image.open(b).convert('RGB');im.paste(mark,(16,604));im.save(name+'.png',optimize=True)
+          f,a=begin('Five chip equipment suppliers: revenue share','Selected company cohort | $42.05 billion combined','Source: VLSI Korea revenue tracker, Nov. 18, 2026');f.subplots_adjust(left=.06,right=.65,top=.78,bottom=.12)
+          wedges,_,_=a.pie([31.9,24.8,19.5,14,9.8],colors=[green,blue,teal,orange,neutral],startangle=90,counterclock=False,wedgeprops={'width':.43,'edgecolor':'#121712'},autopct='%1.1f%%',pctdistance=.77,textprops={'color':'#101710','fontweight':'bold','fontsize':14})
+          a.legend(wedges,['ASML','Applied Materials','Lam Research','Tokyo Electron','KLA'],loc='center left',bbox_to_anchor=(.98,.5),frameon=False,labelcolor='#eee',fontsize=14)
+          finish(f,'bv-57603-equipment-donut')
+          f,a=begin('Equipment makers: two measures of growth','Latest reported quarter | percentages in reporting currency','Source: VLSI Korea, Dec. 12, 2026')
+          rows=[('ASML',25,55.2,green,(-4,11)),('Applied',14.2,53.1,blue,(7,10)),('Lam',22.3,54.4,teal,(-36,-22)),('Tokyo Electron',27.7,48.4,orange,(-82,-22)),('KLA',13.1,28.9,neutral,(8,5))]
+          for label,x,y,c,offset in rows:
+              a.scatter(x,y,s=140,color=c,zorder=3);a.annotate(label,(x,y),xytext=offset,textcoords='offset points',fontsize=13,color='#eee')
+          a.set(xlim=(8,33),ylim=(20,65),xlabel='Quarter-over-quarter growth (%)',ylabel='Year-over-year growth (%)');a.grid(alpha=.18)
+          finish(f,'bv-57603-equipment-scatter')
+          f,a=begin('Leading chipmakers take a larger share','Top ten semiconductor suppliers | global revenue share','Source: Omdia, Dec. 14, 2026')
+          a.plot([0,1],[60,78],color=green,linewidth=4,marker='o',markersize=11);a.plot([0,1],[40,22],color=neutral,linewidth=3,marker='o',markersize=9)
+          for x,y,label,c in [(0,60,'60%',green),(1,78,'78%',green),(0,40,'40%',neutral),(1,22,'22%',neutral)]:
+              a.annotate(label,(x,y),xytext=(0,10),textcoords='offset points',ha='center',fontweight='bold',color=c)
+          a.text(.48,75,'Top ten',color=green,fontsize=14);a.text(.48,23,'Other companies',color=neutral,fontsize=14);a.set(xlim=(-.18,1.18),ylim=(0,100),ylabel='Share of global revenue (%)');a.set_xticks([0,1],['Q3 2025','Q3 2026']);a.grid(axis='y',alpha=.18)
+          finish(f,'bv-57604-chipmakers-slope')
+          f,a=begin('Worldwide semiconductor revenue more than doubles','Third-quarter revenue | USD billions','Source: Omdia, Dec. 14, 2026')
+          a.bar([0,1],[220,521.2],color=[neutral,green],width=.5);a.set_xticks([0,1],['Q3 2025','Q3 2026']);a.set(xlim=(-.65,1.65),ylim=(0,600),ylabel='Revenue (USD billions)');a.grid(axis='y',alpha=.18);a.set_axisbelow(True)
+          for i,v in enumerate([220,521.2]):a.text(i,v+12,f'${v:g}B',ha='center',fontweight='bold')
+          finish(f,'bv-57604-chipmakers-vertical-bars')
+          photos=[('bv-57603-asml-cover','124901 ASML Gebouw3-001b (1).jpg',630),('bv-57603-asml-body','Lens from ASML.jpg',800),('bv-57604-memory-cover','Samsung 8GB DDR4-2400 ECC Registered RDIMM M393A1G40EB1-CRC0Q - rear view.jpg',630),('bv-57604-memory-body','SEC EDO memory.jpg',800)]
+          for name,file,h in photos:
+              try:
+                  im=Image.open(io.BytesIO(get('https://commons.wikimedia.org/wiki/Special:FilePath/'+urllib.parse.quote(file)))).convert('RGB')
+                  im=ImageOps.contain(im,(1200,h-92),Image.Resampling.LANCZOS);canvas=Image.new('RGB',(1200,h),'#121712');canvas.paste(im,((1200-im.width)//2,(h-92-im.height)//2));canvas.paste(mark,(16,h-76));canvas.save(name+'.webp','WEBP',quality=90,method=6,lossless=True)
+              except Exception as e:print('PHOTO_ERROR',name,str(e),flush=True)
+          files=sorted(list(Path('.').glob('bv-*.png'))+list(Path('.').glob('bv-*.webp')))
+          sheet=Image.new('RGB',(1200,340*((len(files)+1)//2)),'#222')
+          for i,n in enumerate(files):
+              data=n.read_bytes();im=Image.open(n).convert('RGB');y=im.height-76
+              assert im.crop((16,y,196,y+60)).tobytes()==mark.tobytes()
+              sheet.paste(ImageOps.contain(im,(600,340)),((i%2)*600,(i//2)*340))
+              print('BV_META '+json.dumps({'name':str(n),'size':im.size,'sha256':hashlib.sha256(data).hexdigest(),'mark_match':True}),flush=True)
+              enc=base64.b64encode(data).decode()
+              for k in range(0,len(enc),3000):print('BV_B64 '+str(n)+' '+str(k//3000)+' '+enc[k:k+3000],flush=True)
+          b=io.BytesIO();sheet.save(b,'JPEG',quality=80);print('CONTACT_B64 '+base64.b64encode(b.getvalue()).decode(),flush=True)
+          PY
+  players:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests playwright
+      - run: python -m playwright install --with-deps chromium
+      - run: |
+          python - <<'PY'
+          import requests
+          from playwright.sync_api import sync_playwright
+          with sync_playwright() as p:
+              b=p.chromium.launch(args=['--autoplay-policy=no-user-gesture-required'])
+              for v in ['N134egIKNa4','qGDeFbvYBiM']:
+                  try:
+                      r=requests.get('https://www.youtube.com/oembed',params={'url':'https://www.youtube.com/watch?v='+v,'format':'json'},timeout=20);print('OEMBED',v,r.status_code,r.text[:500],flush=True)
+                  except Exception as e:print('OEMBED_ERROR',v,str(e))
+                  for w in [1280,390]:
+                      pg=b.new_page(viewport={'width':w,'height':800})
+                      try:
+                          pg.goto('https://www.youtube.com/embed/'+v+'?autoplay=1&mute=1',wait_until='domcontentloaded',timeout=30000);pg.wait_for_timeout(5000)
+                          def state():return [x.evaluate("(v)=>({time:v.currentTime,ready:v.readyState,width:v.videoWidth,audio:v.webkitAudioDecodedByteCount})") for f in pg.frames for x in f.locator('video').all()]
+                          a=state();pg.wait_for_timeout(3500);print('PLAYER',v,w,a,state(),flush=True)
+                      except Exception as e:print('PLAYER_ERROR',v,w,str(e),flush=True)
+                      finally:pg.close()
+              b.close()
+          PY
