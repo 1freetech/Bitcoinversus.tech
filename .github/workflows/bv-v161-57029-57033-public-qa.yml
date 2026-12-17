@@ -1,0 +1,77 @@
+name: v16.1 primary 19-23 public and predecessor QA
+on:
+  push:
+    paths: ['.github/workflows/bv-v161-57029-57033-public-qa.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - run: pip install requests beautifulsoup4 pillow playwright
+      - run: python -m playwright install --with-deps chromium
+      - run: |
+          python -u - <<'PY'
+          import requests,json,concurrent.futures,io
+          from bs4 import BeautifulSoup
+          from PIL import Image
+          from playwright.sync_api import sync_playwright
+          rows=json.loads("[[57029,\"apple-home-collection-seven-lg-accessories-ios-27-3-december-2026\",\"hkrYiZ_g9tw\"],[57030,\"unreal-engine-59-release-gaussian-splats-webgpu-december-2026\",\"x2YWe9HJlOw\"],[57031,\"volvo-xc60-412-kwh-124-mile-phev-uk-orders-december-2026\",\"3Cy0XgVb4aY\"],[57032,\"nasa-skyfall-mars-helicopter-rotor-wind-tunnel-december-2026\",\"PaiAdaMAlT4\"],[57033,\"hkex-hkma-ehkd-after-hours-derivatives-margin-december-2026\",\"xPA0fxCyZqc\"]]")
+          earlier=json.loads("[[56718,\"https://bitcoinversus.tech/2026/12/16/optic-copenhagen-photonic-quantum-test-integration-centre-december-2026/\",56731],[56719,\"https://bitcoinversus.tech/2026/12/16/house-democrats-ai-bill-of-rights-policy-framework-december-2026/\",56733],[56644,\"https://bitcoinversus.tech/2026/12/16/ionq-iisc-bengaluru-quantum-cloud-access-december-2026/\",56766],[56721,\"https://bitcoinversus.tech/2026/12/16/public-pool-solo-miner-bitcoin-block-980373-december-2026/\",56735],[56722,\"https://bitcoinversus.tech/2026/12/16/bitcoin-miner-revenue-fee-subsidy-mix-december-15-2026/\",56737],[56723,\"https://bitcoinversus.tech/2026/12/16/core-lightning-v26-12-1-channel-tracking-restart-fix-december-2026/\",56739],[56724,\"https://bitcoinversus.tech/2026/12/16/verus-v130-2-network-recovery-activation-december-18-2026/\",56741],[56725,\"https://bitcoinversus.tech/2026/12/16/luxos-z15-s21-control-board-psu-support-december-2026/\",56754],[56720,\"https://bitcoinversus.tech/2026/12/16/micron-apple-lpddr5x-manassas-5g-modem-memory-december-2026/\",56756],[56726,\"https://bitcoinversus.tech/2026/12/16/google-gemini-decision-2-classification-latency-december-2026/\",56758],[56795,\"https://bitcoinversus.tech/2026/12/16/palit-rtx-spark-n1x-mini-pc-128gb-unified-memory-december-2026/\",56999],[56797,\"https://bitcoinversus.tech/2026/12/16/opelika-technology-overlay-district-53499-acres-data-center-hearing-december-2026/\",57001],[56799,\"https://bitcoinversus.tech/2026/12/16/edge-fiber-e-vergent-edge-broadband-wisconsin-illinois-december-2026/\",57005],[56801,\"https://bitcoinversus.tech/2026/12/16/oracle-virtualbox-7224-december-2026-security-maintenance-release/\",57007],[56895,\"https://bitcoinversus.tech/2026/12/16/replit-cline-acquisition-on-premises-coding-agents-december-2026/\",56965],[56896,\"https://bitcoinversus.tech/2026/12/16/cisco-asa-ftd-cve-2026-131524-vpn-security-advisory-december-2026/\",56958],[56897,\"https://bitcoinversus.tech/2026/12/16/arm-anthropic-model-hardware-standard-industrial-robotics-december-2026/\",56961]]")
+          ua={'User-Agent':'Mozilla/5.0'}
+          def get(u):
+              r=requests.get(u,timeout=25,headers=ua);r.raise_for_status();return r
+          logo=Image.open(io.BytesIO(get('https://bitcoinversus.tech/wp-content/uploads/2026/11/bitcoinversus-neon-green-black-watermark.png').content)).convert('RGB').resize((180,60),Image.Resampling.LANCZOS)
+          def check(row):
+              id,slug,vid=row;u='https://bitcoinversus.tech/2026/12/17/'+slug+'/'
+              try:
+                  r=get(u);s=BeautifulSoup(r.content,'html.parser');c=s.find('link',rel='canonical');h=s.find('h1');html=r.text
+                  print('PUBLIC',json.dumps(dict(id=id,http=r.status_code,canonical=c.get('href') if c else None,headline=h.get_text(' ',strip=True) if h else None,cover=f'bv-{id}-cover' in html,body_photo=f'bv-{id}-body' in html,video=vid in html,chart=(f'bv-{id}-chart' in html) if id in (57029,57031) else None)),flush=True)
+              except Exception as e:print('PUBLIC_ERROR',id,str(e),flush=True)
+          def prev(row):
+              id,url,mid=row
+              try:
+                  r=get(url);s=BeautifulSoup(r.content,'html.parser');c=s.find('link',rel='canonical');h=s.find('h1')
+                  d=dict(id=id,http=r.status_code,canonical=c.get('href') if c else None,headline=h.get_text(' ',strip=True) if h else None,featured_media=mid)
+                  try:
+                      m=get(f'https://bitcoinversus.tech/wp-json/wp/v2/media/{mid}?_fields=source_url,mime_type,media_details').json()
+                      u=m['source_url'];im=Image.open(io.BytesIO(get(u).content)).convert('RGB');w,h=im.size
+                      d.update(cover_url=u,dimensions=[w,h],mime=m.get('mime_type'),watermark_exact=im.crop((16,h-76,196,h-16)).tobytes()==logo.tobytes())
+                  except Exception as e:d.update(cover_check_error=str(e))
+                  print('PREDECESSOR',json.dumps(d),flush=True)
+              except Exception as e: print('PREDECESSOR_ERROR',id,str(e),flush=True)
+          with concurrent.futures.ThreadPoolExecutor(max_workers=5) as pool:
+              list(pool.map(check,rows))
+              list(pool.map(prev,earlier))
+          try:
+              r=get('https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=xPA0fxCyZqc&format=json');m=r.json();print('OFFICIAL_HKEX_VIDEO',json.dumps(dict(http=r.status_code,title=m.get('title'),author=m.get('author_name'))),flush=True)
+          except Exception as e:print('OFFICIAL_HKEX_VIDEO_ERROR',str(e),flush=True)
+          with sync_playwright() as p:
+              b=p.chromium.launch(headless=True,args=['--autoplay-policy=no-user-gesture-required'])
+              for id,slug,vid in rows:
+                  u='https://bitcoinversus.tech/2026/12/17/'+slug+'/'
+                  for width,height in [(390,844),(1280,900)]:
+                      page=b.new_page(viewport={'width':width,'height':height})
+                      try:
+                          r=page.goto(u,wait_until='domcontentloaded',timeout=20000)
+                          for loc in page.locator(f'img[src*="bv-{id}-"]').all():
+                              try:loc.scroll_into_view_if_needed(timeout=1500)
+                              except:pass
+                          page.wait_for_timeout(900)
+                          data=page.evaluate('''(id) => ({scrollWidth:document.documentElement.scrollWidth,clientWidth:document.documentElement.clientWidth,headline:document.querySelector('h1')?.innerText??null,images:[...document.images].filter(i=>i.src.includes('bv-'+id+'-')).map(i=>({src:i.src,complete:i.complete,naturalWidth:i.naturalWidth,rect:i.getBoundingClientRect().width}))})''',id)
+                          print('RESPONSIVE',json.dumps(dict(id=id,width=width,http=r.status if r else None,geometry=data)),flush=True)
+                      except Exception as e:print('RESPONSIVE_ERROR',id,width,str(e),flush=True)
+                      finally:page.close()
+                  page=b.new_page(viewport={'width':1200,'height':800})
+                  try:
+                      page.goto('https://www.youtube.com/embed/'+vid+'?autoplay=1&mute=1',referer=u,wait_until='domcontentloaded',timeout=15000)
+                      try:page.locator('.ytp-large-play-button').click(timeout=2000)
+                      except:pass
+                      probe='''() => { const v=document.querySelector('video');return {t:v?.currentTime??null,frames:v?.getVideoPlaybackQuality?.().totalVideoFrames??null,body:document.body.innerText.slice(0,250)} }'''
+                      a=page.evaluate(probe);page.wait_for_timeout(3500);z=page.evaluate(probe)
+                      print('PLAYBACK',json.dumps(dict(id=id,video=vid,first=a,last=z,advances=a['t'] is not None and z['t'] is not None and z['t']>a['t']+1 and z['frames'] is not None and z['frames']>0)),flush=True)
+                  except Exception as e:print('PLAYBACK_ERROR',id,str(e),flush=True)
+                  finally:page.close()
+              b.close()
+          PY
