@@ -1,0 +1,38 @@
+name: BV 57291 57292 independent publication verification
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/bv-57291-57292-publication-verification.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests beautifulsoup4
+      - run: |
+          python - <<'PY'
+          import requests, json
+          from bs4 import BeautifulSoup
+          site='https://bitcoinversus.tech'
+          for id,slug,cover,charts,video in [
+              (57291,'nvidia-data-center-ethernet-switch-revenue-share-q3-2026',57313,['57287-chart-canonical.png','57288-chart-canonical.png'],'tjGVnjsvi-k'),
+              (57292,'cisco-global-router-revenue-share-q3-2026-huawei-hpe',57314,['57289-chart-canonical.png','57290-chart-canonical.png'],'6287008318001')]:
+              url=f'{site}/2026/12/17/{slug}/'
+              r=requests.get(url,timeout=25);r.raise_for_status()
+              soup=BeautifulSoup(r.text,'html.parser')
+              title=soup.title.get_text(strip=True) if soup.title else ''
+              assert ('20.3%' if id==57291 else '37.9%') in title,title
+              api=requests.get(f'{site}/wp-json/wp/v2/posts/{id}',timeout=25);api.raise_for_status()
+              p=api.json()
+              assert p['id']==id and p['status']=='publish' and p['featured_media']==cover
+              html=p['content']['rendered']
+              assert all(c in html for c in charts)
+              assert video in html
+              print('PUBLICATION '+json.dumps({'id':id,'http':r.status_code,'url':r.url,'title':title,'public_api_http':api.status_code,'status':p['status'],'cover':cover,'charts_present':True,'video_markup_present':True}),flush=True)
+          PY
