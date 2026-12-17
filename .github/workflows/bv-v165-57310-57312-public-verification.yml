@@ -1,0 +1,26 @@
+name: v16.5 primary 0-2 public publication verification
+on:
+  push:
+    paths: ['.github/workflows/bv-v165-57310-57312-public-verification.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - run: |
+          python -u - <<'PY'
+          import urllib.request, json, re, concurrent.futures
+          rows=["https://bitcoinversus.tech/2026/12/17/bitaxe-gamma-self-hosted-miningcore-pool-december-2026/","https://bitcoinversus.tech/2026/12/17/canaan-avalon-q-finnish-tulip-greenhouse-heat-recovery-december-2026/","https://bitcoinversus.tech/2026/12/17/bitcoin-core-31-4rc1-peer-connectivity-network-seeds-december-2026/"]
+          def check(row):
+              i,u=row
+              req=urllib.request.Request(u,headers={'User-Agent':'Mozilla/5.0'})
+              with urllib.request.urlopen(req,timeout=25) as r:
+                  html=r.read().decode('utf-8','replace')
+                  canonical=re.search(r'<link[^>]+rel=["\']canonical["\'][^>]+href=["\']([^"\']+)',html,re.I)
+                  result=dict(id=57310+i,http=r.status,final=r.url,canonical=canonical.group(1) if canonical else None,canonical_match=bool(canonical and canonical.group(1)==u),post_id_present=bool(re.search(r'postid-'+str(57310+i)+r'\b|post-'+str(57310+i)+r'\b',html)))
+                  print('PUBLIC '+json.dumps(result),flush=True)
+                  assert r.status==200 and r.url==u and result['canonical_match'] and result['post_id_present']
+          with concurrent.futures.ThreadPoolExecutor(max_workers=3) as pool:list(pool.map(check,enumerate(rows)))
+          PY
