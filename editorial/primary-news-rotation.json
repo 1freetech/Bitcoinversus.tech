@@ -35,47 +35,29 @@
     "Quantum Computing"
   ],
   "reconciliation_note": {
-    "date": "2026-12-16",
-    "prior_note": "New standalone primary-news ledger created because no existing canonical primary-news cursor file was located. Previous cursor inferred from WordPress #38250 (semiconductors); historical independent-series assignment not confirmed. Other series untouched.",
-    "wordpress_live_slots": "29–31, 0–18 observed published; operational next #19",
-    "predecessor_ids": [
-      56718,
-      56719,
-      56644,
-      56721,
-      56722,
-      56723,
-      56724,
-      56725,
-      56720,
-      56726,
-      56795,
-      56797,
-      56799,
-      56801,
-      56895,
-      56896,
-      56897
-    ],
-    "missing_featured_media": [
-      56795,
-      56797,
-      56799,
-      56801
-    ],
+    "date": "2026-12-16 Pacific / 2026-12-17 site",
+    "preceding_archive": "archive/2026/12/2026-12-16-v161-primary-29-13-reconciliation.json",
+    "preceding_archive_blob": "5192e3e06adf4e3d8c4eaa7c5f75a8c842cb86ef",
+    "earlier_17_published_and_archived": true,
+    "cover_repairs": {
+      "56795": 56999,
+      "56797": 57001,
+      "56799": 57005,
+      "56801": 57007
+    },
+    "four_repairs_independently_verified": true,
+    "prior_batch_14_18": "archive/2026/12/2026-12-16-v161-primary-14-18-56906-56910-published.json",
+    "latest_batch": "archive/2026/12/2026-12-17-v161-primary-19-23-57029-57033-published.json",
+    "operational_next": {
+      "number": 24,
+      "name": "Business & Industry"
+    },
     "canonical_next_preserved": {
       "number": 29,
       "name": "Quantum Computing & Technology"
     },
-    "reason": "Intervening final archival/QA not reconciled and four earlier live posts lack featured media. No false contiguous advancement.",
-    "latest_batch_ids": [
-      56906,
-      56907,
-      56908,
-      56909,
-      56910
-    ],
-    "archive": "archive/2026/12/2026-12-16-v161-primary-14-18-56906-56910-published.json"
+    "reason": "Prior exact revisions archived, four missing covers repaired. Await independent public verification of all remaining predecessor/current revisions; full historical QA not retroactively certified.",
+    "public_qa_run": 49995611704
   },
   "last_confirmed_publication": {
     "category_number": 28,
@@ -10899,6 +10881,96 @@
         "public_run": 49963580471
       },
       "rotation_note": "Published live in next operational slots #14–18; canonical cursor not advanced across unresolved predecessor checks."
+    },
+    {
+      "category_number": 19,
+      "category": "Apple & Mobile Technology",
+      "wordpress_id": 57029,
+      "title": "Apple Begins Selling Seven Smart-Home Accessories With iPhone Tap-to-Pair Setup",
+      "url": "https://bitcoinversus.tech/2026/12/17/apple-home-collection-seven-lg-accessories-ios-27-3-december-2026/",
+      "archive": "archive/2026/12/2026-12-17-v161-primary-19-23-57029-57033-published.json",
+      "archive_blob": "c46367618eb3e4d7d226ec6888a5ed8cdaf7ab33",
+      "archive_exact_readback": true,
+      "status": "Published; WordPress and hosted asset verification complete; public/functional QA outstanding",
+      "verification": {
+        "wordpress_status": "publish",
+        "featured_media": 57048,
+        "three_repository_archives_verified": true,
+        "hosted_watermark_exact": true
+      },
+      "rotation_note": "Operational primary sequence #19–23; full canonical advancement subject to reconciliation evidence."
+    },
+    {
+      "category_number": 20,
+      "category": "Gaming",
+      "wordpress_id": 57030,
+      "title": "Unreal Engine 5.9 Adds Gaussian Splat Rendering and Experimental Browser Deployment",
+      "url": "https://bitcoinversus.tech/2026/12/17/unreal-engine-59-release-gaussian-splats-webgpu-december-2026/",
+      "archive": "archive/2026/12/2026-12-17-v161-primary-19-23-57029-57033-published.json",
+      "archive_blob": "c46367618eb3e4d7d226ec6888a5ed8cdaf7ab33",
+      "archive_exact_readback": true,
+      "status": "Published; WordPress and hosted asset verification complete; public/functional QA outstanding",
+      "verification": {
+        "wordpress_status": "publish",
+        "featured_media": 57050,
+        "three_repository_archives_verified": true,
+        "hosted_watermark_exact": true
+      },
+      "rotation_note": "Operational primary sequence #19–23; full canonical advancement subject to reconciliation evidence."
+    },
+    {
+      "category_number": 21,
+      "category": "Automotive & Electric Vehicles",
+      "wordpress_id": 57031,
+      "title": "Volvo Opens UK Orders for XC60 Plug-In Hybrid With 41.2 kWh Battery and 124-Mile Rated Electric Range",
+      "url": "https://bitcoinversus.tech/2026/12/17/volvo-xc60-412-kwh-124-mile-phev-uk-orders-december-2026/",
+      "archive": "archive/2026/12/2026-12-17-v161-primary-19-23-57029-57033-published.json",
+      "archive_blob": "c46367618eb3e4d7d226ec6888a5ed8cdaf7ab33",
+      "archive_exact_readback": true,
+      "status": "Published; WordPress and hosted asset verification complete; public/functional QA outstanding",
+      "verification": {
+        "wordpress_status": "publish",
+        "featured_media": 57052,
+        "three_repository_archives_verified": true,
+        "hosted_watermark_exact": true
+      },
+      "rotation_note": "Operational primary sequence #19–23; full canonical advancement subject to reconciliation evidence."
+    },
+    {
+      "category_number": 22,
+      "category": "Space & Science",
+      "wordpress_id": 57032,
+      "title": "NASA Tests SkyFall Helicopter Rotors for Autonomous Descent Through the Martian Atmosphere",
+      "url": "https://bitcoinversus.tech/2026/12/17/nasa-skyfall-mars-helicopter-rotor-wind-tunnel-december-2026/",
+      "archive": "archive/2026/12/2026-12-17-v161-primary-19-23-57029-57033-published.json",
+      "archive_blob": "c46367618eb3e4d7d226ec6888a5ed8cdaf7ab33",
+      "archive_exact_readback": true,
+      "status": "Published; WordPress and hosted asset verification complete; public/functional QA outstanding",
+      "verification": {
+        "wordpress_status": "publish",
+        "featured_media": 57053,
+        "three_repository_archives_verified": true,
+        "hosted_watermark_exact": true
+      },
+      "rotation_note": "Operational primary sequence #19–23; full canonical advancement subject to reconciliation evidence."
+    },
+    {
+      "category_number": 23,
+      "category": "Finance & Markets",
+      "wordpress_id": 57033,
+      "title": "Hong Kong Launches Wholesale e-HKD Payments for After-Hours Derivatives Margin",
+      "url": "https://bitcoinversus.tech/2026/12/17/hkex-hkma-ehkd-after-hours-derivatives-margin-december-2026/",
+      "archive": "archive/2026/12/2026-12-17-v161-primary-19-23-57029-57033-published.json",
+      "archive_blob": "c46367618eb3e4d7d226ec6888a5ed8cdaf7ab33",
+      "archive_exact_readback": true,
+      "status": "Published; WordPress and hosted asset verification complete; public/functional QA outstanding",
+      "verification": {
+        "wordpress_status": "publish",
+        "featured_media": 57054,
+        "three_repository_archives_verified": true,
+        "hosted_watermark_exact": true
+      },
+      "rotation_note": "Operational primary sequence #19–23; full canonical advancement subject to reconciliation evidence."
     }
   ],
   "authorized_skips": [
@@ -11728,7 +11800,7 @@
     "rule": "No company is categorically excluded, including AWS and Amazon. Historical exclusion records remain factual."
   },
   "direction": "ascending",
-  "rotation_status": "Live operational publication through #18; canonical verified cursor remains #29 pending predecessor reconciliation and four missing featured covers.",
+  "rotation_status": "Live operational publication through #23; next operational #24. Predecessor archives reconciled and four missing covers independently repaired; canonical verified cursor pending remaining public evidence.",
   "editor_cursor_resets": [
     {
       "date": "2026-12-13",
