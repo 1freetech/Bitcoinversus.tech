@@ -1,0 +1,66 @@
+name: AI infrastructure revenue share prepublication QA
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/bv-57423-57424-release-qa.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  assets:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests pillow
+      - run: |
+          python - <<'PY'
+          import requests,hashlib,io,json
+          from PIL import Image
+          root='https://bitcoinversus.tech/wp-content/uploads/'
+          mark=Image.open(io.BytesIO(requests.get(root+'2026/11/bitcoinversus-neon-green-black-watermark.png',timeout=20).content)).convert('RGB').resize((180,60),Image.Resampling.LANCZOS)
+          files=[('bv-57423-cloud-cover.webp','8bccbd013905d1dc27c2756c5dc18c68d4c21173aaec836891c5c196dd13798e'),('bv-57424-chip-cover.webp','36694eb2f6e099d57cf6a56af5216c191f8b6dc4298f84f9a05afca8424419f9'),('bv-57423-cloud-donut.png','bc94a0da2ce77583e14f0923bf23d777c59f0d2804fc895103dd4697578bdb68'),('bv-57423-cloud-slope.png','413e1f9b136c988a32fedb43d98e805e7a16e8222c9798e4563f624243885465'),('bv-57424-chip-vertical.png','9272c22c43b80ca7705f44714f0cf35b111378d99c4f0df645f05e70fddde6b9'),('bv-57424-chip-scatter.png','51700f691a4b36bfb704e9cff5aaf3f5bbb98b7c574b0882c65f8e0856882005')]
+          for name,sha in files:
+              r=requests.get(root+'2026/12/'+name,timeout=20);r.raise_for_status();im=Image.open(io.BytesIO(r.content)).convert('RGB');y=554 if name.endswith('webp') else 604
+              print('HOSTED '+json.dumps({'name':name,'http':r.status_code,'mime':r.headers.get('content-type'),'size':im.size,'sha256':hashlib.sha256(r.content).hexdigest(),'exact':hashlib.sha256(r.content).hexdigest()==sha,'mark':im.crop((16,y,196,y+60)).tobytes()==mark.tobytes()}),flush=True)
+          PY
+  player:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests playwright
+      - run: python -m playwright install --with-deps chromium
+      - run: |
+          python - <<'PY'
+          import requests,html
+          from playwright.sync_api import sync_playwright
+          with sync_playwright() as p:
+              b=p.chromium.launch(args=['--autoplay-policy=no-user-gesture-required'])
+              for vid in ['0wajYQ2eZGA','RuXF7ck32b8']:
+                  try:
+                      r=requests.get('https://www.youtube.com/oembed',params={'url':'https://www.youtube.com/watch?v='+vid,'format':'json'},timeout=15);print('OEMBED',vid,r.status_code,r.text[:500],flush=True)
+                  except Exception as e:print('OEMBED_ERROR',vid,str(e),flush=True)
+                  for width in [1280,390]:
+                      pg=b.new_page(viewport={'width':width,'height':800})
+                      try:
+                          src='https://www.youtube-nocookie.com/embed/'+vid+'?enablejsapi=1&origin=https%3A%2F%2Fbitcoinversus.tech'
+                          pg.route('https://bitcoinversus.tech/bv-qa-preview-fixture',lambda route:route.fulfill(status=200,content_type='text/html',body='<meta name="viewport" content="width=device-width,initial-scale=1"><iframe allow="autoplay; encrypted-media; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" style="width:100%;aspect-ratio:16/9;border:0" src="'+html.escape(src,quote=True)+'"></iframe>'))
+                          pg.goto('https://bitcoinversus.tech/bv-qa-preview-fixture',wait_until='domcontentloaded',timeout=25000);pg.wait_for_timeout(3500)
+                          for f in pg.frames:
+                              try:
+                                  x=f.locator('.ytp-large-play-button').first
+                                  if x.is_visible(timeout=1000):x.click(timeout=2000)
+                              except Exception:pass
+                          pg.wait_for_timeout(2000)
+                          def state():
+                              return [{'frame':f.url,'videos':[v.evaluate("(v)=>({time:v.currentTime,ready:v.readyState,width:v.videoWidth,audio:v.webkitAudioDecodedByteCount})") for v in f.locator('video').all()]} for f in pg.frames]
+                          a=state();pg.wait_for_timeout(3000);print('PLAYER',vid,width,a,state(),flush=True)
+                      except Exception as e:print('PLAYER_ERROR',vid,width,str(e),flush=True)
+                      finally:pg.close()
+              b.close()
+          PY
