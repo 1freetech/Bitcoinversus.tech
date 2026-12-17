@@ -34,7 +34,49 @@
     "Technology & Politics",
     "Quantum Computing"
   ],
-  "reconciliation_note": "New standalone primary-news ledger created because no existing canonical primary-news cursor file was located. Previous cursor inferred from WordPress #38250 (semiconductors); historical independent-series assignment not confirmed. Other series untouched.",
+  "reconciliation_note": {
+    "date": "2026-12-16",
+    "prior_note": "New standalone primary-news ledger created because no existing canonical primary-news cursor file was located. Previous cursor inferred from WordPress #38250 (semiconductors); historical independent-series assignment not confirmed. Other series untouched.",
+    "wordpress_live_slots": "29–31, 0–18 observed published; operational next #19",
+    "predecessor_ids": [
+      56718,
+      56719,
+      56644,
+      56721,
+      56722,
+      56723,
+      56724,
+      56725,
+      56720,
+      56726,
+      56795,
+      56797,
+      56799,
+      56801,
+      56895,
+      56896,
+      56897
+    ],
+    "missing_featured_media": [
+      56795,
+      56797,
+      56799,
+      56801
+    ],
+    "canonical_next_preserved": {
+      "number": 29,
+      "name": "Quantum Computing & Technology"
+    },
+    "reason": "Intervening final archival/QA not reconciled and four earlier live posts lack featured media. No false contiguous advancement.",
+    "latest_batch_ids": [
+      56906,
+      56907,
+      56908,
+      56909,
+      56910
+    ],
+    "archive": "archive/2026/12/2026-12-16-v161-primary-14-18-56906-56910-published.json"
+  },
   "last_confirmed_publication": {
     "category_number": 28,
     "category": "Autonomous Driving",
@@ -10752,6 +10794,111 @@
         "No external distribution: subscriber email opted out and automatic publicize disabled."
       ],
       "rotation_note": "Primary slot previously fulfilled by concurrent verified publication; supplemental, no cursor advancement"
+    },
+    {
+      "category_number": 14,
+      "category": "Energy & Power",
+      "wordpress_id": 56906,
+      "title": "PJM Warns Data Center Curtailment May Be Needed to Prevent Summer Power Outages",
+      "url": "https://bitcoinversus.tech/2026/12/16/pjm-data-center-curtailment-summer-2027-grid-reliability-december-2026/",
+      "archive": "archive/2026/12/2026-12-16-v161-primary-14-18-56906-56910-published.json",
+      "archive_blob": "3eef3fe170486aedc6880769a2ef95b010caeb31",
+      "archive_exact_readback": true,
+      "status": "Published and independently verified; functional Super QA remains open",
+      "verification": {
+        "wordpress_status": "publish",
+        "signed_out_http": 200,
+        "canonical_match": true,
+        "featured_media": 56948,
+        "three_repository_archives_verified": true,
+        "hosted_watermark_exact": true,
+        "public_run": 49963580471
+      },
+      "rotation_note": "Published live in next operational slots #14–18; canonical cursor not advanced across unresolved predecessor checks."
+    },
+    {
+      "category_number": 15,
+      "category": "Renewable Energy",
+      "wordpress_id": 56907,
+      "title": "Vestas Wins 68 MW Wind Order for Denmark's Hybrid Renewable Energy Project",
+      "url": "https://bitcoinversus.tech/2026/12/16/vestas-68mw-tuekaer-hybrid-wind-solar-denmark-december-2026/",
+      "archive": "archive/2026/12/2026-12-16-v161-primary-14-18-56906-56910-published.json",
+      "archive_blob": "3eef3fe170486aedc6880769a2ef95b010caeb31",
+      "archive_exact_readback": true,
+      "status": "Published and independently verified; functional Super QA remains open",
+      "verification": {
+        "wordpress_status": "publish",
+        "signed_out_http": 200,
+        "canonical_match": true,
+        "featured_media": 56949,
+        "three_repository_archives_verified": true,
+        "hosted_watermark_exact": true,
+        "public_run": 49963580471
+      },
+      "rotation_note": "Published live in next operational slots #14–18; canonical cursor not advanced across unresolved predecessor checks."
+    },
+    {
+      "category_number": 16,
+      "category": "Electrical Engineering",
+      "wordpress_id": 56908,
+      "title": "HD Hyundai Electric Plans ₩591.9 Billion Expansion of Power Equipment Manufacturing",
+      "url": "https://bitcoinversus.tech/2026/12/16/hd-hyundai-electric-5919-billion-won-transformer-generator-expansion-december-2026/",
+      "archive": "archive/2026/12/2026-12-16-v161-primary-14-18-56906-56910-published.json",
+      "archive_blob": "3eef3fe170486aedc6880769a2ef95b010caeb31",
+      "archive_exact_readback": true,
+      "status": "Published and independently verified; functional Super QA remains open",
+      "verification": {
+        "wordpress_status": "publish",
+        "signed_out_http": 200,
+        "canonical_match": true,
+        "featured_media": 56950,
+        "three_repository_archives_verified": true,
+        "hosted_watermark_exact": true,
+        "public_run": 49963580471
+      },
+      "rotation_note": "Published live in next operational slots #14–18; canonical cursor not advanced across unresolved predecessor checks."
+    },
+    {
+      "category_number": 17,
+      "category": "Mechanical & Industrial Engineering",
+      "wordpress_id": 56909,
+      "title": "EPFL Uses Self-Healing Polymers to Reconfigure 3D-Printed Load-Bearing Structures",
+      "url": "https://bitcoinversus.tech/2026/12/16/epfl-self-healing-polymers-reconfigurable-load-bearing-structures-december-2026/",
+      "archive": "archive/2026/12/2026-12-16-v161-primary-14-18-56906-56910-published.json",
+      "archive_blob": "3eef3fe170486aedc6880769a2ef95b010caeb31",
+      "archive_exact_readback": true,
+      "status": "Published and independently verified; functional Super QA remains open",
+      "verification": {
+        "wordpress_status": "publish",
+        "signed_out_http": 200,
+        "canonical_match": true,
+        "featured_media": 56951,
+        "three_repository_archives_verified": true,
+        "hosted_watermark_exact": true,
+        "public_run": 49963580471
+      },
+      "rotation_note": "Published live in next operational slots #14–18; canonical cursor not advanced across unresolved predecessor checks."
+    },
+    {
+      "category_number": 18,
+      "category": "Consumer Technology",
+      "wordpress_id": 56910,
+      "title": "Smart Home Devices Supplied by US Internet Providers Rise From 9% to 17% Adoption",
+      "url": "https://bitcoinversus.tech/2026/12/16/parks-associates-smart-home-isp-17-percent-adoption-december-2026/",
+      "archive": "archive/2026/12/2026-12-16-v161-primary-14-18-56906-56910-published.json",
+      "archive_blob": "3eef3fe170486aedc6880769a2ef95b010caeb31",
+      "archive_exact_readback": true,
+      "status": "Published and independently verified; functional Super QA remains open",
+      "verification": {
+        "wordpress_status": "publish",
+        "signed_out_http": 200,
+        "canonical_match": true,
+        "featured_media": 56952,
+        "three_repository_archives_verified": true,
+        "hosted_watermark_exact": true,
+        "public_run": 49963580471
+      },
+      "rotation_note": "Published live in next operational slots #14–18; canonical cursor not advanced across unresolved predecessor checks."
     }
   ],
   "authorized_skips": [
@@ -11581,7 +11728,7 @@
     "rule": "No company is categorically excluded, including AWS and Amazon. Historical exclusion records remain factual."
   },
   "direction": "ascending",
-  "rotation_status": "Primary ascending #19–28 published and independently verified; exact archives read back in all three repositories; next #29. Functional Super QA remains open.",
+  "rotation_status": "Live operational publication through #18; canonical verified cursor remains #29 pending predecessor reconciliation and four missing featured covers.",
   "editor_cursor_resets": [
     {
       "date": "2026-12-13",
