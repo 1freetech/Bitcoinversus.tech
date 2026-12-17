@@ -1,0 +1,45 @@
+name: BV 58735 58736 canonical body repair
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/bv-58735-58736-canonical-body-repair.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  repair:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests pillow
+      - run: |
+          python - <<'PY'
+          import requests,io,hashlib,base64,json
+          from PIL import Image,ImageOps
+          root='https://bitcoinversus.tech/wp-content/uploads/'
+          raw=requests.get(root+'2026/11/bitcoinversus-neon-green-black-watermark.png',timeout=30).content
+          assert hashlib.sha256(raw).hexdigest()=='2bcd079133f8132731679e12769a855759e117be268fb8e6153f7ee888827248'
+          mark=Image.open(io.BytesIO(raw)).convert('RGB').resize((180,60),Image.Resampling.LANCZOS)
+          items=[('rapid-city-4th-street-context.webp','bv-58735-body-canonical.webp'),('bv-52739-body-20261213.webp','bv-58736-body-canonical.webp')]
+          sheet=Image.new('RGB',(1200,420),'#171717')
+          for i,(src,name) in enumerate(items):
+              r=requests.get(root+'2026/12/'+src,timeout=30);r.raise_for_status()
+              im=Image.open(io.BytesIO(r.content)).convert('RGB')
+              assert im.size==(1200,800)
+              # Remove the entire prior bottom watermark area before applying the canonical mark once.
+              cropped=im.crop((0,0,1200,690))
+              canvas=Image.new('RGB',(1200,800),'#171717')
+              canvas.paste(ImageOps.fit(cropped,(1200,710),Image.Resampling.LANCZOS),(0,0))
+              canvas.paste(mark,(16,724))
+              buf=io.BytesIO();canvas.save(buf,format='WEBP',lossless=True,method=6);data=buf.getvalue()
+              final=Image.open(io.BytesIO(data)).convert('RGB')
+              assert final.crop((16,724,196,784)).tobytes()==mark.tobytes()
+              print('BV_META '+json.dumps({'name':name,'size':final.size,'sha256':hashlib.sha256(data).hexdigest(),'mark_match':True}),flush=True)
+              enc=base64.b64encode(data).decode()
+              for k in range(0,len(enc),3000):print('BV_B64 '+name+' '+str(k//3000)+' '+enc[k:k+3000],flush=True)
+              sheet.paste(ImageOps.contain(final,(600,420)),(600*i,0))
+          b=io.BytesIO();sheet.save(b,'JPEG',quality=90);print('CONTACT_B64 '+base64.b64encode(b.getvalue()).decode(),flush=True)
+          PY
