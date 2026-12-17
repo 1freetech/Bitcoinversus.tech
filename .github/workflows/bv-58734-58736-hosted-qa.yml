@@ -1,0 +1,41 @@
+name: BV 58734-58736 hosted asset QA
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/bv-58734-58736-hosted-qa.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  assets:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests pillow
+      - run: |
+          python - <<'PY'
+          import requests,io,hashlib,json
+          from PIL import Image,ImageOps
+          root='https://bitcoinversus.tech/wp-content/uploads/'
+          raw=requests.get(root+'2026/11/bitcoinversus-neon-green-black-watermark.png',timeout=30).content
+          assert hashlib.sha256(raw).hexdigest()=='2bcd079133f8132731679e12769a855759e117be268fb8e6153f7ee888827248'
+          mark=Image.open(io.BytesIO(raw)).convert('RGB').resize((180,60),Image.Resampling.LANCZOS)
+          items={'bv-58734-body.webp':('877fa653aeace02ff168266df4497b2031dc647e76ef2e03754ca12d28de07e7',800),'bv-58734-cover.webp':('7f4daaebdee3248d64492d8b905a36969fe15dcfe3544147907bce148ee2cdc5',630),'bv-58734-milestones.webp':('969a6a8b4b9197b8e632cedf927635389cfa6fb54158e79925794e72ec6da91d',680),'bv-58734-state-support.webp':('6c72260f500789b1f67edef792c9869e0ea5ed04cf59df6de8f5fc354947eda6',680),'bv-58735-capacity.webp':('f99c93f20ce33878241753fadc8b7ddccddb98a95e2cdfc1e9809b0b2fe65f5a',680),'bv-58735-treasury.webp':('de917b004906caa58379687da0b3df522a523bfec8559386dc52064db1bbd0b2',680),'bv-58736-cover.webp':('eca8e5fdedf96ee8c4606f1e5ff802a8294fdcaf27f1717aef550f221ad408f3',630),'bv-58736-lineage.webp':('3df2eddc564b58c429bdfccd14590beb517ec14b55fde4e3eed0a33dcb64b838',680),'bv-58735-cover-alt.webp':('771e6a299e17ec1299d73927c10b1704647530dc5c4a415316c4901964dca2a1',630)}
+          for name,(sha,h) in items.items():
+              r=requests.get(root+'2026/12/'+name,timeout=30);r.raise_for_status()
+              im=Image.open(io.BytesIO(r.content)).convert('RGB');digest=hashlib.sha256(r.content).hexdigest()
+              matches=im.crop((16,h-76,196,h-16)).tobytes()==mark.tobytes()
+              print('HOST_QA '+json.dumps({'file':name,'status':r.status_code,'size':im.size,'byte_match':digest==sha,'mark_match':matches}),flush=True)
+              assert digest==sha and matches and im.size==(1200,h)
+          import base64
+          sheet=Image.new('RGB',(1200,420),'#171717')
+          for i,name in enumerate(['rapid-city-4th-street-context.webp','bv-52739-body-20261213.webp']):
+              r=requests.get(root+'2026/12/'+name,timeout=30);r.raise_for_status()
+              im=Image.open(io.BytesIO(r.content)).convert('RGB')
+              print('REUSED_QA '+json.dumps({'file':name,'status':r.status_code,'size':im.size,'sha256':hashlib.sha256(r.content).hexdigest(),'mark_match_standard':im.crop((16,im.height-76,196,im.height-16)).tobytes()==mark.tobytes()}),flush=True)
+              sheet.paste(ImageOps.contain(im,(600,420)),(600*i,0))
+          b=io.BytesIO();sheet.save(b,'JPEG',quality=90);print('CONTACT_B64 '+base64.b64encode(b.getvalue()).decode(),flush=True)
+          PY
