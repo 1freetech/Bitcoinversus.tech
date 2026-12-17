@@ -1,0 +1,72 @@
+name: BV chip and agent SmartChart assets
+on:
+  push:
+    paths:
+      - '.github/workflows/bv-20261217-smartchart-chip-agent-assets.yml'
+permissions:
+  contents: read
+jobs:
+  assets:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: pip install requests pillow matplotlib
+      - run: |
+          python - <<'PY'
+          import requests,io,hashlib,base64,urllib.parse
+          from PIL import Image,ImageOps
+          import matplotlib
+          matplotlib.use('Agg')
+          import matplotlib.pyplot as plt
+          def get(u):
+              r=requests.get(u,headers={'User-Agent':'BitcoinVersus editorial QA (bitcoinversus.tech)'},timeout=25);r.raise_for_status();return r.content
+          raw=get('https://bitcoinversus.tech/wp-content/uploads/2026/11/bitcoinversus-neon-green-black-watermark.png')
+          assert hashlib.sha256(raw).hexdigest()=='2bcd079133f8132731679e12769a855759e117be268fb8e6153f7ee888827248'
+          mark=Image.open(io.BytesIO(raw)).convert('RGB').resize((180,60),Image.Resampling.LANCZOS)
+          def output(key,im):
+              im=im.convert('RGB');w,h=im.size;im.paste(mark,(16,h-76));b=io.BytesIO();im.save(b,'WEBP',lossless=True,method=4);data=b.getvalue()
+              test=Image.open(io.BytesIO(data)).convert('RGB')
+              assert test.size==(w,h) and test.crop((16,h-76,196,h-16)).tobytes()==mark.tobytes()
+              print('ASSET_META',key,w,h,len(data),hashlib.sha256(data).hexdigest(),flush=True)
+              s=base64.b64encode(data).decode()
+              for i in range(0,len(s),2400):print('ASSET_DATA',key,f'{i//2400:05d}',s[i:i+2400],flush=True)
+          for key,f in [('chipcover','Silicon_wafers.jpg'),('agentcover','CSIRO_ScienceImage_2042_A_row_of_computer_servers_in_a_server_rack.jpg')]:
+              try:
+                  d=hashlib.md5(f.encode()).hexdigest();u='https://upload.wikimedia.org/wikipedia/commons/'+d[0]+'/'+d[:2]+'/'+urllib.parse.quote(f)
+                  im=ImageOps.fit(ImageOps.exif_transpose(Image.open(io.BytesIO(get(u)))).convert('RGB'),(1200,630),method=Image.Resampling.LANCZOS)
+                  b=io.BytesIO();im.save(b,'WEBP',quality=70);output(key,Image.open(io.BytesIO(b.getvalue())))
+              except Exception as e:print('COVER_FAIL',key,str(e),flush=True)
+          plt.rcParams.update({'font.family':'DejaVu Sans','font.size':15,'text.color':'white','axes.labelcolor':'white','xtick.color':'white','ytick.color':'white','axes.edgecolor':'#555555','axes.titlecolor':'white','figure.facecolor':'#111111','axes.facecolor':'#111111','legend.facecolor':'#111111','legend.labelcolor':'white','legend.edgecolor':'#555555'})
+          def start(title,subtitle,ylabel):
+              fig,ax=plt.subplots(figsize=(12,7),dpi=100);fig.subplots_adjust(left=.12,right=.92,bottom=.24,top=.78)
+              fig.text(.06,.94,title,fontsize=23,fontweight='bold');fig.text(.06,.885,subtitle,fontsize=13,color='#cccccc')
+              ax.set_ylabel(ylabel);ax.grid(alpha=.20);ax.set_axisbelow(True)
+              for spine in ['top','right']:ax.spines[spine].set_visible(False)
+              return fig,ax
+          def finish(key,fig,source):
+              fig.text(.24,.052,source,fontsize=10,color='#bbbbbb')
+              b=io.BytesIO();fig.savefig(b,format='png',dpi=100);plt.close(fig);output(key,Image.open(io.BytesIO(b.getvalue())))
+          fig,ax=start('Global chip sales reach $182.7 billion','Monthly reported sales | three-month moving average','USD billions')
+          x=['Jul','Aug','Sep','Oct'];y=[147.9,159.7,172.6,182.7]
+          ax.plot(x,y,color='#39FF14',lw=4,marker='o',markersize=9);ax.set_ylim(0,210)
+          for i,v in enumerate(y):ax.annotate(f'${v:.1f}B',(i,v),xytext=(0,11),textcoords='offset points',ha='center')
+          finish('chipline',fig,'Source: SIA, October 5 and December 4, 2026 releases.')
+          fig,ax=start('Regional chip sales: two growth measures','October 2026 | year-over-year and month-over-month change','Year-over-year change (%)')
+          points=[('Americas',10.4,209.6),('Asia Pacific / Other',5.6,137.6),('China',-1.3,115.1),('Europe',6.9,108.7),('Japan',7.3,84.0)]
+          for lab,x,y in points:
+              ax.scatter(x,y,s=120,color='#39FF14' if x>=0 else '#F5A623');ax.annotate(lab,(x,y),xytext=(-9 if lab=='Americas' else 8,7),textcoords='offset points',ha='right' if lab=='Americas' else 'left',fontsize=12)
+          ax.axvline(0,color='#888888',ls='--');ax.set_xlim(-3,13);ax.set_ylim(60,235);ax.set_xlabel('Month-over-month change (%)')
+          finish('chipscatter',fig,'Source: SIA, December 4, 2026; regions are sales destinations.')
+          fig,ax=start('Peak simultaneous agents per researcher','Daily peak averaged over each month | Anthropic research teams','Concurrent agents')
+          for lab,ys,col in [('Median employee',[3,10],'#39FF14'),('Top 10% cutoff',[7,50],'#70AAFF')]:
+              ax.plot([0,1],ys,marker='o',lw=3,color=col,label=lab)
+              for i,y in enumerate(ys):ax.annotate(str(y)+('+' if lab.startswith('Top') and i==1 else ''),(i,y),xytext=(0,9),textcoords='offset points',ha='center',color=col)
+          ax.set_xticks([0,1],['March 2026','October 2026']);ax.set_xlim(-.15,1.15);ax.set_ylim(0,60);ax.legend(loc='upper left')
+          finish('agentslope',fig,'Source: Anthropic, Evidence from scaling agents, December 15, 2026.')
+          fig,axes=plt.subplots(1,2,figsize=(12,7),dpi=100);fig.subplots_adjust(left=.08,right=.92,bottom=.23,top=.78,wspace=.20)
+          fig.text(.06,.94,'More agents work in large teams',fontsize=23,fontweight='bold');fig.text(.06,.885,'Share of working agents in teams of 10 or more',fontsize=13,color='#cccccc')
+          for ax,month,val in zip(axes,['March 2026','October 2026'],[1,72]):
+              ax.pie([val,100-val],colors=['#39FF14','#414141'],startangle=90,counterclock=False,wedgeprops={'width':.30,'edgecolor':'#111111'});ax.text(0,0,f'{val}%',ha='center',va='center',fontsize=31,fontweight='bold');ax.set_title(month,fontsize=16,pad=8)
+          fig.text(.5,.20,'Green: teams of 10+  |  Gray: all other agents',ha='center',fontsize=13)
+          finish('agentdonut',fig,'Source: Anthropic, Evidence from scaling agents, December 15, 2026.')
+          PY
