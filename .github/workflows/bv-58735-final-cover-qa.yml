@@ -1,0 +1,33 @@
+name: BV 58735 final cover QA
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/bv-58735-final-cover-qa.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  cover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests pillow
+      - run: |
+          python - <<'PY'
+          import requests,io,hashlib,json
+          from PIL import Image
+          root='https://bitcoinversus.tech/wp-content/uploads/'
+          raw=requests.get(root+'2026/11/bitcoinversus-neon-green-black-watermark.png',timeout=30).content
+          assert hashlib.sha256(raw).hexdigest()=='2bcd079133f8132731679e12769a855759e117be268fb8e6153f7ee888827248'
+          mark=Image.open(io.BytesIO(raw)).convert('RGB').resize((180,60),Image.Resampling.LANCZOS)
+          r=requests.get(root+'2026/12/bv-58735-cover-alt2.webp',timeout=30);r.raise_for_status()
+          im=Image.open(io.BytesIO(r.content)).convert('RGB')
+          match=im.crop((16,554,196,614)).tobytes()==mark.tobytes()
+          digest=hashlib.sha256(r.content).hexdigest()
+          exact=digest=='15e533ca2a76409ca77f9fbe45e579979635fbb46c134019a0004c674da3f886'
+          print('HOST_QA '+json.dumps({'status':r.status_code,'size':im.size,'byte_match':exact,'mark_match':match}),flush=True)
+          assert im.size==(1200,630) and exact and match
+          PY
