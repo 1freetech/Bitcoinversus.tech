@@ -47,53 +47,55 @@
     },
     "four_repairs_independently_verified": true,
     "prior_batch_14_18": "archive/2026/12/2026-12-16-v161-primary-14-18-56906-56910-published.json",
-    "latest_batch": "archive/2026/12/2026-12-17-v165-primary-29-1-56985-57303-57304-57305-57311-published.json",
+    "latest_batch": "archive/2026/12/2026-12-17-v165-primary-3-6-57399-57400-57402-57404-published.json",
     "operational_next": {
-      "number": 2,
-      "name": "Bitcoin"
+      "number": 7,
+      "name": "AI Hardware & GPUs"
     },
-    "reason": "Primary slots 29–31 and 0–1 published, signed-out HTTP 200 and canonical URLs independently verified, exact final archives read back across three repositories. Explicit scoped functional QA exceptions recorded.",
+    "reason": "Primary slots 3–6 published and signed-out public pages verified; exact final archives read back across three repositories. Vertical SmartChart visually inspected and hosted hash matched. Scoped functional QA exceptions recorded.",
     "public_qa_run": 49995611704,
-    "latest_archive_blob": "2130c10d97931e37eacb66dc1a0d7d74e09c98ec",
+    "latest_archive_blob": "e684dfc82f6007a1c1ca9c56ae2bd81bea2d4000",
     "canonical_next": {
-      "number": 2,
-      "name": "Bitcoin"
+      "number": 7,
+      "name": "AI Hardware & GPUs"
     },
     "predecessor_cover_retest_run": 49996018548,
-    "preflight_qa_run": 50012207228
+    "preflight_qa_run": 50021718695
   },
   "last_confirmed_publication": {
-    "category_number": 2,
-    "category": "Bitcoin",
-    "wordpress_id": 57312,
-    "title": "Bitcoin Core 31.4 Release Candidate Updates Peer Connectivity and Network Seeds",
-    "url": "https://bitcoinversus.tech/2026/12/17/bitcoin-core-31-4rc1-peer-connectivity-network-seeds-december-2026/",
-    "archive": "archive/2026/12/2026-12-17-v165-primary-0-2-57310-57312-published.json",
-    "archive_blob": "922048297f426fff1aa4d17c7b7e8cb76022636a",
+    "category_number": 6,
+    "category": "Artificial Intelligence",
+    "wordpress_id": 57404,
+    "title": "Physical Intelligence’s π1 Extends Its Reported Robot Task Horizon to Nearly Seven Minutes",
+    "url": "https://bitcoinversus.tech/2026/12/17/physical-intelligence-pi1-robot-task-horizon-seven-minutes-december-2026/",
+    "archive": "archive/2026/12/2026-12-17-v165-primary-3-6-57399-57400-57402-57404-published.json",
+    "archive_blob": "e684dfc82f6007a1c1ca9c56ae2bd81bea2d4000",
     "archive_exact_readback": true,
-    "status": "Published and independently verified with explicitly authorized QA exceptions",
+    "status": "Published and independently verified with explicitly authorized functional QA exceptions",
     "verification": {
       "wordpress_status": "publish",
       "signed_out_http": 200,
       "canonical_match": true,
-      "post_id_present": true,
-      "featured_media": 57330,
+      "featured_media": 57471,
       "three_repository_archives_verified": true,
       "hosted_watermark_exact": true,
-      "public_qa_run": 50019756210
+      "preflight_qa_run": 50021718695,
+      "exact_draft_body_and_cover": true,
+      "chart_orientation": "vertical column; visually inspected; hosted hash matched",
+      "horizontal_bars": 0
     },
     "limitations": [
-      "Final selected videos 0/3 playback advancement in tested runners; actual English audio unverified",
-      "57310 originating Reddit HTTP 403; native interaction unverified; 57312 contextual Reddit native interaction not verified",
-      "Canaan X oEmbed metadata valid, actual native interaction unverified",
-      "Actual public mobile/desktop responsive and accessibility verification pending publication; not a passed gate",
-      "Historical full cover near-duplicate clearance not exhaustive"
+      "Actual video playback unverified: four YouTube sign-in challenges, zero advancement in preflight.",
+      "Spoken English not independently verified.",
+      "Native social interaction unverified: four Reddit HTTP 403 responses.",
+      "Exhaustive historical perceptual image similarity not verified.",
+      "Full mobile and desktop visual and interaction QA not verified."
     ],
-    "editor_authorization": "Publish drafts #57310–57312 now with explicitly authorized outstanding playback, English audio, social interaction, historical image similarity and responsive QA exceptions. Independently verify publication, synchronize all three final archives and reconcile the primary rotation to #3."
+    "editor_authorization": "Explicitly authorize outstanding video playback, English audio, social interaction, historical image similarity and responsive visual QA exceptions for drafts #57399, #57400, #57402 and #57404. Verify the SmartChart is not horizontal, publish all four under v16.5 FULL, independently verify publication, synchronize all three final archives and advance the primary rotation to #7."
   },
   "next_category": {
-    "number": 3,
-    "name": "Cryptocurrency"
+    "number": 7,
+    "name": "AI Hardware & GPUs"
   },
   "history": [
     {
@@ -10231,6 +10233,124 @@
         "Historical full cover near-duplicate clearance not exhaustive"
       ],
       "editor_authorization": "Publish drafts #57310–57312 now with explicitly authorized outstanding playback, English audio, social interaction, historical image similarity and responsive QA exceptions. Independently verify publication, synchronize all three final archives and reconcile the primary rotation to #3."
+    },
+    {
+      "category_number": 3,
+      "category": "Cryptocurrency",
+      "wordpress_id": 57399,
+      "title": "Optimism Targets 2027 for Post-Quantum OP Stack Protocol Upgrades",
+      "url": "https://bitcoinversus.tech/2026/12/17/optimism-op-stack-post-quantum-protocol-2027-wallet-migration-2029/",
+      "archive": "archive/2026/12/2026-12-17-v165-primary-3-6-57399-57400-57402-57404-published.json",
+      "archive_blob": "e684dfc82f6007a1c1ca9c56ae2bd81bea2d4000",
+      "archive_exact_readback": true,
+      "status": "Published and independently verified with explicitly authorized functional QA exceptions",
+      "verification": {
+        "wordpress_status": "publish",
+        "signed_out_http": 200,
+        "canonical_match": true,
+        "featured_media": 57475,
+        "three_repository_archives_verified": true,
+        "hosted_watermark_exact": true,
+        "preflight_qa_run": 50021718695,
+        "exact_draft_body_and_cover": true
+      },
+      "limitations": [
+        "Actual video playback unverified: four YouTube sign-in challenges, zero advancement in preflight.",
+        "Spoken English not independently verified.",
+        "Native social interaction unverified: four Reddit HTTP 403 responses.",
+        "Exhaustive historical perceptual image similarity not verified.",
+        "Full mobile and desktop visual and interaction QA not verified."
+      ],
+      "editor_authorization": "Explicitly authorize outstanding video playback, English audio, social interaction, historical image similarity and responsive visual QA exceptions for drafts #57399, #57400, #57402 and #57404. Verify the SmartChart is not horizontal, publish all four under v16.5 FULL, independently verify publication, synchronize all three final archives and advance the primary rotation to #7."
+    },
+    {
+      "category_number": 4,
+      "category": "ASICs & Mining Hardware",
+      "wordpress_id": 57400,
+      "title": "VeinPool Adds Separate DigiByte Mining Routes for SHA-256 and Scrypt ASICs",
+      "url": "https://bitcoinversus.tech/2026/12/17/veinpool-digibyte-sha256-scrypt-asic-mining-december-2026/",
+      "archive": "archive/2026/12/2026-12-17-v165-primary-3-6-57399-57400-57402-57404-published.json",
+      "archive_blob": "e684dfc82f6007a1c1ca9c56ae2bd81bea2d4000",
+      "archive_exact_readback": true,
+      "status": "Published and independently verified with explicitly authorized functional QA exceptions",
+      "verification": {
+        "wordpress_status": "publish",
+        "signed_out_http": 200,
+        "canonical_match": true,
+        "featured_media": 57479,
+        "three_repository_archives_verified": true,
+        "hosted_watermark_exact": true,
+        "preflight_qa_run": 50021718695,
+        "exact_draft_body_and_cover": true
+      },
+      "limitations": [
+        "Actual video playback unverified: four YouTube sign-in challenges, zero advancement in preflight.",
+        "Spoken English not independently verified.",
+        "Native social interaction unverified: four Reddit HTTP 403 responses.",
+        "Exhaustive historical perceptual image similarity not verified.",
+        "Full mobile and desktop visual and interaction QA not verified."
+      ],
+      "editor_authorization": "Explicitly authorize outstanding video playback, English audio, social interaction, historical image similarity and responsive visual QA exceptions for drafts #57399, #57400, #57402 and #57404. Verify the SmartChart is not horizontal, publish all four under v16.5 FULL, independently verify publication, synchronize all three final archives and advance the primary rotation to #7."
+    },
+    {
+      "category_number": 5,
+      "category": "Semiconductors & Processors",
+      "wordpress_id": 57402,
+      "title": "Bechtel Selected to Complete Intel’s Fab 62 in Chandler, Arizona",
+      "url": "https://bitcoinversus.tech/2026/12/17/bechtel-intel-fab-62-ocotillo-arizona-completion-december-2026/",
+      "archive": "archive/2026/12/2026-12-17-v165-primary-3-6-57399-57400-57402-57404-published.json",
+      "archive_blob": "e684dfc82f6007a1c1ca9c56ae2bd81bea2d4000",
+      "archive_exact_readback": true,
+      "status": "Published and independently verified with explicitly authorized functional QA exceptions",
+      "verification": {
+        "wordpress_status": "publish",
+        "signed_out_http": 200,
+        "canonical_match": true,
+        "featured_media": 57482,
+        "three_repository_archives_verified": true,
+        "hosted_watermark_exact": true,
+        "preflight_qa_run": 50021718695,
+        "exact_draft_body_and_cover": true
+      },
+      "limitations": [
+        "Actual video playback unverified: four YouTube sign-in challenges, zero advancement in preflight.",
+        "Spoken English not independently verified.",
+        "Native social interaction unverified: four Reddit HTTP 403 responses.",
+        "Exhaustive historical perceptual image similarity not verified.",
+        "Full mobile and desktop visual and interaction QA not verified."
+      ],
+      "editor_authorization": "Explicitly authorize outstanding video playback, English audio, social interaction, historical image similarity and responsive visual QA exceptions for drafts #57399, #57400, #57402 and #57404. Verify the SmartChart is not horizontal, publish all four under v16.5 FULL, independently verify publication, synchronize all three final archives and advance the primary rotation to #7."
+    },
+    {
+      "category_number": 6,
+      "category": "Artificial Intelligence",
+      "wordpress_id": 57404,
+      "title": "Physical Intelligence’s π1 Extends Its Reported Robot Task Horizon to Nearly Seven Minutes",
+      "url": "https://bitcoinversus.tech/2026/12/17/physical-intelligence-pi1-robot-task-horizon-seven-minutes-december-2026/",
+      "archive": "archive/2026/12/2026-12-17-v165-primary-3-6-57399-57400-57402-57404-published.json",
+      "archive_blob": "e684dfc82f6007a1c1ca9c56ae2bd81bea2d4000",
+      "archive_exact_readback": true,
+      "status": "Published and independently verified with explicitly authorized functional QA exceptions",
+      "verification": {
+        "wordpress_status": "publish",
+        "signed_out_http": 200,
+        "canonical_match": true,
+        "featured_media": 57471,
+        "three_repository_archives_verified": true,
+        "hosted_watermark_exact": true,
+        "preflight_qa_run": 50021718695,
+        "exact_draft_body_and_cover": true,
+        "chart_orientation": "vertical column; visually inspected; hosted hash matched",
+        "horizontal_bars": 0
+      },
+      "limitations": [
+        "Actual video playback unverified: four YouTube sign-in challenges, zero advancement in preflight.",
+        "Spoken English not independently verified.",
+        "Native social interaction unverified: four Reddit HTTP 403 responses.",
+        "Exhaustive historical perceptual image similarity not verified.",
+        "Full mobile and desktop visual and interaction QA not verified."
+      ],
+      "editor_authorization": "Explicitly authorize outstanding video playback, English audio, social interaction, historical image similarity and responsive visual QA exceptions for drafts #57399, #57400, #57402 and #57404. Verify the SmartChart is not horizontal, publish all four under v16.5 FULL, independently verify publication, synchronize all three final archives and advance the primary rotation to #7."
     }
   ],
   "supplemental_publications": [
@@ -12797,7 +12917,7 @@
     "rule": "No company is categorically excluded, including AWS and Amazon. Historical exclusion records remain factual."
   },
   "direction": "ascending",
-  "rotation_status": "Primary slots #0–2 published and independently verified; exact final archives verified across all three repositories; next #3 Cryptocurrency on explicit editor instruction. Prior cursor #2 reconciled by editor-directed reset; no implied verification of intervening slots #29–31. Authorized QA exceptions remain open.",
+  "rotation_status": "Verified publication and exact three-repository archival through #6; next #7 AI Hardware & GPUs. Explicitly authorized functional QA exceptions remain open.",
   "editor_cursor_resets": [
     {
       "date": "2026-12-13",
