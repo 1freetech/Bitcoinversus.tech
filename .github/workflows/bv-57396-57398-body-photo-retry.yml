@@ -1,0 +1,37 @@
+name: BV 57396 57398 authentic body photography
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/bv-57396-57398-body-photo-retry.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  photos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests pillow
+      - run: |
+          python - <<'PY'
+          import requests,io,hashlib,base64,json,urllib.parse
+          from PIL import Image,ImageOps
+          def get(u):
+              r=requests.get(u,headers={'User-Agent':'BitcoinVersus editorial media QA/1.0 (bitcoinversus.tech)'},timeout=30);r.raise_for_status();return r.content
+          raw=get('https://bitcoinversus.tech/wp-content/uploads/2026/11/bitcoinversus-neon-green-black-watermark.png')
+          assert hashlib.sha256(raw).hexdigest()=='2bcd079133f8132731679e12769a855759e117be268fb8e6153f7ee888827248'
+          mark=Image.open(io.BytesIO(raw)).convert('RGB').resize((180,60),Image.Resampling.LANCZOS)
+          sheet=Image.new('RGB',(1200,440),'#121712')
+          for i,(name,file) in enumerate([('bv-57396-storage-body.webp','EMC VNX 5500 servers.jpg'),('bv-57398-wlan-body.webp','Cisco Aironet 1100.jpg')]):
+              im=Image.open(io.BytesIO(get('https://commons.wikimedia.org/wiki/Special:FilePath/'+urllib.parse.quote(file)))).convert('RGB')
+              im=ImageOps.contain(im,(1200,720),Image.Resampling.LANCZOS)
+              canvas=Image.new('RGB',(1200,800),'#121712');canvas.paste(im,((1200-im.width)//2,(720-im.height)//2));canvas.paste(mark,(16,724))
+              buf=io.BytesIO();canvas.save(buf,'WEBP',lossless=True,method=6);data=buf.getvalue();z=Image.open(io.BytesIO(data)).convert('RGB');assert z.crop((16,724,196,784)).tobytes()==mark.tobytes()
+              sheet.paste(ImageOps.contain(z,(600,440)),(600*i,0));print('BV_META '+json.dumps({'name':name,'size':z.size,'sha256':hashlib.sha256(data).hexdigest(),'canonical_mark_match':True}),flush=True)
+              enc=base64.b64encode(data).decode()
+              for k in range(0,len(enc),3000):print('BV_B64 '+name+' '+str(k//3000)+' '+enc[k:k+3000],flush=True)
+          buf=io.BytesIO();sheet.save(buf,'JPEG',quality=80);print('CONTACT_B64 '+base64.b64encode(buf.getvalue()).decode(),flush=True)
+          PY
