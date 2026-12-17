@@ -1,0 +1,40 @@
+name: v16.1 drafts 56906-56910 hosted media verification
+on:
+  push:
+    paths: ['.github/workflows/bv-v161-56906-56910-hosted-qa.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: pip install requests pillow
+      - run: |
+          python -u - <<'PY'
+          import requests,json,hashlib,io,concurrent.futures
+          from PIL import Image
+          ua={'User-Agent':'BitcoinVersus.tech editorial QA (https://bitcoinversus.tech/)'}
+          def get(u):
+              r=requests.get(u,headers=ua,timeout=20);r.raise_for_status();return r
+          base='https://raw.githubusercontent.com/1freetech/Bitcoinversus.tech/bv-v161-56906-56910-media/'
+          rows=get(base+'qa/assets/v161-56906-56910/manifest.json').json()
+          mark=Image.open(io.BytesIO(get('https://bitcoinversus.tech/wp-content/uploads/2026/11/bitcoinversus-neon-green-black-watermark.png').content)).convert('RGB').resize((180,60),Image.Resampling.LANCZOS)
+          def verify(m):
+              url=f"https://bitcoinversus.tech/wp-content/uploads/2026/12/bv-{m['id']}-{m['role']}.webp"
+              try:
+                  r=get(url);im=Image.open(io.BytesIO(r.content)).convert('RGB');w,h=im.size
+                  result=dict(post=m['id'],role=m['role'],url=url,http=r.status_code,dimensions=[w,h],dimensions_match=[w,h]==m['dimensions'],sha256=hashlib.sha256(r.content).hexdigest(),exact_bytes=hashlib.sha256(r.content).hexdigest()==m['sha256'],watermark_exact=im.crop((16,h-76,196,h-16)).tobytes()==mark.tobytes())
+                  print('HOSTED',json.dumps(result),flush=True)
+                  return result
+              except Exception as e: print('HOSTED_ERROR',url,str(e),flush=True);return dict(error=str(e))
+          with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool: results=list(pool.map(verify,rows))
+          videos=['2eU3BgrmzkY','gHUJqTT3THU','yvf8bJUDW4c','ONBHkzimRbg','SgeJLPEn--0']
+          for vid in videos:
+              try:
+                  r=requests.get('https://www.youtube.com/oembed',params={'url':'https://www.youtube.com/watch?v='+vid,'format':'json'},headers=ua,timeout=12)
+                  data=r.json() if r.ok else {}
+                  print('VIDEO_METADATA',json.dumps(dict(id=vid,http=r.status_code,title=data.get('title'),author=data.get('author_name'),playback='not tested')),flush=True)
+              except Exception as e: print('VIDEO_METADATA_ERROR',vid,str(e),flush=True)
+          assert len(results)==12 and all(x.get('watermark_exact') and x.get('dimensions_match') and x.get('exact_bytes') for x in results)
+          PY
