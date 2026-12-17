@@ -1,0 +1,34 @@
+name: BV 57423 57424 signed-out publication verification
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/bv-57423-57424-public-verification.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests beautifulsoup4 pillow
+      - run: |
+          python - <<'PY'
+          import requests,hashlib,io,json
+          from PIL import Image
+          from bs4 import BeautifulSoup
+          root='https://bitcoinversus.tech/'
+          posts=[(57423,'aws-global-cloud-infrastructure-revenue-share-q3-2026',['bv-57423-cloud-cover.webp','bv-57423-cloud-donut.png','bv-57423-cloud-slope.png'],'0wajYQ2eZGA'),(57424,'nvidia-four-chipmakers-data-center-revenue-share-december-2026',['bv-57424-chip-cover.webp','bv-57424-chip-vertical.png','bv-57424-chip-scatter.png'],'RuXF7ck32b8')]
+          for pid,slug,files,vid in posts:
+              try:
+                  r=requests.get(root+'2026/12/17/'+slug+'/',timeout=25)
+                  s=BeautifulSoup(r.text,'html.parser');c=s.select_one('link[rel=canonical]');h=s.select_one('h1')
+                  print('PUBLIC '+json.dumps({'id':pid,'http':r.status_code,'url':r.url,'canonical':c.get('href') if c else None,'headline':h.get_text(strip=True) if h else None,'cover_ref':files[0] in r.text,'charts':[f in r.text for f in files[1:]],'video_ref':vid in r.text}),flush=True)
+                  for f in files:
+                      a=requests.get(root+'wp-content/uploads/2026/12/'+f,timeout=25);im=Image.open(io.BytesIO(a.content))
+                      print('PUBLIC_ASSET '+json.dumps({'file':f,'http':a.status_code,'mime':a.headers.get('content-type'),'size':im.size,'sha256':hashlib.sha256(a.content).hexdigest()}),flush=True)
+              except Exception as e:print('PUBLIC_ERROR',pid,str(e),flush=True)
+          PY
