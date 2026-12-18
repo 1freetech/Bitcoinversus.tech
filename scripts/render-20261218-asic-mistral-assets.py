@@ -60,9 +60,13 @@ EXCLUDE = re.compile(r"\b(logo|diagram|illustration|screenshot|render|mockup|map
 
 
 def commons_photo(query, minw=1000):
-    args = {"action": "query", "format": "json", "formatversion": "2", "generator": "search",
-            "gsrsearch": query, "gsrnamespace": "6", "gsrlimit": "25",
+    import time; time.sleep(2)
+    args = {"action": "query", "format": "json", "formatversion": "2",
             "prop": "imageinfo", "iiprop": "url|mime|size|extmetadata", "iiurlwidth": "2000"}
+    if query.startswith("File:"):
+        args["titles"] = query
+    else:
+        args.update(generator="search", gsrsearch=query, gsrnamespace="6", gsrlimit="25")
     pages = json.loads(get(API + "?" + urllib.parse.urlencode(args))).get("query", {}).get("pages", [])
     log = [["_pages", len(pages)]]
     for p in sorted(pages, key=lambda p: p.get("index", 999)):
@@ -98,7 +102,8 @@ def cover(name, queries):
         except RuntimeError as e:
             print(e)
     else:
-        raise SystemExit("no cover for " + name)
+        print("no cover for " + name)
+        return None
     im = ImageOps.fit(im, (1200, 630), Image.Resampling.LANCZOS, centering=(0.5, 0.5))
     watermark(im)
     path = OUT / f"{name}.webp"
@@ -170,6 +175,6 @@ manifest["chart_mistral"] = chart(
     "Source: Mistral 5 Flash and Nano Preview model cards. Vendor-reported; independent replication pending.")
 
 manifest["cover_asic"] = cover("asic-breakeven-cover", ["Antminer", "Bitcoin mining farm", "cryptocurrency mining rigs", "Bitcoin mining"])
-manifest["cover_mistral"] = cover("mistral-5-cover", ["NVIDIA H100 GPU", "NVIDIA H100", "Nvidia GPU data center", "server room racks"])
+manifest["cover_mistral"] = cover("mistral-5-cover", ["File:NVIDIA H100 (极客湾Geekerwan) 024.png", "File:NVIDIA H100 (极客湾Geekerwan) 014.png", "NVIDIA H100 GPU", "NVIDIA H100", "server room"])
 (OUT / "manifest.json").write_text(json.dumps(manifest, indent=2))
 print(json.dumps(manifest, indent=2))
