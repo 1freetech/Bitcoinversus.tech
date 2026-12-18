@@ -59,12 +59,12 @@ def license_ok(i):
 EXCLUDE = re.compile(r"\b(logo|diagram|illustration|screenshot|render|mockup|map|chart|icon|poster|drawing|flag|collage|schematic)\b", re.I)
 
 
-def commons_photo(query, minw=1200):
+def commons_photo(query, minw=1000):
     args = {"action": "query", "format": "json", "formatversion": "2", "generator": "search",
-            "gsrsearch": query + " filetype:bitmap", "gsrnamespace": "6", "gsrlimit": "25",
+            "gsrsearch": query, "gsrnamespace": "6", "gsrlimit": "25",
             "prop": "imageinfo", "iiprop": "url|mime|size|extmetadata", "iiurlwidth": "2000"}
     pages = json.loads(get(API + "?" + urllib.parse.urlencode(args))).get("query", {}).get("pages", [])
-    log = []
+    log = [["_pages", len(pages)]]
     for p in sorted(pages, key=lambda p: p.get("index", 999)):
         ii = (p.get("imageinfo") or [{}])[0]
         t = p.get("title", "")
@@ -169,7 +169,7 @@ manifest["chart_mistral"] = chart(
     "Index score", lambda v: f"{v:.1f}",
     "Source: Mistral 5 Flash and Nano Preview model cards. Vendor-reported; independent replication pending.")
 
-manifest["cover_asic"] = cover("asic-breakeven-cover", ["Antminer mining rig", "Bitcoin mining farm ASIC", "Antminer S9"])
+manifest["cover_asic"] = cover("asic-breakeven-cover", ["Antminer", "Bitcoin mining farm", "cryptocurrency mining rigs", "Bitcoin mining"])
 manifest["cover_mistral"] = cover("mistral-5-cover", ["NVIDIA H100 GPU", "NVIDIA H100", "Nvidia GPU data center", "server room racks"])
 (OUT / "manifest.json").write_text(json.dumps(manifest, indent=2))
 print(json.dumps(manifest, indent=2))
