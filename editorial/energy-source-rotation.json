@@ -19,6 +19,21 @@
     "Emerging Energy Technologies"
   ],
   "last_confirmed_publication": {
+    "slot": 5,
+    "category": "Hydroelectric",
+    "wordpress_id": 59368,
+    "date": "2026-12-18",
+    "url": "https://bitcoinversus.tech/2026/12/18/segredo-hydropower-francis-turbine-model-testing-final-report-december-2026/",
+    "status": "Exact WordPress source and signed-out HTTP 200 canonical verified; three identical final archives independently read back. Scoped editor-authorized functional QA exceptions remain open.",
+    "archive": {
+      "path": "editorial/published/2026-12-18-five-stories-two-lessons-59368-59387-59372-59369-59364-59378-59365.json",
+      "blob": "714879e253399273b8e8914a5836294e1e3f36d5"
+    }
+  },
+  "active_slot": 6,
+  "active_category": "Geothermal",
+  "other_rotations": "unchanged",
+  "previous_confirmed_publication": {
     "slot": 4,
     "category": "Wind",
     "wordpress_id": 59303,
@@ -30,22 +45,7 @@
       "blob": "639da5bdf7688fe949c54aa16c25a3ee0071d1ab"
     }
   },
-  "active_slot": 5,
-  "active_category": "Hydroelectric",
-  "other_rotations": "unchanged",
-  "previous_confirmed_publication": {
-    "slot": 3,
-    "category": "Solar",
-    "wordpress_id": 59270,
-    "date": "2026-12-18",
-    "url": "https://bitcoinversus.tech/2026/12/18/papago-solar-desert-bloom-arizona-commercial-operation-december-2026/",
-    "status": "WordPress source and signed-out canonical HTTP 200 verified; exact archive verified across three repositories. Editor-authorized functional QA exceptions remain open.",
-    "archive": {
-      "path": "editorial/published/2026-12-18-five-stories-two-lessons-59270-59262-59279-59261-59271-59285-59264.json",
-      "blob": "44ef59898b74b4fc2c77480cceb60790fb6e0a59"
-    }
-  },
-  "rotation_status": "Wind #4 published and verified with scoped exceptions; Hydroelectric #5 next. Other rotations unchanged.",
+  "rotation_status": "Hydroelectric #5 published and verified with scoped exceptions; Geothermal #6 next. Other rotations unchanged.",
   "authorized_skips": [
     {
       "slot": 12,
@@ -290,12 +290,26 @@
       },
       "id": 59303,
       "publication": "publish"
+    },
+    {
+      "slot": 5,
+      "category": "Hydroelectric",
+      "wordpress_id": 59368,
+      "date": "2026-12-18",
+      "url": "https://bitcoinversus.tech/2026/12/18/segredo-hydropower-francis-turbine-model-testing-final-report-december-2026/",
+      "status": "Exact WordPress source and signed-out HTTP 200 canonical verified; three identical final archives independently read back. Scoped editor-authorized functional QA exceptions remain open.",
+      "archive": {
+        "path": "editorial/published/2026-12-18-five-stories-two-lessons-59368-59387-59372-59369-59364-59378-59365.json",
+        "blob": "714879e253399273b8e8914a5836294e1e3f36d5"
+      },
+      "id": 59368,
+      "publication": "publish"
     }
   ],
   "next_batch": [
-    5,
     6,
-    7
+    7,
+    8
   ],
   "archives": [
     "archive/2026/12/51301-arkabutla-hydro-v16.1-publication.json",
@@ -303,6 +317,7 @@
     "editorial/published/2026-12-18-seven-format-59188-59194-59185-59187-59186-59189-59195.json",
     "editorial/published/2026-12-18-seven-format-59243-59244-59245-59246-59247-59248-59249.json",
     "editorial/published/2026-12-18-five-stories-two-lessons-59270-59262-59279-59261-59271-59285-59264.json",
-    "editorial/published/2026-12-18-five-stories-two-lessons-59303-59306-59302-59322-59297-59320-59298.json"
+    "editorial/published/2026-12-18-five-stories-two-lessons-59303-59306-59302-59322-59297-59320-59298.json",
+    "editorial/published/2026-12-18-five-stories-two-lessons-59368-59387-59372-59369-59364-59378-59365.json"
   ]
 }
