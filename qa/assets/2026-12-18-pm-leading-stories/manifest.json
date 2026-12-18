@@ -1,0 +1,87 @@
+{
+  "chart_ic": {
+    "file": "qa/assets/2026-12-18-pm-leading-stories/trendforce-top10-ic-design-3q26.webp",
+    "sha256": "3230a9c499a75c951f45e173c15eca06367a2394ef7e977f8a808a48e1476e46",
+    "bytes": 32416,
+    "size": [
+      1200,
+      750
+    ]
+  },
+  "chart_helium": {
+    "file": "qa/assets/2026-12-18-pm-leading-stories/gemini-helium-vs-hydrogen-benchmarks.webp",
+    "sha256": "2d973b6322f011afcb1747d4855fb79372508f88ecb534cd9302f66c1d513f4d",
+    "bytes": 29980
+  },
+  "gcpu_speedups": [
+    130.6,
+    3.53,
+    2.41,
+    0.94,
+    0.33
+  ],
+  "chart_gcpu": {
+    "file": "qa/assets/2026-12-18-pm-leading-stories/gcpu-relative-speed-vs-cpu-vllm.webp",
+    "sha256": "c53375d8e7d93e9da4a53c7fc203faa70411ef1fdf0ec83b97605b2a65b3a850",
+    "bytes": 29278,
+    "size": [
+      1200,
+      750
+    ]
+  },
+  "cover_ic": {
+    "query": "semiconductor wafer",
+    "file_title": "File:Wafer 20110212.jpg",
+    "file_page": "https://commons.wikimedia.org/wiki/File:Wafer_20110212.jpg",
+    "creator": "Sangitiana Fararano",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "description": "A wafer is a thin slice of semiconductor material , such as a silicon crystal , used in the fabrication of integrated circuits and other microdevices. en.wikipedia.org/wiki/Wafer_(electronics).\nDmension of a square: 0,5cm",
+    "sha256_source": "a800ed651810e08182ecdf6c387e51d262ed60a582a9a2cb2198aaf1e89279a5",
+    "rejected": [
+      [
+        "_pages",
+        25
+      ],
+      [
+        "File:A semiconductor wafer being removed from processing equipment.jpg",
+        "nonphotographic"
+      ],
+      [
+        "File:Etchedwafer.jpg",
+        "too small"
+      ]
+    ],
+    "file": "qa/assets/2026-12-18-pm-leading-stories/ic-design-3q26-cover.webp",
+    "sha256": "40b22f857483cbf1425fb1349f799e78e2d9d99cd245876a37c5fc9072a9cca7",
+    "bytes": 140318,
+    "size": [
+      1200,
+      630
+    ]
+  },
+  "cover_helium": {
+    "query": "File:Tensor Processing Unit 3.0.jpg",
+    "file_title": "File:Tensor Processing Unit 3.0.jpg",
+    "file_page": "https://commons.wikimedia.org/wiki/File:Tensor_Processing_Unit_3.0.jpg",
+    "creator": "Zinskauf",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "description": "This is a personal photo of a TPU 3.0 device.",
+    "sha256_source": "d39f7396fc1af642d990845c161d257aedeaf82c5fcc93a02df14fa590799052",
+    "rejected": [
+      [
+        "_pages",
+        1
+      ]
+    ],
+    "file": "qa/assets/2026-12-18-pm-leading-stories/gemini-helium-cover.webp",
+    "sha256": "85435a3cacae6783edf15894ee54d09f2fd46a453a28f5ad7262773eff16ebc9",
+    "bytes": 113570,
+    "size": [
+      1200,
+      630
+    ]
+  },
+  "cover_gcpu": null
+}
