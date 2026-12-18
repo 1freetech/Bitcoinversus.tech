@@ -33,10 +33,10 @@
     "Autonomous Driving"
   ],
   "cursor": {
-    "last_verified_publication": 58806,
-    "next_slot": 2,
-    "next_category": "Bitcoin Mining",
-    "status": "Slot 1 Bitcoin reconciled from its verified existing publication and matching three-repository archives; next slot 2 Bitcoin Mining. Scoped exceptions retained; not full functional QA.",
+    "last_verified_publication": 59185,
+    "next_slot": 3,
+    "next_category": "Cryptocurrency",
+    "status": "Slot 2 Bitcoin Mining published and independently verified, with exact archives and editor-authorized exceptions. Next slot 3 Cryptocurrency.",
     "last_full_functional_qa_publication": 52435
   },
   "rules": [
@@ -529,6 +529,26 @@
       ],
       "url": "https://bitcoinversus.tech/2026/12/18/bitcoin-lightning-force-close-fees-kumar-retrospective/",
       "status": "Reconciled existing slot 1 publication, not republished. WordPress exact final source, independent public HTTP 200 and self-canonical, and all three exact final archives verified. Article-specific authorized QA exceptions remain; inline PDF interaction, playback, and full functional QA not certified."
+    },
+    {
+      "slot": 2,
+      "category": "Bitcoin Mining",
+      "post_id": 59185,
+      "date": "2026-12-18",
+      "published_at_utc": "2026-12-18T13:39:09Z",
+      "source": "https://arxiv.org/pdf/2512.20518v2",
+      "source_version": "arXiv v2 (August 2026)",
+      "cover_media": 59200,
+      "body_media": 56994,
+      "archive": "editorial/published/2026-12-18-seven-format-59188-59194-59185-59187-59186-59189-59195.json",
+      "archive_blob": "ea062fe55a12c7acebe5eb57cbf0131ac69e3d4f",
+      "archive_repositories": [
+        "1freetech/Bitcoinversus.tech",
+        "1freetech/techcert",
+        "1freetech/opencert.tech"
+      ],
+      "url": "https://bitcoinversus.tech/2026/12/18/bitcoin-mining-solo-payout-risk-pool-power-cost-statistical-study/",
+      "status": "Verified published in WordPress and independently accessible at signed-out canonical HTTP 200; exact three-repository archive verified. Editor-approved QA exceptions remain open. Inline PDF interaction and full functional QA not certified."
     }
   ],
   "pending_publications": []
