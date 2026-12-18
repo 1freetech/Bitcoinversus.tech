@@ -71,7 +71,7 @@ def commons_photo(query, minw=1200):
         why = None
         if EXCLUDE.search(t) or EXCLUDE.search(meta(ii, "ImageDescription")[:250]):
             why = "nonphotographic"
-        elif ii.get("mime") != "image/jpeg":
+        elif ii.get("mime") not in ("image/jpeg", "image/png"):
             why = "not jpeg"
         elif ii.get("width", 0) < minw or ii.get("height", 0) < 630:
             why = "too small"
@@ -170,6 +170,6 @@ manifest["chart_mistral"] = chart(
     "Source: Mistral 5 Flash and Nano Preview model cards. Vendor-reported; independent replication pending.")
 
 manifest["cover_asic"] = cover("asic-breakeven-cover", ["Antminer mining rig", "Bitcoin mining farm ASIC", "Antminer S9"])
-manifest["cover_mistral"] = cover("mistral-5-cover", ["NVIDIA H100 GPU", "Nvidia DGX server", "GPU server data center rack"])
+manifest["cover_mistral"] = cover("mistral-5-cover", ["NVIDIA H100 GPU", "NVIDIA H100", "Nvidia GPU data center", "server room racks"])
 (OUT / "manifest.json").write_text(json.dumps(manifest, indent=2))
 print(json.dumps(manifest, indent=2))
