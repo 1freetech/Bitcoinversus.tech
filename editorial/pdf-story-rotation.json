@@ -33,10 +33,10 @@
     "Autonomous Driving"
   ],
   "cursor": {
-    "last_verified_publication": 56156,
-    "next_slot": 1,
-    "next_category": "Bitcoin",
-    "status": "Cycle complete through slots 25–28; four public URLs and matching three-repository archives verified; next cycle begins slot 1 (Bitcoin). Preserve open scoped QA exceptions; not full functional QA.",
+    "last_verified_publication": 58806,
+    "next_slot": 2,
+    "next_category": "Bitcoin Mining",
+    "status": "Slot 1 Bitcoin reconciled from its verified existing publication and matching three-repository archives; next slot 2 Bitcoin Mining. Scoped exceptions retained; not full functional QA.",
     "last_full_functional_qa_publication": 52435
   },
   "rules": [
@@ -510,6 +510,25 @@
         "1freetech/opencert.tech"
       ],
       "status": "Published; signed-out HTTP 200/canonical and PDF viewer markup verified; 3 hosted WebP exact byte and single canonical watermark checks passed; mobile PDF fixture scroll passed. Explicit editor exceptions for playback, English audio, social interaction, historical similarity and responsive QA; not full Super QA. Three identical final archives read back."
+    },
+    {
+      "slot": 1,
+      "category": "Bitcoin",
+      "post_id": 58806,
+      "date": "2026-12-18",
+      "published_at_utc": "2026-12-18T12:10:08Z",
+      "source": "https://arxiv.org/pdf/2611.16311v1",
+      "source_version": "arXiv v1, submitted November 12, 2026",
+      "cover_media": 58803,
+      "archive": "editorial/published/2026-12-18-five-format-59124-59125-58806-57603-59096.json",
+      "archive_blob": "b6192ad9ba1d4cae578a01c7d90afaf53af36d59",
+      "archive_repositories": [
+        "1freetech/Bitcoinversus.tech",
+        "1freetech/techcert",
+        "1freetech/opencert.tech"
+      ],
+      "url": "https://bitcoinversus.tech/2026/12/18/bitcoin-lightning-force-close-fees-kumar-retrospective/",
+      "status": "Reconciled existing slot 1 publication, not republished. WordPress exact final source, independent public HTTP 200 and self-canonical, and all three exact final archives verified. Article-specific authorized QA exceptions remain; inline PDF interaction, playback, and full functional QA not certified."
     }
   ],
   "pending_publications": []
