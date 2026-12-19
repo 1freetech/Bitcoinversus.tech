@@ -254,6 +254,15 @@ manifest["chart_war_before40"] = chart(
     "Cumulative probability (%)", lambda v: f"{v:.2f}%",
     "Method: 10 yrs at 74.6/100k (ages 15-24) + 15 yrs at 70.0/100k (25-39); tours at 392 or 750 per 100k per year. Estimates, not a cohort study.")
 
+manifest["chart_decades"] = chart(
+    "notable-us-rapper-killings-by-decade-since-tupac",
+    ["1990s\n(from Sept. 1996)", "2000s", "2010s", "2020s\n(through 2026)"],
+    [4, 8, 13, 18], [GREY, GREY, "#2fb8ff", GREEN],
+    "Notable U.S. rappers killed, by decade, since Tupac",
+    "The 2020s passed the entire 2010s total in under seven years",
+    "Artists killed", lambda v: f"{v:g}",
+    "Source: Bitcoin Versus count of U.S. entries on Wikipedia's List of murdered hip-hop musicians, Sept. 13, 1996 to 2026 (43 artists).")
+
 def title_card(name):
     fig = plt.figure(figsize=(12, 6.3), dpi=100, facecolor="#000000")
     for i in range(14):
