@@ -1,6 +1,6 @@
 {
   "series": "Independent Energy Source Rotation (general energy news)",
-  "updated": "2026-12-18",
+  "updated": "2026-12-19",
   "sequence": [
     "Nuclear Fission",
     "Nuclear Fusion",
@@ -19,6 +19,21 @@
     "Emerging Energy Technologies"
   ],
   "last_confirmed_publication": {
+    "slot": 5,
+    "category": "Hydroelectric",
+    "wordpress_id": 59977,
+    "date": "2026-12-19",
+    "url": "https://bitcoinversus.tech/2026/12/19/norway-statkraft-nore-500-mw-hydropower-license-grid-december-2026/",
+    "status": "Published at the verified signed-out canonical URL. Exact WordPress content and three identical repository archives verified. Approved media and layout exceptions remain open.",
+    "archive": {
+      "path": "editorial/published/2026-12-19-seven-stories-two-lessons-59977-59981-59979-59980-59982-59983-59985-59984-59978.json",
+      "blob": "bfe07002607487d502289068d6863ffe800dc2b0"
+    }
+  },
+  "active_slot": 6,
+  "active_category": "Geothermal",
+  "other_rotations": "unchanged",
+  "previous_confirmed_publication": {
     "slot": 4,
     "category": "Wind",
     "wordpress_id": 59933,
@@ -30,22 +45,7 @@
       "blob": "021a9cfb63948be408c003b4af79067a8efa31ae"
     }
   },
-  "active_slot": 5,
-  "active_category": "Hydroelectric",
-  "other_rotations": "unchanged",
-  "previous_confirmed_publication": {
-    "slot": 3,
-    "category": "Solar",
-    "wordpress_id": 59893,
-    "date": "2026-12-18",
-    "url": "https://bitcoinversus.tech/2026/12/18/apex-starling-solar-coldwater-financing-december-2026/",
-    "status": "Exact saved WordPress content, signed-out canonical HTTP 200 and identical three-repository archives verified. Disclosed open QA checks remain.",
-    "archive": {
-      "path": "editorial/published/2026-12-18-seven-stories-59893-59896-59901-59894-59900-59898-59899.json",
-      "blob": "e050b65c20baace51508831b0ba73da65b3d2325"
-    }
-  },
-  "rotation_status": "Wind #4 published and archived with approved exceptions; Hydroelectric #5 next.",
+  "rotation_status": "Hydroelectric #5 published with approved exceptions; Geothermal #6 next.",
   "authorized_skips": [
     {
       "slot": 12,
@@ -374,11 +374,25 @@
       },
       "id": 59531,
       "publication": "publish"
+    },
+    {
+      "slot": 5,
+      "category": "Hydroelectric",
+      "wordpress_id": 59977,
+      "date": "2026-12-19",
+      "url": "https://bitcoinversus.tech/2026/12/19/norway-statkraft-nore-500-mw-hydropower-license-grid-december-2026/",
+      "status": "Published at the verified signed-out canonical URL. Exact WordPress content and three identical repository archives verified. Approved media and layout exceptions remain open.",
+      "archive": {
+        "path": "editorial/published/2026-12-19-seven-stories-two-lessons-59977-59981-59979-59980-59982-59983-59985-59984-59978.json",
+        "blob": "bfe07002607487d502289068d6863ffe800dc2b0"
+      },
+      "id": 59977,
+      "publication": "publish"
     }
   ],
   "next_batch": [
-    5,
-    6
+    6,
+    7
   ],
   "archives": [
     "archive/2026/12/51301-arkabutla-hydro-v16.1-publication.json",
@@ -400,6 +414,7 @@
     "editorial/published/2026-12-18-seven-stories-two-lessons-59748-59760-59747-59752-59765-54532-58604-59749-59750.json",
     "editorial/published/2026-12-18-seven-stories-two-lessons-59806-59811-59810-59812-59825-55141-53878-59807-59809.json",
     "editorial/published/2026-12-18-seven-stories-59893-59896-59901-59894-59900-59898-59899.json",
-    "editorial/published/2026-12-18-seven-stories-59933-59937-59934-59935-59939-59936-59938.json"
+    "editorial/published/2026-12-18-seven-stories-59933-59937-59934-59935-59939-59936-59938.json",
+    "editorial/published/2026-12-19-seven-stories-two-lessons-59977-59981-59979-59980-59982-59983-59985-59984-59978.json"
   ]
 }
