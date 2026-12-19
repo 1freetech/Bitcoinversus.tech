@@ -2,6 +2,7 @@
   "series": "reverse-news",
   "direction": "descending",
   "sequence": [
+    32,
     30,
     29,
     28,
@@ -68,7 +69,7 @@
     "number": 24,
     "name": "Business & Industry"
   },
-  "note": "December 19, 2026: verified ten reverse stories #60156–60165 and synchronized identical final archives in all three repositories. Preserved existing descending sequence and wrap from 1 to 30. Next #24 Business & Industry. Editor-approved QA exceptions remain open; no newsletter or publicize send.",
+  "note": "December 19, 2026: verified ten reverse stories #60156–60165 and synchronized identical final archives in all three repositories. Preserved existing descending sequence and wrap from 1 to 30. Next #24 Business & Industry. Editor-approved QA exceptions remain open; no newsletter or publicize send. December 19 amendment: #32 Environment & Green Tech now appears at the cycle boundary; active position unchanged.",
   "history": [
     {
       "category_number": 28,
@@ -1138,13 +1139,25 @@
     }
   ],
   "category_scope": {
-    "29": "Quantum processors and hardware (superconducting, trapped-ion, neutral-atom, photonic and spin platforms), logical and physical qubits, error correction, fault tolerance, algorithms, control electronics, cryogenics, quantum networks, communications, sensing, and post-quantum cryptography. Distinguish experimental measurements, theoretical estimates and vendor roadmaps; deduplicate Bitcoin-specific quantum security and cybersecurity coverage."
+    "29": "Quantum processors and hardware (superconducting, trapped-ion, neutral-atom, photonic and spin platforms), logical and physical qubits, error correction, fault tolerance, algorithms, control electronics, cryogenics, quantum networks, communications, sensing, and post-quantum cryptography. Distinguish experimental measurements, theoretical estimates and vendor roadmaps; deduplicate Bitcoin-specific quantum security and cybersecurity coverage.",
+    "32": "Reported engineering projects that clean up pollution, reuse or recycle materials, restore ecosystems, and deploy practical environmental technology. Use verifiable operating milestones and measured outcomes; distinguish material collected from material recycled, designed capacity from actual throughput, and pilots from commercial operations."
   },
   "sequence_revisions": [
     {
       "date": "2026-12-06",
       "editor_instruction": "Add quantum to rotation",
       "change": "Prepend #29 to descending sequence; all previous entries and cursor retained."
+    },
+    {
+      "date": "2026-12-19",
+      "editor_instruction": "Sentinel_56135e7c6f288191a46d6c2f434db9c2",
+      "change": "Insert #32 at the existing reverse wrap (1 → 32 → 30). Preserve all prior entries, history and the active #24 cursor."
     }
-  ]
+  ],
+  "category_terms": {
+    "32": {
+      "id": 793870602,
+      "slug": "environment-green-tech"
+    }
+  }
 }
