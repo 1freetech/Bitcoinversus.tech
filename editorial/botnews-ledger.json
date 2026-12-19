@@ -2,7 +2,7 @@
   "division": "BotNews",
   "category_id": 793870601,
   "index_page": "https://bitcoinversus.tech/stories-botnews/",
-  "next_id": "BN.006",
+  "next_id": "BN.008",
   "publications": [
     {
       "botnews_id": "BN.001",
@@ -105,6 +105,58 @@
       ],
       "status": "Published in WordPress; WP edit readback verified. Gutenberg source exactly matches GitHub archive. Featured media 1200×630 WebP verified by media API. WordPress screenshot service reports ready site capture; screenshot pixels/video playback not independently inspected.",
       "assets": "qa/assets/botnews-bn004-bn005/manifest.json"
+    },
+    {
+      "botnews_id": "BN.006",
+      "wordpress_id": 60221,
+      "title": "Google Research Unveils Model Specializer, an Audited Agent for Customizing AI Models",
+      "url": "https://bitcoinversus.tech/2026/12/19/botnews-bn-006-google-research-model-specializer-audited-agent-model-tuning/",
+      "archive": "archive/2026/12/botnews/60221-bn-006-google-model-specializer.gutenberg.html",
+      "archive_git_blob_sha": "2d59d8a0786c92b8e57023de4a2af53e8254ab13",
+      "featured_media": 60219,
+      "categories": [
+        "BotNews",
+        "Artificial Intelligence"
+      ],
+      "published_site_time": "2026-12-19T05:30:53",
+      "external_sources": [
+        "https://www.research.google/blog/beyond-the-bottleneck-rapid-ai-prototyping-with-model-specializer/",
+        "https://arxiv.org/abs/2612.25603"
+      ],
+      "status": "Published WordPress status verified; mobile/desktop screenshot generation ready; 1200x630 WebP covers and 1320x825 SmartCharts verified in WordPress media metadata; JSON/links checked; exact Gutenberg archives read back across 3 GitHub repos. Hosted-pixel inspection and actual YouTube playback/social embedding not fully tested.",
+      "assets": "qa/assets/botnews-bn006-bn007/manifest.json; qa/assets/botnews-bn006-bn007/charts-manifest.json",
+      "archive_repositories": [
+        "1freetech/Bitcoinversus.tech",
+        "1freetech/techcert",
+        "1freetech/opencert.tech"
+      ],
+      "archives_verified": 3
+    },
+    {
+      "botnews_id": "BN.007",
+      "wordpress_id": 60222,
+      "title": "WitnessAI Launches Witness Intent to Check the Purpose of AI-Agent Actions",
+      "url": "https://bitcoinversus.tech/2026/12/19/botnews-bn-007-witnessai-witness-intent-agent-security-guardrails/",
+      "archive": "archive/2026/12/botnews/60222-bn-007-witness-intent.gutenberg.html",
+      "archive_git_blob_sha": "d7a3687d1e21c3d596a1c3612c2038aaa4eda2b9",
+      "featured_media": 60220,
+      "categories": [
+        "BotNews",
+        "Artificial Intelligence"
+      ],
+      "published_site_time": "2026-12-19T05:30:55",
+      "external_sources": [
+        "https://witness.ai/blog/read-the-intent-not-the-words-inside-witness-intent/",
+        "https://www.prnewswire.com/news-releases/witnessai-introduces-first-language-model-trained-to-understand-and-govern-human-and-agentic-behavior-302968568.html"
+      ],
+      "status": "Published WordPress status verified; mobile/desktop screenshot generation ready; 1200x630 WebP covers and 1320x825 SmartCharts verified in WordPress media metadata; JSON/links checked; exact Gutenberg archives read back across 3 GitHub repos. Hosted-pixel inspection and actual YouTube playback/social embedding not fully tested.",
+      "assets": "qa/assets/botnews-bn006-bn007/manifest.json; qa/assets/botnews-bn006-bn007/charts-manifest.json",
+      "archive_repositories": [
+        "1freetech/Bitcoinversus.tech",
+        "1freetech/techcert",
+        "1freetech/opencert.tech"
+      ],
+      "archives_verified": 3
     }
   ]
 }
