@@ -1,0 +1,34 @@
+name: Render BotNews BN.006–BN.007 canonical covers
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/render-botnews-bn006-bn007-covers.py'
+      - '.github/workflows/bv-botnews-bn006-bn007-covers.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: bv-botnews-bn006-bn007-covers
+  cancel-in-progress: false
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install Pillow
+      - run: python scripts/render-botnews-bn006-bn007-covers.py
+      - name: Commit output and provenance
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add qa/assets/botnews-bn006-bn007
+          git commit -m "Build canonical BotNews BN.006-BN.007 WebP covers" || exit 0
+          for i in 1 2 3; do
+            git pull --rebase origin main && git push origin HEAD:main && break
+            sleep 5
+          done
