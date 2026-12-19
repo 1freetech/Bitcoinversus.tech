@@ -263,6 +263,15 @@ manifest["chart_decades"] = chart(
     "Artists killed", lambda v: f"{v:g}",
     "Source: Bitcoin Versus count of U.S. entries on Wikipedia's List of murdered hip-hop musicians, Sept. 13, 1996 to 2026 (43 artists).")
 
+manifest["chart_decade_rate"] = chart(
+    "rapper-killings-per-year-by-decade-1990s-2020s",
+    ["1990s\n(8 killed)", "2000s\n(8 killed)", "2010s\n(13 killed)", "2020s\n(18 killed, 2020-2026)"],
+    [0.8, 0.8, 1.3, 2.57], [GREY, GREY, "#2fb8ff", GREEN],
+    "Notable U.S. rappers killed per year, by decade",
+    "Annual rate: flat in the 2000s, +63% in the 2010s, +98% in the 2020s; +221% since the 1990s",
+    "Killings per year", lambda v: f"{v:.2f}/yr" if v > 2 else f"{v:.1f}/yr",
+    "Source: Bitcoin Versus count of U.S. entries on Wikipedia's List of murdered hip-hop musicians; 2020s rate uses Jan. 2020 to Dec. 19, 2026 (7.0 years).")
+
 def title_card(name):
     fig = plt.figure(figsize=(12, 6.3), dpi=100, facecolor="#000000")
     for i in range(14):
