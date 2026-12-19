@@ -114,9 +114,10 @@ def cover(name, queries):
 
 
 
-manifest = {}
-manifest["cover_bn001"] = cover("bn001-botnews-launch-cover", ["server room racks", "data center server racks", "server room"])
-manifest["cover_bn002"] = cover("bn002-machine-commerce-bitcoin-cover", ["Bitcoin Lightning node", "Raspberry Pi Bitcoin node", "Bitcoin node", "Bitcoin coin"])
-manifest["cover_bn003"] = cover("bn003-agentic-internet-cover", ["fiber optic cables patch panel", "network switch cables", "Internet exchange point", "patch panel"])
+import json as _j
+manifest = _j.loads((OUT / "manifest.json").read_text()) if (OUT / "manifest.json").exists() else {}
+manifest["cover_bn001"] = manifest.get("cover_bn001") or cover("bn001-botnews-launch-cover", ["server room racks", "data center server racks", "server room"])
+manifest["cover_bn002"] = cover("bn002-machine-commerce-bitcoin-cover", ["Bitcoin ATM", "Bitcoin accepted here", "physical bitcoin coin", "Bitcoin", "cryptocurrency coins"])
+manifest["cover_bn003"] = manifest.get("cover_bn003") or cover("bn003-agentic-internet-cover", ["fiber optic cables patch panel", "network switch cables", "Internet exchange point", "patch panel"])
 (OUT / "manifest.json").write_text(json.dumps(manifest, indent=2))
 print(json.dumps(manifest, indent=2))
