@@ -236,6 +236,17 @@ manifest["chart_us_rates"] = chart(
     "Homicides per 100,000", lambda v: f"{v:g}",
     "Source: Violence Policy Center analysis of CDC WISQARS 2023 mortality data (Black Homicide Victimization in the United States, 2026).")
 
-manifest["cover"] = cover("critical-rap-theory-cover", ["File:Shure SM58 microphone.jpg", "microphone stage concert hip hop", "microphone on stand stage", "vocal microphone"])
+def title_card(name):
+    fig = plt.figure(figsize=(12, 6.3), dpi=100, facecolor="#000000")
+    for i in range(14):
+        fig.add_artist(plt.Rectangle((0.06 + i * 0.065, 0.08), 0.045, 0.06 + (i * 7 % 11) * 0.035, color="#163d0c", transform=fig.transFigure))
+    fig.text(0.06, 0.70, "CRITICAL RAP THEORY", color=GREEN, fontsize=58, fontweight="bold")
+    fig.text(0.06, 0.56, "Who dies in the rap game, and why the numbers matter", color=INK, fontsize=24)
+    fig.text(0.06, 0.47, "55% of U.S. hip-hop and rap artist deaths, 1987-2014, were homicides", color=GREY, fontsize=17)
+    buf = io.BytesIO(); fig.savefig(buf, format="png", facecolor="#000000"); plt.close(fig)
+    im = Image.open(buf).convert("RGB"); watermark(im)
+    path = OUT / f"{name}.webp"; im.save(path, "WEBP", lossless=True, method=6)
+    return {"file": str(path.relative_to(ROOT)), "sha256": hashlib.sha256(path.read_bytes()).hexdigest(), "bytes": path.stat().st_size, "kind": "typographic title card, no photograph"}
+manifest["cover"] = title_card("critical-rap-theory-cover")
 (OUT / "manifest.json").write_text(json.dumps(manifest, indent=2))
 print(json.dumps(manifest, indent=2))
