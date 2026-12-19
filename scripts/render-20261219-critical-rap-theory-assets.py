@@ -236,6 +236,24 @@ manifest["chart_us_rates"] = chart(
     "Homicides per 100,000", lambda v: f"{v:g}",
     "Source: Violence Policy Center analysis of CDC WISQARS 2023 mortality data (Black Homicide Victimization in the United States, 2026).")
 
+
+manifest["chart_war_annual"] = chart(
+    "annual-death-risk-iraq-troops-vs-young-black-men",
+    ["U.S. troops in Iraq\nSep 2006-Feb 2007\n(all causes)", "U.S. troops in Iraq\n2003-2006\n(all causes)", "U.S. Black males\n15-24\n(homicide)", "U.S. Black males\n25-44\n(homicide)", "U.S. white males\nall ages\n(homicide)"],
+    [750, 392, 74.6, 70.0, 5.7], ["#ff8a5c", "#ff8a5c", GREEN, GREEN, GREY],
+    "Annual death risk: a war zone vs. young Black men at home",
+    "Deaths per 100,000 per year. Infantry-only rates are not published; infantry ran higher than the all-troop average",
+    "Deaths per 100,000 per year", lambda v: f"{v:g}",
+    "Sources: IJE 2007 (iCasualties/DoD); Buzzell & Preston, Wharton 2006; GBD/JAMA Netw Open 2025 (Black males by age); VPC/CDC 2023 (white males).")
+manifest["chart_war_before40"] = chart(
+    "cumulative-death-risk-before-40-vs-iraq-tours",
+    ["Black man, homicide\nages 15-39\n(25 years)", "One 12-month\nIraq tour\n(2003-06 rate)", "One 12-month\nIraq tour\n(2006-07 rate)", "Two 12-month\nIraq tours\n(2006-07 rate)"],
+    [1.81, 0.39, 0.75, 1.50], [GREEN, "#ff8a5c", "#ff8a5c", "#ff8a5c"],
+    "Risk of dying before 40: civilian homicide vs. Iraq tours",
+    "Bitcoin Versus estimate of cumulative probability, percent",
+    "Cumulative probability (%)", lambda v: f"{v:.2f}%",
+    "Method: 10 yrs at 74.6/100k (ages 15-24) + 15 yrs at 70.0/100k (25-39); tours at 392 or 750 per 100k per year. Estimates, not a cohort study.")
+
 def title_card(name):
     fig = plt.figure(figsize=(12, 6.3), dpi=100, facecolor="#000000")
     for i in range(14):
