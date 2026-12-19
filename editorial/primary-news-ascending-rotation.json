@@ -33,7 +33,8 @@
     "Autonomous Driving",
     "Quantum Computing & Technology",
     "Technology & Politics",
-    "Quantum Computing"
+    "Quantum Computing",
+    "Environment & Green Tech"
   ],
   "next_category": {
     "number": 11,
@@ -4479,7 +4480,7 @@
       "status": "PUBLISHED WITH OPEN DEFECTS"
     }
   ],
-  "rule": "Advance independently after verified publication and required archival; ascending #0 → #29 → #0. Do not modify descending cursor.",
+  "rule": "Advance independently after verified publication and required archival; traverse the canonical sequence in ascending order #0 → #32 → #0. Do not modify descending cursor.",
   "qa_open": [
     "Cover dimensions and watermark compliance",
     "Actual video playback",
@@ -4536,7 +4537,7 @@
     "editor_authorization": "Sentinel_d1f90120facc8191a3e9ca17ad2eb488",
     "status": "PUBLISHED WITH OPEN DEFECTS"
   },
-  "rotation_status": "Dec 19: seven stories #4–10 publicly verified and archived after story-specific approval. #11 Programming next. Koala–Seabin was supplemental and did not advance the cursor. Other rotations unchanged.",
+  "rotation_status": "Added #32 Environment & Green Tech. Next normal slot stays #11 Programming; editor directed one #32 lead for the next nine-story batch.",
   "supplemental_publications": [
     {
       "category_number": 6,
@@ -4698,6 +4699,34 @@
     {
       "date": "2026-12-19",
       "reason": "Reconcile ascending sequence to Content Engineer v16.8 FULL sections 3B and dedicated Quantum Computing, append #30 and #31 while preserving #0–29 and all independent rotation cursors."
+    },
+    {
+      "date": "2026-12-19",
+      "reason": "Append #32 Environment & Green Tech per editor. Preserve existing IDs, history and current #11 cursor.",
+      "editor_instruction": "Sentinel_56135e7c6f288191a46d6c2f434db9c2"
+    }
+  ],
+  "category_scope": {
+    "32": "Reported engineering projects that clean up pollution, reuse or recycle materials, restore ecosystems, and deploy practical environmental technology. Use verifiable operating milestones and measured outcomes; distinguish material collected from material recycled, designed capacity from actual throughput, and pilots from commercial operations."
+  },
+  "category_terms": {
+    "32": {
+      "id": 793870602,
+      "slug": "environment-green-tech"
+    }
+  },
+  "authorized_jumps": [
+    {
+      "date": "2026-12-19",
+      "category_number": 32,
+      "category": "Environment & Green Tech",
+      "editor_instruction": "Sentinel_c023537a2a4c8191a1a8823e17dbc6a5",
+      "resume_category": {
+        "number": 11,
+        "name": "Programming"
+      },
+      "status": "authorized; no publication yet",
+      "rule": "Lead with #32, then resume existing #11–18. Do not rewind, skip, or count unrelated categories; reconcile #32 when the current cycle reaches its ordinary position."
     }
   ]
 }
