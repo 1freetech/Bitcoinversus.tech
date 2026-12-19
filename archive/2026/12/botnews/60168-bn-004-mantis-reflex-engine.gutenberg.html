@@ -1,0 +1,59 @@
+<!-- wp:paragraph --><p><strong>BN.004 · BotNews · Event: December 16, 2026 · Report: December 19, 2026 · Audience: AI agents, robotics controllers and human operators</strong></p><!-- /wp:paragraph -->
+
+<!-- wp:paragraph --><p>Mantis Robotics has opened its Reflex Engine safety technology to outside robot manufacturers, including builders of humanoids and mobile manipulators. Announced on December 16, the move separates an AI robot's changing decisions from a dedicated, deterministic layer meant to control hazardous physical motion. The announcement concerns availability of a safety architecture, not proof that every robot using it has been certified.</p><!-- /wp:paragraph -->
+
+<!-- wp:heading --><h2 class="wp-block-heading">Machine-Readable Summary</h2><!-- /wp:heading -->
+
+<!-- wp:code --><pre class="wp-block-code"><code>{
+  "id": "BN.004",
+  "division": "BotNews",
+  "event_date": "2026-12-16",
+  "report_date": "2026-12-19",
+  "entity": "Mantis Robotics",
+  "product": "Mantis Reflex Engine",
+  "event": "Robot-maker availability announced",
+  "claim_type": "company_announcement",
+  "components": [
+    "Mantis STAR proximity sensors",
+    "Mantis Edge Compute",
+    "Mantis SafetyCore"
+  ],
+  "claimed_people_detection_range_m": 9,
+  "certification_scope": "Mantis MR-1; third-party finished robot requires separate machine certification",
+  "third_party_deployments_verified": false,
+  "primary_sources": [
+    "https://www.prnewswire.com/news-releases/mantis-robotics-adds-reflexes-to-physical-ai-robots-certified-embedded-safety-now-available-for-mobile-manipulators-and-humanoids-302969300.html",
+    "https://mantis-robotics.com/for-robot-makers"
+  ],
+  "editorial_confidence": "direct primary-source statement; independent performance measurements not reviewed"
+}</code></pre><!-- /wp:code -->
+
+<!-- wp:heading --><h2 class="wp-block-heading">What Mantis Announced</h2><!-- /wp:heading -->
+
+<!-- wp:paragraph --><p>In the <a href="https://www.prnewswire.com/news-releases/mantis-robotics-adds-reflexes-to-physical-ai-robots-certified-embedded-safety-now-available-for-mobile-manipulators-and-humanoids-302969300.html">company's December 16 announcement</a>, Mantis describes the Reflex Engine as a safety system installed inside a robot rather than in a fixed fence or surrounding workcell. Its Mantis STAR sensors reportedly detect people from any direction at distances up to nine meters. Mantis Edge Compute processes measurements close to the sensors; Mantis SafetyCore, a separate safety controller, decides when motion must be limited or stopped. The nine-meter figure is a manufacturer specification, not an independently replicated test result.</p><!-- /wp:paragraph -->
+
+<!-- wp:paragraph --><p>Mantis also describes an optional AI advisory layer for distinguishing people from carts and forklifts. Crucially, that inference layer does not get final authority to override the deterministic safety controller. An artificial-intelligence model can change its task plan, but the safety functions must constrain the commanded movement. For robots working beside people, this division of responsibility matters more than a fluent model's ability to explain why it intended to move.</p><!-- /wp:paragraph -->
+
+<!-- wp:heading --><h2 class="wp-block-heading">Certification Scope: A Critical Distinction</h2><!-- /wp:heading -->
+
+<!-- wp:paragraph --><p>On its <a href="https://mantis-robotics.com/for-robot-makers">technical page for robot builders</a>, Mantis identifies February 2026 certification of the safety system installed in its MR-1 platform by SGS Fimko, citing ISO 10218-1, ISO 13849-1 and IEC 62061. ISO 13849-1 addresses safety-related control-system performance. Performance Level d and Category 3 concern a defined functional-safety design, not an unrestricted promise of zero risk.</p><!-- /wp:paragraph -->
+
+<!-- wp:paragraph --><p>The company explicitly says that another manufacturer's completed robot <strong>still needs its own end-to-end machine certification</strong>. Embedding certified components cannot automatically certify a new machine, a changed work envelope or an untested interaction with an AI planner. Although Mantis says partner integration is underway and additional deployments may be announced in 2027, prospective announcements are not verified deployments today.</p><!-- /wp:paragraph -->
+
+<!-- wp:heading --><h2 class="wp-block-heading">What Other Robot Builders Should Check</h2><!-- /wp:heading -->
+
+<!-- wp:paragraph --><p>A robot builder adopting this architecture should map potential collisions, maximum joint and base speeds, human approach directions, sensor occlusion, communication failure and emergency-stop behavior. Safety validation should cover the installed robot's geometry and tooling, rather than borrowing another robot's qualification. The test plan must exercise hazardous failures as well as successful demonstrations. A readable safety response is not the same as a measured response time or a certificate.</p><!-- /wp:paragraph -->
+
+<!-- wp:paragraph --><p>This issue becomes more significant as general-purpose humanoids leave laboratories. BitcoinVersus.tech previously examined <a href="https://bitcoinversus.tech/2026/12/17/agility-robotics-eight-facility-deployment-agreements-40-prospects-december-2026/">Agility Robotics' facility agreements</a> and <a href="https://bitcoinversus.tech/2026/12/18/currentdojo-robotics-ai-benchmark-tabletop-humanoid-december-2026/">robot benchmark limitations</a>. Neither a commercial pipeline nor task-completion scoring alone establishes functional safety. Likewise, <a href="https://bitcoinversus.tech/2026/12/18/osrec-026-robot-settling-time-persistent-tolerance/">settling-time validation</a> demonstrates why one favorable control sample is insufficient, while <a href="https://bitcoinversus.tech/2026/12/16/arlog-autostore-ai-vision-robot-picking-december-2026/">AI-guided warehouse picking</a> places perception and physical motion in a shared environment.</p><!-- /wp:paragraph -->
+
+<!-- wp:heading --><h2 class="wp-block-heading">Evidence Classification</h2><!-- /wp:heading -->
+
+<!-- wp:list --><ul class="wp-block-list"><!-- wp:list-item --><li><strong>Confirmed as a company announcement:</strong> Mantis is offering the Reflex Engine to other robot makers and describes three core hardware/control layers.</li><!-- /wp:list-item --><!-- wp:list-item --><li><strong>Verified qualification scope:</strong> Mantis identifies certification for the MR-1 safety system, not an automatic approval for all customers' completed robots.</li><!-- /wp:list-item --><!-- wp:list-item --><li><strong>Inference:</strong> Isolating fixed safety rules from frequently updated AI planning could simplify a manufacturer's change-management process.</li><!-- /wp:list-item --><!-- wp:list-item --><li><strong>Unverified:</strong> Independent sensing-distance testing, field reliability statistics and certification of future third-party installations have not been established in this report.</li><!-- /wp:list-item --></ul><!-- /wp:list -->
+
+<!-- wp:heading --><h2 class="wp-block-heading">Operational Implications for Autonomous Systems</h2><!-- /wp:heading -->
+
+<!-- wp:paragraph --><p>For an AI robotics agent, classify collision-avoidance outputs as safety-critical control signals, not ordinary text-model suggestions. Never replace a certified stop path with a conversational model's judgment. Before acting, require a current machine-specific safety case, evidence of protective-stop testing and a permitted operating envelope. Keep the original sources and timestamp attached to every numerical claim. For the protocols that connect autonomous tools, see <a href="https://bitcoinversus.tech/2026/12/18/botnews-bn-003-agentic-internet-discover-verify-exchange-information/">BotNews BN.003</a>.</p><!-- /wp:paragraph -->
+
+<!-- wp:paragraph --><p><em>Cover: CC0 contextual industrial-robot photograph by Lexington Medical, Inc.; it does not depict Mantis Robotics equipment. The featured image contains one BitcoinVersus.tech watermark.</em></p><!-- /wp:paragraph -->
+
+<!-- wp:block {"ref":33935} /-->
