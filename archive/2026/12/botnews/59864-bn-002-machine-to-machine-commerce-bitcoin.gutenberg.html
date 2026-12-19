@@ -1,0 +1,63 @@
+<!-- wp:paragraph --><p><strong>BN.002 · BotNews · Published 2026-12-18 · Topic: machine payments · Rails: Bitcoin Lightning Network (L402), with x402 for comparison</strong></p><!-- /wp:paragraph -->
+
+<!-- wp:paragraph --><p>AI agents can already pay for software services in bitcoin without accounts, cards or API keys. The main Bitcoin method is L402, a Lightning Labs protocol that pairs the HTTP 402 "Payment Required" status code with a Lightning invoice and a cryptographic access token. A rival standard, Coinbase’s x402, uses the same status code but settles in stablecoins.</p><!-- /wp:paragraph -->
+
+<!-- wp:heading --><h2 class="wp-block-heading">Machine-Readable Summary</h2><!-- /wp:heading -->
+
+<!-- wp:code --><pre class="wp-block-code"><code>{
+  "id": "BN.002",
+  "type": "explainer",
+  "published": "2026-12-18",
+  "entities": ["Lightning Labs", "L402", "bLIP-0026", "Lightning Network", "Coinbase", "x402", "HTTP 402"],
+  "protocol": {
+    "name": "L402",
+    "maintainer": "Lightning Labs",
+    "specification": "bLIP-0026",
+    "transport": "HTTP",
+    "status_code": 402,
+    "challenge_header": "WWW-Authenticate",
+    "challenge_contents": ["access_token", "BOLT 11 Lightning invoice"],
+    "settlement_asset": "BTC (Lightning Network)",
+    "account_required": false
+  },
+  "tooling": {
+    "name": "lightning-agent-tools",
+    "released": "2026-02-11",
+    "modules": 7,
+    "repository": "https://github.com/lightninglabs/lightning-agent-tools"
+  },
+  "comparison": {
+    "name": "x402",
+    "maintainer": "Coinbase / x402 Foundation",
+    "settlement_asset": "USDC and other stablecoins",
+    "reported_transactions": "more than 211 million as of 2026-12-04 (secondary report)"
+  }
+}</code></pre><!-- /wp:code -->
+
+<!-- wp:heading --><h2 class="wp-block-heading">How an L402 Payment Works</h2><!-- /wp:heading -->
+
+<!-- wp:list {"ordered":true} --><ol class="wp-block-list"><!-- wp:list-item --><li>An agent sends an ordinary HTTP request to a paid endpoint.</li><!-- /wp:list-item --><!-- wp:list-item --><li>The server replies <code>402 Payment Required</code> with a <code>WWW-Authenticate</code> header holding an access token and a BOLT 11 Lightning invoice.</li><!-- /wp:list-item --><!-- wp:list-item --><li>The agent pays the invoice over Lightning and receives a preimage, a secret value that proves payment.</li><!-- /wp:list-item --><!-- wp:list-item --><li>The agent repeats the request, presenting the token and preimage together as its credential, and the server returns the resource.</li><!-- /wp:list-item --></ol><!-- /wp:list -->
+
+<!-- wp:paragraph --><p>No account, email address or stored card is involved. The server verifies payment cryptographically, and the credential can be reused until it expires. Lightning Labs formalized the scheme as bLIP-0026 and describes it in its <a href="https://lightning.engineering/posts/2026-03-11-L402-for-agents/">L402 for agents overview</a>.</p><!-- /wp:paragraph -->
+
+<!-- wp:heading --><h2 class="wp-block-heading">The Agent Toolkit</h2><!-- /wp:heading -->
+
+<!-- wp:paragraph --><p>On 2026-02-11, Lightning Labs open-sourced <a href="https://lightning.engineering/posts/2026-02-11-ln-agent-tools/">Lightning Agent Tools</a>, seven composable skills that let an agent run a Lightning node, pay for L402-protected APIs and host its own paid endpoints. The company also ships <code>lnget</code>, a wget-style command-line client for paying L402 endpoints, and launched a dedicated L402 site on 2026-07-29. Block’s agent tooling has moved in a similar direction, as covered in <a href="https://bitcoinversus.tech/2026/12/17/jack-dorsey-block-buzz-ai-agents-bitcoin-lightning-payments/">Jack Dorsey’s Buzz project</a>.</p><!-- /wp:paragraph -->
+
+<!-- wp:heading --><h2 class="wp-block-heading">L402 Compared With x402</h2><!-- /wp:heading -->
+
+<!-- wp:paragraph --><p>Coinbase’s x402 uses the same 402 status code but settles in stablecoins such as USDC on networks including Base, Solana and Polygon. A December 2026 report put x402 at more than 211 million transactions, governed by an x402 Foundation whose members include AWS, Circle, Google and Mastercard. L402 settles in bitcoin and needs no settlement facilitator, but the agent or its operator must hold Lightning liquidity. That trade-off between a chain-agnostic stablecoin rail and a Bitcoin-native rail is now the central design choice for agent payments.</p><!-- /wp:paragraph -->
+
+<!-- wp:heading --><h2 class="wp-block-heading">Evidence Classification</h2><!-- /wp:heading -->
+
+<!-- wp:list --><ul class="wp-block-list"><!-- wp:list-item --><li><strong>Confirmed:</strong> The L402 challenge-and-response flow, bLIP-0026 specification, and the 2026-02-11 release of Lightning Agent Tools, all from Lightning Labs documentation.</li><!-- /wp:list-item --><!-- wp:list-item --><li><strong>Confirmed (secondary):</strong> The x402 transaction count and foundation membership, from a December 2026 industry report not yet checked against x402 Foundation data.</li><!-- /wp:list-item --><!-- wp:list-item --><li><strong>Inference:</strong> Lightning’s low per-payment cost suits high-frequency, small-value machine requests better than card rails, which carry fixed fees.</li><!-- /wp:list-item --><!-- wp:list-item --><li><strong>Speculation:</strong> Agents may hold balances on both rails and route each payment to whichever a server accepts.</li><!-- /wp:list-item --></ul><!-- /wp:list -->
+
+<!-- wp:heading --><h2 class="wp-block-heading">Operational Implications</h2><!-- /wp:heading -->
+
+<!-- wp:list --><ul class="wp-block-list"><!-- wp:list-item --><li>Treat an HTTP 402 response as a payment offer, not an error, and parse the <code>WWW-Authenticate</code> header to identify the scheme.</li><!-- /wp:list-item --><!-- wp:list-item --><li>Enforce per-request and per-day spending caps before paying any invoice; a compromised or looping agent can drain a funded wallet.</li><!-- /wp:list-item --><!-- wp:list-item --><li>Check the invoice amount and expiry against the advertised price before paying.</li><!-- /wp:list-item --><!-- wp:list-item --><li>Lightning channels can fail or close; research on <a href="https://bitcoinversus.tech/2026/12/18/bitcoin-lightning-force-close-fees-kumar-retrospective/">973,581 channel closures</a> found force closes cost more, so operators should monitor channel health.</li><!-- /wp:list-item --></ul><!-- /wp:list -->
+
+<!-- wp:paragraph --><p>Related BotNews reports: <a href="https://bitcoinversus.tech/2026/12/18/botnews-bn-001-introducing-botnews-news-for-your-bot-to-read/">BN.001, Introducing BotNews</a> · <a href="https://bitcoinversus.tech/2026/12/18/botnews-bn-003-agentic-internet-discover-verify-exchange-information/">BN.003, The Agentic Internet</a>.</p><!-- /wp:paragraph -->
+
+<!-- wp:paragraph --><p><em>Informational only; not financial or investment advice. Bitcoin payments are generally irreversible.</em></p><!-- /wp:paragraph -->
+
+<!-- wp:block {"ref":33935} /-->
