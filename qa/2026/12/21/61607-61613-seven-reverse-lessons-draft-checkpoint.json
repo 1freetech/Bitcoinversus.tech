@@ -1,0 +1,257 @@
+{
+  "schema": "bitcoinversus-seven-lesson-draft-checkpoint",
+  "date_pacific": "2026-12-21",
+  "policy": "Content Engineer v16.8 FULL",
+  "status": "DRAFTS VERIFIED — AWAITING SPECIFIC QA EXCEPTION AUTHORIZATION",
+  "rotation": {
+    "direction": "reverse",
+    "prior": "OSSolidity.017",
+    "prior_wordpress_id": 61435,
+    "subjects": [
+      "OSPHP.021",
+      "OSHTML.017",
+      "OSJavaScript.020",
+      "OSJava.025",
+      "OSGo.021",
+      "OSRust.023",
+      "OSC.020"
+    ],
+    "note": "Reconciled stale track_state next numbers against live WordPress. No cursor advancement until publication and archival."
+  },
+  "posts": [
+    {
+      "id": 61607,
+      "title": "OSPHP.021: array_intersect_key — Filter Records by an Approved Key Set",
+      "slug": "osphp-021-array-intersect-key-approved-key-set",
+      "status": "draft",
+      "preview": "https://bitcoinversus.tech/?p=61607&preview=true",
+      "featured_media": 61598,
+      "cover_url": "https://bitcoinversus.tech/wp-content/uploads/2026/12/osphp-021-array-intersect-key-approved-key-set-cover.webp",
+      "cover_sha256": "33fe927f44472019a13b8a3598b8ccbcfca87dd5fb21ec52aa196e4f18d83d5b",
+      "cover_dimensions": [
+        1200,
+        630
+      ],
+      "cover_single_watermark_verified_local": true,
+      "hosted_byte_match": true,
+      "exact_saved_body": false,
+      "subscriber_email_opt_out": true,
+      "automatic_social": false,
+      "internal_links": [
+        "https://bitcoinversus.tech/2026/12/19/osphp-020-array-filter-array-map-preserved-keys-transformed-values/",
+        "https://bitcoinversus.tech/2026/12/17/osphp-019-array-reduce-initial-state-running-totals-empty-inputs/",
+        "https://bitcoinversus.tech/2026/12/17/osphp-018-php-array-any-array-all-short-circuit-empty-inputs/",
+        "https://bitcoinversus.tech/2026/12/13/osphp-017-php-array_find-predicate-searches-nullable-results-and-matching-keys/"
+      ],
+      "videos": [
+        "https://www.youtube.com/watch?v=0DP7mkvisik",
+        "https://www.youtube.com/watch?v=C8ZFLq24g_A"
+      ],
+      "source": "https://www.php.net/manual/en/function.array-intersect-key.php",
+      "answer_count": 5,
+      "lab": "Expected output supplied; runtime verification outstanding"
+    },
+    {
+      "id": 61608,
+      "title": "OSHTML.017: requestSubmit() — Preserve Form Validation and Submitter Intent",
+      "slug": "oshtml-017-requestsubmit-form-validation-submitter",
+      "status": "draft",
+      "preview": "https://bitcoinversus.tech/?p=61608&preview=true",
+      "featured_media": 61594,
+      "cover_url": "https://bitcoinversus.tech/wp-content/uploads/2026/12/oshtml-017-requestsubmit-form-validation-submitter-cover.webp",
+      "cover_sha256": "d20c323056f3e669411de715f6d499f3324bcae98a99721c3b5936372a141e6a",
+      "cover_dimensions": [
+        1200,
+        630
+      ],
+      "cover_single_watermark_verified_local": true,
+      "hosted_byte_match": true,
+      "exact_saved_body": false,
+      "subscriber_email_opt_out": true,
+      "automatic_social": false,
+      "internal_links": [
+        "https://bitcoinversus.tech/2026/12/19/oshtml-016-constraint-validation-required-pattern-validitystate/",
+        "https://bitcoinversus.tech/2026/12/18/oshtml-015-select-optgroup-multiple-formdata-getall/",
+        "https://bitcoinversus.tech/2026/12/17/oshtml-014-fieldset-disabled-legend-form-data/",
+        "https://bitcoinversus.tech/2026/12/13/oshtml-013-html-output-semantic-calculation-results-and-form-associations/"
+      ],
+      "videos": [
+        "https://www.youtube.com/watch?v=TLkds5BJ-vA",
+        "https://www.youtube.com/watch?v=h5qqmE83Tes"
+      ],
+      "source": "https://developer.mozilla.org/en-US/docs/Web/API/HTMLFormElement/requestSubmit",
+      "answer_count": 5,
+      "lab": "Expected output supplied; runtime verification outstanding"
+    },
+    {
+      "id": 61609,
+      "title": "OSJavaScript.020: Set.intersection() — Compare Unique Identifiers and Result Order",
+      "slug": "osjavascript-020-set-intersection-unique-identifiers",
+      "status": "draft",
+      "preview": "https://bitcoinversus.tech/?p=61609&preview=true",
+      "featured_media": 61596,
+      "cover_url": "https://bitcoinversus.tech/wp-content/uploads/2026/12/osjavascript-020-set-intersection-unique-identifiers-cover.webp",
+      "cover_sha256": "c4e118d55490bcf0122518f96871130502da981c65948d66910e82fd1870ef93",
+      "cover_dimensions": [
+        1200,
+        630
+      ],
+      "cover_single_watermark_verified_local": true,
+      "hosted_byte_match": true,
+      "exact_saved_body": false,
+      "subscriber_email_opt_out": true,
+      "automatic_social": false,
+      "internal_links": [
+        "https://bitcoinversus.tech/2026/12/19/osjavascript-019-weakmap-object-keys-private-metadata-garbage-collection/",
+        "https://bitcoinversus.tech/2026/12/18/osjavascript-018-javascript-map-object-identity-missing-keys/",
+        "https://bitcoinversus.tech/2026/12/15/osjavascript-017-promise-race-timeout-cancellation/",
+        "https://bitcoinversus.tech/2026/12/13/osjavascript-016-promise-withresolvers-explicit-settlement-and-one-shot-events/"
+      ],
+      "videos": [
+        "https://www.youtube.com/watch?v=MGFO4PQmDPk",
+        "https://www.youtube.com/watch?v=O3eYXe_AMfk"
+      ],
+      "source": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Set/intersection",
+      "answer_count": 5,
+      "lab": "Node v24.24.0: [ 'p3', 'p1' ], 4"
+    },
+    {
+      "id": 61613,
+      "title": "OSJava.025: ExecutorCompletionService — Process Tasks in Completion Order",
+      "slug": "osjava-025-executorcompletionservice-completed-task-order",
+      "status": "draft",
+      "preview": "https://bitcoinversus.tech/?p=61613&preview=true",
+      "featured_media": 61600,
+      "cover_url": "https://bitcoinversus.tech/wp-content/uploads/2026/12/osjava-025-executorcompletionservice-completed-task-order-cover.webp",
+      "cover_sha256": "e834ef6cfdcf633e8e10d3e1b2c5d0ffa111db6ec737ae7317b70b38ee73a497",
+      "cover_dimensions": [
+        1200,
+        630
+      ],
+      "cover_single_watermark_verified_local": true,
+      "hosted_byte_match": true,
+      "exact_saved_body": false,
+      "subscriber_email_opt_out": true,
+      "automatic_social": false,
+      "internal_links": [
+        "https://bitcoinversus.tech/2026/12/19/osjava-024-completablefuture-cancellation-state-join-late-completion/",
+        "https://bitcoinversus.tech/2026/12/18/osjava-023-completablefuture-timeouts-fallbacks-isolated-copies/",
+        "https://bitcoinversus.tech/2026/12/15/osjava-022-completablefuture-exceptionally-error-recovery/",
+        "https://bitcoinversus.tech/2026/12/13/osjava-021-completablefuture-thencompose-chaining-dependent-asynchronous-operations/"
+      ],
+      "videos": [
+        "https://www.youtube.com/watch?v=YMF2mxTZBag",
+        "https://www.youtube.com/watch?v=4tkHG74tmeg"
+      ],
+      "source": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/ExecutorCompletionService.html",
+      "answer_count": 5,
+      "lab": "Expected output supplied; runtime verification outstanding"
+    },
+    {
+      "id": 61610,
+      "title": "OSGo.021: bufio.Reader.ReadSlice — Buffer Limits and Borrowed Bytes",
+      "slug": "osgo-021-bufio-readslice-buffer-limits-borrowed-bytes",
+      "status": "draft",
+      "preview": "https://bitcoinversus.tech/?p=61610&preview=true",
+      "featured_media": 61599,
+      "cover_url": "https://bitcoinversus.tech/wp-content/uploads/2026/12/osgo-021-bufio-readslice-buffer-limits-borrowed-bytes-cover.webp",
+      "cover_sha256": "89e38fe2ecb43f3794ac171fbb027eb7866c07c43a44024bbbe583f1d202334c",
+      "cover_dimensions": [
+        1200,
+        630
+      ],
+      "cover_single_watermark_verified_local": true,
+      "hosted_byte_match": true,
+      "exact_saved_body": false,
+      "subscriber_email_opt_out": true,
+      "automatic_social": false,
+      "internal_links": [
+        "https://bitcoinversus.tech/2026/12/19/osgo-020-bufio-reader-readstring-delimiters-final-records-io-eof/",
+        "https://bitcoinversus.tech/2026/12/18/osgo-019-bufio-scanner-line-limits-clean-eof-errors/",
+        "https://bitcoinversus.tech/2026/12/15/osgo-018-go-io-limitreader-bounded-input/",
+        "https://bitcoinversus.tech/2026/12/13/osgo-017-go-io-readfull-fixed-length-records-and-partial-reads/"
+      ],
+      "videos": [
+        "https://www.youtube.com/watch?v=9BGfjOMeLEc",
+        "https://www.youtube.com/watch?v=wx9lOuF6UrI"
+      ],
+      "source": "https://pkg.go.dev/bufio#Reader.ReadSlice",
+      "answer_count": 5,
+      "lab": "Expected output supplied; runtime verification outstanding"
+    },
+    {
+      "id": 61611,
+      "title": "OSRust.023: Result::map_err — Translate Error Types Without Losing Success Values",
+      "slug": "osrust-023-result-map-err-error-types-success-values",
+      "status": "draft",
+      "preview": "https://bitcoinversus.tech/?p=61611&preview=true",
+      "featured_media": 61597,
+      "cover_url": "https://bitcoinversus.tech/wp-content/uploads/2026/12/osrust-023-result-map-err-error-types-success-values-cover.webp",
+      "cover_sha256": "b59c624e246cbd4e16eebeacb20035b35e05a003f2b296773b3206270e15995b",
+      "cover_dimensions": [
+        1200,
+        630
+      ],
+      "cover_single_watermark_verified_local": true,
+      "hosted_byte_match": true,
+      "exact_saved_body": false,
+      "subscriber_email_opt_out": true,
+      "automatic_social": false,
+      "internal_links": [
+        "https://bitcoinversus.tech/2026/12/19/osrust-022-result-transpose-errors-option-nested-types/",
+        "https://bitcoinversus.tech/2026/12/18/osrust-021-option-transpose-optional-settings-parse-errors/",
+        "https://bitcoinversus.tech/2026/12/17/osrust-020-rust-checked-add-overflow-option/",
+        "https://bitcoinversus.tech/2026/12/13/osrust-019-rust-split_at_checked-safe-slice-boundaries-and-optional-results/"
+      ],
+      "videos": [
+        "https://www.youtube.com/watch?v=kHxjiTv8r18",
+        "https://www.youtube.com/watch?v=NBFH3BnCIvU"
+      ],
+      "source": "https://doc.rust-lang.org/std/result/enum.Result.html#method.map_err",
+      "answer_count": 5,
+      "lab": "Expected output supplied; runtime verification outstanding"
+    },
+    {
+      "id": 61612,
+      "title": "OSC.020: C fseek and ftell — Reposition a Binary File Stream",
+      "slug": "osc-020-fseek-ftell-binary-file-position",
+      "status": "draft",
+      "preview": "https://bitcoinversus.tech/?p=61612&preview=true",
+      "featured_media": 61595,
+      "cover_url": "https://bitcoinversus.tech/wp-content/uploads/2026/12/osc-020-fseek-ftell-binary-file-position-cover.webp",
+      "cover_sha256": "210d6e9b70e06001b4b921675387c9697f9b9607e41016980d0a9387ade362b4",
+      "cover_dimensions": [
+        1200,
+        630
+      ],
+      "cover_single_watermark_verified_local": true,
+      "hosted_byte_match": true,
+      "exact_saved_body": false,
+      "subscriber_email_opt_out": true,
+      "automatic_social": false,
+      "internal_links": [
+        "https://bitcoinversus.tech/2026/12/19/osc-019-feof-ferror-end-of-file-read-failures/",
+        "https://bitcoinversus.tech/2026/12/18/osc-018-fread-complete-records-clean-eof-truncated-reads/",
+        "https://bitcoinversus.tech/2026/12/15/osc-017-c-snprintf-bounded-string-formatting/",
+        "https://bitcoinversus.tech/2026/12/13/osc-016-c-strtol-validating-decimal-input-range-and-trailing-characters/"
+      ],
+      "videos": [
+        "https://www.youtube.com/watch?v=odtAH0yHUpo",
+        "https://www.youtube.com/watch?v=gLJOOhk6V10"
+      ],
+      "source": "https://en.cppreference.com/c/io/fseek",
+      "answer_count": 5,
+      "lab": "GCC 14.2.0 C11: byte=30 position=3"
+    }
+  ],
+  "exceptions": [
+    "Two distinct contextual videos per lesson rather than three; no separate native social embed or genuine body photograph.",
+    "Actual video playback and spoken-English verification outstanding.",
+    "Desktop/mobile responsiveness and wrapped code visual QA outstanding.",
+    "Five labs not runtime-tested; expected outputs accurately described as not executed.",
+    "Exhaustive historical cover perceptual comparison and prior-ten-source creator repetition audit incomplete."
+  ],
+  "observed_recovered_issue": "JAVA original code submission HTTP 406; revised simpler lab accepted, exact save verified.",
+  "publication": false,
+  "repository_final_sync": false
+}
