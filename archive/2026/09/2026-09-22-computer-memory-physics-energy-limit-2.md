@@ -1,0 +1,42 @@
+---
+post_id: 18322
+title: "How Close Can Computer Memory Get to Physics’ Energy Limit?"
+published: "2026-09-22T11:51:03"
+modified: "2026-09-22T11:51:03"
+canonical_url: "https://bitcoinversus.tech/2026/09/22/computer-memory-physics-energy-limit-2/"
+status: publish
+categories: [284207,3549,27318186]
+featured_media: 18320
+---
+
+<p class="wp-block-paragraph">Every bit stored in a computer is physical.</p>
+<p class="wp-block-paragraph">A zero or one may look abstract on a screen, but underneath the software it ultimately corresponds to a physical state that must be created, maintained or changed. That means computation has an energy cost—and physics places boundaries on how small that cost can become.</p>
+<p class="wp-block-paragraph">Researchers at the <a href="https://www.research.ed.ac.uk/en/publications/optimal-control-drives-ultrafast-and-energy-efficient-magnetizati/">University of Edinburgh</a> have developed a mathematical approach that could make magnetic switching substantially more energy efficient. Their peer-reviewed work in <em>Advanced Materials</em> applies <strong>optimal control theory</strong> to precisely shaped magnetic-field pulses. The simulations found switching energies up to two orders of magnitude lower than conventional field protocols, with optimized field amplitudes more than tenfold smaller; under favorable material parameters, the models reach low-femtojoule switching energies.</p>
+<p class="wp-block-paragraph">That makes the research especially interesting for the intersection of <a href="https://bitcoinversus.tech/category/theory/">theory</a>, computing hardware and <a href="https://bitcoinversus.tech/category/power-efficiency/">power efficiency</a>.</p>
+<h2 class="wp-block-heading">The Landauer Limit</h2>
+<p class="wp-block-paragraph">The theoretical foundation begins with an idea associated with physicist Rolf Landauer: information processing is constrained by thermodynamics.</p>
+<p class="wp-block-paragraph">In simplified terms, logically irreversible operations such as erasing a bit have a minimum possible energy cost related to temperature. That does <strong>not</strong> mean today&#8217;s processors operate at that minimum. Real devices generally consume far more energy because switching, moving data, operating memory and maintaining the surrounding system introduce additional losses.</p>
+<p class="wp-block-paragraph">The Landauer limit is therefore better understood as a physical floor than as a specification engineers can simply order from a semiconductor manufacturer. The magnetic-switching research asks a related engineering question: how much unnecessary energy can be removed from a physical state transition?</p>
+<h2 class="wp-block-heading">Optimization Instead of Brute Force</h2>
+<p class="wp-block-paragraph">Magnetic memory stores information using different magnetic states. Changing the stored bit requires changing that state.</p>
+<p class="wp-block-paragraph">Instead of simply applying a conventional switching pulse, researchers Mohammad H. Badarneh, PeiYu Cai and Elton J. G. Santos mathematically optimized how the magnetic field evolves over time. Their <a href="https://www.research.ed.ac.uk/en/publications/optimal-control-drives-ultrafast-and-energy-efficient-magnetizati/">published study</a> reports picosecond-scale uniform spin rotations in representative van der Waals magnetic systems and finds that carefully shaped fields can sharply reduce switching energy.</p>
+<p class="wp-block-paragraph">This is an important distinction. The theory is not proposing that information can be manipulated with zero energy. It is trying to identify a more efficient route between physical states.</p>
+<h2 class="wp-block-heading">Why Memory Efficiency Matters</h2>
+<p class="wp-block-paragraph">Processor efficiency receives enormous attention, particularly as AI accelerators become larger and more power hungry. But computation is not only arithmetic. Modern systems constantly move information between processors, caches, memory and storage.</p>
+<p class="wp-block-paragraph">As AI models and data-center workloads increase the volume of information being processed, the energy associated with memory operations becomes increasingly important. A highly efficient arithmetic unit cannot eliminate the cost of repeatedly moving and changing enormous quantities of data.</p>
+<p class="wp-block-paragraph">That is why advances in memory architecture belong in the same efficiency conversation as the processors covered in BitcoinVersus.tech&#8217;s <a href="https://bitcoinversus.tech/category/semiconductors/">Semiconductors</a> reporting.</p>
+<h2 class="wp-block-heading">The Big Efficiency Numbers Are Simulation Results</h2>
+<p class="wp-block-paragraph">There is an important boundary between the theory and commercial hardware.</p>
+<p class="wp-block-paragraph">The reported efficiency improvements come from computational modeling and optimal-control calculations. They do <strong>not</strong> mean today&#8217;s DRAM or MRAM can immediately be replaced by memory operating at a fundamental thermodynamic limit.</p>
+<p class="wp-block-paragraph">Real hardware introduces fabrication tolerances, thermal effects, control circuitry, signal delivery, reliability requirements and other energy costs. The research instead establishes a theoretical and computational route worth testing experimentally.</p>
+<h2 class="wp-block-heading">The Mathematics Could Extend Beyond Magnetic Fields</h2>
+<p class="wp-block-paragraph">The researchers also describe a broader design space in which optimized field-driven switching could complement or hybridize with current- and light-driven approaches. The <a href="https://www.research.ed.ac.uk/en/publications/optimal-control-drives-ultrafast-and-energy-efficient-magnetizati/">research paper</a> specifically compares the approach with spin-transfer-torque and spin-orbit-torque methods and argues that optimal control can make field-driven reversal competitive in some regimes.</p>
+<p class="wp-block-paragraph">The same University of Edinburgh research program is also investigating <a href="https://eng.ed.ac.uk/spads-cdt/studying/degrees/postgraduate-research/phd/magnetic-reservoir-based-energy-efficient">magnetic reservoir computing</a>, connecting spin dynamics, photonics and low-energy information processing for future neuromorphic and edge-computing systems.</p>
+<h2 class="wp-block-heading">The Bigger Theory</h2>
+<p class="wp-block-paragraph">For decades, computer performance improved partly by making electronic components smaller and faster.</p>
+<p class="wp-block-paragraph">The next phase of computing may require another dimension: making the physical transition underlying each operation more deliberate. Instead of asking only how small a device can become, engineers can ask how closely its physical behavior can approach the minimum energy required to accomplish the task.</p>
+<p class="wp-block-paragraph">That is where information theory, thermodynamics, semiconductor engineering and computing architecture begin to overlap.</p>
+<p class="wp-block-paragraph">Fundamental thermodynamic limits remain theoretical boundaries—not promises about the next generation of commercial memory. But research that reduces the modeled energy cost of real switching mechanisms helps reveal how much efficiency may still be hidden inside the physics of computation.</p>
+<p class="wp-block-paragraph"><a href="https://bitcoinversus.tech/"><strong><em>BitcoinVersus.Tech</em></strong></a> <strong><em>Editor&#8217;s Note:</em></strong><br><strong><em>We volunteer daily to ensure the credibility of the information on this platform is Verifiably True. If you would like to support to help further secure the integrity of our research initiatives, please donate here: 3C9o19EH5HSiwEPyCTmEKzxhNCbo2X6TTb</em></strong></p>
+<p class="wp-block-paragraph"><a href="https://x.com/1BitcoinVersus/status/1937006164555993338"><strong><em>https://x.com/1BitcoinVersus/status/1937006164555993338</em></strong></a></p>
+<p class="wp-block-paragraph">BitcoinVersus.tech is not a financial advisor. This media platform reports on financial subjects purely for informational purposes.</p>
