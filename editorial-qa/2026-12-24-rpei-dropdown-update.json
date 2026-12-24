@@ -1,0 +1,61 @@
+{
+  "date": "2026-12-24",
+  "type": "R-PEI universal dropdown refresh",
+  "chart": {
+    "media_id": 62156,
+    "url": "https://bitcoinversus.tech/wp-content/uploads/2026/12/R-PEI_2026-12-24.webp",
+    "sha256": "96911e41e95eca7cde0a773e38e56c9c893b60f0737394663424695e44988d5e",
+    "dimensions": [
+      1920,
+      1080
+    ],
+    "watermarks": 1,
+    "rolling_window": [
+      "2022-12-24",
+      "2026-12-24"
+    ],
+    "minimum_daily_close_usd": 16547.5,
+    "minimum_date": "2022-12-31",
+    "ath_usd": 126198.07,
+    "ath_date": "2025-10-06",
+    "spot_usd": 48615.9,
+    "spot_at": "2026-12-24T13:34:06Z",
+    "start_difficulty_T": 35.36,
+    "end_difficulty_T": 134.6761865731139,
+    "hardware_start_J_TH": 21.5,
+    "hardware_end_J_TH": 8.9,
+    "multiplier": 9.200830022249317,
+    "relative_usd": 152250.73479317056,
+    "gap_usd": 103634.83479317056,
+    "below_pct": 68.06852849278943,
+    "implied_hashrate_EHs": 964.0496948025309
+  },
+  "sources": [
+    "https://api.kraken.com/0/public/Ticker?pair=XBTUSD",
+    "https://api.exchange.coinbase.com/products/BTC-USD/candles?granularity=86400&start=2022-12-24T00:00:00Z&end=2023-01-05T00:00:00Z",
+    "https://www.statmuse.com/money/ask?q=bitcoin+price+12%2F31%2F2022+-+12%2F31%2F2022",
+    "https://forkast.news/bitcoin-mining-difficulty-rises-3-27-in-latest-adjustment/",
+    "https://strategy.mempool.space/block/00000000000000000000a52421e011bb36ce8e25fe19300ac50547cc96b337a0",
+    "https://bitcoinversus.tech/wp-content/uploads/2026/12/R-PEI_2026-12-23.webp"
+  ],
+  "method": "Prior approved R-PEI methodology; Pmin × D1/D0 × J0/J1. Earlier archived plotted values rounded, equally spaced observations; hardware ratings not fleet average; mathematical model, not price floor.",
+  "verification": {
+    "footer": "bsoj//footer",
+    "content_hash": "765bd3ca2f44",
+    "exact_readback": true,
+    "hosted_sha_match": true,
+    "public_homepage_expanded_loaded": [
+      1920,
+      1080
+    ],
+    "sitewide_views": [
+      "homepage",
+      "PEI category",
+      "news article",
+      "Bakelite lesson",
+      "search"
+    ],
+    "mobile_not_independently_tested": true
+  },
+  "distribution": "Dropdown only; no email or social distribution, no rotation cursor changes."
+}
