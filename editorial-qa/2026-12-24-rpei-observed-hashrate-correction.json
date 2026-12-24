@@ -1,0 +1,44 @@
+{
+  "date": "2026-12-24",
+  "supersedes": "editorial-qa/2026-12-24-rpei-dropdown-update.json",
+  "reason": "Editor flagged current observed hashrate near 849 EH/s. Earlier chart used 964.05 EH/s difficulty-implied at 600-second blocks, not observed network estimate. Preserve prior publication record; use observed current network estimate to recompute multiplier and model on each future daily refresh, retaining explicitly labeled established starting reference unless separately rebaselined.",
+  "observations": {
+    "current_hashrate_EHs": 849.9,
+    "hashrate_at": "2026-12-24T13:34:47Z",
+    "hashrate_source": "Live BitcoinVersus market ticker attributed to mempool.space; browser AX verified 849.9 EH/s at 13:34:47 UTC; subsequent browser showed 849.4 EH/s at 13:52:11 UTC.",
+    "start_reference_EHs": 253.1167393,
+    "start_reference_method": "35.36 T difficulty × 2^32 / 600; original reference",
+    "start_hardware_J_TH": 21.5,
+    "end_hardware_J_TH": 8.9,
+    "physical_price": 16547.5,
+    "spot": 48615.9,
+    "spot_at": "2026-12-24T13:34:06Z",
+    "multiplier": 8.111392471162203,
+    "relative_price": 134223.26691655655,
+    "gap": 85607.36691655655,
+    "below_percent": 63.77982661514016
+  },
+  "chart": {
+    "id": 62158,
+    "url": "https://bitcoinversus.tech/wp-content/uploads/2026/12/R-PEI_2026-12-24-observed-hashrate.webp",
+    "sha256": "ea4c448306f6239ab14ea2bf7fb8160ea449a4140bed07f2e67ad88b30f7aa2a",
+    "size": [
+      1920,
+      1080
+    ],
+    "watermark_count": 1,
+    "earlier_snapshots_preserved": true,
+    "method_change_noted": true
+  },
+  "qa": {
+    "footer_hash": "010b87f6e7f8",
+    "exact_readback": true,
+    "hosted_hash_verified": true,
+    "public_homepage_expanded": true,
+    "image_loaded": [
+      1920,
+      1080
+    ],
+    "no_other_content_changed": true
+  }
+}
