@@ -1,0 +1,489 @@
+{
+  "date": "2026-12-24",
+  "operation": "homepage_watermark_troubleshooting",
+  "request": "Cover marks disappear on listing but show on article",
+  "root_causes": [
+    {
+      "component": "WordPress global styles 1032",
+      "evidence": "Browser computed figure.wp-block-post-featured-image::after with absolute positioned black background, bad legacy wordpress.com image URL, z-index 5, width 24%; screenshot showed black rectangular overlay covering baked-in mark.",
+      "resolution": "Remove exactly that obsolete pseudo-element rule; preserve figure positioning and all unrelated CSS.",
+      "post_fix_browser": "43 dynamic featured-image figures: ::after content none, background image none; visible green original marks in same PEI and mining listing screenshot."
+    },
+    {
+      "component": "Homepage #45997",
+      "evidence": "16 serialized query post-featured-image blocks 16/9 and object-fit cover; 43 rendered query images cropped 1200×630 artwork.",
+      "resolution": "Replace only the 16 aspectRatio values with 40/21 and scale contain; exact WordPress readback and signed-out HTML 43 images contain."
+    }
+  ],
+  "cover_audit": {
+    "listings": 44,
+    "unique_cover_assets": 39,
+    "originals_downloaded": 39,
+    "actual_derivatives_loaded": 44,
+    "visual_originals_and_derivatives_reviewed": true,
+    "missing_watermark_count": 1,
+    "repairs": [
+      {
+        "post_id": 20000,
+        "old_media": 19999,
+        "new_media": 62190,
+        "old_original_preserved": true,
+        "source_asset": 34354,
+        "dimensions": [
+          1200,
+          630
+        ],
+        "sha256": "0442dc0c85e045a50fb67ca51837e7fc38442edc89e248e8c8ae99297de14bf4",
+        "hosted": "https://bitcoinversus.tech/wp-content/uploads/2026/12/nasa-moon-base-prism-homepage-watermark.webp",
+        "public_og_image_verified": true,
+        "original_art_preserved": true
+      }
+    ],
+    "remaining": "One right-aligned original PEI artwork mark retained because it is visible and the artwork was previously specifically approved. Other 38 original cover assets show a single mark; no unnecessary reuploads. Mobile actual viewport unverified; image aspect and CSS verified in desktop browser and public derivatives.",
+    "listing_images": [
+      {
+        "position": 1,
+        "media_id": 61974,
+        "display_dimensions": [
+          1200,
+          630
+        ],
+        "fit": null,
+        "link": "https://bitcoinversus.tech/2026/12/22/power-efficiency-theory-the-infrastructure-singularity-part-ii/"
+      },
+      {
+        "position": 2,
+        "media_id": 62111,
+        "display_dimensions": [
+          1024,
+          538
+        ],
+        "fit": "aspect-ratio:40/21;width:100%;object-fit:contain;",
+        "link": "https://bitcoinversus.tech/2026/12/24/artificial-neurons-vs-biological-neurons-ai-brain-spiking-computation/"
+      },
+      {
+        "position": 3,
+        "media_id": 62093,
+        "display_dimensions": [
+          300,
+          158
+        ],
+        "fit": "aspect-ratio:40/21;width:100%;object-fit:contain;",
+        "link": "https://bitcoinversus.tech/2026/12/24/flux-power-modular-high-frequency-forklift-charger-december-2026/"
+      },
+      {
+        "position": 4,
+        "media_id": 62094,
+        "display_dimensions": [
+          300,
+          158
+        ],
+        "fit": "aspect-ratio:40/21;width:100%;object-fit:contain;",
+        "link": "https://bitcoinversus.tech/2026/12/24/vitamin-shoppe-robust-ai-carter-robots-arizona-fulfillment-december-2026/"
+      },
+      {
+        "position": 5,
+        "media_id": 62086,
+        "display_dimensions": [
+          300,
+          158
+        ],
+        "fit": "aspect-ratio:40/21;width:100%;object-fit:contain;",
+        "link": "https://bitcoinversus.tech/2026/12/24/pjm-2029-2030-capacity-auction-reliability-shortfall-december-2026/"
+      },
+      {
+        "position": 6,
+        "media_id": 62082,
+        "display_dimensions": [
+          300,
+          158
+        ],
+        "fit": "aspect-ratio:40/21;width:100%;object-fit:contain;",
+        "link": "https://bitcoinversus.tech/2026/12/24/servicenow-ai-platform-cisa-exploited-vulnerability-patch-december-2026/"
+      },
+      {
+        "position": 7,
+        "media_id": 54626,
+        "display_dimensions": [
+          768,
+          403
+        ],
+        "fit": "aspect-ratio:40/21;width:100%;object-fit:contain;",
+        "link": "https://bitcoinversus.tech/2026/12/14/how-brok-bitcoin-ai-model-taproot-inscriptions-quantization-browser-inference/"
+      },
+      {
+        "position": 8,
+        "media_id": 59385,
+        "display_dimensions": [
+          768,
+          403
+        ],
+        "fit": "aspect-ratio:40/21;width:100%;object-fit:contain;",
+        "link": "https://bitcoinversus.tech/2026/12/18/coinbase-agentic-finance-brian-armstrong-ai-agent-accounts-december-2026/"
+      },
+      {
+        "position": 9,
+        "media_id": 62190,
+        "display_dimensions": [
+          768,
+          403
+        ],
+        "fit": "aspect-ratio:40/21;width:100%;object-fit:contain;",
+        "link": "https://bitcoinversus.tech/2026/10/02/nasa-moon-base-lava-tubes-ice-hazards-prism/"
+      },
+      {
+        "position": 10,
+        "media_id": 59350,
+        "display_dimensions": [
+          768,
+          403
+        ],
+        "fit": "aspect-ratio:40/21;width:100%;object-fit:contain;",
+        "link": "https://bitcoinversus.tech/2026/12/18/antminer-s21-pro-breakeven-6-cent-power-difficulty-december-2026/"
+      },
+      {
+        "position": 11,
+        "media_id": 59972,
+        "display_dimensions": [
+          768,
+          403
+        ],
+        "fit": "aspect-ratio:40/21;width:100%;object-fit:contain;",
+        "link": "https://bitcoinversus.tech/2026/12/19/behari-lal-engineering-machining-capacity-25-crore-december-2026/"
+      },
+      {
+        "position": 12,
+        "media_id": 61481,
+        "display_dimensions": [
+          768,
+          403
+        ],
+        "fit": "aspect-ratio:40/21;width:100%;object-fit:contain;",
+        "link": "https://bitcoinversus.tech/2026/12/05/power-efficiency-theory-yardstick-alien-civilization-thought-experiment/"
+      },
+      {
+        "position": 13,
+        "media_id": 61974,
+        "display_dimensions": [
+          768,
+          403
+        ],
+        "fit": "aspect-ratio:40/21;width:100%;object-fit:contain;",
+        "link": "https://bitcoinversus.tech/2026/12/22/power-efficiency-theory-the-infrastructure-singularity-part-ii/"
+      },
+      {
+        "position": 14,
+        "media_id": 61939,
+        "display_dimensions": [
+          768,
+          403
+        ],
+        "fit": "aspect-ratio:40/21;width:100%;object-fit:contain;",
+        "link": "https://bitcoinversus.tech/2026/12/22/power-efficiency-theory-the-infrastructure-singularity/"
+      },
+      {
+        "position": 15,
+        "media_id": 62061,
+        "display_dimensions": [
+          768,
+          403
+        ],
+        "fit": "aspect-ratio:40/21;width:100%;object-fit:contain;",
+        "link": "https://bitcoinversus.tech/2026/12/23/china-bans-bitcoin-again-mining-hardware-pools-ndrc-draft-december-2026/"
+      },
+      {
+        "position": 16,
+        "media_id": 61882,
+        "display_dimensions": [
+          768,
+          403
+        ],
+        "fit": "aspect-ratio:40/21;width:100%;object-fit:contain;",
+        "link": "https://bitcoinversus.tech/2026/12/23/nip-group-second-closing-3-03-ehs-bitcoin-mining-december-2026/"
+      },
+      {
+        "position": 17,
+        "media_id": 61877,
+        "display_dimensions": [
+          768,
+          403
+        ],
+        "fit": "aspect-ratio:40/21;width:100%;object-fit:contain;",
+        "link": "https://bitcoinversus.tech/2026/12/23/bitaxe-axeos-dependabot-github-actions-npm-proposal-december-2026/"
+      },
+      {
+        "position": 18,
+        "media_id": 62111,
+        "display_dimensions": [
+          768,
+          403
+        ],
+        "fit": "aspect-ratio:40/21;width:100%;object-fit:contain;",
+        "link": "https://bitcoinversus.tech/2026/12/24/artificial-neurons-vs-biological-neurons-ai-brain-spiking-computation/"
+      },
+      {
+        "position": 19,
+        "media_id": 62026,
+        "display_dimensions": [
+          768,
+          403
+        ],
+        "fit": "aspect-ratio:40/21;width:100%;object-fit:contain;",
+        "link": "https://bitcoinversus.tech/2026/12/23/hcltech-amd-ai-factory-hub-chennai-december-2026/"
+      },
+      {
+        "position": 20,
+        "media_id": 62038,
+        "display_dimensions": [
+          768,
+          403
+        ],
+        "fit": "aspect-ratio:40/21;width:100%;object-fit:contain;",
+        "link": "https://bitcoinversus.tech/2026/12/23/anthropic-claude-opus-sonnet-5-6-3d-builds-december-2026/"
+      },
+      {
+        "position": 21,
+        "media_id": 62010,
+        "display_dimensions": [
+          768,
+          403
+        ],
+        "fit": "aspect-ratio:40/21;width:100%;object-fit:contain;",
+        "link": "https://bitcoinversus.tech/2026/12/23/maine-data-center-advisory-council-jay-mill-december-2026/"
+      },
+      {
+        "position": 22,
+        "media_id": 61747,
+        "display_dimensions": [
+          768,
+          403
+        ],
+        "fit": "aspect-ratio:40/21;width:100%;object-fit:contain;",
+        "link": "https://bitcoinversus.tech/2026/12/21/aggreko-introduces-ups-rental-fleet-for-north-american-data-center-operators/"
+      },
+      {
+        "position": 23,
+        "media_id": 61682,
+        "display_dimensions": [
+          768,
+          403
+        ],
+        "fit": "aspect-ratio:40/21;width:100%;object-fit:contain;",
+        "link": "https://bitcoinversus.tech/2026/12/21/digi-power-x-1716m-ai-inference-16mw-it-power-december-2026/"
+      },
+      {
+        "position": 24,
+        "media_id": 62086,
+        "display_dimensions": [
+          768,
+          403
+        ],
+        "fit": "aspect-ratio:40/21;width:100%;object-fit:contain;",
+        "link": "https://bitcoinversus.tech/2026/12/24/pjm-2029-2030-capacity-auction-reliability-shortfall-december-2026/"
+      },
+      {
+        "position": 25,
+        "media_id": 62085,
+        "display_dimensions": [
+          768,
+          403
+        ],
+        "fit": "aspect-ratio:40/21;width:100%;object-fit:contain;",
+        "link": "https://bitcoinversus.tech/2026/12/24/sonnedix-bondalti-102-gwh-renewable-power-iberia-december-2026/"
+      },
+      {
+        "position": 26,
+        "media_id": 62144,
+        "display_dimensions": [
+          768,
+          403
+        ],
+        "fit": "aspect-ratio:40/21;width:100%;object-fit:contain;",
+        "link": "https://bitcoinversus.tech/2026/12/22/sorsogon-philippines-ocean-thermal-resource-screening-december-2026/"
+      },
+      {
+        "position": 27,
+        "media_id": 62007,
+        "display_dimensions": [
+          768,
+          403
+        ],
+        "fit": "aspect-ratio:40/21;width:100%;object-fit:contain;",
+        "link": "https://bitcoinversus.tech/2026/12/23/emass-ecs-dot-22-production-layout-edge-ai-december-2026/"
+      },
+      {
+        "position": 28,
+        "media_id": 61744,
+        "display_dimensions": [
+          768,
+          403
+        ],
+        "fit": "aspect-ratio:40/21;width:100%;object-fit:contain;",
+        "link": "https://bitcoinversus.tech/2026/12/21/infineon-and-resonac-extend-supply-agreement-for-200-millimeter-silicon-carbide-epitaxy/"
+      },
+      {
+        "position": 29,
+        "media_id": 61563,
+        "display_dimensions": [
+          768,
+          403
+        ],
+        "fit": "aspect-ratio:40/21;width:100%;object-fit:contain;",
+        "link": "https://bitcoinversus.tech/2026/12/20/intel-germanium-nanoribbon-transistor-gate-reliability-iedm-december-2026/"
+      },
+      {
+        "position": 30,
+        "media_id": 61886,
+        "display_dimensions": [
+          768,
+          403
+        ],
+        "fit": "aspect-ratio:40/21;width:100%;object-fit:contain;",
+        "link": "https://bitcoinversus.tech/2026/12/23/ositc-028-get-winevent-filterhashtable-source-filtering/"
+      },
+      {
+        "position": 31,
+        "media_id": 61884,
+        "display_dimensions": [
+          768,
+          403
+        ],
+        "fit": "aspect-ratio:40/21;width:100%;object-fit:contain;",
+        "link": "https://bitcoinversus.tech/2026/12/23/oshms-015-bakelite-thermosetting-phenolic-resin/"
+      },
+      {
+        "position": 32,
+        "media_id": 61752,
+        "display_dimensions": [
+          768,
+          403
+        ],
+        "fit": "aspect-ratio:40/21;width:100%;object-fit:contain;",
+        "link": "https://bitcoinversus.tech/2026/12/21/how-mobile-drivers-license-systems-separate-identity-verification-from-data-collection/"
+      },
+      {
+        "position": 33,
+        "media_id": 62134,
+        "display_dimensions": [
+          768,
+          403
+        ],
+        "fit": "aspect-ratio:40/21;width:100%;object-fit:contain;",
+        "link": "https://bitcoinversus.tech/2026/12/22/nasa-excite-balloon-launch-127000-feet-antarctica-december-2026/"
+      },
+      {
+        "position": 34,
+        "media_id": 61757,
+        "display_dimensions": [
+          768,
+          403
+        ],
+        "fit": "aspect-ratio:40/21;width:100%;object-fit:contain;",
+        "link": "https://bitcoinversus.tech/2026/12/21/crew-13-dragon-moves-to-a-different-space-station-docking-port/"
+      },
+      {
+        "position": 35,
+        "media_id": 62111,
+        "display_dimensions": [
+          768,
+          403
+        ],
+        "fit": "aspect-ratio:40/21;width:100%;object-fit:contain;",
+        "link": "https://bitcoinversus.tech/2026/12/24/artificial-neurons-vs-biological-neurons-ai-brain-spiking-computation/"
+      },
+      {
+        "position": 36,
+        "media_id": 61758,
+        "display_dimensions": [
+          768,
+          403
+        ],
+        "fit": "aspect-ratio:40/21;width:100%;object-fit:contain;",
+        "link": "https://bitcoinversus.tech/2026/12/21/researchers-use-a-physical-state-change-to-control-secretion-from-artificial-cells/"
+      },
+      {
+        "position": 37,
+        "media_id": 62111,
+        "display_dimensions": [
+          768,
+          403
+        ],
+        "fit": "aspect-ratio:40/21;width:100%;object-fit:contain;",
+        "link": "https://bitcoinversus.tech/2026/12/24/artificial-neurons-vs-biological-neurons-ai-brain-spiking-computation/"
+      },
+      {
+        "position": 38,
+        "media_id": 61879,
+        "display_dimensions": [
+          768,
+          403
+        ],
+        "fit": "aspect-ratio:40/21;width:100%;object-fit:contain;",
+        "link": "https://bitcoinversus.tech/2026/12/23/alice-bob-shor-cuts-logical-qubit-resource-estimates-december-2026/"
+      },
+      {
+        "position": 39,
+        "media_id": 62186,
+        "display_dimensions": [
+          768,
+          403
+        ],
+        "fit": "aspect-ratio:40/21;width:100%;object-fit:contain;",
+        "link": "https://bitcoinversus.tech/2026/12/24/top-seven-sports-analysts-who-played-professionally/"
+      },
+      {
+        "position": 40,
+        "media_id": 62137,
+        "display_dimensions": [
+          768,
+          403
+        ],
+        "fit": "aspect-ratio:40/21;width:100%;object-fit:contain;",
+        "link": "https://bitcoinversus.tech/2026/12/22/whoop-sky-soccer-saturday-wearable-recovery-analytics-december-2026/"
+      },
+      {
+        "position": 41,
+        "media_id": 61764,
+        "display_dimensions": [
+          768,
+          403
+        ],
+        "fit": "aspect-ratio:40/21;width:100%;object-fit:contain;",
+        "link": "https://bitcoinversus.tech/2026/12/21/naraka-bladepoint-plans-client-resource-optimization-to-reduce-installed-game-size/"
+      },
+      {
+        "position": 42,
+        "media_id": 61636,
+        "display_dimensions": [
+          768,
+          403
+        ],
+        "fit": "aspect-ratio:40/21;width:100%;object-fit:contain;",
+        "link": "https://bitcoinversus.tech/2026/12/21/steamos-3-10-3-preview-legion-go-2-msi-claw-a8-december-2026/"
+      },
+      {
+        "position": 43,
+        "media_id": 62136,
+        "display_dimensions": [
+          768,
+          403
+        ],
+        "fit": "aspect-ratio:40/21;width:100%;object-fit:contain;",
+        "link": "https://bitcoinversus.tech/2026/12/22/berlin-digital-phonograph-music-on-demand-museum-sound-december-2026/"
+      },
+      {
+        "position": 44,
+        "media_id": 61762,
+        "display_dimensions": [
+          768,
+          403
+        ],
+        "fit": "aspect-ratio:40/21;width:100%;object-fit:contain;",
+        "link": "https://bitcoinversus.tech/2026/12/21/googles-lyria-4-moves-ai-music-production-toward-editable-creative-workflows/"
+      }
+    ]
+  },
+  "preventive_rule": "Never overlay a second site watermark on featured images. Preserve entire image in listing and thumbnail; verify actual computed CSS/pseudo elements and image derivatives in addition to original asset pixels. Audit missing original marks separately.",
+  "next": "Hourly newest-to-oldest watermark patrol at :20 Pacific; first run Dec24 09:20; inspect homepage current covers and latest 25 then record descending historical checkpoint.",
+  "no_other_changes": true
+}
