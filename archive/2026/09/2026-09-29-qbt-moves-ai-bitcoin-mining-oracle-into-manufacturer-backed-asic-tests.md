@@ -1,0 +1,34 @@
+---
+post_id: 19415
+title: "QBT Moves AI Bitcoin Mining Oracle Into Manufacturer-Backed ASIC Tests"
+published: "2026-09-29T16:16:11"
+modified: "2026-12-12T15:06:46"
+canonical_url: "https://bitcoinversus.tech/2026/09/29/qbt-moves-ai-bitcoin-mining-oracle-into-manufacturer-backed-asic-tests/"
+status: publish
+categories: [12374,57414501,284207]
+featured_media: 19414
+---
+
+<p>Quantum Blockchain Technologies says its Method C AI Oracle has crossed an important boundary in Bitcoin mining research: from laboratory validation into live testing with hardware and data supplied by an unnamed ASIC manufacturer.</p>
+<h2>Manufacturer data changes the test</h2>
+<p><a href="https://news.cision.com/quantum-blockchain-technologies-plc/r/interim-results%2Cc4401247">The company&#8217;s September 28 interim results</a> say a mining rig and Mining Development Kit arrived in March under a nondisclosure agreement. QBT&#8217;s University of Milan team then built an operational environment linking the manufacturer&#8217;s MDK to QBT servers and collecting structured ASIC operating data.</p>
+<p>That distinction matters. A model trained against simulations or a hobby-class board is useful for research, but commercial mining hardware has its own operating system, job structure, ASIC behavior and control path. QBT says the first AI Oracles trained on the manufacturer&#8217;s own dataset were generated in July, with testing through August showing what it describes as a consistent advantage over traditional mining across the evaluated time intervals.</p>
+<p><a href="https://asic.tools/en/news/qbt-interim-results-ai-oracle-asic-testing-2026/">Independent technical analysis</a> of the update emphasizes the same limitation QBT itself acknowledges: the company still needs a larger dataset, model compression and additional validation before Method C is ready for commercial deployment.</p>
+<h2>Method C tries to choose work before SHA-256 does it</h2>
+<p>Traditional Bitcoin ASICs are designed to evaluate enormous numbers of candidate hashes as quickly and efficiently as possible. Method C attempts to add a predictive layer ahead of that process, assessing incoming mining-job parameters and selecting candidates the model considers more promising before they reach the SHA-256 execution path.</p>
+<p>The following English-language interview with QBT CEO Francesco Gardin explains the Method C concept and its AI Oracle architecture. It predates the new manufacturer-backed tests, so its performance claims should be treated as earlier company-reported laboratory results rather than evidence of the September milestone.</p>
+<figure class="wp-block-embed is-type-video is-provider-youtube wp-block-embed-youtube"><div class="wp-block-embed__wrapper">
+<span class="embed-youtube" style="text-align:center; display: block;"><iframe loading="lazy" class="youtube-player" title="YouTube video player" width="640" height="360" src="https://www.youtube.com/embed/vJ6NvD3utZc?version=3&#038;rel=1&#038;showsearch=0&#038;showinfo=1&#038;iv_load_policy=1&#038;fs=1&#038;hl=en-US&#038;autohide=2&#038;wmode=transparent" allowfullscreen="true" style="border:0;" sandbox="allow-scripts allow-same-origin allow-popups allow-presentation allow-popups-to-escape-sandbox"></iframe></span>
+</div><figcaption class="wp-element-caption"><em>QBT CEO Francesco Gardin explains the Method C AI Oracle concept and the company&#8217;s earlier laboratory work before the project moved into manufacturer-backed ASIC testing.</em></figcaption></figure>
+<p>BitcoinVersus.tech has been following how software is moving deeper into the mining stack. <a href="https://bitcoinversus.tech/2026/09/27/braiins-os-26-09-1-fixes-t5-sensor-mining-pauses/">Braiins OS 26.09.1</a> showed how firmware can alter miner behavior around sensors and downtime, while <a href="https://bitcoinversus.tech/2026/09/27/bitaxe-pool-adds-encrypted-stratum-v2-mining-through-axeos/">Bitaxe Pool&#8217;s Stratum V2 work</a> demonstrated changes to the job-delivery layer. Method C goes further by attempting to influence which candidate work gets hashed.</p>
+<h2>The ASIC manufacturer remains unnamed</h2>
+<p>QBT has not identified the manufacturer because of its NDA. That means the precise ASIC architecture, nominal efficiency and commercial product family cannot be independently matched to the reported results. The company says data from the new platform also differed substantially from its earlier Bitaxe Gamma dataset, requiring the team to retarget its machine-learning objectives.</p>
+<p>This is also why the latest update is more significant than simply reporting another percentage improvement. The real test for an AI-assisted mining method is whether it survives the move from controlled experiments into the timing, firmware and data constraints of production-class ASIC hardware.</p>
+<p>BitcoinVersus.tech recently covered <a href="https://bitcoinversus.tech/2026/09/27/bitmains-8-9-j-th-s23-xp-hydro-nears-november-shipments/">BITMAIN&#8217;s 8.9 J/TH S23 XP Hydro</a>, illustrating how aggressively conventional ASIC efficiency continues to improve. Any software approach such as Method C ultimately has to create an advantage on top of hardware that is already highly optimized for double-SHA-256 execution.</p>
+<h2>Commercial deployment is not here yet</h2>
+<p>QBT says its current work is focused on improving predictive performance, compressing the Oracle so it can run closer to mining hardware and expanding the training dataset. The interim report explicitly says further validation is required before commercial deployment.</p>
+<p>That makes the September update a development milestone, not proof that miners can install Method C today or that it will deliver a specific efficiency gain in a production fleet. What has changed is the quality of the test environment: QBT is now working against manufacturer-supplied hardware and operational data rather than relying exclusively on laboratory simulations and earlier platforms.</p>
+<p><strong>BitcoinVersus.Tech Editor&#8217;s Note:</strong> QBT&#8217;s reported advantage is a company-reported R&amp;D result. The ASIC manufacturer is unnamed, exact comparative performance data have not been independently reproduced, and QBT says additional validation is required before commercial deployment.</p>
+<p>Support independent Bitcoin mining and ASIC reporting: 3C9o19EH5HSiwEPyCTmEKzxhNCbo2X6TTb</p>
+<p class="wp-block-paragraph"><em><a href="https://x.com/BitcoinVersus/status/1948430228124586438">BitcoinVersus.tech coverage</a></em></p>
+<p><em>BitcoinVersus.tech is not a financial advisor. This media platform reports on financial subjects purely for informational purposes.</em></p>
