@@ -1,0 +1,143 @@
+{
+  "date": "2026-12-25",
+  "type": "R-PEI universal dropdown refresh",
+  "supersedes": "editorial-qa/2026-12-24-rpei-observed-hashrate-correction.json",
+  "rolling_window": [
+    "2022-12-25",
+    "2026-12-25"
+  ],
+  "method": "Retrospective R4=P0×((1+p)/(1−e))^4=P0×(H1/H0)×(J0/J1); no awareness lag. Canonical composite and baseline preserved. Start H0 is archived 35.36 T difficulty-implied 600 s reference; H1 is mempool.space estimated current observed rate, not the same estimator. Historical daily observed rate 156.424 EH/s Dec25 2022 is volatile and not comparable to live currentHashrate. No silent rebase.",
+  "observations": {
+    "spot": 49309.8,
+    "hashrate": 844.3540444024784,
+    "reference": 253.1167393,
+    "p0": 16547.5,
+    "ath": 126198.07,
+    "p": 0.35145294872659916,
+    "e": 0.19788269369537637,
+    "multiplier": 8.058462217627508,
+    "relative": 133347.40354619117,
+    "gap": 84037.60354619117,
+    "below_percent": 63.02155220973671,
+    "sha256": "8eb824f120a974f16c94a29196d6d7f750130fbf495c378fc1fa46e6e158ba4c",
+    "archived_plot": {
+      "dates": [
+        "Dec 25\n2022",
+        "Nov 2023",
+        "Nov 2024",
+        "Nov 2025",
+        "Nov 25\n2026",
+        "Dec 3",
+        "Dec 4",
+        "Dec 16",
+        "Dec 17",
+        "Dec 18",
+        "Dec 19",
+        "Dec 20",
+        "Dec 21",
+        "Dec 22",
+        "Dec 23",
+        "Dec 24",
+        "Dec 25\n2026"
+      ],
+      "pei": [
+        16547.5,
+        35600,
+        69500,
+        147000,
+        139000,
+        149900,
+        149900,
+        139100,
+        156200,
+        156200,
+        151200,
+        152200,
+        152300,
+        152251,
+        152251,
+        134223.2669,
+        133347.40354619117
+      ],
+      "spot": [
+        16841.99,
+        37800,
+        93000,
+        87300,
+        60400,
+        52800,
+        51100,
+        43500,
+        45500,
+        45700,
+        46900,
+        46500,
+        45131.8,
+        45378.2,
+        46368.9,
+        48615.9,
+        49309.8
+      ]
+    },
+    "hashrate_at": "2026-12-25T17:44:41.596267Z",
+    "spot_at": "2026-12-25T17:44:37.957338Z",
+    "minimum_date": "2022-12-31",
+    "ath_date": "2025-10-06",
+    "start_difficulty_T": 35.36,
+    "start_hardware_rating_JTH": 21.5,
+    "end_hardware_rating_JTH": 8.9,
+    "efficiency_basis": "Manufacturer-rated ASIC examples; not actual fleet average."
+  },
+  "market_cross_check": {
+    "coinbase_complete_days": 1461,
+    "expected_days": 1461,
+    "low_date": "2022-12-31",
+    "low_daily_close": 16530.35,
+    "high_date": "2025-10-06",
+    "intraday_high": 126296,
+    "relationship": "Coinbase exchange-specific values corroborate dates, not exact composite figures. StatMuse and CoinMarketCap figures preserved from established method."
+  },
+  "sources": [
+    "https://api.kraken.com/0/public/Ticker?pair=XBTUSD",
+    "https://mempool.space/api/v1/mining/hashrate/1w",
+    "https://mempool.space/api/v1/mining/hashrate/5y",
+    "https://www.statmuse.com/money/ask?q=bitcoin+price+12%2F31%2F2022+-+12%2F31%2F2022",
+    "https://coinmarketcap.com/currencies/bitcoin/?market=spot",
+    "https://api.exchange.coinbase.com/products/BTC-USD/candles",
+    "https://support.bitmain.com/hc/en-us/articles/8906244096409-S19-XP-Specifications",
+    "https://shop.bitmain.com/product/detail?pid=00020260920224044761mCoy4kNK06C3",
+    "https://bitcoinversus.tech/wp-content/uploads/2026/12/R-PEI_2026-12-24-observed-hashrate.webp"
+  ],
+  "chart": {
+    "id": 62499,
+    "url": "https://bitcoinversus.tech/wp-content/uploads/2026/12/R-PEI_2026-12-25.webp",
+    "sha256": "8eb824f120a974f16c94a29196d6d7f750130fbf495c378fc1fa46e6e158ba4c",
+    "size": [
+      1920,
+      1080
+    ],
+    "bytes": 216062,
+    "watermark_count": 1,
+    "canonical_watermark_id": 34354,
+    "library_id": "libfile_9fbcecfece088191b762a7ac707a61c4",
+    "prior_snapshot_preserved": true,
+    "visual_inspection_pass": true
+  },
+  "qa": {
+    "footer": "bsoj//footer",
+    "old_hash": "010b87f6e7f8",
+    "new_hash": "cf2d19735075",
+    "exact_readback": true,
+    "only_existing_rpei_script_changed": true,
+    "hosted_hash_match": true,
+    "live_browser": {
+      "cache_busted_homepage": "Expanded, exact chart loaded 1920×1080, $133,347 and Dec 25 caption, no overlapping labels",
+      "ordinary_homepage": "Cached page missing entire ticker on two independent checks; cache-busted page restores plugin and snapshot, plugin active. No broad purge/settings change.",
+      "category": "Live dropdown exact URL/value",
+      "post": "Live dropdown exact URL/value",
+      "search": "Live dropdown exact URL/value"
+    },
+    "mobile_not_independently_tested": true
+  },
+  "distribution": "Dropdown only; no news post, social share, subscriber email, or rotation changes."
+}
