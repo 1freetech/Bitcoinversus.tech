@@ -37,8 +37,8 @@
     "Environment & Green Tech"
   ],
   "next_category": {
-    "number": 11,
-    "name": "Programming"
+    "number": 12,
+    "name": "Cybersecurity"
   },
   "history": [
     {
@@ -15324,6 +15324,103 @@
         "CachyOS independent technical YouTube video, no exact official company video found; company is open-source project, source announcement directly embedded on Reddit.",
         "3 eligible Jetpack shares queued, actual delivery not yet verified."
       ]
+    },
+    {
+      "category_number": 11,
+      "category": "Programming",
+      "wordpress_id": 62815,
+      "title": "Ruby 4.1 Cuts 16-Worker JSON Parsing Time From 8.27 to 0.96 Seconds",
+      "url": "https://bitcoinversus.tech/2026/12/26/ruby-4-1-ractor-local-garbage-collection-zjit-december-2026/",
+      "published_site_time": "2026-12-26T09:38:29",
+      "status": "PUBLISHED WITH OPEN DEFECTS",
+      "archive": "editorial/published/2026-12-26-ascending-11-ruby-4-1-62815.json",
+      "archive_blob": "d4398979cdea213c8c7cd51bb10ebfabc9239944",
+      "archive_commits": {
+        "1freetech/Bitcoinversus.tech": "3b0bd914d6620ae7fb316c1e7f4de8cbf813e57b",
+        "1freetech/TechCert": "bf4a8a47aee333b6009b86181cc35d8efc47413f",
+        "1freetech/opencert.tech": "4f39eb041677df296ac49f68248070b97942474e"
+      },
+      "archive_exact_readback": true,
+      "editor_authorization": "Standing Dec23 WordPress permission through Dec31; Dec24 hourly publication and social sharing",
+      "verification": {
+        "wordpress": "publish",
+        "exact_saved_content": true,
+        "public_http": 200,
+        "canonical_h1_og": true,
+        "internal_links_200": 4,
+        "images_decoded": true,
+        "cover_render": [
+          676,
+          355
+        ],
+        "body_render": [
+          676,
+          821
+        ],
+        "chart_render": [
+          676,
+          405
+        ],
+        "viewport": [
+          1363,
+          936
+        ],
+        "youtube_oembed_200": true,
+        "youtube_iframe_dimensions": [
+          676,
+          380
+        ],
+        "youtube_exact_title": true,
+        "youtube_play_control": true,
+        "reddit_oembed_200": true,
+        "native_reddit_iframe": true,
+        "reddit_iframe_dimensions": [
+          640,
+          240
+        ],
+        "one_watermark_each": true,
+        "cover_1200x630": true,
+        "hosted_exact_sha": true,
+        "manual_playback": "suspended",
+        "subscriber_email_disabled": true,
+        "social_queued": 3,
+        "smartchart": {
+          "format": 100,
+          "id": "line",
+          "manifest_sha": "05e42bf424a60e4074a7b581d7561a6461947b0e",
+          "reviewed_count": 120,
+          "workers": [
+            1,
+            2,
+            4,
+            8,
+            16
+          ],
+          "ruby40": [
+            0.46,
+            0.68,
+            1.2,
+            2.72,
+            8.27
+          ],
+          "ruby41": [
+            0.49,
+            0.53,
+            0.53,
+            0.6,
+            0.96
+          ],
+          "speedup_16": 8.614583333333334,
+          "unit": "seconds, 20000 documents per worker, x86-64 Linux, 16 logical CPUs, JSON 3.3.2, median 5 runs",
+          "source": "December 25 Ruby release",
+          "rationale": "log2 x-axis doubling worker counts, comparative line plot of measured timings; no bar chart needed"
+        }
+      },
+      "authorized_exceptions": [
+        "Mobile viewport and exhaustive historic perceptual image comparison untested; desktop assets visually verified.",
+        "Reddit native linked discussion authentic; other platform search found no equally relevant individual post.",
+        "3 social shares queued; actual delivery not yet verified."
+      ]
     }
   ],
   "rule": "Advance independently after verified publication and required archival; traverse the canonical sequence in ascending order #0 → #32 → #0. Do not modify descending cursor.",
@@ -15335,19 +15432,19 @@
     "Independent signed-out access"
   ],
   "last_confirmed_publication": {
-    "category_number": 10,
-    "category": "Linux, Windows & Software",
-    "wordpress_id": 62804,
-    "title": "CachyOS Expands Into Linux Servers With CPU-Optimized Cloud Images",
-    "url": "https://bitcoinversus.tech/2026/12/26/cachyos-server-edition-cpu-optimized-cloud-images-december-2026/",
-    "published_site_time": "2026-12-26T08:35:34",
+    "category_number": 11,
+    "category": "Programming",
+    "wordpress_id": 62815,
+    "title": "Ruby 4.1 Cuts 16-Worker JSON Parsing Time From 8.27 to 0.96 Seconds",
+    "url": "https://bitcoinversus.tech/2026/12/26/ruby-4-1-ractor-local-garbage-collection-zjit-december-2026/",
+    "published_site_time": "2026-12-26T09:38:29",
     "status": "PUBLISHED WITH OPEN DEFECTS",
-    "archive": "editorial/published/2026-12-26-ascending-10-cachyos-server-62804.json",
-    "archive_blob": "4648e5c86e0f8f519c986f8768227d2e8ff9c750",
+    "archive": "editorial/published/2026-12-26-ascending-11-ruby-4-1-62815.json",
+    "archive_blob": "d4398979cdea213c8c7cd51bb10ebfabc9239944",
     "archive_commits": {
-      "1freetech/Bitcoinversus.tech": "781796d1a0d933aee02ca5cf09e5f3d01dd38b5c",
-      "1freetech/TechCert": "d6fa5377b4e8465a0ed36465ef27392715a601b9",
-      "1freetech/opencert.tech": "ed6de4fa158e9165f03b85984ac98ad404f7332e"
+      "1freetech/Bitcoinversus.tech": "3b0bd914d6620ae7fb316c1e7f4de8cbf813e57b",
+      "1freetech/TechCert": "bf4a8a47aee333b6009b86181cc35d8efc47413f",
+      "1freetech/opencert.tech": "4f39eb041677df296ac49f68248070b97942474e"
     },
     "archive_exact_readback": true,
     "editor_authorization": "Standing Dec23 WordPress permission through Dec31; Dec24 hourly publication and social sharing",
@@ -15364,7 +15461,7 @@
       ],
       "body_render": [
         676,
-        353
+        821
       ],
       "chart_render": [
         676,
@@ -15385,7 +15482,7 @@
       "native_reddit_iframe": true,
       "reddit_iframe_dimensions": [
         640,
-        316
+        240
       ],
       "one_watermark_each": true,
       "cover_1200x630": true,
@@ -15394,27 +15491,44 @@
       "subscriber_email_disabled": true,
       "social_queued": 3,
       "smartchart": {
-        "format": 92,
-        "id": "bar",
-        "orientation": "vertical",
+        "format": 100,
+        "id": "line",
         "manifest_sha": "05e42bf424a60e4074a7b581d7561a6461947b0e",
         "reviewed_count": 120,
-        "values": {
-          "Valkey": 26,
-          "nginx": 16,
-          "PCRE2": 8.2
-        },
-        "source": "CachyOS December 23 recap, Ryzen 9 9950X",
-        "rationale": "clear comparable reported gains per workload suite; distinct measures/conditions; nginx includes ThinLTO"
+        "workers": [
+          1,
+          2,
+          4,
+          8,
+          16
+        ],
+        "ruby40": [
+          0.46,
+          0.68,
+          1.2,
+          2.72,
+          8.27
+        ],
+        "ruby41": [
+          0.49,
+          0.53,
+          0.53,
+          0.6,
+          0.96
+        ],
+        "speedup_16": 8.614583333333334,
+        "unit": "seconds, 20000 documents per worker, x86-64 Linux, 16 logical CPUs, JSON 3.3.2, median 5 runs",
+        "source": "December 25 Ruby release",
+        "rationale": "log2 x-axis doubling worker counts, comparative line plot of measured timings; no bar chart needed"
       }
     },
     "authorized_exceptions": [
-      "Mobile viewport and exhaustive historic perceptual comparison not independently tested.",
-      "CachyOS independent technical YouTube video, no exact official company video found; company is open-source project, source announcement directly embedded on Reddit.",
-      "3 eligible Jetpack shares queued, actual delivery not yet verified."
+      "Mobile viewport and exhaustive historic perceptual image comparison untested; desktop assets visually verified.",
+      "Reddit native linked discussion authentic; other platform search found no equally relevant individual post.",
+      "3 social shares queued; actual delivery not yet verified."
     ]
   },
-  "rotation_status": "Category #10 published, independently verified, and archived; next #11 Programming.",
+  "rotation_status": "Category #11 published, independently verified, and archived; next #12 Cybersecurity.",
   "supplemental_publications": [
     {
       "category_number": 6,
