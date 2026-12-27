@@ -1,0 +1,22 @@
+---
+title: "How PPLNS Mining Pools Work"
+date: 2026-10-13
+published: "2026-10-13T03:14:07"
+modified: "2026-10-15T21:20:06"
+wordpress_post_id: 24166
+wordpress_status: publish
+live_url: "https://bitcoinversus.tech/2026/10/13/how-pplns-mining-pools-work/"
+featured_media_id: 25694
+archive_source: signed-out WordPress REST rendered content
+---
+<p class="wp-block-paragraph"><strong>PPLNS means Pay Per Last N Shares.</strong> It is a Bitcoin mining-pool payout method that rewards miners based on qualifying work submitted during a recent share window when the pool finds a block.</p>
+<p class="wp-block-paragraph">Unlike <a href="https://bitcoinversus.tech/2026/10/13/how-pps-mining-pools-work/">PPS mining</a>, PPLNS does not guarantee a fixed payment for each accepted share. When the pool finds a block, the reward is divided among miners according to their weighted shares in the eligible window, after any pool fees.</p>
+<p class="wp-block-paragraph"><strong>Example:</strong> If your miner contributed 2% of the eligible weighted shares, it would generally earn about 2% of the distributable block reward. But if the pool finds no blocks during a period, there may be no payout for that period.</p>
+<p class="wp-block-paragraph">The “N” is a share-window size, not necessarily a fixed number of hours. Shares can age out as new work arrives. Miners joining or leaving the pool may therefore experience payout ramp-up or ramp-down depending on its exact rules.</p>
+<p class="wp-block-paragraph">PPLNS leaves short-term block-luck variance with miners, while PPS shifts more of that variance to the pool operator. Compare fees, transaction-fee treatment, window size and payout thresholds before choosing a pool. For background, see our guide to <a href="https://bitcoinversus.tech/2026/10/07/bitcoin-mining-pool-shares-accepted-rejected-stale-vardiff/">accepted and rejected shares</a> and our comparison of <a href="https://bitcoinversus.tech/2026/10/11/centralized-vs-decentralized-vs-solo-bitcoin-mining-pools/">mining-pool structures</a>.</p>
+<p class="wp-block-paragraph">Further reading: <a href="https://braiins.com/blog/pps-vs-pplns-mining-pool-payment-reward-methods">Braiins on PPS and PPLNS payout methods</a>.</p>
+<p class="wp-block-paragraph"><em>BitcoinVersus.Tech Editor&#8217;s Note:<br>We volunteer daily to ensure the credibility of the information on this platform is Verifiably True. If you would like to support to help further secure the integrity of our research initiatives, please donate using the QR code provided</em></p>
+<figure class="wp-block-image size-full"><img data-recalc-dims="1" loading="lazy" decoding="async" width="1170" height="1038" data-attachment-id="24026" data-permalink="https://bitcoinversus.tech/screenshot-2/" data-orig-file="https://i0.wp.com/bitcoinversus.tech/wp-content/uploads/2026/10/img_06542.jpeg?fit=1170%2C1038&amp;ssl=1" data-orig-size="1170,1038" data-comments-opened="1" data-image-meta="{&quot;caption&quot;:&quot;Screenshot&quot;,&quot;created_timestamp&quot;:&quot;1791788441&quot;,&quot;title&quot;:&quot;Screenshot&quot;,&quot;orientation&quot;:&quot;1&quot;}" data-image-title="BitcoinVersus.Tech Donation QR Footer" data-image-description="&lt;p&gt;Mandatory BitcoinVersus.Tech QR CODE FOOTER LAW image for the footer of every published post.&lt;/p&gt;
+" data-image-caption="&lt;p&gt;Screenshot&lt;/p&gt;
+" data-large-file="https://i0.wp.com/bitcoinversus.tech/wp-content/uploads/2026/10/img_06542.jpeg?fit=1024%2C908&amp;ssl=1" src="https://i0.wp.com/bitcoinversus.tech/wp-content/uploads/2026/10/img_06542.jpeg?resize=1170%2C1038&#038;ssl=1" alt="Original BitcoinVersus.Tech donation QR code" class="wp-image-24026" srcset="https://i0.wp.com/bitcoinversus.tech/wp-content/uploads/2026/10/img_06542.jpeg?w=1170&amp;ssl=1 1170w, https://i0.wp.com/bitcoinversus.tech/wp-content/uploads/2026/10/img_06542.jpeg?resize=125%2C111&amp;ssl=1 125w, https://i0.wp.com/bitcoinversus.tech/wp-content/uploads/2026/10/img_06542.jpeg?resize=300%2C266&amp;ssl=1 300w, https://i0.wp.com/bitcoinversus.tech/wp-content/uploads/2026/10/img_06542.jpeg?resize=768%2C681&amp;ssl=1 768w, https://i0.wp.com/bitcoinversus.tech/wp-content/uploads/2026/10/img_06542.jpeg?resize=1024%2C908&amp;ssl=1 1024w" sizes="auto, (max-width: 1000px) 100vw, 1000px" /></figure>
+<p class="wp-block-paragraph"><em>For best QR-code scanning results, please scan this donation code from a desktop or larger screen. Mobile screens may prevent camera recognition.</em></p>
