@@ -1,0 +1,37 @@
+---
+title: "This Robot Dog Was Built to Be Easy to Fix"
+date: 2026-10-10
+published: "2026-10-10T12:48:28"
+modified: "2026-10-10T12:48:28"
+wordpress_post_id: 23281
+wordpress_status: publish
+live_url: "https://bitcoinversus.tech/2026/10/10/tny360-robot-dog-easy-to-fix-open-hardware/"
+featured_media_id: 23280
+archive_source: signed-out WordPress REST rendered content
+---
+<p class="wp-block-paragraph">Robot dogs can cost thousands of dollars, and building one from scratch can mean wrestling with wires, motors and code. One independent developer thinks there is a better way.</p>
+<p class="wp-block-paragraph">After nearly three years of development, <strong>Paul Loisil</strong> is introducing the second generation of his <strong>TNY-360</strong>, a small four-legged robot built around the ESP32-S3 microcontroller. The goal is a machine people can assemble, program, repair and actually understand.</p>
+
+<figure class="wp-block-embed is-type-video is-provider-youtube wp-block-embed-youtube wp-embed-aspect-16-9 wp-has-aspect-ratio"><div class="wp-block-embed__wrapper">
+<span class="embed-youtube" style="text-align:center; display: block;"><iframe loading="lazy" class="youtube-player" title="YouTube video player" width="640" height="360" src="https://www.youtube.com/embed/xgVoXwwy_dc?version=3&#038;rel=1&#038;showsearch=0&#038;showinfo=1&#038;iv_load_policy=1&#038;fs=1&#038;hl=en-US&#038;autohide=2&#038;wmode=transparent" allowfullscreen="true" style="border:0;" sandbox="allow-scripts allow-same-origin allow-popups allow-presentation allow-popups-to-escape-sandbox"></iframe></span>
+</div><figcaption class="wp-element-caption"><em>Creator Paul Loisil demonstrates the TNY-360 robot dog moving.</em></figcaption></figure>
+
+<h2 class="wp-block-heading">A robot with a brain and reflexes</h2>
+<p class="wp-block-paragraph">The TNY-360 uses the ESP32-S3&#8217;s two processing cores for different jobs. One runs a 200 Hz control loop for leg motion and feedback; the other handles connectivity, interfaces and higher-level commands. That division helps the robot respond quickly without needing a Raspberry Pi or expensive AI computer.</p>
+<p class="wp-block-paragraph">Its 12 leg servos are modified to report their positions. Loisil designed a tiny amplifier board to make that feedback more reliable after electrical noise and voltage changes caused early prototypes to shake. He also replaced a tangle of jumper wires with custom circuit boards and keyed connectors.</p>
+
+<figure class="wp-block-image size-large"><img data-recalc-dims="1" loading="lazy" decoding="async" width="1280" height="720" data-attachment-id="23279" data-permalink="https://bitcoinversus.tech/tny360-official-demo-photo/" data-orig-file="https://i0.wp.com/bitcoinversus.tech/wp-content/uploads/2026/10/tny360-official-demo-photo.jpg?fit=1280%2C720&amp;ssl=1" data-orig-size="1280,720" data-comments-opened="1" data-image-title="TNY-360 official demonstration" data-image-description="" data-image-caption="" data-large-file="https://i0.wp.com/bitcoinversus.tech/wp-content/uploads/2026/10/tny360-official-demo-photo.jpg?fit=1024%2C576&amp;ssl=1" src="https://i0.wp.com/bitcoinversus.tech/wp-content/uploads/2026/10/tny360-official-demo-photo.jpg?resize=1280%2C720&#038;ssl=1" alt="TNY-360 robot dog in the creator's official demonstration video" class="wp-image-23279" srcset="https://i0.wp.com/bitcoinversus.tech/wp-content/uploads/2026/10/tny360-official-demo-photo.jpg?w=1280&amp;ssl=1 1280w, https://i0.wp.com/bitcoinversus.tech/wp-content/uploads/2026/10/tny360-official-demo-photo.jpg?resize=125%2C70&amp;ssl=1 125w, https://i0.wp.com/bitcoinversus.tech/wp-content/uploads/2026/10/tny360-official-demo-photo.jpg?resize=300%2C169&amp;ssl=1 300w, https://i0.wp.com/bitcoinversus.tech/wp-content/uploads/2026/10/tny360-official-demo-photo.jpg?resize=768%2C432&amp;ssl=1 768w, https://i0.wp.com/bitcoinversus.tech/wp-content/uploads/2026/10/tny360-official-demo-photo.jpg?resize=1024%2C576&amp;ssl=1 1024w, https://i0.wp.com/bitcoinversus.tech/wp-content/uploads/2026/10/tny360-official-demo-photo.jpg?resize=1200%2C675&amp;ssl=1 1200w" sizes="auto, (max-width: 1000px) 100vw, 1000px" /><figcaption class="wp-element-caption"><em>The real TNY-360, shown in its creator&#8217;s demonstration video.</em></figcaption></figure>
+
+<h2 class="wp-block-heading">Open hardware, with a catch</h2>
+<p class="wp-block-paragraph">The earlier TNY-360 design has public hardware files, firmware and documentation on <a href="https://github.com/tny-robotics/tny-360">GitHub</a>. The updated V2 design files are still being finalized, according to the developer. Its published license also restricts commercial reuse, so “open source” does not automatically mean unrestricted commercial rights.</p>
+
+<figure class="wp-block-embed is-type-rich is-provider-reddit wp-block-embed-reddit"><div class="wp-block-embed__wrapper">
+<div class="embed-reddit"><blockquote class="reddit-embed-bq" style="height:500px" ><a href="https://www.reddit.com/r/robotics/comments/1wxmm58/i_think_i_actually_made_robotics_easy/">I think I actually made robotics easy 🤔</a><br> by<a href="https://www.reddit.com/user/FurWaz/">u/FurWaz</a> in<a href="https://www.reddit.com/r/robotics/">robotics</a></blockquote><script async src="https://embed.reddit.com/widgets.js" charset="UTF-8"></script></div>
+</div><figcaption class="wp-element-caption"><em>Loisil shares the project and answers questions about its electronics, software and assembly.</em></figcaption></figure>
+
+<p class="wp-block-paragraph">Loisil says the robot can be controlled over Wi-Fi and WebSockets, with Bluetooth controller support still under development. A top-mounted expansion connection also allows additional sensors and hardware experiments.</p>
+<h2 class="wp-block-heading">Why this matters</h2>
+<p class="wp-block-paragraph">Robotics education often jumps from simple toys to complex research machines. A repairable, programmable middle ground could help students learn motor control, feedback, circuit design and embedded software on one platform.</p>
+<p class="wp-block-paragraph">That fits the hands-on ideas in our <a href="https://bitcoinversus.tech/2026/10/08/what-is-open-source-software-sharing-code-build-better-technology/">open-source software guide</a>, <a href="https://bitcoinversus.tech/2026/10/08/what-is-git-github-version-control-commits-branches/">GitHub explainer</a> and <a href="https://bitcoinversus.tech/2026/10/10/what-is-3d-printing-how-digital-file-becomes-real-part/">3D-printing overview</a>.</p>
+<p class="wp-block-paragraph"><strong>SmartNews takeaway:</strong> The clever part isn&#8217;t simply making a robot dog walk. It&#8217;s making the electronics understandable enough that someone else can build and improve it.</p>
+<p class="wp-block-paragraph"><em>Sources:</em> <a href="https://www.reddit.com/r/robotics/comments/1wxmm58/i_think_i_actually_made_robotics_easy/">Developer&#8217;s original post</a>, <a href="https://www.hackster.io/news/paul-loisil-s-tny-360-is-an-open-hardware-espressif-esp32-s3-powered-robot-dog-for-everyone-6ed2be2a08f6">Hackster&#8217;s reporting</a>, and <a href="https://tny-robotics.com/">TNY Robotics</a>.</p>
