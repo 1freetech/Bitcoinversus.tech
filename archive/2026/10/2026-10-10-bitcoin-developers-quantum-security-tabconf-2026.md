@@ -1,0 +1,27 @@
+---
+title: "Bitcoin Developers Debate Quantum Security at TABConf"
+date: 2026-10-10
+published: "2026-10-10T20:05:54"
+modified: "2026-12-12T16:36:47"
+wordpress_post_id: 23347
+wordpress_status: publish
+live_url: "https://bitcoinversus.tech/2026/10/10/bitcoin-developers-quantum-security-tabconf-2026/"
+featured_media_id: 25736
+archive_source: signed-out WordPress REST rendered content
+---
+<p class="wp-block-paragraph">Bitcoin developers will put quantum-resistant cryptography under the microscope at TABConf 8 in Atlanta, October 12–15. The event’s published agenda includes discussions of isogeny-based signatures, quantum-safe Bitcoin designs, and cryptographic bridges. These are research discussions, not announcements that Bitcoin has already changed its signature rules.</p>
+<h2 class="wp-block-heading">Why Quantum Security Is Back</h2>
+<p class="wp-block-paragraph">Bitcoin relies on digital signatures to authorize spending. A sufficiently capable future quantum computer could threaten certain widely used public-key cryptographic systems. That prospect motivates research into alternative signatures and migration paths, even though a practical attack against Bitcoin&#8217;s cryptography has not been demonstrated.</p>
+<figure class="wp-block-embed is-type-rich is-provider-twitter wp-block-embed-twitter"><div class="wp-block-embed__wrapper">
+<div class="embed-x"><blockquote class="twitter-tweet" data-width="500" data-dnt="true"><p lang="en" dir="ltr">🚨 Friday pulse check&#8230;<br><br>You got your TabConf 8 ticket yet? 🎟️<br><br>📍 Atlanta • 🗓️ October 12th &#8211; 15th<br>🧑‍💻 Builder reunion of the year — come hang with your people 🤝⚡️<br><br>💸 Fiat: <a href="https://t.co/oHjT9Q8k7U">https://t.co/oHjT9Q8k7U</a><br><br>🟠 Bitcoin: <a href="https://t.co/yfXgpFZqLa">https://t.co/yfXgpFZqLa</a><br><br>⚡️🛠️ <a href="https://x.com/hashtag/TabConf8?src=hash&amp;ref_src=twsrc%5Etfw">#TabConf8</a> <a href="https://t.co/lPtb7Y6hfD">pic.twitter.com/lPtb7Y6hfD</a></p>&mdash; TABConf 8 &#8211; Oct 12-15, 2026, Atlanta (@tabconf) <a href="https://x.com/tabconf/status/2019757976417112515?ref_src=twsrc%5Etfw">February 6, 2026</a></blockquote><script async src="https://platform.x.com/widgets.js" charset="utf-8"></script></div>
+</div><figcaption class="wp-element-caption"><em>TABConf’s announcement for the final Atlanta developer conference, where quantum-security research appears on the agenda.</em></figcaption></figure>
+<h2 class="wp-block-heading">Three Research Questions Worth Following</h2>
+<ul class="wp-block-list"><li><strong>Signatures:</strong> Can alternative cryptographic signatures be practical in Bitcoin without unacceptable size or verification costs?</li><li><strong>Compatibility:</strong> How could old wallets, keys, and transactions coexist with a future migration?</li><li><strong>Bridges:</strong> How do proposed layer-two and bridge designs depend on classical cryptography, and what would need to change?</li></ul>
+<p class="wp-block-paragraph">The published schedule lists “Isogenies: Quantum-Safe Algebra for Bitcoin” on Monday and “Bridges in a Post-Quantum World” on Tuesday. A separate session addresses quantum-safe Bitcoin designs without a soft fork. Session titles describe proposals to be discussed; they should not be confused with accepted Bitcoin consensus changes.</p>
+<figure class="wp-block-embed is-type-video is-provider-youtube wp-block-embed-youtube"><div class="wp-block-embed__wrapper"><span class="embed-youtube" style="text-align:center; display: block;"><iframe loading="lazy" class="youtube-player" title="YouTube video player" width="560" height="315" src="https://www.youtube.com/embed/tmIxXPwKk7w?version=3&#038;rel=1&#038;showsearch=0&#038;showinfo=1&#038;iv_load_policy=1&#038;fs=1&#038;hl=en-US&#038;autohide=2&#038;wmode=transparent" allowfullscreen="true" style="border:0;" sandbox="allow-scripts allow-same-origin allow-popups allow-presentation allow-popups-to-escape-sandbox"></iframe></span></div><figcaption class="wp-element-caption"><em>TABConf discussion on quantum computing and Bitcoin.</em></figcaption></figure>
+<h2 class="wp-block-heading">What Would Count as Real Progress?</h2>
+<p class="wp-block-paragraph">Watch for published code, reproducible benchmarks, independent security review, and detailed proposals explaining how ordinary Bitcoin users would migrate. A conference presentation alone does not establish that a proposal is secure or ready for deployment.</p>
+<p class="wp-block-paragraph">The discussion also fits the broader open-source development focus at the <a href="https://bitcoinversus.tech/2026/10/10/final-tabconf-8-bitcoin-conference-atlanta-2026/">final TABConf</a>. Bitcoin security changes require public scrutiny and broad technical review, not merely agreement on stage.</p>
+<h2 class="wp-block-heading">SmartNews Takeaway</h2>
+<p class="wp-block-paragraph">Quantum-resistant Bitcoin research is moving into concrete engineering conversations, but that is not the same as an imminent quantum emergency. TABConf&#8217;s value is the chance to test ideas in public, where their security assumptions and tradeoffs can be challenged.</p>
+<p class="wp-block-paragraph"><em>Sources:</em> <a href="https://schedule.tabconf.com/">TABConf 8 official schedule</a> and <a href="https://tabconf.com/">TABConf official site</a>.</p>
