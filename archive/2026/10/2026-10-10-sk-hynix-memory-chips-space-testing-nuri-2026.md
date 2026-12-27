@@ -1,0 +1,28 @@
+---
+title: "SK Hynix Sends Memory Chips Into Space for Testing"
+date: 2026-10-10
+published: "2026-10-10T20:34:34"
+modified: "2026-12-09T08:36:29"
+wordpress_post_id: 23390
+wordpress_status: publish
+live_url: "https://bitcoinversus.tech/2026/10/10/sk-hynix-memory-chips-space-testing-nuri-2026/"
+featured_media_id: 25730
+archive_source: signed-out WordPress REST rendered content
+---
+<p class="wp-block-paragraph">South Korea has sent SK hynix memory chips into orbit aboard the fifth Nuri rocket mission. The hardware is part of an in-space experiment to measure how ordinary semiconductor components behave under radiation, temperature swings and other orbital conditions. The launch is complete, but the memory reliability tests have not yet produced public results.</p>
+<h2 class="wp-block-heading">Why Send Memory Chips Into Space?</h2>
+<p class="wp-block-paragraph">DRAM holds working data while a system is powered, while nonvolatile flash memory retains stored data. In orbit, energetic particles can upset stored bits or damage electronics, and thermal cycling challenges reliability. Testing actual devices in space helps engineers evaluate whether commercial technologies can be adapted for future spacecraft.</p>
+<p class="wp-block-paragraph">SK hynix&#8217;s DRAM and storage devices are aboard an experimental satellite launched October 7. Reporting on October 8 identified Nara Space&#8217;s E3T Unit 2 as a technology-validation satellite carrying memory components among several domestic payloads. Separately, the Korea Aerospace Research Institute&#8217;s CubeSat payload includes SK hynix memory, according to reporting on the mission. These reports describe the broader space-validation effort; the companies have not yet published performance results from orbit.</p>
+<h2 class="wp-block-heading">South Korea&#8217;s Nuri Launch</h2>
+<p class="wp-block-paragraph">Nuri lifted off from the Naro Space Center on October 7 carrying 15 satellites. Five NEONSAT Earth-observation spacecraft and nine of ten secondary CubeSats deployed successfully. One secondary CubeSat, PERSAT02, did not separate as planned. The distinction matters: a successful rocket flight does not mean every payload completed deployment.</p>
+<div class="embed-x"><blockquote class="twitter-tweet" data-width="500" data-lang="en" data-dnt="true" data-partner="jetpack"><p lang="ko" dir="ltr">[누리호, 5차 발사 성공!]<br><br>오늘 10월 7일 12시 25분 발사된 누리호가<br>계획된 비행 절차를 정상적으로 수행하며<br>5차 발사 임무를 성공적으로 마쳤습니다.<br><br>누리호는 목표 태양동기궤도에 정상적으로 진입한 뒤,<br>주탑재위성인 초소형군집위성 2~6호 5기를<br>계획된 절차에 따라 성공적으로 분리했습니다.… <a href="https://t.co/ipMhNJvgI1">pic.twitter.com/ipMhNJvgI1</a></p>&mdash; 한국항공우주연구원 (@kari2030) <a href="https://x.com/kari2030/status/2107702183487742126?ref_src=twsrc%5Etfw">October 7, 2026</a></blockquote></div>
+
+<p class="wp-block-paragraph"><em>South Korea&#8217;s aerospace research institute shares the Nuri mission update.</em></p>
+<h2 class="wp-block-heading">How the Testing Works</h2>
+<p class="wp-block-paragraph">Engineers can run repeated memory read/write checks, monitor error rates and compare results with temperature and radiation exposure. The goal is to learn which devices are reliable enough for space applications, which need shielding or error correction, and which may not be suitable. Until those results are reported, there is no basis for claiming SK hynix has qualified these chips for spaceflight.</p>
+<figure class="wp-block-embed is-type-video is-provider-youtube wp-block-embed-youtube"><div class="wp-block-embed__wrapper"><span class="embed-youtube" style="text-align:center; display: block;"><iframe loading="lazy" class="youtube-player" title="YouTube video player" width="640" height="360" src="https://www.youtube.com/embed/aKWDj2JimiI?version=3&#038;rel=1&#038;showsearch=0&#038;showinfo=1&#038;iv_load_policy=1&#038;fs=1&#038;hl=en-US&#038;autohide=2&#038;wmode=transparent" allowfullscreen="true" style="border:0;" sandbox="allow-scripts allow-same-origin allow-popups allow-presentation allow-popups-to-escape-sandbox"></iframe></span></div><figcaption class="wp-element-caption"><em>Arirang News explains the fifth Nuri launch and its 15-satellite payload ahead of the mission.</em></figcaption></figure>
+<h2 class="wp-block-heading">What Comes Next?</h2>
+<p class="wp-block-paragraph">The next milestones are sustained satellite operations, actual memory-test telemetry and published reliability findings. This is a meaningful hardware experiment, but the evidence will come from the measurements—not simply from reaching orbit.</p>
+<h2 class="wp-block-heading">SmartNews Takeaway</h2>
+<p class="wp-block-paragraph">South Korea is using its growing launch capability to test semiconductors in real space conditions. For SK hynix, the opportunity is to learn whether mainstream memory technologies can support a demanding new market. For readers, the important distinction is that <strong>the chips have reached orbit; their space reliability remains under test.</strong></p>
+<p class="wp-block-paragraph"><em>Sources:</em> <a href="https://view.asiae.co.kr/en/article/2026100809393559978">Asia Business Daily&#8217;s E3T Unit 2 report</a>, <a href="https://www.koreatimes.co.kr/business/tech-science/20261007/nuri-rocket-successfully-deploys-15-satellites">Korea Times launch and payload report</a>, and <a href="https://www.digitimes.com/news/a20261008VL225/sk-hynix-testing-dram-ufs-launch.html">DIGITIMES reporting on SK hynix memory testing</a>.</p>
