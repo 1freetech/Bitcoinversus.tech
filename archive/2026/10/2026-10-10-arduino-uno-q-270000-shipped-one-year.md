@@ -1,0 +1,36 @@
+---
+title: "Arduino Says 270,000 UNO Q Boards Have Shipped"
+date: 2026-10-10
+published: "2026-10-10T15:17:24"
+modified: "2026-10-10T15:17:24"
+wordpress_post_id: 23305
+wordpress_status: publish
+live_url: "https://bitcoinversus.tech/2026/10/10/arduino-uno-q-270000-shipped-one-year/"
+featured_media_id: 23303
+archive_source: signed-out WordPress REST rendered content
+---
+<p class="wp-block-paragraph">A year after Arduino introduced a tiny board that combines Linux computing with familiar microcontroller controls, the company says makers have shipped it around the world in remarkable numbers.</p>
+<p class="wp-block-paragraph">On October 8, Arduino reported that <strong>more than 270,000 UNO Q boards</strong> had shipped worldwide. It also counted more than 400 community events, over 4,000 contest participants and more than 250 official contest builds. The figures are Arduino&#8217;s own totals, measured through September 29, 2026—not independently audited retail sales.</p>
+
+<figure class="wp-block-embed is-type-video is-provider-youtube wp-block-embed-youtube wp-embed-aspect-16-9 wp-has-aspect-ratio"><div class="wp-block-embed__wrapper">
+<span class="embed-youtube" style="text-align:center; display: block;"><iframe loading="lazy" class="youtube-player" title="YouTube video player" width="640" height="360" src="https://www.youtube.com/embed/QxPBCBX8ac8?version=3&#038;rel=1&#038;showsearch=0&#038;showinfo=1&#038;iv_load_policy=1&#038;fs=1&#038;hl=en-US&#038;autohide=2&#038;wmode=transparent" allowfullscreen="true" style="border:0;" sandbox="allow-scripts allow-same-origin allow-popups allow-presentation allow-popups-to-escape-sandbox"></iframe></span>
+</div><figcaption class="wp-element-caption"><em>Arduino&#8217;s official introduction to UNO Q explains its Linux computer and real-time microcontroller design.</em></figcaption></figure>
+
+<h2 class="wp-block-heading">Why this Arduino is different</h2>
+<p class="wp-block-paragraph">The UNO Q has two kinds of processing on one board. A Qualcomm Dragonwing QRB2210 chip runs Linux and more demanding programs, including Python and AI applications. A separate STM32U585 microcontroller handles precise sensor readings and motor commands. Developers can combine the two using Arduino App Lab.</p>
+
+<figure class="wp-block-image size-large"><img data-recalc-dims="1" loading="lazy" decoding="async" width="1280" height="720" data-attachment-id="23304" data-permalink="https://bitcoinversus.tech/arduino-uno-q-official-launch-photo/" data-orig-file="https://i0.wp.com/bitcoinversus.tech/wp-content/uploads/2026/10/arduino-uno-q-official-launch-photo.jpg?fit=1280%2C720&amp;ssl=1" data-orig-size="1280,720" data-comments-opened="1" data-image-title="Arduino UNO Q official launch video image" data-image-description="" data-image-caption="" data-large-file="https://i0.wp.com/bitcoinversus.tech/wp-content/uploads/2026/10/arduino-uno-q-official-launch-photo.jpg?fit=1024%2C576&amp;ssl=1" src="https://i0.wp.com/bitcoinversus.tech/wp-content/uploads/2026/10/arduino-uno-q-official-launch-photo.jpg?resize=1280%2C720&#038;ssl=1" alt="Arduino UNO Q board shown in the official Arduino launch video" class="wp-image-23304" srcset="https://i0.wp.com/bitcoinversus.tech/wp-content/uploads/2026/10/arduino-uno-q-official-launch-photo.jpg?w=1280&amp;ssl=1 1280w, https://i0.wp.com/bitcoinversus.tech/wp-content/uploads/2026/10/arduino-uno-q-official-launch-photo.jpg?resize=125%2C70&amp;ssl=1 125w, https://i0.wp.com/bitcoinversus.tech/wp-content/uploads/2026/10/arduino-uno-q-official-launch-photo.jpg?resize=300%2C169&amp;ssl=1 300w, https://i0.wp.com/bitcoinversus.tech/wp-content/uploads/2026/10/arduino-uno-q-official-launch-photo.jpg?resize=768%2C432&amp;ssl=1 768w, https://i0.wp.com/bitcoinversus.tech/wp-content/uploads/2026/10/arduino-uno-q-official-launch-photo.jpg?resize=1024%2C576&amp;ssl=1 1024w, https://i0.wp.com/bitcoinversus.tech/wp-content/uploads/2026/10/arduino-uno-q-official-launch-photo.jpg?resize=1200%2C675&amp;ssl=1 1200w" sizes="auto, (max-width: 1000px) 100vw, 1000px" /><figcaption class="wp-element-caption"><em>The actual UNO Q, shown in Arduino&#8217;s official introduction video.</em></figcaption></figure>
+
+<p class="wp-block-paragraph">In plain English, the Linux side can make decisions while the microcontroller side keeps hardware responding on time. That combination is useful for small robots, camera-based projects, connected instruments, and interactive devices.</p>
+
+<figure class="wp-block-embed is-type-rich is-provider-reddit wp-block-embed-reddit"><div class="wp-block-embed__wrapper">
+<div class="embed-reddit"><blockquote class="reddit-embed-bq" style="height:500px" ><a href="https://www.reddit.com/r/ArduinoProjects/comments/1od9so7/arduino_uno_q_projects_showcase_robotics_gaming/">Arduino Uno Q Projects Showcase: Robotics, Gaming, and AI</a><br> by<a href="https://www.reddit.com/user/electromaker/">u/electromaker</a> in<a href="https://www.reddit.com/r/ArduinoProjects/">ArduinoProjects</a></blockquote><script async src="https://embed.reddit.com/widgets.js" charset="UTF-8"></script></div>
+</div><figcaption class="wp-element-caption"><em>Arduino builders discuss UNO Q projects spanning robotics, gaming, and smart-home automation.</em></figcaption></figure>
+
+<h2 class="wp-block-heading">What people built</h2>
+<p class="wp-block-paragraph">Arduino highlighted a community ranging from retro game consoles to robot prototypes and AI experiments. The company also said Arduino library downloads rose to more than 244 million over the past 12 months, compared with 165 million in the previous period. Those downloads cover the broader Arduino ecosystem, not just UNO Q.</p>
+<p class="wp-block-paragraph">The board&#8217;s hybrid design also connects with ideas covered in our <a href="https://bitcoinversus.tech/2026/10/08/what-is-open-source-software-sharing-code-build-better-technology/">open-source software guide</a> and <a href="https://bitcoinversus.tech/2026/10/08/what-is-git-github-version-control-commits-branches/">Git and GitHub explainer</a>. Arduino says it continues to publish hardware schematics and software under open licenses, including tools for UNO Q development.</p>
+<h2 class="wp-block-heading">What comes next</h2>
+<p class="wp-block-paragraph">Arduino is looking toward more physical AI projects—devices that do something in the real world rather than simply generate answers on a screen. The anniversary numbers show how quickly a familiar electronics platform can grow when Linux and real-time hardware control meet.</p>
+<p class="wp-block-paragraph"><strong>SmartNews takeaway:</strong> UNO Q is not just another tiny computer. It is an attempt to make robots, sensors, and AI-powered hardware easier to build on one board.</p>
+<p class="wp-block-paragraph"><em>Sources:</em> <a href="https://blog.arduino.cc/2026/10/08/one-year-of-uno-q-built-together-open-by-design/">Arduino&#8217;s anniversary report</a> and <a href="https://docs.arduino.cc/hardware/uno-q/">official hardware documentation</a>.</p>
