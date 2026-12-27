@@ -1,0 +1,44 @@
+---
+title: "OSNTC.021: Troubleshooting Switch Ports — Link Status, Errors, VLANs, and Verification"
+date: 2026-10-09
+published: "2026-10-09T18:19:04"
+modified: "2026-10-09T18:19:04"
+wordpress_post_id: 22797
+wordpress_status: publish
+live_url: "https://bitcoinversus.tech/2026/10/09/osntc-021-troubleshooting-switch-ports-link-status-errors-vlans/"
+featured_media_id: 22788
+archive_source: signed-out WordPress REST rendered content
+---
+<p class="wp-block-paragraph">A switch port is the physical and logical connection between an Ethernet switch and a network device. When a workstation, server, access point, or uplink fails, a technician should diagnose the port systematically before changing settings. This lesson follows <a href='https://bitcoinversus.tech/2026/10/08/osntc-020-link-aggregation-lacp-etherchannel-port-channels-member-links-load-balancing-failure-recovery/'>OSNTC.020: Link Aggregation and LACP</a> and revisits <a href='https://bitcoinversus.tech/2026/10/07/osntc-018-ethernet-link-negotiation-speed-duplex-auto-negotiation-link-leds-interface-errors/'>Ethernet Link Negotiation</a>.</p>
+<h2 class="wp-block-heading">LEARNING OBJECTIVES</h2>
+<p class="wp-block-paragraph">By the end, identify physical-link faults, distinguish administrative and operational states, interpret switch-interface counters, isolate VLAN and configuration problems, and document a safe corrective action.</p>
+<h2 class="wp-block-heading">START WITH THE PHYSICAL PATH</h2>
+<p class="wp-block-paragraph">Identify both ends of the connection. Verify device power, the patch-cord latch, switch-port LED, patch-panel labeling, and the intended port. Replace a suspect patch cord with a known-good one. Never disconnect an active production uplink without approval. A link LED confirms some physical-layer activity; it does not prove that IP connectivity, VLAN membership, or application traffic works.</p>
+<figure class="wp-block-image size-large"><img data-recalc-dims="1" loading="lazy" decoding="async" width="1733" height="908" data-attachment-id="22793" data-permalink="https://bitcoinversus.tech/osntc-021-network-port-troubleshooting-body/" data-orig-file="https://i0.wp.com/bitcoinversus.tech/wp-content/uploads/2026/10/osntc-021-network-port-troubleshooting-body.png?fit=1733%2C908&amp;ssl=1" data-orig-size="1733,908" data-comments-opened="1" data-image-title="Network technician tracing switch ports" data-image-description="" data-image-caption="" data-large-file="https://i0.wp.com/bitcoinversus.tech/wp-content/uploads/2026/10/osntc-021-network-port-troubleshooting-body.png?fit=1024%2C537&amp;ssl=1" src="https://i0.wp.com/bitcoinversus.tech/wp-content/uploads/2026/10/osntc-021-network-port-troubleshooting-body.png?resize=1733%2C908&#038;ssl=1" alt="Technician inspecting blue Ethernet connections in a switch rack" class="wp-image-22793" srcset="https://i0.wp.com/bitcoinversus.tech/wp-content/uploads/2026/10/osntc-021-network-port-troubleshooting-body.png?w=1733&amp;ssl=1 1733w, https://i0.wp.com/bitcoinversus.tech/wp-content/uploads/2026/10/osntc-021-network-port-troubleshooting-body.png?resize=125%2C65&amp;ssl=1 125w, https://i0.wp.com/bitcoinversus.tech/wp-content/uploads/2026/10/osntc-021-network-port-troubleshooting-body.png?resize=300%2C157&amp;ssl=1 300w, https://i0.wp.com/bitcoinversus.tech/wp-content/uploads/2026/10/osntc-021-network-port-troubleshooting-body.png?resize=768%2C402&amp;ssl=1 768w, https://i0.wp.com/bitcoinversus.tech/wp-content/uploads/2026/10/osntc-021-network-port-troubleshooting-body.png?resize=1024%2C537&amp;ssl=1 1024w, https://i0.wp.com/bitcoinversus.tech/wp-content/uploads/2026/10/osntc-021-network-port-troubleshooting-body.png?resize=1536%2C805&amp;ssl=1 1536w, https://i0.wp.com/bitcoinversus.tech/wp-content/uploads/2026/10/osntc-021-network-port-troubleshooting-body.png?resize=1200%2C629&amp;ssl=1 1200w, https://i0.wp.com/bitcoinversus.tech/wp-content/uploads/2026/10/osntc-021-network-port-troubleshooting-body.png?resize=1320%2C692&amp;ssl=1 1320w" sizes="auto, (max-width: 1000px) 100vw, 1000px" /></figure>
+<h2 class="wp-block-heading">READ THE PORT STATUS</h2>
+<p class="wp-block-paragraph">On a Cisco IOS-style switch, use the following read-only commands. Exact syntax varies by vendor and operating system.</p>
+<pre class="wp-block-code"><code>show interfaces status
+show ip interface brief
+show interfaces gigabitEthernet 1/0/12
+show running-config interface gigabitEthernet 1/0/12
+show interfaces counters errors
+show logging</code></pre>
+<p class="wp-block-paragraph">A connected or up/up port has an operational link. A notconnect or down/down port suggests an absent or failed link, disconnected device, bad cable, or inactive remote endpoint. Administratively down means the interface has been intentionally disabled. Err-disabled can indicate a protective shutdown; find the underlying cause before re-enabling the port. See <a href='https://www.cisco.com/c/en/us/support/docs/switches/catalyst-6500-series-switches/12027-53.html'>Cisco&#8217;s switch-port troubleshooting guide</a> for detailed examples.</p>
+<h2 class="wp-block-heading">CHECK SPEED, DUPLEX, AND ERRORS</h2>
+<p class="wp-block-paragraph">Compare negotiated speed and duplex at both endpoints. Increasing CRC/FCS errors can suggest physical-layer damage, interference, or other link problems; drops can also arise from congestion. Take two counter readings separated by a controlled interval to distinguish historical counters from a current fault. Do not force speed or duplex without checking the capabilities and configuration of both sides.</p>
+<figure class="wp-block-embed is-type-video is-provider-youtube wp-block-embed-youtube wp-embed-aspect-16-9 wp-has-aspect-ratio"><div class="wp-block-embed__wrapper"><a href="https://www.youtube.com/watch?v=cCqluocfQe0" rel="nofollow">https://www.youtube.com/watch?v=cCqluocfQe0</a></div></figure>
+<p class="wp-block-paragraph"><em>Jeremy&#8217;s IT Lab demonstrates Cisco switch-interface states, commands, autonegotiation, and error counters.</em></p>
+<h2 class="wp-block-heading">VERIFY VLAN AND SWITCHING CONFIGURATION</h2>
+<p class="wp-block-paragraph">If the link is up but traffic fails, confirm that the access port is in the intended VLAN or that the uplink carries the required VLANs. Check the MAC-address table, the port&#8217;s access/trunk mode, and whether a security feature has blocked forwarding. Review <a href='https://bitcoinversus.tech/2026/09/30/osntc-004-vlan-basics/'>OSNTC.004: VLAN Basics</a> and <a href='https://bitcoinversus.tech/2026/10/08/osntc-019-spanning-tree-protocol-stp-loops-root-bridge-bpdus-port-roles-rstp/'>OSNTC.019: Spanning Tree</a> before altering live switch settings.</p>
+<pre class="wp-block-code"><code>show vlan brief
+show interfaces trunk
+show mac address-table interface gigabitEthernet 1/0/12
+show spanning-tree interface gigabitEthernet 1/0/12 detail</code></pre>
+<h2 class="wp-block-heading">PRACTICAL TROUBLESHOOTING LAB</h2>
+<p class="wp-block-paragraph">In a lab or maintenance window, connect a test PC to a switch. Record the port name, LED state, negotiated speed, duplex, VLAN, and initial error counters. Disconnect the cable and observe the status change. Reconnect it, replace the patch cord, and compare the counters. Finally, confirm the PC receives the expected network configuration and can reach its default gateway. Record evidence before and after each change.</p>
+<h2 class="wp-block-heading">KNOWLEDGE CHECK</h2>
+<p class="wp-block-paragraph"><strong>1.</strong> Does a green link LED prove successful IP connectivity? <strong>2.</strong> What does administratively down indicate? <strong>3.</strong> Why compare error counters over time? <strong>4.</strong> What should you check when a port is up but hosts cannot communicate?</p>
+<h2 class="wp-block-heading">ANSWER GUIDE</h2>
+<p class="wp-block-paragraph"><strong>1.</strong> No: the LED indicates a physical link, not end-to-end service. <strong>2.</strong> The interface has been disabled by configuration. <strong>3.</strong> To detect actively increasing errors rather than old accumulated values. <strong>4.</strong> VLAN assignment, access/trunk configuration, spanning-tree state, port security, addressing, and upstream connectivity.</p>
+<h2 class="wp-block-heading">REFERENCES AND NEXT STEPS</h2>
+<p class="wp-block-paragraph">Technical reference: <a href='https://www.cisco.com/c/en/us/support/docs/switches/catalyst-6500-series-switches/12027-53.html'>Cisco: Troubleshoot Switch Port and Interface Problems</a>. Video instruction: <a href='https://www.youtube.com/watch?v=cCqluocfQe0'>Jeremy&#8217;s IT Lab — Switch Interfaces</a>. Next in the curriculum rotation: Networking Engineering.</p>
