@@ -1,0 +1,60 @@
+---
+title: "AEP and X-energy Explore 960 MW Indiana Nuclear Plant With Amazon Funding"
+date: 2026-10-24
+published: "2026-10-24T07:18:52"
+modified: "2026-11-06T16:44:05"
+wordpress_post_id: 26261
+wordpress_status: publish
+live_url: "https://bitcoinversus.tech/2026/10/24/aep-x-energy-amazon-960-mw-indiana-nuclear-breed-2026/"
+featured_media_id: 26259
+archive_source: signed-out WordPress REST rendered content
+---
+<p class="wp-block-paragraph"><strong>October 24, 2026 — Indiana.</strong> American Electric Power (AEP) and reactor developer X-energy <a href="https://pr.aep.com/news/releases/read/12330/AEP-Partners-with-Amazon-and-Xenergy-to-Explore-Advanced-Nuclear-Energy-in-Indiana">announced on October 19</a> an agreement to study a proposed <strong>960-megawatt nuclear facility</strong> in Sullivan County. <a href="https://www.aboutamazon.com/news/sustainability/amazon-nuclear-energy-indiana-x-energy-aep">Amazon confirms it is providing project development funding</a>, while <a href="https://x-energy.com/news/x-energy-amazon-american-electric-power-partner-to-bring-smr-project-to-indiana/">X-energy describes the support as milestone-based development capital</a>. The announcement starts feasibility work; it is <strong>not a construction approval</strong>.</p>
+
+<ul class="wp-block-list"><li><strong>12 planned Xe-100 reactors</strong>, each designed for 80 MW.</li><li><strong>Location:</strong> former Breed Generating Station coal plant site in Sullivan County, Indiana.</li><li><strong>Status:</strong> preliminary development and site evaluation, with no final investment decision or announced operation date.</li></ul>
+
+<h2 class="wp-block-heading">From Retired Coal Site to Proposed Nuclear Generation</h2>
+
+<p class="wp-block-paragraph">The plan would arrange the 12 high-temperature, helium-cooled reactors in <strong>three groups of four</strong>. Their combined 960 MW is proposed <em>generating capacity</em>, not electricity currently supplied to the grid. X-energy&#8217;s Xe-100 design uses coated TRISO fuel and remains subject to nuclear licensing and commercial deployment steps.</p>
+
+<figure class="wp-block-embed is-type-video is-provider-youtube wp-block-embed-youtube"><div class="wp-block-embed__wrapper"><span class="embed-youtube" style="text-align:center; display: block;"><iframe loading="lazy" class="youtube-player" title="YouTube video player" width="640" height="360" src="https://www.youtube.com/embed/AauseIxFQRE?version=3&#038;rel=1&#038;showsearch=0&#038;showinfo=1&#038;iv_load_policy=1&#038;fs=1&#038;hl=en-US&#038;autohide=2&#038;wmode=transparent" allowfullscreen="true" style="border:0;" sandbox="allow-scripts allow-same-origin allow-popups allow-presentation allow-popups-to-escape-sandbox"></iframe></span></div><figcaption class="wp-element-caption"><em>X-energy&#8217;s official Xe-100 technology explainer; background on the reactor design, not footage of an operating Indiana facility.</em></figcaption></figure>
+
+<p class="wp-block-paragraph">AEP says it would <strong>own and operate</strong> the plant if it proceeds. The electricity would feed the regional power network, rather than run solely behind a data-center fence. Amazon intends to buy power through a long-term contract designed to cover facility and operating costs. The companies have not provided a final construction budget.</p>
+
+<div class="embed-reddit">
+<blockquote class="reddit-embed-bq" style="height:500px" ><p><a href="https://www.reddit.com/r/nuclear/comments/1xa0gdx/aep_xenergy_eye_960mw_nuclear_plant_at_retired/">AEP, X-energy Eye 960-MW Nuclear Plant at Retired Indiana Coal Site, Backed by Amazon</a><br /> by<a href="https://www.reddit.com/user/Vailhem/">u/Vailhem</a> in<a href="https://www.reddit.com/r/nuclear/">nuclear</a></p></blockquote>
+<p><script async src="https://embed.reddit.com/widgets.js" charset="UTF-8"></script></div>
+
+
+<p class="wp-block-paragraph"><em>Community discussion in r/nuclear about the October 19 proposal; user opinions are distinct from company commitments.</em></p>
+
+<h2 class="wp-block-heading">What Remains Unresolved</h2>
+
+<p class="wp-block-paragraph">The <a href="https://indianamichiganpowernuclear.com/sullivan-county">utility&#8217;s project page</a> identifies site engineering, environmental reviews, public engagement, U.S. Nuclear Regulatory Commission licensing, PJM grid-interconnection approval and financing as remaining steps. These are multi-year processes. Jobs, lower-cost electricity and other regional benefits are projections, not demonstrated outcomes.</p>
+
+<figure class="wp-block-image size-large"><img data-recalc-dims="1" loading="lazy" decoding="async" width="975" height="693" data-attachment-id="26258" data-permalink="https://bitcoinversus.tech/reference-existing-nuclear-cooling-sequoyah-usgs/" data-orig-file="https://i0.wp.com/bitcoinversus.tech/wp-content/uploads/2026/10/reference-existing-nuclear-cooling-sequoyah-usgs.jpg?fit=975%2C693&amp;ssl=1" data-orig-size="975,693" data-comments-opened="1" data-image-title="USGS public domain photograph of a conventional nuclear plant cooling tower" data-image-description="" data-image-caption="&lt;p&gt;Existing conventional nuclear cooling towers at the Sequoyah plant, photographed by Eric Evenson, USGS (public domain). This is not an image of the proposed Indiana project.&lt;/p&gt;
+" data-large-file="https://i0.wp.com/bitcoinversus.tech/wp-content/uploads/2026/10/reference-existing-nuclear-cooling-sequoyah-usgs.jpg?fit=975%2C693&amp;ssl=1" src="https://i0.wp.com/bitcoinversus.tech/wp-content/uploads/2026/10/reference-existing-nuclear-cooling-sequoyah-usgs.jpg?resize=975%2C693&#038;ssl=1" class="wp-image-26258" alt="Existing conventional nuclear power plant cooling towers at Sequoyah in Tennessee, not the proposed Indiana project" srcset="https://i0.wp.com/bitcoinversus.tech/wp-content/uploads/2026/10/reference-existing-nuclear-cooling-sequoyah-usgs.jpg?w=975&amp;ssl=1 975w, https://i0.wp.com/bitcoinversus.tech/wp-content/uploads/2026/10/reference-existing-nuclear-cooling-sequoyah-usgs.jpg?resize=125%2C89&amp;ssl=1 125w, https://i0.wp.com/bitcoinversus.tech/wp-content/uploads/2026/10/reference-existing-nuclear-cooling-sequoyah-usgs.jpg?resize=300%2C213&amp;ssl=1 300w, https://i0.wp.com/bitcoinversus.tech/wp-content/uploads/2026/10/reference-existing-nuclear-cooling-sequoyah-usgs.jpg?resize=768%2C546&amp;ssl=1 768w" sizes="auto, (max-width: 975px) 100vw, 975px" /><figcaption class="wp-element-caption"><em>For context: existing conventional nuclear plant cooling towers at Sequoyah, Tennessee. USGS photo by Eric Evenson, <a href="https://commons.wikimedia.org/wiki/File:Sequoyah_Nuclear_Power_Plant_cooling_towers.jpg">public domain</a>. Not an image of the proposed Xe-100 facility.</em></figcaption></figure>
+
+<p class="wp-block-paragraph">The project adds a second major initiative to the <a href="https://investors.x-energy.com/news-releases/news-release-details/x-energy-amazon-american-electric-power-partner-bring-smr">Amazon–X-energy collaboration</a>, which targets more than 5 GW of U.S. nuclear capacity by 2039. That portfolio target is also a development goal, not deployed generation.</p>
+
+<figure class="wp-block-embed is-type-video is-provider-youtube wp-block-embed-youtube"><div class="wp-block-embed__wrapper"><span class="embed-youtube" style="text-align:center; display: block;"><iframe loading="lazy" class="youtube-player" title="YouTube video player" width="640" height="360" src="https://www.youtube.com/embed/8wM-Kg3Jr48?version=3&#038;rel=1&#038;showsearch=0&#038;showinfo=1&#038;iv_load_policy=1&#038;fs=1&#038;hl=en-US&#038;autohide=2&#038;wmode=transparent" allowfullscreen="true" style="border:0;" sandbox="allow-scripts allow-same-origin allow-popups allow-presentation allow-popups-to-escape-sandbox"></iframe></span></div><figcaption class="wp-element-caption"><em>Independent Xe-100 overview from Atom Advisor explaining helium cooling and TRISO fuel; technology background.</em></figcaption></figure>
+
+<p class="wp-block-paragraph">For context, BitcoinVersus.Tech previously examined <a href="https://bitcoinversus.tech/2025/04/13/amazon-and-x-energy-partner-for-nuclear-data-center-power/">Amazon&#8217;s original partnership with X-energy</a>, <a href="https://bitcoinversus.tech/2026/10/13/are-smrs-available-yet/">whether commercial SMRs are available</a>, and <a href="https://bitcoinversus.tech/2026/10/06/energy-capacity-factor-explained-nameplate-efficiency-reliability/">why capacity is not the same as annual generation</a>. The key milestone to watch now is a funded, licensed construction decision.</p>
+
+<div class="embed-reddit">
+<blockquote class="reddit-embed-bq" style="height:500px" ><p><a href="https://www.reddit.com/r/Indiana/comments/1xa3r6l/amazon_is_funding_a_new_nuclear_plant_in_indiana/">Amazon is funding a new nuclear plant in Indiana</a><br /> by<a href="https://www.reddit.com/user/AndHeSaidWhat/">u/AndHeSaidWhat</a> in<a href="https://www.reddit.com/r/Indiana/">Indiana</a></p></blockquote>
+<p><script async src="https://embed.reddit.com/widgets.js" charset="UTF-8"></script></div>
+
+
+<p class="wp-block-paragraph"><em>Indiana community discussion of local costs, energy supply, and oversight; comments present diverse opinions rather than verified project facts.</em></p>
+
+<p class="wp-block-paragraph"><em><strong>BitcoinVersus.Tech Editor&#8217;s Note:</strong> We volunteer daily to ensure the credibility of the information on this platform is Verifiably True. If you would like to support to help further secure the integrity of our research initiatives, please donate using the QR code provided</em></p>
+
+
+<p class="wp-block-paragraph">To donate 5,000 sats, open this page on another screen and scan the QR code below with your mobile Bitcoin wallet. If your wallet supports scanning a saved image, save the QR image and scan it from your phone.</p>
+
+
+<figure class="wp-block-image size-full"><img data-recalc-dims="1" loading="lazy" decoding="async" width="1170" height="1038" data-attachment-id="24043" data-permalink="https://bitcoinversus.tech/bitcoinversus-donation-qr-5000-sats-original/" data-orig-file="https://i0.wp.com/bitcoinversus.tech/wp-content/uploads/2026/10/bitcoinversus-donation-qr-5000-sats-original.png?fit=1170%2C1038&amp;ssl=1" data-orig-size="1170,1038" data-comments-opened="1" data-image-title="BitcoinVersus.Tech 5,000-sat donation QR original" data-image-description="&lt;p&gt;Exact user-provided BitcoinVersus.Tech donation QR footer asset. Do not crop, alter, stylize, recompress, redesign, replace, or substitute.&lt;/p&gt;
+" data-image-caption="" data-large-file="https://i0.wp.com/bitcoinversus.tech/wp-content/uploads/2026/10/bitcoinversus-donation-qr-5000-sats-original.png?fit=1024%2C908&amp;ssl=1" src="https://i0.wp.com/bitcoinversus.tech/wp-content/uploads/2026/10/bitcoinversus-donation-qr-5000-sats-original.png?resize=1170%2C1038&#038;ssl=1" class="wp-image-24043" alt="Original BitcoinVersus.Tech donation QR code for 5,000 sats" srcset="https://i0.wp.com/bitcoinversus.tech/wp-content/uploads/2026/10/bitcoinversus-donation-qr-5000-sats-original.png?w=1170&amp;ssl=1 1170w, https://i0.wp.com/bitcoinversus.tech/wp-content/uploads/2026/10/bitcoinversus-donation-qr-5000-sats-original.png?resize=125%2C111&amp;ssl=1 125w, https://i0.wp.com/bitcoinversus.tech/wp-content/uploads/2026/10/bitcoinversus-donation-qr-5000-sats-original.png?resize=300%2C266&amp;ssl=1 300w, https://i0.wp.com/bitcoinversus.tech/wp-content/uploads/2026/10/bitcoinversus-donation-qr-5000-sats-original.png?resize=768%2C681&amp;ssl=1 768w, https://i0.wp.com/bitcoinversus.tech/wp-content/uploads/2026/10/bitcoinversus-donation-qr-5000-sats-original.png?resize=1024%2C908&amp;ssl=1 1024w" sizes="auto, (max-width: 1000px) 100vw, 1000px" /></figure>
+
+<p class="wp-block-paragraph"><em>For best QR-code scanning results, please scan this donation code from a desktop or larger screen. Mobile screens may prevent camera recognition.</em></p>
