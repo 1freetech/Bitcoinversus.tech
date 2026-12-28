@@ -1,13 +1,49 @@
 {
   "rotation": "Bitesize News",
-  "updated_date": "2026-12-18",
-  "current_category_number": 0,
-  "current_category": "Bitaxe / At-Home Mining",
+  "updated_date": "2026-12-28",
+  "current_category_number": 1,
+  "current_category": "Bitcoin Mining",
   "next_eligible": {
-    "number": 0,
-    "category": "Bitaxe / At-Home Mining"
+    "number": 1,
+    "category": "Bitcoin Mining"
   },
   "last_published": {
+    "number": 0,
+    "category": "Bitaxe / At-Home Mining",
+    "wordpress_id": 63437,
+    "title": "Bitaxe Firmware Proposal Targets Stratum V2 Extended-Channel Compatibility",
+    "url": "https://bitcoinversus.tech/2026/12/28/bitaxe-esp-miner-stratum-v2-extended-channel-version-rolling-december-2026/",
+    "published_at_utc": "2026-12-28T14:10:14Z",
+    "status": "PUBLISHED AND VERIFIED (public desktop and exact archives; documented scope limits)",
+    "archive_path": "archive/2026/12/28/63437-bitaxe-esp-miner-stratum-v2-extended-channel-version-rolling-december-2026.gutenberg.html",
+    "archive_blob": "86f3720db1aad1aca325132dd432cb87ac982726",
+    "qa_path": "editorial/published/2026-12-28-bitesize-news-00-bitaxe-63437.json",
+    "qa_blob": "0a780edd0d0c1693772f3320be85f67d6a0a301e",
+    "featured_media": 63433,
+    "chart_media": 63436,
+    "body_photo_media": 63435,
+    "public_http_status": 200,
+    "archive_commits": {
+      "1freetech/Bitcoinversus.tech": "fc5c879bd35046e6f44a85bee5f1ea38d9aa9bc7",
+      "1freetech/techcert": "a61a5c9d1f05ce7a226d8f35a210dfc95cd56592",
+      "1freetech/opencert.tech": "40db7ca05a0ae390468cac8d5240e27d330139a6"
+    },
+    "qa_commits": {
+      "1freetech/Bitcoinversus.tech": "366abfc3169d3d7a6942ac35974c0d7c222b12b4",
+      "1freetech/techcert": "bb7d734da698c3b0dfda8d00d00569dfe24e1d08",
+      "1freetech/opencert.tech": "b69cc88c7c34f92658155a9a52d92059c32f33f6"
+    },
+    "archive_exact_readback": true,
+    "subscriber_email": false,
+    "social_queue": 3,
+    "verification": "Exact real live H1/canonical/OG, desktop native YouTube and Reddit, all4 internal HTTP200, homepage Latest and mining lead both verified",
+    "limitations": [
+      "Mobile viewport and exhaustive prior visual similarity not independently tested.",
+      "Social queued, delivery unverified."
+    ],
+    "coverage_guard": "Previous actual news #63423 non-Bitcoin; #63437 Bitcoin mining hardware; next news non-Bitcoin. Primary #9 unchanged."
+  },
+  "previous_evidence": {
     "number": 29,
     "category": "Quantum Computing & Technology",
     "wordpress_id": 59546,
@@ -30,39 +66,11 @@
       "Desktop/mobile layout and full historical image similarity unverified."
     ]
   },
-  "previous_evidence": {
-    "number": 28,
-    "category": "Autonomous Driving",
-    "wordpress_id": 56455,
-    "title": "Tokyo’s Ota Ward Plans Supervised Autonomous Taxi Trials Near Haneda Airport",
-    "url": "https://bitcoinversus.tech/2026/12/16/tokyo-ota-newmo-haneda-level-2-autonomous-taxi-trial-december-2026/",
-    "published_at_utc": "2026-12-16T15:43:56Z",
-    "status": "PUBLISHED WITH OPEN DEFECTS",
-    "archive_path": "archive/2026/12/56453-56455-bitesize-news-final.json",
-    "archive_blob": "9a789e4b766eb880ec842ffcf017b953b3581a5d",
-    "public_verification_run": 49836614082,
-    "public_verification_job": 153558641398,
-    "public_http_status": 200,
-    "featured_media": 56484,
-    "archive_commits": {
-      "Bitcoinversus.tech": "1a67b778e1d3ab7eb527abd3419e38487acc6387",
-      "techcert": "5580171e9ac3f84ff5ccdafa034be203722bb704",
-      "opencert.tech": "d4370ed03d01c14d99dccd487adf3d5b98e925c4"
-    },
-    "open_defects": [
-      "Standalone YouTube tests at 390 and 1440 returned error 153, zero seconds/decoded frames, 0/6 advancement; article playback and English audio unverified",
-      "Originating social embeds not verified",
-      "Official newmo video not located",
-      "Historical image similarity and final visual inspection outstanding",
-      "Full responsive functional QA outstanding"
-    ]
-  },
   "advance_authorization": {
-    "editor_instruction": "Post now !",
-    "prior_request": "Publish, independently verify, synchronize all three archives and advance only the Bite-Size News rotation.",
-    "next_category_basis": "QUANTUM_ROTATION_AMENDMENT_V14.1.md",
-    "public_verification_run": 49836614082,
-    "archive_blob": "9a789e4b766eb880ec842ffcf017b953b3581a5d"
+    "editor_instruction": "Hourly one post and every other news Bitcoin/mining/related; standing WordPress permission through Dec31",
+    "next_category_basis": "Bitesize inherits primary category identifiers under editorial/QUANTUM_ROTATION_AMENDMENT_V14.1.md; primary #1 verified Bitcoin Mining; independent primary cursor remains #9",
+    "archive_blob": "86f3720db1aad1aca325132dd432cb87ac982726",
+    "qa_blob": "0a780edd0d0c1693772f3320be85f67d6a0a301e"
   },
   "scope": "Independent Bitesize News only; all other rotation files unchanged.",
   "provenance": "New dedicated cursor file created because attempted existing cursor paths returned 404; historical publication ledgers retained.",
@@ -702,6 +710,42 @@
         "Older contextual social thread, not announcement of the new study; in-article social interaction unverified.",
         "Desktop/mobile layout and full historical image similarity unverified."
       ]
+    },
+    {
+      "number": 0,
+      "category": "Bitaxe / At-Home Mining",
+      "wordpress_id": 63437,
+      "title": "Bitaxe Firmware Proposal Targets Stratum V2 Extended-Channel Compatibility",
+      "url": "https://bitcoinversus.tech/2026/12/28/bitaxe-esp-miner-stratum-v2-extended-channel-version-rolling-december-2026/",
+      "published_at_utc": "2026-12-28T14:10:14Z",
+      "status": "PUBLISHED AND VERIFIED (public desktop and exact archives; documented scope limits)",
+      "archive_path": "archive/2026/12/28/63437-bitaxe-esp-miner-stratum-v2-extended-channel-version-rolling-december-2026.gutenberg.html",
+      "archive_blob": "86f3720db1aad1aca325132dd432cb87ac982726",
+      "qa_path": "editorial/published/2026-12-28-bitesize-news-00-bitaxe-63437.json",
+      "qa_blob": "0a780edd0d0c1693772f3320be85f67d6a0a301e",
+      "featured_media": 63433,
+      "chart_media": 63436,
+      "body_photo_media": 63435,
+      "public_http_status": 200,
+      "archive_commits": {
+        "1freetech/Bitcoinversus.tech": "fc5c879bd35046e6f44a85bee5f1ea38d9aa9bc7",
+        "1freetech/techcert": "a61a5c9d1f05ce7a226d8f35a210dfc95cd56592",
+        "1freetech/opencert.tech": "40db7ca05a0ae390468cac8d5240e27d330139a6"
+      },
+      "qa_commits": {
+        "1freetech/Bitcoinversus.tech": "366abfc3169d3d7a6942ac35974c0d7c222b12b4",
+        "1freetech/techcert": "bb7d734da698c3b0dfda8d00d00569dfe24e1d08",
+        "1freetech/opencert.tech": "b69cc88c7c34f92658155a9a52d92059c32f33f6"
+      },
+      "archive_exact_readback": true,
+      "subscriber_email": false,
+      "social_queue": 3,
+      "verification": "Exact real live H1/canonical/OG, desktop native YouTube and Reddit, all4 internal HTTP200, homepage Latest and mining lead both verified",
+      "limitations": [
+        "Mobile viewport and exhaustive prior visual similarity not independently tested.",
+        "Social queued, delivery unverified."
+      ],
+      "coverage_guard": "Previous actual news #63423 non-Bitcoin; #63437 Bitcoin mining hardware; next news non-Bitcoin. Primary #9 unchanged."
     }
   ]
 }
