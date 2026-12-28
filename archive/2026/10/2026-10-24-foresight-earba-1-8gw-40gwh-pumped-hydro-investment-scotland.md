@@ -1,0 +1,29 @@
+---
+title: "Foresight Invests in 1.8 GW Earba Pumped Hydro Project in Scotland"
+date: 2026-10-24
+published: "2026-10-24T23:18:42"
+modified: "2026-11-06T16:42:25"
+wordpress_post_id: 26327
+wordpress_status: publish
+live_url: "https://bitcoinversus.tech/2026/10/24/foresight-earba-1-8gw-40gwh-pumped-hydro-investment-scotland/"
+featured_media_id: 26326
+archive_source: signed-out WordPress REST rendered content
+---
+<h2 class="wp-block-heading">Key Takeaways</h2>
+<ul class="wp-block-list"><li>Foresight has invested in the proposed Earba pumped-storage hydro project.</li><li>The design specifies 1.8 GW of power and 40 GWh of stored energy.</li><li>Those ratings equal roughly 22 hours at full discharge.</li><li>Investment value was not disclosed and the facility is not operating yet.</li></ul>
+<p class="wp-block-paragraph">Foresight Energy Infrastructure Partners II announced an investment in Gilkes Energy’s Earba project in the Scottish Highlands on October 19, 2026. <a href="https://gilkesenergy.com/major-investment-announced-into-earba-psh-project/">Gilkes Energy</a> and <a href="https://foresight.group/news-insights/news/2026/foresight-energy-infrastructure-partners-ii-partners-with-gilkes-energy-via-strategic-investment-into-earba-pumped-storage-hydro/">Foresight</a> say the capital will support detailed engineering, procurement, investigations and construction preparations.</p>
+<h2 class="wp-block-heading">How Pumped Storage Works</h2>
+<p class="wp-block-paragraph">Pumped-storage hydropower uses surplus electricity to pump water to an upper reservoir. When power is needed, the water runs downhill through turbines to generate electricity. Earba is therefore a storage project, not a new source of fuel.</p>
+<p class="wp-block-paragraph">The 1.8 GW rating describes the maximum power the plant could deliver, while 40 GWh describes its stored energy. Dividing energy by power gives about 22.2 hours at full output. This is a nameplate calculation, not a statement about current generation. Compare the role of generation assets in our <a href="https://bitcoinversus.tech/2026/10/24/ares-transalta-305-million-500mw-oklahoma-wind-portfolio/">Oklahoma wind transaction</a> and <a href="https://bitcoinversus.tech/2026/10/24/enel-140-million-270mw-us-solar-acquisition-october-2026/">Enel solar acquisition</a> coverage.</p>
+<h2 class="wp-block-heading">Approvals and Next Steps</h2>
+<p class="wp-block-paragraph">The <a href="https://www.energyconsents.scot/ApplicationDetails.aspx?cr=ECU00005062">Scottish Government planning register</a> shows that the 1,800 MW proposal received consent in March 2025. The project also received preliminary consideration under Ofgem’s long-duration storage cap-and-floor scheme, with final decisions still expected in autumn 2026. Planning consent and preliminary financial support are not equivalent to commissioning.</p>
+<p class="wp-block-paragraph">Gilkes estimates that, once operating, Earba could generate electricity equivalent to the average consumption of more than 1.4 million UK homes. That estimate is forward-looking. The next milestones include regulatory decisions, engineering, financing and construction.</p>
+<p class="wp-block-paragraph"><em><strong>BitcoinVersus.Tech Editor&#8217;s Note:</strong> We volunteer daily to ensure the credibility of the information on this platform is Verifiably True. If you would like to support to help further secure the integrity of our research initiatives, please donate using the QR code provided</em></p>
+
+
+<p class="wp-block-paragraph">To donate 5,000 sats, open this page on another screen and scan the QR code below with your mobile Bitcoin wallet. If your wallet supports scanning a saved image, save the QR image and scan it from your phone.</p>
+
+
+<figure class="wp-block-image size-full"><img data-recalc-dims="1" loading="lazy" decoding="async" width="1170" height="1038" data-attachment-id="24135" data-permalink="https://bitcoinversus.tech/screenshot-5/" data-orig-file="https://i0.wp.com/bitcoinversus.tech/wp-content/uploads/2026/10/bitcoinversus-donation-qr.jpeg?fit=1170%2C1038&amp;ssl=1" data-orig-size="1170,1038" data-comments-opened="1" data-image-meta="{&quot;caption&quot;:&quot;Screenshot&quot;,&quot;created_timestamp&quot;:&quot;1791788441&quot;,&quot;title&quot;:&quot;Screenshot&quot;,&quot;orientation&quot;:&quot;1&quot;}" data-image-title="BitcoinVersus.Tech 5,000 Sat Donation QR" data-image-description="" data-image-caption="&lt;p&gt;Screenshot&lt;/p&gt;
+" data-large-file="https://i0.wp.com/bitcoinversus.tech/wp-content/uploads/2026/10/bitcoinversus-donation-qr.jpeg?fit=1024%2C908&amp;ssl=1" src="https://i0.wp.com/bitcoinversus.tech/wp-content/uploads/2026/10/bitcoinversus-donation-qr.jpeg?resize=1170%2C1038&#038;ssl=1" alt="Bitcoin donation QR code" class="wp-image-24135" style="width:180px;max-width:100%;height:auto" srcset="https://i0.wp.com/bitcoinversus.tech/wp-content/uploads/2026/10/bitcoinversus-donation-qr.jpeg?w=1170&amp;ssl=1 1170w, https://i0.wp.com/bitcoinversus.tech/wp-content/uploads/2026/10/bitcoinversus-donation-qr.jpeg?resize=125%2C111&amp;ssl=1 125w, https://i0.wp.com/bitcoinversus.tech/wp-content/uploads/2026/10/bitcoinversus-donation-qr.jpeg?resize=300%2C266&amp;ssl=1 300w, https://i0.wp.com/bitcoinversus.tech/wp-content/uploads/2026/10/bitcoinversus-donation-qr.jpeg?resize=768%2C681&amp;ssl=1 768w, https://i0.wp.com/bitcoinversus.tech/wp-content/uploads/2026/10/bitcoinversus-donation-qr.jpeg?resize=1024%2C908&amp;ssl=1 1024w" sizes="auto, (max-width: 1000px) 100vw, 1000px" /></figure>
+<p class="wp-block-paragraph"><em>For best QR-code scanning results, please scan this donation code from a desktop or larger screen. Mobile screens may prevent camera recognition.</em></p>
