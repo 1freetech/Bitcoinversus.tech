@@ -1,0 +1,54 @@
+---
+title: "Nasdaq Falls 5.5% as AI Chip Stocks Plunge"
+date: 2026-11-05
+published: "2026-11-05T19:50:32"
+modified: "2026-11-06T14:05:08"
+wordpress_post_id: 29746
+wordpress_status: publish
+live_url: "https://bitcoinversus.tech/2026/11/05/nasdaq-falls-5-5-as-ai-chip-stocks-plunge/"
+featured_media_id: 10839
+archive_source: signed-out WordPress REST rendered content
+---
+<p class="wp-block-paragraph">U.S. technology shares suffered a sharp reversal on November 5 as the Nasdaq Composite fell 5.52% to 24,315.00, entering correction territory. The S&amp;P 500 declined 4.36% to 7,353.73, while the Dow Jones Industrial Average lost 3.44%. Semiconductor and data-center companies led the selling as investors reassessed political and financial risks surrounding the artificial-intelligence infrastructure boom.</p>
+
+<p class="wp-block-paragraph">A stock-market correction generally means an index has fallen at least 10% from a recent peak. The Nasdaq closed more than 10% below its October high. A correction describes a market-price decline, not proof of an equivalent reduction in semiconductor orders, electricity consumption or installed computing capacity.</p>
+
+<figure class="wp-block-image size-large"><img data-recalc-dims="1" loading="lazy" decoding="async" width="1024" height="555" data-attachment-id="29760" data-permalink="https://bitcoinversus.tech/2026/11/05/nasdaq-falls-5-5-as-ai-chip-stocks-plunge/nasdaq-nov5-market-comparison/" data-orig-file="https://i0.wp.com/bitcoinversus.tech/wp-content/uploads/2026/11/nasdaq-nov5-market-comparison.png?fit=1800%2C975&amp;ssl=1" data-orig-size="1800,975" data-comments-opened="1" data-image-title="November 5 AI chip versus market decline" data-image-description="" data-image-caption="" data-large-file="https://i0.wp.com/bitcoinversus.tech/wp-content/uploads/2026/11/nasdaq-nov5-market-comparison.png?fit=1024%2C555&amp;ssl=1" src="https://i0.wp.com/bitcoinversus.tech/wp-content/uploads/2026/11/nasdaq-nov5-market-comparison.png?resize=1024%2C555&#038;ssl=1" alt="November 5 2026: AMD down 17.3%, Nvidia 9.3%, Nasdaq 5.52%, S&amp;P 500 4.36%, Dow 3.44%" class="wp-image-29760" srcset="https://i0.wp.com/bitcoinversus.tech/wp-content/uploads/2026/11/nasdaq-nov5-market-comparison.png?w=1800&amp;ssl=1 1800w, https://i0.wp.com/bitcoinversus.tech/wp-content/uploads/2026/11/nasdaq-nov5-market-comparison.png?resize=125%2C68&amp;ssl=1 125w, https://i0.wp.com/bitcoinversus.tech/wp-content/uploads/2026/11/nasdaq-nov5-market-comparison.png?resize=300%2C163&amp;ssl=1 300w, https://i0.wp.com/bitcoinversus.tech/wp-content/uploads/2026/11/nasdaq-nov5-market-comparison.png?resize=768%2C416&amp;ssl=1 768w, https://i0.wp.com/bitcoinversus.tech/wp-content/uploads/2026/11/nasdaq-nov5-market-comparison.png?resize=1024%2C555&amp;ssl=1 1024w, https://i0.wp.com/bitcoinversus.tech/wp-content/uploads/2026/11/nasdaq-nov5-market-comparison.png?resize=1536%2C832&amp;ssl=1 1536w, https://i0.wp.com/bitcoinversus.tech/wp-content/uploads/2026/11/nasdaq-nov5-market-comparison.png?resize=1200%2C650&amp;ssl=1 1200w, https://i0.wp.com/bitcoinversus.tech/wp-content/uploads/2026/11/nasdaq-nov5-market-comparison.png?resize=1320%2C715&amp;ssl=1 1320w" sizes="auto, (max-width: 1000px) 100vw, 1000px" /><figcaption class="wp-element-caption"><em>One-day closing percentage changes, November 5, 2026. Horizontal bars use a zero baseline and a common percentage scale. Sources: Associated Press and market closing data; visualization: BitcoinVersus.Tech.</em></figcaption></figure>
+
+<span class="embed-youtube" style="text-align:center; display: block;"><iframe loading="lazy" class="youtube-player" title="YouTube video player" width="640" height="360" src="https://www.youtube.com/embed/YKoj6uAnQ1A?version=3&#038;rel=1&#038;showsearch=0&#038;showinfo=1&#038;iv_load_policy=1&#038;fs=1&#038;hl=en-US&#038;autohide=2&#038;wmode=transparent" allowfullscreen="true" style="border:0;" sandbox="allow-scripts allow-same-origin allow-popups allow-presentation allow-popups-to-escape-sandbox"></iframe></span>
+
+
+<p class="wp-block-paragraph"><em>CNBC Television, Markets Midday: Stocks Plunge On AI Worries, November 5, 2026. <a href="https://www.youtube.com/watch?v=YKoj6uAnQ1A">Open the original video on YouTube if the embedded player is unavailable.</a></em></p>
+
+<h2 class="wp-block-heading">Semiconductors lead the decline</h2>
+
+<p class="wp-block-paragraph">Nvidia shares dropped approximately 9.3%, while Advanced Micro Devices fell 17.3%, according to Associated Press reporting. The Philadelphia Semiconductor Index lost more than 12%. Those moves reflected a repricing of expected future earnings across companies supplying AI accelerators, memory, servers and supporting equipment.</p>
+
+<p class="wp-block-paragraph">AI accelerators perform the highly parallel calculations required to train and run machine-learning models. Large clusters also require networking, power conversion, cooling and extensive physical facilities. Consequently, changing expectations for data-center investment can affect businesses far beyond processor designers. BitcoinVersus.Tech previously examined <a href="https://bitcoinversus.tech/2026/10/14/ai-debt-warning-signal-coreweave-asml/">AI financing risks</a> and <a href="https://bitcoinversus.tech/2026/10/27/goldman-sachs-rob-kaplan-ai-financing-equity-debt-bloomberg-2026/">concerns about debt-funded technology expansion</a>.</p>
+
+<h2 class="wp-block-heading">Data-center policy becomes a market risk</h2>
+
+<p class="wp-block-paragraph">The sell-off followed Democratic victories in the U.S. midterm elections. Investors questioned whether greater political scrutiny, local opposition and potential restrictions could slow data-center approvals. However, election outcomes do not automatically enact construction bans, and projected policy changes should not be confused with approved legislation or canceled projects.</p>
+
+<p class="wp-block-paragraph">Data-center developers face additional constraints involving utility interconnections, transformer availability, water supplies and construction costs. Previously announced projects, including <a href="https://bitcoinversus.tech/2026/11/05/google-backs-terawulf-19-billion-anthropic-lease-fluor/">Google-backed TeraWulf infrastructure</a> and <a href="https://bitcoinversus.tech/2026/11/04/riot-28-billion-15-year-corsicana-ai-data-center-lease-2026/">Riot&#8217;s proposed AI data-center lease</a>, illustrate the scale of capital commitments under examination. Their contractual values and development schedules are not the same as realized revenue or operational megawatts.</p>
+
+<h2 class="wp-block-heading">What the sell-off does and does not establish</h2>
+
+<p class="wp-block-paragraph">The decline indicates reduced investor confidence in near-term valuations, not independently verified evidence of falling AI workload demand. Companies may continue ordering equipment even as their shares fall; conversely, announced spending plans can be postponed before facilities reach commercial operation. Those distinctions matter when evaluating the outlook for power infrastructure and chip manufacturing.</p>
+
+<p class="wp-block-paragraph">Losses were not universal. Associated Press reported that AppLovin advanced after strong results, demonstrating how company-specific performance could diverge from the broader market. Investors also weighed borrowing costs and the possibility of additional monetary tightening.</p>
+
+<p class="wp-block-paragraph">For perspective, the broad-market declines were smaller than those of several semiconductor suppliers, underscoring the concentration of losses in AI-linked equities. Percentage changes are closing-market observations rather than forecasts. The next tests include corporate capital-expenditure updates, semiconductor order guidance, data-center permitting decisions and economic data. Verified changes in actual deployments will offer stronger evidence of the AI buildout&#8217;s direction than a single trading session.</p>
+
+<p><em><strong>BitcoinVersus.Tech Editor’s Note:</strong> We volunteer daily to ensure the credibility of the information on this platform is Verifiably True. If you would like to support to help further secure the integrity of our research initiatives, please donate using the QR code provided.</em></p>
+
+
+<p class="wp-block-paragraph">To donate 5,000 sats, open this page on another screen and scan the QR code below with your mobile Bitcoin wallet. If your wallet supports scanning a saved image, you can save the QR image and scan it from your phone instead.</p>
+
+
+<figure class="wp-block-image size-full"><img data-recalc-dims="1" loading="lazy" decoding="async" width="1170" height="1038" data-attachment-id="24043" data-permalink="https://bitcoinversus.tech/bitcoinversus-donation-qr-5000-sats-original/" data-orig-file="https://i0.wp.com/bitcoinversus.tech/wp-content/uploads/2026/10/bitcoinversus-donation-qr-5000-sats-original.png?fit=1170%2C1038&amp;ssl=1" data-orig-size="1170,1038" data-comments-opened="1" data-image-title="BitcoinVersus.Tech 5,000-sat donation QR original" data-image-description="&lt;p&gt;Exact user-provided BitcoinVersus.Tech donation QR footer asset. Do not crop, alter, stylize, recompress, redesign, replace, or substitute.&lt;/p&gt;
+" data-image-caption="" data-large-file="https://i0.wp.com/bitcoinversus.tech/wp-content/uploads/2026/10/bitcoinversus-donation-qr-5000-sats-original.png?fit=1024%2C908&amp;ssl=1" src="https://i0.wp.com/bitcoinversus.tech/wp-content/uploads/2026/10/bitcoinversus-donation-qr-5000-sats-original.png?resize=1170%2C1038&#038;ssl=1" alt="Original BitcoinVersus.Tech donation QR code" class="wp-image-24043" srcset="https://i0.wp.com/bitcoinversus.tech/wp-content/uploads/2026/10/bitcoinversus-donation-qr-5000-sats-original.png?w=1170&amp;ssl=1 1170w, https://i0.wp.com/bitcoinversus.tech/wp-content/uploads/2026/10/bitcoinversus-donation-qr-5000-sats-original.png?resize=125%2C111&amp;ssl=1 125w, https://i0.wp.com/bitcoinversus.tech/wp-content/uploads/2026/10/bitcoinversus-donation-qr-5000-sats-original.png?resize=300%2C266&amp;ssl=1 300w, https://i0.wp.com/bitcoinversus.tech/wp-content/uploads/2026/10/bitcoinversus-donation-qr-5000-sats-original.png?resize=768%2C681&amp;ssl=1 768w, https://i0.wp.com/bitcoinversus.tech/wp-content/uploads/2026/10/bitcoinversus-donation-qr-5000-sats-original.png?resize=1024%2C908&amp;ssl=1 1024w" sizes="auto, (max-width: 1000px) 100vw, 1000px" /><figcaption><em>Original BitcoinVersus.Tech donation QR code.</em></figcaption></figure>
+
+<p><em>For best QR-code scanning results, scan from a desktop or larger screen. Verify the receiving address <strong>3C9o19EH5HSiwEPyCTmEKzxhNCbo2X6TTb</strong> before sending.</em></p>
+
+<p><em>Disclaimer: BitcoinVersus.Tech is not a financial advisor. This media platform reports on financial subjects purely for informational purposes.</em></p>
