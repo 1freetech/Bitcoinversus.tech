@@ -1,19 +1,21 @@
 {
   "rotation": "Bitcoin Mining v14.0 — dedicated 18-category rotation",
-  "date": "2026-12-27",
+  "date": "2026-12-28",
   "ascending": {
     "last_published": {
-      "category": 2,
-      "name": "ASIC Hardware",
-      "post": 56142,
-      "url": "https://bitcoinversus.tech/2026/12/15/bitmain-s21-s23-extended-warranty-210-sats-per-th-december-2026/",
-      "archive": "archive/2026/12/2026-12-15-56139-56142-mining-rotation-00-02-published.json",
-      "archive_blob": "005f1c1899e180d356a53a9830d8f6c60f14c5f8",
-      "status": "Published, independently HTTP 200; open multimedia QA"
+      "category": 3,
+      "name": "Semiconductor Engineering",
+      "post": 63618,
+      "url": "https://bitcoinversus.tech/2026/12/28/canaan-ai-chip-demand-bitcoin-asic-supply-december-2026/",
+      "title": "Canaan Warns AI Demand Is Squeezing Bitcoin ASIC Supply",
+      "archive": "editorial/published/2026-12-28-bitcoin-mining-ascending-03-canaan-63618.json",
+      "archive_blob": "6e7bbfa41a18e2cc37612559c9ad5670043a5897",
+      "status": "Published, independently verified desktop native media and exact three archives; mobile untested"
     },
     "next": {
-      "category": 3,
-      "name": "Semiconductor Engineering"
+      "category": 4,
+      "name": null,
+      "label_status": "Exact canonical category label pending reconciliation; prior #4 archive confirms firmware-related reporting; numeric cursor not skipped."
     }
   },
   "descending": {
@@ -33,7 +35,7 @@
       "label_status": "Exact canonical category label pending reconciliation; prior #4 archive confirms firmware-related reporting; numeric cursor not skipped."
     }
   },
-  "advance_basis": "Rolling Bitcoin coverage guard, none of actual six qualified. Only dedicated descending #5 advanced to numeric #4; primary #7 and ascending #3 unchanged; exact label pending.",
+  "advance_basis": "Every-other-news substantive Bitcoin coverage, independently verified dedicated ascending #3 Semiconductor Engineering. Exact three-repository source and QA readbacks. Advance only the selected ascending cursor.",
   "qa_open": [
     "Actual multimedia playback not independently tested.",
     "Mobile and desktop screenshot service returned public captures but screenshot pixels could not be inspected.",
@@ -61,7 +63,7 @@
   ],
   "preserve_other_rotations": true,
   "archive": "archive/2026/12/07/43542-sioux-city-cryptocurrency-mining-zoning-noise-setbacks-december-2026.json",
-  "ascending_archive": "archive/2026/12/2026-12-15-56139-56142-mining-rotation-00-02-published.json",
+  "ascending_archive": "editorial/published/2026-12-28-bitcoin-mining-ascending-03-canaan-63618.json",
   "descending_archive": "editorial/published/2026-12-27-bitcoin-mining-descending-05-w52-solo-63364.json",
   "history": [
     {
@@ -777,6 +779,69 @@
       "qa_open": [
         "Mobile and exhaustive historic cover comparison untested.",
         "3 social shares queued, delivery pending.",
+        "Exact canonical #4 label pending reconciliation; prior #4 article concerns firmware."
+      ]
+    },
+    {
+      "date": "2026-12-28",
+      "action": "Hourly Bitcoin news selects overdue dedicated ascending mining #3 and advances to #4",
+      "before": {
+        "last_published": {
+          "category": 2,
+          "name": "ASIC Hardware",
+          "post": 56142,
+          "url": "https://bitcoinversus.tech/2026/12/15/bitmain-s21-s23-extended-warranty-210-sats-per-th-december-2026/",
+          "archive": "archive/2026/12/2026-12-15-56139-56142-mining-rotation-00-02-published.json",
+          "archive_blob": "005f1c1899e180d356a53a9830d8f6c60f14c5f8",
+          "status": "Published, independently HTTP 200; open multimedia QA"
+        },
+        "next": {
+          "category": 3,
+          "name": "Semiconductor Engineering"
+        }
+      },
+      "after": {
+        "last_published": {
+          "category": 3,
+          "name": "Semiconductor Engineering",
+          "post": 63618,
+          "url": "https://bitcoinversus.tech/2026/12/28/canaan-ai-chip-demand-bitcoin-asic-supply-december-2026/",
+          "title": "Canaan Warns AI Demand Is Squeezing Bitcoin ASIC Supply",
+          "archive": "editorial/published/2026-12-28-bitcoin-mining-ascending-03-canaan-63618.json",
+          "archive_blob": "6e7bbfa41a18e2cc37612559c9ad5670043a5897",
+          "status": "Published, independently verified desktop native media and exact three archives; mobile untested"
+        },
+        "next": {
+          "category": 4,
+          "name": null,
+          "label_status": "Exact canonical category label pending reconciliation; prior #4 archive confirms firmware-related reporting; numeric cursor not skipped."
+        }
+      },
+      "completed": [
+        {
+          "category": 3,
+          "name": "Semiconductor Engineering",
+          "post": 63618,
+          "url": "https://bitcoinversus.tech/2026/12/28/canaan-ai-chip-demand-bitcoin-asic-supply-december-2026/",
+          "title": "Canaan Warns AI Demand Is Squeezing Bitcoin ASIC Supply",
+          "archive": "editorial/published/2026-12-28-bitcoin-mining-ascending-03-canaan-63618.json",
+          "archive_blob": "6e7bbfa41a18e2cc37612559c9ad5670043a5897",
+          "status": "Published, independently verified desktop native media and exact three archives; mobile untested"
+        }
+      ],
+      "archive": "editorial/published/2026-12-28-bitcoin-mining-ascending-03-canaan-63618.json",
+      "archive_blob": "6e7bbfa41a18e2cc37612559c9ad5670043a5897",
+      "archive_commits": [
+        "15e2194fbd511141220b16512c343973ba470280",
+        "ac399891957ce367c9d286e065f76264af98af83",
+        "607cacc288d7577d565f17f155f827809326fc00"
+      ],
+      "descending_unchanged": true,
+      "primary_unchanged": true,
+      "other_rotations_unchanged": true,
+      "qa_open": [
+        "Mobile untested.",
+        "3 eligible Jetpack shares queued; delivery pending.",
         "Exact canonical #4 label pending reconciliation; prior #4 article concerns firmware."
       ]
     }
