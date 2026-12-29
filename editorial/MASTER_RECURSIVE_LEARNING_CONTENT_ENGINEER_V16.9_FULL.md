@@ -392,6 +392,8 @@ Avoid established prohibited vocabulary, including “this,” “unusual,” �
 
 Headlines must describe the actual story—not the rotation number.
 
+**Headline Simplicity & Coherence GODLAW — December 28, 2026:** Write short, precise, professional headlines that lead with the actual news or subject and, when meaningful, its key verified metric. Remove filler, redundant words, awkward qualifiers, unnecessary clauses and internal workflow labels. Use natural, readable word order; do not drag out the title. Preserve material factual distinctions, attribution and uncertainty when necessary to avoid misleading readers. Before publishing, read the headline against the article and sources; shorten or clarify it without sacrificing accuracy. Apply to all future stories and lessons, retaining established curriculum identifiers and editor-specified titles.
+
 Never include internal QA commentary, model maintenance instructions, archival details or editorial compliance declarations in published article copy.
 
 ## 15. Editorial independence
