@@ -1,0 +1,19 @@
+{
+  "ownerRule": "Dark mode native Like area must be black across all pages where shown. Preserve light mode and native functionality.",
+  "globalStyles": 1032,
+  "beforeBlob": "c4b9deca4075c19ac098cd1dc642b16ed0938651",
+  "attemptBlob": "76cf6f17fb3a28455483c2fec2a310792b59572b",
+  "verifiedBlob": "4c91ab46385b64e0a5b757b5dfb840f4be6799af",
+  "verifiedCommit": "9a3c6bb852b899ddae2fad403340c6e96214bdfb",
+  "exactPrefixPreserved": true,
+  "otherStylesSettingsUnchanged": true,
+  "method": "Native Jetpack cross-origin iframe painted opaque white even when external background and color probes were black/white; reverted probe changes and visually transformed only the displayed iframe with dark-mode-only invert(1) hue-rotate(180deg). No content injection, hiding, cropping or likes submission.",
+  "proof": {
+    "article64338": "Actual desktop screenshots: dark black Like surface with readable empty-state text/star, light white surface with native dark text and no filter.",
+    "lesson64200": "Actual desktop screenshot: dark black Like area with readable empty-state and star; comment and share remain black.",
+    "older3094": "Actual dark screenshot: native Like control and existing 1 like count link retained. Gravatar link present in accessibility DOM; avatar color fidelity not independently quantified.",
+    "viewport": "1363px, scrollWidth 1348px",
+    "mobile": "Not independently verified; rule is viewport-independent."
+  },
+  "rollback": "Remove only bv-permanent-dark-like-v20261230 rule; prior global CSS retained exactly and archived."
+}
