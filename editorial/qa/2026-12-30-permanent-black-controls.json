@@ -1,0 +1,62 @@
+{
+  "ownerDirective": "Permanent black tab/control/share/comment surfaces on all existing and future pages; maintain normal body palette and readability.",
+  "styleId": 1032,
+  "scope": "Shared global custom CSS only. No content, template, R-PEI, watermark, subscriber or publication settings changes.",
+  "before": {
+    "css": "editorial/qa/2026-12-30-black-controls-before.css",
+    "blob": "feb84f820932df8ff41c1bee325e0eecf20c726a",
+    "characters": 44857,
+    "previousRevision": 64316
+  },
+  "after": {
+    "css": "editorial/qa/2026-12-30-black-controls-after.css",
+    "blob": "c4b9deca4075c19ac098cd1dc642b16ed0938651",
+    "characters": 53331,
+    "commit": "ae05ae9964cd6c211e80c1e6e6d748604935fe19",
+    "priorCSSPrefixPreserved": true,
+    "settingsUnchanged": true,
+    "otherStylesUnchanged": true
+  },
+  "verification": {
+    "viewport": "1363×936 desktop; document scroll width 1348",
+    "homepage": {
+      "url": "https://bitcoinversus.tech/",
+      "tabs": 23,
+      "allBlackGreen": true,
+      "searchFieldsBlackWhite": 2,
+      "coverRatio": "40 / 21 contain",
+      "watermarkPseudo": "none (sample 3)"
+    },
+    "article": {
+      "id": 64338,
+      "lightBody": "#000 on prior white",
+      "darkBody": "#39ff14 on prior dark",
+      "shareMenuOpened": true,
+      "sharePopupBlack": true,
+      "shareIconsWhite": 15,
+      "commentSurfaceBlack": true,
+      "commentTextWhite": true,
+      "commentFieldBlackWhite": true,
+      "disabledSubmitGray": true,
+      "themeToggleCorrectedBlackGreen": true
+    },
+    "lesson": {
+      "id": 64200,
+      "shareBlackGreen": true,
+      "commentsBlackWhite": true,
+      "searchBlackWhite": true
+    },
+    "category": {
+      "url": "https://bitcoinversus.tech/category/sports/",
+      "tabsBlackGreen": true,
+      "searchBlackWhite": true,
+      "coverRatio": "40 / 21 contain"
+    },
+    "limitations": [
+      "Mobile responsive CSS retained and strengthened, no actual mobile viewport render independently verified.",
+      "No actual external share, comment submission, or Like click was performed; existing controls preserved, share popup opened successfully.",
+      "Existing Like cross-origin white card left unchanged."
+    ]
+  },
+  "permanentRule": "Do not revert control surfaces to light colors; preserve contrasting #39ff14 or white labels; preserve dark/light body; use black controls on future theme/templates."
+}
