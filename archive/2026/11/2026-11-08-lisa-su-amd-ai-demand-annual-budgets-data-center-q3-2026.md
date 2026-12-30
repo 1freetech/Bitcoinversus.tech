@@ -1,0 +1,59 @@
+---
+title: "Lisa Su Says AI Demand Is Outrunning Annual Budgets"
+date: 2026-11-08
+published: "2026-11-08T21:01:16"
+modified: "2026-11-08T21:01:16"
+wordpress_post_id: 31789
+wordpress_status: publish
+live_url: "https://bitcoinversus.tech/2026/11/08/lisa-su-amd-ai-demand-annual-budgets-data-center-q3-2026/"
+featured_media_id: 31785
+archive_source: signed-out WordPress REST rendered content
+---
+<p class="wp-block-paragraph">AMD Chair and Chief Executive Lisa Su says the speed of artificial intelligence adoption is disrupting the way companies plan computing budgets. In a <a href="https://finance.yahoo.com/video/amd-is-a-data-center-first-company-says-ceo-lisa-su-132618996.html">November 5 interview with Yahoo Finance Executive Editor Brian Sozzi</a>, Su described annual operating plans becoming moving targets as customers request more processors, accelerators and servers than originally budgeted.</p>
+
+
+<figure class="wp-block-embed is-type-video is-provider-youtube wp-block-embed-youtube"><div class="wp-block-embed__wrapper">
+<span class="embed-youtube" style="text-align:center; display: block;"><iframe loading="lazy" class="youtube-player" title="YouTube video player" width="640" height="360" src="https://www.youtube.com/embed/8H3gDod6xLI?version=3&#038;rel=1&#038;showsearch=0&#038;showinfo=1&#038;iv_load_policy=1&#038;fs=1&#038;hl=en-US&#038;autohide=2&#038;wmode=transparent" allowfullscreen="true" style="border:0;" sandbox="allow-scripts allow-same-origin allow-popups allow-presentation allow-popups-to-escape-sandbox"></iframe></span>
+</div><figcaption class="wp-element-caption"><em>Lisa Su discusses fast-changing AI demand, Meta&#8217;s Muse adoption and hyperscaler spending with Brian Sozzi in the November 5 Yahoo Finance interview. Credit: Yahoo Finance / YouTube.</em></figcaption></figure>
+
+
+<p class="wp-block-paragraph">The interview followed <a href="https://ir.amd.com/news-events/press-releases/detail/1303/amd-reports-third-quarter-2026-financial-results">AMD&#8217;s November 3 earnings announcement</a>. Its Data Center segment generated <strong>$8.546 billion</strong> during the third quarter of 2026, rising <strong>97% year over year</strong> from $4.341 billion. Sequential growth was <strong>27%</strong> from the second quarter&#8217;s $6.718 billion. The 97% figure compares corresponding quarters in different years, not adjacent quarters.</p>
+
+<h2 class="wp-block-heading">Why Annual AI Budgets Are Harder to Forecast</h2>
+
+<p class="wp-block-paragraph">Su pointed to Meta&#8217;s Muse agent as an example of demand arriving faster than planning cycles. She said <strong>more than 10 million people activated Muse in 45 days</strong>, a pace she suggested would not have appeared in a conventional annual forecast. The statistic is Su&#8217;s account of adoption, not an independently audited Meta disclosure. Activations also should not be equated with paying customers, sustained usage or the revenue those users generate.</p>
+
+<p class="wp-block-paragraph">The engineering consequence is potentially important. AI agents may call models repeatedly, requiring inference compute, memory bandwidth, networking and CPU orchestration beyond the demand created by a single user prompt. AMD is positioning its <a href="https://bitcoinversus.tech/2026/10/12/amd-helion-agentic-ai-rack/">Helion rack-scale architecture</a> for agent-driven workloads while selling EPYC server CPUs and Instinct GPUs. Earlier <a href="https://bitcoinversus.tech/2026/10/12/meta-launches-muse-wonder-ai-models/">BitcoinVersus.Tech coverage of Muse</a> examined Meta&#8217;s model launch and surrounding technical ambitions.</p>
+
+
+<figure class="wp-block-embed is-type-rich is-provider-x wp-block-embed-x"><div class="wp-block-embed__wrapper">
+<div class="embed-x"><blockquote class="twitter-tweet" data-width="500" data-dnt="true"><p lang="en" dir="ltr">We’re onsite at <a href="https://x.com/OpenComputePrj?ref_src=twsrc%5Etfw">@OpenComputePrj</a>’s 2026 Global Summit!   <a href="https://x.com/LisaSu?ref_src=twsrc%5Etfw">@LisaSu</a> is taking the keynote stage to share how AMD is building the next era of AI infrastructure. Follow our thread for live highlights from her <a href="https://x.com/hashtag/OCPSummit26?src=hash&amp;ref_src=twsrc%5Etfw">#OCPSummit26</a> keynote. 🧵 <a href="https://t.co/PeRE4tv6ES">pic.twitter.com/PeRE4tv6ES</a></p>&mdash; AMD (@AMD) <a href="https://x.com/AMD/status/2109786237183893560?ref_src=twsrc%5Etfw">October 12, 2026</a></blockquote><script async src="https://platform.x.com/widgets.js" charset="utf-8"></script></div>
+</div><figcaption class="wp-element-caption"><em>AMD announces Lisa Su&#8217;s October 12 Open Compute Project keynote on the infrastructure behind agentic AI. Archival company post; not a November 5 interview announcement. Credit: AMD / X.</em></figcaption></figure>
+
+
+<h2 class="wp-block-heading">AMD Projects Another 50% Data Center Increase</h2>
+
+<p class="wp-block-paragraph">During the interview, Su said AMD expects Data Center revenue to grow about <strong>50% sequentially</strong> from the third quarter to the fourth. Applying that percentage to $8.546 billion implies approximately <strong>$12.82 billion</strong> in quarterly segment sales if the forecast is realized. The company&#8217;s separate, formal <a href="https://newsroom.amd.com/documents/2026/11/84f4476b-f064-4f0f-957c-fe484853e178.pdf?download=1">fourth-quarter guidance</a> is for approximately <strong>$17 billion in total company revenue, plus or minus 3%</strong>. The two numbers describe different measures.</p>
+
+
+<figure class="wp-block-embed is-type-video is-provider-youtube wp-block-embed-youtube"><div class="wp-block-embed__wrapper">
+<span class="embed-youtube" style="text-align:center; display: block;"><iframe loading="lazy" class="youtube-player" title="YouTube video player" width="640" height="360" src="https://www.youtube.com/embed/3nFDQMaoNKc?version=3&#038;rel=1&#038;showsearch=0&#038;showinfo=1&#038;iv_load_policy=1&#038;fs=1&#038;hl=en-US&#038;autohide=2&#038;wmode=transparent" allowfullscreen="true" style="border:0;" sandbox="allow-scripts allow-same-origin allow-popups allow-presentation allow-popups-to-escape-sandbox"></iframe></span>
+</div><figcaption class="wp-element-caption"><em>Lisa Su explains AMD&#8217;s open, full-stack AI infrastructure strategy during the October 12, 2026, OCP Global Summit. Historical technical context, not footage from the quarterly earnings call. Credit: Open Compute Project / YouTube.</em></figcaption></figure>
+
+
+<p class="wp-block-paragraph">Su also spoke of doubling or more than doubling the Data Center business in 2027. Her comments describe management&#8217;s growth ambitions, not confirmed sales or a guaranteed upper bound. Execution depends on semiconductor manufacturing capacity, advanced packaging, high-bandwidth memory, customer deployment schedules and competitive product performance. AMD&#8217;s earlier <a href="https://bitcoinversus.tech/2026/10/09/amd-pushes-for-more-samsung-hbm4-as-mi455x-and-helios-ramp/">HBM4 supply reporting</a> illustrated how memory availability can affect high-end accelerator ramps.</p>
+
+<h2 class="wp-block-heading">Investors Are Testing the Spending Assumptions</h2>
+
+<p class="wp-block-paragraph">Sozzi pressed Su about Wall Street&#8217;s concern that hyperscaler capital spending could outrun financial returns. She argued that investment decisions should be evaluated over several years, because companies increasingly depend on computing capacity for productivity and AI development. Her conviction does not establish that every proposed data-center expansion will earn an adequate return.</p>
+
+<p class="wp-block-paragraph">AMD&#8217;s quarterly results also reveal differences across its businesses: Client and Gaming revenue declined 8% year over year to $3.722 billion, with gaming alone falling 40%. Data Center contributed roughly <strong>64% of AMD&#8217;s total $13.377 billion quarterly revenue</strong>. The concentration makes AI spending plans especially consequential for the chipmaker, even as <a href="https://bitcoinversus.tech/2026/10/27/meta-97-5-billion-ai-equity-nvidia-amd-broadcom-circular-financing/">hyperscaler financing structures</a> draw scrutiny.</p>
+
+<p class="wp-block-paragraph">The central question is whether faster AI adoption will translate into sustained, profitable hardware demand after initial deployments. AMD&#8217;s reported revenue growth is established; its fourth-quarter acceleration, 2027 ambitions and the economics of customers&#8217; AI investments remain forward-looking.</p>
+
+<p class="wp-block-paragraph"><em><strong>BitcoinVersus.Tech Editor&#8217;s Note:</strong> AMD&#8217;s November 3 earnings release and prepared remarks establish the quarterly results and company guidance; Lisa Su&#8217;s November 5 Yahoo Finance interview establishes her statements on Muse, customer planning and future demand. The Muse activation figure is attributed to Su and has not been independently audited. The featured cover is an editorial illustration, not a documentary image of the interview. Embedded videos include archival footage. We volunteer daily to ensure the information on this platform is Verifiably True. If you would like to support the research, please scan the original 5,000-satoshi QR code below, after verifying the receiving address <strong>3C9o19EH5HSiwEPyCTmEKzxhNCbo2X6TTb</strong>.</em></p>
+
+<figure class="wp-block-image size-full"><img data-recalc-dims="1" loading="lazy" decoding="async" width="1170" height="1038" data-attachment-id="24043" data-permalink="https://bitcoinversus.tech/bitcoinversus-donation-qr-5000-sats-original/" data-orig-file="https://i0.wp.com/bitcoinversus.tech/wp-content/uploads/2026/10/bitcoinversus-donation-qr-5000-sats-original.png?fit=1170%2C1038&amp;ssl=1" data-orig-size="1170,1038" data-comments-opened="1" data-image-title="BitcoinVersus.Tech 5,000-sat donation QR original" data-image-description="&lt;p&gt;Exact user-provided BitcoinVersus.Tech donation QR footer asset. Do not crop, alter, stylize, recompress, redesign, replace, or substitute.&lt;/p&gt;
+" data-image-caption="" data-large-file="https://i0.wp.com/bitcoinversus.tech/wp-content/uploads/2026/10/bitcoinversus-donation-qr-5000-sats-original.png?fit=1024%2C908&amp;ssl=1" src="https://i0.wp.com/bitcoinversus.tech/wp-content/uploads/2026/10/bitcoinversus-donation-qr-5000-sats-original.png?resize=1170%2C1038&#038;ssl=1" alt="Original BitcoinVersus.Tech 5,000-satoshi donation QR code" class="wp-image-24043" srcset="https://i0.wp.com/bitcoinversus.tech/wp-content/uploads/2026/10/bitcoinversus-donation-qr-5000-sats-original.png?w=1170&amp;ssl=1 1170w, https://i0.wp.com/bitcoinversus.tech/wp-content/uploads/2026/10/bitcoinversus-donation-qr-5000-sats-original.png?resize=125%2C111&amp;ssl=1 125w, https://i0.wp.com/bitcoinversus.tech/wp-content/uploads/2026/10/bitcoinversus-donation-qr-5000-sats-original.png?resize=300%2C266&amp;ssl=1 300w, https://i0.wp.com/bitcoinversus.tech/wp-content/uploads/2026/10/bitcoinversus-donation-qr-5000-sats-original.png?resize=768%2C681&amp;ssl=1 768w, https://i0.wp.com/bitcoinversus.tech/wp-content/uploads/2026/10/bitcoinversus-donation-qr-5000-sats-original.png?resize=1024%2C908&amp;ssl=1 1024w" sizes="auto, (max-width: 1000px) 100vw, 1000px" /></figure>
+
+<p class="wp-block-paragraph"><em>To scan on mobile, open the page on another screen and scan the QR code with a compatible Bitcoin wallet, or use your wallet&#8217;s supported saved-image scanning feature. BitcoinVersus.Tech publishes technology and financial news for informational purposes and does not provide investment advice.</em></p>
