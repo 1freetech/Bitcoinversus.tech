@@ -1,0 +1,149 @@
+{
+  "date": "2026-12-31",
+  "scope": "Homepage-only compact actual Kraken USD hourly close sparklines below seven existing crypto price/percent tiles.",
+  "before": {
+    "native_plugin": "BitcoinVersus Finance Ticker 1.0.5 active",
+    "native_snapshot": "https://bitcoinversus.tech/wp-json/bvt-markets/v1/snapshot",
+    "native_snapshot_contains_history": false,
+    "existing_header_footer_pattern_global_styles": "unchanged exact connector readback",
+    "ticker_order": "BTC ZEC DOGE LTC BCH XMR ETC"
+  },
+  "after": {
+    "plugin": "BitcoinVersus Homepage Market Sparklines",
+    "version": "1.0.1",
+    "active": true,
+    "zip_sha256": "98b132d570366be7cd171bfa8681d8923031d0342f994dfacf8ccb67158b92eb",
+    "native_plugin_unchanged": "1.0.5 active",
+    "homepage_only": true,
+    "history_endpoint": "https://bitcoinversus.tech/wp-json/bvt-sparklines/v1/history",
+    "source": "https://docs.kraken.com/exchange/guides/general/historical-data",
+    "data": "Kraken public fixed USD pairs hourly completed closes; 25 values exactly spanning 24 hours, current unclosed candle excluded",
+    "seed": {
+      "BTC": {
+        "points": 25,
+        "first": [
+          1798657200,
+          48277.6
+        ],
+        "last": [
+          1798743600,
+          49060
+        ],
+        "retrieved": 1798745668
+      },
+      "ZEC": {
+        "points": 25,
+        "first": [
+          1798657200,
+          940.49
+        ],
+        "last": [
+          1798743600,
+          1027
+        ],
+        "retrieved": 1798745678
+      },
+      "DOGE": {
+        "points": 25,
+        "first": [
+          1798657200,
+          0.0457544
+        ],
+        "last": [
+          1798743600,
+          0.0459071
+        ],
+        "retrieved": 1798745688
+      },
+      "LTC": {
+        "points": 25,
+        "first": [
+          1798657200,
+          39.36
+        ],
+        "last": [
+          1798743600,
+          39.8
+        ],
+        "retrieved": 1798745698
+      },
+      "BCH": {
+        "points": 25,
+        "first": [
+          1798657200,
+          180.31
+        ],
+        "last": [
+          1798743600,
+          183.85
+        ],
+        "retrieved": 1798745708
+      },
+      "XMR": {
+        "points": 25,
+        "first": [
+          1798657200,
+          383.65
+        ],
+        "last": [
+          1798743600,
+          394.85
+        ],
+        "retrieved": 1798745717
+      },
+      "ETC": {
+        "points": 25,
+        "first": [
+          1798657200,
+          4.608
+        ],
+        "last": [
+          1798743600,
+          4.631
+        ],
+        "retrieved": 1798745725
+      }
+    },
+    "public_endpoint_http200": "2026-12-31T19:39:45Z, 7 real nonstale series",
+    "server_cache": "seven per-coin hourly WP cron schedules staggered45s; lock one request max; 12s outbound timeout, existing recent data skip30m; no arbitrary inputs, secrets, third-party browser requests; invalidate missing/irregular/nonpositive/future and after six hours, delayed after two hours; failed refresh preserves valid stale cache; new page preloads validated timestamped options via safe wp_json_encode, same-origin public read endpoint refresh 15minutes",
+    "deactivation": "Clears seven scheduled hooks and lock; separate plugin, native ticker unaffected"
+  },
+  "qa": {
+    "initial_v100": "All source and local tests passed; live browser displayed 'No 24h history' due unverified initial fetch failure; public API worked. Targeted v1.0.1 preloaded validated cached payload for first paint, also aligns timeout35s and same-origin fetch semantics. Verified actual result, no claim of precise underlying failure.",
+    "php": "PHP WASM 8.3.38, 22 assertions against mock WP API: exact whitelist, seed validation x7, malformed time/price/expire/provider, exclude unclosed candle, stagger/no duplicate jobs, invalid coin, concurrency lock, successful fixed endpoint refresh/write/release, failure cache/release, deactivation. Exit0.",
+    "dom": "JSDOM26.1.0: 7×25 points; one original request in nonseeded case, no duplicate, no interference with existing prices/network/PEI; missing data no charts; non-home no charts/request; preloaded cache 7 charts and zero initial requests. Exit0.",
+    "desktop": "Actual signed-out Chrome homepage both dark and light; 1363×936 viewport, document1348 no page overflow; 7×25 visible chart points (25px height, 128px BTC width, 85px others), 7 prices, 5 network metrics, one R-PEI dropdown, BTC→ZEC adjacency, labels all unclipped contrast rgb185,194,190 on rgb8,11,9. All green as actual 24-hour first/last closes increased; native UTC-midnight quote changes remain separate. Restored prior dark preference.",
+    "mobile": "CSS narrow-width 23px heights and flexible chart max-width; actual mobile viewport unavailable; not claimed tested.",
+    "scheduled_refresh": "Actual post-install next-hour refresh not yet observed as next scheduled per-coin events/close pending; mock verified, live endpoint seeded with verified data. Follow up after next hour.",
+    "nonhome": "Actual prior Fact007 article raw public HTTP200, native strip and R-PEI intact; no new sparkline asset markers, and home-only PHP and DOM guard tested.",
+    "yahoo": "Public Yahoo Finance reference page inaccessible through web search; chart design original generic compact line, no copied code or imagery.",
+    "source_files": [
+      {
+        "path": "plugins/bvt-market-sparklines/v1.0.1/bvt-market-sparklines.php",
+        "blob": "cbb1aae1c1ed854d3d0dbab58bb400911578561e",
+        "exact": true
+      },
+      {
+        "path": "plugins/bvt-market-sparklines/v1.0.1/sparklines.js",
+        "blob": "a3574bcb9e0071ad5e200c5b7840038cd9f8250a",
+        "exact": true
+      },
+      {
+        "path": "plugins/bvt-market-sparklines/v1.0.1/sparklines.css",
+        "blob": "2982d9eea5baa423bb15f67eca779bf42917a3fd",
+        "exact": true
+      },
+      {
+        "path": "plugins/bvt-market-sparklines/v1.0.1/seed.json",
+        "blob": "09d9eea5835c4c6b469ca496dd241562331e2495",
+        "exact": true
+      },
+      {
+        "path": "plugins/bvt-market-sparklines/v1.0.1/tests/functional.mjs",
+        "blob": "fd4eeb3925b02c6641c6a83ba66a66e49d0e3bf7",
+        "exact": true
+      }
+    ],
+    "rollback": "Deactivate only bvt-market-sparklines; expected existing finance ticker unaffected, schedule cleanup verified in mock."
+  }
+}
