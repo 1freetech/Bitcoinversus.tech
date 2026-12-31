@@ -1,0 +1,25 @@
+---
+title: "Penguin’s 160 MW Hydropower Substation Sets the Stage for AI in Paraguay"
+date: 2026-11-28
+published: "2026-11-28T04:01:33"
+modified: "2026-11-28T04:01:33"
+wordpress_post_id: 36381
+wordpress_status: publish
+live_url: "https://bitcoinversus.tech/2026/11/28/penguin-paraguay-160mw-hydropower-substation-bitcoin-ai-2026/"
+featured_media_id: 36378
+archive_source: signed-out WordPress REST rendered content
+---
+
+<p class="wp-block-paragraph">Paraguay’s hydroelectric infrastructure has attracted Bitcoin miners seeking low-cost industrial electricity. Now the same electrical assets are becoming a foundation for artificial intelligence. Penguin’s Hernandarias campus, near the Itaipú hydroelectric complex, illustrates how a mining-oriented industrial operation can evolve toward a different class of computing without starting over at the grid connection.</p>
+<p class="wp-block-paragraph">In November, <a href="https://ptycoin.com/en/posts/2026-11-20-penguin-group-paraguay-ai-hpc/">reporting on Penguin’s transition</a> described management’s plan to move mining capacity toward AI computing. The company’s <a href="https://www.penguin.digital/about/">infrastructure profile</a> identifies a 160 MW privately developed substation, a 100 MW energization milestone in 2024 and cooling systems designed for modern high-density compute. The distinction matters: substation rating is not equivalent to commissioned GPU capacity.</p>
+<h2 class="wp-block-heading">The high-voltage foundation</h2>
+<p class="wp-block-paragraph">Penguin began building its Hernandarias electrical infrastructure in 2022 and completed the substation in 2023, according to its corporate timeline. The facility transforms incoming 220 kV power to 23 kV for downstream distribution. The company says its site draws on renewable hydroelectric generation from Itaipú.</p>
+<p class="wp-block-paragraph">A substation represents more than a transformer. Protection relays, switchgear, busbars, grounding, metering and fault coordination determine whether electricity can safely reach multiple independent halls. Existing electrical infrastructure can shorten the development path for new computing workloads, but additional redundancy, power quality equipment and cooling may still be necessary.</p>
+<figure class="wp-block-image size-large"><img data-recalc-dims="1" decoding="async" src="https://i0.wp.com/www.penguin.digital/images/news/paraguay-ready-to-power-ai.jpg?ssl=1" alt="Penguin mining operations control room" /><figcaption class="wp-element-caption">Penguin operations control room, company photograph. Source: Penguin.</figcaption></figure>
+<h2 class="wp-block-heading">From ASICs to liquid-cooled GPU racks</h2>
+<p class="wp-block-paragraph">Penguin advertises direct-to-chip cooling at up to 200 kW per rack and power usage effectiveness of 1.05 with immersion cooling. Those are company-reported capabilities, not independently measured results for a fully commissioned AI campus. Direct-to-chip cooling transfers heat into a liquid loop through cold plates, while immersion places compatible equipment in dielectric fluid.</p>
+<p class="wp-block-paragraph">At 200 kW per rack, 100 fully populated racks would consume 20 MW of IT power before electrical and mechanical overhead. AI clusters also require high-bandwidth switching, low-latency fabrics, reliable storage and workload orchestration. Bitcoin ASIC deployments generally have simpler networking requirements, making conversion more involved than replacing machines.</p>
+<h2 class="wp-block-heading">A changing market for Paraguay’s electricity</h2>
+<p class="wp-block-paragraph"><a href="https://www.coindesk.com/tech/2026/11/13/bitcoin-miners-pay-paraguay-usd350-million-a-year-but-ai-is-pushing-them-out">CoinDesk reported in November</a> that special mining power contracts face a December 2027 expiration while AI developers seek longer-term electricity arrangements. Penguin&#8217;s strategy therefore illustrates a commercial as well as engineering transition. Existing hydroelectric access is valuable, but continued access depends on contracts, grid availability and the economics of the new workloads.</p>
+<p class="wp-block-paragraph">The next meaningful milestones are signed AI customer commitments, verified GPU deployments, measured cooling performance and a clear statement of the electrical capacity available under future supply agreements. None should be inferred from a transformer rating alone.</p>
+<p class="wp-block-paragraph"><strong>Related coverage:</strong> <a href="https://bitcoinversus.tech/2026/11/19/paraguay-944mw-bitcoin-miners-hydropower-ai-2027-contracts/">Paraguay’s mining power</a> · <a href="https://bitcoinversus.tech/2026/11/23/bitzero-namsskogan-norway-40mw-bitcoin-mining-110mw-transformers-2026/">Bitzero’s transformer expansion</a> · <a href="https://bitcoinversus.tech/2026/11/26/soluna-project-annie-74mw-bitcoin-114mw-solar-texas-2026/">Soluna’s solar-powered compute plans</a> · <a href="https://bitcoinversus.tech/2026/10/31/keel-96mw-sherbrooke-hydropower-bitcoin-mining-ai-data-center-review-2026/">Sherbrooke AI conversion</a></p>
