@@ -1,0 +1,86 @@
+{
+  "run": "2026-12-31 06:01 Pacific",
+  "request": "Move existing ZEC widget directly beside Bitcoin widget; no duplicate and no unrelated changes.",
+  "component": "Active BitcoinVersus Finance Ticker 1.0.5; plugin file bvt-finance-ticker/bvt-finance-ticker; existing server-rendered .bvt-market-scroll .bvt-market-tile[data-coin]. No installed source editing capability; Library older 1.0.0/1.0.1/1.0.2 not substituted.",
+  "before": [
+    "BTC",
+    "DOGE",
+    "LTC",
+    "BCH",
+    "XMR",
+    "ETC",
+    "ZEC",
+    "hashrate",
+    "difficulty",
+    "height",
+    "fee",
+    "halving"
+  ],
+  "after": [
+    "BTC",
+    "ZEC",
+    "DOGE",
+    "LTC",
+    "BCH",
+    "XMR",
+    "ETC",
+    "hashrate",
+    "difficulty",
+    "height",
+    "fee",
+    "halving"
+  ],
+  "narrow_fix": {
+    "component": "bsoj//footer",
+    "before_hash": "ceff3027a4b4",
+    "after_hash": "20ea2b9892c8",
+    "script": "bvt-zec-next-to-btc",
+    "method": "Move same DOM element once when not adjacent; idempotent direct-child observation, load/DOMContentLoaded only; no cloned widget, no quote manipulation, no CSS-only order.",
+    "exact_previous_content_retained": true,
+    "exact_saved_readback": true,
+    "script_instances": 1,
+    "before_archive": {
+      "path": "editorial/qa/2026-12-31-zec-ticker-footer-before.gutenberg.html",
+      "commit": "27177de37c22d3b20351fd3ed402257deff21c0f",
+      "blob": "a48fe347ad908b76175ce07a480ef0f925e310c7"
+    },
+    "after_archive": {
+      "path": "editorial/qa/2026-12-31-zec-ticker-footer-after.gutenberg.html",
+      "commit": "cc9f6917b897061df5c6b062854f2b18d54ef8da",
+      "blob": "d3c67f03c00d59c818ed57bebc06c2a472a75273"
+    }
+  },
+  "public": {
+    "homepage": "https://bitcoinversus.tech/",
+    "article": "https://bitcoinversus.tech/2026/12/31/pennsylvania-waymo-driverless-certification-57-municipalities-december-2026/",
+    "initial_home_cache": "Ticker absent on first load and one reload, prior hourly verified present; did not clone/recreate or modify unrelated R-PEI fallback. After footer update fresh home returned existing source plugin again.",
+    "actual_desktop_home": {
+      "one_ticker": true,
+      "one_zec": true,
+      "btc_next_element": "ZEC",
+      "btc_x": 26,
+      "btc_width": 140,
+      "btc_right": 166,
+      "zec_x": 166,
+      "zec_width": 110,
+      "visible_screenshot_verified": true,
+      "viewport": 1363,
+      "document_width": 1348,
+      "status": "Updated 14:01 UTC",
+      "quotes_and_network_live": true,
+      "btc": "$50,907.10",
+      "zec": "$1,063.37"
+    },
+    "actual_desktop_article": {
+      "one_ticker": true,
+      "one_zec": true,
+      "btc_next_element": "ZEC",
+      "row_width": 1296,
+      "scroll_width": 1430,
+      "overflow": "auto",
+      "all_values_updated": true
+    },
+    "mobile": "Not independently emulated; native DOM sequence is viewport-independent, horizontal scroll retained."
+  },
+  "no_pei_or_other_changes": true
+}
