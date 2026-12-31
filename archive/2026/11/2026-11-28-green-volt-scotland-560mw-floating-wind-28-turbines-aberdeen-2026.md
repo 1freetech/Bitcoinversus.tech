@@ -1,0 +1,25 @@
+---
+title: "Scotland’s 560 MW Floating Wind Project Reserves 28 Giant Turbines"
+date: 2026-11-28
+published: "2026-11-28T04:02:38"
+modified: "2026-11-28T04:02:38"
+wordpress_post_id: 36390
+wordpress_status: publish
+live_url: "https://bitcoinversus.tech/2026/11/28/green-volt-scotland-560mw-floating-wind-28-turbines-aberdeen-2026/"
+featured_media_id: 36388
+archive_source: signed-out WordPress REST rendered content
+---
+
+<p class="wp-block-paragraph">Floating offshore wind developers are preparing industrial infrastructure capable of handling turbines that each exceed 15 MW. On November 24, the <a href="https://www.portofaberdeen.co.uk/news/world-first-turbine-deal-and-15m-port-of-aberdeen-investment-for-green-volt-floating-wind-farm">Port of Aberdeen announced two agreements associated with Green Volt</a>, an offshore wind project approximately 50 miles from Peterhead, Scotland, with permission for up to 560 MW of generation.</p>
+<p class="wp-block-paragraph">Green Volt reserved manufacturing and engineering capacity with Siemens Gamesa for 28 turbines. A separate letter of intent establishes Aberdeen South Harbour as the intended location for preparing and loading anchor and mooring components. The port expects the arrangement to support around £15 million of spending on facilities and supply-chain activity.</p>
+<h2 class="wp-block-heading">Why floating wind requires a different port</h2>
+<p class="wp-block-paragraph">Fixed-bottom wind turbines transmit structural loads through foundations attached to the seabed. Floating installations instead support the towers on buoyant platforms restrained by anchoring systems. Mooring lines resist wind, waves and currents, while dynamic cables must tolerate the motion of the platform and carry electricity toward collection infrastructure.</p>
+<p class="wp-block-paragraph">Large components require deep berths, substantial storage space and specialized handling equipment. Preparing anchoring systems ashore can simplify offshore logistics, although installation still depends on marine conditions, vessel availability and engineering tolerances. The port agreement is an important procurement milestone, not proof that offshore construction has commenced.</p>
+<h2 class="wp-block-heading">Understanding the project’s capacity</h2>
+<p class="wp-block-paragraph">Twenty-eight turbines rated at exactly 15 MW would total 420 MW. The turbines in the agreement are described as capable of exceeding that rating. The project&#8217;s 560 MW consent ceiling should not be interpreted as the sum of commissioned turbine capacity. Exact installed capacity depends on the final configuration and procurement arrangements.</p>
+<p class="wp-block-paragraph">The development previously obtained a 400 MW UK contract for difference, a mechanism that reduces exposure to wholesale electricity-price volatility. The difference between consented capacity, supported capacity and contracted turbine capacity is commercially important. <a href="https://www.renewableuk.com/news-and-resources/press-releases/green-volt-s-turbine-deal-and-port-investment-announcement-is-a-major-step-forward-for-uk-s-floating-offshore-wind-industry/">RenewableUK</a> identified the agreements as progress for the floating wind supply chain.</p>
+<h2 class="wp-block-heading">The relationship to electricity-intensive computing</h2>
+<p class="wp-block-paragraph">A hypothetical 100 MW data center operating continuously would require 876 GWh annually. A 560 MW wind farm operating at a hypothetical 45% capacity factor would generate roughly 2.21 TWh per year. Actual production would depend on wind conditions, downtime and curtailment. Annual generation cannot establish that the same power is available during every hour of demand.</p>
+<p class="wp-block-paragraph">Green Volt intends to supply the UK grid and help reduce emissions from offshore oil and gas operations. No dedicated Bitcoin or AI offtake has been announced. Its relevance to computing infrastructure is therefore indirect: commercial-scale floating wind may expand regional generation options, while storage, transmission and flexible loads remain important for balancing variable electricity.</p>
+<p class="wp-block-paragraph">The next indicators of execution include finalized turbine orders, platform fabrication, installation contracts, offshore construction and grid commissioning. Each milestone provides stronger evidence of delivery than a reservation alone.</p>
+<p class="wp-block-paragraph"><strong>Related:</strong> <a href="https://bitcoinversus.tech/2026/11/28/ecowende-52-turbines-760mw-offshore-wind-november-2026/">Ecowende offshore wind</a> · <a href="https://bitcoinversus.tech/2026/10/30/norway-428-million-floating-offshore-wind-fortius-fram-2026/">Norwegian floating wind</a> · <a href="https://bitcoinversus.tech/2026/11/26/stratum-opt-powerbuoy-offshore-nvidia-b300-wave-wind-solar-ai-2026/">Offshore AI infrastructure</a> · <a href="https://bitcoinversus.tech/2026/10/07/energy-what-is-power-purchase-agreement-ppa-wind-solar/">Renewable electricity contracts</a></p>
