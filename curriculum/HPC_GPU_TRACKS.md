@@ -8,7 +8,9 @@ Title format: `OSSlurm.{number}: {topic}`.
 
 Published: [OSSlurm.001: Introduction to Slurm Job Scheduling](https://bitcoinversus.tech/2026/12/29/osslurm-001-introduction-slurm-job-scheduling/) · [Gutenberg archive](../archive/2026/12/29/63821-osslurm-001-introduction-slurm-job-scheduling.gutenberg.html) · [QA](../editorial/published/2026-12-29-osslurm-001-63821.json).
 
-Next: **OSSlurm.002: Partitions, Node States and sinfo**.
+Published: [OSSlurm.002: Partitions, Node States and sinfo](https://bitcoinversus.tech/2026/12/30/osslurm-002-partitions-node-states-sinfo/) · [Gutenberg archive](../archive/2026/12/30/64450-osslurm-002-partitions-node-states-sinfo.gutenberg.html) · [QA](../editorial/published/2026-12-30-reverse-osslurm-002-64450.json).
+
+Next: **OSSlurm.003: Resource Requests, Memory and Wall Time**.
 
 1. Introduction to Slurm job scheduling
 2. Partitions, node states and sinfo
