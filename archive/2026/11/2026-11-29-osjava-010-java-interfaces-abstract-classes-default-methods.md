@@ -1,0 +1,68 @@
+---
+title: "OSJava.010: Java Interfaces, Abstract Classes and Default Methods"
+date: 2026-11-29
+published: "2026-11-29T14:27:54"
+modified: "2026-12-12T08:23:40"
+wordpress_post_id: 37022
+wordpress_status: publish
+live_url: "https://bitcoinversus.tech/2026/11/29/osjava-010-java-interfaces-abstract-classes-default-methods/"
+featured_media_id: 49714
+archive_source: signed-out WordPress REST rendered content
+---
+
+<p class="wp-block-paragraph">A Java interface defines a contract: operations that implementations promise to provide. An abstract class cannot be used to create an object directly but can give related classes shared fields and behavior. Building on <a href="https://bitcoinversus.tech/2026/11/29/osjava-009-java-inheritance-method-overriding-runtime-polymorphism/">OSJava.009: inheritance and runtime polymorphism</a>, the lesson uses a simulated equipment inventory to demonstrate both mechanisms.</p>
+
+<p class="wp-block-paragraph"><em>Cover photograph: Programming workspace — Preply.com Images, CC BY 2.0. <a href="https://creativecommons.org/licenses/by/2.0/">License</a>. Contextual photograph, not the lesson experiment.</em></p>
+
+
+
+<h2 class="wp-block-heading">Prerequisites and learning objectives</h2>
+
+<p class="wp-block-paragraph">Use Java Development Kit (JDK) 21 and a disposable local directory. Review <a href="https://bitcoinversus.tech/2026/11/29/osjava-008-java-classes-objects-constructors-instance-state-encapsulation/">classes and encapsulation</a> and <a href="https://bitcoinversus.tech/2026/11/18/osjava-007-java-methods-parameters-return-values-overloading-pass-by-value/">method signatures</a>. By completion, learners should be able to declare and implement an interface; explain the state and constructor roles of an abstract class; dispatch operations through an interface reference; resolve conflicting default methods; and select a contract or abstract base appropriate to a design.</p>
+
+<h2 class="wp-block-heading">1. Interfaces as contracts</h2>
+
+<p class="wp-block-paragraph">An interface introduces a reference type without per-object instance fields. Its abstract instance methods specify behavior that a concrete implementation must supply. In the sample, Reportable requires report(), which returns a String. A default method supplies a method body in the interface itself. The inherited label() example can call report(). Interface abstract methods are implicitly public; implementing methods must therefore be public. Classes may implement multiple interfaces, and interface constants are implicitly public, static and final. A default method is an instance method, not a static helper.</p>
+
+<h2 class="wp-block-heading">2. Abstract classes and shared state</h2>
+
+<p class="wp-block-paragraph">An abstract class cannot be instantiated directly. It may hold instance fields, constructors, concrete methods and abstract methods. Device stores an identifier and provides a protected accessor; Switch invokes its constructor with super(id). Device does not implement report(), so it remains abstract. Switch is concrete because it supplies the missing implementation. Probe has no need for Device&#8217;s identifier and implements the same interface independently. Java classes can extend only one direct superclass. An interface is preferable when unrelated types need a common capability; an abstract class is useful when related types need shared state or implementation. Composition can supply reusable behavior without an inheritance relationship.</p>
+
+<h2 class="wp-block-heading">3. Local lab: reporting through a common interface</h2>
+
+<p class="wp-block-paragraph">Save the following source as InterfaceLab.java. All readings are fabricated local strings, not hardware measurements.</p>
+
+<p class="wp-block-paragraph"><code style="background:transparent!important;background-color:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;border-radius:0!important;color:inherit!important;font-family:ui-monospace,SFMono-Regular,Consolas,monospace!important;white-space:pre-wrap!important">interface Reportable {<br>&nbsp;&nbsp;&nbsp;&nbsp;String report();<br>&nbsp;&nbsp;&nbsp;&nbsp;default String label() { return "SIM: " + report(); }<br>}<br>abstract class Device implements Reportable {<br>&nbsp;&nbsp;&nbsp;&nbsp;private final String id;<br>&nbsp;&nbsp;&nbsp;&nbsp;Device(String id) { this.id = id; }<br>&nbsp;&nbsp;&nbsp;&nbsp;protected String id() { return id; }<br>}<br>class Switch extends Device {<br>&nbsp;&nbsp;&nbsp;&nbsp;Switch(String id) { super(id); }<br>&nbsp;&nbsp;&nbsp;&nbsp;@Override public String report() { return id() + " link up"; }<br>}<br>class Probe implements Reportable {<br>&nbsp;&nbsp;&nbsp;&nbsp;@Override public String report() { return "temperature 24 C"; }<br>}<br>public class InterfaceLab {<br>&nbsp;&nbsp;&nbsp;&nbsp;public static void main(String[] args) {<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Reportable[] items = {new Switch("sw-01"), new Probe()};<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;for (Reportable item : items) System.out.println(item.label());<br>&nbsp;&nbsp;&nbsp;&nbsp;}<br>}</code></p>
+
+<p class="wp-block-paragraph"><code style="background:transparent!important;background-color:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;border-radius:0!important;color:inherit!important;font-family:ui-monospace,SFMono-Regular,Consolas,monospace!important;white-space:pre-wrap!important">javac --release 21 InterfaceLab.java<br>java InterfaceLab</code></p>
+
+<p class="wp-block-paragraph">The lab was compiled and executed with javac 21.0.12.1. Output:</p>
+
+<p class="wp-block-paragraph"><code style="background:transparent!important;background-color:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;border-radius:0!important;color:inherit!important;font-family:ui-monospace,SFMono-Regular,Consolas,monospace!important;white-space:pre-wrap!important">SIM: sw-01 link up<br>SIM: temperature 24 C</code></p>
+
+<p class="wp-block-paragraph">The array has interface reference type Reportable. Both Switch and Probe satisfy the contract, so label() can be invoked without knowing the concrete type. The default label() calls report(), and the runtime selects the implementation corresponding to the actual receiver. Review <a href="https://bitcoinversus.tech/2026/11/07/osjava-006-java-arrays-indexing-bounds-copying/">OSJava.006 arrays</a> for the iteration mechanism.</p>
+
+<h2 class="wp-block-heading">4. Resolving conflicting default methods</h2>
+
+<p class="wp-block-paragraph">If independent interfaces A and B both supply a default name() method with the same signature, a class implementing both must resolve the conflict explicitly, unless an applicable inherited method already resolves it. The class may define its own implementation or select a direct superinterface&#8217;s default via A.super.name(). A concrete superclass method generally takes precedence over interface defaults. The following independent example demonstrates an explicit choice.</p>
+
+<p class="wp-block-paragraph"><code style="background:transparent!important;background-color:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;border-radius:0!important;color:inherit!important;font-family:ui-monospace,SFMono-Regular,Consolas,monospace!important;white-space:pre-wrap!important">interface A { default String name() { return "A"; } }<br>interface B { default String name() { return "B"; } }<br>class Combined implements A, B {<br>&nbsp;&nbsp;&nbsp;&nbsp;@Override public String name() { return A.super.name(); }<br>}<br>public class ConflictLab {<br>&nbsp;&nbsp;&nbsp;&nbsp;public static void main(String[] args) {<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;System.out.println(new Combined().name());<br>&nbsp;&nbsp;&nbsp;&nbsp;}<br>}</code></p>
+
+<p class="wp-block-paragraph">Save the second example as ConflictLab.java. Run javac &#8211;release 21 ConflictLab.java followed by java ConflictLab. The verified output is A. Changing the selected default to B.super.name() produces B.</p>
+
+<h2 class="wp-block-heading">5. Safe workflow and exercises</h2>
+
+<p class="wp-block-paragraph">Keep the lab local. No production credentials, device connections or privileged commands are required. Real telemetry adapters require authorized access, validation, timeouts and change control. Exercise A: add a class Fan implementing Reportable that reports a simulated speed of 1200 RPM, then append a Fan to the array. Exercise B: remove public from Probe.report() and compile; restore it afterward. Exercise C: attempt new Device(&#8220;d-01&#8221;) and explain the failure. Exercise D: change Combined to return B.super.name(); explain the difference. Exercise E: choose a design for unrelated printers and routers that both export status, versus a family of switches sharing a serial number.</p>
+
+<h2 class="wp-block-heading">Knowledge check and answer key</h2>
+
+<p class="wp-block-paragraph">1. Can an interface contain per-object fields? No. Interface fields are constants shared at the type level; a class stores each object’s separate state. 2. Can an abstract class have a constructor? Yes. An abstract class can initialize shared fields through a constructor invoked as part of constructing a subclass. 3. What chooses report() at runtime? The receiver’s actual class. A call through Reportable still runs the implementation selected for the object the reference points to. 4. Why must conflicting unrelated defaults be resolved? Unrelated interfaces can each supply a default with the same signature. The implementing class must resolve the ambiguity by providing an override. 5. When is composition useful? When one object can use another without being a special case of its type. Composition keeps the collaborator as a field instead of inheriting from it.</p>
+
+<p class="wp-block-paragraph">Exercise answers: A prints an additional SIM: fan speed 1200 RPM line if Fan.report() returns that string. The shared reporting loop accepts the new object through the interface without needing to know the fan’s class. B fails because an implementation of this public interface method cannot narrow who can call it. C fails because Device is abstract: it can supply shared initialization, but only a concrete subclass can be instantiated. D returns B rather than A because the explicit override chooses the B implementation; Java does not pick a winner between unrelated defaults on its own. E: define a common status interface for unrelated equipment so callers can request status without a common ancestor. Consider an abstract base class for related switches if they also share initialization or fields.</p>
+
+<h2 class="wp-block-heading">Glossary and authoritative references</h2>
+
+<p class="wp-block-paragraph">Contract: operations promised by a type. Abstract class: non-instantiable class that can hold shared state and behavior. Default method: inherited interface instance implementation. Dynamic dispatch: selecting an implementation according to the actual object. See <a href="https://dev.java/learn/interfaces/defining-interfaces/">Dev.java: defining interfaces</a>, <a href="https://dev.java/learn/implementing-an-interface/">implementing interfaces</a>, and <a href="https://docs.oracle.com/javase/tutorial/java/IandI/abstract.html">Oracle: abstract classes</a>. For the normative rules, consult the <a href="https://docs.oracle.com/javase/specs/jls/se21/html/jls-9.html">Java SE 21 Language Specification, Chapter 9: Interfaces</a> and <a href="https://docs.oracle.com/javase/specs/jls/se21/html/jls-8.html">Chapter 8: Classes</a>. The official documentation and executable examples provide instructional references without relying on a third-party video player.</p>
+
+<p class="wp-block-paragraph">We volunteer daily to ensure the credibility of the information on our platform is Verifiably True. If you would like to support to help further secure the integrity of our research initiative, please scan the QR code below.</p>
+<figure class="wp-block-image size-medium"><img data-recalc-dims="1" loading="lazy" decoding="async" width="300" height="266" data-attachment-id="24593" data-permalink="https://bitcoinversus.tech/bitcoinversus-donation-qr/" data-orig-file="https://i0.wp.com/bitcoinversus.tech/wp-content/uploads/2026/10/bitcoinversus-donation-qr.png?fit=1170%2C1038&amp;ssl=1" data-orig-size="1170,1038" data-comments-opened="1" data-image-title="BitcoinVersus.Tech 5000 sat donation QR" data-image-description="" data-image-caption="" data-large-file="https://i0.wp.com/bitcoinversus.tech/wp-content/uploads/2026/10/bitcoinversus-donation-qr.png?fit=1024%2C908&amp;ssl=1" src="https://i0.wp.com/bitcoinversus.tech/wp-content/uploads/2026/10/bitcoinversus-donation-qr.png?resize=300%2C266&#038;ssl=1" alt="BitcoinVersus.Tech voluntary donation QR code supporting independent technical research" class="wp-image-24593" srcset="https://i0.wp.com/bitcoinversus.tech/wp-content/uploads/2026/10/bitcoinversus-donation-qr.png?w=1170&amp;ssl=1 1170w, https://i0.wp.com/bitcoinversus.tech/wp-content/uploads/2026/10/bitcoinversus-donation-qr.png?resize=125%2C111&amp;ssl=1 125w, https://i0.wp.com/bitcoinversus.tech/wp-content/uploads/2026/10/bitcoinversus-donation-qr.png?resize=300%2C266&amp;ssl=1 300w, https://i0.wp.com/bitcoinversus.tech/wp-content/uploads/2026/10/bitcoinversus-donation-qr.png?resize=768%2C681&amp;ssl=1 768w, https://i0.wp.com/bitcoinversus.tech/wp-content/uploads/2026/10/bitcoinversus-donation-qr.png?resize=1024%2C908&amp;ssl=1 1024w" sizes="auto, (max-width: 300px) 100vw, 300px" /></figure>
