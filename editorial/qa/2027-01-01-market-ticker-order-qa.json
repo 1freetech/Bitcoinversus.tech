@@ -1,0 +1,191 @@
+{
+  "date_utc": "2027-01-01T17:29:11Z",
+  "scope": "Owner requested swap XMR and DOGE in market widget. Only existing shared footer script changed.",
+  "component": "bsoj//footer",
+  "before_hash": "b2a0ca4555c5",
+  "after_hash": "75e90d73c8f6",
+  "before_archive": {
+    "path": "editorial/qa/2027-01-01-market-ticker-order-before.gutenberg.html",
+    "commit": "b55a999a55d7a2a40cbfd4fceca670060db32af6",
+    "sha": "e8b474a377ab24279537c545566868b96f257dcc",
+    "verified": true
+  },
+  "after_archive": {
+    "path": "editorial/qa/2027-01-01-market-ticker-order-after.gutenberg.html",
+    "commit": "efb0238a8c2b76716d9261b2ff9c9ed5a05ad873",
+    "blob": "a9ce011e2b8c7c9fea8df1c7590f0fbfe6c78e50",
+    "exact": true
+  },
+  "existing_script": "bvt-zec-next-to-btc",
+  "method": "Preserve BTC/ZEC adjacency. Compare actual existing DOGE/XMR DOM position; if DOGE before XMR, move those same two elements to each other's slots. No new ticker, no cloned/changed quote or sparkline, no CSS order. Existing direct-child observer remains; idempotent.",
+  "tests": [
+    {
+      "input": [
+        "BTC",
+        "DOGE",
+        "LTC",
+        "BCH",
+        "XMR",
+        "ETC",
+        "ZEC",
+        "HASHRATE",
+        "DIFFICULTY"
+      ],
+      "actual": [
+        "BTC",
+        "ZEC",
+        "XMR",
+        "LTC",
+        "BCH",
+        "DOGE",
+        "ETC",
+        "HASHRATE",
+        "DIFFICULTY"
+      ],
+      "secondPassNoMove": true,
+      "identity": true,
+      "count": 9,
+      "originalCount": 9
+    },
+    {
+      "input": [
+        "BTC",
+        "ZEC",
+        "DOGE",
+        "LTC",
+        "BCH",
+        "XMR",
+        "ETC",
+        "HASHRATE",
+        "DIFFICULTY"
+      ],
+      "actual": [
+        "BTC",
+        "ZEC",
+        "XMR",
+        "LTC",
+        "BCH",
+        "DOGE",
+        "ETC",
+        "HASHRATE",
+        "DIFFICULTY"
+      ],
+      "secondPassNoMove": true,
+      "identity": true,
+      "count": 9,
+      "originalCount": 9
+    },
+    {
+      "input": [
+        "BTC",
+        "ZEC",
+        "XMR",
+        "LTC",
+        "BCH",
+        "DOGE",
+        "ETC",
+        "HASHRATE",
+        "DIFFICULTY"
+      ],
+      "actual": [
+        "BTC",
+        "ZEC",
+        "XMR",
+        "LTC",
+        "BCH",
+        "DOGE",
+        "ETC",
+        "HASHRATE",
+        "DIFFICULTY"
+      ],
+      "secondPassNoMove": true,
+      "identity": true,
+      "count": 9,
+      "originalCount": 9
+    },
+    {
+      "input": [
+        "BTC",
+        "DOGE",
+        "XMR",
+        "ETC",
+        "ZEC",
+        "HASHRATE"
+      ],
+      "actual": [
+        "BTC",
+        "ZEC",
+        "XMR",
+        "DOGE",
+        "ETC",
+        "HASHRATE"
+      ],
+      "secondPassNoMove": true,
+      "identity": true,
+      "count": 6,
+      "originalCount": 6
+    },
+    {
+      "input": [
+        "BTC",
+        "ETC",
+        "ZEC",
+        "HASHRATE"
+      ],
+      "actual": [
+        "BTC",
+        "ZEC",
+        "ETC",
+        "HASHRATE"
+      ],
+      "secondPassNoMove": true,
+      "identity": true,
+      "count": 4,
+      "originalCount": 4
+    }
+  ],
+  "public": {
+    "homepage": "https://bitcoinversus.tech/",
+    "article": "https://bitcoinversus.tech/2027/01/01/endeavouros-triton-wayland-cosmic-sway-linux-december-2026/",
+    "before": [
+      "BTC",
+      "ZEC",
+      "DOGE",
+      "LTC",
+      "BCH",
+      "XMR",
+      "ETC"
+    ],
+    "after": [
+      "BTC",
+      "ZEC",
+      "XMR",
+      "LTC",
+      "BCH",
+      "DOGE",
+      "ETC"
+    ],
+    "home_single_ticker": true,
+    "article_single_ticker": true,
+    "home_symbol_matched_real_24h_sparklines": 7,
+    "article_sparklines": "No sparklines, previous homepage-only behavior unchanged",
+    "all_network_metrics": 5,
+    "live_quotes_at_1729": {
+      "BTC": "$49,206.80",
+      "ZEC": "$1,041.83",
+      "XMR": "$401.56",
+      "LTC": "$40.67",
+      "BCH": "$185.25",
+      "DOGE": "$0.0465",
+      "ETC": "$4.80"
+    },
+    "rpei": "$153,971 Jan 1 2027 dropdown, preserved",
+    "desktop_viewport": [
+      1363,
+      936
+    ],
+    "scrollWidth": 1348,
+    "mobile": "untested; viewport emulation unavailable in current browser interface"
+  },
+  "no_other_theme_or_article_changes": true
+}
