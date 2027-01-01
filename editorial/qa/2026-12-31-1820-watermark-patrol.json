@@ -1,0 +1,754 @@
+{
+  "run": "2026-12-31 18:20 Pacific",
+  "scope": "25 historical +2 fresh",
+  "historicalBefore": "2026-11-08T16:26:15",
+  "skip": 31590,
+  "freshAfter": "2026-12-31T20:07:02",
+  "freshSkip": 64629,
+  "actualPairs": 25,
+  "http200": 50,
+  "singleMarks": 19,
+  "scopeHolds": [
+    31516,
+    31485
+  ],
+  "missing": [
+    {
+      "id": 31518,
+      "media": 31515,
+      "reason": "no mark; metadata describes editorial illustration but no explicit original/license"
+    },
+    {
+      "id": 31492,
+      "media": 31491,
+      "reason": "no mark; provenance not explicit"
+    },
+    {
+      "id": 31486,
+      "media": 31484,
+      "reason": "no mark; provenance not explicit"
+    }
+  ],
+  "double": [
+    {
+      "id": 31553,
+      "media": 31545,
+      "reason": "two overlapping green text marks visible"
+    },
+    {
+      "id": 31521,
+      "media": 31310,
+      "reason": "two visible marks, wrong transceiver illustration (800G vs 1.6T instead of 12.8 Tb/s), separately visual lane"
+    },
+    {
+      "id": 31471,
+      "media": 31468,
+      "reason": "two overlapping marks"
+    }
+  ],
+  "freshSingle": [
+    {
+      "id": 64634,
+      "media": 64633,
+      "reason": "one muted white baked centered mark; no stacking"
+    },
+    {
+      "id": 64638,
+      "media": 64637,
+      "reason": "one canonical mark"
+    }
+  ],
+  "mediaSearch": "exact titles returned only same files, no clean originals or rights proof for missing",
+  "repairs": [],
+  "visualFlags": [
+    31551,
+    31546,
+    31540,
+    31531,
+    31511
+  ],
+  "homepage": {
+    "observed": "2027-01-01T02:25:57.669Z",
+    "cards": 37,
+    "decoded": 8,
+    "ratio": "40 / 21",
+    "fit": "contain",
+    "pseudo": "none",
+    "lead": 64629,
+    "nativeTicker": 1,
+    "order": [
+      "BTC",
+      "ZEC",
+      "DOGE",
+      "LTC",
+      "BCH",
+      "XMR",
+      "ETC"
+    ],
+    "sparklineCount": 7,
+    "pointsEach": 25,
+    "lastClose": "2027-01-01T01:00:00Z",
+    "freshCardsPresent": [
+      64634,
+      64638
+    ],
+    "freshCardsDecoded": false,
+    "mobile": "not tested"
+  },
+  "nextHistoricalBefore": "2026-11-08T11:30:22",
+  "skipHistorical": 31471,
+  "nextFreshAfter": "2026-12-31T21:08:39",
+  "skipFresh": 64638,
+  "proof": [
+    {
+      "id": 31586,
+      "media": 31582,
+      "assets": [
+        {
+          "kind": "full",
+          "status": 200,
+          "size": [
+            1200,
+            630
+          ],
+          "sha": "2acaadf7ed717ff16450cfd1b17705f45c9a9492f0bdc5ed996ea5f46af75b8a",
+          "bytes": 213634
+        },
+        {
+          "kind": "thumb",
+          "status": 200,
+          "size": [
+            300,
+            158
+          ],
+          "sha": "da5dbadc03e76f31e48ce8da94f2d0fe1a164010694c837294de701fe529d7df",
+          "bytes": 18133
+        }
+      ]
+    },
+    {
+      "id": 31580,
+      "media": 31565,
+      "assets": [
+        {
+          "kind": "full",
+          "status": 200,
+          "size": [
+            1200,
+            630
+          ],
+          "sha": "9422f644a72aaca71c6f2fca53ac04584ba8bdd9bf3e5e887979930cbdcfbee6",
+          "bytes": 214548
+        },
+        {
+          "kind": "thumb",
+          "status": 200,
+          "size": [
+            300,
+            158
+          ],
+          "sha": "45e2a1068363f2018be79569468354dbf4f83cc86df5e772887db822b61b15c3",
+          "bytes": 16225
+        }
+      ]
+    },
+    {
+      "id": 31576,
+      "media": 31564,
+      "assets": [
+        {
+          "kind": "full",
+          "status": 200,
+          "size": [
+            1200,
+            630
+          ],
+          "sha": "55d3098ac9adbae27b016ee217f6cb89bcd151dd0606b05a769990e03c21342c",
+          "bytes": 1012888
+        },
+        {
+          "kind": "thumb",
+          "status": 200,
+          "size": [
+            300,
+            158
+          ],
+          "sha": "1205918068b6f01a4102963a9c8fe491894aa650e575a77b99e982208756e8eb",
+          "bytes": 28294
+        }
+      ]
+    },
+    {
+      "id": 31574,
+      "media": 31568,
+      "assets": [
+        {
+          "kind": "full",
+          "status": 200,
+          "size": [
+            1200,
+            630
+          ],
+          "sha": "46b71569f0e50119d28ec53dca5d91890fc0ebb31f33d75ea262843e045ddf0a",
+          "bytes": 1002023
+        },
+        {
+          "kind": "thumb",
+          "status": 200,
+          "size": [
+            300,
+            158
+          ],
+          "sha": "4321ac64208e063008fad365a74af2cd153222a7b373951c19eb10fd89ba7cc0",
+          "bytes": 33406
+        }
+      ]
+    },
+    {
+      "id": 31559,
+      "media": 31557,
+      "assets": [
+        {
+          "kind": "full",
+          "status": 200,
+          "size": [
+            1200,
+            630
+          ],
+          "sha": "8429db9eed9dee62ae81db430abd7950e713741bb96964bb30240130faf28fdb",
+          "bytes": 424433
+        },
+        {
+          "kind": "thumb",
+          "status": 200,
+          "size": [
+            300,
+            158
+          ],
+          "sha": "b3795149413991ab6d2d79b3dd2d41ef13ecb9270a20234135142624a7e35fb8",
+          "bytes": 22575
+        }
+      ]
+    },
+    {
+      "id": 31553,
+      "media": 31545,
+      "assets": [
+        {
+          "kind": "full",
+          "status": 200,
+          "size": [
+            1200,
+            630
+          ],
+          "sha": "cfbb31d05b4d0e8f51cbbcdf60bd1f9a96b95859f13b9ce21673e06dd17ebc8c",
+          "bytes": 826151
+        },
+        {
+          "kind": "thumb",
+          "status": 200,
+          "size": [
+            300,
+            158
+          ],
+          "sha": "7b2ade75c18a0ad5b5ef7bab91cf8c471b0e32284e72c6f36ba6825b908e9db8",
+          "bytes": 20920
+        }
+      ]
+    },
+    {
+      "id": 31551,
+      "media": 31548,
+      "assets": [
+        {
+          "kind": "full",
+          "status": 200,
+          "size": [
+            1200,
+            630
+          ],
+          "sha": "bfc5894082b5df514994bb1ce9fbf501f331bf53fe859951d3da8d04198c1086",
+          "bytes": 154656
+        },
+        {
+          "kind": "thumb",
+          "status": 200,
+          "size": [
+            300,
+            158
+          ],
+          "sha": "9bb9bb776b704ce64761da29b4211027cd70493ca58dcd91b96eb71363128414",
+          "bytes": 10417
+        }
+      ]
+    },
+    {
+      "id": 31546,
+      "media": 31542,
+      "assets": [
+        {
+          "kind": "full",
+          "status": 200,
+          "size": [
+            1200,
+            630
+          ],
+          "sha": "b1c187a10c90094fd2454321179470e937c755c7ca44ad7160bed4d522601424",
+          "bytes": 29615
+        },
+        {
+          "kind": "thumb",
+          "status": 200,
+          "size": [
+            300,
+            158
+          ],
+          "sha": "f2728e710b8cdc5d5da8c82a873f75fb562bfab5fe257c9e9f8e59138423e4c9",
+          "bytes": 6141
+        }
+      ]
+    },
+    {
+      "id": 31538,
+      "media": 31534,
+      "assets": [
+        {
+          "kind": "full",
+          "status": 200,
+          "size": [
+            1200,
+            630
+          ],
+          "sha": "0f138fb1240a3f51a25ce0e7d97312f8e087bbce5d2d9564f99a14855fbc531a",
+          "bytes": 375991
+        },
+        {
+          "kind": "thumb",
+          "status": 200,
+          "size": [
+            300,
+            158
+          ],
+          "sha": "8326dd3fb850202eae6b4938bf05b6be023a91997e3f51094629200ffa6e7435",
+          "bytes": 20101
+        }
+      ]
+    },
+    {
+      "id": 31540,
+      "media": 31536,
+      "assets": [
+        {
+          "kind": "full",
+          "status": 200,
+          "size": [
+            1200,
+            630
+          ],
+          "sha": "98abff336dca17887d8056c2ee8aeead76472902751f65b22b45d41de5d02535",
+          "bytes": 489361
+        },
+        {
+          "kind": "thumb",
+          "status": 200,
+          "size": [
+            300,
+            158
+          ],
+          "sha": "3abf5ae6f86e9fe773758998566a8dc547d878aa2d0ed85cb3573cc116e2cf0c",
+          "bytes": 18692
+        }
+      ]
+    },
+    {
+      "id": 31531,
+      "media": 31527,
+      "assets": [
+        {
+          "kind": "full",
+          "status": 200,
+          "size": [
+            1200,
+            630
+          ],
+          "sha": "946392b39505f82b69e2d9a8bbfe3cc2b0edbf2b010bbecac87cc765bd97da67",
+          "bytes": 46774
+        },
+        {
+          "kind": "thumb",
+          "status": 200,
+          "size": [
+            300,
+            158
+          ],
+          "sha": "a844426bf2a2926a7ec02c858dad5b91a517ae3cb9558fc43b5154b3036603fb",
+          "bytes": 7160
+        }
+      ]
+    },
+    {
+      "id": 31526,
+      "media": 31522,
+      "assets": [
+        {
+          "kind": "full",
+          "status": 200,
+          "size": [
+            1200,
+            630
+          ],
+          "sha": "08f1ef552586b650a7048dce659d0797aa1f6a5e65d4c932f858a369121a43b2",
+          "bytes": 1142227
+        },
+        {
+          "kind": "thumb",
+          "status": 200,
+          "size": [
+            300,
+            158
+          ],
+          "sha": "fce92d4835161cd2fd10ba9adedb000bc238706c8b0c2cf87bd53459c0f664eb",
+          "bytes": 34289
+        }
+      ]
+    },
+    {
+      "id": 31521,
+      "media": 31310,
+      "assets": [
+        {
+          "kind": "full",
+          "status": 200,
+          "size": [
+            1200,
+            630
+          ],
+          "sha": "53d1f7638ed5c57ff067bb06dd26627de275e2a36893b95daa183f709b99ff4f",
+          "bytes": 403270
+        },
+        {
+          "kind": "thumb",
+          "status": 200,
+          "size": [
+            300,
+            158
+          ],
+          "sha": "225b2f470bff397300d10fda6f473fec02d4f7dcc073ab2336a1f50a4b62cc7f",
+          "bytes": 20837
+        }
+      ]
+    },
+    {
+      "id": 31518,
+      "media": 31515,
+      "assets": [
+        {
+          "kind": "full",
+          "status": 200,
+          "size": [
+            1344,
+            768
+          ],
+          "sha": "9bb255d5926312988680bf07e61313d2f748eaf7d0e6515a8341dddf178b6a5e",
+          "bytes": 1658684
+        },
+        {
+          "kind": "thumb",
+          "status": 200,
+          "size": [
+            277,
+            158
+          ],
+          "sha": "a23228212ff10b7b74a292fef3947b172655ce633f6eee29bf01f7b2e5f0392c",
+          "bytes": 43719
+        }
+      ]
+    },
+    {
+      "id": 31511,
+      "media": 31506,
+      "assets": [
+        {
+          "kind": "full",
+          "status": 200,
+          "size": [
+            1200,
+            630
+          ],
+          "sha": "7498ad03be063fa22d9d74d052b9b0e8d734115c315a6365ab3894fac70c310d",
+          "bytes": 35899
+        },
+        {
+          "kind": "thumb",
+          "status": 200,
+          "size": [
+            300,
+            158
+          ],
+          "sha": "d360f9aa340aea7d963208239be7767a38c11d8e155bbe5371a1e8a2ce4e165e",
+          "bytes": 6592
+        }
+      ]
+    },
+    {
+      "id": 31503,
+      "media": 31498,
+      "assets": [
+        {
+          "kind": "full",
+          "status": 200,
+          "size": [
+            1200,
+            630
+          ],
+          "sha": "11bf843274c42c65490865705cfa95551bd58314d9ca98abb7ff30799c777cba",
+          "bytes": 274144
+        },
+        {
+          "kind": "thumb",
+          "status": 200,
+          "size": [
+            300,
+            158
+          ],
+          "sha": "91cf7853e5b0f9220c73365c9b3cb6e311955ef168777875688f3c3c6859a6eb",
+          "bytes": 18903
+        }
+      ]
+    },
+    {
+      "id": 31502,
+      "media": 31495,
+      "assets": [
+        {
+          "kind": "full",
+          "status": 200,
+          "size": [
+            1200,
+            630
+          ],
+          "sha": "d6c28bca00efabb5ef24767a04ea360f8cd9ae2eee74b413759b5cf717fd7fed",
+          "bytes": 350191
+        },
+        {
+          "kind": "thumb",
+          "status": 200,
+          "size": [
+            300,
+            158
+          ],
+          "sha": "6d15b4a54de93065fadc2b08bf63ddbe8fd24c1827e37840135996b1ce75dfbb",
+          "bytes": 19317
+        }
+      ]
+    },
+    {
+      "id": 31494,
+      "media": 31489,
+      "assets": [
+        {
+          "kind": "full",
+          "status": 200,
+          "size": [
+            1200,
+            630
+          ],
+          "sha": "1499e3a458e717cc7382ead7e04013bdc90664ebda669cb2e41f6f9062d0f0f3",
+          "bytes": 1005636
+        },
+        {
+          "kind": "thumb",
+          "status": 200,
+          "size": [
+            300,
+            158
+          ],
+          "sha": "4fdc88212cd490d6cf7c3c5c7aac06c1097d6a5956768bc92f344368d0f1fe39",
+          "bytes": 29437
+        }
+      ]
+    },
+    {
+      "id": 31492,
+      "media": 31491,
+      "assets": [
+        {
+          "kind": "full",
+          "status": 200,
+          "size": [
+            1344,
+            768
+          ],
+          "sha": "8fe7d58d6e3dd15b4092e8e3fd6019ddbe8638031c2f163382eca6e102e059aa",
+          "bytes": 1531338
+        },
+        {
+          "kind": "thumb",
+          "status": 200,
+          "size": [
+            277,
+            158
+          ],
+          "sha": "71ecd0dd087b574b606dca5db16a508db102b06e4339713248d02f89f45449e3",
+          "bytes": 49045
+        }
+      ]
+    },
+    {
+      "id": 31486,
+      "media": 31484,
+      "assets": [
+        {
+          "kind": "full",
+          "status": 200,
+          "size": [
+            1344,
+            768
+          ],
+          "sha": "b823ae514e986bbe0cb6d9f67ca0f08c6d7aacfb2cd915af5f55d65cd1d87666",
+          "bytes": 1990811
+        },
+        {
+          "kind": "thumb",
+          "status": 200,
+          "size": [
+            277,
+            158
+          ],
+          "sha": "8ebcda7becd3f5c0d764510ee2dee8a047a775d39e54acbcbb1245080ad71317",
+          "bytes": 53479
+        }
+      ]
+    },
+    {
+      "id": 31480,
+      "media": 31478,
+      "assets": [
+        {
+          "kind": "full",
+          "status": 200,
+          "size": [
+            1200,
+            630
+          ],
+          "sha": "645853c9d7187e46d609d1bec8e072b75d672608bd697dbf12529cc3d81aa71c",
+          "bytes": 956600
+        },
+        {
+          "kind": "thumb",
+          "status": 200,
+          "size": [
+            300,
+            158
+          ],
+          "sha": "b29c0fa9af2657a06619acbb2929e7c276c5bda296a35b60d85bcccab2c7057b",
+          "bytes": 26543
+        }
+      ]
+    },
+    {
+      "id": 31477,
+      "media": 31474,
+      "assets": [
+        {
+          "kind": "full",
+          "status": 200,
+          "size": [
+            1200,
+            630
+          ],
+          "sha": "544d41ad38c5ad21d011c876658f2ef8f7a30a43972b1c3f8eb490fb883f3c6b",
+          "bytes": 237190
+        },
+        {
+          "kind": "thumb",
+          "status": 200,
+          "size": [
+            300,
+            158
+          ],
+          "sha": "21b237938b40981408d204ea0aa5ec21b64aea86ed7238b3ffefc131886423f5",
+          "bytes": 21781
+        }
+      ]
+    },
+    {
+      "id": 31471,
+      "media": 31468,
+      "assets": [
+        {
+          "kind": "full",
+          "status": 200,
+          "size": [
+            1200,
+            630
+          ],
+          "sha": "420629c38c65fa87de9dac8ef79fb37ff44c1b5515709ed8017cb0bc46d7a63c",
+          "bytes": 272924
+        },
+        {
+          "kind": "thumb",
+          "status": 200,
+          "size": [
+            300,
+            158
+          ],
+          "sha": "147108919a51d255464606ad9dd843c1b5da800afd8732cb1cbca5f00599d06d",
+          "bytes": 19345
+        }
+      ]
+    },
+    {
+      "id": 64634,
+      "media": 64633,
+      "assets": [
+        {
+          "kind": "full",
+          "status": 200,
+          "size": [
+            1200,
+            630
+          ],
+          "sha": "fceadf16462f4389a7a754f01490af1451b2e7553b03250e5a3efa0baeea1bc4",
+          "bytes": 153096
+        },
+        {
+          "kind": "thumb",
+          "status": 200,
+          "size": [
+            300,
+            158
+          ],
+          "sha": "25da7f85930a4f16092459cf61854862a2b67b809ac48a536f467615f3ab9df4",
+          "bytes": 16198
+        }
+      ]
+    },
+    {
+      "id": 64638,
+      "media": 64637,
+      "assets": [
+        {
+          "kind": "full",
+          "status": 200,
+          "size": [
+            1200,
+            630
+          ],
+          "sha": "27b9e260937f9d78e443942a38602c7649c0276f81ca821ca3012a6f43c20a24",
+          "bytes": 102806
+        },
+        {
+          "kind": "thumb",
+          "status": 200,
+          "size": [
+            300,
+            158
+          ],
+          "sha": "21a225b735ccc6491dc50f010920c0b36265b430786045125acbf90afb501fc3",
+          "bytes": 16231
+        }
+      ]
+    }
+  ]
+}
