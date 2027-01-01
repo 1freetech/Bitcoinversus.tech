@@ -1,0 +1,31 @@
+<!-- wp:paragraph --><p>Amazon Web Services announced three new cybersecurity capabilities for AWS Continuum on December 1, 2026, including a gated preview that discovers AI agents across AWS, Microsoft Azure and Google Cloud. The <a href="https://aws.amazon.com/about-aws/whats-new/2026/12/aws-continuum-for-agents-gated-preview/">official release</a> describes an inventory of agent identities, permissions, models and connected tools. As enterprises adopt automated systems, agent discovery becomes another layer of governance alongside the network connectivity described in our <a href="https://bitcoinversus.tech/2026/10/04/networking-aws-and-azure-launch-managed-private-multicloud-interconnect/">multicloud interconnect coverage</a>.</p><!-- /wp:paragraph -->
+
+<!-- wp:image {"id":39229,"sizeSlug":"large","linkDestination":"none"} --><figure class="wp-block-image size-large"><img src="https://bitcoinversus.tech/wp-content/uploads/2026/12/aws-continuum-official-build-run-challenge.jpg" alt="AWS Continuum security lifecycle: build, run and challenge" class="wp-image-39229" /><figcaption class="wp-element-caption"><em>Amazon's illustration of the Continuum security lifecycle, December 1, 2026.</em></figcaption></figure><!-- /wp:image -->
+
+<!-- wp:heading --><h2 class="wp-block-heading">Agent Identity and Least Privilege</h2><!-- /wp:heading -->
+
+<!-- wp:paragraph --><p>An AI agent combines model inference with software that invokes tools or accesses resources. An agent can run inside a container or serverless application without an obvious label identifying its purpose. A security team may therefore know a workload exists without knowing whether it delegates decisions to a model or connects to external services.</p><!-- /wp:paragraph -->
+
+<!-- wp:paragraph --><p>AWS says Continuum identifies agents without requiring developers to register or modify their applications. Its inventory can help compare an agent's intended responsibilities with its effective access. AWS specifically describes publishing discoveries from Amazon Elastic Kubernetes Service to AWS Agent Registry. The principle of least privilege limits credentials to the resources and operations necessary for an assigned task. Our <a href="https://bitcoinversus.tech/2026/11/30/easydns-data-breach-aws-access-keys-email-password-hashes-november-2026/">easyDNS incident coverage</a> illustrates why the scope and lifecycle of cloud credentials matter.</p><!-- /wp:paragraph -->
+
+<!-- wp:heading --><h2 class="wp-block-heading">Securing Software Before Deployment</h2><!-- /wp:heading -->
+
+<!-- wp:paragraph --><p>A separate <a href="https://aws.amazon.com/about-aws/whats-new/2026/12/continuum-software-supply-chain-preview/">software supply-chain preview</a> screens open-source packages and Model Context Protocol servers before installation. The blocking feature is in public preview in Northern Virginia, Oregon and Frankfurt. Minimal runtime container images for Python, Node.js, Java and Go are separately available through gated preview. Minimizing installed dependencies can reduce exposure, but does not eliminate the need for patch management, dependency provenance and testing.</p><!-- /wp:paragraph -->
+
+<!-- wp:embed {"url":"https://www.youtube.com/watch?v=QIuhcK_r9MQ","type":"video","providerNameSlug":"youtube","responsive":true,"className":"wp-embed-aspect-16-9 wp-has-aspect-ratio"} --><figure class="wp-block-embed is-type-video is-provider-youtube wp-block-embed-youtube wp-embed-aspect-16-9 wp-has-aspect-ratio"><div class="wp-block-embed__wrapper">
+https://www.youtube.com/watch?v=QIuhcK_r9MQ
+</div><figcaption class="wp-element-caption"><em>AWS re:Invent CEO keynote, December 1, 2026.</em></figcaption></figure><!-- /wp:embed -->
+
+<!-- wp:heading --><h2 class="wp-block-heading">Threat Detection and Authorized Containment</h2><!-- /wp:heading -->
+
+<!-- wp:paragraph --><p>The <a href="https://aws.amazon.com/blogs/aws/aws-is-making-a-higher-standard-of-security-possible/">AWS security announcement</a> also describes a threats capability in gated preview. It correlates security signals and investigates alerts using environmental context. Administrators can preauthorize selected containment operations, including isolating an EC2 instance. Human oversight remains important because an incorrect containment decision could disrupt a legitimate production workload.</p><!-- /wp:paragraph -->
+
+<!-- wp:paragraph --><p>A practical deployment should distinguish detection, investigation, recommendation, approval and execution. These stages do not necessarily require identical permissions. Separate identities, narrowly scoped authorization and durable audit records can reduce the consequences of an erroneous automated decision. Our <a href="https://bitcoinversus.tech/2026/10/07/computer-security-thales-ai-cyberattacks-ai-defense-google-cloud/">previous reporting on AI-assisted cyber defense</a> examines the broader pressure to shorten response times.</p><!-- /wp:paragraph -->
+
+<!-- wp:heading --><h2 class="wp-block-heading">Preview Availability and Evaluation</h2><!-- /wp:heading -->
+
+<!-- wp:paragraph --><p>Continuum for agents is in gated preview in four AWS Regions: Northern Virginia, Oregon, Frankfurt and Ireland. Discovery across three cloud providers does not establish identical policy enforcement across all three. Enterprises should test inventory completeness, false-positive rates, permission assessment accuracy and containment recovery before granting production authority.</p><!-- /wp:paragraph -->
+
+<!-- wp:paragraph --><p>The expansion complements the existing code vulnerability and penetration-testing capabilities. Model-based analysis is not a substitute for deterministic authorization. As our <a href="https://bitcoinversus.tech/2026/12/01/jeff-bezos-amazon-ergo-1-1-trillion-open-weight-trainium3sr-december-2026/">coverage of Amazon's AI model development</a> demonstrates, AI infrastructure is advancing rapidly; its security controls require independent measurement and operational validation. The newly announced previews have not established independently verified detection or containment performance.</p><!-- /wp:paragraph -->
+
+<!-- wp:block {"ref":33935} /-->
