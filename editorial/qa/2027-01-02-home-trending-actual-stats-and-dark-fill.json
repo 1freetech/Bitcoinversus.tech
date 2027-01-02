@@ -1,0 +1,127 @@
+{
+  "task": "Owner requested current actual seven-day popular homepage stories and dark-mode filler black",
+  "site": 217076149,
+  "public_url": "https://bitcoinversus.tech/",
+  "modified_pattern": 64246,
+  "unchanged_scope": {
+    "homepage": 45997,
+    "rpei_pattern": 64117,
+    "global_styles": 1032,
+    "other_content": true
+  },
+  "stats": {
+    "source": "Jetpack Stats authorized connector wpcom_jetpack_stats_top_content",
+    "type": "posts",
+    "period": "day",
+    "num": 7,
+    "date": "2027-01-02",
+    "max": 50,
+    "window": "2026-12-27 through 2027-01-02 inclusive, Jan2 partial, site-local dates",
+    "metric": "page views, not unique people",
+    "excluded": [
+      {
+        "title": "Home",
+        "id": 45997,
+        "views": 518
+      },
+      {
+        "title": "Trending News landing",
+        "id": 50815,
+        "views": 70
+      },
+      {
+        "title": "Home/Archives",
+        "views": 65
+      }
+    ],
+    "ranking": [
+      {
+        "id": 64175,
+        "title": "Opinion: The Money Saved College Sports",
+        "views": 35,
+        "link": "https://bitcoinversus.tech/2026/12/30/opinion-money-saved-college-sports/",
+        "featured": 64173
+      },
+      {
+        "id": 28713,
+        "title": "Bharat Petroleum Orders Mumbai Wave-Energy Site Assessment",
+        "views": 30,
+        "link": "https://bitcoinversus.tech/2026/11/30/bharat-petroleum-eco-wave-power-mumbai-site-assessment-2026/",
+        "featured": 63881
+      },
+      {
+        "id": 63264,
+        "title": "The World’s Top Seven Fully Electric Automakers by Registrations in 2026",
+        "views": 28,
+        "link": "https://bitcoinversus.tech/2026/12/27/top-seven-electric-automakers-global-bev-registrations-2026-january-october/",
+        "featured": 63270
+      },
+      {
+        "id": 63032,
+        "title": "Top 7 Greatest Professional Athletes Who Have Publicly Endorsed Bitcoin",
+        "views": 24,
+        "link": "https://bitcoinversus.tech/2026/12/27/top-seven-greatest-professional-athletes-bitcoin-endorsements/",
+        "featured": 64066
+      },
+      {
+        "id": 63176,
+        "title": "Strategy’s $629.5 Million Capital Allocation: Why Bitcoin Received Only 10.8%",
+        "views": 22,
+        "link": "https://bitcoinversus.tech/2026/12/27/strategy-capital-allocation-strc-repurchases-bitcoin-dana-love-december-2026/",
+        "featured": 63172
+      },
+      {
+        "id": 64353,
+        "title": "OSCuda.002: CUDA C++ Toolchain and First Device Kernel",
+        "views": 22,
+        "link": "https://bitcoinversus.tech/2026/12/30/oscuda-002-cuda-cpp-toolchain-first-device-kernel/",
+        "featured": 64352
+      }
+    ],
+    "ties": "Preserved provider order; existing lesson eligibility retained"
+  },
+  "archive_before": {
+    "path": "editorial/qa/2027-01-02-home-trending-pattern-64246-before.html",
+    "commit": "dd0c848c3839dc5c687b2de934fa1bdc079374c2",
+    "blob": "429c561d139da569cfdf60e8da0ad1be2dabd38e",
+    "exact": true
+  },
+  "archive_after": {
+    "path": "editorial/qa/2027-01-02-home-trending-pattern-64246-after.html",
+    "commit": "4fd80e1860b91d0a632fbc043d028c14de49d9fb",
+    "blob": "137018bbb1844505c345ab6cb070912a9843b6be",
+    "exact": true
+  },
+  "exact_wordpress_readback": true,
+  "desktop_signed_out": {
+    "viewport": [
+      1363,
+      936
+    ],
+    "document_width": 1348,
+    "all_six_links_and_order_exact": true,
+    "all_six_images_decoded_natural_width": 768,
+    "before_dark": {
+      "cards": "rgb(21, 27, 24)",
+      "images_and_badges": "rgb(8, 13, 10)",
+      "parent": "rgb(0, 0, 0)"
+    },
+    "after_dark": {
+      "cards": "rgb(0, 0, 0)",
+      "images_and_badges": "rgb(0, 0, 0)",
+      "parent": "rgb(0, 0, 0)",
+      "section": "rgb(0, 0, 0)"
+    },
+    "before_after_light": {
+      "cards": "rgb(21, 27, 24)",
+      "images_and_badges": "rgb(8, 13, 10)",
+      "parent": "rgb(255, 255, 255)",
+      "section": "transparent"
+    },
+    "theme_restored": "dark",
+    "rpei_dropdowns": 1,
+    "search_fields": 2,
+    "mobile": "Not tested"
+  },
+  "scope": "No news publishing, subscriber notifications, social shares, ticker, structural homepage, global CSS or unrelated mutations."
+}
